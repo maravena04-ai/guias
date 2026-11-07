@@ -1,6 +1,6 @@
 # Informe · Fase 6 (rama feature/fase6-correcciones)
 
-Validación al cierre:  ERRORES: 0 
+Validación al cierre: ERRORES: 0 · AVISOS: 874  (regla 7: 38, regla 8: 59, regla 9: 2, regla 11: 687, regla 12: 88)
 Los 20 documentos completos de 7° (fichas, bancos e ítems, docente y estudiante) regenerados después de cada tarea
 tienen el .tex idéntico al de la versión 7, así que sus PDF no cambian. Solo cambian las guías a pedido (recetas),
 como pedían 6.1 y 6.2.
