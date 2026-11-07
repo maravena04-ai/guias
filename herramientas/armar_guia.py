@@ -246,7 +246,7 @@ def tex_receta(r, docente):
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else ""),
                       titulo_libre=True)
     else:
-        tex = _guia_teoria(nivel, cab, secs, teo, docente)
+        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False))
     if not docente:
         tex = _sin_solucionario(tex)
     return tex
@@ -257,7 +257,7 @@ def _sin_solucionario(tex):
     return tex if i < 0 else tex[:i] + "\\end{document}"
 
 
-def _guia_teoria(nivel, cab, secs, teo, docente):
+def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False):
     """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
     previo, desde = None, 1
     for s in secs:
@@ -277,6 +277,13 @@ def _guia_teoria(nivel, cab, secs, teo, docente):
         t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
         t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
+        ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
+        if con_ficha and ult and b["ejercicios"]["lista"]:  # ejercicios de la ficha del mismo subtema
+            fe = b["ejercicios"]
+            t.append(r"\textbf{Práctica de la ficha:}" + (f" \\textit{{{L.tx(fe['instruccion'])}}}" if fe["instruccion"] else ""))
+            t.append(r"\begin{enumerate}[label=\roman*)]")
+            t += [f"  \\item {L.tx(e['enunciado'])}" for e in fe["lista"]]
+            t.append(r"\end{enumerate}")
         t.append("")
     t.append(r"\end{enumerate}")
     if docente:
@@ -288,6 +295,12 @@ def _guia_teoria(nivel, cab, secs, teo, docente):
             t.append(r"\begin{enumerate}[label=\alph*),itemsep=1pt]")
             t += [f"  \\item {L.tx(e['solucion'])}" for e in ejs]
             t.append(r"\end{enumerate}")
+            if con_ficha and teo[sub]["ejercicios"]["lista"]:
+                t.append(r"\textit{Práctica de la ficha:}")
+                t.append(r"\begin{enumerate}[label=\roman*),itemsep=1pt]")
+                t += [f"  \\item {L.tx(e['solucion']) if e.get('solucion') else r'\textcolor{red}{[solución pendiente]}'}"
+                      for e in teo[sub]["ejercicios"]["lista"]]
+                t.append(r"\end{enumerate}")
     t.append("\\end{document}")
     return "\n\n".join(t)
 

@@ -8,7 +8,7 @@ Comprobación rápida tras cada tarea: `validar.py` con 0 errores y los .tex de 
 |---|---|
 | 6.1 Instrucción en cada ejercicio | hecha (687 ejercicios con campos nuevos; lista en docs/PENDIENTES_INSTRUCCIONES_7B.md) |
 | 6.4 Corregir cambiar | hecha |
-| 6.2 Soluciones de ejercicios de ficha | en curso |
-| 6.5 Formato de definicion | pendiente |
+| 6.2 Soluciones de ejercicios de ficha | hecha (348 calculadas, 118 pendientes en docs/PENDIENTES_SOLUCIONES_7B.md) |
+| 6.5 Formato de definicion | en curso |
 | 6.3 Ejemplos: propuesta de corte | pendiente |
 | 5.5 GitHub | espera que el docente cree el repositorio privado |
