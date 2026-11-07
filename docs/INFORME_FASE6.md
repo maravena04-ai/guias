@@ -12,7 +12,7 @@ como pedían 6.1 y 6.2.
 | 6.2 | Soluciones calculadas con aritmética exacta, marcadas solucion_origen: motor; opción ejercicios_ficha en recetas de guía con teoría | contenido/numeros/7B/*/teoria.json, armar_guia.py, recetas/ejemplo_teoria.json | 348 calculadas, 118 pendientes. Lista: docs/PENDIENTES_SOLUCIONES_7B.md. Revisada a mano una muestra de unas 90 |
 | 6.5 | Documentado: definicion, recordemos y recuadro.contenido son fórmulas en modo matemático | docs/LEEME.md, curriculo/listas.json (solo la nota formato_campos) | Sin cambios en datos ni en latex.py |
 | 6.3 | Lista con propuesta de corte; no se aplicó a los datos | docs/PENDIENTES_EJEMPLOS_7B.md | 158 ejemplos, 47 con propuesta |
-| 5.5 | Pendiente | — | Requiere que el docente cree el repositorio privado en GitHub |
+| 5.5 | Repositorio remoto | origin = github.com/marceloaravena-modopaesmate/guias | Subidas main, develop y feature/fase6-correcciones; salida/ no se subió |
 
 Nota sobre 6.2: la guía con teoría usaba solo ejercicios del banco, así que las soluciones de la ficha no aparecían en
 ninguna guía. Con "ejercicios_ficha": true en la receta se agregan la práctica de la ficha y sus soluciones (las que
