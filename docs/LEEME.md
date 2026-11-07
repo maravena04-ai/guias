@@ -60,3 +60,10 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 ## Ramas
 
 `main` (estable), `develop` (integración) y `feature/...` para cada cambio.
+
+## Campos de cada ejercicio (ejercicios.json)
+
+`id`, `subtema`, `actividad`, `dificultad`, `instruccion`, `instruccion_original`, `enunciado`, `solucion`, `figura` (opcional), `ayuda` (opcional), `verificado`, `seccion`.
+
+- `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/PENDIENTES_INSTRUCCIONES_7B.md`). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
+- `ayuda` (opcional): estrategia o recordatorio ("Simplifica antes de multiplicar"). Se imprime en cursiva bajo la instrucción.

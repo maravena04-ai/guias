@@ -1,0 +1,14 @@
+# Estado de la Fase 6 (para retomar si se corta el trabajo)
+
+Rama: `feature/fase6-correcciones` (desde `develop`). Un commit por tarea.
+Comprobación rápida tras cada tarea: `validar.py` con 0 errores y los .tex de 7° regenerados idénticos a la v7
+(comparar .tex basta: .tex idéntico ⇒ PDF idéntico; se compila solo al final).
+
+| Tarea | Estado |
+|---|---|
+| 6.1 Instrucción en cada ejercicio | hecha (687 ejercicios con campos nuevos; lista en docs/PENDIENTES_INSTRUCCIONES_7B.md) |
+| 6.4 Corregir cambiar | en curso |
+| 6.2 Soluciones de ejercicios de ficha | pendiente |
+| 6.5 Formato de definicion | pendiente |
+| 6.3 Ejemplos: propuesta de corte | pendiente |
+| 5.5 GitHub | espera que el docente cree el repositorio privado |

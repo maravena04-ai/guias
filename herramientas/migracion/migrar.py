@@ -209,6 +209,7 @@ def migrar_ejercicios(cod, crudo, mapeo, fig, equiv):
             n += 1
             me = mapeo["ejercicios"].get(cod, {}).get(str(n), ms)
             e = dict(id=f"{cod}-E{n:03d}", subtema=me["subtema"], actividad=me["actividad"], dificultad=dif,
+                     instruccion="", instruccion_original=s["instr"],  # 6.1: el docente aprueba cada instrucción
                      enunciado=fig.extraer(enun), solucion=fig.extraer(sol))
             f = figuras_en(e["enunciado"], e["solucion"])
             if f:

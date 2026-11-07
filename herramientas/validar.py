@@ -12,6 +12,8 @@ Cobertura (si falla, es AVISO para el docente):
   8. Cada subtema tiene al menos 4 ejercicios de cada dificultad en ejercicios.json.
   9. Cada contenido se acerca a la mezcla del estándar (35 % B, 45 % M, 20 % A), con tolerancia de 10 puntos.
  10. Las claves de selección múltiple están repartidas en partes iguales entre A, B, C y D.
+ 11. (6.1) Cada ejercicio tiene instrucción aprobada por el docente (campo instruccion no vacío).
+ 12. (6.1) Ninguna instrucción depende de la posición ("los primeros", "en los dos últimos", "1 a 6", ...).
 Además informa cuántos ejercicios están con verificado: no.
 
 Uso (desde la raíz):  python3 herramientas/validar.py [--detalle] [--json salida/validacion.json]
@@ -33,6 +35,7 @@ RE_ID = {
     "ejercicio": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-E\d{3}$"),
     "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2}$"),
 }
+POSICION = re.compile(r"\b(primer[oa]s|últim[oa]s|siguientes|anteriores)\b|\(?\b\d+\s+(a|y)\s+\d+\)|\bdel? \d+ al \d+\b", re.I)
 MARCA_FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
 
 
@@ -184,6 +187,11 @@ def main():
                 inf.error(5, donde, "falta enunciado o solución")
             if e.get("verificado") is not True:
                 no_verif += 1
+            if not e.get("instruccion", "").strip():
+                inf.aviso(11, donde, "instrucción pendiente (instruccion vacía)")
+            for campo in ("instruccion", "instruccion_original"):
+                if POSICION.search(e.get(campo, "")):
+                    inf.aviso(12, donde, f"{campo} depende de la posición: «{e[campo]}»")
             dif_cont[e.get("dificultad")] += 1
             por_sub_dif[e.get("subtema")][e.get("dificultad")] += 1
             revisar_latex(inf, donde, e, permitidos, entornos)

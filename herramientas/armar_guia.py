@@ -195,6 +195,24 @@ def armar(r):
     return cats, teo, sel
 
 
+def grupos_instruccion(ejs, docente):
+    """6.1: agrupa ejercicios por instrucción (en orden de aparición). Mientras instruccion esté vacía se usa
+    instruccion_original y, en la versión docente, el grupo se marca [instrucción pendiente].
+    Devuelve [(texto LaTeX de la instrucción, ayuda, ejercicios)]."""
+    out = {}
+    for e in ejs:
+        texto = e.get("instruccion") or e.get("instruccion_original", "")
+        pend = not e.get("instruccion")
+        k = (texto, pend, e.get("ayuda", ""))
+        out.setdefault(k, []).append(e)
+    res = []
+    for (texto, pend, ayuda), lista in out.items():
+        if pend and docente:
+            texto = (texto + " " if texto else "") + r"\textcolor{red}{[instrucción pendiente]}"
+        res.append((L.tx(texto), L.tx(ayuda), lista))
+    return res
+
+
 def tex_receta(r, docente):
     cats, teo, sel = armar(r)
     nom = nombres_subtemas()
@@ -221,7 +239,9 @@ def tex_receta(r, docente):
         ej = [e for e in sel["ej"] if e["subtema"] == s]
         if not ej:
             continue
-        secs.append(dict(titulo=nom[s], instruccion="", columnas=1, columnas_solucion=1, nota="", ejercicios=ej, subtema=s))
+        for instr, ayuda, grupo in grupos_instruccion(ej, docente):
+            secs.append(dict(titulo=nom[s], instruccion=instr, columnas=1, columnas_solucion=1,
+                             nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
     if tipo == "taller":
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else ""),
                       titulo_libre=True)
@@ -239,35 +259,57 @@ def _sin_solucionario(tex):
 
 def _guia_teoria(nivel, cab, secs, teo, docente):
     """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
+    previo, desde = None, 1
+    for s in secs:
+        s["_previo"], s["_desde"] = previo, (desde if previo == s["subtema"] else 1)
+        desde = s["_desde"] + len(s["ejercicios"])
+        previo = s["subtema"]
     t = [L.PREAMBULO_BANCO, f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}}}",
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
-        t += L.bloque_ficha(b, con_ejercicios=False)
-        t.append(r"\textbf{Ejercicios:}")
-        t.append(r"\begin{enumerate}[label=\alph*)]")
+        if b["subtema"] != s.get("_previo"):
+            t += L.bloque_ficha(b, con_ejercicios=False)
+            t.append(r"\textbf{Ejercicios:}")
+        if s["instruccion"]:
+            t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
+        t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
         t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
         t.append("")
     t.append(r"\end{enumerate}")
     if docente:
         t.append("\\newpage\\section*{Solucionario}")
-        for k, s in enumerate(secs, 1):
-            t.append(f"\\subsection*{{{k}. {s['titulo']}}}")
+        orden = list(dict.fromkeys(s["subtema"] for s in secs))
+        for k, sub in enumerate(orden, 1):
+            ejs = [e for s in secs if s["subtema"] == sub for e in s["ejercicios"]]
+            t.append(f"\\subsection*{{{k}. {nom_sub(secs, sub)}}}")
             t.append(r"\begin{enumerate}[label=\alph*),itemsep=1pt]")
-            t += [f"  \\item {L.tx(e['solucion'])}" for e in s["ejercicios"]]
+            t += [f"  \\item {L.tx(e['solucion'])}" for e in ejs]
             t.append(r"\end{enumerate}")
     t.append("\\end{document}")
     return "\n\n".join(t)
 
 
+def nom_sub(secs, sub):
+    return next(s["titulo"] for s in secs if s["subtema"] == sub)
+
+
 def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
     rom = ["I", "II", "III", "IV"][sum(bool(sel[k]) for k in ("sm", "vf", "tp"))]
-    parte = [f"\\parte{{{rom}. Desarrollo}}{{Resuelve mostrando tu procedimiento.}}", r"\begin{enumerate}"]
-    parte += [f"\\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}\\par\\vspace{{2.5cm}}"
-              for e in sel["ej"]]
-    parte.append(r"\end{enumerate}")
+    parte = [f"\\parte{{{rom}. Desarrollo}}{{Resuelve mostrando tu procedimiento.}}"]
+    n, orden = 1, []
+    for instr, ayuda, grupo in grupos_instruccion(sel["ej"], docente):
+        if instr:
+            parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
+        parte.append(f"\\begin{{enumerate}}[start={n}]")
+        parte += [f"\\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}\\par\\vspace{{2.5cm}}"
+                  for e in grupo]
+        parte.append(r"\end{enumerate}")
+        n += len(grupo)
+        orden += grupo
+    sel["ej"] = orden  # el solucionario sigue el orden impreso
     marca = "\\newpage\\section*{Solucionario}" if docente else "\\end{document}"
     i = tex.find(marca)
     tex = tex[:i] + "\n\n".join(parte) + "\n\n" + tex[i:]

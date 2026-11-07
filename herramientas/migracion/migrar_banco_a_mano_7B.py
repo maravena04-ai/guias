@@ -134,6 +134,7 @@ def main():
                 n += 1
                 st, act = regla(num, e)
                 r = dict(id=f"{cod}-E{n:03d}", subtema=f"{cod}-{st}", actividad=act, dificultad=dificultad(pos, len(its)),
+                         instruccion="", instruccion_original=sec["instruccion"],
                          enunciado=limpiar(fig.extraer(e)), solucion=limpiar(fig.extraer(s)))
                 f = figuras_en(r["enunciado"], r["solucion"])
                 if f:
