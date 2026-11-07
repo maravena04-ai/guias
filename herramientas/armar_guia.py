@@ -339,13 +339,16 @@ def cambiar(id_, ruta):
     r = L.cargar(ruta)
     _, _, sel = armar(r)
     usados = {x["id"] for v in sel.values() for x in v}
+    if id_ not in usados:
+        print(f"{id_}: esa pregunta no está en la guía")
+        return []
     cod = "-".join(id_.split("-")[:3])
     _, _, ej, it = contenido(cod)
     todos = ej["ejercicios"] + it["items"]
     x = next(r_ for r_ in todos if r_["id"] == id_)
     tipo = x.get("tipo", "desarrollo")
     cand = [r_ for r_ in todos if r_.get("tipo", "desarrollo") == tipo and r_["subtema"] == x["subtema"]
-            and r_["dificultad"] == x["dificultad"] and r_["id"] not in usados]
+            and r_["dificultad"] == x["dificultad"] and r_["id"] not in usados and r_["id"] != id_]
     print(f"{id_} ({tipo}, {x['subtema']}, {x['dificultad']}): {len(cand)} reemplazos posibles")
     for c in cand:
         print("  ", c["id"], "·", c["enunciado"][:80])
