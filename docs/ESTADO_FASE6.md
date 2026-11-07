@@ -10,5 +10,7 @@ Comprobación rápida tras cada tarea: `validar.py` con 0 errores y los .tex de 
 | 6.4 Corregir cambiar | hecha |
 | 6.2 Soluciones de ejercicios de ficha | hecha (348 calculadas, 118 pendientes en docs/PENDIENTES_SOLUCIONES_7B.md) |
 | 6.5 Formato de definicion | hecha (documentado en LEEME y listas.json) |
-| 6.3 Ejemplos: propuesta de corte | en curso |
+| 6.3 Ejemplos: propuesta de corte | hecha (docs/PENDIENTES_EJEMPLOS_7B.md) |
 | 5.5 GitHub | espera que el docente cree el repositorio privado |
+
+Informe: docs/INFORME_FASE6.md. Siguiente paso: 5.5 cuando exista el repositorio en GitHub; luego unir la rama a develop.
