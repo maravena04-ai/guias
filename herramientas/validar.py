@@ -1,0 +1,284 @@
+"""validar.py · Revisa curriculo/ y contenido/ con las Reglas de validación del plan de mejoras (tarea 2.9).
+
+Estructura (si falla, es ERROR y el contenido no pasa a la app):
+  1. Cada código es único en todo el proyecto.
+  2. Cada subtema usado en teoría, ejercicios e ítems existe en numeros.json (y es de ese contenido).
+  3. Cada contenido de numeros.json corresponde a una celda de progresion.json, con la misma fase.
+  4. dificultad, actividad y tipo usan solo valores de sus listas cerradas (curriculo/listas.json).
+  5. Cada ítem de selección múltiple tiene 4 alternativas distintas, una clave y un error escrito para cada distractor.
+  6. El texto solo usa comandos LaTeX permitidos, y cada figura citada existe en figuras/ (.tex y .svg).
+Cobertura (si falla, es AVISO para el docente):
+  7. Cada subtema tiene definición y al menos 2 ejemplos en teoria.json.
+  8. Cada subtema tiene al menos 4 ejercicios de cada dificultad en ejercicios.json.
+  9. Cada contenido se acerca a la mezcla del estándar (35 % B, 45 % M, 20 % A), con tolerancia de 10 puntos.
+ 10. Las claves de selección múltiple están repartidas en partes iguales entre A, B, C y D.
+Además informa cuántos ejercicios están con verificado: no.
+
+Uso (desde la raíz):  python3 herramientas/validar.py [--detalle] [--json salida/validacion.json]
+Devuelve código 1 si hay errores (para usarlo antes de publicar o en integración continua)."""
+import collections
+import glob
+import json
+import os
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOL_MEZCLA = 0.10
+MIN_EJ_DIF = 4
+
+RE_ID = {
+    "contenido": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}$"),
+    "subtema": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-\d{2}$"),
+    "ejercicio": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-E\d{3}$"),
+    "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2}$"),
+}
+MARCA_FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
+
+
+class Informe:
+    def __init__(self):
+        self.errores, self.avisos, self.info = [], [], []
+
+    def error(self, regla, donde, msg):
+        self.errores.append(dict(regla=regla, donde=donde, mensaje=msg))
+
+    def aviso(self, regla, donde, msg):
+        self.avisos.append(dict(regla=regla, donde=donde, mensaje=msg))
+
+
+def cargar(p):
+    return json.load(open(p, encoding="utf-8"))
+
+
+def textos(reg, campos_excluidos=("id", "subtema", "tipo", "dificultad", "actividad", "clave", "valor", "pares",
+                                   "figura", "figuras", "verificado", "seccion", "contenido")):
+    """Todos los textos de un registro (recursivo), con su ruta."""
+    out = []
+
+    def rec(x, ruta):
+        if isinstance(x, str):
+            out.append((ruta, x))
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k not in campos_excluidos:
+                    rec(v, f"{ruta}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                rec(v, f"{ruta}[{i}]")
+    rec(reg, "")
+    return out
+
+
+def revisar_latex(inf, donde, reg, permitidos, entornos):
+    for ruta, t in textos(reg):
+        for c in re.findall(r"\[\[fig:([^\]]*)\]\]", t):
+            if not (os.path.exists(f"{RAIZ}/figuras/{c}.tex") and os.path.exists(f"{RAIZ}/figuras/{c}.svg")):
+                inf.error(6, donde + ruta, f"figura {c} no existe en figuras/ (falta .tex o .svg)")
+        s = MARCA_FIG.sub("", t)
+        malos = sorted({c for c in re.findall(r"\\([A-Za-z]+)", s) if c not in permitidos})
+        if malos:
+            inf.error(6, donde + ruta, "comandos no permitidos: " + ", ".join("\\" + m for m in malos))
+        for e in re.findall(r"\\begin\{([^}]*)\}", s):
+            if e not in entornos:
+                inf.error(6, donde + ruta, f"entorno no permitido: {e}")
+        if s.count("{") != s.count("}"):
+            inf.error(6, donde + ruta, "llaves desbalanceadas")
+        if (s.count("$") - s.count("\\$")) % 2:
+            inf.error(6, donde + ruta, "cantidad impar de $")
+
+
+def main():
+    inf = Informe()
+    listas = cargar(f"{RAIZ}/curriculo/listas.json")
+    prog = cargar(f"{RAIZ}/curriculo/progresion.json")
+    cat = cargar(f"{RAIZ}/curriculo/numeros.json")
+    lx = listas["latex"]
+    permitidos = set(lx["color"] + lx["propios"] + lx["texto"] + lx["matematica"])
+    entornos = set(lx["entornos"])
+    codigos = collections.Counter()
+
+    # ------------------------------------------------------------ catálogo y progresión (reglas 1, 3)
+    celdas = {(l["id"], c["nivel"]): c["fase"] for e in prog["ejes"] if e["id"] == cat["eje"] for l in e["lineas"] for c in l["celdas"]}
+    usadas = set()
+    subtemas = {}
+    for c in cat["contenidos"]:
+        codigos[c["id"]] += 1
+        if not RE_ID["contenido"].match(c["id"]):
+            inf.error(1, c["id"], "código de contenido con formato inválido")
+        if c["fase"] not in listas["fases"]:
+            inf.error(4, c["id"], f"fase {c['fase']} no está en la lista cerrada")
+        clave = (c["linea"], c["nivel"])
+        if c.get("nivelacion"):
+            if clave in celdas:
+                usadas.add(clave)
+            inf.info.append(f"{c['id']}: contenido de nivelación (sin celda propia en la progresión)")
+        elif clave not in celdas:
+            inf.error(3, c["id"], f"no hay celda en la progresión para línea '{c['linea']}' en {c['nivel']}")
+        elif celdas[clave] != c["fase"]:
+            inf.error(3, c["id"], f"fase {c['fase']} distinta de la progresión ({celdas[clave]}) en línea '{c['linea']}'")
+        else:
+            usadas.add(clave)
+        for p in c.get("prerrequisitos", []) + c.get("continua_en", []):
+            if p not in {x["id"] for x in cat["contenidos"]}:
+                inf.error(2, c["id"], f"prerrequisito o continuación {p} no existe")
+        for s in c.get("subtemas", []):
+            codigos[s["id"]] += 1
+            subtemas[s["id"]] = c["id"]
+            if not RE_ID["subtema"].match(s["id"]) or not s["id"].startswith(c["id"] + "-"):
+                inf.error(1, s["id"], "código de subtema inválido o de otro contenido")
+    for clave, fase in celdas.items():
+        if clave not in usadas:
+            inf.info.append(f"celda de la progresión sin contenido en el catálogo: línea '{clave[0]}', {clave[1]} (fase {fase})")
+
+    # ------------------------------------------------------------ contenido migrado
+    resumen = []
+    for c in cat["contenidos"]:
+        if c.get("estado") != "migrado":
+            continue
+        d = f"{RAIZ}/{c['carpeta']}"
+        cod = c["id"]
+        subs = [s["id"] for s in c["subtemas"]]
+        teo, ej, it = cargar(f"{d}/teoria.json"), cargar(f"{d}/ejercicios.json"), cargar(f"{d}/items.json")
+        for nombre, doc in (("teoria", teo), ("ejercicios", ej), ("items", it)):
+            if doc.get("contenido") != cod:
+                inf.error(2, f"{cod}/{nombre}.json", "el campo contenido no coincide con la carpeta")
+
+        def sub_ok(reg, donde):
+            if reg.get("subtema") not in subs:
+                inf.error(2, donde, f"subtema {reg.get('subtema')} no existe en el catálogo de {cod}")
+
+        # teoría
+        por_sub_teo = collections.defaultdict(list)
+        revisar_latex(inf, f"{cod}/teoria.json:ficha", teo["ficha"], permitidos, entornos)
+        for b in teo["bloques"]:
+            sub_ok(b, f"{cod}/teoria.json:{b.get('subtema')}")
+            por_sub_teo[b.get("subtema")].append(b)
+            revisar_latex(inf, f"{cod}/teoria.json:{b['subtema']}", b, permitidos, entornos)
+        for s in subs:
+            bl = por_sub_teo.get(s, [])
+            if not bl:
+                inf.aviso(7, s, "sin bloque de teoría")
+                continue
+            if not any(b.get("definicion") or b.get("recuadro") or b.get("recordemos") for b in bl):
+                inf.aviso(7, s, "sin definición (recuadro Definición/Recordemos)")
+            n_ej = sum(len(b["ejemplos"]) for b in bl)
+            if n_ej < 2:
+                inf.aviso(7, s, f"{n_ej} ejemplo(s) en teoria.json (mínimo 2)")
+
+        # ejercicios
+        dif_cont = collections.Counter()
+        por_sub_dif = collections.defaultdict(collections.Counter)
+        no_verif = 0
+        for e in ej["ejercicios"]:
+            donde = f"{cod}/ejercicios.json:{e.get('id')}"
+            codigos[e["id"]] += 1
+            if not RE_ID["ejercicio"].match(e["id"]) or not e["id"].startswith(cod + "-"):
+                inf.error(1, donde, "código de ejercicio inválido")
+            sub_ok(e, donde)
+            if e.get("dificultad") not in listas["dificultad"]:
+                inf.error(4, donde, f"dificultad '{e.get('dificultad')}' fuera de la lista")
+            if e.get("actividad") not in listas["actividades"]:
+                inf.error(4, donde, f"actividad '{e.get('actividad')}' fuera de la lista")
+            if not e.get("enunciado") or e.get("solucion") is None:
+                inf.error(5, donde, "falta enunciado o solución")
+            if e.get("verificado") is not True:
+                no_verif += 1
+            dif_cont[e.get("dificultad")] += 1
+            por_sub_dif[e.get("subtema")][e.get("dificultad")] += 1
+            revisar_latex(inf, donde, e, permitidos, entornos)
+        for s in subs:
+            faltan = {d: MIN_EJ_DIF - por_sub_dif[s][d] for d in "BMA" if por_sub_dif[s][d] < MIN_EJ_DIF}
+            if faltan:
+                inf.aviso(8, s, "faltan ejercicios: " + ", ".join(f"{n} {d}" for d, n in faltan.items())
+                          + f" (hay B {por_sub_dif[s]['B']}, M {por_sub_dif[s]['M']}, A {por_sub_dif[s]['A']})")
+        if no_verif:
+            inf.info.append(f"{cod}: {no_verif} ejercicios con verificado: no (pendientes de revisión docente)")
+
+        # ítems
+        dif_items = collections.Counter()
+        claves = collections.Counter()
+        for i in it["items"]:
+            donde = f"{cod}/items.json:{i.get('id')}"
+            codigos[i["id"]] += 1
+            if not RE_ID["item"].match(i["id"]) or not i["id"].startswith(cod + "-"):
+                inf.error(1, donde, "código de ítem inválido")
+            sub_ok(i, donde)
+            if i.get("tipo") not in listas["tipos_item"]:
+                inf.error(4, donde, f"tipo '{i.get('tipo')}' fuera de la lista")
+            if i.get("dificultad") not in listas["dificultad"]:
+                inf.error(4, donde, f"dificultad '{i.get('dificultad')}' fuera de la lista")
+            sigla = {"seleccion_multiple": "SM", "verdadero_falso": "VF", "terminos_pareados": "TP"}.get(i.get("tipo"))
+            if sigla and f"-{sigla}" not in i["id"]:
+                inf.error(1, donde, f"el código no corresponde al tipo {i.get('tipo')}")
+            if i.get("tipo") == "seleccion_multiple":
+                alts = i.get("alternativas", [])
+                if len(alts) != 4 or len(set(alts)) != 4:
+                    inf.error(5, donde, "debe tener 4 alternativas distintas")
+                if i.get("clave") not in ("A", "B", "C", "D"):
+                    inf.error(5, donde, "clave inválida")
+                else:
+                    claves[i["clave"]] += 1
+                    distractores = {"A", "B", "C", "D"} - {i["clave"]}
+                    err = i.get("errores", {})
+                    if set(err) != distractores or not all(str(err[k]).strip() for k in err):
+                        inf.error(5, donde, "falta el error escrito de algún distractor (o hay error para la clave)")
+            elif i.get("tipo") == "verdadero_falso":
+                if not isinstance(i.get("valor"), bool) or not i.get("justificacion"):
+                    inf.error(5, donde, "V o F sin valor booleano o sin justificación")
+            elif i.get("tipo") == "terminos_pareados":
+                a, b, p = i.get("columna_a", []), i.get("columna_b", []), i.get("pares", {})
+                letras = [chr(97 + k) for k in range(len(b))]
+                if len(p) != len(a) or any(v not in letras for v in p.values()) or len(set(p.values())) != len(p):
+                    inf.error(5, donde, "pares inconsistentes con las columnas")
+            dif_items[i.get("dificultad")] += 1
+            revisar_latex(inf, donde, i, permitidos, entornos)
+
+        # mezcla (regla 9) y claves (regla 10)
+        for nombre, cnt in (("ejercicios", dif_cont), ("ítems", dif_items)):
+            tot = sum(cnt.values())
+            if not tot:
+                inf.aviso(9, cod, f"sin {nombre}")
+                continue
+            lejos = [f"{d} {cnt[d] / tot:.0%} (meta {m:.0%})" for d, m in listas["mezcla_dificultad"].items()
+                     if abs(cnt[d] / tot - m) > TOL_MEZCLA]
+            if lejos:
+                inf.aviso(9, cod, f"mezcla de dificultad en {nombre} lejos del estándar: " + ", ".join(lejos))
+        if claves and max(claves.values()) - min(claves.get(L, 0) for L in "ABCD") > 2:
+            inf.aviso(10, cod, "claves desbalanceadas: " + ", ".join(f"{L} {claves.get(L, 0)}" for L in "ABCD"))
+        resumen.append((cod, len(teo["bloques"]), len(ej["ejercicios"]), len(it["items"]),
+                        {d: dif_cont[d] for d in "BMA"}, {d: dif_items[d] for d in "BMA"}))
+
+    # figuras (regla 1: códigos de figura únicos y con nombre de su contenido)
+    for f in glob.glob(f"{RAIZ}/figuras/*.tex"):
+        codigos[os.path.basename(f)[:-4]] += 1
+    for k, n in codigos.items():
+        if n > 1:
+            inf.error(1, k, f"código repetido {n} veces")
+
+    # ------------------------------------------------------------ informe
+    print("Contenidos migrados:")
+    for cod, nb, ne, ni, de, di in resumen:
+        print(f"  {cod:12s} teoría {nb:2d} bloques · ejercicios {ne:3d} {de} · ítems {ni:2d} {di}")
+    print()
+    for etiqueta, lista in (("ERRORES", inf.errores), ("AVISOS", inf.avisos)):
+        cnt = collections.Counter(x["regla"] for x in lista)
+        print(f"{etiqueta}: {len(lista)}" + ("  (" + ", ".join(f"regla {r}: {n}" for r, n in sorted(cnt.items())) + ")" if lista else ""))
+        limite = None if "--detalle" in sys.argv else 12
+        for x in lista[:limite]:
+            print(f"  [{x['regla']}] {x['donde']}: {x['mensaje']}")
+        if limite and len(lista) > limite:
+            print(f"  ... y {len(lista) - limite} más (usa --detalle)")
+    if inf.info:
+        print("INFORMACIÓN:")
+        for x in inf.info:
+            print("  " + x)
+    if "--json" in sys.argv:
+        ruta = sys.argv[sys.argv.index("--json") + 1]
+        os.makedirs(os.path.dirname(os.path.abspath(ruta)), exist_ok=True)
+        json.dump(dict(errores=inf.errores, avisos=inf.avisos, info=inf.info), open(ruta, "w"), ensure_ascii=False, indent=1)
+    sys.exit(1 if inf.errores else 0)
+
+
+if __name__ == "__main__":
+    main()

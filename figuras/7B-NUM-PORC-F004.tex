@@ -1,0 +1,1 @@
+\tikz[scale=0.16,baseline=0.6ex]{\foreach \i in {0,...,9}\foreach \j in {0,...,9}{\pgfmathtruncatemacro\n{\j*10+\i}\ifnum\n<60\relax\filldraw[fill=mpazul!50,draw=gray] (\i,9-\j) rectangle +(1,1);\else\draw[gray] (\i,9-\j) rectangle +(1,1);\fi}}

@@ -1,0 +1,62 @@
+# @modopaesmate · Eje Números
+
+La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se genera a partir de ellos.
+
+## Carpetas
+
+| Carpeta | Qué tiene |
+|---|---|
+| `curriculo/progresion.json` | La progresión 7° básico a 4° medio en datos: ejes, líneas, celdas (nivel, fase I/P/C/A, descripción). |
+| `curriculo/numeros.json` | Catálogo del eje Números: contenidos con código (`7B-NUM-FRAC`), OA, fase, prerrequisitos y subtemas con código (`7B-NUM-FRAC-03`). |
+| `curriculo/listas.json` | Listas cerradas: dificultad, actividades, tipos de ítem, fases y comandos LaTeX permitidos. |
+| `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución) e `items.json` (SM, V o F, pareados). |
+| `figuras/` | Una figura por archivo: `<código>.tex` (fuente TikZ, la usa el PDF) y `<código>.svg` (la usa la web). |
+| `plantillas/` | La única copia de `modopaes.sty` y las plantillas base. |
+| `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
+| `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (los scripts originales); `migracion/` (cómo se migró 7°). |
+| `legado/bancos_a_mano/` | Bancos de enteros escritos a mano. El de 7° ya está en datos; los de 8° y 1° medio, pendientes. |
+| `docs/` | Este archivo, `ESTANDAR.md`, `PROPUESTA_7B.md` y la progresión en .tex. |
+| `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
+
+Por ahora solo 7° básico está migrado (estado `migrado` en `numeros.json`). Los demás niveles se siguen produciendo con las fábricas.
+
+## Uso diario
+
+```bash
+python3 herramientas/validar.py                         # revisa todo; código 1 si hay errores
+python3 herramientas/armar_guia.py nivel 7B --pdf       # fichas, bancos e ítems de 7° en salida/7B/
+python3 herramientas/armar_guia.py ficha 7B-NUM-FRAC --pdf
+python3 herramientas/armar_guia.py receta recetas/ejemplo_prueba.json --pdf
+python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-E120 recetas/ejemplo_prueba.json
+python3 herramientas/figuras_svg.py                     # después de agregar o cambiar una figura
+```
+
+Para corregir una pregunta: se edita el JSON, se corre `validar.py` y se regenera. Nunca se edita un .tex.
+
+## Recetas (tipos de guía)
+
+Una receta es un JSON con `tipo`, `titulo`, `subtemas`, `semilla` y lo propio de cada tipo. La misma semilla da la misma guía. Cada receta produce versión docente (claves, soluciones, distractores, tabla de especificaciones) y estudiante.
+
+| tipo | campos propios |
+|---|---|
+| `alternativas` | `cantidad`, `dificultad` (lista `["B","M"]` o cantidades `{"B":3,"M":5,"A":2}`) |
+| `teoria` | `ejercicios_por_subtema`, `dificultad` |
+| `taller` | `actividades`, `cantidad`, `items_sm` (opcional) |
+| `prueba` | `cantidad_por_tipo`: `seleccion_multiple`, `verdadero_falso`, `terminos_pareados`, `desarrollo`; `dificultad` |
+| `ticket` | un solo subtema, `cantidad` de 3 a 5, `tipos` (`SM`, `VF`) |
+
+Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que no). `cambiar` lista los reemplazos de una pregunta: mismo subtema, tipo y dificultad, que no estén en la guía; si no hay, ofrece el mismo subtema con otra dificultad.
+
+## Texto con LaTeX compatible con la web
+
+- Fórmulas entre `$...$` con comandos estándar (KaTeX). Colores `\ro`, `\az`, `\ci`.
+- Comandos propios permitidos (deben definirse igual en la web): `\desafio` (marca de desafío) y `\cuadrorespuesta` (recuadro de respuesta). Cualquier otro se agrega antes en `curriculo/listas.json`.
+- Una figura va como `[[fig:7B-NUM-FRAC-F003]]` en el lugar donde se dibuja, y su código queda también en el campo `figura` o `figuras`.
+
+## Fábricas
+
+`herramientas/fabricas/construir.py` regenera todo con los scripts originales en `salida/fabricas/` (y `--pdf` compila). Además deja en `salida/fabricas/crudo/` el contenido completo de cada documento (texto, soluciones, alternativas), que es lo que leyó la migración. Sirven para crear contenido nuevo y para los niveles no migrados.
+
+## Ramas
+
+`main` (estable), `develop` (integración) y `feature/...` para cada cambio.

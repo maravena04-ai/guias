@@ -1,0 +1,31 @@
+{
+ "nota": "Listas cerradas que usan los datos y la app como filtros. Agregar un valor aquí es una decisión docente: validar.py rechaza cualquier valor que no esté en estas listas.",
+ "niveles": {"7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° medio", "3M": "3° medio", "4M": "4° medio"},
+ "ejes": {"NUM": "Números", "ALG": "Álgebra y funciones", "GEO": "Geometría", "EST": "Probabilidad y estadística"},
+ "fases": {"I": "Introduce", "P": "Profundiza", "C": "Consolida", "A": "Aplica"},
+ "dificultad": {"B": "Básico", "M": "Medio", "A": "Avanzado"},
+ "mezcla_dificultad": {"B": 0.35, "M": 0.45, "A": 0.20},
+ "actividades": {
+  "practica": "Práctica",
+  "representacion": "Representación",
+  "calculo_mental": "Cálculo mental",
+  "numero_que_falta": "Número que falta",
+  "detecta_el_error": "Detecta el error",
+  "problema_rutinario": "Problema rutinario",
+  "problema_no_rutinario": "Problema no rutinario",
+  "desafio": "Desafío"
+ },
+ "tipos_item": {"seleccion_multiple": "Selección múltiple", "verdadero_falso": "Verdadero o falso", "terminos_pareados": "Términos pareados"},
+ "latex": {
+  "nota": "Comandos permitidos en el texto de teoria.json, ejercicios.json e items.json. 'color' y 'propios' se definen igual en plantillas/modopaes.sty y en la web (KaTeX macros + CSS). Cualquier comando propio nuevo se agrega aquí antes de usarse. Las figuras van como [[fig:CÓDIGO]] y no cuentan.",
+  "color": ["ro", "az", "ci"],
+  "propios": ["desafio", "cuadrorespuesta"],
+  "texto": ["textbf", "textit", "emph", "underline", "textsuperscript", "mbox", "newline", "par", "item", "begin", "end", "checkmark", "dots", "ldots", "quad", "qquad"],
+  "entornos": ["itemize"],
+  "matematica": ["dfrac", "frac", "tfrac", "cdot", "cdots", "ldots", "dots", "left", "right", "square", "circ", "text", "mathrm", "mathbb", "pm", "mp", "times", "div",
+   "Rightarrow", "Leftarrow", "Leftrightarrow", "Longrightarrow", "Longleftrightarrow", "rightarrow", "to", "approx", "neq", "ne", "ge", "geq", "le", "leq",
+   "overline", "underline", "underbrace", "overbrace", "cancel", "boxed", "sqrt", "checkmark", "quad", "qquad", "infty", "in", "notin", "subset", "cup", "cap",
+   "mathbb", "ldots", "displaystyle", "big", "Big", "bigl", "bigr", "pi", "alpha", "beta", "cdotp", "colon", "lvert", "rvert", "vert", "mid", "equiv", "sim",
+   "hspace", "phantom", "underset", "overset", "bmod", "operatorname", "log", "sin", "cos", "tan", "min", "max", "angle", "triangle", "perp", "parallel", "prime"]
+ }
+}

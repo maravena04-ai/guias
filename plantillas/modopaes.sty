@@ -1,0 +1,115 @@
+% =====================================================================
+%  modopaes.sty  ·  Estilo compartido de @modopaesmate
+%  Usado por las plantillas banco.tex (banco de ejercicios) y ficha.tex
+%  (ficha teórico-práctica). Cargar con \usepackage{modopaes}.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modopaes}[2026/10/29 v0.1 Estilo @modopaesmate]
+
+% ---------- Base ----------
+\RequirePackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\RequirePackage[T1]{fontenc}}{}
+% Tipografía: Latin Modern (igual a los bancos de referencia).
+% Si lmodern no está instalado, se usa Computer Modern (mismo diseño).
+\IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
+\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}}{}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{icomma}          % 0,5 sin espacio después de la coma decimal
+\RequirePackage{multicol,enumitem,array}
+\RequirePackage{tikz}\usetikzlibrary{arrows.meta}
+\RequirePackage{graphicx,xcolor,cancel,fancybox}
+\RequirePackage{fancyhdr,needspace}
+
+\setlength{\parindent}{0pt}
+
+% ---------- Datos editables por el docente ----------
+% El portal reemplaza estos valores al generar cada documento.
+\newcommand{\marca}{@modopaesmate}
+\newcommand{\docente}{Nombre del docente}
+\newcommand{\ciudad}{Ciudad}
+\newcommand{\logo}{logo}            % archivo de imagen (png/jpg/pdf) sin extensión
+\newcommand{\fechaES}{\number\day\ de \ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi\ de \number\year}
+
+% ---------- Colores del formato ficha ----------
+\definecolor{mpazul}{rgb}{0,0,1}
+\definecolor{mprojo}{rgb}{1,0,0}
+\newcommand{\az}[1]{\textcolor{mpazul}{#1}}
+\newcommand{\ro}[1]{\textcolor{mprojo}{#1}}
+\newcommand{\ci}[1]{\textcolor{cyan}{#1}}
+
+% ---------- Recuadros de la ficha ----------
+% \definicion{contenido}  -> recuadro con sombra "Definición:"
+\newcommand{\recuadro}[2]{%
+  \begin{center}\shadowbox{\begin{minipage}{0.86\linewidth}\centering
+  \az{#1}\par\smallskip $\displaystyle\begin{gathered}#2\end{gathered}$\end{minipage}}\end{center}}
+\newcommand{\definicion}[1]{\recuadro{Definición:}{#1}}
+\newcommand{\recordemos}[1]{\recuadro{Recordemos que:}{#1}}
+\newcommand{\cuadrorespuesta}[1][3cm]{%
+  \begin{flushleft}\framebox{\parbox[t][#1][t]{0.95\linewidth}{\shadowbox{Respuesta}}}\end{flushleft}}
+
+% ---------- Fichas de colores (concreto-pictórico) ----------
+\newcommand{\fp}{\tikz[baseline=-0.6ex]{\draw[fill=gray!25] (0,0) circle (6pt); \node[font=\small\bfseries] at (0,0) {$+$};}}
+\newcommand{\fn}{\tikz[baseline=-0.6ex]{\draw[fill=black] (0,0) circle (6pt); \node[font=\small\bfseries,white] at (0,0) {$-$};}}
+
+% ---------- Recta numérica dividida en partes ----------
+% \rectafrac{desde}{hasta}{partes por unidad}{puntos: valor/etiqueta,...}{escala}
+\newcommand{\rectafrac}[5]{%
+  \begin{tikzpicture}[scale=#5]
+  \draw[<->] (#1-0.4,0)--(#2+0.4,0);
+  \pgfmathsetmacro{\paso}{1/#3}
+  \foreach \x in {#1,...,#2} \draw[thick] (\x,0.15)--(\x,-0.15) node[below,font=\small]{$\x$};
+  \pgfmathsetmacro{\ini}{#1+\paso}\pgfmathsetmacro{\sig}{#1+2*\paso}
+  \foreach \x in {\ini,\sig,...,#2} \draw (\x,0.08)--(\x,-0.08);
+  \foreach \p/\l in {#4} {\node[circle,fill,inner sep=1.7pt] at (\p,0) {}; \node[above=4pt] at (\p,0) {$\l$};}
+  \end{tikzpicture}}
+
+% ---------- Representaciones de fracciones ----------
+% \fcirc{partes}{pintadas}  círculo dividido   |  \fbarra{partes}{pintadas}  barra dividida
+\newcommand{\fcirc}[2]{\tikz[baseline=-0.6ex]{\foreach \i in {1,...,#1}{\pgfmathsetmacro\aa{90-360/#1*(\i-1)}\pgfmathsetmacro\bb{90-360/#1*\i}
+  \ifnum\i>#2\relax\draw (0,0)--(\aa:0.42) arc(\aa:\bb:0.42)--cycle;\else\filldraw[fill=mpazul!45] (0,0)--(\aa:0.42) arc(\aa:\bb:0.42)--cycle;\fi}}}
+\newcommand{\fbarra}[2]{\tikz[baseline=0.4ex]{\foreach \i in {1,...,#1}{\ifnum\i>#2\relax\draw (\i*0.42-0.42,0) rectangle +(0.42,0.36);\else\filldraw[fill=mprojo!40] (\i*0.42-0.42,0) rectangle +(0.42,0.36);\fi}}}
+
+% ---------- Ambientes de la ficha ----------
+\newcommand{\cabeceraficha}{%
+  \begin{flushleft}\textsf{\textbf{\LARGE \marca}}\\
+  \textsf{{\large \docente} {\hfill {\small \textbf{\ciudad}, \fechaES}}
+  \hrule height 0.1pt width \linewidth\vskip1pt \hrule height 2pt width 0.43\linewidth \vskip1.5pt Profesor}
+  \end{flushleft}}
+\newcommand{\tituloficha}[2]{\begin{center}\textsf{\textbf{\Large Ficha de trabajo N$^\circ$#1: #2}}\\\vspace{1ex}\end{center}}
+\newcommand{\datosestudiante}[1]{%
+  \begin{flushleft}\framebox{\parbox[c][0.5cm][c]{0.98\linewidth}{\textbf{Nombre:}\hspace{0.38\linewidth}\textbf{Rut:}\hspace{0.18\linewidth}\textbf{Curso:} #1}}\end{flushleft}}
+\newcommand{\estiloficha}{%
+  \pagestyle{fancy}\fancyhf{}\rfoot{\thepage}
+  \lhead{\IfFileExists{\logo}{\includegraphics[height=1.1cm]{\logo}}{\IfFileExists{\logo.png}{\includegraphics[height=1.1cm]{\logo}}{\fbox{\small\textsf{LOGO}}}}}
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Ambientes del banco de ejercicios ----------
+\newcommand{\estilobanco}[2]{% {nivel}{tema corto}
+  \pagestyle{fancy}\fancyhf{}
+  \lhead{\small Matemática #1}\rhead{\small #2}\cfoot{\small\thepage}\lfoot{\scriptsize\textcolor{gray}{\marca}}}
+\newcommand{\titulobanco}[3]{% {tema}{subtítulo}{línea de datos}
+  \begin{center}{\LARGE\bfseries Banco de ejercicios: #1}\\[4pt]{\large #2}\\[2pt]{\small #3}\end{center}
+  \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
+% \tituloguia: igual a \titulobanco pero con el título libre (guías armadas a pedido con armar_guia.py)
+\newcommand{\tituloguia}[3]{%
+  \begin{center}{\LARGE\bfseries #1}\\[4pt]{\large #2}\\[2pt]{\small #3}\end{center}
+  \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
+\newcommand{\seccion}[2]{\needspace{8\baselineskip}\section*{#1}\if\relax\detokenize{#2}\relax\else\textit{#2}\par\smallskip\fi}
+% \oa{número}{texto oficial del OA}{nivel}
+\newcommand{\oa}[3]{%
+  \begin{center}\fcolorbox{mpazul}{mpazul!5}{\begin{minipage}{0.95\linewidth}
+  \textsf{\textbf{Objetivo de Aprendizaje (OA #1, #3)}}\par\smallskip #2\end{minipage}}\end{center}}
+% Recuadros destacados
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{cajaimp}{colback=red!4,colframe=red!65!black,fonttitle=\bfseries\small,title={\textsf{¡Importante!}},boxrule=0.6pt,arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{cajaobs}{colback=blue!4,colframe=blue!55!black,fonttitle=\bfseries\small,title={\textsf{Observación}},boxrule=0.6pt,arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\importante}[1]{\begin{cajaimp}#1\end{cajaimp}}
+\newcommand{\observacion}[1]{\begin{cajaobs}#1\end{cajaobs}}
+% Objetivo específico de la guía (uno solo)
+\newcommand{\oaguia}[1]{\textbf{Objetivo de la guía:} #1\par\smallskip}
+% Dificultad de cada ejercicio (B básico, M medio, A avanzado).
+% No se imprime: la plataforma la lee desde el código.
+\newcommand{\dif}[1]{\ignorespaces}
+\newcommand{\desafio}{\textbf{(Desafío)}\ }
+
+\endinput

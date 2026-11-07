@@ -1,0 +1,773 @@
+{
+ "contenido": "7B-NUM-DIV",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Divisibilidad, MCD y m.c.m.",
+  "oa": {
+   "numero": "1",
+   "texto": "Demostrar que comprenden los factores y múltiplos:\\begin{itemize}\\item determinando los múltiplos y los factores de números naturales;\\item identificando números primos y compuestos;\\item resolviendo problemas que involucran múltiplos.\\end{itemize}",
+   "nivel_texto": "$6^\\circ$ básico · nivelación para $7^\\circ$"
+  },
+  "objetivo": "Calcular el MCD y el m.c.m. de números naturales mediante tabla y descomposición en primos, y usarlos para resolver problemas.",
+  "indicadores": [
+   "Determinan múltiplos y divisores de números naturales.",
+   "Aplican los criterios de divisibilidad por 2, 3, 4, 5, 6, 8, 9 y 10.",
+   "Clasifican números en primos y compuestos, y los descomponen en factores primos.",
+   "Calculan el MCD y el m.c.m. mediante tabla.",
+   "Calculan el MCD y el m.c.m. por descomposición en factores primos y reconocen números primos entre sí.",
+   "Deciden si un problema requiere MCD o m.c.m. y lo resuelven."
+  ],
+  "definicion": "Un número $a$ es \\textbf{divisible} por $b$ si al dividir $a$ por $b$ el resto es cero. Entonces $b$ es \\textbf{divisor} de $a$ y $a$ es \\textbf{múltiplo} de $b$.",
+  "ejemplo": "$24$ es divisible por $6$ porque $24:6=4$ con resto $0$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-NUM-DIV-01",
+   "titulo": "Múltiplos y divisores",
+   "explicacion": "Los \\textbf{múltiplos} de un número se obtienen multiplicándolo por $1,2,3,\\dots$ (son infinitos). Los \\textbf{divisores} son los números que lo dividen exactamente (son finitos).",
+   "definicion": "a=b\\cdot k\\quad\\Longrightarrow\\quad a\\text{ es múltiplo de }b\\ \\ \\text{y}\\ \\ b\\text{ es divisor de }a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Múltiplos de $7$: \\ $7,\\ 14,\\ 21,\\ 28,\\ 35,\\ \\dots$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Divisores de $18$: buscamos pares que multiplicados den $18$: $1\\cdot18$, $2\\cdot9$, $3\\cdot6$. \\ Divisores: \\ro{$1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir lo que se pide.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Seis primeros múltiplos de $9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Seis primeros múltiplos de $12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Seis primeros múltiplos de $15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores de $24$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores de $36$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores de $45$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores de $60$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores de $100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿De cuántas maneras se reparten $36$ dulces en bolsas iguales?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es $0$ múltiplo de $7$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-02",
+   "titulo": "Números pares e impares",
+   "explicacion": "Un número es \\textbf{par} si es múltiplo de $2$ ($2k$) e \\textbf{impar} si no lo es ($2k+1$). La paridad de una suma o de un producto se puede predecir sin calcular.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$347+589$: impar $+$ impar, el resultado es \\ro{par} ($936$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$13\\cdot15\\cdot17$: todos impares, el producto es \\ro{impar}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "La suma de tres números consecutivos $n+(n+1)+(n+2)=3n+3$ es siempre \\ro{múltiplo de $3$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-DIV-F001]]",
+   "ejercicios": {
+    "instruccion": "Indicar si el resultado es par o impar, sin calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$245+378$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$129+457$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$36\\cdot71$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$43\\cdot87$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1+2+3+\\dots+10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$99\\cdot99+1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿La suma de dos impares puede ser impar?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Si $n$ es impar, ¿$n^2+n$ es par o impar?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-DIV-F001"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-DIV-03",
+   "titulo": "Criterios de divisibilidad",
+   "explicacion": "Permiten saber si un número es divisible por otro sin hacer la división.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$360$: termina en $0$ (divisible por $2$, $5$ y $10$) y $3+6+0=9$ (divisible por $3$ y $9$).",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-DIV-F002]]",
+   "ejercicios": {
+    "instruccion": "Indicar si cada número es divisible por $2$, $3$, $5$, $9$ y $10$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$1.245$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2.718$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4.050$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$936$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7.290$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5.555$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué dígitos pueden ir en $4\\square5$ para que sea divisible por $3$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Dígito $b$ para que $5b38$ sea divisible por $9$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-DIV-F002"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-DIV-04",
+   "titulo": "Criterios de divisibilidad por 4, 6 y 8",
+   "explicacion": "Estos criterios completan la tabla anterior y se usan mucho para simplificar y para descomponer en factores.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Ser divisible por $2$ y por $4$ \\textbf{no} asegura ser divisible por $8$: $12$ es divisible por $2$ y por $4$, pero no por $8$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$5{.}316$: $16$ es múltiplo de $4$, luego \\ro{es divisible por $4$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2{.}754$: es par y $2+7+5+4=18$ es múltiplo de $3$, luego \\ro{es divisible por $6$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$13{.}120$: $120=8\\cdot15$, luego \\ro{es divisible por $8$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-DIV-F003]]",
+   "ejercicios": {
+    "instruccion": "Indicar si cada número es divisible por $4$, por $6$ y por $8$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$1{.}324$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{.}418$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9{.}816$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3{.}330$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4{.}444$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Menor cifra para que $57\\square$ sea divisible por $4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Todo número divisible por $8$ es divisible por $4$? ¿Y al revés?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-DIV-F003"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-DIV-05",
+   "titulo": "Números primos y descomposición en factores primos",
+   "explicacion": "Un número \\textbf{primo} tiene exactamente dos divisores: $1$ y él mismo. Un número \\textbf{compuesto} tiene más de dos. El $1$ no es primo ni compuesto. Todo número compuesto se puede escribir como producto de primos usando un \\textbf{árbol de factores}.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El $1$ \\textbf{no es primo}: tiene un solo divisor. El $2$ es el único primo par."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$13$ es primo (divisores $1$ y $13$); $21$ es compuesto ($21=3\\cdot7$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$84=2\\cdot42=2\\cdot2\\cdot21=\\ro{2^2\\cdot3\\cdot7}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-DIV-F004]]",
+   "ejercicios": {
+    "instruccion": "Descomponer en factores primos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$48$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$90$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$150$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$360$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$196$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1.001$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Clasifica: $29,\\ 51,\\ 57,\\ 61,\\ 91$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Primos menores que $50$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es $1$ primo? Justifica.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-DIV-F004"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-DIV-06",
+   "titulo": "La criba de Eratóstenes",
+   "explicacion": "Es un método para encontrar todos los primos hasta un número: se tacha el $1$; se encierra el $2$ y se tachan sus múltiplos; se encierra el siguiente número no tachado ($3$) y se tachan sus múltiplos, y así sucesivamente. Los números encerrados son los primos.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Primos menores que $30$: \\ \\ro{$2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19,\\ 23,\\ 29$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Para encontrar los primos hasta $100$ basta tachar los múltiplos de $2$, $3$, $5$ y $7$, porque $11\\cdot11=121>100$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responder usando la criba.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Primos entre $30$ y $60$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Primos entre $60$ y $100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuántos primos hay menores que $100$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es primo $91$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es primo $97$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Dos primos que sumen $40$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Primos gemelos (diferencia $2$) menores que $50$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Por qué el $2$ es el único primo par?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-07",
+   "titulo": "Divisores comunes y múltiplos comunes",
+   "explicacion": "Los \\textbf{divisores comunes} de dos números son los que dividen a ambos; el mayor de ellos es el MCD. Los \\textbf{múltiplos comunes} son los que son múltiplos de ambos; el menor (distinto de $0$) es el m.c.m.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Divisores de $12$: $1,2,3,4,6,12$. \\ Divisores de $18$: $1,2,3,6,9,18$. \\ Comunes: $1,2,3,6$. \\ \\ro{$\\mathrm{MCD}=6$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Múltiplos de $4$: $4,8,12,16,20,24,\\dots$ \\ Múltiplos de $6$: $6,12,18,24,\\dots$\\newline Comunes: $12,24,\\dots$ \\ \\ro{$\\mathrm{m.c.m.}=12$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Listar los divisores comunes y los primeros múltiplos comunes; indicar el MCD y el m.c.m.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$8$ y $20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9$ y $15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10$ y $25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$16$ y $24$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6$ y $7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5$ y $15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$18$ y $27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4$, $6$ y $10$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-08",
+   "titulo": "MCD y m.c.m. mediante tabla",
+   "explicacion": "Se dividen los números por primos hasta llegar a $1$. El \\textbf{m.c.m.} (mínimo común múltiplo) es el producto de todos los primos usados. El \\textbf{MCD} (máximo común divisor) es el producto de los primos que dividieron a \\textbf{todos} los números a la vez (los encerramos).",
+   "definicion": "\\mathrm{MCD}(a,b)\\cdot\\mathrm{m.c.m.}(a,b)=a\\cdot b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "El \\textbf{MCD} sirve para \\textbf{repartir} en partes iguales lo más grandes posible; el \\textbf{m.c.m.} para encontrar cuándo \\textbf{coinciden} eventos que se repiten."
+   ],
+   "ejemplos": [],
+   "ilustracion": "[[fig:7B-NUM-DIV-F005]]",
+   "ejercicios": {
+    "instruccion": "Calcular el MCD y el m.c.m. usando una tabla.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$8$ y $12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$15$ y $20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$24$ y $36$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$30$ y $45$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$14$ y $21$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$36$ y $48$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6$, $8$ y $12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12$, $18$ y $30$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10$, $15$ y $25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9$ y $16$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-DIV-F005"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-DIV-09",
+   "titulo": "MCD y m.c.m. con descomposición en factores primos",
+   "explicacion": "Se descompone cada número en factores primos. El \\textbf{MCD} es el producto de los factores primos \\textbf{comunes}, con el \\textbf{menor} exponente. El \\textbf{m.c.m.} es el producto de \\textbf{todos} los factores primos, con el \\textbf{mayor} exponente.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "MCD: primos \\textbf{comunes} con el \\textbf{menor} exponente. m.c.m.: \\textbf{todos} los primos con el \\textbf{mayor} exponente. No se deben intercambiar."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$72=2^3\\cdot3^2$ \\ y \\ $60=2^2\\cdot3\\cdot5$. \\ $\\mathrm{MCD}=2^2\\cdot3=\\ro{12}$; \\ $\\mathrm{m.c.m.}=2^3\\cdot3^2\\cdot5=\\ro{360}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Comprobación: $12\\cdot360=4{.}320=72\\cdot60$ \\checkmark",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el MCD y el m.c.m. por descomposición en primos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$24$ y $90$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$48$ y $180$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$50$ y $75$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$84$ y $126$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3\\cdot5$ y $2\\cdot3\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^2\\cdot3^3$ y $2^4\\cdot3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12$, $40$ y $90$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$100$ y $150$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-10",
+   "titulo": "Números primos entre sí",
+   "explicacion": "Dos números son \\textbf{primos entre sí} (o coprimos) si su único divisor común es el $1$, es decir, si su MCD es $1$. No es necesario que sean primos. En ese caso su m.c.m. es su producto.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Dos números pueden ser primos entre sí sin ser primos: $8$ y $9$ son compuestos y su MCD es $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$8$ y $15$ son primos entre sí ($8=2^3$, $15=3\\cdot5$): \\ $\\mathrm{m.c.m.}=8\\cdot15=\\ro{120}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$14$ y $21$ \\textbf{no} lo son: ambos son divisibles por $7$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indicar si son primos entre sí y calcular su m.c.m.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$9$ y $16$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12$ y $35$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$15$ y $25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7$ y $49$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$11$ y $13$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$20$ y $21$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Dos números consecutivos son siempre primos entre sí?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Dos números pares pueden ser primos entre sí?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-11",
+   "titulo": "¿MCD o m.c.m.?",
+   "explicacion": "Antes de calcular hay que decidir qué se busca. Si se trata de \\textbf{repartir o dividir} en partes iguales lo más grandes posible, se usa el \\textbf{MCD}. Si se busca cuándo \\textbf{vuelven a coincidir} sucesos que se repiten, o la menor cantidad que se puede agrupar de varias formas, se usa el \\textbf{m.c.m.}",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "``Bolsas iguales con $24$ manzanas y $36$ peras, la mayor cantidad posible'': se reparte, \\ro{MCD}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "``Dos alarmas suenan cada $15$ y cada $20$ minutos; ¿cuándo coinciden?'': se repite, \\ro{m.c.m.}",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indicar si se usa MCD o m.c.m. y resolver.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Trozos iguales y lo más largos posible de cuerdas de $20$ m y $30$ m.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Dos luces parpadean cada $6$ s y cada $9$ s. ¿Cada cuánto parpadean juntas?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Menor cantidad de alumnos que se pueden ordenar en filas de $4$, de $5$ o de $6$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Grupos iguales, los más numerosos posibles, con $18$ niñas y $24$ niños.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un cometa pasa cada $12$ años y otro cada $30$. ¿Cada cuánto coinciden?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Lado mayor de baldosas cuadradas para un piso de $240$ cm por $180$ cm.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-DIV-12",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Dos buses salen juntos del terminal a las 8:00. Uno sale cada $12$ minutos y el otro cada $18$. ¿A qué hora vuelven a salir juntos?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la próxima hora en que coinciden.",
+      "Datos: salen cada $12$ y cada $18$ minutos.",
+      "Coinciden en un múltiplo común; el primero es el m.c.m.: $\\mathrm{m.c.m.}(12,18)=36$ minutos.",
+      "$36$ es múltiplo de $12$ ($3$ viajes) y de $18$ ($2$ viajes) \\checkmark. Salen juntos a las \\ro{8:36}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Se tienen cintas de $24$ cm y $36$ cm. Se cortan en trozos iguales, lo más largos posible, sin que sobre. ¿Cuánto mide cada trozo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un faro enciende una luz roja cada $8$ s y una verde cada $10$ s. Si se encienden juntas, ¿cuándo vuelven a coincidir?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Se arman paquetes iguales con $48$ lápices y $60$ gomas, la mayor cantidad posible y sin que sobre. ¿Cuántos paquetes y qué lleva cada uno?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un patio de $30$ m por $42$ m se cubre con baldosas cuadradas iguales lo más grandes posible. ¿Cuánto mide su lado?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

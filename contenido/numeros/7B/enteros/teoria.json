@@ -1,0 +1,914 @@
+{
+ "contenido": "7B-NUM-ENT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Números Enteros ($\\mathbb{Z}$)",
+  "oa": {
+   "numero": "1",
+   "texto": "Mostrar que comprenden la adición y la sustracción de números enteros:\\begin{itemize}\\item representando los números enteros en la recta numérica;\\item representándolas de manera concreta, pictórica y simbólica;\\item dándole significado a los símbolos $+$ y $-$ según el contexto (por ejemplo: un movimiento en una dirección seguido de un movimiento equivalente en la posición opuesta no representa ningún cambio de posición);\\item resolviendo problemas en contextos cotidianos.\\end{itemize}"
+  },
+  "objetivo": "Resolver adiciones y sustracciones de números enteros representándolas en la recta numérica y con fichas, y dando significado a los signos según el contexto.",
+  "indicadores": [
+   "Ubican y ordenan números enteros en la recta numérica.",
+   "Determinan el opuesto y el valor absoluto de un número entero.",
+   "Resuelven adiciones y sustracciones de enteros de forma concreta, pictórica y simbólica.",
+   "Resuelven operaciones combinadas con paréntesis.",
+   "Calculan distancias y variaciones entre números enteros.",
+   "Interpretan los signos $+$ y $-$ según el contexto y resuelven problemas cotidianos."
+  ],
+  "definicion": "El conjunto de los \\textbf{números enteros $(\\mathbb{Z})$} está formado por los números naturales, sus opuestos y el cero.\\[\\mathbb{Z}=\\{\\dots,-3,-2,-1,0,1,2,3,\\dots\\}\\]",
+  "ejemplo": "$-12$ (temperatura bajo cero) \\ ; \\ $0$ \\ ; \\ $+5{.}000$ (ganancia) \\ ; \\ $-3$ (tercer subterráneo)",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-NUM-ENT-01",
+   "titulo": "Los números enteros en contexto",
+   "explicacion": "Los signos $+$ y $-$ indican \\textbf{sentidos opuestos} respecto de un punto de referencia, que se representa con el $0$: sobre o bajo cero, sobre o bajo el nivel del mar, ganancia o pérdida, subir o bajar, después o antes de Cristo.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "El $0$ no siempre significa ``nada'': es el \\textbf{punto de referencia}. $0\\,^\\circ$C es una temperatura y el nivel del mar es una altura."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un buzo a $15$ m de profundidad: \\ \\ro{$-15$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un depósito de $\\$\\,8{.}000$ es $+8{.}000$; un cargo de $\\$\\,2{.}500$ es \\ro{$-2{.}500$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Subir $4$ pisos y luego bajar $4$ pisos: $(+4)+(-4)=\\ro{0}$, no hay cambio de posición.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-ENT-F001]]",
+   "ejercicios": {
+    "instruccion": "Representar cada situación con un número entero.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$8\\,^\\circ$C bajo cero",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una ganancia de $\\$\\,12{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "El año $300$ a.\\,C.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una cima a $2{.}500$ m de altura",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un submarino a $90$ m de profundidad",
+      "solucion": null
+     },
+     {
+      "enunciado": "Retroceder $6$ casillas",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una deuda de $\\$\\,4{.}500$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ni subir ni bajar",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-ENT-F001"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-ENT-02",
+   "titulo": "Números enteros en la recta numérica",
+   "explicacion": "Los enteros negativos se ubican a la izquierda del cero y los positivos a la derecha. Un número es \\textbf{mayor} que otro si está más a la derecha.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Orden:",
+    "contenido": "a<b\\quad\\Longleftrightarrow\\quad a\\text{ está a la izquierda de }b"
+   },
+   "importante": [
+    "$-10<-3$ aunque $10>3$: en los negativos, mientras más lejos del cero, \\textbf{menor} es el número."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$-4<2$, porque $-4$ está a la izquierda de $2$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-7<-3$: \\ entre dos negativos es mayor el que está \\textbf{más cerca del cero}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Ordenar de menor a mayor $3,\\ -8,\\ 0,\\ -1$: \\ \\ro{$-8<-1<0<3$}",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-ENT-F002]]",
+   "ejercicios": {
+    "instruccion": "Completar con $<$, $>$ o $=$. En los dos últimos, ordenar.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-4\\ \\square\\ 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-7\\ \\square\\ -3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0\\ \\square\\ -5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-10\\ \\square\\ -12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-999\\ \\square\\ -1000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$|-3|\\ \\square\\ |-5|$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-|9|\\ \\square\\ -|8|$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-(-5)\\ \\square\\ |-5|$",
+      "solucion": null
+     },
+     {
+      "enunciado": "De menor a mayor: $5,\\ -2,\\ -9,\\ 0,\\ 7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "De mayor a menor: $-15,\\ 7,\\ -2,\\ 0,\\ -20$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-ENT-F002"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-ENT-03",
+   "titulo": "Opuesto y valor absoluto",
+   "explicacion": "El \\textbf{opuesto} de un número está a la misma distancia del cero, pero al otro lado. El \\textbf{valor absoluto} es la distancia de un número al cero, por eso nunca es negativo.",
+   "definicion": "\\text{opuesto de }a=-a\\qquad\\qquad |a|=\\text{distancia de }a\\text{ al }0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El opuesto de $8$ es $-8$; el opuesto de $-13$ es $\\ro{13}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$|-9|=\\ro{9}$ \\quad $|14|=\\ro{14}$ \\quad $|0|=\\ro{0}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir el opuesto y el valor absoluto de cada número.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$37$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-(-4)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-12+5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$|-10|$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-04",
+   "titulo": "Distancia entre dos enteros",
+   "explicacion": "La \\textbf{distancia} entre dos enteros es la cantidad de unidades que los separan en la recta numérica. Se calcula restando el menor al mayor (o con el valor absoluto de la diferencia), y nunca es negativa.",
+   "definicion": "d(a,b)=|a-b|",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "La distancia \\textbf{nunca es negativa}: entre $-4$ y $3$ hay $7$ unidades, no $-7$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Entre $-4$ y $3$: \\ $3-(-4)=3+4=\\ro{7}$ unidades.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Entre $-9$ y $-2$: \\ $-2-(-9)=-2+9=\\ro{7}$ unidades.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Los enteros que están a $5$ unidades de $-1$ son $-1+5=\\ro{4}$ y $-1-5=\\ro{-6}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular la distancia entre los números o encontrar los números pedidos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-6$ y $2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-10$ y $-3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0$ y $-15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7$ y $-7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-25$ y $-40$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12$ y $30$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Enteros a distancia $4$ de $-2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Enteros a distancia $10$ de $3$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-05",
+   "titulo": "Adición de números enteros",
+   "explicacion": "Podemos sumar con \\textbf{fichas}: [[fig:7B-NUM-ENT-F003]]\\ vale $+1$ y [[fig:7B-NUM-ENT-F004]]\\ vale $-1$. Un par [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F004]]\\ es un \\textbf{par nulo} y vale $0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Regla de la adición:",
+    "contenido": "\\text{Igual signo: se suman los valores absolutos y se conserva el signo.}\\\\\\text{Distinto signo: se restan los valores absolutos y se conserva}\\\\\\text{el signo del número de mayor valor absoluto.}"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-3)+5$: \\ [[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]]\\ [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]]. Se forman $3$ pares nulos y quedan [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]]: \\ \\ro{$2$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-7)+(-5)$: igual signo, $7+5=12$, signo negativo: \\ \\ro{$-12$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$15+(-22)$: distinto signo, $22-15=7$, gana el negativo: \\ \\ro{$-7$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-12\\right)+\\left(-9\\right)=$",
+      "solucion": "$-21$"
+     },
+     {
+      "enunciado": "$8+\\left(-3\\right)=$",
+      "solucion": "$5$"
+     },
+     {
+      "enunciado": "$\\left(-14\\right)+6=$",
+      "solucion": "$-8$"
+     },
+     {
+      "enunciado": "$\\left(-9\\right)+9=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$27+\\left(-30\\right)=$",
+      "solucion": "$-3$"
+     },
+     {
+      "enunciado": "$\\left(-6\\right)+\\left(-4\\right)+10=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$\\left(-11\\right)+7+\\left(-3\\right)=$",
+      "solucion": "$-7$"
+     },
+     {
+      "enunciado": "$\\left(-100\\right)+45=$",
+      "solucion": "$-55$"
+     },
+     {
+      "enunciado": "$\\left(-15\\right)+20+\\left(-5\\right)+\\left(-7\\right)=$",
+      "solucion": "$-7$"
+     },
+     {
+      "enunciado": "$(-6)+\\square=-10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$13+\\square=-4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "[[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]]\\ [[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]]\\ representa:",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-ENT-F003",
+    "7B-NUM-ENT-F004"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-ENT-06",
+   "titulo": "Adición en la recta numérica",
+   "explicacion": "Para sumar en la recta se parte del \\textbf{primer sumando}. Si el segundo sumando es positivo se avanza hacia la derecha; si es negativo, hacia la izquierda.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3+(-7)$: desde $3$ se avanzan $7$ unidades a la izquierda: \\ \\ro{$-4$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-1)+(-4)$: desde $-1$ se avanzan $4$ unidades a la izquierda: \\ \\ro{$-5$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-6)+6$: desde $-6$ se avanzan $6$ unidades a la derecha y se llega al \\ro{$0$} (son opuestos).",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-ENT-F005]]",
+   "ejercicios": {
+    "instruccion": "Representar en la recta numérica y calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-3\\right)+6=$",
+      "solucion": "$3$"
+     },
+     {
+      "enunciado": "$4+\\left(-9\\right)=$",
+      "solucion": "$-5$"
+     },
+     {
+      "enunciado": "$\\left(-2\\right)+\\left(-5\\right)=$",
+      "solucion": "$-7$"
+     },
+     {
+      "enunciado": "$\\left(-6\\right)+6=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$5+\\left(-5\\right)+\\left(-3\\right)=$",
+      "solucion": "$-3$"
+     },
+     {
+      "enunciado": "$\\left(-4\\right)+7+\\left(-2\\right)=$",
+      "solucion": "$1$"
+     },
+     {
+      "enunciado": "$0+\\left(-8\\right)=$",
+      "solucion": "$-8$"
+     },
+     {
+      "enunciado": "$\\left(-7\\right)+10=$",
+      "solucion": "$3$"
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-ENT-F005"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-ENT-07",
+   "titulo": "Propiedades de la adición",
+   "explicacion": "Las propiedades permiten \\textbf{reordenar y agrupar} los sumandos para calcular de forma más simple.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Propiedades:",
+    "contenido": "\\text{Conmutativa: }a+b=b+a\\qquad\\text{Asociativa: }(a+b)+c=a+(b+c)\\\\\\text{Elemento neutro: }a+0=a\\qquad\\text{Inverso aditivo: }a+(-a)=0"
+   },
+   "importante": [],
+   "observacion": [
+    "La sustracción \\textbf{no} es conmutativa: $5-8=-3$, pero $8-5=3$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$(-8)+15+8=\\az{[(-8)+8]}+15=\\az{0}+15=\\ro{15}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-13)+27+(-7)+3=\\az{[(-13)+(-7)]}+\\az{[27+3]}=(-20)+30=\\ro{10}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular agrupando convenientemente o completar.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-25\\right)+17+\\left(-75\\right)=$",
+      "solucion": "$-83$"
+     },
+     {
+      "enunciado": "$\\left(-9\\right)+14+9+\\left(-14\\right)=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$38+\\left(-19\\right)+\\left(-38\\right)=$",
+      "solucion": "$-19$"
+     },
+     {
+      "enunciado": "$\\left(-12\\right)+\\left(-8\\right)+\\left(-30\\right)+50=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$(-7)+\\square=0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square+(-15)=-15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué propiedad muestra $(-3)+5=5+(-3)$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué propiedad muestra $[(-2)+6]+(-4)=(-2)+[6+(-4)]$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-08",
+   "titulo": "Sustracción de números enteros",
+   "explicacion": "Restar un número es lo mismo que \\textbf{sumar su opuesto}. Así, toda sustracción se transforma en una adición.",
+   "definicion": "a-b=a+(-b)\\qquad\\qquad a-(-b)=a+b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Restar un negativo es \\textbf{sumar}: $9-(-5)=9+5$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$5-8=5+(-8)=\\ro{-3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-7)-(-3)=(-7)+3=\\ro{-4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$9-(-5)=9+5=\\ro{14}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Transformar en adición y calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-4\\right)-6=$",
+      "solucion": "$-10$"
+     },
+     {
+      "enunciado": "$\\left(-12\\right)-\\left(-12\\right)=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$0-\\left(-15\\right)=$",
+      "solucion": "$15$"
+     },
+     {
+      "enunciado": "$\\left(-20\\right)-15=$",
+      "solucion": "$-35$"
+     },
+     {
+      "enunciado": "$\\left(-3\\right)-\\left(-10\\right)=$",
+      "solucion": "$7$"
+     },
+     {
+      "enunciado": "$\\left(-25\\right)-\\left(-8\\right)=$",
+      "solucion": "$-17$"
+     },
+     {
+      "enunciado": "$6-11-\\left(-4\\right)=$",
+      "solucion": "$-1$"
+     },
+     {
+      "enunciado": "$14-\\left(-14\\right)=$",
+      "solucion": "$28$"
+     },
+     {
+      "enunciado": "Resta $-8$ de $-3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué número restado a $4$ da $-6$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-09",
+   "titulo": "La sustracción como variación o diferencia",
+   "explicacion": "Para saber cuánto cambió una cantidad se calcula \\textbf{valor final menos valor inicial}. Si la variación es positiva hubo un aumento; si es negativa, una disminución.",
+   "definicion": "\\text{variación}=\\text{valor final}-\\text{valor inicial}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Siempre \\textbf{final menos inicial}. Si se resta al revés, la variación queda con el signo cambiado."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "De $-5\\,^\\circ$C a $7\\,^\\circ$C: \\ $7-(-5)=12$. La temperatura \\ro{subió $12\\,^\\circ$C}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "De $4\\,^\\circ$C a $-9\\,^\\circ$C: \\ $-9-4=-13$. La temperatura \\ro{bajó $13\\,^\\circ$C}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Del piso $-2$ al piso $6$: \\ $6-(-2)=8$. Subió \\ro{$8$ pisos}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular la variación e indicar si es aumento o disminución.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "De $-3\\,^\\circ$C a $5\\,^\\circ$C",
+      "solucion": null
+     },
+     {
+      "enunciado": "De $10\\,^\\circ$C a $-2\\,^\\circ$C",
+      "solucion": null
+     },
+     {
+      "enunciado": "De $-15\\,^\\circ$C a $-4\\,^\\circ$C",
+      "solucion": null
+     },
+     {
+      "enunciado": "De $-1\\,^\\circ$C a $-11\\,^\\circ$C",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un saldo pasa de $-\\$\\,3{.}000$ a $\\$\\,8{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Del piso $7$ al piso $-3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "De $120$ m de altura a $30$ m de profundidad",
+      "solucion": null
+     },
+     {
+      "enunciado": "De $-40$ puntos a $-65$ puntos",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-10",
+   "titulo": "Adición y sustracción de varios términos",
+   "explicacion": "Se transforman las sustracciones en adiciones, se \\textbf{agrupan} los números positivos y los negativos, y al final se suman ambos grupos.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$8-12+5-(-3)-9=8+(-12)+5+3+(-9)=\\az{(8+5+3)}+\\az{[(-12)+(-9)]}=16+(-21)=\\ro{-5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-7+4-10+13=\\az{(4+13)}+\\az{[(-7)+(-10)]}=17+(-17)=\\ro{0}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular agrupando positivos y negativos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$5-9+3-7+2=$",
+      "solucion": "$-6$"
+     },
+     {
+      "enunciado": "$\\left(-6\\right)+10-\\left(-3\\right)-12+1=$",
+      "solucion": "$-4$"
+     },
+     {
+      "enunciado": "$-15+8-4-\\left(-11\\right)=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$20-35+15-\\left(-5\\right)-5=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$-1+2-3+4-5+6=$",
+      "solucion": "$3$"
+     },
+     {
+      "enunciado": "$\\left(-50\\right)-\\left(-20\\right)+\\left(-30\\right)-40=$",
+      "solucion": "$-100$"
+     },
+     {
+      "enunciado": "$-8-8-\\left(-8\\right)+8=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$100-250+75-\\left(-25\\right)=$",
+      "solucion": "$-50$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-11",
+   "titulo": "Operaciones combinadas con paréntesis",
+   "explicacion": "Primero se resuelve lo que está dentro de los paréntesis (o corchetes) y luego las adiciones y sustracciones de izquierda a derecha. Un signo $-$ delante de un paréntesis cambia el signo de su resultado.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Un signo $-$ antes de un paréntesis equivale a multiplicar por $-1$: $-(6-11)=-(-5)=5$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$10-\\az{(4-9)}=10-\\az{(-5)}=10+5=\\ro{15}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$15-\\az{[8-(-3)]}=15-\\az{[8+3]}=15-11=\\ro{4}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver paso a paso.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-3\\right)+5-\\left(-2\\right)-8=$",
+      "solucion": "$-4$"
+     },
+     {
+      "enunciado": "$-\\left(6-11\\right)+\\left(-3\\right)=$",
+      "solucion": "$2$"
+     },
+     {
+      "enunciado": "$\\left(-20\\right)+\\left[5-\\left(-10\\right)\\right]=$",
+      "solucion": "$-5$"
+     },
+     {
+      "enunciado": "$\\left(12-20\\right)-\\left(-5+3\\right)=$",
+      "solucion": "$-6$"
+     },
+     {
+      "enunciado": "$7-\\left[\\left(-2\\right)+\\left(3-8\\right)\\right]=$",
+      "solucion": "$14$"
+     },
+     {
+      "enunciado": "$100-\\left(-50\\right)-200=$",
+      "solucion": "$-50$"
+     },
+     {
+      "enunciado": "$\\left(-18\\right)+\\left[-\\left(2-9\\right)-\\left(-4\\right)\\right]=$",
+      "solucion": "$-7$"
+     },
+     {
+      "enunciado": "$\\left[\\left(-5\\right)+\\left(-5\\right)\\right]-\\left[\\left(-5\\right)-\\left(-6\\right)\\right]=$",
+      "solucion": "$-11$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)-\\left(-2\\right)-\\left(-3\\right)-\\left(-4\\right)=$",
+      "solucion": "$8$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-12",
+   "titulo": "Término desconocido en adiciones y sustracciones",
+   "explicacion": "Para encontrar un \\textbf{sumando} desconocido se resta al resultado el sumando conocido. Para un \\textbf{minuendo} desconocido se suma el sustraendo al resultado.",
+   "definicion": "\\square+a=b\\ \\Rightarrow\\ \\square=b-a\\qquad\\qquad\\square-a=b\\ \\Rightarrow\\ \\square=b+a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\square+(-8)=-3$: \\ $\\square=-3-(-8)=-3+8=\\ro{5}$. \\ Comprobación: $5+(-8)=-3$ \\checkmark",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\square-6=-10$: \\ $\\square=-10+6=\\ro{-4}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-4-\\square=7$: \\ se resta $\\square=-4-7=\\ro{-11}$. \\ Comprobación: $-4-(-11)=-4+11=7$ \\checkmark",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Encontrar el número que falta y comprobar.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\square+5=-2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square+(-9)=4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-12)+\\square=-20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square-7=-15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square-(-3)=1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10-\\square=-6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-8-\\square=-8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square+(-25)=-25+10$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-ENT-13",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un buzo está a $18$ m bajo el nivel del mar. Sube $7$ m y luego baja $12$ m. ¿A qué profundidad queda?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la posición final del buzo.",
+      "Datos: parte en $-18$ m; sube $7$ m ($+7$); baja $12$ m ($-12$).",
+      "$-18+7-12=-11-12=-23$.",
+      "Bajó en total $12-7=5$ m más que su posición inicial: $-18-5=-23$ \\checkmark. Queda a \\ro{$23$ m de profundidad}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "En Punta Arenas la temperatura a las 7:00 fue $-3\\,^\\circ$C y al mediodía $8\\,^\\circ$C. ¿Cuántos grados subió?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Camila tiene $\\$\\,15{.}000$ y paga una compra de $\\$\\,22{.}000$ con la línea de crédito. ¿Cuál es su saldo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un ascensor está en el piso $3$. Baja $5$ pisos, sube $2$ y luego baja $4$. ¿En qué piso queda?",
+      "solucion": null
+     },
+     {
+      "enunciado": "El Ojos del Salado mide $6.893$ m y la fosa de Atacama alcanza $-8.065$ m. ¿Cuál es la diferencia de altura?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Arquímedes nació el año $287$ a.\\,C. y murió el $212$ a.\\,C. ¿Cuántos años vivió?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

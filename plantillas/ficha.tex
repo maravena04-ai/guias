@@ -1,0 +1,56 @@
+% =====================================================================
+%  PLANTILLA · Ficha teórico-práctica @modopaesmate
+%  (misma estructura para portal docente y portal estudiante)
+%  Los campos {{...}} los completa la plataforma (o la IA) al generar.
+%
+%  Reglas del formato:
+%   1. Cabecera: logo del establecimiento, @modopaesmate, docente, ciudad, fecha.
+%   2. Título "Ficha de trabajo N°X: Tema" + recuadro Nombre / Rut / Curso.
+%   3. OA oficial en recuadro (\oa) + "Indicadores de evaluación" en lista.
+%   4. Definición general del tema.
+%   5. Cada subtema: explicación -> \definicion{fórmula} -> Ejemplo(s)
+%      resueltos paso a paso (colores \az, \ro, \ci para marcar pasos)
+%      -> Ejercicios en 2 columnas.
+%   6. Apoyos: \recordemos{...}, \cuadrorespuesta, recta con \rectafrac,
+%      resolución de problemas en 4 pasos con ejemplo modelado.
+%   7. Dibujos SIEMPRE en TikZ (sin imágenes externas).
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=2.5cm,right=2.5cm,top=2.3cm,bottom=2cm,headheight=1.3cm]{geometry}
+\usepackage{modopaes}
+\setlist[enumerate,1]{label=\arabic*)}
+
+\renewcommand{\docente}{ {{NOMBRE_DOCENTE}} }
+\renewcommand{\ciudad}{ {{CIUDAD}} }
+\renewcommand{\logo}{ {{ARCHIVO_LOGO}} }
+
+\begin{document}
+\estiloficha
+\cabeceraficha
+\tituloficha{ {{NUMERO}} }{ {{TEMA}} }
+\datosestudiante{ {{CURSO}} }
+
+\oa{ {{NUMERO_OA}} }{ {{TEXTO_OFICIAL_OA}} }{ {{NIVEL}} }
+\textbf{Indicadores de evaluación:}
+\begin{itemize}
+  \item {{OBJETIVO}}
+\end{itemize}
+
+\textbf{Definición:} {{DEFINICION_GENERAL}}
+
+\begin{enumerate}
+%%% Por cada subtema:
+\item \textbf{ {{SUBTEMA}}:} {{EXPLICACION}}
+\definicion{ {{FORMULA}} }
+\textbf{Ejemplo:}
+\begin{enumerate}[label=\Alph*)]
+  \item {{EJEMPLO_RESUELTO}}
+\end{enumerate}
+\textbf{Ejercicios:} \textit{ {{INSTRUCCION}} }
+\begin{multicols}{2}
+\begin{enumerate}[label=\arabic*.]
+  \item ${{EJERCICIO}}$
+\end{enumerate}
+\end{multicols}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,375 @@
+% =====================================================================
+%  Progresión de contenidos de Matemática - 7° básico a 4° medio
+%  Bases Curriculares Mineduc:
+%   - 7° básico a 2° medio: Decreto 614/2013
+%   - 3° y 4° medio (Formación General): Decreto 193/2019
+%  Compilar con pdflatex (dos veces, por longtable)
+% =====================================================================
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,landscape,margin=1.4cm,top=1.6cm,bottom=1.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+
+% ---------- Colores ----------
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{cabecera}{HTML}{DCE6F1}
+\definecolor{cI}{HTML}{D8F0D2}   % Introduce
+\definecolor{cP}{HTML}{D6E6F7}   % Profundiza
+\definecolor{cC}{HTML}{FBE3C8}   % Consolida
+\definecolor{cA}{HTML}{E9E3F3}   % Aplica / proyecta
+\definecolor{gris}{HTML}{9A9A9A}
+
+% ---------- Celdas por fase ----------
+\newcommand{\In}[1]{\cellcolor{cI}\textbf{I}\enspace #1}
+\newcommand{\Pf}[1]{\cellcolor{cP}\textbf{P}\enspace #1}
+\newcommand{\Co}[1]{\cellcolor{cC}\textbf{C}\enspace #1}
+\newcommand{\Ap}[1]{\cellcolor{cA}\textbf{A}\enspace #1}
+\newcommand{\vac}{\hfill\textcolor{gris}{---}\hfill\null}
+\newcommand{\tema}[1]{\textbf{#1}}
+
+% ---------- Columnas ----------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+
+% ---------- Encabezado de tabla ----------
+\newcommand{\cabeza}{%
+  \toprule
+  \rowcolor{cabecera}
+  \textbf{Contenido} & \textbf{7° básico} & \textbf{8° básico} &
+  \textbf{1° medio} & \textbf{2° medio} & \textbf{3° medio} & \textbf{4° medio}\\
+  \midrule}
+
+\newenvironment{eje}{%
+  \footnotesize
+  \begin{longtable}{L{2.8cm}L{3.38cm}L{3.38cm}L{3.38cm}L{3.38cm}L{3.38cm}L{3.38cm}}
+  \cabeza\endfirsthead
+  \cabeza\endhead
+  \bottomrule\endfoot}
+  {\end{longtable}}
+
+% ---------- Pie de página ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\textcolor{gris}{Progresión de contenidos de Matemática · 7° básico a 4° medio · Bases Curriculares Mineduc}}
+\fancyfoot[R]{\scriptsize\textcolor{gris}{\thepage}}
+
+\newcommand{\ejetitulo}[1]{%
+  \vspace{2pt}{\Large\bfseries\color{azul}#1}\par\vspace{4pt}}
+
+\begin{document}
+
+% =====================================================================
+\begin{center}
+{\LARGE\bfseries\color{azul} Progresión de contenidos de Matemática}\\[4pt]
+{\large 7° básico a 4° medio · Seguimiento por eje temático}
+\end{center}
+
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=azul,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt]
+\small
+\textbf{Cómo leer las tablas.} Cada fila sigue un contenido a lo largo de los seis niveles. En cada cruce se indica
+qué se trabaja en ese curso y en qué fase está el contenido:
+
+\vspace{4pt}
+\begin{tabular}{@{}llll@{}}
+\cellcolor{cI}\textbf{I}\; Introduce: primer contacto formal &
+\cellcolor{cP}\textbf{P}\; Profundiza: amplía o generaliza &
+\cellcolor{cC}\textbf{C}\; Consolida: formaliza y fortalece &
+\cellcolor{cA}\textbf{A}\; Aplica: sirve de base a un tema nuevo
+\end{tabular}
+
+\vspace{4pt}
+\textcolor{gris}{---}\; indica que el contenido no aparece explícitamente en los Objetivos de Aprendizaje de ese nivel
+(aunque puede usarse como herramienta).
+
+\vspace{4pt}
+\textbf{Fuentes.} 7° básico a 2° medio: Bases Curriculares, Decreto 614/2013 (ejes Números, Álgebra y funciones, Geometría,
+Probabilidad y estadística). 3° y 4° medio: Bases Curriculares, Decreto 193/2019, Formación General (OA 1 a 4 de cada nivel).
+Las fases I/P/C/A son una lectura pedagógica de la secuencia; se recomienda contrastar la redacción exacta de cada OA en
+\texttt{curriculumnacional.cl} antes de transcribirla en planificaciones.
+\end{tcolorbox}
+
+\vspace{6pt}
+\noindent\textbf{Nota sobre 3° y 4° medio.} En Formación General los ejes ya no aparecen separados: cada OA integra
+contenidos de varios ejes y se trabaja mediante modelamiento. Aquí se ubican en el eje del contenido principal que movilizan.
+
+\newpage
+% =====================================================================
+\ejetitulo{Eje 1 · Números}
+\begin{eje}
+\tema{Números enteros} &
+\In{Adición y sustracción de enteros con recta numérica, modelos y en contexto.} &
+\Co{Multiplicación y división de enteros; regla de los signos.} &
+\Ap{Operatoria combinada con enteros dentro de los racionales.} &
+\vac & \vac & \vac \\
+
+\tema{Fracciones, decimales y números racionales} &
+\In{Multiplicación y división de fracciones y decimales \emph{positivos}; resolución de problemas.} &
+\Pf{Multiplicación y división de números racionales (incluye negativos) en problemas.} &
+\Co{Operaciones con racionales en forma simbólica; decimales finitos, periódicos y semiperiódicos.} &
+\Ap{$\mathbb{Q}$ como subconjunto de $\mathbb{R}$; contraste con los irracionales.} &
+\Ap{$\mathbb{R}$ como subconjunto de $\mathbb{C}$.} &
+\vac \\
+
+\tema{Porcentajes} &
+\In{Concepto de porcentaje; cálculo y representación (fracción, decimal, gráfico).} &
+\Pf{Variaciones porcentuales: aumentos, descuentos, IVA, interés simple.} &
+\vac &
+\Pf{Cambio porcentual constante en intervalos de tiempo (interés compuesto).} &
+\Ap{Base de los modelos de crecimiento exponencial.} &
+\Co{Decisiones financieras con porcentajes, tasas de interés e índices económicos.} \\
+
+\tema{Potencias} &
+\In{Potencias de base 10 con exponente natural; valor posicional y cantidades grandes.} &
+\Pf{Multiplicación y división de potencias de base y exponente natural (hasta 3).} &
+\Pf{Potencias de base racional y exponente entero; propiedades; notación científica.} &
+\Co{Potencias de exponente racional; relación con raíces.} &
+\Ap{Base de la función exponencial.} &
+\Ap{Funciones potencia de exponente entero.} \\
+
+\tema{Raíces} &
+\vac &
+\In{Raíz cuadrada de números naturales; estimación y ubicación en la recta.} &
+\vac &
+\Co{Raíces enésimas; propiedades; relación potencia--raíz.} &
+\vac & \vac \\
+
+\tema{Números irracionales y reales} &
+\vac &
+\In{Aproximación de raíces no exactas (idea intuitiva).} &
+\vac &
+\Co{Números irracionales; conjunto $\mathbb{R}$; aproximación y operaciones.} &
+\Ap{Extensión de $\mathbb{R}$ a $\mathbb{C}$.} &
+\vac \\
+
+\tema{Logaritmos} &
+\vac & \vac & \vac &
+\In{Relación entre potencias, raíces y logaritmos; propiedades.} &
+\Pf{Función logarítmica en modelos de crecimiento y decrecimiento.} &
+\vac \\
+
+\tema{Números complejos} &
+\vac & \vac & \vac &
+\Ap{Ecuaciones cuadráticas sin solución real (discriminante negativo) motivan el conjunto.} &
+\In{Adición, sustracción, multiplicación y división en $\mathbb{C}$; representación pictórica y simbólica.} &
+\vac \\
+\end{eje}
+
+\newpage
+% =====================================================================
+\ejetitulo{Eje 2 · Álgebra y funciones}
+\begin{eje}
+\tema{Lenguaje y expresiones algebraicas} &
+\In{Lenguaje algebraico para generalizar; reducción de términos semejantes.} &
+\Pf{Operatoria de expresiones: productos, propiedad distributiva, factorización simple.} &
+\Co{Productos notables (cuadrado de binomio, suma por diferencia); factorización.} &
+\Ap{Factorización y completación de cuadrados en ecuaciones cuadráticas.} &
+\vac & \vac \\
+
+\tema{Ecuaciones e inecuaciones lineales} &
+\In{Ecuaciones e inecuaciones lineales simples con coeficientes naturales.} &
+\Pf{Ecuaciones del tipo $ax+b=cx+d$; inecuaciones con coeficientes racionales.} &
+\Co{Sistemas de ecuaciones lineales $2\times2$ en problemas.} &
+\vac & \vac & \vac \\
+
+\tema{Proporcionalidad} &
+\In{Proporcionalidad directa e inversa: tablas, gráficos, constante.} &
+\Ap{Base de la noción de función lineal.} &
+\Ap{Base de la semejanza y los modelos a escala (Geometría).} &
+\vac & \vac & \vac \\
+
+\tema{Función lineal y afín} &
+\vac &
+\In{Noción de función por cambio lineal; función afín: pendiente e intercepto.} &
+\Pf{Relaciones lineales en dos variables ($ax+by=c$); representación gráfica.} &
+\Co{Función inversa (lineal y afín).} &
+\vac &
+\Ap{Ecuación de la recta en el plano cartesiano.} \\
+
+\tema{Ecuación y función cuadrática} &
+\vac & \vac & \vac &
+\In{Función cuadrática (gráfico, vértice, ceros); resolución de ecuaciones de segundo grado; discriminante.} &
+\Ap{Soluciones complejas de la ecuación cuadrática.} &
+\vac \\
+
+\tema{Funciones exponencial y logarítmica} &
+\vac & \vac & \vac &
+\In{Cambio porcentual constante como crecimiento exponencial discreto.} &
+\Co{Modelos de crecimiento y decrecimiento con funciones exponencial y logarítmica.} &
+\vac \\
+
+\tema{Funciones potencia y trigonométricas} &
+\vac & \vac & \vac &
+\Ap{Razones trigonométricas en el triángulo rectángulo (Geometría).} &
+\vac &
+\In{Modelos de crecimiento, decrecimiento y periódicos con $x^n$ ($n\in\mathbb{Z}$), $\sin x$ y $\cos x$.} \\
+
+\tema{Modelamiento y matemática financiera} &
+\In{Problemas cotidianos con porcentajes y ecuaciones.} &
+\Pf{Variación porcentual (IVA, descuentos, interés simple).} &
+\vac &
+\Pf{Interés compuesto mediante cambio porcentual constante.} &
+\Pf{Modelos exponenciales en fenómenos sociales y naturales.} &
+\Co{Decisiones financieras personales o comunitarias: tasas de interés, créditos, índices.} \\
+\end{eje}
+
+\newpage
+% =====================================================================
+\ejetitulo{Eje 3 · Geometría}
+\begin{eje}
+\tema{Ángulos y polígonos} &
+\In{Ángulos interiores y exteriores de polígonos.} &
+\vac & \vac & \vac &
+\Pf{Ángulos inscritos, centrales, interiores y exteriores en la circunferencia.} &
+\vac \\
+
+\tema{Construcciones geométricas} &
+\In{Paralelas, perpendiculares, bisectrices, alturas, simetrales y medianas; triángulos y cuadriláteros (manual y con software).} &
+\vac & \vac & \vac &
+\Ap{Construcciones con software de geometría dinámica.} &
+\vac \\
+
+\tema{Círculo y circunferencia} &
+\In{Perímetro y área del círculo; número $\pi$.} &
+\vac & \vac & \vac &
+\Pf{Relaciones métricas entre ángulos, arcos, cuerdas y secantes.} &
+\Co{Circunferencia en el plano: ecuación y representación analítica.} \\
+
+\tema{Área de figuras planas} &
+\Co{Fórmulas de área de triángulos, paralelogramos y trapecios.} &
+\Ap{Área de las caras de prismas.} &
+\vac & \vac & \vac & \vac \\
+
+\tema{Área y volumen de cuerpos} &
+\vac &
+\In{Área de superficie y volumen de prismas rectos y cilindros.} &
+\Pf{Área de superficie y volumen del cono.} &
+\Co{Área de superficie y volumen de la esfera.} &
+\vac & \vac \\
+
+\tema{Teorema de Pitágoras} &
+\vac &
+\In{Validez concreta, pictórica y simbólica; aplicación a problemas.} &
+\Ap{Cálculo de generatrices y alturas (cono).} &
+\Ap{Base de las razones trigonométricas.} &
+\vac &
+\Ap{Distancia entre dos puntos en el plano.} \\
+
+\tema{Plano cartesiano y vectores} &
+\In{Puntos en los cuatro cuadrantes; pares ordenados y vectores.} &
+\Pf{Vectores para describir traslaciones en el plano.} &
+\vac &
+\Pf{Composición y descomposición de vectores con trigonometría.} &
+\vac &
+\Co{Geometría analítica: rectas y circunferencias.} \\
+
+\tema{Transformaciones isométricas} &
+\vac &
+\In{Traslaciones, rotaciones y reflexiones en el plano cartesiano; composición; teselados.} &
+\Pf{Homotecia (transformación no isométrica).} &
+\vac & \vac & \vac \\
+
+\tema{Semejanza, homotecia y Teorema de Tales} &
+\vac & \vac &
+\In{Homotecia; Teorema de Tales; semejanza; modelos a escala.} &
+\Ap{Semejanza de triángulos rectángulos como base de la trigonometría.} &
+\Ap{Proporcionalidad entre segmentos de cuerdas y secantes.} &
+\vac \\
+
+\tema{Trigonometría} &
+\vac & \vac & \vac &
+\In{Razones seno, coseno y tangente en el triángulo rectángulo; aplicaciones.} &
+\vac &
+\Co{Funciones $\sin x$ y $\cos x$ para modelar fenómenos periódicos.} \\
+\end{eje}
+
+\newpage
+% =====================================================================
+\ejetitulo{Eje 4 · Probabilidad y estadística}
+\begin{eje}
+\tema{Población, muestra y muestreo} &
+\In{Estimar porcentajes de una población mediante muestreo.} &
+\Pf{Evaluar cómo se presentan los datos de una muestra.} &
+\vac & \vac &
+\Ap{Análisis de datos de muestras para decidir.} &
+\Co{Análisis crítico de datos estadísticos.} \\
+
+\tema{Tablas y gráficos} &
+\In{Tablas de frecuencia absoluta y relativa; gráficos (incluido circular).} &
+\Pf{Comparar poblaciones con gráficos; detectar representaciones engañosas.} &
+\Pf{Tablas de doble entrada y nubes de puntos (dos variables).} &
+\vac & \vac & \vac \\
+
+\tema{Medidas de tendencia central y posición} &
+\In{Media, mediana, moda y rango.} &
+\Pf{Medidas de posición: percentiles y cuartiles; diagrama de cajón.} &
+\vac & \vac &
+\Ap{Comparación de conjuntos de datos.} &
+\vac \\
+
+\tema{Medidas de dispersión} &
+\vac & \vac & \vac & \vac &
+\In{Varianza y desviación estándar para decidir en situaciones de incerteza.} &
+\Ap{Parámetros de la distribución normal.} \\
+
+\tema{Probabilidad} &
+\In{Probabilidad experimental; frecuencia relativa y relación con razones y porcentajes.} &
+\vac &
+\Pf{Reglas aditiva y multiplicativa; azar (tabla de Galton, paseos aleatorios).} &
+\Pf{Uso de la probabilidad en la sociedad y en la toma de decisiones.} &
+\Co{Probabilidad condicional.} &
+\Co{Modelos probabilísticos para fundamentar decisiones.} \\
+
+\tema{Combinatoria} &
+\vac &
+\In{Principio multiplicativo.} &
+\Ap{Conteo de casos en reglas de probabilidad.} &
+\Co{Permutaciones y combinatoria sencilla para calcular probabilidades.} &
+\vac &
+\Ap{Coeficientes del modelo binomial.} \\
+
+\tema{Variables aleatorias y distribuciones} &
+\vac & \vac & \vac &
+\In{Variables aleatorias finitas; gráficos de distribución.} &
+\vac &
+\Co{Modelos binomial y normal.} \\
+
+\tema{Decisiones bajo incerteza} &
+\vac & \vac & \vac &
+\In{Probabilidades en medios de comunicación y decisiones cotidianas.} &
+\Pf{Decisiones con medidas de dispersión y probabilidad condicional.} &
+\Co{Fundamentar decisiones con datos y los modelos binomial y normal.} \\
+\end{eje}
+
+% =====================================================================
+\newpage
+\ejetitulo{Habilidades transversales}
+\begin{eje}
+\tema{Resolver problemas} &
+\multicolumn{4}{L{14.35cm}}{\cellcolor{cP}Resolver problemas rutinarios y no rutinarios; aplicar y evaluar estrategias propias y de otros; comprobar resultados.} &
+\multicolumn{2}{L{7.0cm}}{\cellcolor{cC}Construir y evaluar estrategias colaborativas para problemas no rutinarios; variar parámetros del modelo.} \\
+
+\tema{Argumentar y comunicar} &
+\multicolumn{4}{L{14.35cm}}{\cellcolor{cP}Explicar procedimientos y resultados; formular conjeturas y justificar con lenguaje matemático.} &
+\multicolumn{2}{L{7.0cm}}{\cellcolor{cC}Justificar veracidad o falsedad de conjeturas con lenguaje simbólico; decidir con evidencia estadística.} \\
+
+\tema{Modelar} &
+\multicolumn{4}{L{14.35cm}}{\cellcolor{cP}Usar modelos (ecuaciones, funciones, gráficos) para representar situaciones y evaluar su pertinencia.} &
+\multicolumn{2}{L{7.0cm}}{\cellcolor{cC}Construir modelos que conecten variables y evaluar críticamente sus simplificaciones y límites.} \\
+
+\tema{Representar} &
+\multicolumn{4}{L{14.35cm}}{\cellcolor{cP}Transitar entre representaciones concretas, pictóricas y simbólicas.} &
+\multicolumn{2}{L{7.0cm}}{\cellcolor{cC}Elaborar representaciones manuales y digitales; evaluar su pertinencia para el problema.} \\
+
+\tema{Habilidades digitales} &
+\multicolumn{4}{L{14.35cm}}{\cellcolor{cI}Uso de software educativo y geometría dinámica como apoyo a los OA.} &
+\multicolumn{2}{L{7.0cm}}{\cellcolor{cC}Buscar y verificar información en la web, trabajar colaborativamente en línea y proteger la información.} \\
+\end{eje}
+
+\end{document}

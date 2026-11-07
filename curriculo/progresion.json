@@ -1,0 +1,783 @@
+{
+ "titulo": "Progresión de contenidos de Matemática, 7° básico a 4° medio",
+ "autor": "Marcelo Aravena Sagardía",
+ "fuentes": [
+  "Bases Curriculares 7° básico a 2° medio, Decreto 614/2013",
+  "Bases Curriculares 3° y 4° medio, Decreto 193/2019 (Formación General)"
+ ],
+ "fases": {
+  "I": "Introduce: primer contacto formal",
+  "P": "Profundiza: amplía o generaliza",
+  "C": "Consolida: formaliza y fortalece",
+  "A": "Aplica: sirve de base a un tema nuevo"
+ },
+ "niveles": {
+  "7B": "7° básico",
+  "8B": "8° básico",
+  "1M": "1° medio",
+  "2M": "2° medio",
+  "3M": "3° medio",
+  "4M": "4° medio"
+ },
+ "nota": "Una celda por cruce línea × nivel. Los cruces sin celda corresponden a '---' (el contenido no aparece en los OA de ese nivel).",
+ "ejes": [
+  {
+   "id": "NUM",
+   "nombre": "Números",
+   "lineas": [
+    {
+     "id": "enteros",
+     "nombre": "Números enteros",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Adición y sustracción de enteros con recta numérica, modelos y en contexto."
+      },
+      {
+       "nivel": "8B",
+       "fase": "C",
+       "descripcion": "Multiplicación y división de enteros; regla de los signos."
+      },
+      {
+       "nivel": "1M",
+       "fase": "A",
+       "descripcion": "Operatoria combinada con enteros dentro de los racionales."
+      }
+     ]
+    },
+    {
+     "id": "racionales",
+     "nombre": "Fracciones, decimales y números racionales",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Multiplicación y división de fracciones y decimales \\emph{positivos}; resolución de problemas."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Multiplicación y división de números racionales (incluye negativos) en problemas."
+      },
+      {
+       "nivel": "1M",
+       "fase": "C",
+       "descripcion": "Operaciones con racionales en forma simbólica; decimales finitos, periódicos y semiperiódicos."
+      },
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "$\\mathbb{Q}$ como subconjunto de $\\mathbb{R}$; contraste con los irracionales."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "$\\mathbb{R}$ como subconjunto de $\\mathbb{C}$."
+      }
+     ]
+    },
+    {
+     "id": "porcentajes",
+     "nombre": "Porcentajes",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Concepto de porcentaje; cálculo y representación (fracción, decimal, gráfico)."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Variaciones porcentuales: aumentos, descuentos, IVA, interés simple."
+      },
+      {
+       "nivel": "2M",
+       "fase": "P",
+       "descripcion": "Cambio porcentual constante en intervalos de tiempo (interés compuesto)."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Base de los modelos de crecimiento exponencial."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Decisiones financieras con porcentajes, tasas de interés e índices económicos."
+      }
+     ]
+    },
+    {
+     "id": "potencias",
+     "nombre": "Potencias",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Potencias de base 10 con exponente natural; valor posicional y cantidades grandes."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Multiplicación y división de potencias de base y exponente natural (hasta 3)."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Potencias de base racional y exponente entero; propiedades; notación científica."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Potencias de exponente racional; relación con raíces."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Base de la función exponencial."
+      },
+      {
+       "nivel": "4M",
+       "fase": "A",
+       "descripcion": "Funciones potencia de exponente entero."
+      }
+     ]
+    },
+    {
+     "id": "raices",
+     "nombre": "Raíces",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Raíz cuadrada de números naturales; estimación y ubicación en la recta."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Raíces enésimas; propiedades; relación potencia--raíz."
+      }
+     ]
+    },
+    {
+     "id": "reales",
+     "nombre": "Números irracionales y reales",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Aproximación de raíces no exactas (idea intuitiva)."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Números irracionales; conjunto $\\mathbb{R}$; aproximación y operaciones."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Extensión de $\\mathbb{R}$ a $\\mathbb{C}$."
+      }
+     ]
+    },
+    {
+     "id": "logaritmos",
+     "nombre": "Logaritmos",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Relación entre potencias, raíces y logaritmos; propiedades."
+      },
+      {
+       "nivel": "3M",
+       "fase": "P",
+       "descripcion": "Función logarítmica en modelos de crecimiento y decrecimiento."
+      }
+     ]
+    },
+    {
+     "id": "complejos",
+     "nombre": "Números complejos",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "Ecuaciones cuadráticas sin solución real (discriminante negativo) motivan el conjunto."
+      },
+      {
+       "nivel": "3M",
+       "fase": "I",
+       "descripcion": "Adición, sustracción, multiplicación y división en $\\mathbb{C}$; representación pictórica y simbólica."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ALG",
+   "nombre": "Álgebra y funciones",
+   "lineas": [
+    {
+     "id": "lenguaje_y_expresiones_algebraicas",
+     "nombre": "Lenguaje y expresiones algebraicas",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Lenguaje algebraico para generalizar; reducción de términos semejantes."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Operatoria de expresiones: productos, propiedad distributiva, factorización simple."
+      },
+      {
+       "nivel": "1M",
+       "fase": "C",
+       "descripcion": "Productos notables (cuadrado de binomio, suma por diferencia); factorización."
+      },
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "Factorización y completación de cuadrados en ecuaciones cuadráticas."
+      }
+     ]
+    },
+    {
+     "id": "ecuaciones_e_inecuaciones_lineales",
+     "nombre": "Ecuaciones e inecuaciones lineales",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Ecuaciones e inecuaciones lineales simples con coeficientes naturales."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Ecuaciones del tipo $ax+b=cx+d$; inecuaciones con coeficientes racionales."
+      },
+      {
+       "nivel": "1M",
+       "fase": "C",
+       "descripcion": "Sistemas de ecuaciones lineales $2\\times2$ en problemas."
+      }
+     ]
+    },
+    {
+     "id": "proporcionalidad",
+     "nombre": "Proporcionalidad",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Proporcionalidad directa e inversa: tablas, gráficos, constante."
+      },
+      {
+       "nivel": "8B",
+       "fase": "A",
+       "descripcion": "Base de la noción de función lineal."
+      },
+      {
+       "nivel": "1M",
+       "fase": "A",
+       "descripcion": "Base de la semejanza y los modelos a escala (Geometría)."
+      }
+     ]
+    },
+    {
+     "id": "funcion_lineal_y_afin",
+     "nombre": "Función lineal y afín",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Noción de función por cambio lineal; función afín: pendiente e intercepto."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Relaciones lineales en dos variables ($ax+by=c$); representación gráfica."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Función inversa (lineal y afín)."
+      },
+      {
+       "nivel": "4M",
+       "fase": "A",
+       "descripcion": "Ecuación de la recta en el plano cartesiano."
+      }
+     ]
+    },
+    {
+     "id": "ecuacion_y_funcion_cuadratica",
+     "nombre": "Ecuación y función cuadrática",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Función cuadrática (gráfico, vértice, ceros); resolución de ecuaciones de segundo grado; discriminante."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Soluciones complejas de la ecuación cuadrática."
+      }
+     ]
+    },
+    {
+     "id": "funciones_exponencial_y_logaritmica",
+     "nombre": "Funciones exponencial y logarítmica",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Cambio porcentual constante como crecimiento exponencial discreto."
+      },
+      {
+       "nivel": "3M",
+       "fase": "C",
+       "descripcion": "Modelos de crecimiento y decrecimiento con funciones exponencial y logarítmica."
+      }
+     ]
+    },
+    {
+     "id": "funciones_potencia_y_trigonometricas",
+     "nombre": "Funciones potencia y trigonométricas",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "Razones trigonométricas en el triángulo rectángulo (Geometría)."
+      },
+      {
+       "nivel": "4M",
+       "fase": "I",
+       "descripcion": "Modelos de crecimiento, decrecimiento y periódicos con $x^n$ ($n\\in\\mathbb{Z}$), $\\sin x$ y $\\cos x$."
+      }
+     ]
+    },
+    {
+     "id": "modelamiento_y_matematica_financiera",
+     "nombre": "Modelamiento y matemática financiera",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Problemas cotidianos con porcentajes y ecuaciones."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Variación porcentual (IVA, descuentos, interés simple)."
+      },
+      {
+       "nivel": "2M",
+       "fase": "P",
+       "descripcion": "Interés compuesto mediante cambio porcentual constante."
+      },
+      {
+       "nivel": "3M",
+       "fase": "P",
+       "descripcion": "Modelos exponenciales en fenómenos sociales y naturales."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Decisiones financieras personales o comunitarias: tasas de interés, créditos, índices."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GEO",
+   "nombre": "Geometría",
+   "lineas": [
+    {
+     "id": "angulos_y_poligonos",
+     "nombre": "Ángulos y polígonos",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Ángulos interiores y exteriores de polígonos."
+      },
+      {
+       "nivel": "3M",
+       "fase": "P",
+       "descripcion": "Ángulos inscritos, centrales, interiores y exteriores en la circunferencia."
+      }
+     ]
+    },
+    {
+     "id": "construcciones_geometricas",
+     "nombre": "Construcciones geométricas",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Paralelas, perpendiculares, bisectrices, alturas, simetrales y medianas; triángulos y cuadriláteros (manual y con software)."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Construcciones con software de geometría dinámica."
+      }
+     ]
+    },
+    {
+     "id": "circulo_y_circunferencia",
+     "nombre": "Círculo y circunferencia",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Perímetro y área del círculo; número $\\pi$."
+      },
+      {
+       "nivel": "3M",
+       "fase": "P",
+       "descripcion": "Relaciones métricas entre ángulos, arcos, cuerdas y secantes."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Circunferencia en el plano: ecuación y representación analítica."
+      }
+     ]
+    },
+    {
+     "id": "area_de_figuras_planas",
+     "nombre": "Área de figuras planas",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "C",
+       "descripcion": "Fórmulas de área de triángulos, paralelogramos y trapecios."
+      },
+      {
+       "nivel": "8B",
+       "fase": "A",
+       "descripcion": "Área de las caras de prismas."
+      }
+     ]
+    },
+    {
+     "id": "area_y_volumen_de_cuerpos",
+     "nombre": "Área y volumen de cuerpos",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Área de superficie y volumen de prismas rectos y cilindros."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Área de superficie y volumen del cono."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Área de superficie y volumen de la esfera."
+      }
+     ]
+    },
+    {
+     "id": "teorema_de_pitagoras",
+     "nombre": "Teorema de Pitágoras",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Validez concreta, pictórica y simbólica; aplicación a problemas."
+      },
+      {
+       "nivel": "1M",
+       "fase": "A",
+       "descripcion": "Cálculo de generatrices y alturas (cono)."
+      },
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "Base de las razones trigonométricas."
+      },
+      {
+       "nivel": "4M",
+       "fase": "A",
+       "descripcion": "Distancia entre dos puntos en el plano."
+      }
+     ]
+    },
+    {
+     "id": "plano_cartesiano_y_vectores",
+     "nombre": "Plano cartesiano y vectores",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Puntos en los cuatro cuadrantes; pares ordenados y vectores."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Vectores para describir traslaciones en el plano."
+      },
+      {
+       "nivel": "2M",
+       "fase": "P",
+       "descripcion": "Composición y descomposición de vectores con trigonometría."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Geometría analítica: rectas y circunferencias."
+      }
+     ]
+    },
+    {
+     "id": "transformaciones_isometricas",
+     "nombre": "Transformaciones isométricas",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Traslaciones, rotaciones y reflexiones en el plano cartesiano; composición; teselados."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Homotecia (transformación no isométrica)."
+      }
+     ]
+    },
+    {
+     "id": "semejanza_homotecia_y_teorema_de_tales",
+     "nombre": "Semejanza, homotecia y Teorema de Tales",
+     "celdas": [
+      {
+       "nivel": "1M",
+       "fase": "I",
+       "descripcion": "Homotecia; Teorema de Tales; semejanza; modelos a escala."
+      },
+      {
+       "nivel": "2M",
+       "fase": "A",
+       "descripcion": "Semejanza de triángulos rectángulos como base de la trigonometría."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Proporcionalidad entre segmentos de cuerdas y secantes."
+      }
+     ]
+    },
+    {
+     "id": "trigonometria",
+     "nombre": "Trigonometría",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Razones seno, coseno y tangente en el triángulo rectángulo; aplicaciones."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Funciones $\\sin x$ y $\\cos x$ para modelar fenómenos periódicos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EST",
+   "nombre": "Probabilidad y estadística",
+   "lineas": [
+    {
+     "id": "poblacion_muestra_y_muestreo",
+     "nombre": "Población, muestra y muestreo",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Estimar porcentajes de una población mediante muestreo."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Evaluar cómo se presentan los datos de una muestra."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Análisis de datos de muestras para decidir."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Análisis crítico de datos estadísticos."
+      }
+     ]
+    },
+    {
+     "id": "tablas_y_graficos",
+     "nombre": "Tablas y gráficos",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Tablas de frecuencia absoluta y relativa; gráficos (incluido circular)."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Comparar poblaciones con gráficos; detectar representaciones engañosas."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Tablas de doble entrada y nubes de puntos (dos variables)."
+      }
+     ]
+    },
+    {
+     "id": "medidas_de_tendencia_central_y_posicion",
+     "nombre": "Medidas de tendencia central y posición",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Media, mediana, moda y rango."
+      },
+      {
+       "nivel": "8B",
+       "fase": "P",
+       "descripcion": "Medidas de posición: percentiles y cuartiles; diagrama de cajón."
+      },
+      {
+       "nivel": "3M",
+       "fase": "A",
+       "descripcion": "Comparación de conjuntos de datos."
+      }
+     ]
+    },
+    {
+     "id": "medidas_de_dispersion",
+     "nombre": "Medidas de dispersión",
+     "celdas": [
+      {
+       "nivel": "3M",
+       "fase": "I",
+       "descripcion": "Varianza y desviación estándar para decidir en situaciones de incerteza."
+      },
+      {
+       "nivel": "4M",
+       "fase": "A",
+       "descripcion": "Parámetros de la distribución normal."
+      }
+     ]
+    },
+    {
+     "id": "probabilidad",
+     "nombre": "Probabilidad",
+     "celdas": [
+      {
+       "nivel": "7B",
+       "fase": "I",
+       "descripcion": "Probabilidad experimental; frecuencia relativa y relación con razones y porcentajes."
+      },
+      {
+       "nivel": "1M",
+       "fase": "P",
+       "descripcion": "Reglas aditiva y multiplicativa; azar (tabla de Galton, paseos aleatorios)."
+      },
+      {
+       "nivel": "2M",
+       "fase": "P",
+       "descripcion": "Uso de la probabilidad en la sociedad y en la toma de decisiones."
+      },
+      {
+       "nivel": "3M",
+       "fase": "C",
+       "descripcion": "Probabilidad condicional."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Modelos probabilísticos para fundamentar decisiones."
+      }
+     ]
+    },
+    {
+     "id": "combinatoria",
+     "nombre": "Combinatoria",
+     "celdas": [
+      {
+       "nivel": "8B",
+       "fase": "I",
+       "descripcion": "Principio multiplicativo."
+      },
+      {
+       "nivel": "1M",
+       "fase": "A",
+       "descripcion": "Conteo de casos en reglas de probabilidad."
+      },
+      {
+       "nivel": "2M",
+       "fase": "C",
+       "descripcion": "Permutaciones y combinatoria sencilla para calcular probabilidades."
+      },
+      {
+       "nivel": "4M",
+       "fase": "A",
+       "descripcion": "Coeficientes del modelo binomial."
+      }
+     ]
+    },
+    {
+     "id": "variables_aleatorias_y_distribuciones",
+     "nombre": "Variables aleatorias y distribuciones",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Variables aleatorias finitas; gráficos de distribución."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Modelos binomial y normal."
+      }
+     ]
+    },
+    {
+     "id": "decisiones_bajo_incerteza",
+     "nombre": "Decisiones bajo incerteza",
+     "celdas": [
+      {
+       "nivel": "2M",
+       "fase": "I",
+       "descripcion": "Probabilidades en medios de comunicación y decisiones cotidianas."
+      },
+      {
+       "nivel": "3M",
+       "fase": "P",
+       "descripcion": "Decisiones con medidas de dispersión y probabilidad condicional."
+      },
+      {
+       "nivel": "4M",
+       "fase": "C",
+       "descripcion": "Fundamentar decisiones con datos y los modelos binomial y normal."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+"""armar_guia.py · Datos -> .tex -> PDF (tarea 2.8 del plan de mejoras).
+
+Lee curriculo/numeros.json y contenido/ y escribe en salida/. Nunca se edita un .tex: se corrige el dato y se regenera.
+
+Documentos completos de un contenido (los mismos que producían las fábricas):
+  python3 herramientas/armar_guia.py ficha 7B-NUM-FRAC
+  python3 herramientas/armar_guia.py banco 7B-NUM-FRAC
+  python3 herramientas/armar_guia.py items 7B-NUM-FRAC            (versión docente y estudiante)
+  python3 herramientas/armar_guia.py nivel 7B                      (todo lo anterior para cada contenido migrado del nivel)
+
+Guías a pedido, a partir de una receta JSON (ver docs/RECETAS.md y recetas/):
+  python3 herramientas/armar_guia.py receta recetas/ejemplo_prueba.json
+  tipos: alternativas · teoria · taller · prueba · ticket. Cada receta produce versión docente y estudiante.
+
+Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificultad, que no estén en la guía):
+  python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-SM03 recetas/ejemplo_prueba.json
+
+Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
+import json
+import os
+import random
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import latex as L  # noqa: E402
+
+RAIZ = L.RAIZ
+SALIDA = os.path.join(RAIZ, "salida")
+
+
+# =============================================================================== datos
+def catalogo():
+    return L.cargar(os.path.join(RAIZ, "curriculo", "numeros.json"))
+
+
+def contenido(cod):
+    c = next((c for c in catalogo()["contenidos"] if c["id"] == cod), None)
+    if c is None or c.get("estado") != "migrado":
+        sys.exit(f"{cod}: no existe o todavía no está migrado a datos")
+    d = os.path.join(RAIZ, c["carpeta"])
+    return c, L.cargar(f"{d}/teoria.json"), L.cargar(f"{d}/ejercicios.json"), L.cargar(f"{d}/items.json")
+
+
+def nombres_subtemas():
+    return {s["id"]: s["nombre"] for c in catalogo()["contenidos"] for s in c.get("subtemas", [])}
+
+
+def contenido_de(subtema):
+    return subtema.rsplit("-", 1)[0]
+
+
+# =============================================================================== salida
+def escribir(nombre, tex, pdf=False, carpeta=None):
+    d = carpeta or SALIDA
+    os.makedirs(d, exist_ok=True)
+    ruta = os.path.join(d, nombre + ".tex")
+    open(ruta, "w", encoding="utf-8").write(tex)
+    if pdf:
+        compilar(ruta)
+    print("·", os.path.relpath(ruta, RAIZ))
+    return ruta
+
+
+def compilar(ruta):
+    d, n = os.path.split(ruta)
+    env = dict(os.environ, TEXINPUTS=os.path.join(RAIZ, "plantillas") + os.pathsep + os.environ.get("TEXINPUTS", ""))
+    for _ in range(2):
+        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", n], cwd=d, env=env,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if r.returncode:
+            print(r.stdout.decode(errors="ignore")[-1500:])
+            sys.exit(f"pdflatex falló en {ruta}")
+    for ext in (".aux", ".log", ".out"):
+        p = ruta[:-4] + ext
+        if os.path.exists(p):
+            os.remove(p)
+
+
+# =============================================================================== documentos completos
+def doc_ficha(cod, pdf, carpeta=None):
+    c, teo, _, _ = contenido(cod)
+    return escribir(f"ficha_{cod}", L.ficha(teo), pdf, carpeta)
+
+
+def doc_banco(cod, pdf, carpeta=None):
+    c, _, ej, _ = contenido(cod)
+    if not ej["ejercicios"]:
+        print(f"· {cod}: sin ejercicios de banco (hueco de la fase 3)")
+        return None
+    return escribir(f"banco_{cod}", L.banco_completo(ej), pdf, carpeta)
+
+
+def doc_items(cod, pdf, carpeta=None):
+    c, _, _, it = contenido(cod)
+    nom = nombres_subtemas()
+    a = escribir(f"items_{cod}", L.items_completo(it, nom, True), pdf, carpeta)
+    b = escribir(f"items_{cod}_estudiante", L.items_completo(it, nom, False), pdf, carpeta)
+    return a, b
+
+
+def doc_nivel(nivel, pdf):
+    carpeta = os.path.join(SALIDA, nivel)
+    for c in catalogo()["contenidos"]:
+        if c["nivel"] == nivel and c.get("estado") == "migrado":
+            doc_ficha(c["id"], pdf, carpeta)
+            doc_banco(c["id"], pdf, carpeta)
+            doc_items(c["id"], pdf, carpeta)
+
+
+# =============================================================================== recetas
+def _orden(nom_orden):
+    return lambda r: (nom_orden.get(r["subtema"], 999), r["id"])
+
+
+def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=()):
+    """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra)."""
+    pool = [r for r in pool if r["id"] not in excluir]
+    elegidos = [r for r in pool if r["id"] in fijos]
+    resto = [r for r in pool if r["id"] not in fijos]
+    if isinstance(dificultad, dict):
+        for d, n in dificultad.items():
+            cand = [r for r in resto if r["dificultad"] == d]
+            elegidos += rng.sample(cand, min(n, len(cand)))
+            if len(cand) < n:
+                print(f"  aviso: se pidieron {n} de dificultad {d} y solo hay {len(cand)}")
+    else:
+        if dificultad:
+            resto = [r for r in resto if r["dificultad"] in dificultad]
+        falta = max(0, (cantidad or len(resto)) - len(elegidos))
+        elegidos += rng.sample(resto, min(falta, len(resto)))
+        if falta > len(resto):
+            print(f"  aviso: se pidieron {cantidad} y solo hay {len(resto) + len(fijos)} disponibles")
+    return elegidos
+
+
+def datos_receta(r):
+    subtemas = r["subtemas"]
+    conts = []
+    for s in subtemas:
+        if contenido_de(s) not in conts:
+            conts.append(contenido_de(s))
+    teo, ejs, its, cats = {}, [], [], []
+    for cod in conts:
+        c, t, e, i = contenido(cod)
+        cats.append(c)
+        teo.update({b["subtema"]: b for b in t["bloques"]})
+        ejs += [x for x in e["ejercicios"] if x["subtema"] in subtemas]
+        its += [x for x in i["items"] if x["subtema"] in subtemas]
+    orden = {s: k for k, s in enumerate(subtemas)}
+    return cats, teo, ejs, its, orden
+
+
+def armar(r):
+    """Devuelve (registros elegidos por tipo) para una receta. Determinista según la semilla."""
+    rng = random.Random(r.get("semilla", 1))
+    cats, teo, ejs, its, orden = datos_receta(r)
+    fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
+    tipo = r["tipo"]
+    sel = {"sm": [], "vf": [], "tp": [], "ej": []}
+    sm = [x for x in its if x["tipo"] == "seleccion_multiple"]
+    vf = [x for x in its if x["tipo"] == "verdadero_falso"]
+    tp = [x for x in its if x["tipo"] == "terminos_pareados"]
+    if tipo == "alternativas":
+        sel["sm"] = elegir(sm, r.get("cantidad", 10), r.get("dificultad"), rng, fijos, excl)
+    elif tipo == "ticket":
+        assert len(r["subtemas"]) == 1 and 3 <= r.get("cantidad", 3) <= 5, "ticket: un subtema y de 3 a 5 preguntas"
+        pool = [x for x in sm + vf if x["tipo"] in ["seleccion_multiple" if t == "SM" else "verdadero_falso" for t in r.get("tipos", ["SM", "VF"])]]
+        el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl)
+        sel["sm"] = [x for x in el if x["tipo"] == "seleccion_multiple"]
+        sel["vf"] = [x for x in el if x["tipo"] == "verdadero_falso"]
+    elif tipo in ("teoria", "taller"):
+        acts = r.get("actividades")
+        pool = [x for x in ejs if not acts or x["actividad"] in acts]
+        por_sub = r.get("ejercicios_por_subtema")
+        if por_sub:
+            for s in r["subtemas"]:
+                sel["ej"] += elegir([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng, fijos, excl)
+        else:
+            sel["ej"] = elegir(pool, r.get("cantidad", 20), r.get("dificultad"), rng, fijos, excl)
+        if tipo == "taller" and r.get("items_sm"):
+            sel["sm"] = elegir(sm, r["items_sm"], None, rng, fijos, excl)
+    elif tipo == "prueba":
+        cant = r.get("cantidad_por_tipo", {})
+        dif = r.get("dificultad")
+        sel["sm"] = elegir(sm, cant.get("seleccion_multiple", 0), dif, rng, fijos, excl) if cant.get("seleccion_multiple") else []
+        sel["vf"] = elegir(vf, cant.get("verdadero_falso", 0), dif, rng, fijos, excl) if cant.get("verdadero_falso") else []
+        sel["tp"] = elegir(tp, cant.get("terminos_pareados", 0), None, rng, fijos, excl) if cant.get("terminos_pareados") else []
+        sel["ej"] = elegir(ejs, cant.get("desarrollo", 0), dif, rng, fijos, excl) if cant.get("desarrollo") else []
+    else:
+        sys.exit("tipo de guía desconocido: " + tipo)
+    k = _orden(orden)
+    for t in sel:
+        sel[t].sort(key=k)
+    return cats, teo, sel
+
+
+def tex_receta(r, docente):
+    cats, teo, sel = armar(r)
+    nom = nombres_subtemas()
+    nivel = cats[0]["nivel"]
+    cab = dict(titulo=r.get("titulo", "Guía"), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
+               subtitulo=r.get("subtitulo", ""), oa=r.get("oa", ", ".join(dict.fromkeys(c["oa_numero"] for c in cats))))
+    tipo = r["tipo"]
+    if tipo in ("alternativas", "ticket", "prueba") or (tipo == "taller" and not sel["ej"]):
+        lista = sel["sm"] + sel["vf"] + sel["tp"]
+        partes = ", ".join(x for x in (f"{len(sel['sm'])} de selección múltiple" if sel["sm"] else "",
+                                       f"{len(sel['vf'])} de verdadero o falso" if sel["vf"] else "",
+                                       f"{len(sel['tp'])} de términos pareados" if sel["tp"] else "",
+                                       f"{len(sel['ej'])} de desarrollo" if sel["ej"] else "") if x)
+        sub = f"{{\\small {L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']} \\textbullet\\ {partes}}}"
+        if cab["subtitulo"]:
+            sub = f"{{\\large {cab['subtitulo']}}}\\\\[2pt]" + sub
+        tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub)
+        if sel["ej"]:  # prueba con preguntas de desarrollo: se agregan como parte final
+            tex = _agregar_desarrollo(tex, sel, nom, docente, len(lista) > 0)
+        return tex
+    # teoria y taller: ejercicios por subtema (teoría de la ficha antes de cada subtema en la guía con teoría)
+    secs = []
+    for s in r["subtemas"]:
+        ej = [e for e in sel["ej"] if e["subtema"] == s]
+        if not ej:
+            continue
+        secs.append(dict(titulo=nom[s], instruccion="", columnas=1, columnas_solucion=1, nota="", ejercicios=ej, subtema=s))
+    if tipo == "taller":
+        tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else ""),
+                      titulo_libre=True)
+    else:
+        tex = _guia_teoria(nivel, cab, secs, teo, docente)
+    if not docente:
+        tex = _sin_solucionario(tex)
+    return tex
+
+
+def _sin_solucionario(tex):
+    i = tex.find("\\newpage\\section*{Solucionario}")
+    return tex if i < 0 else tex[:i] + "\\end{document}"
+
+
+def _guia_teoria(nivel, cab, secs, teo, docente):
+    """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
+    t = [L.PREAMBULO_BANCO, f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
+         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}}}",
+         r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
+    for s in secs:
+        b = dict(teo[s["subtema"]])
+        t += L.bloque_ficha(b, con_ejercicios=False)
+        t.append(r"\textbf{Ejercicios:}")
+        t.append(r"\begin{enumerate}[label=\alph*)]")
+        t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}" for e in s["ejercicios"]]
+        t.append(r"\end{enumerate}")
+        t.append("")
+    t.append(r"\end{enumerate}")
+    if docente:
+        t.append("\\newpage\\section*{Solucionario}")
+        for k, s in enumerate(secs, 1):
+            t.append(f"\\subsection*{{{k}. {s['titulo']}}}")
+            t.append(r"\begin{enumerate}[label=\alph*),itemsep=1pt]")
+            t += [f"  \\item {L.tx(e['solucion'])}" for e in s["ejercicios"]]
+            t.append(r"\end{enumerate}")
+    t.append("\\end{document}")
+    return "\n\n".join(t)
+
+
+def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
+    rom = ["I", "II", "III", "IV"][sum(bool(sel[k]) for k in ("sm", "vf", "tp"))]
+    parte = [f"\\parte{{{rom}. Desarrollo}}{{Resuelve mostrando tu procedimiento.}}", r"\begin{enumerate}"]
+    parte += [f"\\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}\\par\\vspace{{2.5cm}}"
+              for e in sel["ej"]]
+    parte.append(r"\end{enumerate}")
+    marca = "\\newpage\\section*{Solucionario}" if docente else "\\end{document}"
+    i = tex.find(marca)
+    tex = tex[:i] + "\n\n".join(parte) + "\n\n" + tex[i:]
+    if docente:
+        sol = [f"\\subsection*{{{rom}. Desarrollo}}{{\\small", r"\begin{enumerate}[itemsep=3pt]"]
+        sol += [f"\\item {L.tx(e['solucion'])}" for e in sel["ej"]]
+        sol.append(r"\end{enumerate}}")
+        j = tex.find(r"\subsection*{Tabla de especificaciones}")
+        tex = tex[:j] + "\n\n".join(sol) + "\n\n" + tex[j:]
+        # la tabla de especificaciones incluye la columna de desarrollo
+        k0 = tex.find("{\\small\\begin{longtable}", j)
+        k1 = tex.find("\\end{longtable}}", k0) + len("\\end{longtable}}")
+        tex = tex[:k0] + L.tabla_especificaciones(sel["sm"] + sel["vf"] + sel["tp"], nom, sel["ej"]) + tex[k1:]
+    return tex
+
+
+def doc_receta(ruta, pdf):
+    r = L.cargar(ruta)
+    base = r.get("nombre") or os.path.splitext(os.path.basename(ruta))[0]
+    carpeta = os.path.join(SALIDA, "guias")
+    escribir(base + "_docente", tex_receta(r, True), pdf, carpeta)
+    escribir(base + "_estudiante", tex_receta(r, False), pdf, carpeta)
+
+
+def cambiar(id_, ruta):
+    """Preguntas que pueden reemplazar a id_ en la guía de la receta: mismo subtema, tipo y dificultad, no usadas."""
+    r = L.cargar(ruta)
+    _, _, sel = armar(r)
+    usados = {x["id"] for v in sel.values() for x in v}
+    cod = "-".join(id_.split("-")[:3])
+    _, _, ej, it = contenido(cod)
+    todos = ej["ejercicios"] + it["items"]
+    x = next(r_ for r_ in todos if r_["id"] == id_)
+    tipo = x.get("tipo", "desarrollo")
+    cand = [r_ for r_ in todos if r_.get("tipo", "desarrollo") == tipo and r_["subtema"] == x["subtema"]
+            and r_["dificultad"] == x["dificultad"] and r_["id"] not in usados]
+    print(f"{id_} ({tipo}, {x['subtema']}, {x['dificultad']}): {len(cand)} reemplazos posibles")
+    for c in cand:
+        print("  ", c["id"], "·", c["enunciado"][:80])
+    if not cand:  # respaldo: mismo subtema y tipo, otra dificultad (la app lo mostraría como segunda opción)
+        otros = [r_ for r_ in todos if r_.get("tipo", "desarrollo") == tipo and r_["subtema"] == x["subtema"]
+                 and r_["id"] not in usados and r_["id"] != id_]
+        print(f"  sin reemplazo de la misma dificultad; {len(otros)} del mismo subtema con otra dificultad:")
+        for c in otros:
+            print("  ", c["id"], f"[{c['dificultad']}]", "·", c["enunciado"][:80])
+    return cand
+
+
+def main():
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    pdf = "--pdf" in sys.argv
+    if not a:
+        sys.exit(__doc__)
+    orden, args = a[0], a[1:]
+    if orden == "ficha":
+        doc_ficha(args[0], pdf)
+    elif orden == "banco":
+        doc_banco(args[0], pdf)
+    elif orden == "items":
+        doc_items(args[0], pdf)
+    elif orden == "nivel":
+        doc_nivel(args[0], pdf)
+    elif orden == "receta":
+        for ruta in args:
+            doc_receta(ruta, pdf)
+    elif orden == "cambiar":
+        cambiar(args[0], args[1])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

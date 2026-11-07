@@ -1,0 +1,322 @@
+"""latex.py · Plantillas LaTeX de @modopaesmate: convierten los registros de contenido/ en .tex.
+
+Reproducen exactamente el formato de las fábricas (doc.py, ficha.py, items.py y destacados.py), para que una guía
+armada desde los JSON sea idéntica a la que producía el generador. Lo usan armar_guia.py y validar.py."""
+import json
+import os
+import re
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LETRAS = "ABCD"
+
+# Texto de nivel en las plantillas (tarea 2.5: en los datos solo se guarda el código).
+NIVEL_TEXTO = {"7B": r"7.\textsuperscript{o} básico", "8B": r"8.\textsuperscript{o} básico", "1M": r"1.\textsuperscript{o} medio",
+               "2M": r"2.\textsuperscript{o} medio", "3M": r"3.\textsuperscript{o} medio", "4M": r"4.\textsuperscript{o} medio"}
+NIVEL_FICHA = {"7B": (r"$7^\circ$ Básico", r"$7^\circ$ básico"), "8B": (r"$8^\circ$ Básico", r"$8^\circ$ básico"),
+               "1M": (r"$1^\circ$ Medio", r"$1^\circ$ medio"), "2M": (r"$2^\circ$ Medio", r"$2^\circ$ medio"),
+               "3M": (r"$3^\circ$ Medio", r"$3^\circ$ medio"), "4M": (r"$4^\circ$ Medio", r"$4^\circ$ medio")}
+
+MARCA_FIG = re.compile(r"\[\[fig:([A-Z0-9-]+)\]\]")
+_cache_fig = {}
+
+
+def figura(cod):
+    if cod not in _cache_fig:
+        _cache_fig[cod] = open(os.path.join(RAIZ, "figuras", cod + ".tex"), encoding="utf-8").read().rstrip("\n")
+    return _cache_fig[cod]
+
+
+def tx(s):
+    """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
+    if s is None:
+        return None
+    return MARCA_FIG.sub(lambda m: figura(m.group(1)), s)
+
+
+# =============================================================================== banco de ejercicios (doc.py)
+PREAMBULO_BANCO = r"""\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{modopaes}
+\setlist[enumerate]{label=\textbf{\arabic*.},itemsep=6pt}
+"""
+
+
+def _lista(items, start, cols, sol=False):
+    out = []
+    if cols > 1:
+        out.append(f"\\begin{{multicols}}{{{cols}}}")
+    opt = f"start={start}" + (",itemsep=1pt" if sol else "")
+    out.append(f"\\begin{{enumerate}}[{opt}]")
+    for e in items:
+        out.append("\\item " + (tx(e["solucion"]) if sol else f"\\dif{{{e['dificultad']}}} " + tx(e["enunciado"])))
+    out.append("\\end{enumerate}")
+    if cols > 1:
+        out.append("\\end{multicols}")
+    return "\n".join(out)
+
+
+def banco(nivel, cab, secciones, linea_extra=None, titulo_libre=False):
+    """cab: titulo, tema_corto, subtitulo, oa. secciones: [{titulo, instruccion, columnas, columnas_solucion, nota, ejercicios}]."""
+    total = sum(len(s["ejercicios"]) for s in secciones)
+    t = [PREAMBULO_BANCO,
+         f"\\estilobanco{{{NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}",
+         "\\begin{document}",
+         f"\\{'tituloguia' if titulo_libre else 'titulobanco'}{{{cab['titulo']}}}{{{cab['subtitulo']}}}"
+         f"{{{NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']} \\textbullet\\ "
+         + (linea_extra or f"{total} ejercicios con solucionario") + "}"]
+    n = 1
+    for i, s in enumerate(secciones, 1):
+        t.append(f"\\seccion{{{i}. {s['titulo']}}}{{{s['instruccion']}}}")
+        if s.get("nota"):
+            t.append(tx(s["nota"]) + "\\par\\smallskip")
+        t.append(_lista(s["ejercicios"], n, s["columnas"]))
+        s["_start"] = n
+        n += len(s["ejercicios"])
+    t.append("\\newpage\\section*{Solucionario}")
+    for i, s in enumerate(secciones, 1):
+        t.append(f"\\subsection*{{{i}. {s['titulo']}}}")
+        t.append(_lista(s["ejercicios"], s["_start"], s["columnas_solucion"], sol=True))
+    t.append("\\end{document}")
+    return "\n\n".join(t)
+
+
+def banco_completo(ej):
+    """ejercicios.json completo -> el banco tal como lo producía la fábrica."""
+    secs = []
+    for s in ej["banco"]["secciones"]:
+        secs.append(dict(s, ejercicios=[e for e in ej["ejercicios"] if e["seccion"] == s["n"]]))
+    return banco(ej["contenido"][:2], ej["banco"], secs)
+
+
+# =============================================================================== ficha (ficha.py + destacados.py)
+PRE_FICHA = r"""\documentclass[10pt,a4paper]{article}
+\usepackage[left=2.5cm,right=2.5cm,top=2.3cm,bottom=2cm,headheight=1.3cm]{geometry}
+\usepackage{modopaes}
+\setlist[enumerate,1]{label=\arabic*),itemsep=4pt}
+\setlist[enumerate,2]{itemsep=8pt}
+\renewcommand{\docente}{%s}
+\renewcommand{\ciudad}{%s}
+\renewcommand{\logo}{logo}
+"""
+INTRO_PROBLEMAS = (r"Aplica los cuatro pasos: \textbf{1)} identificar qué se pregunta, \textbf{2)} identificar "
+                   r"los datos útiles, \textbf{3)} pensar una estrategia y llevarla a cabo, \textbf{4)} comprobar la solución.")
+
+
+def _recuadros(b):
+    return [f"\\importante{{{tx(x)}}}" for x in b.get("importante", [])] + \
+           [f"\\observacion{{{tx(x)}}}" for x in b.get("observacion", [])]
+
+
+def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
+    """Un subtema de la ficha. ejercicios: lista alternativa de enunciados (guía con teoría)."""
+    t = []
+    if b.get("tipo") == "problemas":
+        t.append(f"\\item \\textbf{{Resolución de problemas:}} {tx(b['explicacion'])}")
+        ej = b["ejemplos"][0]
+        t += _recuadros(b)
+        t.append(f"\\textbf{{Ejemplo:}} {tx(ej['enunciado'])}")
+        t.append(r"\begin{enumerate}[label=\textbf{Paso \arabic*:},leftmargin=*]")
+        t += [f"  \\item {tx(p)}" for p in ej["pasos"]]
+        t.append(r"\end{enumerate}")
+        lista = b["ejercicios"]["lista"] if ejercicios is None else ejercicios
+        if con_ejercicios and lista:
+            t.append(r"\textbf{Ejercicios:}")
+            t.append(r"\begin{enumerate}[label=\Alph*)]")
+            t += [f"  \\item \\textbf{{{tx(e['enunciado'])}}}" for e in lista]
+            t.append(r"\end{enumerate}")
+        return t
+    t.append(f"\\item \\textbf{{{b['titulo']}:}} {tx(b['explicacion'])}")
+    if b.get("ilustracion"):
+        t.append(tx(b["ilustracion"]))
+    if b.get("definicion"):
+        t.append(f"\\definicion{{{tx(b['definicion'])}}}")
+    if b.get("recuadro"):
+        t.append(f"\\recuadro{{{tx(b['recuadro']['titulo'])}}}{{{tx(b['recuadro']['contenido'])}}}")
+    if b.get("recordemos"):
+        t.append(f"\\recordemos{{{tx(b['recordemos'])}}}")
+    t += _recuadros(b)
+    if b["ejemplos"]:
+        t.append(r"\textbf{Ejemplo:}")
+        t.append(r"\begin{enumerate}[label=\Alph*)]")
+        t += [f"  \\item {tx(e['enunciado'])}" + (f" {tx(e['resolucion'])}" if e.get("resolucion") else "") for e in b["ejemplos"]]
+        t.append(r"\end{enumerate}")
+    ej = b["ejercicios"]
+    lista = ej["lista"] if ejercicios is None else ejercicios
+    if con_ejercicios and lista:
+        instr = ej["instruccion"]
+        t.append(r"\textbf{Ejercicios:}" + (f" \\textit{{{tx(instr)}}}" if instr else ""))
+        cols = ej["columnas"]
+        if cols > 1:
+            t.append(f"\\begin{{multicols}}{{{cols}}}")
+        lab = r"\arabic*." if ej["numeracion"] == "arabic" else r"\Alph*)"
+        t.append(f"\\begin{{enumerate}}[label={lab}]")
+        t += [f"  \\item {tx(e['enunciado'])}" for e in lista]
+        t.append(r"\end{enumerate}")
+        if cols > 1:
+            t.append(r"\end{multicols}")
+    t.append("")
+    return t
+
+
+def ficha(teo, docente="Marcelo Aravena Sagardía", ciudad="Temuco", bloques=None):
+    """teoria.json -> ficha teórico-práctica. bloques: subconjunto de bloques (por defecto, todos)."""
+    nivel = teo["contenido"][:2]
+    f = teo["ficha"]
+    curso, oa_nivel = NIVEL_FICHA[nivel]
+    oa_nivel = f["oa"].get("nivel_texto", oa_nivel)
+    t = [PRE_FICHA % (docente, ciudad), r"\begin{document}", r"\estiloficha", r"\cabeceraficha",
+         f"\\tituloficha{{{f['numero']}}}{{{tx(f['titulo'])}}}", f"\\datosestudiante{{{curso}}}",
+         f"\\oa{{{f['oa']['numero']}}}{{{f['oa']['texto']}}}{{{oa_nivel}}}",
+         f"\\oaguia{{{f['objetivo']}}}" if f["objetivo"] else "",
+         r"\textbf{Indicadores de evaluación:}", r"\begin{itemize}"]
+    t += [f"  \\item {i}" for i in f["indicadores"]]
+    t += [r"\end{itemize}", "", f"\\textbf{{Definición:}} {tx(f['definicion'])}", ""]
+    if f["ejemplo"]:
+        t += [f"\\textbf{{Ejemplo:}} \\quad {tx(f['ejemplo'])}", ""]
+    t.append(r"\begin{enumerate}")
+    for b in (teo["bloques"] if bloques is None else bloques):
+        t += bloque_ficha(b)
+    return "\n".join(t + [r"\end{enumerate}", r"\end{document}"])
+
+
+# =============================================================================== banco de ítems (items.py)
+PREAMBULO_ITEMS = r"""\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{modopaes}
+\usepackage{longtable}
+\newif\ifdocente
+\docente%s
+%% Etiqueta de contenido y dificultad: visible solo en la versión docente.
+\newcommand{\etiq}[2]{\ifdocente\hfill{\scriptsize\textcolor{gray}{[#1 \textbullet\ #2]}}\fi}
+\newcommand{\vf}{\makebox[1.2cm]{\hrulefill}\ }
+\newcommand{\parte}[2]{\needspace{6\baselineskip}\section*{#1}\textit{#2}\par\smallskip}
+\setlist[enumerate]{label=\textbf{\arabic*.},itemsep=10pt}
+"""
+
+
+def _alternativas(alts):
+    return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
+            + "\n".join(f"\\item {tx(a)}" for a in alts) + "\n\\end{enumerate}")
+
+
+def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None, partes=("SM", "VF", "TP")):
+    """lista: registros de items.json. nombres: código de subtema -> nombre (para la etiqueta docente)."""
+    sm = [i for i in lista if i["tipo"] == "seleccion_multiple"]
+    vf = [i for i in lista if i["tipo"] == "verdadero_falso"]
+    tp = [i for i in lista if i["tipo"] == "terminos_pareados"]
+    n_tp = sum(len(i["columna_a"]) for i in tp)
+    niv = NIVEL_TEXTO[nivel]
+    titulo = titulo or f"Banco de ítems: {cab['titulo']}"
+    if subtitulo is None:
+        subtitulo = (f"{{\\large Selección múltiple, verdadero o falso y términos pareados}}\\\\[2pt]"
+                     f"{{\\small {niv} \\textbullet\\ {cab['oa']} \\textbullet\\ {len(sm)} de selección múltiple, "
+                     f"{len(vf)} de verdadero o falso y {len(tp)} de términos pareados ({n_tp} pares)}}")
+    t = [PREAMBULO_ITEMS % ("true" if docente else "false"),
+         f"\\estilobanco{{{niv}}}{{{cab['tema_corto']}}}",
+         "\\begin{document}",
+         f"\\begin{{center}}{{\\LARGE\\bfseries {titulo}}}\\\\[4pt]{subtitulo}\\end{{center}}",
+         r"\vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}"]
+    rom = iter(["I", "II", "III"])
+    if "SM" in partes and sm:
+        t.append(f"\\parte{{{next(rom)}. Selección múltiple}}{{Marca la alternativa correcta. Solo una es correcta.}}")
+        t.append(r"\begin{enumerate}")
+        for it in sm:
+            c, d = nombres[it["subtema"]], it["dificultad"]
+            comp = it.get("complemento")
+            t.append(f"\\needspace{{{12 if comp else 9}\\baselineskip}}\\item \\dif{{{d}}} \\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
+                     + (f"\\par\\smallskip{{\\centering {tx(comp)}\\par}}" if comp else "")
+                     + _alternativas(it["alternativas"]))
+        t.append(r"\end{enumerate}")
+    if "VF" in partes and vf:
+        t.append(f"\\parte{{{next(rom)}. Verdadero o falso}}{{Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.}}")
+        t.append(r"\begin{enumerate}[itemsep=7pt]")
+        for it in vf:
+            c, d = nombres[it["subtema"]], it["dificultad"]
+            t.append(f"\\item \\dif{{{d}}} \\vf {tx(it['enunciado'])} \\etiq{{{c}}}{{{d}}}")
+        t.append(r"\end{enumerate}")
+    if "TP" in partes and tp:
+        t.append(f"\\parte{{{next(rom)}. Términos pareados}}{{Escribe en cada línea la letra de la columna B que corresponde. En la columna B puede sobrar alguna opción.}}")
+        t.append(r"\begin{enumerate}[itemsep=14pt]")
+        for it in tp:
+            a, b = it["columna_a"], it["columna_b"]
+            cuerpo = []
+            for i in range(max(len(a), len(b))):
+                ca = f"{i + 1}. \\makebox[1cm]{{\\hrulefill}}\\ {tx(a[i])}" if i < len(a) else ""
+                cb = f"{chr(97 + i)}) {tx(b[i])}" if i < len(b) else ""
+                cuerpo.append(f"\\rule[-2.4ex]{{0pt}}{{6.4ex}}{ca} & {cb} \\\\")
+            c, d = nombres[it["subtema"]], it["dificultad"]
+            t.append(f"\\item \\dif{{{d}}} \\begin{{minipage}}[t]{{0.96\\linewidth}}\\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}\\par\\smallskip\n"
+                     "\\begin{tabular}{@{}p{0.47\\linewidth}|p{0.45\\linewidth}@{}}\n"
+                     "\\textbf{Columna A} & \\textbf{Columna B} \\\\ \\hline\n" + "\n".join(cuerpo) + "\n\\end{tabular}\\end{minipage}")
+        t.append(r"\end{enumerate}")
+    if docente:
+        t.append(solucionario_items(sm, vf, tp, nombres))
+    t.append(r"\end{document}")
+    return "\n\n".join(t)
+
+
+def solucionario_items(sm, vf, tp, nombres):
+    t = [r"\newpage\section*{Solucionario}"]
+    rom = iter(["I", "II", "III"])
+    if sm:
+        r = next(rom)
+        t.append(f"\\subsection*{{{r}. Selección múltiple: claves}}")
+        filas, fila = [], []
+        for i, it in enumerate(sm, 1):
+            fila.append(f"{i}. {it['clave']}")
+            if len(fila) == 8:
+                filas.append(fila); fila = []
+        if fila:
+            filas.append(fila + [""] * (8 - len(fila)))
+        t.append("\\begin{center}\\begin{tabular}{|c|c|c|c|c|c|c|c|}\\hline\n" + "\n".join(" & ".join(f) + r" \\ \hline" for f in filas)
+                 + "\n\\end{tabular}\\end{center}")
+        t.append(f"\\subsection*{{{r}. Análisis de distractores}}{{\\small")
+        t.append(r"\begin{enumerate}[itemsep=3pt]")
+        for it in sm:
+            errs = "; ".join(f"{L}) {tx(it['errores'][L])}" for L in LETRAS if L in it["errores"])
+            t.append(f"\\item \\textbf{{Clave {it['clave']}.}} {errs}.")
+        t.append(r"\end{enumerate}}")
+    if vf:
+        t.append(f"\\subsection*{{{next(rom)}. Verdadero o falso}}{{\\small")
+        t.append(r"\begin{enumerate}[itemsep=3pt]")
+        for it in vf:
+            t.append(f"\\item \\textbf{{{'V' if it['valor'] else 'F'}.}} {tx(it['justificacion'])}")
+        t.append(r"\end{enumerate}}")
+    if tp:
+        t.append(f"\\subsection*{{{next(rom)}. Términos pareados}}")
+        t.append(r"\begin{enumerate}[itemsep=3pt]")
+        for it in tp:
+            t.append("\\item " + ", \\ ".join(f"{k}--{c}" for k, c in it["pares"].items()))
+        t.append(r"\end{enumerate}")
+    t.append(r"\subsection*{Tabla de especificaciones}")
+    t.append(tabla_especificaciones(sm + vf + tp, nombres))
+    return "\n\n".join(t)
+
+
+def tabla_especificaciones(todos, nombres, desarrollo=()):
+    cont = []
+    for it in list(todos) + list(desarrollo):
+        if it["subtema"] not in cont:
+            cont.append(it["subtema"])
+    col_dev = bool(desarrollo)
+
+    def fila(nombre, grupo, dev):
+        cnt = [sum(i["tipo"] == k for i in grupo) for k in ("seleccion_multiple", "verdadero_falso", "terminos_pareados")]
+        celdas = [nombre] + [str(x) for x in cnt] + ([str(len(dev))] if col_dev else [])
+        celdas += [str(sum(i["dificultad"] == d for i in list(grupo) + list(dev))) for d in "BMA"]
+        return " & ".join(celdas) + r" \\"
+
+    filas = [fila(nombres[c], [i for i in todos if i["subtema"] == c], [e for e in desarrollo if e["subtema"] == c]) for c in cont]
+    filas.append(r"\hline " + fila(r"\textbf{Total}", todos, desarrollo))
+    cab = r"\textbf{Contenido} & \textbf{SM} & \textbf{VF} & \textbf{TP} & " + (r"\textbf{Des.} & " if col_dev else "") + \
+          r"\textbf{B} & \textbf{M} & \textbf{A} \\ \hline"
+    cols = "|p{6.2cm}|c|c|c|" + ("c|" if col_dev else "") + "c|c|c|"
+    return "{\\small\\begin{longtable}{" + cols + "}\\hline\n" + cab + "\n" + "\n".join(filas) + "\n\\hline\\end{longtable}}"
+
+
+def items_completo(it, nombres, docente=True):
+    return items(it["contenido"][:2], it["banco_items"], it["items"], nombres, docente=docente)
+
+
+def cargar(ruta):
+    return json.load(open(ruta, encoding="utf-8"))

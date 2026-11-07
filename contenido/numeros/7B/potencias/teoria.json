@@ -1,0 +1,911 @@
+{
+ "contenido": "7B-NUM-POT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Potencias de base 10",
+  "oa": {
+   "numero": "5",
+   "texto": "Utilizar potencias de base 10 con exponente natural:\\begin{itemize}\\item usando los términos \\textit{potencia}, \\textit{base}, \\textit{exponente}, \\textit{elevado};\\item definiendo y usando el exponente $0$ en el sistema decimal;\\item expresando números naturales en notación científica (sistema decimal);\\item resolviendo problemas, usando la notación científica.\\end{itemize}"
+  },
+  "objetivo": "Utilizar potencias de base 10 con exponente natural para descomponer números, operar y escribir cantidades muy grandes en notación científica.",
+  "indicadores": [
+   "Identifican la base, el exponente y el valor de una potencia, y la leen usando el término \\textit{elevado}.",
+   "Explican con patrones por qué $10^0=1$ y usan el exponente $0$ en el sistema decimal.",
+   "Relacionan el valor posicional con las potencias de base 10 y descomponen y componen números.",
+   "Multiplican y dividen por potencias de 10 desplazando la coma.",
+   "Multiplican y dividen potencias de base 10 contando ceros.",
+   "Escriben números naturales en notación científica y en forma estándar, y los comparan.",
+   "Resuelven problemas con cantidades muy grandes usando notación científica."
+  ],
+  "definicion": "Una \\textbf{potencia} es una multiplicación de factores iguales. En $10^n$, el $10$ es la \\textbf{base} y $n$ es el \\textbf{exponente}: indica cuántas veces se multiplica la base.",
+  "ejemplo": "$10^4=10\\cdot10\\cdot10\\cdot10=10{.}000$ \\ (se lee ``diez elevado a cuatro'')",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-NUM-POT-01",
+   "titulo": "Términos de una potencia",
+   "explicacion": "En una potencia distinguimos la \\textbf{base} (el factor que se repite), el \\textbf{exponente} (cuántas veces se repite) y la \\textbf{potencia} o valor (el resultado). Se lee ``base \\textbf{elevado a} exponente''.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos que:",
+    "contenido": "10^{3}=\\underbrace{10\\cdot10\\cdot10}_{3\\text{ factores}}=1{.}000\\\\\\text{base}=10\\qquad\\text{exponente}=3\\qquad\\text{potencia}=1{.}000"
+   },
+   "importante": [
+    "$10^3$ \\textbf{no} es $10\\cdot3=30$: es $10\\cdot10\\cdot10=1{.}000$. El exponente cuenta factores, no multiplica."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En $10^5$: la base es \\az{$10$}, el exponente es \\ro{$5$}; se lee ``diez elevado a cinco'' y vale $100{.}000$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10\\cdot10\\cdot10\\cdot10\\cdot10\\cdot10=\\ro{10^6}$ \\ (seis factores iguales a $10$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "``Diez elevado a ocho'' se escribe $\\ro{10^8}$ y vale $100{.}000{.}000$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indicar base y exponente (1 a 3), escribir como potencia (4 a 7) o escribir cómo se lee (8 a 10).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$10^7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10\\cdot10\\cdot10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10\\cdot10\\cdot10\\cdot10\\cdot10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "``diez elevado a nueve''",
+      "solucion": null
+     },
+     {
+      "enunciado": "``diez elevado a uno''",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^6$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-02",
+   "titulo": "Potencias de base 10",
+   "explicacion": "Una potencia de base 10 es un $1$ seguido de tantos ceros como indica el exponente.",
+   "definicion": "10^n=1\\underbrace{00\\dots0}_{n\\text{ ceros}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$10^3=\\ro{1{.}000}$ \\qquad $10^6=\\ro{1{.}000{.}000}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$100{.}000=\\ro{10^5}$ \\ (tiene $5$ ceros)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un millón es $10^6$ y mil millones es $\\ro{10^9}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular (1 a 5) o escribir como potencia de 10 (6 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{11}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}000{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "cien mil",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-03",
+   "titulo": "El exponente cero",
+   "explicacion": "Cada vez que el exponente baja en $1$, el valor se divide por $10$. Siguiendo el patrón, después de $10^1=10$ viene $10^0=10:10=1$.",
+   "definicion": "10^0=1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$10^0=1$, no $0$. Lo justifica el patrón: cada vez que el exponente baja en $1$, se divide por $10$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$7\\cdot10^0=7\\cdot1=\\ro{7}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10^0+10^1+10^2=1+10+100=\\ro{111}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10^3:10^3=1{.}000:1{.}000=1$, y también $10^{3-3}=10^0=\\ro{1}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-POT-F001]]",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4\\cdot10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^0+10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^1-10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6\\cdot10^1+3\\cdot10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2:10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^0\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9\\cdot10^0+9\\cdot10^1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Completa: $10^{\\square}=1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es cierto que $10^0=0$? Explica.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-POT-F001"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-POT-04",
+   "titulo": "Valor posicional y potencias de 10",
+   "explicacion": "En el sistema decimal cada posición vale $10$ veces la posición de su derecha, por eso cada posición corresponde a una potencia de $10$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En $3\\underline{8}4{.}512$ el $8$ está en las decenas de mil: vale $8\\cdot10^4=\\ro{80{.}000}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "En $70{.}2\\underline{6}1$ el $6$ está en las decenas: vale $6\\cdot10^1=\\ro{60}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "La cifra de las unidades se multiplica por $10^0=1$: en $459$ el $9$ vale $9\\cdot10^0=\\ro{9}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:7B-NUM-POT-F002]]",
+   "ejercicios": {
+    "instruccion": "Escribir el valor de la cifra subrayada como producto con una potencia de 10 y como número.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4\\underline{5}6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\underline{9}{.}120$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12{.}\\underline{3}04$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\underline{7}0{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\underline{2}8{.}001$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}00\\underline{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\underline{3}{.}450{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$64\\underline{1}{.}900$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{.}0\\underline{7}0{.}500$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\underline{6}5{.}432{.}100$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "7B-NUM-POT-F002"
+   ]
+  },
+  {
+   "subtema": "7B-NUM-POT-05",
+   "titulo": "Descomposición con potencias de 10",
+   "explicacion": "Cada cifra de un número se multiplica por la potencia de 10 que corresponde a su posición (unidades $10^0$, decenas $10^1$, centenas $10^2$, \\dots). Las cifras $0$ se pueden omitir.",
+   "definicion": "3{.}405=3\\cdot10^3+4\\cdot10^2+0\\cdot10^1+5\\cdot10^0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Las cifras $0$ no aportan término: en $40{.}206$ no aparecen $10^3$ ni $10^1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$52{.}718=\\ro{5\\cdot10^4+2\\cdot10^3+7\\cdot10^2+1\\cdot10^1+8\\cdot10^0}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$600{.}090=\\ro{6\\cdot10^5+9\\cdot10^1}$ \\ (los ceros no se escriben)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{.}020{.}300=\\ro{1\\cdot10^6+2\\cdot10^4+3\\cdot10^2}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Descomponer usando potencias de 10.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$8{.}352$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$40{.}206$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}007{.}500$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$999$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$70{.}070$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$305{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{.}468{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10{.}101$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$80{.}000{.}008$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$123{.}456$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-06",
+   "titulo": "Composición de números",
+   "explicacion": "Para componer un número a partir de su descomposición se calcula cada término y se suman. Conviene ordenar por posición y completar con ceros las posiciones que faltan.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$6\\cdot10^5+3\\cdot10^2+9\\cdot10^0=600{.}000+300+9=\\ro{600{.}309}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2\\cdot10^1+4\\cdot10^3+1\\cdot10^0=4{.}000+20+1=\\ro{4{.}021}$ \\ (el orden de los términos no importa)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5{.}080=5\\cdot10^3+\\square\\cdot10^1$: falta $\\ro{8}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Componer (1 a 8) o completar el término que falta (9 y 10).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$7\\cdot10^3+5\\cdot10^1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\cdot10^6+4\\cdot10^4+1\\cdot10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9\\cdot10^5+9\\cdot10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\cdot10^4+3\\cdot10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8\\cdot10^2+1\\cdot10^7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\cdot10^1+6\\cdot10^0+4\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1\\cdot10^9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4\\cdot10^8+4\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$30{.}607=3\\cdot10^4+6\\cdot10^{\\square}+7\\cdot10^0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$902{.}000=9\\cdot10^5+\\square$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-07",
+   "titulo": "Multiplicación por potencias de 10",
+   "explicacion": "Multiplicar por $10^n$ desplaza la coma $n$ lugares a la \\textbf{derecha}. Si faltan cifras, se agregan ceros.",
+   "definicion": "a\\cdot10^n:\\ \\text{la coma avanza } n \\text{ lugares a la derecha}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3{,}25\\cdot10^3=\\ro{3{.}250}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$48\\cdot10^4=\\ro{480{.}000}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$0{,}07\\cdot10^2=\\ro{7}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$27\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{,}6\\cdot10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}045\\cdot10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9\\cdot10^6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12{,}3\\cdot10^1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}8\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5{,}02\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$305\\cdot10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}0009\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7{,}777\\cdot10^3$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-08",
+   "titulo": "División por potencias de 10",
+   "explicacion": "Dividir por $10^n$ desplaza la coma $n$ lugares a la \\textbf{izquierda}. Si faltan cifras, se agregan ceros a la izquierda.",
+   "definicion": "a:10^n:\\ \\text{la coma retrocede } n \\text{ lugares a la izquierda}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4{.}700:10^2=\\ro{47}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$58:10^3=\\ro{0{,}058}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3{,}6:10^1=\\ro{0{,}36}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$350{.}000:10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9:10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12{.}000:10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$845:10^1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$63:10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7{,}5:10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}000{.}000:10^6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$40{.}500:10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2:10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}3:10^1$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-09",
+   "titulo": "Multiplicación y división de potencias de base 10",
+   "explicacion": "Al multiplicar potencias de base 10 se juntan los ceros: los exponentes se \\textbf{suman}. Al dividir se quitan ceros: los exponentes se \\textbf{restan}.",
+   "definicion": "10^m\\cdot10^n=10^{m+n}\\qquad\\qquad 10^m:10^n=10^{m-n}\\ \\ (m\\ge n)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Contar ceros explica las reglas: $10^3\\cdot10^2$ tiene $3+2$ ceros y $10^7:10^4$ tiene $7-4$ ceros."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$10^3\\cdot10^2=1{.}000\\cdot100=100{.}000=\\ro{10^5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10^7:10^4=10{.}000{.}000:10{.}000=1{.}000=\\ro{10^3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10^2\\cdot10^4:10^5=10^{6}:10^5=\\ro{10^1}=10$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola potencia de 10.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$10^4\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10\\cdot10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2\\cdot10^2\\cdot10^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^9:10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^6:10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^8:10^8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}000\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{10}:100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^3\\cdot10^5:10^6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(10^2\\cdot10^7):10^4$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-10",
+   "titulo": "Notación científica",
+   "explicacion": "Sirve para escribir números muy grandes de forma breve: un número mayor o igual que $1$ y menor que $10$, multiplicado por una potencia de $10$.",
+   "definicion": "a\\cdot10^n,\\qquad 1\\le a<10",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El número que acompaña a la potencia debe ser mayor o igual que $1$ y menor que $10$: $38\\cdot10^3$ no está en notación científica."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "La distancia de la Tierra al Sol es $150{.}000{.}000$ km $=\\ro{1{,}5\\cdot10^8}$ km (la coma se movió $8$ lugares).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$7{.}200{.}000=\\ro{7{,}2\\cdot10^6}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$38\\cdot10^3$ \\textbf{no} está en notación científica, porque $38\\ge10$: \\ $38\\cdot10^3=\\ro{3{,}8\\cdot10^4}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir en notación científica.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$38{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7{.}200{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$19{.}000{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$605{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$123{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$90{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5{.}060{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$27\\cdot10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$410\\cdot10^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-11",
+   "titulo": "Lectura y comparación en notación científica",
+   "explicacion": "Para escribir en forma estándar, la coma se mueve a la derecha tantos lugares como indica el exponente. Para comparar, primero se mira el \\textbf{exponente}: es mayor el de mayor exponente; si son iguales, se compara el número que acompaña.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4{,}02\\cdot10^6=\\ro{4{.}020{.}000}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$9\\cdot10^5<1{,}2\\cdot10^6$, porque $5<6$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3{,}7\\cdot10^8>3{,}1\\cdot10^8$, porque igual exponente y $3{,}7>3{,}1$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir en forma estándar (1 a 5) o comparar con $<$, $>$ o $=$ (6 a 10).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3\\cdot10^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{,}7\\cdot10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8{,}04\\cdot10^7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{,}11\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6{,}5\\cdot10^9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\cdot10^6\\ \\square\\ 9\\cdot10^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{,}4\\cdot10^3\\ \\square\\ 2{,}41\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1\\cdot10^4\\ \\square\\ 10{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7{,}2\\cdot10^{8}\\ \\square\\ 72\\cdot10^7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ordena: $1{,}2\\cdot10^7$, $\\ 5\\cdot10^6$, $\\ 9{,}9\\cdot10^5$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-NUM-POT-12",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Chile tiene aproximadamente $19{.}600{.}000$ habitantes. Escribe esa cantidad en notación científica y como descomposición en potencias de 10.",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la población en dos formas de escritura.",
+      "Dato: $19{.}600{.}000$ habitantes.",
+      "La coma se desplaza $7$ lugares: $1{,}96\\cdot10^7$. Descomposición: $1\\cdot10^7+9\\cdot10^6+6\\cdot10^5$.",
+      "$1{,}96\\cdot10^7=19{.}600{.}000$ \\checkmark. \\ Respuesta: \\ro{$1{,}96\\cdot10^7$} habitantes."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "La luz recorre aproximadamente $300{.}000$ km por segundo. Escríbelo en notación científica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un estadio tiene $4\\cdot10^4$ asientos. ¿Cuántos asientos hay en $10^2$ estadios iguales?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un libro tiene $3{,}2\\cdot10^5$ palabras. ¿Cuántas palabras hay en $10$ libros como ese?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ordena de menor a mayor las distancias al Sol: Marte $2{,}28\\cdot10^8$ km, Venus $1{,}08\\cdot10^8$ km, Júpiter $7{,}78\\cdot10^8$ km.",
+      "solucion": null
+     },
+     {
+      "enunciado": "La Región Metropolitana tiene unos $8{.}400{.}000$ habitantes y la de Magallanes unos $170{.}000$. Escribe ambas en notación científica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un camión transporta $10^4$ kg de fruta. ¿Cuántos kilogramos transportan $10^3$ camiones? ¿Y cuántas toneladas, si $1$ t $=10^3$ kg?",
+      "solucion": null
+     },
+     {
+      "enunciado": "El corazón late unas $100{.}000$ veces al día. ¿Cuántas veces late en $1{.}000$ días? Usa notación científica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un banco reparte $\\$\\,5\\cdot10^7$ en partes iguales entre $10^3$ emprendedores. ¿Cuánto recibe cada uno?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

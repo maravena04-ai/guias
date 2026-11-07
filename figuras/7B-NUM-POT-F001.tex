@@ -1,0 +1,4 @@
+\begin{center}\begin{tikzpicture}[x=1.55cm]
+\foreach \e/\v [count=\k] in {4/10{.}000,3/1{.}000,2/100,1/10,0/1} {\node at (\k,0.6) {$10^{\e}$}; \node at (\k,0) {$\v$};}
+\foreach \k in {1,2,3,4} \draw[->,mprojo] (\k+0.15,-0.35) to[bend right=40] node[below,font=\scriptsize]{$:10$} (\k+0.85,-0.35);
+\end{tikzpicture}\end{center}
