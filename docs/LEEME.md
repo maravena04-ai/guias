@@ -15,7 +15,7 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
 | `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (los scripts originales); `migracion/` (cómo se migró 7°). |
 | `legado/bancos_a_mano/` | Bancos de enteros escritos a mano. El de 7° ya está en datos; los de 8° y 1° medio, pendientes. |
-| `docs/` | Este archivo, `ESTANDAR.md`, `PROPUESTA_7B.md` y la progresión en .tex. |
+| `docs/` | Este archivo, `ESTANDAR.md`, `PROPUESTA_7B.md`, `ESTADO_NIVELES.md` (migración de 8° a 4° medio), las tablas `PROPUESTA_<NIVEL>_tablas.md` y la progresión en .tex. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
 Por ahora solo 7° básico está migrado (estado `migrado` en `numeros.json`). Los demás niveles se siguen produciendo con las fábricas.
@@ -25,6 +25,7 @@ Por ahora solo 7° básico está migrado (estado `migrado` en `numeros.json`). L
 ```bash
 python3 herramientas/validar.py                         # revisa todo; código 1 si hay errores
 python3 herramientas/armar_guia.py nivel 7B --pdf       # fichas, bancos e ítems de 7° en salida/7B/
+# Niveles migrados: 7B, 8B, 1M, 2M, 3M, 4M
 python3 herramientas/armar_guia.py ficha 7B-NUM-FRAC --pdf
 python3 herramientas/armar_guia.py receta recetas/ejemplo_prueba.json --pdf
 python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-E120 recetas/ejemplo_prueba.json

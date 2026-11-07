@@ -1,0 +1,949 @@
+{
+ "contenido": "4M-NUM-FIN",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Matemática financiera",
+  "oa": {
+   "numero": "1",
+   "texto": "Fundamentar decisiones en el ámbito financiero y económico personal o comunitario, a partir de modelos que consideren porcentajes, tasas de interés e índices económicos."
+  },
+  "objetivo": "Fundamentar decisiones financieras personales comparando modelos de interés simple y compuesto, ahorro, créditos e índices económicos.",
+  "indicadores": [
+   "Usan factores de variación para modelar aumentos y disminuciones sucesivas.",
+   "Calculan y comparan montos con interés simple y compuesto, con distintos períodos de capitalización.",
+   "Determinan tasas equivalentes, valores presentes, tiempos y tasas usando logaritmos y raíces.",
+   "Calculan el valor futuro de un ahorro periódico y la cuota de un crédito, con su costo total.",
+   "Interpretan la inflación, el IPC, la UF y la rentabilidad real.",
+   "Fundamentan decisiones financieras comparando alternativas."
+  ],
+  "definicion": "La \\textbf{matemática financiera} estudia cómo cambia el valor del dinero en el tiempo según tasas de interés e índices económicos.",
+  "ejemplo": "$\\$\\,1{.}000{.}000$ al $5\\%$ anual compuesto por $3$ años se convierten en $1{.}000{.}000\\cdot1{,}05^3=\\$\\,1{.}157{.}625$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-NUM-FIN-01",
+   "titulo": "Porcentajes y factores de variación",
+   "explicacion": "Toda variación porcentual se modela con un factor: $1+r$ si aumenta y $1-r$ si disminuye ($r$ en decimal). Las variaciones sucesivas multiplican sus factores.",
+   "definicion": "V_f=V_i\\cdot(1+r_1)(1+r_2)\\cdots(1+r_n)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un arriendo de $\\$\\,450{.}000$ sube $3{,}5\\%$: $450{.}000\\cdot1{,}035=\\ro{\\$\\,465{.}750}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Alzas de $4\\%$, $6\\%$ y $3\\%$: $1{,}04\\cdot1{,}06\\cdot1{,}03\\approx1{,}1355$: \\ro{$+13{,}55\\%$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Para recuperar una baja de $20\\%$ se necesita un alza de $\\dfrac{1}{0{,}8}-1=\\ro{25\\%}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,820{.}000$ con alza de $5{,}2\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}350{.}000$ con baja de $12\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Factor total de $+8\\%$ y $-8\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Variación total de $-10\\%$, $-10\\%$, $-10\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Alza que compensa una baja de $40\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Valor inicial si tras $+15\\%$ vale $\\$\\,92{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Variación de $\\$\\,38{.}500$ a $\\$\\,40{.}810$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Factor de $3$ alzas de $2\\%$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-02",
+   "titulo": "Interés simple",
+   "explicacion": "El interés se calcula siempre sobre el capital inicial: el monto crece de forma \\textbf{lineal}.",
+   "definicion": "I=C\\cdot r\\cdot t\\qquad M=C(1+r\\cdot t)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,800{.}000$ al $6\\%$ anual simple, $3$ años: $M=800{.}000(1+0{,}18)=\\ro{\\$\\,944{.}000}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,300{.}000$ al $1{,}5\\%$ mensual simple, $8$ meses: $I=300{.}000\\cdot0{,}015\\cdot8=\\ro{\\$\\,36{.}000}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "¿En cuánto tiempo $\\$\\,500{.}000$ al $5\\%$ anual simple ganan $\\$\\,100{.}000$? \\ $t=\\dfrac{100{.}000}{25{.}000}=\\ro{4}$ años.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el dato pedido.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$M$: $\\$\\,200{.}000$, $4\\%$, $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$I$: $\\$\\,1{.}500{.}000$, $0{,}8\\%$ mensual, $10$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "$r$: $\\$\\,400{.}000$ ganan $\\$\\,60{.}000$ en $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$t$: $\\$\\,250{.}000$ al $8\\%$ ganan $\\$\\,50{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$C$: monto $\\$\\,575{.}000$ al $5\\%$ en $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$M$: $\\$\\,90{.}000$, $12\\%$, $6$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "$I$: $\\$\\,3{.}000{.}000$, $2\\%$, $7$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$r$: el capital se duplica en $20$ años",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-03",
+   "titulo": "Interés compuesto",
+   "explicacion": "Los intereses de cada período se suman al capital y también generan intereses: el monto crece de forma \\textbf{exponencial}.",
+   "definicion": "M=C(1+r)^{t}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,400{.}000$ al $6\\%$ anual compuesto, $3$ años: $400{.}000\\cdot1{,}06^3=\\ro{\\$\\,476{.}406}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$ al $10\\%$, $2$ años: $1{.}000{.}000\\cdot1{,}21=\\ro{\\$\\,1{.}210{.}000}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Una deuda de $\\$\\,500{.}000$ al $3\\%$ mensual compuesto, sin pagar $4$ meses: $500{.}000\\cdot1{,}03^4\\approx\\ro{\\$\\,562{.}754}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el monto.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,500{.}000$, $8\\%$, $2$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,2{.}000{.}000$, $3\\%$, $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,750{.}000$, $6\\%$, $4$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,300{.}000$, $10\\%$, $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,100{.}000$, $2\\%$ mensual, $12$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,5{.}000{.}000$, $4{,}5\\%$, $10$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,60{.}000$, $50\\%$ anual, $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}200{.}000$, $1\\%$ mensual, $6$ meses",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-04",
+   "titulo": "Interés simple y compuesto",
+   "explicacion": "En el \\textbf{simple} el interés se calcula siempre sobre el capital inicial (crecimiento lineal). En el \\textbf{compuesto} se calcula sobre el monto acumulado (crecimiento exponencial). Con más de un período, el compuesto siempre da más.",
+   "definicion": "M_s=C(1+r\\cdot t)\\qquad\\qquad M_c=C(1+r)^t",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "En el compuesto se gana interés \\textbf{sobre los intereses}; por eso crece de forma exponencial."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$, $5\\%$, $3$ años: simple $\\ro{\\$\\,1{.}150{.}000}$; compuesto $\\ro{\\$\\,1{.}157{.}625}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,400{.}000$, $6\\%$, $3$ años: simple $\\$\\,472{.}000$; compuesto $\\$\\,476{.}406$; diferencia $\\ro{\\$\\,4{.}406}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "En $1$ período ambos coinciden: $C(1+r)$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:4M-NUM-FIN-F001]]",
+   "ejercicios": {
+    "instruccion": "Calcular ambos montos y su diferencia.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,500{.}000$, $8\\%$, $2$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,2{.}000{.}000$, $3\\%$, $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,750{.}000$, $6\\%$, $4$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,300{.}000$, $10\\%$, $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}000{.}000$, $10\\%$, $10$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,100{.}000$, $20\\%$, $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Conviene $10\\%$ simple o $9\\%$ compuesto a $10$ años?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Conviene $10\\%$ simple o $9\\%$ compuesto a $3$ años?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "4M-NUM-FIN-F001"
+   ]
+  },
+  {
+   "subtema": "4M-NUM-FIN-05",
+   "titulo": "Períodos de capitalización",
+   "explicacion": "Si la tasa anual $r$ se capitaliza $n$ veces al año, se usa la tasa del período $\\dfrac{r}{n}$ durante $n\\cdot t$ períodos.",
+   "definicion": "M=C\\left(1+\\dfrac{r}{n}\\right)^{n\\cdot t}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$ al $12\\%$ anual capitalizable mensualmente, $2$ años: \\ $1{.}000{.}000\\cdot1{,}01^{24}\\approx\\ro{\\$\\,1{.}269{.}735}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,500{.}000$ al $6\\%$ anual capitalizable semestralmente, $3$ años: $500{.}000\\cdot1{,}03^{6}\\approx\\ro{\\$\\,597{.}026}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$ al $8\\%$ anual capitalizable trimestralmente, $1$ año: $1{.}000{.}000\\cdot1{,}02^4\\approx\\ro{\\$\\,1{.}082{.}432}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el monto.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,500{.}000$, $6\\%$ semestral, $3$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,2{.}000{.}000$, $4\\%$ trimestral, $1$ año",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,800{.}000$, $9\\%$ anual, $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}200{.}000$, $2{,}4\\%$ mensual, $1$ año",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,300{.}000$, $12\\%$ trimestral, $2$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}000{.}000$, $6\\%$ mensual, $1$ año",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}000{.}000$, $6\\%$ diaria ($365$), $1$ año",
+      "solucion": null
+     },
+     {
+      "enunciado": "Compara los dos anteriores con $6\\%$ anual",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-06",
+   "titulo": "Tasas equivalentes y tasa efectiva anual",
+   "explicacion": "Dos tasas son \\textbf{equivalentes} si producen el mismo monto en el mismo tiempo. La \\textbf{tasa efectiva anual} permite comparar ofertas con distintos períodos.",
+   "definicion": "1+r_{\\text{anual}}=(1+i_{\\text{mensual}})^{12}\\qquad i_{\\text{mensual}}=\\sqrt[12]{1+r_{\\text{anual}}}-1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$1\\%$ mensual \\textbf{no} equivale a $12\\%$ anual compuesto, sino a $12{,}68\\%$: no se multiplica la tasa por $12$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$1\\%$ mensual equivale a $1{,}01^{12}-1\\approx\\ro{12{,}68\\%}$ anual (no $12\\%$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{,}5\\%$ mensual equivale a $1{,}015^{12}-1\\approx\\ro{19{,}56\\%}$ anual.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10\\%$ anual equivale a $\\sqrt[12]{1{,}1}-1\\approx\\ro{0{,}80\\%}$ mensual.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular la tasa equivalente pedida.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Anual de $2\\%$ mensual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Anual de $0{,}5\\%$ mensual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Anual de $3\\%$ trimestral",
+      "solucion": null
+     },
+     {
+      "enunciado": "Anual de $5\\%$ semestral",
+      "solucion": null
+     },
+     {
+      "enunciado": "Mensual de $12\\%$ anual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Mensual de $6\\%$ anual",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Rinde más $0{,}8\\%$ mensual o $10\\%$ anual?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Rinde más $4\\%$ semestral u $8{,}1\\%$ anual?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-07",
+   "titulo": "Tiempo y tasa con logaritmos",
+   "explicacion": "Para despejar el tiempo se aplican logaritmos; para la tasa, raíces.",
+   "definicion": "t=\\dfrac{\\log\\left(\\frac{M}{C}\\right)}{\\log(1+r)}\\qquad r=\\left(\\dfrac{M}{C}\\right)^{\\frac{1}{t}}-1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Duplicar al $6\\%$: \\ $t=\\dfrac{\\log2}{\\log1{,}06}\\approx\\ro{11{,}9}$ años",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Duplicar en $10$ años: \\ $r=2^{\\frac{1}{10}}-1\\approx\\ro{7{,}18\\%}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "\\textbf{Regla del 72}: el tiempo para duplicar es aproximadamente $\\dfrac{72}{\\text{tasa en }\\%}$; al $6\\%$, $\\approx\\ro{12}$ años.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Triplicar al $5\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Duplicar en $8$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "Pasar de $\\$\\,1$ a $\\$\\,1{,}5$ millones al $4\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Regla del 72 al $9\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cuadruplicar al $10\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Tasa para pasar de $\\$\\,500{.}000$ a $\\$\\,800{.}000$ en $5$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "Meses para duplicar al $2\\%$ mensual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Compara la regla del 72 con el valor exacto al $3\\%$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-08",
+   "titulo": "Valor presente",
+   "explicacion": "El \\textbf{valor presente} es el capital que hoy, invertido a una tasa $r$, alcanza un monto $M$ en $t$ períodos. Permite comparar dineros recibidos en fechas distintas.",
+   "definicion": "C=\\dfrac{M}{(1+r)^t}=M(1+r)^{-t}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Un peso hoy vale más que un peso mañana: para comparar montos en fechas distintas se llevan a la misma fecha."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para tener $\\$\\,1{.}000{.}000$ en $3$ años al $5\\%$: $C=\\dfrac{1{.}000{.}000}{1{,}05^3}\\approx\\ro{\\$\\,863{.}838}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,2{.}000{.}000$ en $4$ años al $6\\%$ valen hoy $\\approx\\ro{\\$\\,1{.}584{.}187}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "¿Qué conviene: $\\$\\,1{.}000{.}000$ hoy o $\\$\\,1{.}100{.}000$ en $2$ años, si la tasa es $6\\%$? \\ $1{.}100{.}000:1{,}06^2\\approx978{.}996<1{.}000{.}000$: \\ro{hoy}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el valor presente o decidir.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,500{.}000$ en $2$ años al $4\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,3{.}000{.}000$ en $5$ años al $7\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}000{.}000$ en $12$ meses al $1\\%$ mensual",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,10{.}000{.}000$ en $10$ años al $5\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿$\\$\\,800{.}000$ hoy o $\\$\\,900{.}000$ en $3$ años al $5\\%$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿$\\$\\,200{.}000$ hoy o $\\$\\,230{.}000$ en $2$ años al $8\\%$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Depósito hoy para tener $\\$\\,5{.}000{.}000$ en $4$ años al $6\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Valor hoy de un premio de $\\$\\,50{.}000{.}000$ a pagar en $20$ años al $4\\%$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-09",
+   "titulo": "Ahorro periódico",
+   "explicacion": "Si se deposita una cantidad fija $A$ al final de cada período a una tasa $i$, después de $n$ depósitos se acumula:",
+   "definicion": "M=A\\cdot\\dfrac{(1+i)^n-1}{i}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,50{.}000$ mensuales al $0{,}5\\%$ mensual durante $12$ meses: $M=50{.}000\\cdot\\dfrac{1{,}005^{12}-1}{0{,}005}\\approx\\ro{\\$\\,616{.}778}$ (se depositaron $\\$\\,600{.}000$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,100{.}000$ anuales al $4\\%$ durante $5$ años: $M\\approx\\ro{\\$\\,541{.}632}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Para juntar $\\$\\,2{.}000{.}000$ en $24$ meses al $0{,}5\\%$ mensual: $A=\\dfrac{2{.}000{.}000\\cdot0{,}005}{1{,}005^{24}-1}\\approx\\ro{\\$\\,78{.}641}$ al mes.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:4M-NUM-FIN-F002]]",
+   "ejercicios": {
+    "instruccion": "Calcular el monto acumulado o el depósito necesario.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,30{.}000$ mensuales, $0{,}4\\%$, $24$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,20{.}000$ mensuales, $1\\%$, $12$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,200{.}000$ anuales, $5\\%$, $10$ años",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,10{.}000$ mensuales, $0{,}3\\%$, $36$ meses",
+      "solucion": null
+     },
+     {
+      "enunciado": "Depósito mensual para $\\$\\,1{.}000{.}000$ en $10$ meses al $1\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Depósito anual para $\\$\\,5{.}000{.}000$ en $5$ años al $6\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Intereses ganados en el primer ejercicio",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué conviene: ahorrar $\\$\\,600{.}000$ de una vez hoy o $\\$\\,50{.}000$ al mes por $12$ meses, al $0{,}5\\%$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "4M-NUM-FIN-F002"
+   ]
+  },
+  {
+   "subtema": "4M-NUM-FIN-10",
+   "titulo": "Créditos en cuotas fijas",
+   "explicacion": "Un crédito de capital $C$ a una tasa $i$ por período, pagado en $n$ cuotas iguales, tiene cuota:",
+   "definicion": "\\text{Cuota}=\\dfrac{C\\cdot i}{1-(1+i)^{-n}}\\qquad\\text{Costo total}=n\\cdot\\text{Cuota}\\qquad\\text{Intereses}=n\\cdot\\text{Cuota}-C",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Compara siempre el \\textbf{costo total} ($n\\cdot$cuota) y no solo el valor de la cuota."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$ al $2\\%$ mensual en $12$ cuotas: cuota $\\approx\\ro{\\$\\,94{.}560}$; total $\\approx\\ro{\\$\\,1{.}134{.}715}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,3{.}000{.}000$ al $1{,}5\\%$ mensual en $24$ cuotas: cuota $\\approx\\ro{\\$\\,149{.}772}$; intereses $\\approx\\ro{\\$\\,594{.}535}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\$\\,10{.}000{.}000$ al $0{,}9\\%$ mensual en $48$ cuotas: cuota $\\approx\\ro{\\$\\,257{.}485}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular cuota, costo total e intereses.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,3{.}000{.}000$, $1{,}5\\%$, $24$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,500{.}000$, $3\\%$, $6$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,5{.}000{.}000$, $1\\%$, $36$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,800{.}000$, $2{,}5\\%$, $10$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,2{.}000{.}000$, $2\\%$, $12$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,2{.}000{.}000$, $2\\%$, $24$ cuotas",
+      "solucion": null
+     },
+     {
+      "enunciado": "Compara los dos anteriores: ¿qué cambia al duplicar el plazo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,15{.}000{.}000$, $0{,}8\\%$, $60$ cuotas",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-11",
+   "titulo": "Costo total y comparación de créditos",
+   "explicacion": "Para comparar créditos no basta con la cuota: hay que comparar el \\textbf{costo total} y la tasa efectiva anual. En Chile, la \\textbf{CAE} (carga anual equivalente) resume en una tasa anual todos los costos del crédito, incluidos seguros y comisiones.",
+   "definicion": "\\text{Costo total}=n\\cdot\\text{Cuota}+\\text{gastos}\\qquad\\text{a menor CAE, crédito más barato}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$\\,1{.}000{.}000$ en $12$ cuotas de $\\$\\,95{.}000$ (total $\\$\\,1{.}140{.}000$) o $24$ de $\\$\\,52{.}000$ (total $\\$\\,1{.}248{.}000$): la primera tiene \\ro{menor costo total}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Crédito A con CAE $28\\%$ y B con CAE $22\\%$ por el mismo monto y plazo: conviene \\ro{B}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un crédito con tasa $1{,}5\\%$ mensual más un seguro de $\\$\\,3{.}000$ mensual tiene un costo efectivo \\ro{mayor} que el que indica su tasa.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Comparar y decidir, justificando con cálculos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\$\\,600{.}000$: $6$ cuotas de $\\$\\,108{.}000$ o $12$ de $\\$\\,57{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Televisor: $\\$\\,399{.}990$ contado o $10$ cuotas de $\\$\\,44{.}990$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Costo total de $36$ cuotas de $\\$\\,172{.}000$ por un crédito de $\\$\\,5{.}000{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Intereses pagados en el ejercicio anterior",
+      "solucion": null
+     },
+     {
+      "enunciado": "CAE $19\\%$ o tasa mensual $1{,}6\\%$ sin gastos: ¿cuál es más cara?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Por qué una cuota más baja puede ser peor negocio?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Crédito de $\\$\\,2{.}000{.}000$: $24$ cuotas de $\\$\\,105{.}740$ más seguro de $\\$\\,2{.}500$ mensual. Costo total",
+      "solucion": null
+     },
+     {
+      "enunciado": "Calcula la tasa efectiva anual de $2\\%$ mensual",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-12",
+   "titulo": "Inflación, IPC y UF",
+   "explicacion": "La \\textbf{inflación} es el alza sostenida de precios y se mide con el \\textbf{IPC}. La \\textbf{UF} es una unidad que se reajusta con la inflación, por eso mantiene su poder adquisitivo.",
+   "definicion": "\\text{Rentabilidad real}=\\dfrac{1+r_{\\text{nominal}}}{1+\\text{inflación}}-1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Una ganancia nominal puede ser una pérdida \\textbf{real} si la inflación es mayor que la tasa obtenida."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Ahorro al $6\\%$ con inflación $4\\%$: \\ $\\dfrac{1{,}06}{1{,}04}-1\\approx\\ro{1{,}92\\%}$ real.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$12$ UF con UF a $\\$\\,39{.}000$: \\ $\\ro{\\$\\,468{.}000}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un sueldo que sube $3\\%$ con inflación de $5\\%$ pierde poder adquisitivo: $\\dfrac{1{,}03}{1{,}05}-1\\approx\\ro{-1{,}9\\%}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Inflación acumulada: $4\\%$, $6\\%$ y $3\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Sueldo $+3\\%$ con inflación $5\\%$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{.}500$ UF a pesos (UF $\\$\\,39{.}000$)",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\$\\,1{.}950{.}000$ a UF (UF $\\$\\,39{.}000$)",
+      "solucion": null
+     },
+     {
+      "enunciado": "Depósito al $7\\%$ con inflación $3\\%$: rentabilidad real",
+      "solucion": null
+     },
+     {
+      "enunciado": "Precio de $\\$\\,20{.}000$ en $3$ años con inflación de $5\\%$ anual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Arriendo de $15$ UF si la UF sube de $\\$\\,38{.}000$ a $\\$\\,39{.}520$: variación en pesos",
+      "solucion": null
+     },
+     {
+      "enunciado": "Tasa nominal necesaria para ganar $2\\%$ real con inflación $4\\%$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-13",
+   "titulo": "Índices económicos",
+   "explicacion": "Un \\textbf{índice} compara un valor con un período base (que vale $100$). La variación del índice entre dos fechas es una variación porcentual.",
+   "definicion": "\\text{Variación}=\\dfrac{\\text{Índice final}}{\\text{Índice inicial}}-1\\qquad\\text{Valor real}=\\dfrac{\\text{Valor nominal}}{\\text{Índice}}\\cdot100",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Si el IPC pasó de $112{,}4$ a $117{,}5$, la inflación fue $\\dfrac{117{,}5}{112{,}4}-1\\approx\\ro{4{,}54\\%}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un sueldo de $\\$\\,900{.}000$ con índice $120$ equivale a $\\dfrac{900{.}000}{120}\\cdot100=\\ro{\\$\\,750{.}000}$ del año base.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Si el índice de precios de la vivienda subió de $100$ a $145$ en $5$ años, la variación total es $\\ro{45\\%}$ y la anual promedio $1{,}45^{\\frac15}-1\\approx\\ro{7{,}7\\%}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular e interpretar.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "IPC de $105$ a $109{,}2$: inflación",
+      "solucion": null
+     },
+     {
+      "enunciado": "IPC de $120$ a $114$: variación",
+      "solucion": null
+     },
+     {
+      "enunciado": "Sueldo $\\$\\,1{.}200{.}000$ con índice $125$: valor en pesos del año base",
+      "solucion": null
+     },
+     {
+      "enunciado": "Índice de $100$ a $130$ en $4$ años: variación anual promedio",
+      "solucion": null
+     },
+     {
+      "enunciado": "Sueldo sube de $\\$\\,800{.}000$ a $\\$\\,880{.}000$ e IPC de $110$ a $118{,}8$: ¿ganó poder adquisitivo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una canasta cuesta $\\$\\,50{.}000$ con índice $100$. ¿Cuánto cuesta con índice $112$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Si el IPC sube $0{,}4\\%$ cada mes, inflación anual",
+      "solucion": null
+     },
+     {
+      "enunciado": "Explica por qué los arriendos y créditos hipotecarios se pactan en UF",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-NUM-FIN-14",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un televisor cuesta $\\$\\,400{.}000$ al contado o $12$ cuotas de $\\$\\,38{.}000$. ¿Qué conviene si tienes el dinero ahorrado al $0{,}5\\%$ mensual?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide decidir entre contado y cuotas.",
+      "Datos: contado $\\$\\,400{.}000$; cuotas $12\\times38{.}000=\\$\\,456{.}000$; ahorro al $0{,}5\\%$ mensual.",
+      "El valor presente de las cuotas al $0{,}5\\%$ es $38{.}000\\cdot\\dfrac{1-1{,}005^{-12}}{0{,}005}\\approx441{.}519$, mayor que $400{.}000$.",
+      "Pagar en cuotas equivale hoy a pagar $\\$\\,441{.}519$ por algo que cuesta $\\$\\,400{.}000$. Conviene \\ro{pagar al contado}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "¿Conviene $10\\%$ anual simple o $9\\%$ anual compuesto a $10$ años?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un crédito de $\\$\\,1{.}000{.}000$: ¿$12$ cuotas de $\\$\\,95{.}000$ o $24$ de $\\$\\,52{.}000$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Banco X: $0{,}8\\%$ mensual; Banco Y: $10\\%$ anual. ¿Cuál rinde más en un año?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un auto se deprecia $15\\%$ anual. ¿En cuántos años vale menos de la mitad?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Con inflación de $5\\%$ anual, ¿cuánto costará en $3$ años algo de $\\$\\,20{.}000$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una junta de vecinos quiere reunir $\\$\\,3{.}000{.}000$ en $18$ meses para una sede. ¿Cuánto deben depositar al mes al $0{,}6\\%$ mensual?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un estudiante evalúa estudiar con un crédito de $\\$\\,8{.}000{.}000$ a pagar en $10$ años al $2\\%$ anual en UF. Calcula la cuota anual y comenta el efecto de la UF.",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio ¿Qué tasa anual compuesta triplica un capital en $15$ años?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "contenido": "8B-NUM-POT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Potencias de base y exponente natural",
+  "oa": {
+   "numero": "3",
+   "texto": "Explicar la multiplicación y la división de potencias de base natural y exponente natural hasta 3, de manera concreta, pictórica y simbólica."
+  },
+  "objetivo": "Explicar y aplicar la multiplicación y la división de potencias de base y exponente natural, de manera concreta, pictórica y simbólica.",
+  "indicadores": [
+   "Representan potencias como multiplicación iterada y de forma pictórica (cuadrados, cubos y diagramas de árbol).",
+   "Calculan cuadrados y cubos y comparan potencias.",
+   "Multiplican potencias de igual base y de igual exponente, explicando la regla con la multiplicación iterada.",
+   "Dividen potencias de igual base y de igual exponente, explicando la regla con la simplificación.",
+   "Calculan operaciones combinadas respetando la prioridad de las potencias.",
+   "Resuelven problemas geométricos y de crecimiento usando potencias."
+  ],
+  "definicion": "Una \\textbf{potencia} $a^n$ es la multiplicación de la \\textbf{base} $a$ por sí misma tantas veces como indica el \\textbf{exponente} $n$.\\[a^n=\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ veces}}\\]",
+  "ejemplo": "$2^3=2\\cdot2\\cdot2=8$ \\ ; \\ $5^2=25$ \\ ; \\ $4^1=4$",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-NUM-POT-01",
+   "titulo": "La potencia como multiplicación iterada",
+   "explicacion": "Cuando un mismo factor se repite, la multiplicación se puede abreviar como potencia. El exponente cuenta los factores, \\textbf{no} multiplica a la base.",
+   "definicion": "\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ factores}}=a^n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$5^2=5\\cdot5=25$, \\textbf{no} $5\\cdot2=10$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$6\\cdot6\\cdot6=\\ro{6^3}=216$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5^2=5\\cdot5=\\ro{25}$, \\textbf{no} $5\\cdot2=10$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3^1=\\ro{3}$: un solo factor.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como potencia (1 a 5) o como multiplicación iterada y calcular (6 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$7\\cdot7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4\\cdot4\\cdot4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12\\cdot12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9\\cdot9\\cdot9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1\\cdot1\\cdot1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$11^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$13^1$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-02",
+   "titulo": "Cuadrados",
+   "explicacion": "Un número elevado a $2$ se llama \\textbf{cuadrado} porque representa el \\textbf{área} de un cuadrado cuyo lado es la base.",
+   "definicion": "a^2=a\\cdot a=\\text{área de un cuadrado de lado }a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$7^2=7\\cdot7=\\ro{49}$: un cuadrado de lado $7$ cm tiene $49$ cm$^2$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$20^2=20\\cdot20=\\ro{400}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$144$ es un cuadrado perfecto porque $144=\\ro{12^2}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-POT-F001]]",
+   "ejercicios": {
+    "instruccion": "Calcular (1 a 6) o escribir como cuadrado de un natural (7 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$6^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$13^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$15^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$30^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$64$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$121$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$225$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10{.}000$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-POT-F001"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-POT-03",
+   "titulo": "Cubos",
+   "explicacion": "Un número elevado a $3$ se llama \\textbf{cubo} porque representa el \\textbf{volumen} de un cubo cuya arista es la base.",
+   "definicion": "a^3=a\\cdot a\\cdot a=\\text{volumen de un cubo de arista }a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4^3=4\\cdot4\\cdot4=\\ro{64}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un cubo de $5$ cm de arista tiene $5^3=\\ro{125}$ cm$^3$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{.}000=\\ro{10^3}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-POT-F002]]",
+   "ejercicios": {
+    "instruccion": "Calcular (1 a 6) o escribir como cubo de un natural (7 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$20^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$512$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$729$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8{.}000$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-POT-F002"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-POT-04",
+   "titulo": "Comparación de potencias",
+   "explicacion": "Para comparar potencias se pueden calcular, o razonar: con \\textbf{igual exponente} es mayor la de mayor base; con \\textbf{igual base} (mayor que $1$) es mayor la de mayor exponente.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Bases y exponentes distintos pueden dar el mismo valor: $2^4=4^2=16$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$5^3$ y $6^3$: igual exponente, $5<6$, entonces $\\ro{5^3<6^3}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2^3$ y $3^2$: $8>9$ es falso, entonces $\\ro{2^3<3^2}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$4^2$ y $2^4$: $16=16$, entonces $\\ro{4^2=2^4}$ aunque las bases y exponentes sean distintos.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir $<$, $>$ o $=$.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3^3\\ \\square\\ 3^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7^2\\ \\square\\ 8^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3\\ \\square\\ 3^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^2\\ \\square\\ 2^5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2\\ \\square\\ 2^{10}$ \\ (calcula)",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1^3\\ \\square\\ 1^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9^2\\ \\square\\ 3^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^3\\ \\square\\ 8^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^2\\ \\square\\ 2^6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^3\\ \\square\\ 11^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-05",
+   "titulo": "Multiplicación de potencias de igual base",
+   "explicacion": "Si las potencias tienen \\textbf{igual base}, se conserva la base y se suman los exponentes: se cuentan todos los factores.",
+   "definicion": "a^m\\cdot a^n=a^{m+n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$2^3\\cdot2^2=2^5$, \\textbf{no} $4^5$: la base se conserva. Y $2^3+2^2$ \\textbf{no} se puede reducir a una potencia."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2^3\\cdot2^2=(2\\cdot2\\cdot2)\\cdot(2\\cdot2)=\\ro{2^5}=32$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5\\cdot5^2=5^1\\cdot5^2=\\ro{5^3}=125$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$4^2\\cdot4=4^{2+1}=\\ro{4^3}=64$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola potencia y calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3^2\\cdot3^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3\\cdot2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2\\cdot10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7\\cdot7^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^2\\cdot4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\cdot2^2\\cdot2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^2\\cdot6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9\\cdot9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1^3\\cdot1^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-06",
+   "titulo": "Multiplicación de potencias de igual exponente",
+   "explicacion": "Si las potencias tienen \\textbf{igual exponente}, se multiplican las bases y se conserva el exponente: se reagrupan los factores de a pares (o tríos).",
+   "definicion": "a^n\\cdot b^n=(a\\cdot b)^n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2^3\\cdot5^3=(2\\cdot5)\\cdot(2\\cdot5)\\cdot(2\\cdot5)=\\ro{10^3}=1{.}000$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$4^2\\cdot3^2=(4\\cdot3)^2=\\ro{12^2}=144$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$25^2\\cdot4^2=(25\\cdot4)^2=\\ro{100^2}=10{.}000$ \\ (más fácil que calcular $625\\cdot16$).",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola potencia y calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4^2\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3\\cdot3^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^3\\cdot2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^2\\cdot7^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$20^2\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^2\\cdot2^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$50^3\\cdot2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^2\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^3\\cdot25^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3\\cdot3^3\\cdot5^3$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-07",
+   "titulo": "División de potencias de igual base",
+   "explicacion": "Si tienen \\textbf{igual base}, se conserva la base y se restan los exponentes: al simplificar, se cancelan los factores comunes.",
+   "definicion": "a^m:a^n=a^{m-n}\\qquad(m\\ge n)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Las propiedades sirven solo con \\textbf{igual base} o \\textbf{igual exponente}: $2^3:3^2$ no se simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$5^3:5^2=\\dfrac{\\cancel{5}\\cdot\\cancel{5}\\cdot5}{\\cancel{5}\\cdot\\cancel{5}}=\\ro{5^1}=5$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2^3:2=\\ro{2^2}=4$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$7^3:7^3=\\dfrac{343}{343}=1$, y por la regla $7^{3-3}=7^0$; por eso se define $\\ro{7^0=1}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola potencia y calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$7^3:7^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^3:2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^3:10^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9^3:9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^3:4^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12^2:12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^3:3^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^3:6^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$11^3:11^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^2:5^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-08",
+   "titulo": "División de potencias de igual exponente",
+   "explicacion": "Si tienen \\textbf{igual exponente}, se dividen las bases y se conserva el exponente.",
+   "definicion": "a^n:b^n=(a:b)^n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$12^2:4^2=(12:4)^2=\\ro{3^2}=9$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{6^3}{2^3}=\\dfrac{6\\cdot6\\cdot6}{2\\cdot2\\cdot2}=\\dfrac{6}{2}\\cdot\\dfrac{6}{2}\\cdot\\dfrac{6}{2}=\\ro{3^3}=27$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$100^3:50^3=\\ro{2^3}=8$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola potencia y calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$9^3:3^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$20^2:5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^3:2^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$15^2:3^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$40^3:20^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$18^2:6^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$80^2:8^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$27^3:9^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$35^2:7^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$100^2:25^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-09",
+   "titulo": "Operaciones combinadas con potencias",
+   "explicacion": "Se respeta la prioridad: \\textbf{1)} paréntesis, \\textbf{2)} potencias, \\textbf{3)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{4)} sumas y restas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$2\\cdot5^2=50$ pero $(2\\cdot5)^2=100$: el exponente afecta solo a lo que está inmediatamente antes, salvo que haya paréntesis."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2^3+3^2=8+9=\\ro{17}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5^2-2^3\\cdot2=25-8\\cdot2=25-16=\\ro{9}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(2+3)^2-2^2-3^2=25-4-9=\\ro{12}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3^2+4^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(3+4)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^2-6^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\cdot5^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(2\\cdot5)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^3:4^2+1^3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\cdot2^3-2\\cdot3^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(9-6)^3+2^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^2:3^2\\cdot2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^3:(2^3\\cdot5^3)$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-POT-10",
+   "titulo": "Potencias y crecimiento",
+   "explicacion": "Cuando una cantidad se multiplica por el mismo número en cada etapa, la cantidad en la etapa $n$ es una potencia. Un \\textbf{diagrama de árbol} ayuda a verlo.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cada rama se divide en $3$: en la etapa $2$ hay $3^2=\\ro{9}$ ramas y en la etapa $3$, $3^3=\\ro{27}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Una bacteria se duplica cada hora: después de $3$ horas hay $2^3=\\ro{8}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Una cadena de mensajes: cada persona envía a $5$ personas. En la tercera ronda reciben $5^3=\\ro{125}$ personas.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-POT-F003]]",
+   "ejercicios": {
+    "instruccion": "Escribir como potencia y calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Ramas en la etapa $3$ si cada rama se divide en $2$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ramas en la etapa $2$ si cada rama se divide en $4$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Bacterias a las $3$ horas si se triplican cada hora.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Mensajes en la ronda $2$ si cada uno reenvía a $10$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cuadraditos de un cuadrado de lado $8$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cubitos de un cubo de arista $4$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cajas en $3$ niveles: $6$ cajas con $6$ cajas con $6$ cajas.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Abuelos y bisabuelos: ¿cuántos bisabuelos tiene una persona?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-POT-F003"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-POT-11",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una bacteria se divide en dos cada hora. Si al inicio hay $1$ bacteria, ¿cuántas hay después de $3$ horas?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la cantidad de bacterias a las $3$ horas.",
+      "Datos: parte con $1$; se duplica cada hora.",
+      "Cada hora se multiplica por $2$: $1\\cdot2\\cdot2\\cdot2=2^3=8$.[[fig:8B-NUM-POT-F004]]",
+      "Contando en el dibujo: $1\\to2\\to4\\to8$ \\checkmark. Hay \\ro{$8$ bacterias}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Un terreno cuadrado mide $9$ m de lado. ¿Cuál es su área?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un cubo tiene $5$ cm de arista. ¿Cuál es su volumen?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una caja contiene $4$ bolsas, cada bolsa $4$ paquetes y cada paquete $4$ dulces. ¿Cuántos dulces hay? Escríbelo como potencia.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una noticia la recibe $1$ persona, que la envía a $3$; cada una la reenvía a $3$ más. ¿Cuántas la reciben en la tercera ronda?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un estanque cúbico de $2$ m de arista se llena de agua. ¿Cuántos litros caben si $1$ m$^3=1{.}000$ L?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Se juntan $5^3$ cubitos de un color y $5^3$ de otro. ¿Se puede armar un cubo con todos? Explica usando $2\\cdot5^3$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un piso cuadrado de $6$ m de lado se cubre con baldosas cuadradas de $2$ m de lado. Usa $6^2:2^2$ para saber cuántas baldosas se necesitan.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un cubo de $3$ cm de arista se pinta por fuera y se corta en cubitos de $1$ cm. ¿Cuántos cubitos hay? ¿Cuántos no tienen pintura?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-POT-F004"
+   ]
+  }
+ ]
+}

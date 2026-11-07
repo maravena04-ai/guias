@@ -79,7 +79,7 @@ def revisar_latex(inf, donde, reg, permitidos, entornos):
             if not (os.path.exists(f"{RAIZ}/figuras/{c}.tex") and os.path.exists(f"{RAIZ}/figuras/{c}.svg")):
                 inf.error(6, donde + ruta, f"figura {c} no existe en figuras/ (falta .tex o .svg)")
         s = MARCA_FIG.sub("", t)
-        malos = sorted({c for c in re.findall(r"\\([A-Za-z]+)", s) if c not in permitidos})
+        malos = sorted({c for c in re.findall(r"\\\\|\\([A-Za-z]+)", s) if c and c not in permitidos})
         if malos:
             inf.error(6, donde + ruta, "comandos no permitidos: " + ", ".join("\\" + m for m in malos))
         for e in re.findall(r"\\begin\{([^}]*)\}", s):

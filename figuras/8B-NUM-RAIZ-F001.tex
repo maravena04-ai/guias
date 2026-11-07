@@ -1,0 +1,4 @@
+\begin{center}\begin{tikzpicture}[scale=0.38]
+\foreach \n/\x in {1/0,2/2.5,3/6,4/10.5} {\foreach \i in {1,...,\n} \foreach \j in {1,...,\n} \draw[fill=mpazul!15] (\x+\i-1,\j-1) rectangle +(1,1);
+\pgfmathtruncatemacro{\a}{\n*\n} \node[below] at (\x+\n/2,-0.2) {\small $\sqrt{\a}=\n$};}
+\end{tikzpicture}\end{center}

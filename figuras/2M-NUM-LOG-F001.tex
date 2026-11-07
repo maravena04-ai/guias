@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[scale=0.62]
+\draw[->] (-0.3,0)--(8.6,0) node[right]{\small $x$}; \draw[->] (0,-2.6)--(0,3.4) node[above]{\small $y$};
+\foreach \x in {1,2,4,8} \draw (\x,0.08)--(\x,-0.08) node[below,font=\scriptsize]{$\x$};
+\foreach \y in {-2,-1,1,2,3} \draw (0.08,\y)--(-0.08,\y) node[left,font=\scriptsize]{$\y$};
+\draw[mpazul,thick,domain=0.17:8.4,samples=60] plot (\x,{ln(\x)/ln(2)}); \node[mpazul,font=\small] at (7.2,2.4) {$y=\log_2x$};
+\foreach \x/\y in {0.25/-2,0.5/-1,1/0,2/1,4/2,8/3} \fill[mprojo] (\x,\y) circle (2pt);
+\end{tikzpicture}\end{center}

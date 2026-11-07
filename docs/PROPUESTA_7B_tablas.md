@@ -33,6 +33,10 @@ Antes: `7B-enteros-adicion`, 13 subtemas en la ficha. Fase I, línea enteros.
 | 7. Problemas en contextos cotidianos | 15 | 13 Resolución de problemas | problema_rutinario |
 | 8. Antecesor, sucesor, opuesto y valor absoluto | 25 | 03 Opuesto y valor absoluto (17); 02 Números enteros en la recta numérica (8) | practica |
 
+Banco escrito a mano: subtema por palabras clave y dificultad por posición (40 % B, 40 % M, 20 % A); verificado: no.
+
+Subtemas sin ejercicios en el banco: 07, 09, 10.
+
 ## 7B-NUM-DIV · Divisibilidad, MCD y m.c.m.
 
 Antes: `7B-divisibilidad`, 12 subtemas en la ficha. Fase C, línea enteros. Contenido de nivelación.
@@ -58,6 +62,10 @@ Antes: `7B-divisibilidad`, 12 subtemas en la ficha. Fase C, línea enteros. Cont
 |---|---|---|---|
 | 1. Múltiplos, divisores, primos y divisibilidad | 25 | 01 Múltiplos y divisores (11); 05 Números primos y descomposición en factores primos (8); 03 Criterios de divisibilidad (5); 12 Resolución de problemas (1) | practica (23), numero_que_falta (1), problema_rutinario (1) |
 | 2. MCD y m.c.m. mediante tabla | 25 | 08 MCD y m.c.m. mediante tabla (18); 11 ¿MCD o m.c.m.? (7) | practica (18), problema_rutinario (7) |
+
+Banco escrito a mano: subtema por palabras clave y dificultad por posición (40 % B, 40 % M, 20 % A); verificado: no.
+
+Subtemas sin ejercicios en el banco: 02, 04, 06, 07, 09, 10.
 
 ## 7B-NUM-FRAC · Fracciones y decimales positivos
 
@@ -137,6 +145,8 @@ Antes: `7B-porcentajes`, 13 subtemas en la ficha. Fase I, línea porcentajes.
 | 14. Número que falta en porcentajes | 6 | 07 ¿Qué porcentaje es? (3); 08 Cálculo del total (2); 05 Porcentaje de una cantidad (1) | numero_que_falta |
 | 15. Detecta y corrige el error | 6 | 05 Porcentaje de una cantidad (2); 08 Cálculo del total (1); 07 ¿Qué porcentaje es? (1); 02 Porcentaje, fracción y decimal (1); 09 Porcentajes mayores que $100\%$ y menores que $1\%$ (1) | detecta_el_error |
 | 16. Problemas de varios pasos | 8 | 13 Resolución de problemas | problema_no_rutinario |
+
+Subtemas sin ejercicios en el banco: 03.
 
 ## 7B-NUM-POT · Potencias de base 10
 

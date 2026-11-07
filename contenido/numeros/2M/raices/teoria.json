@@ -1,0 +1,950 @@
+{
+ "contenido": "2M-NUM-RAIZ",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Raíces enésimas",
+  "oa": {
+   "numero": "1",
+   "texto": "Realizar cálculos y estimaciones que involucren operaciones con números reales:\\begin{itemize}\\item utilizando la descomposición de raíces y las propiedades de las raíces;\\item combinando raíces con números racionales;\\item resolviendo problemas que involucren estas operaciones en contextos diversos.\\end{itemize}"
+  },
+  "objetivo": "Operar con raíces enésimas aplicando sus propiedades: simplificar, reducir raíces semejantes, racionalizar y estimar resultados.",
+  "indicadores": [
+   "Calculan raíces enésimas exactas e identifican cuándo existen en $\\mathbb{R}$.",
+   "Aplican las propiedades de las raíces para multiplicar, dividir y simplificar.",
+   "Descomponen raíces y agregan factores a una raíz para compararlas.",
+   "Suman y restan raíces semejantes y multiplican expresiones con raíces.",
+   "Racionalizan denominadores con monomios y binomios.",
+   "Estiman el valor de expresiones que combinan raíces con números racionales y resuelven problemas."
+  ],
+  "definicion": "La \\textbf{raíz enésima} de $a$ es el número $b$ que elevado a $n$ da $a$. Se llama \\textbf{índice} a $n$ y \\textbf{radicando} a $a$.\\[\\sqrt[n]{a}=b\\quad\\Longleftrightarrow\\quad b^n=a\\]Si $n$ es par, el radicando debe ser $\\ge0$; si $n$ es impar, puede ser negativo.",
+  "ejemplo": "$\\sqrt[3]{-8}=-2$ \\ ; \\ $\\sqrt[4]{81}=3$ \\ ; \\ $\\sqrt{-4}\\notin\\mathbb{R}$",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-NUM-RAIZ-01",
+   "titulo": "Cálculo de raíces enésimas",
+   "explicacion": "Se busca el número que elevado al índice da el radicando. Ayuda conocer las potencias más usadas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos que:",
+    "contenido": "2^5=32\\quad 2^6=64\\quad 2^{10}=1{.}024\\quad 3^4=81\\quad 3^5=243\\quad 4^3=64\\quad 5^3=125\\quad 5^4=625"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt[5]{243}=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[3]{-\\dfrac{27}{64}}=\\ro{-\\dfrac{3}{4}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[4]{-1}$ \\ro{no existe} en $\\mathbb{R}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular, si existe en $\\mathbb{R}$.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt[3]{125}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[5]{-32}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[6]{729}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{0{,}008}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{-81}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{-\\dfrac{1}{1000}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[10]{1{.}024}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[7]{-1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{\\dfrac{16}{625}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-02",
+   "titulo": "Raíz de una potencia",
+   "explicacion": "Si el exponente del radicando es múltiplo del índice, la raíz es exacta: se divide el exponente por el índice. Con índice par y base negativa el resultado es el valor absoluto.",
+   "definicion": "\\sqrt[n]{a^{m}}=a^{\\frac{m}{n}}\\qquad\\sqrt[n]{a^n}=\\begin{cases}a & n\\text{ impar}\\\\ |a| & n\\text{ par}\\end{cases}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$\\sqrt{x^2}=|x|$, no siempre $x$: $\\sqrt{(-5)^2}=5$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt[3]{5^6}=5^{2}=\\ro{25}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{(-7)^2}=|-7|=\\ro{7}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[4]{x^{12}}=\\ro{x^3}$ \\ (con $x\\ge0$)",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular o reducir (considera las letras positivas).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3^4}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{2^9}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{10^8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{(-5)^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{(-4)^3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[5]{a^{10}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{x^6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{8a^3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{16b^8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{25x^2y^4}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-03",
+   "titulo": "Multiplicación de raíces de igual índice",
+   "explicacion": "Las raíces de igual índice se multiplican juntando los radicandos en una sola raíz. También se usa al revés, para separar.",
+   "definicion": "\\sqrt[n]{a}\\cdot\\sqrt[n]{b}=\\sqrt[n]{a\\cdot b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}\\cdot\\sqrt{18}=\\sqrt{36}=\\ro{6}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[3]{4}\\cdot\\sqrt[3]{16}=\\sqrt[3]{64}=\\ro{4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2\\sqrt{3}\\cdot5\\sqrt{6}=10\\sqrt{18}=10\\cdot3\\sqrt2=\\ro{30\\sqrt{2}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular o reducir.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}\\cdot\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}\\cdot\\sqrt{45}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{9}\\cdot\\sqrt[3]{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{2}\\cdot\\sqrt[3]{32}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}\\cdot\\sqrt{3}\\cdot\\sqrt{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\sqrt{2}\\cdot4\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{8}\\cdot\\sqrt[4]{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{7}\\cdot\\sqrt{14}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[5]{4}\\cdot\\sqrt[5]{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(2\\sqrt{5}\\right)^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-04",
+   "titulo": "División de raíces de igual índice",
+   "explicacion": "Las raíces de igual índice se dividen juntando los radicandos en una fracción bajo una sola raíz.",
+   "definicion": "\\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}=\\sqrt[n]{\\dfrac{a}{b}}\\qquad(b\\neq0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{\\sqrt[3]{54}}{\\sqrt[3]{2}}=\\sqrt[3]{27}=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{\\sqrt{75}}{\\sqrt{3}}=\\sqrt{25}=\\ro{5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{\\dfrac{7}{25}}=\\dfrac{\\sqrt7}{\\sqrt{25}}=\\ro{\\dfrac{\\sqrt{7}}{5}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular o reducir.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{\\sqrt{72}}{\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{48}}{\\sqrt{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt[3]{250}}{\\sqrt[3]{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt[4]{162}}{\\sqrt[4]{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{6\\sqrt{20}}{3\\sqrt{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\dfrac{3}{49}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt[3]{-24}}{\\sqrt[3]{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{50}}{\\sqrt{8}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{2}\\cdot\\sqrt{30}}{\\sqrt{15}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-05",
+   "titulo": "Descomposición (simplificación) de raíces",
+   "explicacion": "Se descompone el radicando buscando factores que sean potencias del índice, y se extraen de la raíz.",
+   "definicion": "\\sqrt[n]{a^n\\cdot b}=a\\sqrt[n]{b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Conviene buscar el \\textbf{mayor} factor que sea potencia del índice; si no, hay que simplificar de nuevo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{50}=\\sqrt{25\\cdot2}=\\ro{5\\sqrt{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[3]{54}=\\sqrt[3]{27\\cdot2}=\\ro{3\\sqrt[3]{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{72}=\\sqrt{36\\cdot2}=\\ro{6\\sqrt{2}}$ \\ (conviene buscar el mayor cuadrado)",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Simplificar.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{75}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{98}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{250}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{180}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{200}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{48}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{-81}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{x^3}$ \\ ($x\\ge0$)",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-06",
+   "titulo": "Introducción de factores en una raíz",
+   "explicacion": "Un factor que multiplica a una raíz se puede ``entrar'' elevándolo al índice. Sirve para comparar raíces.",
+   "definicion": "a\\sqrt[n]{b}=\\sqrt[n]{a^n\\cdot b}\\qquad(a\\ge0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3\\sqrt{2}=\\sqrt{9\\cdot2}=\\ro{\\sqrt{18}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2\\sqrt[3]{5}=\\sqrt[3]{8\\cdot5}=\\ro{\\sqrt[3]{40}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "¿Qué es mayor, $4\\sqrt{3}$ o $5\\sqrt{2}$? \\ $\\sqrt{48}$ y $\\sqrt{50}$: $\\ro{5\\sqrt{2}>4\\sqrt{3}}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Introducir el factor en la raíz (1 a 6) o comparar (7 a 9).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\sqrt[3]{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10\\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\sqrt[4]{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{2}\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\sqrt{5}\\ \\square\\ 2\\sqrt{11}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\sqrt[3]{3}\\ \\square\\ 3\\sqrt[3]{1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6\\sqrt{2}\\ \\square\\ 4\\sqrt{5}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-07",
+   "titulo": "Adición y sustracción de raíces",
+   "explicacion": "Solo se pueden sumar o restar \\textbf{raíces semejantes}: igual índice e igual radicando. Muchas veces hay que simplificar primero.",
+   "definicion": "p\\sqrt[n]{a}+q\\sqrt[n]{a}=(p+q)\\sqrt[n]{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Solo se suman raíces \\textbf{semejantes}: $\\sqrt2+\\sqrt3\\neq\\sqrt5$. Simplifica antes de decidir."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3\\sqrt{5}+4\\sqrt{5}=\\ro{7\\sqrt{5}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{12}+\\sqrt{27}=2\\sqrt{3}+3\\sqrt{3}=\\ro{5\\sqrt{3}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{8}+\\sqrt{3}-\\sqrt{2}=2\\sqrt2-\\sqrt2+\\sqrt3=\\ro{\\sqrt{2}+\\sqrt{3}}$ \\ (no se reduce más)",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reducir.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$5\\sqrt{2}-2\\sqrt{2}+\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{8}+\\sqrt{18}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{75}-\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\sqrt{20}+\\sqrt{45}-\\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{50}-\\sqrt{32}+\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{16}+\\sqrt[3]{54}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\sqrt{48}-2\\sqrt{27}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{200}-\\sqrt{98}-\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{2}\\sqrt{12}+\\dfrac{1}{3}\\sqrt{27}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3}+\\sqrt{2}+\\sqrt{12}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-08",
+   "titulo": "Multiplicación de expresiones con raíces",
+   "explicacion": "Se aplica la propiedad distributiva y los productos notables. El producto de \\textbf{conjugados} elimina las raíces cuadradas.",
+   "definicion": "(a+b)^2=a^2+2ab+b^2\\qquad(a+b)(a-b)=a^2-b^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$(\\sqrt a+\\sqrt b)^2\\neq a+b$: falta el doble producto $2\\sqrt{ab}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}\\left(\\sqrt{8}+3\\right)=\\sqrt{16}+3\\sqrt2=\\ro{4+3\\sqrt{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(\\sqrt{5}+2\\right)\\left(\\sqrt{5}-2\\right)=5-4=\\ro{1}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(1+\\sqrt{3}\\right)^2=1+2\\sqrt3+3=\\ro{4+2\\sqrt{3}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrollar y reducir.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}\\left(\\sqrt{3}+1\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}\\left(\\sqrt{18}-\\sqrt{2}\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{7}+1\\right)\\left(\\sqrt{7}-1\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{3}+\\sqrt{2}\\right)\\left(\\sqrt{3}-\\sqrt{2}\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(2+\\sqrt{5}\\right)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{6}-\\sqrt{2}\\right)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(1+\\sqrt{2}\\right)\\left(3+\\sqrt{2}\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(2\\sqrt{3}-1\\right)\\left(2\\sqrt{3}+1\\right)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{5}-\\sqrt{3}\\right)^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-09",
+   "titulo": "Raíz de una raíz y raíces de distinto índice",
+   "explicacion": "Una raíz de una raíz es una raíz cuyo índice es el producto de los índices. Para multiplicar raíces de distinto índice se lleva a un \\textbf{índice común} (el m.c.m.).",
+   "definicion": "\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[m\\cdot n]{a}\\qquad\\sqrt[n]{a^m}=\\sqrt[n\\cdot k]{a^{m\\cdot k}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{\\sqrt[3]{64}}=\\sqrt[6]{64}=\\ro{2}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2}\\cdot\\sqrt[3]{2}=\\sqrt[6]{2^3}\\cdot\\sqrt[6]{2^2}=\\ro{\\sqrt[6]{32}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{\\sqrt{3}}{\\sqrt[4]{3}}=\\dfrac{\\sqrt[4]{9}}{\\sqrt[4]{3}}=\\ro{\\sqrt[4]{3}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como una sola raíz y calcular si es posible.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt[3]{\\sqrt{729}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\sqrt{81}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{\\sqrt[3]{512}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3}\\cdot\\sqrt[4]{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{4}\\cdot\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}\\cdot\\sqrt[3]{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt[3]{9}}{\\sqrt{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{\\sqrt{256}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-10",
+   "titulo": "Racionalización",
+   "explicacion": "Racionalizar es eliminar la raíz del denominador amplificando por una expresión conveniente. Con $\\sqrt[n]{a^m}$ se amplifica por $\\sqrt[n]{a^{n-m}}$.",
+   "definicion": "\\dfrac{a}{\\sqrt{b}}=\\dfrac{a\\sqrt{b}}{b}\\qquad\\dfrac{a}{\\sqrt[n]{b^m}}=\\dfrac{a\\sqrt[n]{b^{n-m}}}{b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{6}{\\sqrt{3}}=\\dfrac{6\\sqrt{3}}{3}=\\ro{2\\sqrt{3}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{5}{2\\sqrt{5}}=\\dfrac{5\\sqrt5}{2\\cdot5}=\\ro{\\dfrac{\\sqrt{5}}{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{4}{\\sqrt[3]{2}}\\cdot\\dfrac{\\sqrt[3]{2^2}}{\\sqrt[3]{2^2}}=\\dfrac{4\\sqrt[3]{4}}{2}=\\ro{2\\sqrt[3]{4}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Racionalizar.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{4}{\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{10}{\\sqrt{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{3}{2\\sqrt{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{\\sqrt{7}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{2}}{\\sqrt{6}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{12}{\\sqrt{8}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{6}{\\sqrt[3]{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{\\sqrt[3]{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{2}{\\sqrt[4]{2}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-11",
+   "titulo": "Racionalización con binomios",
+   "explicacion": "Si el denominador es un binomio con raíces cuadradas, se amplifica por su \\textbf{conjugado}, que cambia el signo central.",
+   "definicion": "\\dfrac{c}{\\sqrt{a}+\\sqrt{b}}\\cdot\\dfrac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{c\\left(\\sqrt{a}-\\sqrt{b}\\right)}{a-b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Para binomios se amplifica por el \\textbf{conjugado}: $(a-b)(a+b)=a^2-b^2$ elimina la raíz."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{1}{\\sqrt{5}-2}\\cdot\\dfrac{\\sqrt5+2}{\\sqrt5+2}=\\dfrac{\\sqrt5+2}{5-4}=\\ro{\\sqrt5+2}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{2}{\\sqrt{3}+1}\\cdot\\dfrac{\\sqrt3-1}{\\sqrt3-1}=\\dfrac{2(\\sqrt3-1)}{2}=\\ro{\\sqrt3-1}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{\\sqrt2}{\\sqrt3-\\sqrt2}=\\dfrac{\\sqrt2(\\sqrt3+\\sqrt2)}{3-2}=\\ro{\\sqrt6+2}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Racionalizar.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{1}{\\sqrt{2}+1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{3}{\\sqrt{5}-\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{4}{\\sqrt{7}+\\sqrt{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{3-\\sqrt{8}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{2}{\\sqrt{6}-2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{3}}{\\sqrt{3}+1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{5}{\\sqrt{6}+1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{5}+1}{\\sqrt{5}-1}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-12",
+   "titulo": "Estimación de expresiones con raíces",
+   "explicacion": "Para estimar se simplifica primero y luego se usan aproximaciones conocidas. Así se combinan raíces con números racionales.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos que:",
+    "contenido": "\\sqrt{2}\\approx1{,}414\\qquad\\sqrt{3}\\approx1{,}732\\qquad\\sqrt{5}\\approx2{,}236\\qquad\\sqrt{7}\\approx2{,}646"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{50}+1=5\\sqrt2+1\\approx5\\cdot1{,}414+1=\\ro{8{,}07}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{6}{\\sqrt{3}}=2\\sqrt3\\approx\\ro{3{,}46}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3-\\sqrt{5}\\approx3-2{,}236=\\ro{0{,}76}$: es positivo.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Simplificar y estimar a la centésima.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{8}+2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{12}-1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{75}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{10}{\\sqrt{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\sqrt{7}-5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1+\\sqrt{3}}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{20}+\\sqrt{45}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{3}{\\sqrt{2}}+\\dfrac{1}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(1+\\sqrt{2}\\right)^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-13",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "La diagonal de un cuadrado de lado $6$ cm mide $\\sqrt{6^2+6^2}$. Exprésala en su forma más simple.",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la diagonal simplificada.",
+      "Dato: lado $6$ cm; diagonal $\\sqrt{72}$.",
+      "$\\sqrt{72}=\\sqrt{36\\cdot2}=6\\sqrt{2}$ cm.",
+      "$(6\\sqrt2)^2=72$ \\checkmark. La diagonal mide \\ro{$6\\sqrt{2}\\approx8{,}49$ cm}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Un cuadrado tiene área $48$ cm$^2$. Expresa su lado simplificado.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Calcula el perímetro de un rectángulo de lados $\\sqrt{50}$ y $\\sqrt{8}$ cm.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un cubo tiene volumen $54$ cm$^3$. Expresa su arista simplificada.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un triángulo rectángulo tiene catetos $\\sqrt{3}$ y $\\sqrt{6}$ cm. Calcula su hipotenusa y su área.",
+      "solucion": null
+     },
+     {
+      "enunciado": "El período de un péndulo es $T=2\\pi\\sqrt{\\dfrac{L}{9{,}8}}$ s. ¿Cuánto vale aproximadamente si $L=2{,}45$ m? (Usa $\\pi\\approx3{,}14$.)",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un terreno rectangular mide $\\sqrt{180}$ m por $\\sqrt{20}$ m. ¿Es cuadrado un terreno de igual área y lado $\\sqrt{60}$ m? Justifica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Expresa el área de un triángulo equilátero de lado $4$ cm (altura $2\\sqrt{3}$ cm) y estímala.",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio Demuestra que $\\left(\\sqrt{3}+\\sqrt{2}\\right)\\left(\\sqrt{3}-\\sqrt{2}\\right)=1$ y usa este resultado para racionalizar $\\dfrac{1}{\\sqrt{3}+\\sqrt{2}}$.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

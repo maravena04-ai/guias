@@ -1,0 +1,6 @@
+\begin{center}\begin{tikzpicture}[scale=0.5,every node/.style={circle,fill=mpazul!60,inner sep=1.6pt}]
+\node (r) at (0,0) {};
+\foreach \a in {-1,0,1} {\node (n\a) at (\a*4,-1.4) {}; \draw (r)--(n\a);
+ \foreach \b in {-1,0,1} {\node (m\a\b) at (\a*4+\b*1.2,-2.8) {}; \draw (n\a)--(m\a\b);}}
+\node[fill=none] at (8,0) {\small $3^0=1$}; \node[fill=none] at (8,-1.4) {\small $3^1=3$}; \node[fill=none] at (8,-2.8) {\small $3^2=9$};
+\end{tikzpicture}\end{center}

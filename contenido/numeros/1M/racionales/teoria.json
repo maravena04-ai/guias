@@ -1,0 +1,456 @@
+{
+ "contenido": "1M-NUM-RAC",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Números Racionales ($\\mathbb{Q}$)",
+  "oa": {
+   "numero": "1",
+   "texto": "Calcular operaciones con números racionales en forma simbólica."
+  },
+  "objetivo": "Calcular operaciones combinadas con números racionales en forma simbólica, incluyendo fracciones compuestas y decimales periódicos y semiperiódicos.",
+  "indicadores": [
+   "Reconocen la densidad de $\\mathbb{Q}$ y encuentran racionales entre dos dados.",
+   "Resuelven operaciones combinadas con paréntesis, corchetes y llaves.",
+   "Resuelven fracciones compuestas.",
+   "Clasifican decimales en finitos, periódicos y semiperiódicos usando el denominador.",
+   "Transforman decimales a fracción y operan con decimales periódicos.",
+   "Resuelven problemas rutinarios y no rutinarios con racionales."
+  ],
+  "definicion": "El conjunto de los \\textbf{números racionales $(\\mathbb{Q})$} está formado por los números que pueden escribirse de la forma $\\dfrac{a}{b}$, con $a,b\\in\\mathbb{Z}$ y $b\\neq0$.\\[\\mathbb{Q}=\\left\\{\\dfrac{a}{b}\\ \\Big/\\ a,b\\in\\mathbb{Z},\\ b\\neq0\\right\\}\\]",
+  "ejemplo": "$\\dfrac{1}{2}$ \\ ; \\ $\\dfrac{4}{1}$ \\ ; \\ $-\\dfrac{4}{3}$ \\ ; \\ $1$ \\ ; \\ $0{,}\\overline{2}$ \\ ; \\ $-2{,}\\overline{5}$",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-NUM-RAC-01",
+   "titulo": "Densidad de los racionales",
+   "explicacion": "Entre dos racionales distintos siempre hay otro racional, y por lo tanto infinitos. Una forma de encontrarlo es el \\textbf{promedio}; otra, amplificar hasta que haya espacio entre los numeradores.",
+   "definicion": "p<q\\quad\\Longrightarrow\\quad p<\\dfrac{p+q}{2}<q",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Entre $\\dfrac{2}{5}=\\dfrac{28}{70}$ y $\\dfrac{3}{7}=\\dfrac{30}{70}$ está $\\ro{\\dfrac{29}{70}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "El promedio de $-\\dfrac{3}{4}$ y $\\dfrac{5}{6}$ es $\\dfrac{1}{2}\\left(-\\dfrac{9}{12}+\\dfrac{10}{12}\\right)=\\ro{\\dfrac{1}{24}}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Encontrar lo que se pide.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un racional entre $\\dfrac{1}{3}$ y $\\dfrac{1}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Tres racionales entre $-\\dfrac{1}{2}$ y $-\\dfrac{1}{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "El promedio de $\\dfrac{2}{3}$ y $-\\dfrac{1}{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un racional entre $0{,}\\overline{3}$ y $0{,}34$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Enteros entre $-\\dfrac{17}{4}$ y $\\dfrac{9}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un racional entre $1{,}99$ y $2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-02",
+   "titulo": "Operaciones combinadas",
+   "explicacion": "Se resuelve primero lo más interior: paréntesis, luego corchetes y luego llaves. Dentro de cada agrupación se respeta la prioridad: multiplicaciones y divisiones antes que adiciones y sustracciones.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Prioridad:",
+    "contenido": "(\\ )\\ \\to\\ [\\ ]\\ \\to\\ \\{\\ \\}\\ \\to\\ \\cdot\\ \\text{y}\\ :\\ \\to\\ +\\ \\text{y}\\ -"
+   },
+   "importante": [
+    "Un signo $-$ delante de un paréntesis cambia el signo de \\textbf{todo} su resultado."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{2}{3}-\\dfrac{1}{2}\\cdot\\left[\\dfrac{5}{6}-\\ro{\\left(-\\dfrac{1}{3}\\right)}\\right]=\\dfrac{2}{3}-\\dfrac{1}{2}\\cdot\\az{\\dfrac{7}{6}}=\\dfrac{8}{12}-\\dfrac{7}{12}=\\ro{\\dfrac{1}{12}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$4-\\left(\\dfrac{1}{3}-\\dfrac{13}{12}\\right):\\dfrac{1}{2}=4-\\az{\\left(-\\dfrac{3}{4}\\right)}:\\dfrac{1}{2}=4+\\dfrac{3}{2}=\\ro{\\dfrac{11}{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{5}{6}-\\left\\{\\dfrac{1}{2}-\\left[\\dfrac{2}{3}-\\left(\\dfrac{1}{4}+\\dfrac{1}{6}\\right)\\right]\\right\\}=\\dfrac{5}{6}-\\left\\{\\dfrac{1}{2}-\\dfrac{1}{4}\\right\\}=\\ro{\\dfrac{7}{12}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(\\dfrac{1}{2}-\\dfrac{1}{4}\\right)\\cdot 3=$",
+      "solucion": "$\\dfrac{3}{4}$"
+     },
+     {
+      "enunciado": "$2\\cdot \\left(\\dfrac{7}{3}-\\dfrac{1}{6}\\right)-\\left(\\dfrac{5}{6}-\\dfrac{10}{3}\\right)\\cdot \\left(-2\\right)=$",
+      "solucion": "$-\\dfrac{2}{3}$"
+     },
+     {
+      "enunciado": "$\\dfrac{1}{2}:\\left(\\dfrac{3}{5}-\\dfrac{7}{15}\\right)-\\dfrac{3}{4}:\\left(\\dfrac{1}{8}-\\dfrac{7}{16}\\right)-\\dfrac{3}{8}=$",
+      "solucion": "$\\dfrac{231}{40}$"
+     },
+     {
+      "enunciado": "$\\left[2-\\left(\\dfrac{1}{3}:\\dfrac{5}{12}-\\left(\\dfrac{5}{6}-\\dfrac{1}{4}\\right)\\right)\\right]:\\dfrac{5}{6}=$",
+      "solucion": "$\\dfrac{107}{50}$"
+     },
+     {
+      "enunciado": "$-\\dfrac{1}{2}\\cdot \\left(\\dfrac{2}{5}-\\dfrac{3}{4}\\right)-\\dfrac{3}{10}:\\left(-3\\right)=$",
+      "solucion": "$\\dfrac{11}{40}$"
+     },
+     {
+      "enunciado": "$\\left\\{\\left[\\dfrac{3}{2}-1\\right]\\cdot 4-\\dfrac{1}{3}\\right\\}:\\dfrac{5}{6}=$",
+      "solucion": "$2$"
+     },
+     {
+      "enunciado": "$1-\\dfrac{1}{2}\\cdot \\left[1-\\dfrac{1}{3}\\cdot \\left(1-\\dfrac{1}{4}\\right)\\right]=$",
+      "solucion": "$\\dfrac{5}{8}$"
+     },
+     {
+      "enunciado": "$\\left(2\\dfrac{1}{3}-1\\dfrac{1}{2}\\right)\\cdot \\left(1\\dfrac{1}{5}:\\dfrac{3}{10}\\right)=$",
+      "solucion": "$\\dfrac{10}{3}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-03",
+   "titulo": "Fracciones compuestas",
+   "explicacion": "Son fracciones con fracciones en el numerador o el denominador. Se resuelven \\textbf{desde la más interior hacia afuera}, recordando que la raya de fracción es una división.",
+   "definicion": "\\dfrac{\\ \\dfrac{a}{b}\\ }{\\ \\dfrac{c}{d}\\ }=\\dfrac{a}{b}:\\dfrac{c}{d}=\\dfrac{a\\cdot d}{b\\cdot c}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{1}{1-\\az{\\dfrac{1}{3}}}=\\dfrac{1}{\\az{\\dfrac{2}{3}}}=\\ro{\\dfrac{3}{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{1}{1-\\dfrac{1}{\\az{1+\\dfrac{1}{2}}}}=\\dfrac{1}{1-\\ci{\\dfrac{2}{3}}}=\\ro{3}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{\\dfrac{2}{3}+\\dfrac{1}{6}}{\\dfrac{5}{4}}=$",
+      "solucion": "$\\dfrac{2}{3}$"
+     },
+     {
+      "enunciado": "$\\dfrac{\\dfrac{3}{4}-1}{\\dfrac{1}{2}+\\dfrac{1}{8}}=$",
+      "solucion": "$-\\dfrac{2}{5}$"
+     },
+     {
+      "enunciado": "$2+\\dfrac{1}{2+\\dfrac{1}{2}}=$",
+      "solucion": "$\\dfrac{12}{5}$"
+     },
+     {
+      "enunciado": "$\\dfrac{1-\\dfrac{1}{3}}{1+\\dfrac{1}{3}}=$",
+      "solucion": "$\\dfrac{1}{2}$"
+     },
+     {
+      "enunciado": "$1+\\dfrac{1}{1+\\dfrac{1}{1+\\dfrac{1}{2}}}=$",
+      "solucion": "$\\dfrac{8}{5}$"
+     },
+     {
+      "enunciado": "$\\dfrac{-\\dfrac{1}{2}\\cdot \\dfrac{4}{5}}{\\dfrac{2}{3}-\\dfrac{3}{2}}=$",
+      "solucion": "$\\dfrac{12}{25}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-04",
+   "titulo": "Representación decimal de una fracción",
+   "explicacion": "Al dividir numerador por denominador se obtiene un decimal \\textbf{finito}, \\textbf{periódico} (se repite un grupo de cifras desde la coma) o \\textbf{semiperiódico} (hay cifras no periódicas, el \\textbf{anteperíodo}, antes del período). Los decimales infinitos no periódicos son \\textbf{irracionales}.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Criterio (fracción irreductible):",
+    "contenido": "\\text{denominador con solo factores }2\\text{ y/o }5\\to\\text{finito}\\\\\\text{sin factores }2\\text{ ni }5\\to\\text{periódico}\\qquad\\text{con ambos tipos}\\to\\text{semiperiódico}"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{7}{20}=0{,}35$ \\ ($20=2^2\\cdot5$, finito)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{8}{9}=0{,}\\overline{8}$ \\ ($9=3^2$, periódico)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{5}{18}=0{,}2\\overline{7}$ \\ ($18=2\\cdot3^2$, semiperiódico)",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Sin dividir, predecir el tipo; luego comprobar.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{4}{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{8}{9}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{11}{90}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{7}{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{2}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{13}{40}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{5}{66}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{231}{90}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-05",
+   "titulo": "Transformación de decimal a fracción",
+   "explicacion": "Llamamos \\textbf{cifra significativa} a la lectura del número sin la coma.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "En el semiperiódico se resta \\textbf{todo lo que está antes del período}, no solo la parte entera: $2{,}3\\overline{1}=\\dfrac{231-23}{90}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$1{,}\\overline{6}=\\dfrac{\\az{16}-\\ro{1}}{9}=\\dfrac{15}{9}=\\ro{\\dfrac{5}{3}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{,}3\\overline{16}=\\dfrac{\\az{1.316}-\\ro{13}}{990}=\\ro{\\dfrac{1.303}{990}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-2{,}5\\overline{7}=-\\dfrac{\\az{257}-\\ro{25}}{90}=\\ro{-\\dfrac{116}{45}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "\\begin{itemize}\n\\item \\textbf{\\textit{Finito:}} la cifra significativa sobre $10$, $100$, $1{.}000$, \\dots \\definicion{a{,}bc=\\dfrac{abc}{100}}\n\\item \\textbf{\\textit{Periódico:}} cifra significativa \\textbf{menos la parte entera}, sobre tantos $9$ como cifras tenga el período. \\definicion{a{,}\\overline{bc}=\\dfrac{abc-a}{99}}\n\\item \\textbf{\\textit{Semiperiódico:}} cifra significativa \\textbf{menos lo anterior al período}, sobre tantos $9$ como cifras del período seguidos de tantos $0$ como cifras del anteperíodo. \\definicion{a{,}b\\overline{c}=\\dfrac{abc-ab}{90}}\n\\end{itemize}",
+   "ejercicios": {
+    "instruccion": "Transformar a fracción irreductible.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2{,}15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3{,}\\overline{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3{,}\\overline{51}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{,}1\\overline{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3{,}14\\overline{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}2\\overline{68}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-5{,}\\overline{83}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-7{,}4\\overline{1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}0\\overline{45}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$12{,}\\overline{3}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-06",
+   "titulo": "Operatoria con decimales periódicos",
+   "explicacion": "No se opera directamente con infinitas cifras: primero se transforma cada decimal a fracción.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$0{,}\\overline{9}=1$: no es ``casi'' $1$, es exactamente $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$0{,}\\overline{3}+0{,}\\overline{6}=\\az{\\dfrac{3}{9}}+\\az{\\dfrac{6}{9}}=\\ro{1}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$0{,}1\\overline{6}:0{,}\\overline{3}=\\az{\\dfrac{15}{90}}:\\az{\\dfrac{3}{9}}=\\dfrac{1}{6}\\cdot3=\\ro{\\dfrac{1}{2}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$1,\\overline{2}-0,\\overline{4}=$",
+      "solucion": "$0,\\overline{7}$"
+     },
+     {
+      "enunciado": "$0,\\overline{6}\\cdot 1,5=$",
+      "solucion": "$1$"
+     },
+     {
+      "enunciado": "$0,\\overline{27}+0,\\overline{72}=$",
+      "solucion": "$1$"
+     },
+     {
+      "enunciado": "$2,\\overline{3}\\cdot 3-0,\\overline{9}=$",
+      "solucion": "$6$"
+     },
+     {
+      "enunciado": "$0,8\\overline{3}-0,\\overline{3}=$",
+      "solucion": "$0,5$"
+     },
+     {
+      "enunciado": "$\\dfrac{0,\\overline{6}}{0,1\\overline{6}}=$",
+      "solucion": "$4$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-NUM-RAC-07",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un estanque contiene $\\dfrac{1}{6}$ de su capacidad. Si se agregan $64$ litros llega a la mitad. ¿Cuál es su capacidad?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la capacidad total.",
+      "Datos: tiene $\\dfrac{1}{6}$; con $64$ L más llega a $\\dfrac{1}{2}$.",
+      "Los $64$ L son $\\dfrac{1}{2}-\\dfrac{1}{6}=\\dfrac{1}{3}$ del estanque: $64:\\dfrac{1}{3}=192$ L.",
+      "$\\dfrac{192}{6}+64=96=\\dfrac{192}{2}$ \\checkmark. Capacidad: \\ro{$192$ L}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Una joven ahorra $\\$\\,12{.}000$ de su mesada y gasta lo restante, que es $\\dfrac{2}{3}$ del total. ¿Cuánto recibe?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Andrea gasta $\\dfrac{2}{5}$ de su sueldo en arriendo, $\\dfrac{1}{4}$ del resto en comida y le quedan $\\$\\,360{.}000$. ¿Sueldo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una llave llena un estanque en $4$ h y un desagüe lo vacía en $12$ h. Abiertos ambos, ¿cuánto tarda en llenarse?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un ciclista recorre $\\dfrac{2}{7}$ de una ruta el lunes, $\\dfrac{1}{3}$ del resto el martes y le quedan $40$ km. ¿Largo total?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un precio sube $\\dfrac{1}{5}$ y luego baja $\\dfrac{1}{6}$ del nuevo valor. ¿Cambió respecto del original?",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio Calcula $\\dfrac{1}{1\\cdot2}+\\dfrac{1}{2\\cdot3}+\\dfrac{1}{3\\cdot4}+\\dots+\\dfrac{1}{9\\cdot10}$.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

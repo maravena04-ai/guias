@@ -1,0 +1,875 @@
+{
+ "contenido": "8B-NUM-RAIZ",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Raíz cuadrada",
+  "oa": {
+   "numero": "4",
+   "texto": "Mostrar que comprenden las raíces cuadradas de números naturales:\\begin{itemize}\\item estimándolas de manera intuitiva;\\item representándolas de manera concreta, pictórica y simbólica;\\item aplicándolas en situaciones geométricas y en la vida diaria.\\end{itemize}"
+  },
+  "objetivo": "Calcular y estimar raíces cuadradas de números naturales, representándolas de forma pictórica y aplicándolas en situaciones geométricas y cotidianas.",
+  "indicadores": [
+   "Reconocen cuadrados perfectos y relacionan la raíz cuadrada con el lado de un cuadrado de área dada.",
+   "Calculan raíces cuadradas exactas, también de números grandes mediante descomposición en factores primos.",
+   "Estiman raíces no exactas entre dos naturales consecutivos y las aproximan a la décima.",
+   "Ubican raíces cuadradas en la recta numérica.",
+   "Aplican propiedades de la raíz cuadrada y calculan operaciones combinadas.",
+   "Resuelven problemas geométricos y cotidianos con raíces cuadradas."
+  ],
+  "definicion": "La \\textbf{raíz cuadrada} de un número $a\\ge0$ es el número $b\\ge0$ que elevado al cuadrado da $a$.\\[\\sqrt{a}=b\\quad\\Longleftrightarrow\\quad b^2=a\\]",
+  "ejemplo": "$\\sqrt{49}=7$ porque $7^2=49$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-NUM-RAIZ-01",
+   "titulo": "Cuadrados perfectos",
+   "explicacion": "Un \\textbf{cuadrado perfecto} es el cuadrado de un natural: $1,4,9,16,25,\\dots$ Se pueden ordenar como cuadrados de puntos o de baldosas.",
+   "definicion": "n^2=n\\cdot n:\\qquad 1,\\ 4,\\ 9,\\ 16,\\ 25,\\ 36,\\ 49,\\ 64,\\ 81,\\ 100,\\ 121,\\ 144,\\dots",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "La última cifra de un cuadrado perfecto solo puede ser $0,1,4,5,6$ o $9$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$196$ es cuadrado perfecto porque $14^2=\\ro{196}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$50$ \\ro{no} es cuadrado perfecto: $7^2=49$ y $8^2=64$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "La última cifra de un cuadrado perfecto nunca es $2,3,7$ u $8$: $\\ro{378}$ no es cuadrado perfecto.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-RAIZ-F001]]",
+   "ejercicios": {
+    "instruccion": "Indicar si es cuadrado perfecto; si lo es, escribirlo como $n^2$.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$64$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$90$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$169$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$200$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$225$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$289$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$300$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$400$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{.}500$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-RAIZ-F001"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-02",
+   "titulo": "La raíz cuadrada como lado de un cuadrado",
+   "explicacion": "Si un cuadrado tiene área $A$, su lado mide $\\sqrt{A}$. Si $A$ no es cuadrado perfecto, el lado existe igual, pero no es un número natural.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un cuadrado de $81$ cm$^2$ tiene lado $\\sqrt{81}=\\ro{9}$ cm.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Con $25$ baldosas cuadradas iguales se arma un cuadrado de $\\sqrt{25}=\\ro{5}$ baldosas por lado.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Con $30$ baldosas \\ro{no} se puede armar un cuadrado completo: $5^2=25<30<36=6^2$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-RAIZ-F002]]",
+   "ejercicios": {
+    "instruccion": "Calcular el lado del cuadrado o responder.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Área $16$ cm$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área $121$ m$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área $400$ cm$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área $1$ m$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área $10{.}000$ m$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área $625$ cm$^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Se puede armar un cuadrado con $48$ fichas?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Y con $144$ fichas?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuántas fichas faltan a $40$ para armar un cuadrado?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-RAIZ-F002"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-03",
+   "titulo": "La raíz cuadrada como operación inversa",
+   "explicacion": "Elevar al cuadrado y sacar raíz cuadrada son operaciones \\textbf{inversas}: una deshace a la otra (para números no negativos).",
+   "definicion": "\\sqrt{a^2}=a\\qquad\\left(\\sqrt{a}\\right)^2=a\\qquad(a\\ge0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$\\sqrt{81}=9$ (no $\\pm9$): la raíz cuadrada de un número es siempre \\textbf{no negativa}."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{13^2}=\\ro{13}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(\\sqrt{7}\\right)^2=\\ro{7}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{81}=9$ (no $-9$): la raíz cuadrada es siempre \\ro{no negativa}, aunque $(-9)^2=81$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{36}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{8^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{11}\\right)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{5}\\right)^2+\\sqrt{5^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{100}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{20^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt{3}\\right)^2\\cdot\\left(\\sqrt{3}\\right)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{144}-\\sqrt{12^2}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-04",
+   "titulo": "Raíz cuadrada de números grandes",
+   "explicacion": "Se descompone el número en factores primos y se agrupan de a pares iguales: de cada par sale un factor fuera de la raíz.",
+   "definicion": "\\sqrt{p^2\\cdot q^2}=p\\cdot q",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{3{.}600}=\\sqrt{36\\cdot100}=6\\cdot10=\\ro{60}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{1{.}764}=\\sqrt{2^2\\cdot3^2\\cdot7^2}=2\\cdot3\\cdot7=\\ro{42}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{576}=\\sqrt{2^6\\cdot3^2}=2^3\\cdot3=\\ro{24}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular usando la descomposición en factores primos.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{324}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{441}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{784}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{900}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{1{.}296}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2{.}025}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{4{.}900}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{1{.}225}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{10{.}000}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3{.}136}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-05",
+   "titulo": "Estimación de raíces no exactas",
+   "explicacion": "Si un número no es cuadrado perfecto, su raíz está entre las raíces de los cuadrados perfectos más cercanos.",
+   "definicion": "a^2<n<b^2\\quad\\Longrightarrow\\quad a<\\sqrt{n}<b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "La raíz queda más cerca del natural cuyo cuadrado está más cerca: $\\sqrt{99}\\approx10$ porque $99$ está muy cerca de $100$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{30}$: \\ $25<30<36$, entonces $\\ro{5<\\sqrt{30}<6}$, más cerca de $5$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{99}$: \\ $81<99<100$, entonces $\\ro{9<\\sqrt{99}<10}$, muy cerca de $10$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{150}$: \\ $144<150<169$, entonces $\\ro{12<\\sqrt{150}<13}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indicar entre qué naturales consecutivos está cada raíz y a cuál está más cerca.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{50}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{70}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{90}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{150}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{200}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{27}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{115}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{620}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-06",
+   "titulo": "Aproximación a la décima",
+   "explicacion": "Después de ubicar la raíz entre dos naturales, se prueba con decimales (\\textbf{tanteo}) elevando al cuadrado hasta encerrarla entre dos décimas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{20}$: $4^2=16$ y $5^2=25$. Probamos $4{,}4^2=19{,}36$ y $4{,}5^2=20{,}25$: entonces $\\ro{4{,}4<\\sqrt{20}<4{,}5}$, $\\sqrt{20}\\approx4{,}5$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2}$: $1{,}4^2=1{,}96$ y $1{,}5^2=2{,}25$, entonces $\\sqrt2\\approx\\ro{1{,}4}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{60}$: $7{,}7^2=59{,}29$ y $7{,}8^2=60{,}84$, entonces $\\sqrt{60}\\approx\\ro{7{,}7}$ (más cerca de $7{,}7$).",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Aproximar a la décima por tanteo (sin calculadora).",
+    "columnas": 4,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{18}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{30}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{40}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{55}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{75}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-07",
+   "titulo": "Raíces cuadradas en la recta numérica",
+   "explicacion": "Una raíz no exacta se ubica entre los naturales que la encierran. También puede construirse con la diagonal de un cuadrado y trasladarse con un compás.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}$ es la diagonal de un cuadrado de lado $1$: con el compás se lleva a la recta y queda entre $1$ y $2$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{7}$ está entre $2$ y $3$, más cerca de $3$ porque $7$ está más cerca de $9$ que de $4$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Orden: $\\sqrt{5}<\\sqrt{8}<3<\\sqrt{10}$, porque $5<8<9<10$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-RAIZ-F003]]",
+   "ejercicios": {
+    "instruccion": "Ubicar en una recta numérica (1 a 4) u ordenar de menor a mayor (5 a 8).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{15}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{24}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{12},\\ 3,\\ \\sqrt{8},\\ 4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{50},\\ 7{,}5,\\ \\sqrt{40},\\ 6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{17},\\ \\sqrt{26},\\ 5,\\ 4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{99},\\ 10,\\ \\sqrt{80},\\ 9{,}5$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-RAIZ-F003"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-08",
+   "titulo": "Raíz cuadrada de fracciones y decimales",
+   "explicacion": "Se calcula la raíz del numerador y la del denominador. Un decimal se transforma primero a fracción decimal.",
+   "definicion": "\\sqrt{\\dfrac{a}{b}}=\\dfrac{\\sqrt{a}}{\\sqrt{b}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{\\dfrac{25}{64}}=\\ro{\\dfrac{5}{8}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{0{,}49}=\\sqrt{\\dfrac{49}{100}}=\\ro{0{,}7}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{1{,}44}=\\sqrt{\\dfrac{144}{100}}=\\ro{1{,}2}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{\\dfrac{9}{16}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\dfrac{100}{49}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\dfrac{1}{81}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0{,}36}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0{,}01}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2{,}25}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0{,}0004}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\dfrac{121}{144}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{6{,}25}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-09",
+   "titulo": "Propiedades de la raíz cuadrada",
+   "explicacion": "La raíz de un producto es el producto de las raíces, y la raíz de un cociente es el cociente de las raíces. Pero la raíz \\textbf{no} se distribuye en sumas ni restas.",
+   "definicion": "\\sqrt{a\\cdot b}=\\sqrt{a}\\cdot\\sqrt{b}\\qquad\\sqrt{a:b}=\\sqrt{a}:\\sqrt{b}\\qquad\\sqrt{a+b}\\neq\\sqrt{a}+\\sqrt{b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$\\sqrt{9+16}=5$, pero $\\sqrt9+\\sqrt{16}=7$: la raíz \\textbf{no} se distribuye en la suma."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{4\\cdot25}=\\sqrt4\\cdot\\sqrt{25}=2\\cdot5=\\ro{10}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2}\\cdot\\sqrt{8}=\\sqrt{16}=\\ro{4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{9+16}=\\sqrt{25}=5$, pero $\\sqrt9+\\sqrt{16}=3+4=7$: \\ro{no son iguales}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular aplicando propiedades.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{9\\cdot49}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3}\\cdot\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}\\cdot\\sqrt{20}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{900:36}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{72}}{\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{36+64}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{36}+\\sqrt{64}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{169-25}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}\\cdot\\sqrt{3}\\cdot\\sqrt{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{16\\cdot81\\cdot100}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-10",
+   "titulo": "Operaciones combinadas con raíces",
+   "explicacion": "La raíz se calcula antes que las multiplicaciones y sumas, como las potencias. Lo que está bajo la raíz se calcula primero (actúa como paréntesis).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3\\cdot\\sqrt{49}-2^3=3\\cdot7-8=\\ro{13}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{5^2-4^2}=\\sqrt{25-16}=\\sqrt9=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{\\sqrt{81}+\\sqrt{9}}{\\sqrt{16}}=\\dfrac{9+3}{4}=\\ro{3}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{25}+\\sqrt{144}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{100}-\\sqrt{36}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\cdot\\sqrt{64}+1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3^2+4^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{13^2-12^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(\\sqrt{49}-\\sqrt{4})^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2^6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{121}:\\sqrt{1}+\\sqrt{0}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{400}}{\\sqrt{25}}-\\sqrt{4}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10-\\sqrt{10^2-8^2}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-11",
+   "titulo": "Raíces en situaciones geométricas",
+   "explicacion": "Cuando se conoce el área de un cuadrado, la raíz da el lado; con el lado se obtienen el perímetro, la diagonal o la cantidad de piezas por lado.",
+   "definicion": "\\text{lado}=\\sqrt{A}\\qquad P=4\\sqrt{A}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un huerto cuadrado de $64$ m$^2$ tiene lado $8$ m y perímetro $4\\cdot8=\\ro{32}$ m.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Un cuadrado de $50$ cm$^2$ tiene lado $\\sqrt{50}\\approx\\ro{7{,}1}$ cm (porque $7{,}1^2=50{,}41$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Dos cuadrados de áreas $9$ y $16$ cm$^2$ unidos por un lado forman un rectángulo de $3+4=\\ro{7}$ cm de largo.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Perímetro de un cuadrado de área $81$ cm$^2$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Lado de un cuadrado de área $2{,}25$ m$^2$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área de un cuadrado de perímetro $36$ cm.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Perímetro de un cuadrado de área $1{.}600$ m$^2$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Lado aproximado (a la décima) de un cuadrado de área $30$ m$^2$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cuadrado formado por $4$ cuadrados de $25$ cm$^2$: ¿cuánto mide su lado?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área del cuadrado si su lado se duplica (área inicial $49$ cm$^2$).",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuántos metros de cerco necesita un corral cuadrado de $121$ m$^2$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-RAIZ-12",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un terreno cuadrado tiene $196$ m$^2$ de área. ¿Cuántos metros de malla se necesitan para cercarlo?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el perímetro del terreno.",
+      "Dato: área $196$ m$^2$.",
+      "Lado: $\\sqrt{196}=14$ m. Perímetro: $4\\cdot14=56$ m.",
+      "$14^2=196$ \\checkmark. Se necesitan \\ro{$56$ m} de malla."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Una cerámica cuadrada tiene $900$ cm$^2$ de área. ¿Cuánto mide su lado?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un tablero de ajedrez tiene $64$ casillas cuadradas. ¿Cuántas casillas tiene por lado?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Sin calculadora, ¿qué es mayor: $\\sqrt{80}$ o $9$? Justifica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un cuadrado tiene área $50$ cm$^2$. Estima su lado con un decimal.",
+      "solucion": null
+     },
+     {
+      "enunciado": "En el patio de un colegio se ordenan $324$ estudiantes formando un cuadrado. ¿Cuántos estudiantes hay por fila?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una plaza cuadrada de $2{.}500$ m$^2$ se rodea con árboles cada $5$ m. ¿Cuántos árboles se necesitan?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Las áreas de dos cuadrados son $36$ cm$^2$ y $100$ cm$^2$. ¿Cuántas veces mayor es el lado del segundo?",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio El área de un cuadrado es el doble de la de otro de lado $5$ cm. ¿Su lado mide $10$ cm? Explica y estima la medida correcta.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

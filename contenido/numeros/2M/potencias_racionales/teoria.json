@@ -1,0 +1,823 @@
+{
+ "contenido": "2M-NUM-POT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Potencias de exponente racional",
+  "oa": {
+   "numero": "2",
+   "texto": "Mostrar que comprenden las relaciones entre potencias, raíces enésimas y logaritmos:\\begin{itemize}\\item comparando representaciones de potencias de exponente racional con raíces enésimas en la recta numérica;\\item convirtiendo raíces enésimas a potencias de exponente racional y viceversa;\\item describiendo la relación entre potencias y logaritmos;\\item resolviendo problemas rutinarios y no rutinarios que involucren potencias, logaritmos y raíces enésimas.\\end{itemize}"
+  },
+  "objetivo": "Relacionar potencias de exponente racional con raíces enésimas, convirtiendo entre ambas y calculando con sus propiedades.",
+  "indicadores": [
+   "Calculan raíces enésimas exactas e interpretan $a^{\\frac{1}{n}}$ como la raíz enésima de $a$.",
+   "Calculan potencias de exponente racional positivo y negativo.",
+   "Convierten raíces enésimas a potencias de exponente racional y viceversa.",
+   "Aplican las propiedades de las potencias con exponente racional.",
+   "Comparan y ubican potencias de exponente racional en la recta numérica.",
+   "Resuelven ecuaciones y problemas que involucran potencias de exponente racional."
+  ],
+  "definicion": "Una potencia de \\textbf{exponente racional} $a^{\\frac{m}{n}}$ (con $a>0$, $n\\in\\mathbb{N}$, $n\\ge2$) se define como la raíz enésima de $a^m$.\\[a^{\\frac{m}{n}}=\\sqrt[n]{a^m}=\\left(\\sqrt[n]{a}\\right)^m\\]",
+  "ejemplo": "$9^{\\frac{1}{2}}=\\sqrt{9}=3$ \\ ; \\ $8^{\\frac{2}{3}}=\\left(\\sqrt[3]{8}\\right)^2=4$",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-NUM-POT-01",
+   "titulo": "Raíz enésima",
+   "explicacion": "La raíz enésima de $a$ es el número que elevado a $n$ da $a$. Con índice \\textbf{par} el radicando debe ser no negativo; con índice \\textbf{impar} puede ser negativo.",
+   "definicion": "\\sqrt[n]{a}=b\\quad\\Longleftrightarrow\\quad b^n=a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Con índice par y radicando negativo la raíz \\textbf{no existe} en $\\mathbb{R}$; con índice impar sí existe y es negativa."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt[4]{81}=\\ro{3}$ porque $3^4=81$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[3]{-125}=\\ro{-5}$ porque $(-5)^3=-125$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[4]{-16}$ \\ro{no existe} en $\\mathbb{R}$: ninguna cuarta potencia es negativa.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular, si existe en $\\mathbb{R}$.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt[3]{64}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[5]{32}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{625}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{-1}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[6]{64}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{-49}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{-216}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{\\dfrac{8}{27}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[5]{-\\dfrac{1}{32}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{0{,}0016}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-02",
+   "titulo": "Exponente fraccionario unitario",
+   "explicacion": "Elevar a $\\dfrac{1}{n}$ es lo mismo que calcular la raíz enésima, porque así se cumple la propiedad de potencia de una potencia.",
+   "definicion": "a^{\\frac{1}{n}}=\\sqrt[n]{a}\\qquad\\text{porque}\\qquad\\left(a^{\\frac{1}{n}}\\right)^n=a^{\\frac{n}{n}}=a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$25^{\\frac{1}{2}}=\\sqrt{25}=\\ro{5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$27^{\\frac{1}{3}}=\\sqrt[3]{27}=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(\\dfrac{16}{81}\\right)^{\\frac{1}{4}}=\\dfrac{\\sqrt[4]{16}}{\\sqrt[4]{81}}=\\ro{\\dfrac{2}{3}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$49^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$64^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$32^{\\frac{1}{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{9}{100}\\right)^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{1}{125}\\right)^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$81^{\\frac{1}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1000^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(0{,}04)^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(0{,}027)^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1^{\\frac{1}{7}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-03",
+   "titulo": "Exponente racional",
+   "explicacion": "El denominador del exponente es el \\textbf{índice} de la raíz y el numerador es el \\textbf{exponente} del radicando. Conviene calcular primero la raíz.",
+   "definicion": "a^{\\frac{m}{n}}=\\left(\\sqrt[n]{a}\\right)^m=\\sqrt[n]{a^m}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El denominador del exponente es el \\textbf{índice} de la raíz: $a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$. Conviene sacar la raíz primero para trabajar con números más pequeños."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$16^{\\frac{3}{4}}=\\left(\\sqrt[4]{16}\\right)^3=2^3=\\ro{8}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(\\dfrac{4}{9}\\right)^{\\frac{3}{2}}=\\left(\\dfrac{2}{3}\\right)^3=\\ro{\\dfrac{8}{27}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(0{,}001)^{\\frac{2}{3}}=(0{,}1)^2=\\ro{0{,}01}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$8^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$25^{\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$32^{\\frac{2}{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{4}{9}\\right)^{\\frac{5}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$81^{\\frac{3}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1000^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{1}{8}\\right)^{\\frac{4}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^{\\frac{5}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(0{,}09)^{\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$16^{\\frac{5}{4}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-04",
+   "titulo": "Exponente racional negativo",
+   "explicacion": "Como en los enteros, el signo negativo del exponente indica el \\textbf{inverso multiplicativo}. El resultado no se vuelve negativo.",
+   "definicion": "a^{-\\frac{m}{n}}=\\dfrac{1}{a^{\\frac{m}{n}}}=\\left(\\dfrac{1}{a}\\right)^{\\frac{m}{n}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$a^{-\\frac{m}{n}}$ es positivo si $a>0$: el signo del exponente indica inverso, no cambia el signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$27^{-\\frac{2}{3}}=\\dfrac{1}{\\left(\\sqrt[3]{27}\\right)^2}=\\dfrac{1}{3^2}=\\ro{\\dfrac{1}{9}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\left(\\dfrac{8}{27}\\right)^{-\\frac{1}{3}}=\\left(\\dfrac{27}{8}\\right)^{\\frac{1}{3}}=\\ro{\\dfrac{3}{2}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$16^{-\\frac{1}{2}}=\\dfrac{1}{4}=\\ro{0{,}25}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4^{-\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8^{-\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$81^{-\\frac{3}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{8}{27}\\right)^{-\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$32^{-\\frac{4}{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{1}{81}\\right)^{-\\frac{1}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$100^{-\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{9}{4}\\right)^{-\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$125^{-\\frac{1}{3}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-05",
+   "titulo": "De raíz a potencia",
+   "explicacion": "Toda raíz enésima se puede escribir como potencia de exponente racional: el índice va al denominador. Si la raíz está en un denominador, el exponente queda negativo.",
+   "definicion": "\\sqrt[n]{a^m}=a^{\\frac{m}{n}}\\qquad\\dfrac{1}{\\sqrt[n]{a^m}}=a^{-\\frac{m}{n}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt[5]{x^3}=\\ro{x^{\\frac{3}{5}}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{1}{\\sqrt{7}}=\\ro{7^{-\\frac{1}{2}}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt[3]{2^6}=2^{\\frac{6}{3}}=\\ro{2^2}=4$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como potencia de exponente racional.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{2^4}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{a^3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[7]{x}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{\\sqrt[3]{10}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{a^5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[6]{3^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1}{\\sqrt[4]{b^3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\sqrt[5]{y}\\right)^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{x^{-2}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-06",
+   "titulo": "De potencia a raíz",
+   "explicacion": "Una potencia de exponente racional se escribe como raíz: el denominador es el índice y el numerador el exponente del radicando. Conviene simplificar primero la fracción del exponente.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$7^{\\frac{2}{3}}=\\ro{\\sqrt[3]{7^2}}=\\sqrt[3]{49}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5^{\\frac{4}{6}}=5^{\\frac{2}{3}}=\\ro{\\sqrt[3]{25}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$x^{-\\frac{1}{2}}=\\ro{\\dfrac{1}{\\sqrt{x}}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como raíz.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3^{\\frac{1}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{\\frac{2}{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$b^{\\frac{5}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^{\\frac{3}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$a^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$6^{-\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{6}{9}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$y^{\\frac{7}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{-\\frac{2}{5}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$m^{\\frac{3}{8}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-07",
+   "titulo": "Propiedades con exponente racional",
+   "explicacion": "Se aplican las mismas propiedades de las potencias, operando los exponentes como fracciones (sumando, restando o multiplicando).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Propiedades:",
+    "contenido": "a^{p}\\cdot a^{q}=a^{p+q}\\qquad a^{p}:a^{q}=a^{p-q}\\qquad\\left(a^{p}\\right)^{q}=a^{p\\cdot q}\\qquad (ab)^p=a^pb^p"
+   },
+   "importante": [],
+   "observacion": [
+    "Las bases deben ser positivas para usar estas propiedades sin restricciones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$2^{\\frac{1}{2}}\\cdot2^{\\frac{3}{2}}=2^{\\frac{1}{2}+\\frac{3}{2}}=2^2=\\ro{4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2}\\cdot\\sqrt[3]{2}=2^{\\frac{1}{2}+\\frac{1}{3}}=\\ro{2^{\\frac{5}{6}}}=\\sqrt[6]{32}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{10^{\\frac{3}{4}}\\cdot10^{\\frac{1}{2}}}{10^{\\frac{1}{4}}}=10^{\\frac{3}{4}+\\frac{2}{4}-\\frac{1}{4}}=\\ro{10}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reducir a una sola potencia y calcular si es posible.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$5^{\\frac{1}{3}}\\cdot5^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^{\\frac{5}{2}}:3^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$7^{\\frac{1}{4}}\\cdot7^{\\frac{3}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^{\\frac{5}{3}}:2^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3}\\cdot\\sqrt[4]{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt[3]{x^2}}{\\sqrt{x}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^{\\frac{1}{2}}\\cdot9^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{5^{\\frac{3}{2}}\\cdot5^{\\frac{1}{2}}}{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(\\dfrac{4}{9}\\right)^{\\frac{1}{2}}\\cdot\\left(\\dfrac{27}{8}\\right)^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{2}{3}}\\cdot x^{-\\frac{1}{6}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-08",
+   "titulo": "Potencia de una potencia y raíz de una raíz",
+   "explicacion": "Al elevar una potencia de exponente racional se multiplican los exponentes. Una raíz de una raíz es una raíz cuyo índice es el producto de los índices.",
+   "definicion": "\\left(a^{\\frac{m}{n}}\\right)^{\\frac{p}{q}}=a^{\\frac{m\\cdot p}{n\\cdot q}}\\qquad\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[m\\cdot n]{a}=a^{\\frac{1}{mn}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\left(9^{\\frac{3}{4}}\\right)^{\\frac{2}{3}}=9^{\\frac{3}{4}\\cdot\\frac{2}{3}}=9^{\\frac{1}{2}}=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{\\sqrt{256}}=\\sqrt[4]{256}=\\ro{4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2\\sqrt{2}}=\\left(2\\cdot2^{\\frac12}\\right)^{\\frac12}=\\left(2^{\\frac32}\\right)^{\\frac12}=\\ro{2^{\\frac{3}{4}}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reducir y calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(16^{\\frac{1}{2}}\\right)^{\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(25^{\\frac{1}{4}}\\right)^{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(8^{\\frac{2}{3}}\\right)^{\\frac{3}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{\\sqrt{64}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{\\sqrt[3]{729}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(27^{-\\frac{1}{2}}\\right)^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[4]{\\sqrt{x}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(a^{\\frac{3}{5}}\\right)^{\\frac{10}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{3\\sqrt{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{x\\sqrt{x}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-09",
+   "titulo": "Comparación en la recta numérica",
+   "explicacion": "Para comparar potencias de exponente racional se pueden calcular, aproximar o escribir con igual base o igual índice. Ubicarlas en la recta numérica permite ver su orden.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$8^{\\frac{1}{3}}=2$ y $2^{\\frac{1}{2}}\\approx1{,}41$, entonces $\\ro{2^{\\frac{1}{2}}<8^{\\frac{1}{3}}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$4^{\\frac{1}{3}}$ y $2^{\\frac{1}{2}}$: se elevan ambos a $6$: $(4^{\\frac13})^6=16$ y $(2^{\\frac12})^6=8$, entonces $\\ro{2^{\\frac{1}{2}}<4^{\\frac{1}{3}}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$27^{\\frac{1}{3}}=3$ está entre $8^{\\frac{1}{2}}\\approx2{,}83$ y $16^{\\frac{1}{2}}=4$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-POT-F001]]",
+   "ejercicios": {
+    "instruccion": "Escribir $<$, $>$ o $=$ (1 a 6) u ordenar de menor a mayor (7 y 8).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$9^{\\frac{1}{2}}\\ \\square\\ 27^{\\frac{1}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$16^{\\frac{1}{4}}\\ \\square\\ 3^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^{\\frac{1}{2}}\\ \\square\\ 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^{\\frac{1}{3}}\\ \\square\\ 2^{\\frac{1}{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$32^{\\frac{2}{5}}\\ \\square\\ 8^{\\frac{2}{3}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{\\frac{1}{2}}\\ \\square\\ 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^{\\frac{1}{2}},\\ 8^{\\frac{1}{2}},\\ 27^{\\frac{2}{3}},\\ 16^{\\frac{3}{4}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^{\\frac{1}{2}},\\ 2^{\\frac{1}{3}},\\ 2^{\\frac{3}{4}},\\ 2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-POT-F001"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-POT-10",
+   "titulo": "Ecuaciones con potencias de exponente racional",
+   "explicacion": "Para despejar $x$ en $x^{\\frac{m}{n}}=c$ (con $x>0$) se eleva a la fracción inversa $\\dfrac{n}{m}$, porque $\\left(x^{\\frac{m}{n}}\\right)^{\\frac{n}{m}}=x$.",
+   "definicion": "x^{\\frac{m}{n}}=c\\quad\\Longrightarrow\\quad x=c^{\\frac{n}{m}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Para despejar se eleva al \\textbf{inverso} del exponente, no se divide: $x^{\\frac23}=9\\Rightarrow x=9^{\\frac32}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^{\\frac{1}{3}}=5\\Rightarrow x=5^3=\\ro{125}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$x^{\\frac{2}{3}}=9\\Rightarrow x=9^{\\frac{3}{2}}=3^3=\\ro{27}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$x^{-\\frac{1}{2}}=\\dfrac{1}{4}\\Rightarrow x=\\left(\\dfrac{1}{4}\\right)^{-2}=\\ro{16}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver ($x>0$).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^{\\frac{1}{2}}=7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{1}{4}}=2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{3}{2}}=8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{2}{3}}=16$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{3}{4}}=27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{-\\frac{1}{3}}=\\dfrac{1}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2x^{\\frac{1}{2}}=10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{5}{2}}=32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{\\frac{2}{5}}=4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$x^{-\\frac{3}{2}}=\\dfrac{1}{8}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-POT-11",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El área de un cuadrado es $A$ cm$^2$ y su lado es $A^{\\frac{1}{2}}$. Si el área es $\\dfrac{49}{4}$ cm$^2$, ¿cuánto mide el lado?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el lado del cuadrado.",
+      "Dato: $A=\\dfrac{49}{4}$ cm$^2$; lado $=A^{\\frac{1}{2}}$.",
+      "$\\left(\\dfrac{49}{4}\\right)^{\\frac{1}{2}}=\\dfrac{\\sqrt{49}}{\\sqrt{4}}=\\dfrac{7}{2}=3{,}5$ cm.",
+      "$3{,}5^2=12{,}25=\\dfrac{49}{4}$ \\checkmark. El lado mide \\ro{$3{,}5$ cm}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "El volumen de un cubo es $343$ cm$^3$. Calcula su arista usando $V^{\\frac{1}{3}}$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Si $x^{\\frac{2}{3}}=9$, ¿cuánto vale $x$? (Considera $x>0$.)",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ordena de menor a mayor: $4^{\\frac{1}{2}}$, \\ $8^{\\frac{1}{3}}$, \\ $27^{\\frac{2}{3}}$, \\ $16^{\\frac{3}{4}}$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una colonia crece según $N=100\\cdot4^{\\frac{t}{2}}$ ($t$ en horas). ¿Cuántos individuos hay a las $3$ horas?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Según la tercera ley de Kepler, $T=a^{\\frac{3}{2}}$ ($T$ en años, $a$ en unidades astronómicas). ¿Cuánto tarda en orbitar un planeta con $a=4$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una esfera de volumen $V$ tiene radio proporcional a $V^{\\frac{1}{3}}$. Si el volumen se multiplica por $8$, ¿por cuánto se multiplica el radio?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una sustancia decae según $m=64\\cdot2^{-\\frac{t}{3}}$ gramos ($t$ en días). ¿Cuánta masa queda a los $6$ y a los $9$ días?",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio Escribe $\\sqrt{2\\sqrt{2}}$ como una sola potencia de base $2$.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

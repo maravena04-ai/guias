@@ -40,10 +40,27 @@ CONTENIDOS = {
     "7B-NUM-FRAC": ("fracciones", "7b_racionales", "7B-RAC"),
     "7B-NUM-PORC": ("porcentajes", "7b_porcentajes", "7B-PORC"),
     "7B-NUM-POT": ("potencias", "7b_potencias10", "7B-P10"),
+    "8B-NUM-ENT": ("enteros", "8b_enteros", "8B-ENT"),
+    "8B-NUM-RAC": ("racionales", "8b_racionales", "8B-RAC"),
+    "8B-NUM-POT": ("potencias", "8b_potencias", "8B-POT"),
+    "8B-NUM-RAIZ": ("raiz_cuadrada", "8b_raiz_cuadrada", "8B-RAIZ"),
+    "8B-NUM-PORC": ("variacion_porcentual", "8b_variacion_porcentual", "8B-VAR"),
+    "1M-NUM-RAC": ("racionales", "1m_racionales", "1M-RAC"),
+    "1M-NUM-POT": ("potencias", "1m_potencias", "1M-POT"),
+    "2M-NUM-REAL": ("reales", "2m_reales", "2M-REAL"),
+    "2M-NUM-RAIZ": ("raices", "2m_raices", "2M-RAIZ"),
+    "2M-NUM-POT": ("potencias_racionales", "2m_potencias_racionales", "2M-PRA"),
+    "2M-NUM-LOG": ("logaritmos", "2m_logaritmos", "2M-LOG"),
+    "3M-NUM-COMP": ("complejos", "3m_complejos", "3M-COMP"),
+    "4M-NUM-FIN": ("financiera", "4m_financiera", "4M-FIN"),
 }
 # Texto de nivel que usan las plantillas; se deriva del código (tarea 2.5). armar_guia.py usa la misma tabla.
-NIVEL_TEXTO = {"7B": r"7.\textsuperscript{o} básico"}
-NIVEL_FICHA = {"7B": (r"$7^\circ$ Básico", r"$7^\circ$ básico")}
+NIVEL_TEXTO = {"7B": r"7.\textsuperscript{o} básico", "8B": r"8.\textsuperscript{o} básico",
+               "1M": r"1.\textsuperscript{o} medio", "2M": r"2.\textsuperscript{o} medio",
+               "3M": r"3.\textsuperscript{o} medio", "4M": r"4.\textsuperscript{o} medio"}
+NIVEL_FICHA = {"7B": (r"$7^\circ$ Básico", r"$7^\circ$ básico"), "8B": (r"$8^\circ$ Básico", r"$8^\circ$ básico"),
+               "1M": (r"$1^\circ$ Medio", r"$1^\circ$ medio"), "2M": (r"$2^\circ$ Medio", r"$2^\circ$ medio"),
+               "3M": (r"$3^\circ$ Medio", r"$3^\circ$ medio"), "4M": (r"$4^\circ$ Medio", r"$4^\circ$ medio")}
 
 # ----------------------------------------------------------------------------------------- figuras
 FIG_ENTORNO = re.compile(r"\\begin\{(center|tikzpicture|tabular)\}")
@@ -292,22 +309,48 @@ def catalogo(mapeo, viejo):
     return out
 
 
-def main():
-    if os.path.exists("contenido/numeros/7B/fracciones/ejercicios.json") and "--forzar" not in sys.argv:
-        sys.exit("7° ya está migrado; los JSON de contenido/ son la fuente. Usa --forzar para rehacer la migración desde cero.")
-    mapeo = json.load(open(f"{MIG}/mapeo_7B.json"))
-    viejo = json.load(open(f"{MIG}/numeros_v06_original.json"))
-    dest = leer_destacados()
-    cat = catalogo(mapeo, viejo)
+def actualizar_catalogo(nivel, mapeo):
+    """Marca como migrados los contenidos de un nivel en curriculo/numeros.json, sin tocar los demás niveles."""
+    cat = json.load(open("curriculo/numeros.json"))
+    nuevos = []
+    for c in cat["contenidos"]:
+        if c["id"][:2] == nivel and c["id"] in CONTENIDOS:
+            n = {k: v for k, v in c.items() if k not in ("estado", "subtemas_sin_codigo", "id_v06", "carpeta", "subtemas")}
+            n["estado"] = "migrado"
+            n["carpeta"] = f"contenido/numeros/{nivel}/{CONTENIDOS[c['id']][0]}"
+            n["subtemas"] = mapeo["catalogo"][c["id"]]
+            n["subtemas_v06"] = c.get("subtemas_sin_codigo", c.get("subtemas_v06", []))
+            n["id_v06"] = c["id_v06"]
+            c = n
+        nuevos.append(c)
+    cat["contenidos"] = nuevos
     json.dump(cat, open("curriculo/numeros.json", "w"), ensure_ascii=False, indent=1)
-    equiv = {"contenidos": {k: v for k, v in CODIGOS.items()}, "subtemas": {}, "ejercicios": {}, "items": {}}
+
+
+def main():
+    """Uso: python3 herramientas/migracion/migrar.py NIVEL [--forzar]   (NIVEL = 7B, 8B, 1M, 2M, 3M, 4M)"""
+    nivel = next((a for a in sys.argv[1:] if not a.startswith("--")), "7B")
+    cods = [c for c in CONTENIDOS if c[:2] == nivel]
+    hecho = [c for c in cods if os.path.exists(f"contenido/numeros/{nivel}/{CONTENIDOS[c][0]}/teoria.json")]
+    if hecho and "--forzar" not in sys.argv:
+        sys.exit(f"{nivel} ya está migrado ({', '.join(hecho)}); los JSON de contenido/ son la fuente. "
+                 "Usa --forzar para rehacer la migración desde cero (se pierden las correcciones hechas en los JSON).")
+    mapeo = json.load(open(f"{MIG}/mapeo_{nivel}.json"))
+    dest = leer_destacados()
+    if nivel == "7B":  # primera migración: arma el catálogo completo desde la v0.6
+        json.dump(catalogo(mapeo, json.load(open(f"{MIG}/numeros_v06_original.json"))),
+                  open("curriculo/numeros.json", "w"), ensure_ascii=False, indent=1)
+    else:
+        actualizar_catalogo(nivel, mapeo)
+    equiv = {"contenidos": {k: v for k, v in CODIGOS.items() if v[:2] == nivel}, "subtemas": {}, "ejercicios": {}, "items": {}}
     avisos = []
-    for cod, (carpeta, crudo, pref) in CONTENIDOS.items():
+    for cod in cods:
+        carpeta, crudo, pref = CONTENIDOS[cod]
         fig = Figuras(cod)
         subs = mapeo["catalogo"][cod]
         for s in subs:
             equiv["subtemas"][f"{cod}|{s['nombre']}"] = s["id"]
-        d = f"contenido/numeros/{cod[:2]}/{carpeta}"
+        d = f"contenido/numeros/{nivel}/{carpeta}"
         os.makedirs(d, exist_ok=True)
         t = migrar_teoria(cod, crudo, subs, dest, fig, avisos)
         e = migrar_ejercicios(cod, crudo, mapeo, fig, equiv["ejercicios"])
@@ -320,7 +363,7 @@ def main():
         json.dump(i, open(f"{d}/items.json", "w"), ensure_ascii=False, indent=1)
         fig.guardar()
         print(f"{cod}: {len(t['bloques'])} bloques, {len(e['ejercicios'])} ejercicios, {len(i['items'])} ítems, {len(fig.fuentes)} figuras")
-    json.dump(equiv, open(f"{MIG}/equivalencias_7B.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(equiv, open(f"{MIG}/equivalencias_{nivel}.json", "w"), ensure_ascii=False, indent=1)
     for a in avisos:
         print("aviso:", a)
 

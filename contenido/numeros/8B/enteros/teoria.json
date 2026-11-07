@@ -1,0 +1,848 @@
+{
+ "contenido": "8B-NUM-ENT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Números Enteros ($\\mathbb{Z}$): multiplicación y división",
+  "oa": {
+   "numero": "1",
+   "texto": "Mostrar que comprenden la multiplicación y la división de números enteros:\\begin{itemize}\\item representándolas de manera concreta, pictórica y simbólica;\\item aplicando procedimientos usados en la multiplicación y la división de números naturales;\\item aplicando la regla de los signos de la operación;\\item resolviendo problemas rutinarios y no rutinarios.\\end{itemize}"
+  },
+  "objetivo": "Multiplicar y dividir números enteros aplicando la regla de los signos, explicándola con fichas y patrones, en la resolución de problemas.",
+  "indicadores": [
+   "Representan multiplicaciones y divisiones de enteros con fichas, recta numérica y patrones.",
+   "Aplican la regla de los signos en multiplicaciones y divisiones.",
+   "Reconocen las propiedades conmutativa, asociativa y distributiva.",
+   "Resuelven operaciones combinadas respetando la prioridad de las operaciones.",
+   "Calculan promedios y completan secuencias con números enteros.",
+   "Resuelven problemas rutinarios y no rutinarios con enteros."
+  ],
+  "definicion": "Multiplicar dos enteros es una \\textbf{adición iterada}: $3\\cdot(-4)=(-4)+(-4)+(-4)$. Dividir es la operación inversa: $a:b=c$ si y solo si $b\\cdot c=a$, con $b\\neq0$.",
+  "ejemplo": "$3\\cdot(-4)=-12$ \\ ; \\ $(-12):3=-4$, porque $3\\cdot(-4)=-12$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-NUM-ENT-01",
+   "titulo": "Multiplicación de números enteros",
+   "explicacion": "Con fichas, $3\\cdot(-4)$ son $3$ grupos de $4$ fichas [[fig:8B-NUM-ENT-F001]]. El signo del resultado se obtiene con la \\textbf{regla de los signos}.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Regla de los signos:",
+    "contenido": "(+)\\cdot(+)=+\\qquad(-)\\cdot(-)=+\\qquad(+)\\cdot(-)=-\\qquad(-)\\cdot(+)=-"
+   },
+   "importante": [
+    "La regla de los signos es para \\textbf{multiplicar y dividir}. En la suma, $(-3)+(-5)=-8$ es negativo."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-8)\\cdot(-3)=\\ro{24}$ \\ (igual signo: positivo)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$12\\cdot(-5)=\\ro{-60}$ \\ (distinto signo: negativo)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-2)\\cdot(-3)\\cdot(-5)=6\\cdot(-5)=\\ro{-30}$ \\ (tres factores negativos: negativo)",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:8B-NUM-ENT-F002]]",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-4\\right)\\cdot 5=$",
+      "solucion": "$-20$"
+     },
+     {
+      "enunciado": "$6\\cdot \\left(-7\\right)=$",
+      "solucion": "$-42$"
+     },
+     {
+      "enunciado": "$\\left(-9\\right)\\cdot \\left(-9\\right)=$",
+      "solucion": "$81$"
+     },
+     {
+      "enunciado": "$\\left(-15\\right)\\cdot 4=$",
+      "solucion": "$-60$"
+     },
+     {
+      "enunciado": "$\\left(-25\\right)\\cdot \\left(-4\\right)=$",
+      "solucion": "$100$"
+     },
+     {
+      "enunciado": "$4\\cdot \\left(-2\\right)\\cdot \\left(-6\\right)=$",
+      "solucion": "$48$"
+     },
+     {
+      "enunciado": "$\\left(-3\\right)\\cdot 5\\cdot \\left(-2\\right)\\cdot \\left(-1\\right)=$",
+      "solucion": "$-30$"
+     },
+     {
+      "enunciado": "$\\left(-10\\right)\\cdot \\left(-10\\right)\\cdot \\left(-10\\right)=$",
+      "solucion": "$-1{.}000$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot \\left(-1\\right)\\cdot \\left(-1\\right)\\cdot \\left(-1\\right)=$",
+      "solucion": "$1$"
+     },
+     {
+      "enunciado": "$(-7)\\cdot\\square=28$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8\\cdot\\square=-72$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "8B-NUM-ENT-F001",
+    "8B-NUM-ENT-F002"
+   ]
+  },
+  {
+   "subtema": "8B-NUM-ENT-02",
+   "titulo": "¿Por qué negativo por negativo da positivo?",
+   "explicacion": "Observemos un \\textbf{patrón}: cada vez que el primer factor baja en $1$, el producto aumenta en $2$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [],
+   "ilustracion": "\\[3\\cdot(-2)=-6,\\quad 2\\cdot(-2)=-4,\\quad 1\\cdot(-2)=-2,\\quad 0\\cdot(-2)=0,\\quad (-1)\\cdot(-2)=\\ro{2},\\quad(-2)\\cdot(-2)=\\ro{4}\\]",
+   "ejercicios": {
+    "instruccion": "Completar el patrón.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$(-4)\\cdot3=-12,\\ (-4)\\cdot2=-8,\\ (-4)\\cdot1=\\square,\\ (-4)\\cdot0=\\square,\\ (-4)\\cdot(-1)=\\square$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\cdot(-3)=-15,\\ 4\\cdot(-3)=\\square,\\ \\dots,\\ (-2)\\cdot(-3)=\\square$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-03",
+   "titulo": "Multiplicación por $0$, por $1$ y por $-1$",
+   "explicacion": "Tres multiplicaciones especiales: por $0$ el resultado es siempre $0$; por $1$ el número no cambia (elemento neutro); por $-1$ se obtiene el \\textbf{opuesto} del número.",
+   "definicion": "a\\cdot0=0\\qquad\\qquad a\\cdot1=a\\qquad\\qquad a\\cdot(-1)=-a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-357)\\cdot0=\\ro{0}$ \\ y \\ $0\\cdot(-8)=\\ro{0}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-1)\\cdot(-23)=\\ro{23}$: el opuesto de $-23$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-(-(-6))=(-1)\\cdot(-1)\\cdot(-1)\\cdot6=\\ro{-6}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-45\\right)\\cdot 0=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot 19=$",
+      "solucion": "$-19$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot \\left(-19\\right)=$",
+      "solucion": "$19$"
+     },
+     {
+      "enunciado": "$\\left(-72\\right)\\cdot 1=$",
+      "solucion": "$-72$"
+     },
+     {
+      "enunciado": "$0\\cdot \\left(-1\\right)=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot \\left(-1\\right)\\cdot \\left(-5\\right)=$",
+      "solucion": "$-5$"
+     },
+     {
+      "enunciado": "$-(-(-(-2)))$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-1)\\cdot\\square=40$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-04",
+   "titulo": "Signo de un producto de varios factores",
+   "explicacion": "Para conocer el signo de un producto basta \\textbf{contar los factores negativos}: si la cantidad es par el producto es positivo; si es impar, negativo. Si algún factor es $0$, el producto es $0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Se cuentan solo los factores \\textbf{negativos}: los positivos no cambian el signo del producto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$(-2)\\cdot3\\cdot(-1)\\cdot(-5)$: tres factores negativos (impar), $2\\cdot3\\cdot1\\cdot5=30$: \\ \\ro{$-30$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-1)\\cdot(-1)\\cdot\\ldots\\cdot(-1)$ con $20$ factores: cantidad par: \\ \\ro{$1$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-4)\\cdot7\\cdot0\\cdot(-9)=\\ro{0}$, porque hay un factor $0$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indicar el signo del resultado sin calcular; luego calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-2\\right)\\cdot \\left(-2\\right)\\cdot \\left(-2\\right)=$",
+      "solucion": "$-8$"
+     },
+     {
+      "enunciado": "$\\left(-3\\right)\\cdot 4\\cdot \\left(-5\\right)=$",
+      "solucion": "$60$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot 2\\cdot \\left(-3\\right)\\cdot 4\\cdot \\left(-5\\right)=$",
+      "solucion": "$-120$"
+     },
+     {
+      "enunciado": "$\\left(-6\\right)\\cdot \\left(-5\\right)\\cdot \\left(-4\\right)\\cdot \\left(-3\\right)=$",
+      "solucion": "$360$"
+     },
+     {
+      "enunciado": "$\\left(-7\\right)\\cdot 0\\cdot \\left(-8\\right)=$",
+      "solucion": "$0$"
+     },
+     {
+      "enunciado": "$\\left(-10\\right)\\cdot \\left(-10\\right)\\cdot \\left(-10\\right)\\cdot \\left(-10\\right)=$",
+      "solucion": "$10{.}000$"
+     },
+     {
+      "enunciado": "Producto de $15$ factores iguales a $-1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Producto de $8$ factores iguales a $-2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-05",
+   "titulo": "División de números enteros",
+   "explicacion": "La división cumple la misma regla de los signos que la multiplicación, porque es su operación inversa. \\textbf{No se puede dividir por cero}.",
+   "definicion": "a:b=c\\quad\\Longleftrightarrow\\quad b\\cdot c=a,\\qquad b\\neq0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "La división por cero \\textbf{no está definida}: ningún número multiplicado por $0$ da un número distinto de $0$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-48):(-8)=\\ro{6}$, porque $(-8)\\cdot6=-48$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$35:(-7)=\\ro{-5}$, porque $(-7)\\cdot(-5)=35$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-24\\right):6=$",
+      "solucion": "$-4$"
+     },
+     {
+      "enunciado": "$\\left(-81\\right):9=$",
+      "solucion": "$-9$"
+     },
+     {
+      "enunciado": "$100:\\left(-25\\right)=$",
+      "solucion": "$-4$"
+     },
+     {
+      "enunciado": "$\\left(-144\\right):12=$",
+      "solucion": "$-12$"
+     },
+     {
+      "enunciado": "$\\left(-90\\right):\\left(-15\\right)=$",
+      "solucion": "$6$"
+     },
+     {
+      "enunciado": "$\\left(-120\\right):\\left(-10\\right)=$",
+      "solucion": "$12$"
+     },
+     {
+      "enunciado": "$\\square:(-4)=7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-36):\\square=9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\left(-63\\right):\\left(-1\\right)=$",
+      "solucion": "$63$"
+     },
+     {
+      "enunciado": "$72:\\left(-8\\right)=$",
+      "solucion": "$-9$"
+     },
+     {
+      "enunciado": "¿Por qué no existe $(-8):0$?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-06",
+   "titulo": "Relación entre multiplicación y división",
+   "explicacion": "Cada multiplicación da origen a dos divisiones, y viceversa. Esta relación permite \\textbf{comprobar} una división y encontrar \\textbf{factores desconocidos}.",
+   "definicion": "a\\cdot b=c\\quad\\Longleftrightarrow\\quad c:a=b\\quad\\text{y}\\quad c:b=a\\qquad(a,b\\neq0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-6)\\cdot4=-24$, \\ luego $(-24):(-6)=4$ \\ y \\ $(-24):4=-6$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-9)\\cdot\\square=54$: \\ $\\square=54:(-9)=\\ro{-6}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\square:(-3)=-12$: \\ $\\square=(-12)\\cdot(-3)=\\ro{36}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir las dos divisiones asociadas o encontrar el número que falta.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$(-7)\\cdot8=-56$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-5)\\cdot(-11)=55$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-4)\\cdot\\square=-48$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square\\cdot(-6)=42$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square:(-5)=9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-90):\\square=-15$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\square:7=-13$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-121):\\square=11$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-07",
+   "titulo": "Propiedades de la multiplicación",
+   "explicacion": "Las propiedades permiten calcular de forma más simple.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Propiedades:",
+    "contenido": "\\text{Conmutativa: }a\\cdot b=b\\cdot a\\qquad\\text{Asociativa: }(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)\\\\\\text{Distributiva: }a\\cdot(b+c)=a\\cdot b+a\\cdot c"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(-5)\\cdot102=(-5)\\cdot100+(-5)\\cdot2=-500-10=\\ro{-510}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(-4)\\cdot(-8)\\cdot(-25)=\\az{[(-4)\\cdot(-25)]}\\cdot(-8)=\\az{100}\\cdot(-8)=\\ro{-800}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular usando la propiedad más conveniente.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$(-3)\\cdot[4+(-7)]$ de dos formas",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-6)\\cdot99$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$25\\cdot(-7)\\cdot4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-2)\\cdot(-13)\\cdot(-50)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-8)\\cdot101$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-12)\\cdot7+(-12)\\cdot3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(-5)\\cdot(-17)\\cdot(-20)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$15\\cdot(-9)-15\\cdot(-19)$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-08",
+   "titulo": "Múltiplos y divisores en los enteros",
+   "explicacion": "En $\\mathbb{Z}$ un número tiene divisores positivos y negativos: si $d$ divide a $a$, también lo divide $-d$. Los múltiplos de un entero también pueden ser negativos.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Divisores de $-12$: \\ \\ro{$\\pm1,\\ \\pm2,\\ \\pm3,\\ \\pm4,\\ \\pm6,\\ \\pm12$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Múltiplos de $-5$: \\ $\\dots,\\ -15,\\ -10,\\ -5,\\ 0,\\ 5,\\ 10,\\ 15,\\ \\dots$ \\ (los mismos que de $5$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-36$ es múltiplo de $-4$, porque $(-4)\\cdot9=-36$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responder.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Divisores enteros de $18$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Divisores enteros de $-20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Cinco múltiplos negativos de $7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es $-45$ múltiplo de $-9$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es $6$ divisor de $-50$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuántos divisores enteros tiene $-7$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Múltiplos de $-3$ entre $-20$ y $-10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Pares de enteros cuyo producto es $-6$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-09",
+   "titulo": "Operaciones combinadas",
+   "explicacion": "Se respeta la prioridad: paréntesis, luego multiplicaciones y divisiones (de izquierda a derecha) y al final adiciones y sustracciones.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$20+\\az{(-5)\\cdot3}=20+\\az{(-15)}=\\ro{5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\az{(-7+3)}\\cdot(-5)=\\az{(-4)}\\cdot(-5)=\\ro{20}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver respetando la prioridad.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\left(-3\\right)\\cdot 4+10=$",
+      "solucion": "$-2$"
+     },
+     {
+      "enunciado": "$\\left(-36\\right):\\left(-4\\right)-7=$",
+      "solucion": "$2$"
+     },
+     {
+      "enunciado": "$5\\cdot \\left(-6\\right)-\\left(-8\\right)\\cdot 2=$",
+      "solucion": "$-14$"
+     },
+     {
+      "enunciado": "$\\left(-2\\right)\\cdot \\left[3-\\left(-5\\right)\\right]=$",
+      "solucion": "$-16$"
+     },
+     {
+      "enunciado": "$10-4\\cdot \\left(-3\\right)+\\left(-20\\right):5=$",
+      "solucion": "$18$"
+     },
+     {
+      "enunciado": "$\\left(-60\\right):\\left[\\left(-2\\right)\\cdot \\left(-5\\right)\\right]=$",
+      "solucion": "$-6$"
+     },
+     {
+      "enunciado": "$\\left(-1\\right)\\cdot \\left(-2\\right)\\cdot \\left(-3\\right)-\\left(-4\\right)\\cdot 5=$",
+      "solucion": "$14$"
+     },
+     {
+      "enunciado": "$\\left[\\left(-8\\right)+2\\right]:\\left(-3\\right)-\\left(-2\\right)\\cdot \\left(-7\\right)=$",
+      "solucion": "$-12$"
+     },
+     {
+      "enunciado": "$\\left(-100\\right):\\left(-25\\right)\\cdot \\left(-3\\right)+\\left(-9\\right):\\left(-3\\right)=$",
+      "solucion": "$-9$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-10",
+   "titulo": "El signo menos delante de un paréntesis",
+   "explicacion": "Un signo $-$ delante de un paréntesis equivale a multiplicar por $-1$: al eliminarlo, \\textbf{cambia el signo de cada término} del interior. Un signo $+$ deja los términos igual.",
+   "definicion": "-(a+b)=-a-b\\qquad\\qquad-(a-b)=-a+b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El signo $-$ cambia el signo de \\textbf{todos} los términos del paréntesis, no solo del primero: $-(4-9)=-4+9$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$-(7-12)=-7+12=\\ro{5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$15-(-3+8-2)=15+3-8+2=\\ro{12}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-2\\cdot(4-9)=-8+18=\\ro{10}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Eliminar los paréntesis y calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-\\left(-4+9\\right)=$",
+      "solucion": "$-5$"
+     },
+     {
+      "enunciado": "$10-\\left(6-15\\right)=$",
+      "solucion": "$19$"
+     },
+     {
+      "enunciado": "$-3-\\left(-5-2\\right)=$",
+      "solucion": "$4$"
+     },
+     {
+      "enunciado": "$-\\left(-8-3+1\\right)=$",
+      "solucion": "$10$"
+     },
+     {
+      "enunciado": "$-3\\cdot \\left(2-7\\right)=$",
+      "solucion": "$15$"
+     },
+     {
+      "enunciado": "$\\left(-4\\right)\\cdot \\left(-1-5\\right)-6=$",
+      "solucion": "$18$"
+     },
+     {
+      "enunciado": "$20-\\left[5-\\left(3-10\\right)\\right]=$",
+      "solucion": "$8$"
+     },
+     {
+      "enunciado": "$-\\left(-2\\cdot 3\\right)-\\left(-4\\cdot \\left(-5\\right)\\right)=$",
+      "solucion": "$-14$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-11",
+   "titulo": "Promedio de números enteros",
+   "explicacion": "El \\textbf{promedio} de varios enteros es la suma de todos ellos dividida por la cantidad de datos. Puede ser negativo, y si la división no es exacta puede no ser entero.",
+   "definicion": "\\text{promedio}=\\dfrac{a_1+a_2+\\dots+a_n}{n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Los negativos se suman con su signo: el promedio de $-6$ y $4$ es $-1$, no $5$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Temperaturas mínimas de $5$ días: $-3,\\ 2,\\ -6,\\ -1,\\ -2$. \\ Suma $=-10$; \\ promedio $=(-10):5=\\ro{-2\\,^\\circ\\mathrm{C}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Si el promedio de $4$ números es $-5$, su suma es $4\\cdot(-5)=\\ro{-20}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Promedio de $-4,\\ 6,\\ -8,\\ 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Promedio de $-10,\\ -20,\\ -30$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Promedio de $-7,\\ 7,\\ -7,\\ 7,\\ 0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Promedio de $15,\\ -9,\\ -12,\\ -6,\\ 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Suma de $6$ números cuyo promedio es $-3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "El promedio de $-5$, $3$ y $x$ es $-2$. ¿Cuánto vale $x$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Temperaturas: $-1,\\ -4,\\ 0,\\ -3$. ¿Cuál fue el promedio?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Puede el promedio de enteros negativos ser positivo?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-12",
+   "titulo": "Secuencias con números enteros",
+   "explicacion": "En una secuencia, cada término se obtiene del anterior con una regla: sumar o restar un entero, o multiplicar por un entero (por ejemplo por $-2$, que alterna los signos).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$7,\\ 4,\\ 1,\\ -2,\\ -5,\\ \\dots$: \\ se suma $-3$. Los dos siguientes: \\ro{$-8,\\ -11$}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1,\\ -2,\\ 4,\\ -8,\\ 16,\\ \\dots$: \\ se multiplica por $-2$. El siguiente: \\ro{$-32$}.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Descubrir la regla y escribir los dos términos siguientes.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$10,\\ 6,\\ 2,\\ -2,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-20,\\ -15,\\ -10,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3,\\ -6,\\ 12,\\ -24,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-1,\\ 3,\\ -9,\\ 27,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-50,\\ -42,\\ -34,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$64,\\ -32,\\ 16,\\ \\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5,\\ -5,\\ 5,\\ -5,\\ \\dots$ \\ (término $100$)",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-2,\\ -4,\\ -7,\\ -11,\\ \\dots$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-NUM-ENT-13",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En una prueba cada respuesta correcta suma $4$ puntos y cada incorrecta resta $1$. Sofía tuvo $12$ correctas y $8$ incorrectas. ¿Cuántos puntos obtuvo?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el puntaje total de Sofía.",
+      "Datos: correcta $+4$; incorrecta $-1$; $12$ correctas y $8$ incorrectas.",
+      "$12\\cdot4+8\\cdot(-1)=48-8=40$.",
+      "Si todas fueran correctas tendría $80$; cada incorrecta le quita $5$ respecto de eso: $80-8\\cdot5=40$ \\checkmark. Obtuvo \\ro{$40$ puntos}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "La temperatura baja $3\\,^\\circ$C cada hora durante $6$ horas. ¿Cuál es la variación total?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una deuda de $\\$\\,36{.}000$ se reparte en partes iguales entre $4$ hermanos. ¿Qué entero representa la parte de cada uno?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un ascensor parte del piso $8$ y baja $2$ pisos en cada parada. Después de $6$ paradas, ¿en qué piso está?",
+      "solucion": null
+     },
+     {
+      "enunciado": "El producto de tres enteros consecutivos es $-24$. ¿Cuáles son?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Pienso un número, lo multiplico por $-3$, le sumo $5$ y obtengo $-16$. ¿Qué número pensé?",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

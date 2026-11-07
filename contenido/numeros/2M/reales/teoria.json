@@ -1,0 +1,931 @@
+{
+ "contenido": "2M-NUM-REAL",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Números Irracionales y Reales ($\\mathbb{R}$)",
+  "oa": {
+   "numero": "1",
+   "texto": "Realizar cálculos y estimaciones que involucren operaciones con números reales:\\begin{itemize}\\item utilizando la descomposición de raíces y las propiedades de las raíces;\\item combinando raíces con números racionales;\\item resolviendo problemas que involucren estas operaciones en contextos diversos.\\end{itemize}"
+  },
+  "objetivo": "Distinguir números racionales e irracionales, aproximarlos, ordenarlos, ubicarlos en la recta numérica y operar con ellos.",
+  "indicadores": [
+   "Reconocen la relación entre los conjuntos $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{I}$ y $\\mathbb{R}$.",
+   "Distinguen números racionales e irracionales según su expresión decimal y argumentan por qué un número es irracional.",
+   "Aproximan irracionales por truncamiento, redondeo e intervalos encajados.",
+   "Ubican números irracionales en la recta numérica con construcciones geométricas.",
+   "Ordenan números reales y encuentran números entre dos reales dados.",
+   "Operan con números reales, analizan el conjunto del resultado y estiman el error de una aproximación."
+  ],
+  "definicion": "Un número \\textbf{irracional} $(\\mathbb{I})$ no puede escribirse como fracción: su decimal es infinito y \\textbf{no} periódico. Los racionales y los irracionales forman los \\textbf{números reales}: $\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}$.",
+  "ejemplo": "$\\sqrt{2}=1{,}41421356\\dots$ \\ ; \\ $\\pi=3{,}14159265\\dots$ \\ ; \\ $\\sqrt{3}$",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-NUM-REAL-01",
+   "titulo": "Conjuntos numéricos",
+   "explicacion": "Cada conjunto amplía al anterior para resolver operaciones que antes no tenían solución; los irracionales completan la recta numérica.",
+   "definicion": "\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}\\qquad\\mathbb{I}\\subset\\mathbb{R}\\qquad\\mathbb{Q}\\cap\\mathbb{I}=\\varnothing",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Un número puede pertenecer a varios conjuntos a la vez: $5\\in\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}$. Pero ningún número es a la vez racional e irracional."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$-\\dfrac{18}{6}=-3$ pertenece a $\\ro{\\mathbb{Z},\\ \\mathbb{Q},\\ \\mathbb{R}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{49}=7$ pertenece a $\\ro{\\mathbb{N},\\ \\mathbb{Z},\\ \\mathbb{Q},\\ \\mathbb{R}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{7}$ pertenece a $\\ro{\\mathbb{I}}$ y a $\\ro{\\mathbb{R}}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-REAL-F001]]",
+   "ejercicios": {
+    "instruccion": "Indicar a qué conjuntos ($\\mathbb{N},\\mathbb{Z},\\mathbb{Q},\\mathbb{I},\\mathbb{R}$) pertenece cada número.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{12}{4}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}\\overline{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-\\dfrac{\\pi}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-\\sqrt{25}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{,}5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{-8}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-REAL-F001"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-REAL-02",
+   "titulo": "Expresión decimal de los racionales",
+   "explicacion": "Todo racional tiene una expresión decimal \\textbf{finita} o \\textbf{infinita periódica}, y todo decimal de ese tipo se puede escribir como fracción.",
+   "definicion": "0{,}\\overline{ab}=\\dfrac{ab}{99}\\qquad 0{,}a\\overline{b}=\\dfrac{ab-a}{90}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{3}{8}=\\ro{0{,}375}$ (finito)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\dfrac{5}{11}=\\ro{0{,}\\overline{45}}$ (periódico)",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{,}2\\overline{3}=\\dfrac{123-12}{90}=\\dfrac{111}{90}=\\ro{\\dfrac{37}{30}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir como decimal (1 a 5) o como fracción irreductible (6 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{7}{20}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{2}{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{5}{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{4}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{13}{40}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}24$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}\\overline{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}\\overline{18}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2{,}1\\overline{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$0{,}0\\overline{3}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-03",
+   "titulo": "Números irracionales",
+   "explicacion": "Son irracionales: las raíces no exactas (como $\\sqrt{2}$, $\\sqrt[3]{5}$), números como $\\pi$, $e$ y $\\varphi=\\dfrac{1+\\sqrt5}{2}$, y los decimales infinitos sin período.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "No todo número con raíz es irracional: $\\sqrt{16}=4$ y $\\sqrt{0{,}25}=0{,}5$ son racionales."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{20}$ es \\ro{irracional}: $20$ no es cuadrado perfecto.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{\\dfrac{9}{4}}=\\dfrac32$ es \\ro{racional}.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$0{,}101001000100001\\dots$ (cada vez un $0$ más) es \\ro{irracional}: no tiene período.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Clasificar como racional o irracional. Justificar.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{50}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0{,}25}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{27}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt[3]{9}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi+1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{22}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3{,}1415$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{8}\\cdot\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1{,}2345678910111213\\dots$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{1+\\sqrt{5}}{2}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-04",
+   "titulo": "¿Por qué $\\sqrt{2}$ es irracional?",
+   "explicacion": "Se razona \\textbf{por contradicción}: se supone que es racional y se llega a algo imposible.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Argumento:",
+    "contenido": "\\text{Si }\\sqrt2=\\dfrac{p}{q}\\text{ irreductible}\\Rightarrow p^2=2q^2\\Rightarrow p\\text{ par}\\Rightarrow p=2k\\\\\\Rightarrow4k^2=2q^2\\Rightarrow q^2=2k^2\\Rightarrow q\\text{ par}:\\ \\text{¡contradicción!}"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Si $p^2$ es par, $p$ es par: un impar al cuadrado es impar, por ejemplo $7^2=49$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Con el mismo razonamiento, $\\sqrt{3}$ es irracional (usando múltiplos de $3$).",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{2}+1$ es irracional: si fuera racional $r$, entonces $\\sqrt2=r-1$ sería racional, lo que es falso.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responder y justificar.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Es par $p$ si $p^2=196$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Por qué $\\sqrt{9}$ \\textbf{no} sirve como ejemplo de irracional?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Adapta el argumento para $\\sqrt{3}$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Muestra que $3\\sqrt{2}$ es irracional.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Muestra que $5-\\sqrt{2}$ es irracional.",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es irracional $\\dfrac{\\sqrt{2}}{2}$? Explica.",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es irracional $\\sqrt{2}\\cdot\\sqrt{8}$? Calcula.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Da un irracional entre $1$ y $2$ distinto de $\\sqrt2$.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-05",
+   "titulo": "Aproximación de irracionales",
+   "explicacion": "Un irracional se puede \\textbf{aproximar} por defecto (truncando) o por exceso. Por \\textbf{redondeo}, si la cifra siguiente es $5$ o más, se sube la anterior.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$3{,}14$ y $\\dfrac{22}{7}$ son \\textbf{aproximaciones} de $\\pi$, no su valor exacto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}=1{,}41421\\dots$: \\ truncado a la centésima $1{,}41$; redondeado a la milésima $\\ro{1{,}414}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\pi=3{,}14159\\dots$: redondeado a la centésima $\\ro{3{,}14}$; a la diezmilésima $\\ro{3{,}1416}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{5}=2{,}23606\\dots$: por defecto $2{,}23$ y por exceso $2{,}24$ a la centésima.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Aproximar como se indica (usa calculadora si lo necesitas).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}$ a la centésima por redondeo",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}$ a la décima por truncamiento",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi$ a la milésima por redondeo",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}+\\sqrt{3}$ a la centésima",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{7}$ por defecto y por exceso a la centésima",
+      "solucion": null
+     },
+     {
+      "enunciado": "$e=2{,}71828\\dots$ a la centésima",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\varphi=1{,}61803\\dots$ a la milésima",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{10}$ a la décima por redondeo",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\pi$ a la centésima",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-06",
+   "titulo": "Intervalos encajados",
+   "explicacion": "Sin calculadora se encierra un irracional entre decimales cada vez más cercanos, elevando al cuadrado para comprobar.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$1^2<2<2^2\\Rightarrow1<\\sqrt2<2$; \\ $1{,}4^2=1{,}96<2<2{,}25=1{,}5^2\\Rightarrow\\ro{1{,}4<\\sqrt2<1{,}5}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$1{,}41^2=1{,}9881<2<2{,}0164=1{,}42^2\\Rightarrow\\ro{1{,}41<\\sqrt{2}<1{,}42}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{10}$: $3{,}1^2=9{,}61$ y $3{,}2^2=10{,}24$, entonces $\\ro{3{,}1<\\sqrt{10}<3{,}2}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-REAL-F002]]",
+   "ejercicios": {
+    "instruccion": "Encerrar entre dos décimas (1 a 6) o entre dos centésimas (7 y 8).",
+    "columnas": 4,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{11}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{15}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{30}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{0{,}5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-REAL-F002"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-REAL-07",
+   "titulo": "Ubicación en la recta numérica",
+   "explicacion": "Con el teorema de Pitágoras se construyen segmentos de longitud $\\sqrt{2}$, $\\sqrt{5}$, \\dots, y se trasladan a la recta con un compás.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}$: hipotenusa de un triángulo de catetos $1$ y $1$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{5}$: catetos $2$ y $1$, porque $2^2+1^2=5$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt{10}$: catetos $3$ y $1$; \\ $\\sqrt{13}$: catetos $3$ y $2$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-REAL-F003]]",
+   "ejercicios": {
+    "instruccion": "Indicar los catetos que permiten construir cada raíz y ubicarla en una recta numérica.",
+    "columnas": 4,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{2}$ y $-\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{13}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{17}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$1+\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{20}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-REAL-F003"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-REAL-08",
+   "titulo": "Espiral de raíces",
+   "explicacion": "Repitiendo triángulos rectángulos con un cateto $1$ se obtienen todas las raíces $\\sqrt{2},\\sqrt3,\\sqrt4,\\dots$: es la \\textbf{espiral de Teodoro}.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Si la hipotenusa anterior es $\\sqrt{n}$ y el otro cateto es $1$, la nueva hipotenusa es $\\sqrt{n+1}$ porque $\\left(\\sqrt n\\right)^2+1^2=n+1$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "En la espiral aparece $\\sqrt{4}=\\ro{2}$, que es racional.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "La hipotenusa del sexto triángulo es $\\ro{\\sqrt{7}}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-REAL-F004]]",
+   "ejercicios": {
+    "instruccion": "Responder usando la espiral.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Cuál es la hipotenusa del triángulo $8$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué hipotenusas racionales aparecen hasta $\\sqrt{17}$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Entre qué naturales está $\\sqrt{7}$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuánto mide el cateto que siempre se agrega?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Si la hipotenusa es $\\sqrt{12}$, ¿cuál era la anterior?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Calcula el área del triángulo con catetos $\\sqrt3$ y $1$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Cuántos triángulos se necesitan para llegar a $\\sqrt{10}$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Qué número sigue a $\\sqrt{15}$ en la espiral? Escríbelo sin raíz.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-REAL-F004"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-REAL-09",
+   "titulo": "Orden y comparación de números reales",
+   "explicacion": "Para comparar raíces cuadradas positivas se comparan sus cuadrados. Para comparar con decimales se aproxima.",
+   "definicion": "0\\le a<b\\quad\\Longleftrightarrow\\quad\\sqrt{a}<\\sqrt{b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{10}$ y $\\pi$: $\\left(\\sqrt{10}\\right)^2=10>\\pi^2\\approx9{,}87$, entonces $\\ro{\\pi<\\sqrt{10}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2\\sqrt3$ y $3\\sqrt2$: $\\sqrt{12}<\\sqrt{18}$, entonces $\\ro{2\\sqrt3<3\\sqrt2}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$-\\sqrt{5}$ y $-2$: como $\\sqrt5>2$, $\\ro{-\\sqrt{5}<-2}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribir $<$, $>$ o $=$ (1 a 7) u ordenar de menor a mayor (8 y 9).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{8}\\ \\square\\ 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{15}\\ \\square\\ 3{,}9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\sqrt{5}\\ \\square\\ \\sqrt{20}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-\\sqrt{3}\\ \\square\\ -1{,}7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi\\ \\square\\ \\dfrac{22}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5\\sqrt{2}\\ \\square\\ 7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}+\\sqrt{3}\\ \\square\\ \\sqrt{5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi,\\ \\sqrt{10},\\ 3{,}1\\overline{4},\\ \\dfrac{22}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$-\\sqrt{2},\\ -1{,}5,\\ -\\dfrac{4}{3},\\ -\\sqrt{3}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-10",
+   "titulo": "Densidad de los números reales",
+   "explicacion": "Entre dos números reales distintos siempre hay infinitos racionales e infinitos irracionales. El \\textbf{promedio} da un racional intermedio.",
+   "definicion": "a<b\\quad\\Longrightarrow\\quad a<\\dfrac{a+b}{2}<b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Entre $\\dfrac{1}{3}$ y $\\dfrac{1}{2}$: $\\dfrac{\\frac13+\\frac12}{2}=\\ro{\\dfrac{5}{12}}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Entre $1{,}4$ y $1{,}5$ hay un irracional: $\\ro{\\sqrt{2}}\\approx1{,}414$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Entre $\\sqrt2$ y $\\sqrt3$ hay un racional: $\\ro{1{,}5}$, porque $1{,}5^2=2{,}25$ está entre $2$ y $3$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Encontrar un número del tipo pedido entre los dos dados.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Racional entre $\\dfrac{2}{5}$ y $\\dfrac{1}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Racional entre $0{,}7$ y $0{,}71$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Irracional entre $2$ y $3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Racional entre $\\sqrt{5}$ y $\\sqrt{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Irracional entre $3{,}1$ y $3{,}2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Tres racionales entre $1$ y $\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Irracional entre $0$ y $0{,}1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Racional entre $\\pi$ y $\\sqrt{10}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-11",
+   "titulo": "Operaciones y clausura",
+   "explicacion": "La suma o el producto de dos irracionales \\textbf{puede} ser racional. La suma de un racional y un irracional siempre es irracional, y el producto de un racional no nulo por un irracional también.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Racional $\\times$ irracional (distinto de $0$) es irracional, pero irracional $\\times$ irracional \\textbf{puede} ser racional: $\\sqrt2\\cdot\\sqrt2=2$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sqrt{2}\\cdot\\sqrt{2}=\\ro{2}\\in\\mathbb{Q}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$(1+\\sqrt3)+(1-\\sqrt3)=\\ro{2}\\in\\mathbb{Q}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3+\\sqrt{5}\\in\\ro{\\mathbb{I}}$ \\qquad $\\dfrac{\\sqrt{8}}{\\sqrt{3}}=\\dfrac{2\\sqrt6}{3}\\in\\ro{\\mathbb{I}}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular e indicar si el resultado es racional o irracional.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}\\cdot\\sqrt{12}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{2}+\\sqrt{8}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{50}}{\\sqrt{2}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(2+\\sqrt5)-\\sqrt5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(\\sqrt{3})^4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi\\cdot\\dfrac{2}{\\pi}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{6}\\cdot\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(\\sqrt{5}+1)(\\sqrt{5}-1)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac{\\sqrt{18}}{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$(1+\\sqrt2)^2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-12",
+   "titulo": "Cálculos con aproximaciones y error",
+   "explicacion": "Al reemplazar un irracional por una aproximación se comete un \\textbf{error}. El error absoluto es la diferencia entre el valor exacto y el aproximado.",
+   "definicion": "E_a=\\left|\\,\\text{valor exacto}-\\text{valor aproximado}\\,\\right|",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Al multiplicar una aproximación por un número grande, el error también se multiplica: redondea solo al final."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Usar $\\pi\\approx3{,}14$ en lugar de $3{,}14159\\dots$ da un error de $\\approx\\ro{0{,}0016}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "El perímetro de una circunferencia de radio $10$ cm es $20\\pi\\approx62{,}83$ cm; con $\\pi\\approx3$ resultaría $60$ cm: error $\\approx\\ro{2{,}83}$ cm.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\sqrt2\\approx1{,}4$ tiene error $\\approx0{,}014$; en $100\\sqrt2$ el error se multiplica: $\\approx\\ro{1{,}4}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular el valor aproximado y el error absoluto (usa calculadora para el valor exacto).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\sqrt{3}\\approx1{,}7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\pi\\approx\\dfrac{22}{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\sqrt{5}\\approx2{,}24$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Área de un círculo de radio $5$ con $\\pi\\approx3{,}14$",
+      "solucion": null
+     },
+     {
+      "enunciado": "Diagonal de un cuadrado de lado $10$ con $\\sqrt{2}\\approx1{,}41$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$e\\approx2{,}7$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10\\sqrt{3}$ con $\\sqrt{3}\\approx1{,}73$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\varphi\\approx1{,}6$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-REAL-13",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un cuadrado tiene lado $1$ m. ¿Su diagonal es un número racional?",
+     "resolucion": "",
+     "pasos": [
+      "Se pregunta si la diagonal es racional.",
+      "Dato: lado $1$ m.",
+      "Por Pitágoras, diagonal $=\\sqrt{1^2+1^2}=\\sqrt{2}$.",
+      "$\\sqrt{2}$ no es cuadrado de ningún racional: su decimal es infinito no periódico. La diagonal es \\ro{irracional}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Una circunferencia tiene diámetro $1$ m. ¿Su perímetro es racional o irracional?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Encuentra dos irracionales cuyo producto sea $6$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Ordena de menor a mayor: $\\pi$, \\ $\\sqrt{10}$, \\ $3{,}1\\overline{4}$, \\ $\\dfrac{22}{7}$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una hoja tamaño A4 mide $21$ cm por $29{,}7$ cm. Compara $\\dfrac{29{,}7}{21}$ con $\\sqrt{2}$ y calcula el error.",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un terreno cuadrado tiene $200$ m$^2$. Calcula su lado exacto y aproximado, y los metros de cerco con ambos valores.",
+      "solucion": null
+     },
+     {
+      "enunciado": "La razón áurea es $\\varphi=\\dfrac{1+\\sqrt5}{2}$. Comprueba que $\\varphi^2=\\varphi+1$.",
+      "solucion": null
+     },
+     {
+      "enunciado": "¿Es cierto que la suma de dos irracionales siempre es irracional? Da un ejemplo o un contraejemplo.",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio Encuentra un número irracional entre $\\dfrac{1}{3}$ y $\\dfrac{1}{2}$ y justifica que lo es.",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

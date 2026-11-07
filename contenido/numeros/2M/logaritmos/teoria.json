@@ -1,0 +1,915 @@
+{
+ "contenido": "2M-NUM-LOG",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Logaritmos",
+  "oa": {
+   "numero": "2",
+   "texto": "Mostrar que comprenden las relaciones entre potencias, raíces enésimas y logaritmos:\\begin{itemize}\\item comparando representaciones de potencias de exponente racional con raíces enésimas en la recta numérica;\\item convirtiendo raíces enésimas a potencias de exponente racional y viceversa;\\item describiendo la relación entre potencias y logaritmos;\\item resolviendo problemas rutinarios y no rutinarios que involucren potencias, logaritmos y raíces enésimas.\\end{itemize}"
+  },
+  "objetivo": "Relacionar potencias y logaritmos y aplicar las propiedades de los logaritmos para calcular, resolver ecuaciones y modelar situaciones.",
+  "indicadores": [
+   "Relacionan potencias y logaritmos y transforman una expresión en la otra.",
+   "Calculan logaritmos aplicando la definición, también con argumentos fraccionarios y raíces.",
+   "Reconocen las condiciones de existencia y los casos especiales del logaritmo.",
+   "Aplican las propiedades del producto, cociente, potencia y cambio de base.",
+   "Resuelven ecuaciones exponenciales y logarítmicas simples.",
+   "Resuelven problemas en contextos científicos (pH, sismos, sonido, crecimiento)."
+  ],
+  "definicion": "El \\textbf{logaritmo} en base $b$ de $a$ es el exponente al que hay que elevar $b$ para obtener $a$ (con $a>0$, $b>0$, $b\\neq1$).\\[\\log_b a=c\\quad\\Longleftrightarrow\\quad b^c=a\\]",
+  "ejemplo": "$\\log_2 8=3$ porque $2^3=8$ \\ ; \\ $\\log 1000=3$ (base $10$)",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-NUM-LOG-01",
+   "titulo": "Relación entre potencias y logaritmos",
+   "explicacion": "Toda igualdad con potencias se puede escribir con logaritmos y viceversa: la base se mantiene, el exponente es el logaritmo y la potencia es el argumento.",
+   "definicion": "b^{c}=a\\quad\\Longleftrightarrow\\quad\\log_b a=c\\\\b:\\ \\text{base}\\qquad c:\\ \\text{logaritmo (exponente)}\\qquad a:\\ \\text{argumento}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Un logaritmo \\textbf{es un exponente}: $\\log_b a$ responde ``¿a qué exponente elevo $b$ para obtener $a$?''."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$3^4=81\\ \\Longleftrightarrow\\ \\ro{\\log_3 81=4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$10^{-2}=0{,}01\\ \\Longleftrightarrow\\ \\ro{\\log 0{,}01=-2}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_{25}5=\\dfrac12\\ \\Longleftrightarrow\\ \\ro{25^{\\frac12}=5}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "[[fig:2M-NUM-LOG-F001]]",
+   "ejercicios": {
+    "instruccion": "Escribir en forma logarítmica (1 a 5) o en forma de potencia (6 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2^5=32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^3=125$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^4=10{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^{-1}=\\dfrac14$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$8^{\\frac{1}{3}}=2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7 49=2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_3\\dfrac{1}{27}=-3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 100=2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{16}4=\\dfrac12$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_6 1=0$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": [
+    "2M-NUM-LOG-F001"
+   ]
+  },
+  {
+   "subtema": "2M-NUM-LOG-02",
+   "titulo": "Cálculo de logaritmos",
+   "explicacion": "Se busca el exponente escribiendo el argumento como potencia de la base.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_3 81=\\ro{4}$, porque $3^4=81$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_5 625=\\ro{4}$, porque $5^4=625$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_{0{,}5}8=\\ro{-3}$, porque $\\left(\\dfrac12\\right)^{-3}=8$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_2 32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5 125$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 10{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_4 64$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7 1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{12} 144$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 1{.}024$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_3 243$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{\\frac12}\\dfrac{1}{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{0{,}1}0{,}001$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-03",
+   "titulo": "Logaritmos con fracciones y raíces",
+   "explicacion": "Si el argumento es una fracción o una raíz, se escribe como potencia de la base con exponente negativo o fraccionario.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_2\\dfrac{1}{8}=\\ro{-3}$, porque $2^{-3}=\\dfrac{1}{8}$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_4 2=\\ro{\\dfrac{1}{2}}$, porque $4^{\\frac12}=2$.",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_3\\sqrt[5]{9}=\\log_3 3^{\\frac25}=\\ro{\\dfrac{2}{5}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_8 4=\\log_8 8^{\\frac23}=\\ro{\\dfrac23}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_3\\dfrac{1}{9}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_9 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5\\dfrac{1}{125}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 0{,}0001$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2\\sqrt{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{27}3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7\\sqrt[3]{7}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{4}\\dfrac{1}{2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{2}\\sqrt[3]{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{100}10$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-04",
+   "titulo": "Existencia y casos especiales",
+   "explicacion": "El logaritmo existe solo si la base es positiva y distinta de $1$ y el argumento es positivo. Hay valores que conviene memorizar.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Casos especiales:",
+    "contenido": "\\log_b 1=0\\qquad\\log_b b=1\\qquad\\log_b b^n=n\\qquad b^{\\log_b a}=a\\qquad\\log a=\\log_{10}a"
+   },
+   "importante": [
+    "El logaritmo solo existe para argumentos \\textbf{positivos} y base positiva distinta de $1$: $\\log_2(-8)$ no existe en $\\mathbb{R}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_9 9=\\ro{1}$ \\qquad $\\log_{13}1=\\ro{0}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$5^{\\log_5 7}=\\ro{7}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_2 0$ y $\\log_{-3}9$ \\ro{no existen} en $\\mathbb{R}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular o indicar si no existe en $\\mathbb{R}$.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_{20}20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{0{,}3}1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5(-25)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3^{\\log_3 10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_1 5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_6 6^{11}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_4 0$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{\\log 2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{\\pi}\\pi^2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{x}x^{3}$ \\ ($x>0$, $x\\neq1$)",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-05",
+   "titulo": "Logaritmo decimal",
+   "explicacion": "El logaritmo en base $10$ se escribe sin base: $\\log a$. Para potencias de $10$ es el exponente; para otros números se puede \\textbf{estimar} entre dos enteros o usar calculadora.",
+   "definicion": "\\log10^n=n\\qquad 10^k<a<10^{k+1}\\Rightarrow k<\\log a<k+1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log 1{.}000{.}000=\\ro{6}$ \\qquad $\\log 0{,}001=\\ro{-3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$100<350<1{.}000\\Rightarrow\\ro{2<\\log350<3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Con calculadora: $\\log 2\\approx\\ro{0{,}301}$, por eso $2\\approx10^{0{,}301}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular (1 a 5) o estimar entre qué enteros consecutivos está (6 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log 100{.}000$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 0{,}1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 1$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 10^{-5}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log\\sqrt{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 45$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 7{.}800$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 0{,}5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 2{.}026$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 0{,}03$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-06",
+   "titulo": "Logaritmo de un producto",
+   "explicacion": "El logaritmo de un producto es la \\textbf{suma} de los logaritmos, porque al multiplicar potencias de igual base se suman los exponentes.",
+   "definicion": "\\log_b(x\\cdot y)=\\log_b x+\\log_b y",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$\\log(x+y)\\neq\\log x+\\log y$. La suma de logaritmos corresponde al logaritmo de un \\textbf{producto}."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_2 4+\\log_2 8=\\log_2 32=\\ro{5}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log 50+\\log 2=\\log 100=\\ro{2}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_3(9\\cdot27)=\\log_3 9+\\log_3 27=2+3=\\ro{5}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular usando la propiedad.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_6 4+\\log_6 9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 25+\\log 4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 16+\\log_2 4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_3 3+\\log_3 27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 20+\\log 50$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{12}3+\\log_{12}48$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5 0{,}2+\\log_5 125$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 2+\\log 5+\\log 10$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_4 2+\\log_4 32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 125+\\log 8$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-07",
+   "titulo": "Logaritmo de un cociente",
+   "explicacion": "El logaritmo de un cociente es la \\textbf{resta} de los logaritmos (del dividendo menos el del divisor).",
+   "definicion": "\\log_b\\dfrac{x}{y}=\\log_b x-\\log_b y",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_2 80-\\log_2 5=\\log_2 16=\\ro{4}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log 5{.}000-\\log 5=\\log 1{.}000=\\ro{3}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_3\\dfrac{1}{81}=\\log_3 1-\\log_3 81=0-4=\\ro{-4}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular usando la propiedad.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_3 54-\\log_3 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 300-\\log 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 96-\\log_2 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5 50-\\log_5 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 2-\\log 200$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7 98-\\log_7 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_4 48-\\log_4 3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 0{,}6-\\log 6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 1-\\log_2 32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_6 72-\\log_6 2$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-08",
+   "titulo": "Logaritmo de una potencia y de una raíz",
+   "explicacion": "El exponente del argumento ``baja'' multiplicando al logaritmo. Una raíz se escribe como exponente fraccionario.",
+   "definicion": "\\log_b x^n=n\\log_b x\\qquad\\log_b\\sqrt[n]{x}=\\dfrac{1}{n}\\log_b x",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$\\log x^2=2\\log x$, pero $(\\log x)^2\\neq2\\log x$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_3 9^5=5\\log_3 9=5\\cdot2=\\ro{10}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log\\sqrt[3]{100}=\\dfrac13\\log100=\\ro{\\dfrac{2}{3}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Si $\\log2\\approx0{,}301$: $\\log 32=5\\log2\\approx\\ro{1{,}505}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular (usa $\\log2\\approx0{,}301$ y $\\log3\\approx0{,}477$ cuando corresponda).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3\\log_5 25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 4^{6}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log\\sqrt{1000}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_4\\sqrt[3]{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log\\sqrt{3}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 2^{10}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7 49^{-2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log\\sqrt[5]{10^{3}}$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-09",
+   "titulo": "Propiedades combinadas",
+   "explicacion": "Las propiedades permiten \\textbf{desarrollar} un logaritmo en sumas y restas o \\textbf{reducir} varias expresiones a un solo logaritmo.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Propiedades:",
+    "contenido": "\\log_b(x\\cdot y)=\\log_b x+\\log_b y\\qquad\\log_b\\dfrac{x}{y}=\\log_b x-\\log_b y\\qquad\\log_b x^n=n\\log_b x"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log\\dfrac{x^2y}{z}=\\ro{2\\log x+\\log y-\\log z}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$2\\log 5+\\log 4=\\log(25\\cdot4)=\\log100=\\ro{2}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "Si $\\log2\\approx0{,}301$ y $\\log3\\approx0{,}477$: $\\log 12=2\\log2+\\log3\\approx\\ro{1{,}079}$.",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrollar (1 a 3), reducir a un solo logaritmo y calcular (4 a 7) o estimar (8 a 10).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log(ab^3)$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2\\dfrac{8x}{y^2}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log\\sqrt{\\dfrac{a}{b}}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2\\log 2+\\log 25$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_3 18+\\log_3 6-\\log_3 4$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$3\\log_2 4-\\log_2 8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\dfrac12\\log 16+\\log 25-\\log 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 6$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 1{,}5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log 18$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-10",
+   "titulo": "Cambio de base",
+   "explicacion": "Para calcular un logaritmo en una base cualquiera con la calculadora (que trae base $10$) se usa el cambio de base.",
+   "definicion": "\\log_b a=\\dfrac{\\log_c a}{\\log_c b}=\\dfrac{\\log a}{\\log b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$\\dfrac{\\log a}{\\log b}\\neq\\log\\dfrac{a}{b}$: el cociente de logaritmos \\textbf{no} es el logaritmo del cociente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\log_2 10=\\dfrac{\\log10}{\\log2}\\approx\\dfrac{1}{0{,}301}\\approx\\ro{3{,}32}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_8 32=\\dfrac{\\log_2 32}{\\log_2 8}=\\ro{\\dfrac{5}{3}}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_3 7\\cdot\\log_7 9=\\dfrac{\\log7}{\\log3}\\cdot\\dfrac{\\log9}{\\log7}=\\dfrac{2\\log3}{\\log3}=\\ro{2}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcular exactamente (1 a 6) o aproximar con calculadora (7 a 10).",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\log_4 8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{27}9$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{9}27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{25}125$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 5\\cdot\\log_5 8$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_{16}32$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_3 20$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 100$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5 2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_7 50$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-11",
+   "titulo": "Ecuaciones exponenciales y logarítmicas simples",
+   "explicacion": "Se usa la definición para pasar de una forma a la otra, o se igualan bases. Si las bases no se pueden igualar, se aplica logaritmo a ambos lados.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2^x=64\\Rightarrow 2^x=2^6\\Rightarrow \\ro{x=6}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$\\log_3(x-1)=2\\Rightarrow x-1=9\\Rightarrow\\ro{x=10}$",
+     "resolucion": ""
+    },
+    {
+     "enunciado": "$3^x=20\\Rightarrow x=\\log_3 20=\\dfrac{\\log20}{\\log3}\\approx\\ro{2{,}73}$",
+     "resolucion": ""
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resolver.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3^x=243$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$5^{x+1}=125$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_2 x=5$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_x 1000=3$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$4^x=\\dfrac{1}{16}$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$9^x=27$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log_5(2x+1)=2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$\\log x=-2$",
+      "solucion": null
+     },
+     {
+      "enunciado": "$2^{x}=7$ \\ (aproximar)",
+      "solucion": null
+     },
+     {
+      "enunciado": "$10^{2x}=1000$",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-NUM-LOG-12",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "explicacion_estandar": true,
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una colonia de bacterias se duplica cada hora. ¿Cuántas horas pasan para que $1$ bacteria llegue a $1{.}024$?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el tiempo $t$ en horas.",
+      "Datos: $N=2^t$; $N=1{.}024$.",
+      "$2^t=1{.}024\\Rightarrow t=\\log_2 1{.}024=10$.",
+      "$2^{10}=1{.}024$ \\checkmark. Pasan \\ro{$10$ horas}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "La escala de pH es $\\mathrm{pH}=-\\log[H^+]$. ¿Cuál es el pH si $[H^+]=10^{-3}$? ¿Es ácido o básico?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Una cantidad se triplica cada año. ¿En cuántos años se multiplica por $243$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "En la escala de Richter, cada grado más equivale a $10$ veces la amplitud. ¿Cuántas veces más amplitud tiene un sismo de magnitud $8$ que uno de $5$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "El nivel de sonido es $\\beta=10\\log\\dfrac{I}{I_0}$ decibeles. ¿Cuántos dB tiene un sonido con $I=10^{6}I_0$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un capital se duplica cada $8$ años. ¿Cuántos años tarda en multiplicarse por $16$?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Si el pH del jugo de limón es $2$ y el del agua pura es $7$, ¿cuántas veces mayor es $[H^+]$ en el limón?",
+      "solucion": null
+     },
+     {
+      "enunciado": "Un medicamento se elimina a la mitad cada $4$ h. Escribe $t$ en función de la cantidad que queda, usando logaritmos, y calcula cuándo queda $\\dfrac{1}{32}$ de la dosis.",
+      "solucion": null
+     },
+     {
+      "enunciado": "\\desafio Sin calculadora, ¿cuántas cifras tiene $2^{100}$? (Usa $\\log2\\approx0{,}301$.)",
+      "solucion": null
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

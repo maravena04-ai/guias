@@ -1,0 +1,6 @@
+\begin{center}\begin{tikzpicture}[scale=0.55]
+\draw[->] (0,0)--(6.6,0) node[right]{\small $t$}; \draw[->] (0,0)--(0,6.4) node[above]{\small $N$};
+\foreach \t in {0,...,6} \draw (\t,0.08)--(\t,-0.08) node[below,font=\scriptsize]{$\t$};
+\draw[mpazul,thick,domain=0:6,samples=40] plot (\x,{0.1*2^\x}); \node[mpazul,font=\scriptsize] at (5.0,5.6) {$N=2^t$};
+\draw[mprojo,thick,domain=0:6,samples=40] plot (\x,{5.6*0.5^\x}); \node[mprojo,font=\scriptsize] at (2.2,3.4) {$N=\left(\frac12\right)^t$};
+\end{tikzpicture}\end{center}
