@@ -67,3 +67,7 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 
 - `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/PENDIENTES_INSTRUCCIONES_7B.md`). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
 - `ayuda` (opcional): estrategia o recordatorio ("Simplifica antes de multiplicar"). Se imprime en cursiva bajo la instrucción.
+
+## Campos de teoría en modo matemático (teoria.json)
+
+`definicion`, `recordemos` y `recuadro.contenido` son **fórmulas destacadas, siempre en modo matemático**: se guardan sin `$` (por ejemplo `\dfrac{a}{b}=\dfrac{a:c}{b:c}`), el PDF las pone en un recuadro en modo display y la web debe mostrarlas con KaTeX en `displayMode`. Para escribir texto dentro de ellas se usa `\text{...}`. El resto de los campos es texto con fórmulas entre `$...$`. La misma regla está en `curriculo/listas.json` (`formato_campos`).
