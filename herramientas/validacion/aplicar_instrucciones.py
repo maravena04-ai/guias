@@ -5,7 +5,18 @@ Uso: python3 herramientas/validacion/aplicar_instrucciones.py <carpeta_decisione
 import glob
 import json
 import os
+import re
 import sys
+
+
+def latex(t):
+    """Texto escrito en la página -> formato de los campos (texto con fórmulas entre $...$)."""
+    if not t or "$" in t:
+        return t
+    t = re.sub(r"(?<!\\)%", lambda m: "\\%", t)
+    t = re.sub(r"\s*°", lambda m: "$^\\circ$", t)
+    return re.sub(r"[<>]", lambda m: "$" + m.group(0) + "$", t)
+
 
 dec = []
 for f in sorted(glob.glob(os.path.join(sys.argv[1], "**", "*.json"), recursive=True)):
@@ -16,7 +27,7 @@ rehacer = []
 for d in dec:
     if d["estado"] in ("aprobada", "editada"):
         for e in d["ejercicios"]:
-            por_ej[e] = (d["instruccion"], d.get("ayuda", ""))
+            por_ej[e] = (latex(d["instruccion"]), latex(d.get("ayuda", "")))
     elif d["estado"] == "rehacer":
         rehacer.append((d["grupo"], d.get("comentario", "")))
 n = 0
