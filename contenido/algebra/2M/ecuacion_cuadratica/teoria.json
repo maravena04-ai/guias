@@ -1,0 +1,575 @@
+{
+ "contenido": "2M-ALG-ECUAD",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Ecuación cuadrática",
+  "oa": {
+   "numero": "4",
+   "texto": "Resolver, de manera concreta, pictórica y simbólica, o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\\begin{itemize}\\item $ax^2=b$;\\item $(ax+b)^2=c$;\\item $ax^2+bx=0$;\\item $ax^2+bx=c$ ($a$, $b$, $c$ son números racionales, $a\\ne0$).\\end{itemize}"
+  },
+  "objetivo": "Resolver ecuaciones cuadráticas por factorización, completación de cuadrados y fórmula general, y aplicarlas en la resolución de problemas.",
+  "indicadores": [
+   "Escriben ecuaciones cuadráticas en forma general.",
+   "Resuelven ecuaciones incompletas.",
+   "Resuelven ecuaciones por factorización, completación de cuadrados y fórmula general.",
+   "Determinan la naturaleza de las soluciones con el discriminante.",
+   "Relacionan coeficientes con la suma y el producto de las soluciones.",
+   "Modelan problemas con ecuaciones cuadráticas."
+  ],
+  "definicion": "Una \\textbf{ecuación cuadrática} es de la forma $ax^2+bx+c=0$, con $a$, $b$ y $c$ reales y $a\\ne0$.",
+  "ejemplo": "$x^2-5x+6=0$ tiene soluciones $x=2$ y $x=3$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-ALG-ECUAD-01",
+   "titulo": "Forma general y coeficientes",
+   "explicacion": "Una \\textbf{ecuación cuadrática} es de la forma $ax^2+bx+c=0$, con $a$, $b$ y $c$ reales y $a\\ne0$. Tiene a lo más dos soluciones reales. Para identificar los coeficientes se desarrollan los productos y se reúnen todos los términos en un lado.",
+   "definicion": "ax^2+bx+c=0,\\quad a\\ne0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3x^2=4x-1$",
+     "resolucion": "$3x^2-4x+1=0$: $a=\\ro{3}$, $b=\\ro{-4}$, $c=\\ro{1}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe cada ecuación en la forma general $ax^2+bx+c=0$ e identifica $a$, $b$ y $c$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$-2x^2+3x-5=0$",
+      "solucion": "$-2x^2+3x-5=0$: $\\ro{a=-2}$, $\\ro{b=3}$, $\\ro{c=-5}$"
+     },
+     {
+      "enunciado": "$3x^2=4x-1$",
+      "solucion": "$3x^2-4x+1=0$: $\\ro{a=3}$, $\\ro{b=-4}$, $\\ro{c=1}$"
+     },
+     {
+      "enunciado": "$1-3x^2+x=0$",
+      "solucion": "$-3x^2+x+1=0$: $\\ro{a=-3}$, $\\ro{b=1}$, $\\ro{c=1}$"
+     },
+     {
+      "enunciado": "$2=3x-4x^2$",
+      "solucion": "$4x^2-3x+2=0$: $\\ro{a=4}$, $\\ro{b=-3}$, $\\ro{c=2}$"
+     },
+     {
+      "enunciado": "$2x(x-1)=2$",
+      "solucion": "$2x^2-2x-2=0$: $\\ro{a=2}$, $\\ro{b=-2}$, $\\ro{c=-2}$"
+     },
+     {
+      "enunciado": "$(x-2)x=3x(2x+1)$",
+      "solucion": "$-5x^2-5x=0$: $\\ro{a=-5}$, $\\ro{b=-5}$, $\\ro{c=0}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-02",
+   "titulo": "Ecuaciones incompletas",
+   "explicacion": "Una ecuación cuadrática es \\textbf{incompleta} si $b=0$ o $c=0$. Si $b=0$ ($ax^2+c=0$), se despeja $x^2$ y se extrae raíz; si $c=0$ ($ax^2+bx=0$), se factoriza por $x$; si $b=c=0$, la única solución es $x=0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x^2-18=0$",
+     "resolucion": "$x^2=9$: $\\ro{x=\\pm3}$."
+    },
+    {
+     "enunciado": "$5x^2+20=0$",
+     "resolucion": "$x^2=-4$: \\ro{no tiene solución real}."
+    },
+    {
+     "enunciado": "$x^2-7x=0$",
+     "resolucion": "$x(x-7)=0$: $\\ro{x=0}$ o $\\ro{x=7}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve las ecuaciones cuadráticas incompletas.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2-x=0$",
+      "solucion": "$\\ro{x_1=0}$, $\\ro{x_2=1}$"
+     },
+     {
+      "enunciado": "$2x^2=0$",
+      "solucion": "$\\ro{x=0}$ (solución doble)"
+     },
+     {
+      "enunciado": "$x^2-9=0$",
+      "solucion": "$\\ro{x_1=-3}$, $\\ro{x_2=3}$"
+     },
+     {
+      "enunciado": "$4x^2-9=0$",
+      "solucion": "$\\ro{x_1=-\\dfrac{3}{2}}$, $\\ro{x_2=\\dfrac{3}{2}}$"
+     },
+     {
+      "enunciado": "$x^2+2x=0$",
+      "solucion": "$\\ro{x_1=-2}$, $\\ro{x_2=0}$"
+     },
+     {
+      "enunciado": "$8x^2+16x=0$",
+      "solucion": "$\\ro{x_1=-2}$, $\\ro{x_2=0}$"
+     },
+     {
+      "enunciado": "$3x^2-4=28+x^2$",
+      "solucion": "$\\ro{x_1=-4}$, $\\ro{x_2=4}$"
+     },
+     {
+      "enunciado": "$x^2-9x=0$",
+      "solucion": "$\\ro{x_1=0}$, $\\ro{x_2=9}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-03",
+   "titulo": "Resolución por factorización",
+   "explicacion": "Se factoriza el trinomio y se iguala cada factor a cero, usando que si $p\\cdot q=0$, entonces $p=0$ o $q=0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2-5x+6=0$",
+     "resolucion": "$(x-2)(x-3)=0$: $\\ro{x=2}$ o $\\ro{x=3}$."
+    },
+    {
+     "enunciado": "$2x^2+7x+3=0$",
+     "resolucion": "$(2x+1)(x+3)=0$: $\\ro{x=-\\dfrac{1}{2}}$ o $\\ro{x=-3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve factorizando e igualando cada factor a cero.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2+5x+6=0$",
+      "solucion": "$(x+2)(x+3)=0$; $\\ro{x_1=-3}$, $\\ro{x_2=-2}$"
+     },
+     {
+      "enunciado": "$x^2-4x+3=0$",
+      "solucion": "$(x-3)(x-1)=0$; $\\ro{x_1=1}$, $\\ro{x_2=3}$"
+     },
+     {
+      "enunciado": "$x^2-9=0$",
+      "solucion": "$(x-3)(x+3)=0$; $\\ro{x_1=-3}$, $\\ro{x_2=3}$"
+     },
+     {
+      "enunciado": "$x^2-2x-8=0$",
+      "solucion": "$(x-4)(x+2)=0$; $\\ro{x_1=-2}$, $\\ro{x_2=4}$"
+     },
+     {
+      "enunciado": "$2x^2-8x=0$",
+      "solucion": "$2(x-4)x=0$; $\\ro{x_1=0}$, $\\ro{x_2=4}$"
+     },
+     {
+      "enunciado": "$3x^2+12x+9=0$",
+      "solucion": "$3(x+1)(x+3)=0$; $\\ro{x_1=-3}$, $\\ro{x_2=-1}$"
+     },
+     {
+      "enunciado": "$x^2-7x+10=0$",
+      "solucion": "$(x-5)(x-2)=0$; $\\ro{x_1=2}$, $\\ro{x_2=5}$"
+     },
+     {
+      "enunciado": "$x^2+4x-12=0$",
+      "solucion": "$(x-2)(x+6)=0$; $\\ro{x_1=-6}$, $\\ro{x_2=2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-04",
+   "titulo": "Completación de cuadrados",
+   "explicacion": "Se deja $x^2+\\dfrac{b}{a}x$ en un lado y se suma el cuadrado de la mitad del coeficiente de $x$ en ambos lados, para formar un cuadrado de binomio.",
+   "definicion": "x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\dfrac{p^2}{4}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2+6x+5=0$",
+     "resolucion": "$(x+3)^2-9+5=0\\Rightarrow(x+3)^2=4\\Rightarrow x+3=\\pm2$: $\\ro{x=-1}$ o $\\ro{x=-5}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve completando el cuadrado de binomio.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2+6x+5=0$",
+      "solucion": "$(x+3)^2=4$; $\\ro{x_1=-5}$, $\\ro{x_2=-1}$"
+     },
+     {
+      "enunciado": "$x^2-4x-5=0$",
+      "solucion": "$(x-2)^2=9$; $\\ro{x_1=-1}$, $\\ro{x_2=5}$"
+     },
+     {
+      "enunciado": "$x^2+2x-8=0$",
+      "solucion": "$(x+1)^2=9$; $\\ro{x_1=-4}$, $\\ro{x_2=2}$"
+     },
+     {
+      "enunciado": "$x^2-10x+21=0$",
+      "solucion": "$(x-5)^2=4$; $\\ro{x_1=3}$, $\\ro{x_2=7}$"
+     },
+     {
+      "enunciado": "$x^2+8x+7=0$",
+      "solucion": "$(x+4)^2=9$; $\\ro{x_1=-7}$, $\\ro{x_2=-1}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-05",
+   "titulo": "Fórmula general",
+   "explicacion": "Toda ecuación $ax^2+bx+c=0$ se puede resolver con la fórmula general, que se obtiene completando el cuadrado.",
+   "definicion": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x^2-4x-6=0$",
+     "resolucion": "$x=\\dfrac{4\\pm\\sqrt{16+48}}{4}=\\dfrac{4\\pm8}{4}$: $\\ro{x=3}$ o $\\ro{x=-1}$."
+    },
+    {
+     "enunciado": "$x^2-6x+9=0$",
+     "resolucion": "$x=\\dfrac{6\\pm\\sqrt{0}}{2}$: $\\ro{x=3}$ (doble)."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve usando la fórmula general $x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2-8x+15=0$",
+      "solucion": "$\\Delta=4$; $\\ro{x_1=3}$, $\\ro{x_2=5}$"
+     },
+     {
+      "enunciado": "$4x^2-12x+9=0$",
+      "solucion": "$\\Delta=0$; $\\ro{x=\\dfrac{3}{2}}$ (solución doble)"
+     },
+     {
+      "enunciado": "$4x^2+12x+9=0$",
+      "solucion": "$\\Delta=0$; $\\ro{x=-\\dfrac{3}{2}}$ (solución doble)"
+     },
+     {
+      "enunciado": "$3x^2-2x-1=0$",
+      "solucion": "$\\Delta=16$; $\\ro{x_1=-\\dfrac{1}{3}}$, $\\ro{x_2=1}$"
+     },
+     {
+      "enunciado": "$3x^2-10x+3=0$",
+      "solucion": "$\\Delta=64$; $\\ro{x_1=\\dfrac{1}{3}}$, $\\ro{x_2=3}$"
+     },
+     {
+      "enunciado": "$2x^2-5x+2=0$",
+      "solucion": "$\\Delta=9$; $\\ro{x_1=\\dfrac{1}{2}}$, $\\ro{x_2=2}$"
+     },
+     {
+      "enunciado": "$6x^2-5x+1=0$",
+      "solucion": "$\\Delta=1$; $\\ro{x_1=\\dfrac{1}{3}}$, $\\ro{x_2=\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "$6x^2-7x+2=0$",
+      "solucion": "$\\Delta=1$; $\\ro{x_1=\\dfrac{1}{2}}$, $\\ro{x_2=\\dfrac{2}{3}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-06",
+   "titulo": "Discriminante y naturaleza de las soluciones",
+   "explicacion": "El \\textbf{discriminante} $\\Delta=b^2-4ac$ indica cuántas soluciones reales tiene la ecuación, sin resolverla.",
+   "definicion": "\\Delta>0:\\ \\text{dos reales distintas};\\quad \\Delta=0:\\ \\text{una real (doble)};\\quad \\Delta<0:\\ \\text{ninguna real}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2-6x+13=0$",
+     "resolucion": "$\\Delta=36-52=-16<0$: \\ro{no tiene soluciones reales}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el discriminante e indica el número de soluciones reales.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2-7x+3=0$",
+      "solucion": "$\\Delta=37$: \\ro{dos soluciones reales distintas}."
+     },
+     {
+      "enunciado": "$x^2-16x+64=0$",
+      "solucion": "$\\Delta=0$: \\ro{una solución real (doble)}."
+     },
+     {
+      "enunciado": "$x^2-6x+13=0$",
+      "solucion": "$\\Delta=-16$: \\ro{no tiene soluciones reales}."
+     },
+     {
+      "enunciado": "$x^2-14x+49=0$",
+      "solucion": "$\\Delta=0$: \\ro{una solución real (doble)}."
+     },
+     {
+      "enunciado": "$3x^2-5x+2=0$",
+      "solucion": "$\\Delta=1$: \\ro{dos soluciones reales distintas}."
+     },
+     {
+      "enunciado": "$2x^2-x-45=0$",
+      "solucion": "$\\Delta=361$: \\ro{dos soluciones reales distintas}."
+     },
+     {
+      "enunciado": "$x^2+x+2=0$",
+      "solucion": "$\\Delta=-7$: \\ro{no tiene soluciones reales}."
+     },
+     {
+      "enunciado": "$4x^2-12x+9=0$",
+      "solucion": "$\\Delta=0$: \\ro{una solución real (doble)}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-07",
+   "titulo": "Suma y producto de las soluciones",
+   "explicacion": "Si $x_1$ y $x_2$ son las soluciones de $ax^2+bx+c=0$, su suma y su producto se obtienen directamente de los coeficientes.",
+   "definicion": "x_1+x_2=-\\dfrac{b}{a};\\qquad x_1\\cdot x_2=\\dfrac{c}{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x^2+5x-3=0$",
+     "resolucion": "$x_1+x_2=\\ro{-\\dfrac{5}{2}}$; $x_1\\cdot x_2=\\ro{-\\dfrac{3}{2}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina la suma y el producto de las soluciones sin resolver la ecuación.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2-5x+6=0$",
+      "solucion": "$x_1+x_2=\\ro{5}$; $x_1\\cdot x_2=\\ro{6}$"
+     },
+     {
+      "enunciado": "$2x^2+7x+3=0$",
+      "solucion": "$x_1+x_2=\\ro{-\\dfrac{7}{2}}$; $x_1\\cdot x_2=\\ro{\\dfrac{3}{2}}$"
+     },
+     {
+      "enunciado": "$3x^2-2x-7=0$",
+      "solucion": "$x_1+x_2=\\ro{\\dfrac{2}{3}}$; $x_1\\cdot x_2=\\ro{-\\dfrac{7}{3}}$"
+     },
+     {
+      "enunciado": "$x^2+4x-1=0$",
+      "solucion": "$x_1+x_2=\\ro{-4}$; $x_1\\cdot x_2=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$4x^2-8x+5=0$",
+      "solucion": "$x_1+x_2=\\ro{2}$; $x_1\\cdot x_2=\\ro{\\dfrac{5}{4}}$"
+     },
+     {
+      "enunciado": "$5x^2+3x-2=0$",
+      "solucion": "$x_1+x_2=\\ro{-\\dfrac{3}{5}}$; $x_1\\cdot x_2=\\ro{-\\dfrac{2}{5}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-08",
+   "titulo": "Ecuación a partir de sus soluciones",
+   "explicacion": "Si las soluciones son $x_1$ y $x_2$, una ecuación que las tiene es $(x-x_1)(x-x_2)=0$, es decir:",
+   "definicion": "x^2-(x_1+x_2)x+x_1x_2=0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x_1=2$, $x_2=5$",
+     "resolucion": "$(x-2)(x-5)=0$: $\\ro{x^2-7x+10=0}$."
+    },
+    {
+     "enunciado": "$x_1=-3$, $x_2=4$",
+     "resolucion": "$(x+3)(x-4)=0$: $\\ro{x^2-x-12=0}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina una ecuación cuadrática (con coeficientes enteros) cuyas soluciones sean las indicadas.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x_1=2$, $x_2=5$",
+      "solucion": "$\\ro{x^2-7x+10=0}$"
+     },
+     {
+      "enunciado": "$x_1=-3$, $x_2=7$",
+      "solucion": "$\\ro{x^2-4x-21=0}$"
+     },
+     {
+      "enunciado": "$x_1=-2$, $x_2=-6$",
+      "solucion": "$\\ro{x^2+8x+12=0}$"
+     },
+     {
+      "enunciado": "$x_1=4$, $x_2=-1$",
+      "solucion": "$\\ro{x^2-3x-4=0}$"
+     },
+     {
+      "enunciado": "$x_1=0$, $x_2=7$",
+      "solucion": "$\\ro{x^2-7x=0}$"
+     },
+     {
+      "enunciado": "$x_1=-1$, $x_2=4$",
+      "solucion": "$\\ro{x^2-3x-4=0}$"
+     },
+     {
+      "enunciado": "$x_1=-7$, $x_2=3$",
+      "solucion": "$\\ro{x^2+4x-21=0}$"
+     },
+     {
+      "enunciado": "$x_1=-1$, $x_2=9$",
+      "solucion": "$\\ro{x^2-8x-9=0}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-09",
+   "titulo": "Ecuaciones con parámetro",
+   "explicacion": "Si un coeficiente depende de un parámetro, se usa la condición pedida: reemplazar una solución conocida, imponer una condición al discriminante o a la suma o producto de las soluciones.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En $x^2+bx+6=0$ una solución es $-3$",
+     "resolucion": "$9-3b+6=0$: $\\ro{b=5}$."
+    },
+    {
+     "enunciado": "$x^2-6x+k=0$ con raíces iguales",
+     "resolucion": "$\\Delta=36-4k=0$: $\\ro{k=9}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina el valor del parámetro que cumple la condición.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En $x^2-4x+c=0$ una solución es $2$. ¿Cuánto vale $c$?",
+      "solucion": "$4-8+c=0$: $\\ro{c=4}$."
+     },
+     {
+      "enunciado": "En $x^2+bx+6=0$ una solución es $-3$. ¿Cuánto vale $b$?",
+      "solucion": "$9-3b+6=0$: $\\ro{b=5}$."
+     },
+     {
+      "enunciado": "En $x^2+2x+c=0$ una solución es $-1$. ¿Cuánto vale $c$?",
+      "solucion": "$1-2+c=0$: $\\ro{c=1}$."
+     },
+     {
+      "enunciado": "En $x^2+bx+10=0$ una solución es $5$. ¿Cuánto vale $b$?",
+      "solucion": "$25+5b+10=0$: $\\ro{b=-7}$."
+     },
+     {
+      "enunciado": "En $x^2-6x+c=0$ una solución es $2$. ¿Cuánto vale $c$?",
+      "solucion": "$4-12+c=0$: $\\ro{c=8}$."
+     },
+     {
+      "enunciado": "En $x^2+bx+8=0$ una solución es $-4$. ¿Cuánto vale $b$?",
+      "solucion": "$16-4b+8=0$: $\\ro{b=6}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-10",
+   "titulo": "Problemas de aplicación",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Para resolver un problema: define la incógnita, plantea la ecuación, resuélvela y verifica qué soluciones tienen sentido en el contexto (por ejemplo, una longitud no puede ser negativa).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un rectángulo tiene un largo $3$ cm mayor que su ancho y un área de $40$ cm$^2$. ¿Cuáles son sus dimensiones?",
+     "resolucion": "",
+     "pasos": [
+      "Sea $x$ el ancho; el largo es $x+3$.",
+      "$x(x+3)=40\\Rightarrow x^2+3x-40=0$.",
+      "$(x+8)(x-5)=0$: $x=5$ o $x=-8$.",
+      "Se descarta $-8$: mide $5$ cm por $8$ cm."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea una ecuación cuadrática, resuélvela y responde. Descarta las soluciones que no tengan sentido en el contexto.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "El producto de dos números naturales consecutivos es $132$. ¿Cuáles son?",
+      "solucion": "$x(x+1)=132$: $\\ro{11}$ y $\\ro{12}$."
+     },
+     {
+      "enunciado": "Un rectángulo tiene un largo $3$ cm mayor que su ancho y un área de $40$ cm$^2$. ¿Cuáles son sus dimensiones?",
+      "solucion": "$x(x+3)=40$: \\ro{$5$ cm por $8$ cm}."
+     },
+     {
+      "enunciado": "La suma de un número y su cuadrado es $56$. ¿Qué números cumplen esto?",
+      "solucion": "$x^2+x-56=0$: $\\ro{7}$ o $\\ro{-8}$."
+     },
+     {
+      "enunciado": "Se lanza una pelota hacia arriba y su altura es $h(t)=-5t^2+20t$ (metros, segundos). ¿Cuándo vuelve al suelo?",
+      "solucion": "$-5t(t-4)=0$: a los $\\ro{4}$ segundos."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

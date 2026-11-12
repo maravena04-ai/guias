@@ -1,0 +1,628 @@
+{
+ "contenido": "2M-ALG-FCUAD",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Función cuadrática",
+  "oa": {
+   "numero": "3",
+   "texto": "Mostrar que comprenden la función cuadrática $f(x)=ax^2+bx+c$ ($a\\ne0$):\\begin{itemize}\\item reconociendo la función cuadrática $f(x)=ax^2$ en situaciones de la vida diaria y otras asignaturas;\\item representándola en tablas y gráficos de manera manual y/o con software educativo;\\item determinando puntos especiales de su gráfica;\\item seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas.\\end{itemize}"
+  },
+  "objetivo": "Analizar y aplicar funciones cuadráticas reconociendo concavidad, vértice, eje de simetría e intersecciones con los ejes, y modelar situaciones.",
+  "indicadores": [
+   "Determinan la concavidad de una parábola.",
+   "Calculan las intersecciones con los ejes.",
+   "Relacionan el discriminante con la gráfica.",
+   "Calculan el vértice, el eje de simetría y el valor máximo o mínimo.",
+   "Determinan dominio y recorrido.",
+   "Expresan la función en forma canónica.",
+   "Resuelven problemas de optimización."
+  ],
+  "definicion": "La función $f(x)=ax^2+bx+c$, con $a\\ne0$, se llama \\textbf{función cuadrática}; su gráfica es una parábola.",
+  "ejemplo": "$f(x)=(x-1)^2-1$ tiene vértice $(1,-1)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-ALG-FCUAD-01",
+   "titulo": "Función cuadrática y concavidad",
+   "explicacion": "La función $f(x)=ax^2+bx+c$, con $a\\ne0$, se llama \\textbf{función cuadrática}. Su gráfica es una \\textbf{parábola}, simétrica respecto de una recta vertical (eje de simetría). Si $a>0$ sus ramas van hacia arriba; si $a<0$, hacia abajo.",
+   "definicion": "f(x)=ax^2+bx+c,\\quad a\\ne0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2+3x-4$",
+     "resolucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+    },
+    {
+     "enunciado": "$f(x)=-x^2-3x+4$",
+     "resolucion": "$a=-1<0$: \\ro{ramas hacia abajo}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indica la concavidad de la parábola.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$a=-3<0$: \\ro{ramas hacia abajo}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+5$",
+      "solucion": "$a=-1<0$: \\ro{ramas hacia abajo}."
+     },
+     {
+      "enunciado": "$f(x)=x^2+3x-4$",
+      "solucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+4$",
+      "solucion": "$a=-1<0$: \\ro{ramas hacia abajo}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-3x-4$",
+      "solucion": "$a=1>0$: \\ro{ramas hacia arriba}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-02",
+   "titulo": "Intersección con el eje Y",
+   "explicacion": "Al evaluar en $x=0$ se obtiene $f(0)=c$: la parábola siempre corta al eje $Y$ en $(0,c)$.",
+   "definicion": "(0,c)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2-2x+5$",
+     "resolucion": "$\\ro{(0,5)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina el punto donde la parábola corta al eje $Y$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$\\ro{(0,5)}$"
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$\\ro{(0,-2)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\ro{(0,-1)}$"
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+5$",
+      "solucion": "$\\ro{(0,5)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+3x-4$",
+      "solucion": "$\\ro{(0,-4)}$"
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+4$",
+      "solucion": "$\\ro{(0,4)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$\\ro{(0,5)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-3x-4$",
+      "solucion": "$\\ro{(0,-4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-03",
+   "titulo": "Intersecciones con el eje X",
+   "explicacion": "Los cortes con el eje $X$ son las soluciones de $f(x)=0$, es decir, de la ecuación $ax^2+bx+c=0$; se obtienen factorizando o con la fórmula general.",
+   "definicion": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2-3x-4$",
+     "resolucion": "$(x-4)(x+1)=0$: $\\ro{(4,0)}$ y $\\ro{(-1,0)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina los puntos donde la parábola corta al eje $X$ (resuelve $f(x)=0$).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\ro{(-1,0)}$ y $\\ro{(1,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=x^2+3x-4$",
+      "solucion": "$\\ro{(-4,0)}$ y $\\ro{(1,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+4$",
+      "solucion": "$\\ro{(-4,0)}$ y $\\ro{(1,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=x^2-3x-4$",
+      "solucion": "$\\ro{(-1,0)}$ y $\\ro{(4,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "$\\ro{(-5,0)}$ y $\\ro{(-1,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=-x^2+2x+8$",
+      "solucion": "$\\ro{(-2,0)}$ y $\\ro{(4,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=2x^2-4x-6$",
+      "solucion": "$\\ro{(-1,0)}$ y $\\ro{(3,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=-x^2+9$",
+      "solucion": "$\\ro{(-3,0)}$ y $\\ro{(3,0)}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-04",
+   "titulo": "Discriminante y gráfica",
+   "explicacion": "El discriminante $\\Delta=b^2-4ac$ indica cuántas veces la parábola corta al eje $X$.",
+   "definicion": "\\Delta>0:\\ \\text{dos puntos};\\quad \\Delta=0:\\ \\text{tangente};\\quad \\Delta<0:\\ \\text{no corta}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2-2x+5$",
+     "resolucion": "$\\Delta=4-20<0$: \\ro{no corta al eje $X$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa el discriminante para decidir cuántas veces corta la parábola al eje $X$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$\\Delta=44$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$\\Delta=12$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\Delta=4$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+5$",
+      "solucion": "$\\Delta=29$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=x^2+3x-4$",
+      "solucion": "$\\Delta=25$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=-x^2-3x+4$",
+      "solucion": "$\\Delta=25$: \\ro{corta al eje $X$ en dos puntos}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$\\Delta=-16$: \\ro{no corta al eje $X$}."
+     },
+     {
+      "enunciado": "$f(x)=x^2-3x-4$",
+      "solucion": "$\\Delta=25$: \\ro{corta al eje $X$ en dos puntos}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-05",
+   "titulo": "Vértice",
+   "explicacion": "El \\textbf{vértice} es el punto donde la función alcanza su mínimo (si $a>0$) o su máximo (si $a<0$).",
+   "definicion": "V=\\left(\\dfrac{-b}{2a},\\,f\\left(\\dfrac{-b}{2a}\\right)\\right)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2-4x+1$",
+     "resolucion": "$x_v=\\dfrac{4}{2}=2$; $f(2)=-3$: $\\ro{V(2,-3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el vértice de la parábola.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=4$; $V=\\ro{(4,-11)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=0$; $V=\\ro{(0,-1)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=1$; $V=\\ro{(1,4)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-4x+1$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=2$; $V=\\ro{(2,-3)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=-3$; $V=\\ro{(-3,-4)}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+8$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=1$; $V=\\ro{(1,7)}$"
+     },
+     {
+      "enunciado": "$f(x)=-x^2+2x+8$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=1$; $V=\\ro{(1,9)}$"
+     },
+     {
+      "enunciado": "$f(x)=-x^2+9$",
+      "solucion": "$x_v=\\dfrac{-b}{2a}=0$; $V=\\ro{(0,9)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-06",
+   "titulo": "Eje de simetría",
+   "explicacion": "El \\textbf{eje de simetría} es la recta vertical que pasa por el vértice y divide a la parábola en dos ramas congruentes.",
+   "definicion": "x=\\dfrac{-b}{2a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2+3x-4$",
+     "resolucion": "$x=\\dfrac{-3}{2}$: $\\ro{x=-\\dfrac{3}{2}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina la ecuación del eje de simetría.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$\\ro{x=4}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\ro{x=0}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$\\ro{x=1}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-4x+1$",
+      "solucion": "$\\ro{x=2}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "$\\ro{x=-3}$"
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$\\ro{x=1}$"
+     },
+     {
+      "enunciado": "$f(x)=-2x^2+4x+1$",
+      "solucion": "$\\ro{x=1}$"
+     },
+     {
+      "enunciado": "$f(x)=2x^2+8x+10$",
+      "solucion": "$\\ro{x=-2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-07",
+   "titulo": "Valor máximo o mínimo",
+   "explicacion": "La segunda coordenada del vértice es el valor mínimo (si $a>0$) o máximo (si $a<0$) de la función.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x^2+4x+1$",
+     "resolucion": "$x_v=1$; $f(1)=3$: \\ro{máximo $3$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indica si la función tiene máximo o mínimo y calcula ese valor.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "\\ro{Mínimo} $\\ro{-11}$, en $x=4$."
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "\\ro{Mínimo} $\\ro{-1}$, en $x=0$."
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "\\ro{Mínimo} $\\ro{4}$, en $x=1$."
+     },
+     {
+      "enunciado": "$f(x)=x^2-4x+1$",
+      "solucion": "\\ro{Mínimo} $\\ro{-3}$, en $x=2$."
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "\\ro{Mínimo} $\\ro{-4}$, en $x=-3$."
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "\\ro{Máximo} $\\ro{1}$, en $x=1$."
+     },
+     {
+      "enunciado": "$f(x)=-2x^2+4x+1$",
+      "solucion": "\\ro{Máximo} $\\ro{3}$, en $x=1$."
+     },
+     {
+      "enunciado": "$f(x)=2x^2+8x+10$",
+      "solucion": "\\ro{Mínimo} $\\ro{2}$, en $x=-2$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-08",
+   "titulo": "Dominio y recorrido",
+   "explicacion": "El dominio de toda función cuadrática es $\\mathbb{R}$. El recorrido depende de la concavidad y del valor $k$ del vértice: $\\left[k,+\\infty\\right[$ si $a>0$ y $\\left]-\\infty,k\\right]$ si $a<0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x^2+4x+1$",
+     "resolucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left]-\\infty,\\,3\\right]}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina el dominio y el recorrido.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[-11,\\,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[-1,\\,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[4,\\,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-4x+1$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[-3,\\,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[-4,\\,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left]-\\infty,\\,1\\right]}$"
+     },
+     {
+      "enunciado": "$f(x)=-2x^2+4x+1$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left]-\\infty,\\,3\\right]}$"
+     },
+     {
+      "enunciado": "$f(x)=2x^2+8x+10$",
+      "solucion": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left[2,\\,+\\infty\\right[}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-09",
+   "titulo": "Dilatación y contracción",
+   "explicacion": "Comparada con $f(x)=x^2$: si $0<|a|<1$ la parábola se abre más (\\textbf{dilatación}); si $|a|>1$ se abre menos (\\textbf{contracción}).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2x^2$ y $g(x)=0{,}5x^2$",
+     "resolucion": "$f$ es \\ro{más cerrada} y $g$ \\ro{más abierta} que $x^2$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Compara la parábola con $f(x)=x^2$: indica si se dilata (abre más) o se contrae (abre menos).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=2x^2$",
+      "solucion": "$|a|=2>1$: \\ro{contracción} (más cerrada que $x^2$)."
+     },
+     {
+      "enunciado": "$f(x)=0{,}5x^2$",
+      "solucion": "$|a|=0{,}5<1$: \\ro{dilatación} (más abierta)."
+     },
+     {
+      "enunciado": "$f(x)=-3x^2$",
+      "solucion": "$|a|=3>1$: \\ro{contracción}, ramas hacia abajo."
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{4}x^2$",
+      "solucion": "\\ro{dilatación}."
+     },
+     {
+      "enunciado": "$f(x)=-\\dfrac{2}{3}x^2$",
+      "solucion": "\\ro{dilatación}, ramas hacia abajo."
+     },
+     {
+      "enunciado": "$f(x)=5x^2+1$",
+      "solucion": "\\ro{contracción}, desplazada $1$ hacia arriba."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-10",
+   "titulo": "Forma canónica",
+   "explicacion": "La forma canónica muestra directamente el vértice $(h,k)$. Se obtiene completando el cuadrado.",
+   "definicion": "f(x)=a(x-h)^2+k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2+6x+5$",
+     "resolucion": "$(x^2+6x+9)-9+5=\\ro{(x+3)^2-4}$; $V(-3,-4)$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Expresa la función en forma canónica $f(x)=a(x-h)^2+k$ completando el cuadrado.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "$\\ro{f(x)=(x-4)^2-11}$; $V=(4,-11)$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-1$",
+      "solucion": "$\\ro{f(x)=x^2-1}$; $V=(0,-1)$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-2x+5$",
+      "solucion": "$\\ro{f(x)=(x-1)^2+4}$; $V=(1,4)$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-4x+1$",
+      "solucion": "$\\ro{f(x)=(x-2)^2-3}$; $V=(2,-3)$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+6x+5$",
+      "solucion": "$\\ro{f(x)=(x+3)^2-4}$; $V=(-3,-4)$"
+     },
+     {
+      "enunciado": "$f(x)=-3x^2+6x-2$",
+      "solucion": "$\\ro{f(x)=-3(x-1)^2+1}$; $V=(1,1)$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-11",
+   "titulo": "Análisis completo y aplicaciones",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Para analizar una función cuadrática se determinan: concavidad, cortes con los ejes, vértice, eje de simetría, máximo o mínimo y recorrido. En problemas, el vértice indica el valor óptimo (máximo o mínimo) de la situación.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El consumo de combustible de un auto es $C(v)=6v^2-240v$. ¿A qué velocidad el consumo es mínimo?",
+     "resolucion": "",
+     "pasos": [
+      "$a=6>0$: la función tiene mínimo en el vértice.",
+      "$v=\\dfrac{240}{2\\cdot6}=20$.",
+      "El consumo es mínimo a $20$ km/h."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina concavidad, intersecciones con los ejes, vértice, eje de simetría, máximo o mínimo, recorrido y forma canónica, o resuelve el problema.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "El costo de mantención de una empresa es $f(x)=-x^2+2x+8$, con $x$ artículos diarios. ¿Cuántos artículos dan el costo máximo?",
+      "solucion": "$x_v=1$: \\ro{$1$ artículo} (costo $9$)."
+     },
+     {
+      "enunciado": "El consumo de combustible es $C(v)=6v^2-240v$. ¿A qué velocidad el consumo es mínimo?",
+      "solucion": "$v=\\dfrac{240}{12}=\\ro{20}$ km/h."
+     },
+     {
+      "enunciado": "$f(x)=x^2-8x+5$",
+      "solucion": "Ramas hacia arriba; eje $Y$: $(0,5)$; eje $X$: $\\left(4 -\\sqrt{11},0\\right)$ y $\\left(\\sqrt{11} + 4,0\\right)$; $V=(4,-11)$; eje $x=4$; mínimo $-11$; $\\mathrm{Rec}=\\left[-11,\\,+\\infty\\right[$; \\ro{$f(x)=(x-4)^2-11$}."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
