@@ -10,7 +10,7 @@ from math import comb
 import sympy as sp
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from alg import Contenido, P, R, FR, registrar, entrada, distintos, TX, SY, a, b, c, m, p, q, x, y, z  # noqa: E402
+from alg import Contenido, P, R, FR, registrar, entrada, distintos, TX, SY, a, b, c, m, p, q, x, y, z, nn as n  # noqa: E402
 
 Rt = sp.Rational
 NN = sp.Symbol("n")
@@ -190,5 +190,189 @@ def productos():
                       "Multiplicación de expresiones y productos notables.", K.carpeta, subs))
 
 
+
+# ====================================================================================== FACTORIZACIÓN
+def factorizacion():
+    cod = "1M-ALG-FACT"
+    subs = ["Factor común monomio", "Factor común polinomio", "Agrupación de términos", "Trinomio cuadrado perfecto", "Diferencia de cuadrados",
+            "Trinomio de la forma x²+bx+c", "Suma y diferencia de cubos", "Trinomio de la forma ax²+bx+c", "Factorización combinada"]
+    K = Contenido(cod, "contenido/algebra/1M/factorizacion", "Factorización", "Factorización (OA 3)",
+                  "Factor común, agrupación, trinomios, diferencia de cuadrados y suma y diferencia de cubos", "OA 3")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+    rr = random.Random(31)
+
+    def item(fs):
+        """fs: lista de factores (sympy). Devuelve (expandido, factorizado en LaTeX)."""
+        e = sp.expand(sp.Mul(*fs))
+        return P(e), prod(*fs)
+
+    def check(fs):
+        e = sp.expand(sp.Mul(*fs))
+        assert sp.expand(sp.factor(e) - e) == 0
+        return item(fs)
+
+    def lista(casos, d_fn):
+        out = []
+        for i, fs in enumerate(casos):
+            ex, fa = check(fs)
+            out.append((d_fn(i), f"${ex}$", f"$\\ro{{{fa}}}$"))
+        return out
+
+    cf = [[4 * x**2, x + 2], [3 * a, a - 4], [5 * m, 2 * m + 3], [2 * x, 3 * x - 5 * y], [7 * a * b, a - 2 * b], [6 * x**2 * y, 2 * x - 3 * y],
+          [x, x**2 - x + 1], [3 * p**2, p**2 - 2 * p + 4], [4 * a**2 * b, 3 * a - 2 * b + 5], [Rt(1, 2) * x, x + 3], [9 * x**3 * y**2, 2 * x**2 - 3 * y + 1], [-5 * a, a + 2]]
+    l1 = lista(cf, lambda i: "B" if i < 6 else ("M" if i < 10 else "A"))
+    K.seccion("Factor común monomio", S(1), "practica", "Factoriza extrayendo el factor común.", l1, hab="Resolver problemas")
+    l2 = [("B", "$3x(x-2)+2y(x-2)$", "$\\ro{(x-2)(3x+2y)}$"), ("B", "$a(b+1)+5(b+1)$", "$\\ro{(b+1)(a+5)}$"), ("B", "$m(x-y)-n(x-y)$", "$\\ro{(x-y)(m-n)}$"),
+          ("M", "$x(a+b)-(a+b)$", "$\\ro{(a+b)(x-1)}$"), ("M", "$2a(x+3)+(x+3)$", "$\\ro{(x+3)(2a+1)}$"), ("M", "$x^2(y-2)+4(y-2)$", "$\\ro{(y-2)(x^2+4)}$"),
+          ("M", "$(a+1)(a-3)+(a+1)(2a+5)$", "$\\ro{(a+1)(3a+2)}$"), ("A", "$x(a-b)+y(b-a)$", "$\\ro{(a-b)(x-y)}$"), ("A", "$(x+2)^2-3(x+2)$", "$\\ro{(x+2)(x-1)}$"),
+          ("A", "$5m(2p-q)-3n(q-2p)$", "$\\ro{(2p-q)(5m+3n)}$")]
+    K.seccion("Factor común polinomio", S(2), "practica", "Factoriza extrayendo el polinomio común.", l2, hab="Resolver problemas")
+    ag = [[x + 3, x**2 + 2], [2 * x - 1, 2 * x**2 + 3], [a + b, x + y], [a - 2, b + 3], [x - y, m + n], [x + 1, x**2 - 5],
+          [3 * a + 2, a**2 + 1], [2 * m - 3, n + 4], [a + 2 * b, 3 * x - y], [x**2 + 1, x - 7]]
+    l3 = lista(ag, lambda i: "M" if i < 6 else "A")
+    K.seccion("Agrupación de términos", S(3), "practica", "Agrupa los términos de a dos, extrae el factor común de cada grupo y luego el binomio común.", l3, hab="Resolver problemas")
+    tcp = [x + 3, y - 5, a + 1, m - 6, 2 * y - 5, 3 * x + 1, 4 * a - 3, x + 2 * y, 5 * a - b, x**2 + 4, 3 * x - 2 * y, Rt(3, 2) * x - Rt(7, 5) * y**2]
+    l4 = []
+    for i, u in enumerate(tcp):
+        l4.append(("B" if i < 5 else ("M" if i < 10 else "A"), f"${P(sp.expand(u**2))}$", f"$\\ro{{({P(u)})^2}}$"))
+    l4 += [("M", "¿Es $x^2+8x+12$ un trinomio cuadrado perfecto? Justifica.", "\\ro{No}: $2\\cdot x\\cdot\\sqrt{12}\\ne8x$."), ("M", "¿Qué término falta para que $x^2+\\square+49$ sea un cuadrado perfecto?", "$\\ro{\\pm14x}$.")]
+    K.seccion("Trinomio cuadrado perfecto", S(4), "practica", "Reconoce los cuadrados perfectos, verifica el doble producto y escribe el cuadrado de binomio.", l4, hab="Resolver problemas")
+    dc = [(x, 3), (a, 7), (2 * y, 5), (3 * m, 1), (x, 2 * y), (5 * a, 4 * b), (x**2, 6), (6 * x * y, 1), (Rt(1, 2) * x, 3), (Rt(2, 3) * y**2, Rt(5, 7) * x**5), (a * b**2, 10), (x**3, y**4)]
+    l5 = [("B" if i < 5 else ("M" if i < 9 else "A"), f"${P(sp.expand(u**2 - v**2))}$", f"$\\ro{{({P(u + v)})({P(u - v)})}}$") for i, (u, v) in enumerate(dc)]
+    l5 += [("A", "$x^4-16$ (factoriza completamente)", "$\\ro{(x^2+4)(x+2)(x-2)}$"), ("A", "$(x+1)^2-9$", "$\\ro{(x+4)(x-2)}$")]
+    K.seccion("Diferencia de cuadrados", S(5), "practica", "Factoriza como suma por diferencia.", l5, hab="Resolver problemas")
+    tr = [(3, 4), (2, 5), (-3, -4), (-2, 6), (5, -1), (-7, 2), (1, 8), (-5, -6), (9, -3), (-10, 4), (6, 6), (-12, 1)]
+    l6 = [("B" if i < 6 else "M", f"${P(sp.expand((x + h1) * (x + h2)))}$", f"$\\ro{{{prod(x + h1, x + h2)}}}$") for i, (h1, h2) in enumerate(tr)]
+    l6 += [("A", f"${P(sp.expand((a * b + 2) * (a * b - 7)))}$", f"$\\ro{{{prod(a * b + 2, a * b - 7)}}}$"),
+           ("A", f"${P(sp.expand((x**2 + 3) * (x**2 - 5)))}$", f"$\\ro{{{prod(x**2 + 3, x**2 - 5)}}}$"), ("A", f"${P(sp.expand((x + 3 * y) * (x - 8 * y)))}$", f"$\\ro{{{prod(x + 3 * y, x - 8 * y)}}}$")]
+    K.seccion("Trinomio de la forma x²+bx+c", S(6), "practica", "Busca dos números que multiplicados den $c$ y sumados den $b$.", l6, hab="Resolver problemas")
+    cubs = [(x, 2, 1), (a, 3, -1), (2 * y, 1, 1), (m, 5, -1), (3 * x, 2, 1), (a, 4 * b, -1), (x**2, 1, 1), (2 * a, 3 * b, -1)]
+    l7 = []
+    for i, (u, v, sg) in enumerate(cubs):
+        e = u**3 + sg * v**3
+        f1 = u + sg * v
+        f2 = u**2 - sg * u * v + v**2
+        assert sp.expand(f1 * f2 - e) == 0
+        l7.append(("M" if i < 4 else "A", f"${P(sp.expand(e))}$", f"$\\ro{{{prod(f1, f2)}}}$"))
+    K.seccion("Suma y diferencia de cubos", S(7), "practica", "Usa $a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)$.", l7, hab="Resolver problemas")
+    ax2 = [(2 * x + 1, x + 3), (3 * x - 2, x + 1), (2 * x - 5, x - 1), (3 * x + 4, 2 * x - 1), (5 * x + 2, x - 3), (4 * x - 3, x + 2), (2 * x + 3, 3 * x + 2),
+           (6 * x - 1, x + 1), (2 * a - 3 * b, a + b), (3 * m + 5, 2 * m - 3)]
+    l8 = [("M" if i < 6 else "A", f"${P(sp.expand(u * v))}$", f"$\\ro{{{prod(u, v)}}}$") for i, (u, v) in enumerate(ax2)]
+    K.seccion("Trinomio de la forma ax²+bx+c", S(8), "practica", "Multiplica y divide por $a$, o busca dos números cuyo producto sea $ac$ y su suma $b$.", l8, hab="Resolver problemas")
+    mix = [[2, x + 3, x - 3], [3 * x, x + 2, x - 2], [5, x - 1, x - 1], [x, x + 4, x - 1], [2 * a, a + 5, a - 5], [3, x + 2, x + 2],
+           [x**2, x + 1, x - 1], [4, a + b, a - b], [x, x - 3, x - 3], [2 * x, x**2 + 1, x + 1, x - 1], [a, a + 1, a**2 - a + 1], [x - y, x + y, x + 2]]
+    l9 = []
+    for i, fs in enumerate(mix):
+        e = sp.expand(sp.Mul(*fs))
+        sq = {}
+        for f in fs:
+            sq[f] = sq.get(f, 0) + 1
+        fa = "".join((par(f) if k_ == 1 else f"({P(f)})^{k_}") for f, k_ in sq.items())
+        l9.append(("M" if i < 6 else "A", f"${P(e)}$", f"$\\ro{{{fa}}}$"))
+    K.seccion("Factorización combinada", S(9), "practica", "Factoriza completamente: primero el factor común y luego el caso que corresponda.", l9, hab="Resolver problemas")
+    err = [("M", "Camila escribió $x^2+9=(x+3)^2$.", "$(x+3)^2=x^2+6x+9$; $x^2+9$ \\ro{no se factoriza} en los reales."),
+           ("M", "Felipe escribió $4x^3+8x^2=4x(x^2+2x)$.", "Falta extraer todo el factor común: $\\ro{4x^2(x+2)}$."),
+           ("A", "Ana escribió $x^2-5x+6=(x+2)(x+3)$.", "Los números suman $-5$: $\\ro{(x-2)(x-3)}$."),
+           ("A", "Diego escribió $x^3-8=(x-2)(x^2-2x+4)$.", "El segundo factor es $x^2+2x+4$: $\\ro{(x-2)(x^2+2x+4)}$."),
+           ("A", "Sofía escribió $2x^2-8=(2x+4)(x-2)$ y dijo que estaba completa.", "$2(x+2)(x-2)$: \\ro{falta extraer el $2$} (aunque el producto sea correcto)."),
+           ("A", "Martín escribió $a^2-b^2=(a-b)^2$.", "$(a-b)^2=a^2-2ab+b^2$; lo correcto es $\\ro{(a+b)(a-b)}$.")]
+    K.seccion("Detecta y corrige el error", S(9), "detecta_el_error", "Encuentra el error y corrígelo.", err, cols=1, cols_sol=1, hab="Argumentar")
+    prob = [("M", "El área de un rectángulo es $x^2+7x+12$. Si un lado mide $x+3$, ¿cuánto mide el otro?", "$\\ro{x+4}$."),
+            ("M", "El área de un cuadrado es $4x^2+12x+9$. ¿Cuánto mide su lado?", "$\\ro{2x+3}$."),
+            ("A", "Calcula $57^2-43^2$ sin calculadora.", "$(57+43)(57-43)=100\\cdot14=\\ro{1{.}400}$."),
+            ("A", "Demuestra que $n^3-n$ es divisible por $6$ para todo natural $n$.", "$n^3-n=(n-1)n(n+1)$: tres consecutivos, \\ro{hay un par y un múltiplo de $3$}.")]
+    K.seccion("Problemas con factorización", S(9), "problema_rutinario", "Usa la factorización para responder.", prob, cols=1, cols_sol=1, hab="Modelar")
+
+    # teoría
+    K.bloque(S(1), "Factor común monomio", "\\textbf{Factorizar} es escribir una expresión como un producto. Si todos los términos tienen un factor común, se extrae: se escribe delante y entre paréntesis queda cada término dividido por él. Se extrae el m.c.d. de los coeficientes y cada letra común con su menor exponente.",
+             "ab+ac=a(b+c)", [("$4x^3+8x^2$", "El factor común es $4x^2$: $\\ro{4x^2(x+2)}$.")], n_ej=8)
+    K.bloque(S(2), "Factor común polinomio", "Si todos los términos tienen un polinomio común, se extrae igual que un monomio.",
+             "", [("$3x(x-2)+2y(x-2)$", "$\\ro{(x-2)(3x+2y)}$.")], n_ej=6)
+    K.bloque(S(3), "Agrupación de términos", "Se agrupan los términos de a dos de modo que cada grupo tenga un factor común; al extraerlo aparece un binomio común, que se extrae al final.",
+             "", [("$x^3+3x^2+2x+6$", "$x^2(x+3)+2(x+3)=\\ro{(x+3)(x^2+2)}$."), ("$4x^3-2x^2+6x-3$", "$2x^2(2x-1)+3(2x-1)=\\ro{(2x-1)(2x^2+3)}$.")], n_ej=6, cols=1)
+    K.bloque(S(4), "Trinomio cuadrado perfecto", "Un trinomio es \\textbf{cuadrado perfecto} si dos de sus términos son cuadrados ($a^2$ y $b^2$) y el tercero es su doble producto ($\\pm2ab$). Entonces es el cuadrado de un binomio.",
+             "a^2\\pm2ab+b^2=(a\\pm b)^2", [("$4y^2-20y+25$", "$(2y)^2$ y $5^2$; $2\\cdot2y\\cdot5=20y$: $\\ro{(2y-5)^2}$."),
+                                             ("$\\dfrac{9x^2}{4}-\\dfrac{21xy^2}{5}+\\dfrac{49y^4}{25}$", "$\\left(\\dfrac{3x}{2}\\right)^2$ y $\\left(\\dfrac{7y^2}{5}\\right)^2$: $\\ro{\\left(\\dfrac{3x}{2}-\\dfrac{7y^2}{5}\\right)^2}$.")], n_ej=8)
+    K.bloque(S(5), "Diferencia de cuadrados", "Una diferencia de dos cuadrados se factoriza como la suma por la diferencia de sus raíces.",
+             "a^2-b^2=(a+b)(a-b)", [("$x^4-36$", "$\\ro{(x^2+6)(x^2-6)}$."), ("$4y^2-25$", "$\\ro{(2y+5)(2y-5)}$.")],
+             importante=["Una \\textbf{suma} de cuadrados, como $x^2+9$, no se factoriza en los números reales."], n_ej=8)
+    K.bloque(S(6), "Trinomio de la forma x²+bx+c", "Se buscan dos números $p$ y $q$ tales que $p\\cdot q=c$ y $p+q=b$. Si $c>0$, ambos tienen el signo de $b$; si $c<0$, tienen signos distintos.",
+             "x^2+bx+c=(x+p)(x+q)", [("$x^2+7x+12$", "$3\\cdot4=12$ y $3+4=7$: $\\ro{(x+3)(x+4)}$.")], n_ej=8)
+    K.bloque(S(7), "Suma y diferencia de cubos", "La suma y la diferencia de cubos se factorizan en un binomio por un trinomio.",
+             "a^3+b^3=(a+b)(a^2-ab+b^2);\\quad a^3-b^3=(a-b)(a^2+ab+b^2)", [("$8y^3+1$", "$\\ro{(2y+1)(4y^2-2y+1)}$.")], n_ej=6, cols=1)
+    K.bloque(S(8), "Trinomio de la forma ax²+bx+c", "Se buscan dos números cuyo producto sea $a\\cdot c$ y su suma $b$; con ellos se separa el término central y se factoriza por agrupación.",
+             "", [("$2x^2+7x+3$", "$a\\cdot c=6$: $6$ y $1$. $2x^2+6x+x+3=2x(x+3)+(x+3)=\\ro{(x+3)(2x+1)}$.")], n_ej=6, cols=1)
+    K.bloque(S(9), "Factorización combinada", "Para factorizar completamente: 1) extrae el factor común; 2) identifica el caso (diferencia de cuadrados, trinomio, cubos, agrupación); 3) revisa si algún factor se puede seguir factorizando.",
+             "", [("$2x^3-2x$", "$2x(x^2-1)=\\ro{2x(x+1)(x-1)}$.")], n_ej=6, cols=1)
+
+    # ítems
+    def sm_f(sub, d_, fs_ok, wrongs, h="Resolver problemas"):
+        e = sp.expand(sp.Mul(*fs_ok))
+        ok = f"${prod(*fs_ok)}$"
+        cands = [(f"${prod(*w)}$" if isinstance(w, (list, tuple)) else w, r) for w, r in wrongs]
+        K.sm(sub, d_, f"La factorización de ${P(e)}$ es:", ok, distintos(ok, cands), hab=h)
+    sm_f(S(1), "B", [4 * x**2, x + 2], [([4 * x, x**2 + 2 * x], "no extrae todo el factor común"), ([4 * x**2, x + 8], "no divide el $8$"), ([8 * x**2, x + 1], "toma el mayor coeficiente")])
+    sm_f(S(1), "B", [3 * a, a - 4], [([3, a**2 - 4 * a], "no extrae la $a$"), ([3 * a, a + 4], "error de signo"), ([a, 3 * a - 4], "no extrae el $3$ del $-12$")])
+    sm_f(S(1), "M", [6 * x**2 * y, 2 * x - 3 * y], [([6 * x * y, 2 * x**2 - 3 * x * y], "no extrae todo"), ([6 * x**2 * y, 2 * x + 3 * y], "error de signo"), ([3 * x**2 * y, 4 * x - 6 * y], "no extrae el m.c.d.")])
+    sm_f(S(1), "A", [x, x**2 - x + 1], [([x, x**2 - x], "olvida el $1$"), ([x**2, x - 1], "pierde términos"), ([x, x**2 - x - 1], "error de signo")])
+    K.sm(S(2), "B", "La factorización de $3x(x-2)+2y(x-2)$ es:", "$(x-2)(3x+2y)$", [("$(x-2)(3x\\cdot2y)$", "multiplica los restos"), ("$(x-2)^2(3x+2y)$", "repite el factor"), ("$5xy(x-2)$", "suma términos no semejantes")], hab="Resolver problemas")
+    K.sm(S(2), "M", "La factorización de $x(a+b)-(a+b)$ es:", "$(a+b)(x-1)$", [("$(a+b)x$", "olvida el $-1$"), ("$(a+b)(x+1)$", "error de signo"), ("$x(a+b)^2$", "eleva")], hab="Resolver problemas")
+    K.sm(S(2), "A", "La factorización de $x(a-b)+y(b-a)$ es:", "$(a-b)(x-y)$", [("$(a-b)(x+y)$", "no cambia el signo de $(b-a)$"), ("$(a+b)(x-y)$", "cambia el binomio"), ("$(a-b)(b-a)xy$", "multiplica todo")], hab="Resolver problemas")
+    sm_f(S(3), "M", [x + 3, x**2 + 2], [([x + 3, x**2 + 3], "error al agrupar"), ([x + 2, x**2 + 3], "intercambia"), ([x**2, x + 3], "pierde el $2$")])
+    sm_f(S(3), "M", [a + b, x + y], [([a + b, x * y], "multiplica"), ([a * x, b * y], "agrupa mal"), ([a + x, b + y], "agrupa mal")])
+    sm_f(S(3), "A", [2 * x - 1, 2 * x**2 + 3], [([2 * x + 1, 2 * x**2 - 3], "error de signo"), ([2 * x - 1, 2 * x**2 - 3], "error de signo en el segundo grupo"), ([2 * x**2, 2 * x + 3], "pierde términos")])
+    sm_f(S(4), "B", [(x + 3)**2], [("$(x+9)^2$", "no saca la raíz"), ("$(x+3)(x-3)$", "confunde con diferencia"), ("$(x+6)^2$", "usa el término central")])
+    sm_f(S(4), "M", [(2 * y - 5)**2], [("$(2y+5)^2$", "error de signo"), ("$(4y-25)^2$", "no saca raíces"), ("$(2y-5)(2y+5)$", "confunde con diferencia")])
+    K.sm(S(4), "M", "¿Cuál es un trinomio cuadrado perfecto?", "$x^2-10x+25$", [("$x^2+8x+12$", "el $12$ no es cuadrado"), ("$x^2+5x+25$", "falta duplicar"), ("$x^2-25$", "es un binomio")], hab="Argumentar")
+    sm_f(S(4), "A", [(3 * x - 2 * y)**2], [("$(3x+2y)^2$", "error de signo"), ("$(9x-4y)^2$", "no saca raíces"), ("$(3x-2y)(3x+2y)$", "confunde con diferencia")])
+    sm_f(S(5), "B", [x + 3, x - 3], [("$(x-3)^2$", "confunde con cuadrado de binomio"), ("$(x+9)(x-9)$", "no saca raíces"), ("$(x+3)^2$", "confunde con cuadrado")])
+    sm_f(S(5), "M", [5 * a + 4 * b, 5 * a - 4 * b], [("$(25a+16b)(25a-16b)$", "no saca raíces"), ("$(5a-4b)^2$", "confunde con cuadrado"), ("$(5a+4b)^2$", "confunde con cuadrado")])
+    K.sm(S(5), "A", "La factorización completa de $x^4-16$ es:", "$(x^2+4)(x+2)(x-2)$", [("$(x^2+4)(x^2-4)$", "no factoriza completamente"), ("$(x+2)^2(x-2)^2$", "confunde con cuadrados"), ("$(x^2-4)^2$", "confunde con cuadrado")], hab="Resolver problemas")
+    K.sm(S(5), "A", "$57^2-43^2$ es igual a:", "$1{.}400$", [("$196$", "calcula $14^2$"), ("$10{.}000$", "calcula $100^2$"), ("$1{.}960$", "multiplica mal")], hab="Resolver problemas")
+    sm_f(S(6), "B", [x + 3, x + 4], [([x + 2, x + 6], "solo cumple el producto"), ([x + 1, x + 12], "solo cumple el producto"), ([x - 3, x - 4], "error de signo")])
+    sm_f(S(6), "M", [x - 7, x + 2], [([x + 7, x - 2], "error de signo"), ([x - 7, x - 2], "olvida que $c<0$"), ([x - 14, x + 1], "solo cumple el producto")])
+    sm_f(S(6), "M", [x - 5, x - 6], [([x + 5, x + 6], "error de signo"), ([x - 3, x - 10], "solo cumple el producto"), ([x - 2, x - 15], "solo cumple el producto")])
+    sm_f(S(6), "A", [x**2 + 3, x**2 - 5], [([x + 3, x - 5], "olvida el $x^2$"), ([x**2 - 3, x**2 + 5], "error de signo"), ([x**2 + 5, x**2 - 3], "error de signo")])
+    sm_f(S(7), "M", [x + 2, x**2 - 2 * x + 4], [([x + 2, x**2 + 2 * x + 4], "signo del término central"), ([x + 2, x**2 - 4 * x + 4], "duplica"), ([x + 2, x**2 + 4], "olvida el término central")])
+    sm_f(S(7), "A", [x - 2, x**2 + 2 * x + 4], [([x - 2, x**2 - 2 * x + 4], "signo del término central"), ([x - 2, x**2 + 4], "olvida el término central"), ([x + 2, x**2 - 2 * x + 4], "usa la suma de cubos")])
+    sm_f(S(7), "A", [2 * a - 3 * b, 4 * a**2 + 6 * a * b + 9 * b**2], [([2 * a - 3 * b, 4 * a**2 - 6 * a * b + 9 * b**2], "signo del término central"), ([2 * a - 3 * b, 4 * a**2 + 9 * b**2], "olvida el término central"), ([8 * a - 27 * b, a**2 + a * b + b**2], "no saca raíces cúbicas")])
+    sm_f(S(8), "M", [2 * x + 1, x + 3], [([2 * x + 3, x + 1], "intercambia"), ([2 * x + 6, x + 1], "no simplifica el $2$... y da otro producto"), ([x + 1, x + 3], "olvida el $2$")])
+    sm_f(S(8), "M", [3 * x - 2, x + 1], [([3 * x + 2, x - 1], "error de signo"), ([3 * x - 1, x + 2], "intercambia"), ([3 * x + 1, x - 2], "intercambia y cambia signos")])
+    sm_f(S(8), "A", [2 * x + 3, 3 * x + 2], [([6 * x + 1, x + 6], "busca solo el producto"), ([2 * x + 2, 3 * x + 3], "repite"), ([6 * x + 3, x + 2], "no divide por $a$")])
+    sm_f(S(9), "M", [2, x + 3, x - 3], [("$(2x+6)(x-3)$", "no extrae el factor común"), ("$2(x-3)^2$", "confunde con cuadrado"), ("$2(x^2-9)$", "no factoriza completamente")])
+    sm_f(S(9), "M", [3 * x, x + 2, x - 2], [("$3x(x^2-4)$", "no factoriza completamente"), ("$3(x^3-4x)$", "no extrae la $x$"), ("$3x(x-2)^2$", "confunde con cuadrado")])
+    sm_f(S(9), "A", [2 * x, x**2 + 1, x + 1, x - 1], [("$2x(x^4-1)$", "no factoriza"), ("$2x(x^2+1)(x^2-1)$", "no termina"), ("$2x(x+1)^2(x-1)^2$", "confunde con cuadrados")])
+    K.sm(S(9), "M", "El área de un rectángulo es $x^2+7x+12$ y un lado mide $x+3$. El otro mide:", "$x+4$", [("$x+9$", "resta"), ("$x+12$", "toma el término libre"), ("$x+7$", "toma el coeficiente central")], hab="Modelar")
+    vf = [(S(1), "B", "$6x+9=3(2x+3)$.", True, "Factor común $3$."), (S(1), "M", "$4x^3+8x^2=4x(x^2+2x)$ está completamente factorizado.", False, "Falta $x$: $4x^2(x+2)$."),
+          (S(2), "M", "$a(x-y)+b(y-x)=(x-y)(a-b)$.", True, "$y-x=-(x-y)$."), (S(3), "M", "$ax+ay+bx+by=(a+b)(x+y)$.", True, "Agrupación."),
+          (S(4), "B", "$x^2+6x+9=(x+3)^2$.", True, "Trinomio cuadrado perfecto."), (S(4), "M", "$x^2+4x+16$ es un trinomio cuadrado perfecto.", False, "El doble producto sería $8x$."),
+          (S(5), "B", "$x^2+9=(x+3)(x-3)$.", False, "Es una suma: no se factoriza así."), (S(5), "M", "$4a^2-1=(2a+1)(2a-1)$.", True, "Diferencia de cuadrados."),
+          (S(6), "B", "$x^2+5x+6=(x+2)(x+3)$.", True, "$2\\cdot3=6$, $2+3=5$."), (S(6), "M", "$x^2-x-12=(x-4)(x+3)$.", True, "$-4\\cdot3=-12$, $-4+3=-1$."),
+          (S(6), "A", "$x^2+x+1$ se factoriza como $(x+a)(x+b)$ con $a$, $b$ enteros.", False, "No hay enteros con producto $1$ y suma $1$."),
+          (S(7), "M", "$x^3+1=(x+1)(x^2+x+1)$.", False, "$(x+1)(x^2-x+1)$."), (S(7), "A", "$a^3-b^3=(a-b)(a^2+ab+b^2)$.", True, "Diferencia de cubos."),
+          (S(8), "M", "$2x^2+5x+2=(2x+1)(x+2)$.", True, "Se comprueba multiplicando."), (S(9), "A", "$x^3-x=x(x+1)(x-1)$.", True, "Factor común y diferencia de cuadrados."),
+          (S(9), "A", "$2x^2-8=(2x+4)(x-2)$ está completamente factorizado.", False, "Falta extraer el $2$: $2(x+2)(x-2)$.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(5), "B", "Relaciona cada expresión con su factorización.", [("$x^2-1$", "$(x+1)(x-1)$"), ("$x^2-2x+1$", "$(x-1)^2$"), ("$x^2+2x+1$", "$(x+1)^2$"), ("$x^2-x$", "$x(x-1)$")], ["$(x-1)(x+2)$"])
+    K.tp(S(6), "M", "Relaciona cada trinomio con su factorización.", [("$x^2+5x+6$", "$(x+2)(x+3)$"), ("$x^2-5x+6$", "$(x-2)(x-3)$"), ("$x^2+x-6$", "$(x+3)(x-2)$"), ("$x^2-x-6$", "$(x-3)(x+2)$")], ["$(x+6)(x-1)$"])
+    K.tp(S(9), "M", "Relaciona cada expresión con el caso de factorización.", [("$a^2-b^2$", "diferencia de cuadrados"), ("$a^2+2ab+b^2$", "trinomio cuadrado perfecto"), ("$a^3+b^3$", "suma de cubos"), ("$ax+ay$", "factor común")], ["agrupación"])
+    K.tp(S(7), "M", "Relaciona cada expresión con su factorización.", [("$x^3+8$", "$(x+2)(x^2-2x+4)$"), ("$x^3-8$", "$(x-2)(x^2+2x+4)$"), ("$x^3+1$", "$(x+1)(x^2-x+1)$"), ("$x^3-1$", "$(x-1)(x^2+x+1)$")], ["$(x-2)(x^2-2x+4)$"])
+
+    ficha = {"numero": 2, "titulo": "Factorización",
+             "oa": {"numero": "3", "texto": "Desarrollar los productos notables de manera concreta, pictórica y simbólica:\\begin{itemize}\\item transformando productos en sumas y viceversa;\\item aplicándolos a situaciones concretas;\\item completando el cuadrado del binomio;\\item utilizándolos en la reducción y desarrollo de expresiones algebraicas.\\end{itemize}"},
+             "objetivo": "Factorizar expresiones algebraicas, transformando sumas en productos.",
+             "indicadores": ["Factorizan por factor común monomio y polinomio.", "Factorizan por agrupación de términos.",
+                             "Factorizan trinomios cuadrados perfectos y diferencias de cuadrados.", "Factorizan trinomios $x^2+bx+c$ y $ax^2+bx+c$.",
+                             "Factorizan sumas y diferencias de cubos.", "Factorizan completamente combinando métodos."],
+             "definicion": "\\textbf{Factorizar} una expresión es escribirla como un producto de factores.",
+             "ejemplo": "$x^2-9=(x+3)(x-3)$.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "1M", "lenguaje_y_expresiones_algebraicas", "C", "Factorización", "OA 3",
+                      "Desarrollar los productos notables de manera concreta, pictórica y simbólica: transformando productos en sumas y viceversa; aplicándolos a situaciones concretas; completando el cuadrado del binomio; utilizándolos en la reducción y desarrollo de expresiones algebraicas.",
+                      "Factorización de expresiones algebraicas.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     productos()
+    factorizacion()

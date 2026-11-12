@@ -1,0 +1,512 @@
+{
+ "contenido": "1M-ALG-FACT",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Factorización",
+  "oa": {
+   "numero": "3",
+   "texto": "Desarrollar los productos notables de manera concreta, pictórica y simbólica:\\begin{itemize}\\item transformando productos en sumas y viceversa;\\item aplicándolos a situaciones concretas;\\item completando el cuadrado del binomio;\\item utilizándolos en la reducción y desarrollo de expresiones algebraicas.\\end{itemize}"
+  },
+  "objetivo": "Factorizar expresiones algebraicas, transformando sumas en productos.",
+  "indicadores": [
+   "Factorizan por factor común monomio y polinomio.",
+   "Factorizan por agrupación de términos.",
+   "Factorizan trinomios cuadrados perfectos y diferencias de cuadrados.",
+   "Factorizan trinomios $x^2+bx+c$ y $ax^2+bx+c$.",
+   "Factorizan sumas y diferencias de cubos.",
+   "Factorizan completamente combinando métodos."
+  ],
+  "definicion": "\\textbf{Factorizar} una expresión es escribirla como un producto de factores.",
+  "ejemplo": "$x^2-9=(x+3)(x-3)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-ALG-FACT-01",
+   "titulo": "Factor común monomio",
+   "explicacion": "\\textbf{Factorizar} es escribir una expresión como un producto. Si todos los términos tienen un factor común, se extrae: se escribe delante y entre paréntesis queda cada término dividido por él. Se extrae el m.c.d. de los coeficientes y cada letra común con su menor exponente.",
+   "definicion": "ab+ac=a(b+c)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4x^3+8x^2$",
+     "resolucion": "El factor común es $4x^2$: $\\ro{4x^2(x+2)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza extrayendo el factor común.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4x^3+8x^2$",
+      "solucion": "$\\ro{4x^2(x+2)}$"
+     },
+     {
+      "enunciado": "$3a^2-12a$",
+      "solucion": "$\\ro{3a(a-4)}$"
+     },
+     {
+      "enunciado": "$10m^2+15m$",
+      "solucion": "$\\ro{5m(2m+3)}$"
+     },
+     {
+      "enunciado": "$6x^2-10xy$",
+      "solucion": "$\\ro{2x(3x-5y)}$"
+     },
+     {
+      "enunciado": "$7a^2b-14ab^2$",
+      "solucion": "$\\ro{7ab(a-2b)}$"
+     },
+     {
+      "enunciado": "$12x^3y-18x^2y^2$",
+      "solucion": "$\\ro{6x^2y(2x-3y)}$"
+     },
+     {
+      "enunciado": "$x^3-x^2+x$",
+      "solucion": "$\\ro{x(x^2-x+1)}$"
+     },
+     {
+      "enunciado": "$3p^4-6p^3+12p^2$",
+      "solucion": "$\\ro{3p^2(p^2-2p+4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-02",
+   "titulo": "Factor común polinomio",
+   "explicacion": "Si todos los términos tienen un polinomio común, se extrae igual que un monomio.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3x(x-2)+2y(x-2)$",
+     "resolucion": "$\\ro{(x-2)(3x+2y)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza extrayendo el polinomio común.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3x(x-2)+2y(x-2)$",
+      "solucion": "$\\ro{(x-2)(3x+2y)}$"
+     },
+     {
+      "enunciado": "$a(b+1)+5(b+1)$",
+      "solucion": "$\\ro{(b+1)(a+5)}$"
+     },
+     {
+      "enunciado": "$m(x-y)-n(x-y)$",
+      "solucion": "$\\ro{(x-y)(m-n)}$"
+     },
+     {
+      "enunciado": "$x(a+b)-(a+b)$",
+      "solucion": "$\\ro{(a+b)(x-1)}$"
+     },
+     {
+      "enunciado": "$2a(x+3)+(x+3)$",
+      "solucion": "$\\ro{(x+3)(2a+1)}$"
+     },
+     {
+      "enunciado": "$x^2(y-2)+4(y-2)$",
+      "solucion": "$\\ro{(y-2)(x^2+4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-03",
+   "titulo": "Agrupación de términos",
+   "explicacion": "Se agrupan los términos de a dos de modo que cada grupo tenga un factor común; al extraerlo aparece un binomio común, que se extrae al final.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^3+3x^2+2x+6$",
+     "resolucion": "$x^2(x+3)+2(x+3)=\\ro{(x+3)(x^2+2)}$."
+    },
+    {
+     "enunciado": "$4x^3-2x^2+6x-3$",
+     "resolucion": "$2x^2(2x-1)+3(2x-1)=\\ro{(2x-1)(2x^2+3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Agrupa los términos de a dos, extrae el factor común de cada grupo y luego el binomio común.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^3+3x^2+2x+6$",
+      "solucion": "$\\ro{(x+3)(x^2+2)}$"
+     },
+     {
+      "enunciado": "$4x^3-2x^2+6x-3$",
+      "solucion": "$\\ro{(2x-1)(2x^2+3)}$"
+     },
+     {
+      "enunciado": "$ax+ay+bx+by$",
+      "solucion": "$\\ro{(a+b)(x+y)}$"
+     },
+     {
+      "enunciado": "$ab+3a-2b-6$",
+      "solucion": "$\\ro{(a-2)(b+3)}$"
+     },
+     {
+      "enunciado": "$mx-my+nx-ny$",
+      "solucion": "$\\ro{(x-y)(m+n)}$"
+     },
+     {
+      "enunciado": "$x^3+x^2-5x-5$",
+      "solucion": "$\\ro{(x+1)(x^2-5)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-04",
+   "titulo": "Trinomio cuadrado perfecto",
+   "explicacion": "Un trinomio es \\textbf{cuadrado perfecto} si dos de sus términos son cuadrados ($a^2$ y $b^2$) y el tercero es su doble producto ($\\pm2ab$). Entonces es el cuadrado de un binomio.",
+   "definicion": "a^2\\pm2ab+b^2=(a\\pm b)^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4y^2-20y+25$",
+     "resolucion": "$(2y)^2$ y $5^2$; $2\\cdot2y\\cdot5=20y$: $\\ro{(2y-5)^2}$."
+    },
+    {
+     "enunciado": "$\\dfrac{9x^2}{4}-\\dfrac{21xy^2}{5}+\\dfrac{49y^4}{25}$",
+     "resolucion": "$\\left(\\dfrac{3x}{2}\\right)^2$ y $\\left(\\dfrac{7y^2}{5}\\right)^2$: $\\ro{\\left(\\dfrac{3x}{2}-\\dfrac{7y^2}{5}\\right)^2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reconoce los cuadrados perfectos, verifica el doble producto y escribe el cuadrado de binomio.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2+6x+9$",
+      "solucion": "$\\ro{(x+3)^2}$"
+     },
+     {
+      "enunciado": "$y^2-10y+25$",
+      "solucion": "$\\ro{(y-5)^2}$"
+     },
+     {
+      "enunciado": "$a^2+2a+1$",
+      "solucion": "$\\ro{(a+1)^2}$"
+     },
+     {
+      "enunciado": "$m^2-12m+36$",
+      "solucion": "$\\ro{(m-6)^2}$"
+     },
+     {
+      "enunciado": "$4y^2-20y+25$",
+      "solucion": "$\\ro{(2y-5)^2}$"
+     },
+     {
+      "enunciado": "$9x^2+6x+1$",
+      "solucion": "$\\ro{(3x+1)^2}$"
+     },
+     {
+      "enunciado": "$16a^2-24a+9$",
+      "solucion": "$\\ro{(4a-3)^2}$"
+     },
+     {
+      "enunciado": "$x^2+4xy+4y^2$",
+      "solucion": "$\\ro{(x+2y)^2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-05",
+   "titulo": "Diferencia de cuadrados",
+   "explicacion": "Una diferencia de dos cuadrados se factoriza como la suma por la diferencia de sus raíces.",
+   "definicion": "a^2-b^2=(a+b)(a-b)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Una \\textbf{suma} de cuadrados, como $x^2+9$, no se factoriza en los números reales."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^4-36$",
+     "resolucion": "$\\ro{(x^2+6)(x^2-6)}$."
+    },
+    {
+     "enunciado": "$4y^2-25$",
+     "resolucion": "$\\ro{(2y+5)(2y-5)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza como suma por diferencia.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2-9$",
+      "solucion": "$\\ro{(x+3)(x-3)}$"
+     },
+     {
+      "enunciado": "$a^2-49$",
+      "solucion": "$\\ro{(a+7)(a-7)}$"
+     },
+     {
+      "enunciado": "$4y^2-25$",
+      "solucion": "$\\ro{(2y+5)(2y-5)}$"
+     },
+     {
+      "enunciado": "$9m^2-1$",
+      "solucion": "$\\ro{(3m+1)(3m-1)}$"
+     },
+     {
+      "enunciado": "$x^2-4y^2$",
+      "solucion": "$\\ro{(x+2y)(x-2y)}$"
+     },
+     {
+      "enunciado": "$25a^2-16b^2$",
+      "solucion": "$\\ro{(5a+4b)(5a-4b)}$"
+     },
+     {
+      "enunciado": "$x^4-36$",
+      "solucion": "$\\ro{(x^2+6)(x^2-6)}$"
+     },
+     {
+      "enunciado": "$36x^2y^2-1$",
+      "solucion": "$\\ro{(6xy+1)(6xy-1)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-06",
+   "titulo": "Trinomio de la forma x²+bx+c",
+   "explicacion": "Se buscan dos números $p$ y $q$ tales que $p\\cdot q=c$ y $p+q=b$. Si $c>0$, ambos tienen el signo de $b$; si $c<0$, tienen signos distintos.",
+   "definicion": "x^2+bx+c=(x+p)(x+q)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2+7x+12$",
+     "resolucion": "$3\\cdot4=12$ y $3+4=7$: $\\ro{(x+3)(x+4)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Busca dos números que multiplicados den $c$ y sumados den $b$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2+7x+12$",
+      "solucion": "$\\ro{(x+3)(x+4)}$"
+     },
+     {
+      "enunciado": "$x^2+7x+10$",
+      "solucion": "$\\ro{(x+2)(x+5)}$"
+     },
+     {
+      "enunciado": "$x^2-7x+12$",
+      "solucion": "$\\ro{(x-3)(x-4)}$"
+     },
+     {
+      "enunciado": "$x^2+4x-12$",
+      "solucion": "$\\ro{(x-2)(x+6)}$"
+     },
+     {
+      "enunciado": "$x^2+4x-5$",
+      "solucion": "$\\ro{(x+5)(x-1)}$"
+     },
+     {
+      "enunciado": "$x^2-5x-14$",
+      "solucion": "$\\ro{(x-7)(x+2)}$"
+     },
+     {
+      "enunciado": "$x^2+9x+8$",
+      "solucion": "$\\ro{(x+1)(x+8)}$"
+     },
+     {
+      "enunciado": "$x^2-11x+30$",
+      "solucion": "$\\ro{(x-5)(x-6)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-07",
+   "titulo": "Suma y diferencia de cubos",
+   "explicacion": "La suma y la diferencia de cubos se factorizan en un binomio por un trinomio.",
+   "definicion": "a^3+b^3=(a+b)(a^2-ab+b^2);\\quad a^3-b^3=(a-b)(a^2+ab+b^2)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$8y^3+1$",
+     "resolucion": "$\\ro{(2y+1)(4y^2-2y+1)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^3+8$",
+      "solucion": "$\\ro{(x+2)(x^2-2x+4)}$"
+     },
+     {
+      "enunciado": "$a^3-27$",
+      "solucion": "$\\ro{(a-3)(a^2+3a+9)}$"
+     },
+     {
+      "enunciado": "$8y^3+1$",
+      "solucion": "$\\ro{(2y+1)(4y^2-2y+1)}$"
+     },
+     {
+      "enunciado": "$m^3-125$",
+      "solucion": "$\\ro{(m-5)(m^2+5m+25)}$"
+     },
+     {
+      "enunciado": "$27x^3+8$",
+      "solucion": "$\\ro{(3x+2)(9x^2-6x+4)}$"
+     },
+     {
+      "enunciado": "$a^3-64b^3$",
+      "solucion": "$\\ro{(a-4b)(a^2+4ab+16b^2)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-08",
+   "titulo": "Trinomio de la forma ax²+bx+c",
+   "explicacion": "Se buscan dos números cuyo producto sea $a\\cdot c$ y su suma $b$; con ellos se separa el término central y se factoriza por agrupación.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x^2+7x+3$",
+     "resolucion": "$a\\cdot c=6$: $6$ y $1$. $2x^2+6x+x+3=2x(x+3)+(x+3)=\\ro{(x+3)(2x+1)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica y divide por $a$, o busca dos números cuyo producto sea $ac$ y su suma $b$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x^2+7x+3$",
+      "solucion": "$\\ro{(2x+1)(x+3)}$"
+     },
+     {
+      "enunciado": "$3x^2+x-2$",
+      "solucion": "$\\ro{(3x-2)(x+1)}$"
+     },
+     {
+      "enunciado": "$2x^2-7x+5$",
+      "solucion": "$\\ro{(2x-5)(x-1)}$"
+     },
+     {
+      "enunciado": "$6x^2+5x-4$",
+      "solucion": "$\\ro{(3x+4)(2x-1)}$"
+     },
+     {
+      "enunciado": "$5x^2-13x-6$",
+      "solucion": "$\\ro{(5x+2)(x-3)}$"
+     },
+     {
+      "enunciado": "$4x^2+5x-6$",
+      "solucion": "$\\ro{(4x-3)(x+2)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-FACT-09",
+   "titulo": "Factorización combinada",
+   "explicacion": "Para factorizar completamente: 1) extrae el factor común; 2) identifica el caso (diferencia de cuadrados, trinomio, cubos, agrupación); 3) revisa si algún factor se puede seguir factorizando.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x^3-2x$",
+     "resolucion": "$2x(x^2-1)=\\ro{2x(x+1)(x-1)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza completamente: primero el factor común y luego el caso que corresponda.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x^2-18$",
+      "solucion": "$\\ro{2(x+3)(x-3)}$"
+     },
+     {
+      "enunciado": "$3x^3-12x$",
+      "solucion": "$\\ro{3x(x+2)(x-2)}$"
+     },
+     {
+      "enunciado": "$5x^2-10x+5$",
+      "solucion": "$\\ro{5(x-1)^2}$"
+     },
+     {
+      "enunciado": "$x^3+3x^2-4x$",
+      "solucion": "$\\ro{x(x+4)(x-1)}$"
+     },
+     {
+      "enunciado": "$2a^3-50a$",
+      "solucion": "$\\ro{2a(a+5)(a-5)}$"
+     },
+     {
+      "enunciado": "$3x^2+12x+12$",
+      "solucion": "$\\ro{3(x+2)^2}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
