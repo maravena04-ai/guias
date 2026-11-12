@@ -111,3 +111,80 @@ def distintos(correcta, cands, k=3):
 
 
 RNG = random.Random(2026)
+
+
+# ------------------------------------------------------------------ texto simple -> LaTeX y sympy
+# Formato: fracciones como {numerador}/{denominador}; multiplicación implícita (3(x-1), 2x, ab).
+import re as _re
+from sympy.parsing.sympy_parser import (parse_expr as _pe, standard_transformations as _st,
+                                        implicit_multiplication_application as _ima, convert_xor as _cx)
+
+_TR = _st + (_ima, _cx)
+_LOC = {str(v): v for v in (a, b, c, d, m, p, q, r, s, t, w, x, y, z, k)}
+_LOC["n"] = nn
+
+
+def _llaves(txt, f):
+    """Reemplaza {A}/{B} (con llaves anidadas) usando f(A, B)."""
+    while True:
+        i = txt.find("}/{")
+        if i < 0:
+            return txt
+        # buscar inicio de A
+        dep, j = 0, i
+        while True:
+            if txt[j] == "}":
+                dep += 1
+            elif txt[j] == "{":
+                dep -= 1
+                if dep == 0:
+                    break
+            j -= 1
+        dep, k_ = 0, i + 2
+        while True:
+            if txt[k_] == "{":
+                dep += 1
+            elif txt[k_] == "}":
+                dep -= 1
+                if dep == 0:
+                    break
+            k_ += 1
+        txt = txt[:j] + f(txt[j + 1:i], txt[i + 3:k_]) + txt[k_ + 1:]
+
+
+def TX(txt):
+    """Texto simple -> LaTeX."""
+    t_ = _llaves(txt, lambda A, B: "\\dfrac{" + A + "}{" + B + "}")
+    t_ = t_.replace("*", "\\cdot ")
+    t_ = _re.sub(r"\^(\-?\d{2,}|\-\d)", r"^{\1}", t_)
+    return t_
+
+
+def SY(txt):
+    """Texto simple -> expresión sympy (si hay '=', devuelve izquierda - derecha)."""
+    t_ = _llaves(txt, lambda A, B: "((" + A + ")/(" + B + "))")
+    t_ = t_.replace("{", "(").replace("}", ")").replace("[", "(").replace("]", ")").replace("\\", "")
+    if "=" in t_:
+        l_, r_ = t_.split("=")
+        return _pe(l_, local_dict=_LOC, transformations=_TR) - _pe(r_, local_dict=_LOC, transformations=_TR)
+    return _pe(t_, local_dict=_LOC, transformations=_TR)
+
+
+def resolver(txt, v=x):
+    sol = sp.solve(SY(txt), v)
+    return sol
+
+
+def FR(e):
+    """Expresión racional -> LaTeX: numerador y denominador como polinomios, signo delante."""
+    e = sp.together(sp.sympify(e))
+    nu, de = sp.fraction(e)
+    nu, de = sp.expand(nu), sp.factor_terms(de)
+    if de == 1:
+        return P(nu)
+    sg = ""
+    if all(tm.as_coeff_Mul()[0] < 0 for tm in sp.Add.make_args(nu)):
+        nu, sg = -nu, "-"
+    co, rest = de.as_coeff_Mul()
+    dtex = P(de) if rest == 1 or co == 1 else f"{R(co)}({P(rest)})" if len(sp.Add.make_args(rest)) > 1 else P(de)
+    return f"{sg}\\dfrac{{{P(nu)}}}{{{dtex}}}"

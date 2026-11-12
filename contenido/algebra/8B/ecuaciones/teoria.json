@@ -1,0 +1,331 @@
+{
+ "contenido": "8B-ALG-ECU",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Ecuaciones de primer grado",
+  "oa": {
+   "numero": "8",
+   "texto": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma $ax=b$; $\\dfrac{x}{a}=b$, $a\\ne0$; $ax+b=c$; $\\dfrac{x}{a}+b=c$; $ax=b+cx$; $a(x+b)=c$; $ax+b=cx+d$ ($a,b,c,d,e\\in\\mathbb{Q}$)."
+  },
+  "objetivo": "Resolver ecuaciones de primer grado con coeficientes enteros, fraccionarios y literales, aplicando las propiedades de la igualdad, y usarlas para resolver problemas.",
+  "indicadores": [
+   "Resuelven ecuaciones de primer grado con coeficientes enteros y comprueban la solución.",
+   "Resuelven ecuaciones con paréntesis.",
+   "Resuelven ecuaciones con coeficientes fraccionarios usando el m.c.m.",
+   "Despejan una letra en ecuaciones literales y fórmulas.",
+   "Resuelven problemas planteando ecuaciones."
+  ],
+  "definicion": "Una \\textbf{ecuación de primer grado} es una igualdad que puede escribirse como $ax+b=0$, con $a\\ne0$; su solución es $x=-\\dfrac{b}{a}$.",
+  "ejemplo": "$3x+6=0\\Rightarrow x=-2$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-ALG-ECU-01",
+   "titulo": "Ecuaciones con coeficientes enteros",
+   "explicacion": "Una \\textbf{ecuación de primer grado} (o lineal) puede escribirse como $ax+b=0$, con $a\\ne0$. Para resolverla se \\textbf{aísla el término con la variable} sumando o restando el mismo número en ambos lados, y luego se \\textbf{despeja} dividiendo por el coeficiente. Al final se \\textbf{comprueba} reemplazando la solución en la ecuación original.",
+   "definicion": "ax+b=0\\ \\Rightarrow\\ ax=-b\\ \\Rightarrow\\ x=-\\dfrac{b}{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3x+6=0$",
+     "resolucion": "Restamos $6$: $3x=-6$. Dividimos por $3$: $x=\\ro{-2}$. Comprobación: $3\\cdot(-2)+6=0$ \\checkmark."
+    },
+    {
+     "enunciado": "$5x-9=3x-21$",
+     "resolucion": "$5x-3x=-21+9\\Rightarrow2x=-12\\Rightarrow x=\\ro{-6}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada ecuación y comprueba la solución.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$9x+5=41$",
+      "solucion": "$x=\\ro{4}$"
+     },
+     {
+      "enunciado": "$8x+14=86$",
+      "solucion": "$x=\\ro{9}$"
+     },
+     {
+      "enunciado": "$2x-8=-10$",
+      "solucion": "$x=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$9x-2=-56$",
+      "solucion": "$x=\\ro{-6}$"
+     },
+     {
+      "enunciado": "$6x-5=25$",
+      "solucion": "$x=\\ro{5}$"
+     },
+     {
+      "enunciado": "$6x+7=-5$",
+      "solucion": "$x=\\ro{-2}$"
+     },
+     {
+      "enunciado": "$3x+4=4$",
+      "solucion": "$x=\\ro{0}$"
+     },
+     {
+      "enunciado": "$6x+15=9$",
+      "solucion": "$x=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$5x-5=35$",
+      "solucion": "$x=\\ro{8}$"
+     },
+     {
+      "enunciado": "$9x+5=-49$",
+      "solucion": "$x=\\ro{-6}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-ECU-02",
+   "titulo": "Ecuaciones con paréntesis",
+   "explicacion": "Si la ecuación tiene paréntesis, primero se eliminan multiplicando (propiedad distributiva y regla de los signos), luego se reducen términos semejantes y se resuelve como antes.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$-3(x-8)=2(x+7)$",
+     "resolucion": "$-3x+24=2x+14\\Rightarrow-5x=-10\\Rightarrow x=\\ro{2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Elimina los paréntesis, reduce y resuelve.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2(x-1)=3(x-3)+8$",
+      "solucion": "$x=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$-3(x+5)=2(x+3)-26$",
+      "solucion": "$x=\\ro{1}$"
+     },
+     {
+      "enunciado": "$3(x+5)=-2(x+1)-3$",
+      "solucion": "$x=\\ro{-4}$"
+     },
+     {
+      "enunciado": "$4(x+1)=3(x+5)-16$",
+      "solucion": "$x=\\ro{-5}$"
+     },
+     {
+      "enunciado": "$5(x+6)=-2(x-3)+3$",
+      "solucion": "$x=\\ro{-3}$"
+     },
+     {
+      "enunciado": "$2(x+6)=-2(x+6)+32$",
+      "solucion": "$x=\\ro{2}$"
+     },
+     {
+      "enunciado": "$4(x-1)=3(x+4)-11$",
+      "solucion": "$x=\\ro{5}$"
+     },
+     {
+      "enunciado": "$4(x-3)=3(x-5)+3$",
+      "solucion": "$x=\\ro{0}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-ECU-03",
+   "titulo": "Ecuaciones con coeficientes fraccionarios",
+   "explicacion": "Para eliminar los denominadores se multiplica \\textbf{toda} la ecuación por el m.c.m. de los denominadores. Queda una ecuación con coeficientes enteros.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Al multiplicar por el m.c.m., cada término se multiplica, también los que no tienen denominador."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{2}{3}x+\\dfrac{5}{2}=0$",
+     "resolucion": "m.c.m.$(3,2)=6$: $4x+15=0\\Rightarrow x=\\ro{-\\dfrac{15}{4}}$. Comprobación: $\\dfrac{2}{3}\\cdot\\left(-\\dfrac{15}{4}\\right)+\\dfrac{5}{2}=-\\dfrac{5}{2}+\\dfrac{5}{2}=0$ \\checkmark."
+    },
+    {
+     "enunciado": "$\\dfrac{3(x-5)}{5}+\\dfrac{2(1-x)}{2}=\\dfrac{x-4}{3}$",
+     "resolucion": "m.c.m. $30$: $18(x-5)+30(1-x)=10(x-4)$, es decir, $18x-90+30-30x=10x-40$. Queda $-12x-60=10x-40$, $-22x=20$ y $x=\\ro{-\\dfrac{10}{11}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica por el m.c.m. de los denominadores, resuelve y comprueba.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{x}{2}+4=7$",
+      "solucion": "$x=\\ro{6}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}-2=1$",
+      "solucion": "$x=\\ro{9}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{4}+5=3$",
+      "solucion": "$x=\\ro{-8}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}-3=-1$",
+      "solucion": "$x=\\ro{10}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}+7=5$",
+      "solucion": "$x=\\ro{-6}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{2}+1=-1$",
+      "solucion": "$x=\\ro{-4}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{6}-5=-3$",
+      "solucion": "$x=\\ro{12}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{4}+3=\\dfrac{7}{2}$",
+      "solucion": "$x=\\ro{2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-ECU-04",
+   "titulo": "Ecuaciones literales y fórmulas",
+   "explicacion": "Una \\textbf{ecuación literal} tiene letras que representan constantes, además de la incógnita. Se resuelve igual que una ecuación numérica: se \\textbf{despeja} la letra pedida y las demás se tratan como números. Así se despejan las fórmulas de las ciencias.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Despeja $a$, $b$ y $x$ en $ax+b=0$.",
+     "resolucion": "$a=\\ro{-\\dfrac{b}{x}}$; $b=\\ro{-ax}$; $x=\\ro{-\\dfrac{b}{a}}$."
+    },
+    {
+     "enunciado": "En $F=m\\cdot a$, despeja $m$.",
+     "resolucion": "$m=\\ro{\\dfrac{F}{a}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Despeja la letra indicada (las demás letras se tratan como constantes).",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En $F=m\\cdot a$ (segunda ley de Newton), despeja la masa $m$.",
+      "solucion": "$m=\\ro{\\dfrac{F}{a}}$"
+     },
+     {
+      "enunciado": "En $F=m\\cdot a$, despeja la aceleración $a$.",
+      "solucion": "$a=\\ro{\\dfrac{F}{m}}$"
+     },
+     {
+      "enunciado": "En $v=\\dfrac{d}{t}$, despeja la distancia $d$.",
+      "solucion": "$d=\\ro{v\\cdot t}$"
+     },
+     {
+      "enunciado": "Despeja $x$ en $x+b=2a-c$.",
+      "solucion": "$x=\\ro{2a-b-c}$"
+     },
+     {
+      "enunciado": "Despeja $a$ en $x+b=2a-c$.",
+      "solucion": "$a=\\ro{\\dfrac{b+c+x}{2}}$"
+     },
+     {
+      "enunciado": "Despeja $b$ en $3x-b=2a-3c$.",
+      "solucion": "$b=\\ro{-2a+3c+3x}$"
+     },
+     {
+      "enunciado": "Despeja $c$ en $3x-b=2a-3c$.",
+      "solucion": "$c=\\ro{\\dfrac{2a+b-3x}{3}}$"
+     },
+     {
+      "enunciado": "Despeja $x$ en $ab-3x=3c-1$.",
+      "solucion": "$x=\\ro{\\dfrac{ab-3c+1}{3}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-ECU-05",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El doble de un número aumentado en $5$ es igual a $35$. ¿Cuál es el número?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide un número: lo llamamos $x$.",
+      "«El doble de un número aumentado en $5$»: $2x+5$; «es igual a $35$»: $=35$.",
+      "$2x+5=35\\Rightarrow2x=30\\Rightarrow x=15$.",
+      "$2\\cdot15+5=35$ \\checkmark. El número es \\ro{$15$}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea una ecuación, resuélvela y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "El doble de un número aumentado en $5$ es igual a $35$. ¿Cuál es el número?",
+      "solucion": "$2x+5=35\\Rightarrow x=\\ro{15}$."
+     },
+     {
+      "enunciado": "La suma de tres números consecutivos es $63$. ¿Cuáles son?",
+      "solucion": "$3x+3=63$: \\ro{$20$, $21$ y $22$}."
+     },
+     {
+      "enunciado": "Halla tres números consecutivos cuya suma sea $219$.",
+      "solucion": "\\ro{$72$, $73$ y $74$}."
+     },
+     {
+      "enunciado": "Si al triple de un número se le restan $8$, se obtiene $40$. ¿Cuál es el número?",
+      "solucion": "$3x-8=40\\Rightarrow x=\\ro{16}$."
+     },
+     {
+      "enunciado": "Carmen tiene $16$ años y sus hermanos $2$ y $3$. ¿Cuántos años deben pasar para que el doble de la suma de las edades de los hermanos sea igual a la edad de Carmen?",
+      "solucion": "$2(5+2t)=16+t\\Rightarrow t=\\ro{2}$ años."
+     },
+     {
+      "enunciado": "Hace $5$ años la edad de Ernesto era el triple de la de su primo Juan, que hoy tiene $15$. ¿Cuántos años deben pasar para que Juan tenga la edad actual de Ernesto?",
+      "solucion": "Ernesto tiene $3\\cdot10+5=35$: faltan $\\ro{20}$ años."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
