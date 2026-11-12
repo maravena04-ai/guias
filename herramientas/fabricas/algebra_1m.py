@@ -336,7 +336,7 @@ def factorizacion():
     sm_f(S(7), "M", [x + 2, x**2 - 2 * x + 4], [([x + 2, x**2 + 2 * x + 4], "signo del término central"), ([x + 2, x**2 - 4 * x + 4], "duplica"), ([x + 2, x**2 + 4], "olvida el término central")])
     sm_f(S(7), "A", [x - 2, x**2 + 2 * x + 4], [([x - 2, x**2 - 2 * x + 4], "signo del término central"), ([x - 2, x**2 + 4], "olvida el término central"), ([x + 2, x**2 - 2 * x + 4], "usa la suma de cubos")])
     sm_f(S(7), "A", [2 * a - 3 * b, 4 * a**2 + 6 * a * b + 9 * b**2], [([2 * a - 3 * b, 4 * a**2 - 6 * a * b + 9 * b**2], "signo del término central"), ([2 * a - 3 * b, 4 * a**2 + 9 * b**2], "olvida el término central"), ([8 * a - 27 * b, a**2 + a * b + b**2], "no saca raíces cúbicas")])
-    sm_f(S(8), "M", [2 * x + 1, x + 3], [([2 * x + 3, x + 1], "intercambia"), ([2 * x + 6, x + 1], "no simplifica el $2$... y da otro producto"), ([x + 1, x + 3], "olvida el $2$")])
+    sm_f(S(8), "M", [2 * x + 1, x + 3], [([2 * x + 3, x + 1], "intercambia"), ([2 * x + 6, x + 1], "no divide por $a$"), ([x + 1, x + 3], "olvida el $2$")])
     sm_f(S(8), "M", [3 * x - 2, x + 1], [([3 * x + 2, x - 1], "error de signo"), ([3 * x - 1, x + 2], "intercambia"), ([3 * x + 1, x - 2], "intercambia y cambia signos")])
     sm_f(S(8), "A", [2 * x + 3, 3 * x + 2], [([6 * x + 1, x + 6], "busca solo el producto"), ([2 * x + 2, 3 * x + 3], "repite"), ([6 * x + 3, x + 2], "no divide por $a$")])
     sm_f(S(9), "M", [2, x + 3, x - 3], [("$(2x+6)(x-3)$", "no extrae el factor común"), ("$2(x-3)^2$", "confunde con cuadrado"), ("$2(x^2-9)$", "no factoriza completamente")])
@@ -373,6 +373,256 @@ def factorizacion():
                       "Factorización de expresiones algebraicas.", K.carpeta, subs))
 
 
+
+# ====================================================================================== ECUACIÓN DE LA RECTA
+def PT(px, py):
+    return f"({R(px)},{R(py)})"
+
+
+def RAD(N):
+    """Raíz cuadrada de un racional, simplificada, en LaTeX."""
+    v = sp.sqrt(sp.Rational(N))
+    co, rest = v.as_coeff_Mul()
+    if rest == 1:
+        return R(co)
+    rad = rest.args[0] if rest.is_Pow else rest
+    return ("" if co == 1 else R(co)) + f"\\sqrt{{{rad}}}"
+
+
+def LIN(m_, b_):
+    m_, b_ = sp.Rational(m_), sp.Rational(b_)
+    return "y=" + (P(m_ * x + b_) if (m_ or b_) else "0")
+
+
+def GEN(A, B, C):
+    return P(A * x + B * y + C) + "=0"
+
+
+def EQ(A, B, C):
+    return P(A * x + B * y) + "=" + R(C)
+
+
+def SIS(e1, e2):
+    return "\\begin{cases}" + e1 + "\\\\" + e2 + "\\end{cases}"
+
+
+def recta():
+    cod = "1M-ALG-RECTA"
+    subs = ["Plano cartesiano y puntos", "Distancia entre dos puntos", "Pendiente de una recta", "Forma explícita",
+            "Forma punto-pendiente", "Recta que pasa por dos puntos", "Forma general", "Rectas horizontales y verticales", "Representación gráfica"]
+    K = Contenido(cod, "contenido/algebra/1M/ecuacion_recta", "Ecuación de la recta", "Ecuación de la recta (OA 5)",
+                  "Plano cartesiano, distancia, pendiente y formas de la ecuación de la recta", "OA 5")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+
+    # 01 plano cartesiano
+    pts = [(3, 2), (-4, 1), (-2, -5), (6, -3), (0, 4), (-7, 0), (5, 5), (-1, -1), (0, 0), (Rt(1, 2), -3)]
+
+    def cuad(px, py):
+        if px == 0 and py == 0:
+            return "es el \\ro{origen}"
+        if px == 0:
+            return "está \\ro{sobre el eje $Y$}"
+        if py == 0:
+            return "está \\ro{sobre el eje $X$}"
+        return "está en el \\ro{cuadrante " + ("I" if px > 0 and py > 0 else "II" if px < 0 < py else "III" if px < 0 and py < 0 else "IV") + "}"
+    l1 = [("B", f"$P{PT(px, py)}$", f"${R(abs(px))}$ unidades a la {'derecha' if px >= 0 else 'izquierda'} y ${R(abs(py))}$ {'hacia arriba' if py >= 0 else 'hacia abajo'}; {cuad(px, py)}.") for px, py in pts]
+    l1 += [("M", "¿El punto $(2,7)$ pertenece a la recta $y=3x+1$?", "$3\\cdot2+1=7$: \\ro{sí}."), ("M", "¿El punto $(-1,4)$ pertenece a la recta $y=2x+5$?", "$2(-1)+5=3\\ne4$: \\ro{no}."),
+           ("M", "Halla $k$ para que $(k,5)$ pertenezca a $y=2x-3$.", "$5=2k-3$: $\\ro{k=4}$."), ("A", "Halla $k$ para que $(3,k)$ pertenezca a $2x-3y+6=0$.", "$6-3k+6=0$: $\\ro{k=4}$."),
+           ("A", "Si $(a,b)$ está en el cuadrante II, ¿en qué cuadrante está $(-a,b)$? ¿y $(b,a)$?", "$(-a,b)$ en el \\ro{I}; $(b,a)$ en el \\ro{IV}.")]
+    K.seccion("Plano cartesiano y puntos", S(1), "representacion", "Describe la ubicación de cada punto e indica el cuadrante o eje en que se encuentra.", l1, cols=1, cols_sol=1, hab="Representar")
+
+    # 02 distancia
+    dpar = [((1, 2), (4, 6)), ((-2, 3), (3, -1)), ((0, 0), (5, 12)), ((-4, -3), (0, 0)), ((7, 2), (7, -5)), ((-1, -1), (2, 3)), ((3, 4), (6, 8)),
+            ((-5, -5), (0, 0)), ((2, -3), (-2, 1)), ((0, 7), (24, 0)), ((2, 3), (6, 7)), ((-3, 4), (1, -2)), ((0, 0), (9, 12)), ((-5, -2), (-1, 3)),
+            ((4, -3), (4, 2)), ((-2, -2), (2, 2)), ((1, 5), (4, 9)), ((-6, -6), (-2, -1))]
+    l2 = []
+    for (x1, y1), (x2, y2) in dpar:
+        N = (x2 - x1)**2 + (y2 - y1)**2
+        d_ = "B" if sp.sqrt(N).is_Integer else ("M" if sp.sqrt(N).as_coeff_Mul()[0] == 1 else "A")
+        l2.append((d_, f"$A{PT(x1, y1)}$ y $B{PT(x2, y2)}$", f"$d=\\sqrt{{{(x2 - x1)**2}+{(y2 - y1)**2}}}=\\ro{{{RAD(N)}}}$"))
+    l2 += [("A", "Calcula el perímetro del triángulo de vértices $A(0,0)$, $B(4,0)$ y $C(4,3)$.", "$4+3+5=\\ro{12}$."),
+           ("A", "Halla $k>0$ si la distancia entre $(1,k)$ y $(4,0)$ es $5$.", "$9+k^2=25$: $\\ro{k=4}$.")]
+    K.seccion("Distancia entre dos puntos", S(2), "practica", "Calcula la distancia entre los puntos.", l2, hab="Resolver problemas")
+
+    # 03 pendiente
+    ppar = [((1, 2), (3, 6)), ((-2, 5), (4, -1)), ((0, 0), (2, 4)), ((-3, -2), (0, 4)), ((1, -3), (4, 0)), ((-1, 2), (2, 2)), ((3, 7), (6, 1)),
+            ((0, -5), (2, -1)), ((-4, -2), (1, 3)), ((2, 1), (6, 3)), ((-1, 4), (3, 1)), ((5, -2), (-1, 2))]
+    l3 = []
+    for (x1, y1), (x2, y2) in ppar:
+        mm = sp.Rational(y2 - y1, x2 - x1)
+        tipo = "creciente" if mm > 0 else ("decreciente" if mm < 0 else "horizontal")
+        l3.append(("B" if mm.q == 1 else "M", f"$A{PT(x1, y1)}$ y $B{PT(x2, y2)}$", f"$m=\\dfrac{{{y2}-{par(y1)}}}{{{x2}-{par(x1)}}}=\\ro{{{R(mm)}}}$ ({tipo})."))
+    l3 += [("M", "¿Qué pendiente tiene la recta que pasa por $(5,3)$ y $(5,-2)$?", "$x_2-x_1=0$: \\ro{no está definida} (recta vertical)."),
+           ("A", "Halla $k$ para que la recta que pasa por $(1,k)$ y $(3,7)$ tenga pendiente $2$.", "$\\dfrac{7-k}{2}=2$: $\\ro{k=3}$."),
+           ("A", "¿Están alineados $A(0,1)$, $B(2,5)$ y $C(4,9)$? Justifica.", "$m_{AB}=m_{BC}=2$: \\ro{sí}.")]
+    K.seccion("Pendiente de una recta", S(3), "practica", "Calcula la pendiente de la recta que pasa por los puntos e indica si es creciente, decreciente u horizontal.", l3, hab="Resolver problemas")
+
+    # 04 explícita
+    ex = [(2, 3), (-1, 4), (Rt(1, 2), -3), (-3, 0), (5, -2), (Rt(-2, 3), 1), (0, 6), (4, -7), (Rt(3, 4), 2), (-5, -1)]
+    l4 = [("B" if sp.Rational(m_).q == 1 else "M", f"${LIN(m_, b_)}$", f"$m=\\ro{{{R(m_)}}}$, $b=\\ro{{{R(b_)}}}$; corta al eje $Y$ en $\\ro{{(0,{R(b_)})}}$.") for m_, b_ in ex]
+    l4 += [("M", "Escribe la ecuación de la recta de pendiente $-4$ y ordenada al origen $7$.", "$\\ro{y=-4x+7}$."),
+           ("M", "Escribe la ecuación de la recta de pendiente $\\dfrac{1}{3}$ que pasa por el origen.", "$\\ro{y=\\dfrac{1}{3}x}$."),
+           ("A", "La recta $y=mx+5$ pasa por $(2,1)$. Halla $m$.", "$1=2m+5$: $\\ro{m=-2}$.")]
+    K.seccion("Forma explícita", S(4), "representacion", "Identifica la pendiente $m$ y la ordenada al origen $b$.", l4, hab="Representar")
+
+    # 05 punto-pendiente
+    pp = [(2, (1, 3)), (-1, (4, 5)), (Rt(1, 2), (-2, 0)), (3, (0, -4)), (Rt(-2, 3), (3, 1)), (5, (-1, -1)), (0, (2, 6)), (-4, (0, 2)), (Rt(3, 4), (-3, 5)), (7, (1, -6))]
+    l5 = []
+    for m_, (x1, y1) in pp:
+        b_ = y1 - sp.Rational(m_) * x1
+        l5.append(("B" if sp.Rational(m_).q == 1 else "M", f"$m={R(m_)}$, punto ${PT(x1, y1)}$",
+                   f"$y-{par(y1)}={R(m_)}(x-{par(x1)})$; $\\ro{{{LIN(m_, b_)}}}$"))
+    K.seccion("Forma punto-pendiente", S(5), "practica", "Construye la ecuación de la recta con la pendiente y el punto dados. Escríbela en forma explícita.", l5, cols=1, cols_sol=1, hab="Resolver problemas")
+
+    # 06 dos puntos
+    dp = [((1, 2), (3, 6)), ((-2, 5), (4, -1)), ((0, 0), (2, 4)), ((-3, -2), (0, 4)), ((1, -3), (4, 0)), ((-1, 2), (2, 2)), ((3, 7), (6, 1)),
+          ((0, -5), (2, -1)), ((-4, -2), (1, 3)), ((2, 1), (6, 3)), ((-1, 4), (3, 1))]
+    l6 = []
+    for (x1, y1), (x2, y2) in dp:
+        mm = sp.Rational(y2 - y1, x2 - x1)
+        b_ = y1 - mm * x1
+        l6.append(("M" if mm.q == 1 else "A", f"$A{PT(x1, y1)}$ y $B{PT(x2, y2)}$", f"$m={R(mm)}$; $\\ro{{{LIN(mm, b_)}}}$"))
+    l6 += [("M", "$A(5,3)$ y $B(5,-2)$", "Misma abscisa: recta vertical $\\ro{x=5}$ (no tiene forma explícita).")]
+    K.seccion("Recta que pasa por dos puntos", S(6), "practica", "Construye la ecuación de la recta que pasa por los puntos. Escríbela en forma explícita.", l6, cols=1, cols_sol=1, hab="Resolver problemas")
+
+    # 07 general
+    gs = [(3, -2, 6), (2, 1, -4), (1, -1, 3), (4, 2, 8), (5, -3, 15), (1, 2, -6), (6, 3, -9), (2, -5, 10), (3, 4, 12), (7, -1, 0)]
+    l7 = []
+    for A, B, C in gs:
+        mm, b_ = sp.Rational(-A, B), sp.Rational(-C, B)
+        l7.append(("B" if mm.q == 1 and b_.q == 1 else "M", f"${GEN(A, B, C)}$", f"$\\ro{{{LIN(mm, b_)}}}$; $m={R(mm)}$, $b={R(b_)}$."))
+    to_g = [(2, 3), (-1, 4), (Rt(1, 2), -3), (Rt(-2, 3), 1), (Rt(3, 4), 2)]
+    for m_, b_ in to_g:
+        m_, b_ = sp.Rational(m_), sp.Rational(b_)
+        L = sp.ilcm(m_.q, b_.q)
+        A, B, C = -m_ * L, L, -b_ * L
+        if A < 0:
+            A, B, C = -A, -B, -C
+        l7.append(("M" if L == 1 else "A", f"Escribe ${LIN(m_, b_)}$ en forma general.", f"$\\ro{{{GEN(A, B, C)}}}$"))
+    K.seccion("Forma general", S(7), "practica", "Escribe cada ecuación en forma explícita e identifica $m$ y $b$.", l7, hab="Resolver problemas")
+
+    # 08 horizontales y verticales
+    l8 = [("B", "Recta horizontal que pasa por $(3,5)$", "$\\ro{y=5}$; $m=0$."), ("B", "Recta vertical que pasa por $(-2,1)$", "$\\ro{x=-2}$; pendiente no definida."),
+          ("B", "Recta que pasa por $(1,4)$ y $(6,4)$", "$\\ro{y=4}$."), ("B", "Recta que pasa por $(3,-1)$ y $(3,7)$", "$\\ro{x=3}$."),
+          ("B", "Eje $X$", "$\\ro{y=0}$."), ("B", "Eje $Y$", "$\\ro{x=0}$."),
+          ("M", "Recta paralela al eje $X$ que pasa por $(-4,-6)$", "$\\ro{y=-6}$."), ("M", "Recta paralela al eje $Y$ que pasa por $\\left(\\dfrac{1}{2},3\\right)$", "$\\ro{x=\\dfrac{1}{2}}$."),
+          ("M", "Punto de intersección de $x=2$ e $y=-3$", "$\\ro{(2,-3)}$."), ("A", "Área del rectángulo limitado por $x=0$, $x=4$, $y=0$ e $y=3$", "$4\\cdot3=\\ro{12}$.")]
+    K.seccion("Rectas horizontales y verticales", S(8), "practica", "Escribe la ecuación de la recta descrita.", l8, hab="Representar")
+
+    # 09 gráfica
+    gr = [(2, 1), (-1, 4), (Rt(1, 2), -3), (3, -2), (-2, 5), (Rt(-1, 3), 2), (1, 0), (-3, -3)]
+    l9 = []
+    for m_, b_ in gr:
+        m_, b_ = sp.Rational(m_), sp.Rational(b_)
+        x2 = m_.q
+        xi = -b_ / m_
+        l9.append(("B" if m_.q == 1 else "M", f"${LIN(m_, b_)}$", f"Puntos $\\ro{{(0,{R(b_)})}}$ y $\\ro{{{PT(x2, m_ * x2 + b_)}}}$; corta al eje $X$ en ${PT(xi, 0)}$; {'creciente' if m_ > 0 else 'decreciente'}."))
+    l9 += [("B", "$y=-3$", "Recta \\ro{horizontal} por $(0,-3)$."), ("M", "$2x+y=4$", "Corta los ejes en $\\ro{(0,4)}$ y $\\ro{(2,0)}$.")]
+    K.seccion("Representación gráfica", S(9), "representacion", "Encuentra dos puntos de la recta (por ejemplo, el intercepto con el eje $Y$ y otro) para graficarla.", l9, cols=1, cols_sol=1, hab="Representar")
+    err = [("M", "Pedro calculó la pendiente entre $(1,2)$ y $(3,8)$ como $\\dfrac{3-1}{8-2}=\\dfrac{1}{3}$.", "Invirtió el cociente: $m=\\dfrac{8-2}{3-1}=\\ro{3}$."),
+           ("M", "Valentina dijo que la recta $y=5$ tiene pendiente $5$.", "Es horizontal: $\\ro{m=0}$."),
+           ("A", "Tomás dijo que la pendiente de $2x+3y=6$ es $2$.", "$y=-\\dfrac{2}{3}x+2$: $\\ro{m=-\\dfrac{2}{3}}$."),
+           ("A", "Isidora calculó la distancia entre $(0,0)$ y $(3,4)$ como $3+4=7$.", "$d=\\sqrt{9+16}=\\ro{5}$.")]
+    K.seccion("Detecta y corrige el error", S(9), "detecta_el_error", "Encuentra el error y corrígelo.", err, cols=1, cols_sol=1, hab="Argumentar")
+    prob = [("M", "Un taxi cobra $\\$500$ de bajada de bandera y $\\$300$ por kilómetro. Escribe el costo $y$ en función de los kilómetros $x$ y calcula el costo de $12$ km.", "$\\ro{y=300x+500}$; $\\ro{\\$4{.}100}$."),
+            ("M", "Un estanque tiene $800$ L y pierde $25$ L por minuto. Escribe la ecuación y calcula en cuánto tiempo se vacía.", "$y=-25x+800$; $\\ro{32}$ minutos."),
+            ("A", "Un plan de telefonía cuesta $\\$12{.}000$ con $2$ GB y $\\$18{.}000$ con $5$ GB. Suponiendo una relación lineal, escribe la ecuación.", "$m=2{.}000$: $\\ro{y=2{.}000x+8{.}000}$.")]
+    K.seccion("Problemas con la recta", S(9), "problema_rutinario", "Modela con la ecuación de una recta y responde.", prob, cols=1, cols_sol=1, hab="Modelar")
+
+    # teoría
+    K.bloque(S(1), "Plano cartesiano y puntos", "El \\textbf{plano cartesiano} está formado por dos rectas numéricas perpendiculares, el eje $X$ (horizontal) y el eje $Y$ (vertical), que se cortan en el origen $O(0,0)$ y dividen el plano en cuatro cuadrantes. Un punto se representa por un par ordenado $(x,y)$: la primera componente indica la posición horizontal y la segunda, la vertical.",
+             "", [("$A(3,2)$", "Se ubica $3$ unidades a la derecha y $2$ hacia arriba del origen: cuadrante \\ro{I}.")], n_ej=6, cols=1)
+    K.bloque(S(2), "Distancia entre dos puntos", "La distancia entre $A(x_1,y_1)$ y $B(x_2,y_2)$ se obtiene con el teorema de Pitágoras, usando las diferencias de las coordenadas como catetos.",
+             "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}", [("$A(1,1)$ y $B(5,4)$", "$d=\\sqrt{4^2+3^2}=\\sqrt{25}=\\ro{5}$.")], n_ej=8)
+    K.bloque(S(3), "Pendiente de una recta", "La \\textbf{pendiente} mide la inclinación de la recta respecto del eje $X$: es la tangente del ángulo de inclinación. Con dos puntos de la recta se calcula como el cociente entre la variación de $y$ y la variación de $x$.",
+             "m=\\dfrac{y_2-y_1}{x_2-x_1},\\quad x_2\\ne x_1", [("$(0,0)$ y $(4,3)$", "$m=\\dfrac{3-0}{4-0}=\\ro{\\dfrac{3}{4}}$.")],
+             importante=["$m>0$: la recta es creciente; $m<0$: decreciente; $m=0$: horizontal; vertical: la pendiente no está definida."], n_ej=8)
+    K.bloque(S(4), "Forma explícita", "En la forma explícita, $m$ es la pendiente y $b$ es la ordenada al origen: el valor donde la recta corta al eje $Y$.",
+             "y=mx+b", [("$y=2x+3$", "$m=\\ro{2}$ (sube $2$ por cada unidad en $x$) y corta al eje $Y$ en $\\ro{(0,3)}$.")], n_ej=6)
+    K.bloque(S(5), "Forma punto-pendiente", "Si se conoce un punto $(x_1,y_1)$ de la recta y su pendiente $m$, la ecuación es:",
+             "y-y_1=m(x-x_1)", [("Pasa por $P(1,4)$ con $m=-3$", "$y-4=-3(x-1)\\Rightarrow y=-3x+3+4$: $\\ro{y=-3x+7}$.")], n_ej=6, cols=1)
+    K.bloque(S(6), "Recta que pasa por dos puntos", "Con dos puntos, primero se calcula la pendiente y luego se usa la forma punto-pendiente con cualquiera de ellos.",
+             "", [("$A(1,2)$ y $B(3,6)$", "$m=\\dfrac{6-2}{3-1}=2$; $y-2=2(x-1)$: $\\ro{y=2x}$.")], n_ej=6, cols=1)
+    K.bloque(S(7), "Forma general", "La forma general es $Ax+By+C=0$, con $A$ y $B$ no simultáneamente nulos. Para pasarla a forma explícita se despeja $y$; así, $m=-\\dfrac{A}{B}$ y $b=-\\dfrac{C}{B}$.",
+             "Ax+By+C=0", [("$3x-2y+6=0$", "$-2y=-3x-6\\Rightarrow\\ro{y=\\dfrac{3}{2}x+3}$.")], n_ej=8)
+    K.bloque(S(8), "Rectas horizontales y verticales", "Una recta \\textbf{horizontal} tiene pendiente $0$ y su ecuación es $y=c$. Una recta \\textbf{vertical} no tiene pendiente definida y su ecuación es $x=a$.",
+             "", [("$y=5$", "Horizontal: pasa por $(x,5)$ para todo $x$."), ("$x=-2$", "Vertical: pasa por $(-2,y)$ para todo $y$.")], n_ej=6)
+    K.bloque(S(9), "Representación gráfica", "Para graficar una recta basta con dos puntos. Lo más simple es usar la ordenada al origen $(0,b)$ y avanzar según la pendiente: si $m=\\dfrac{p}{q}$, se avanzan $q$ unidades en $x$ y $p$ en $y$.",
+             "", [("$y=2x+1$", "Pasa por $(0,1)$; avanzando $1$ en $x$ sube $2$: $\\ro{(1,3)}$.")], n_ej=5, cols=1)
+
+    # ítems
+    K.sm(S(1), "B", "El punto $(-3,5)$ está en el cuadrante:", "II", [("I", "ignora el signo"), ("III", "confunde signos"), ("IV", "intercambia coordenadas")], hab="Representar")
+    K.sm(S(1), "B", "¿Cuál punto está sobre el eje $Y$?", "$(0,-4)$", [("$(-4,0)$", "confunde ejes"), ("$(4,4)$", "está en la bisectriz"), ("$(-4,-4)$", "cuadrante III")], hab="Representar")
+    K.sm(S(1), "M", "¿Qué punto pertenece a la recta $y=3x-2$?", "$(2,4)$", [("$(4,2)$", "intercambia coordenadas"), ("$(0,2)$", "error de signo"), ("$(1,3)$", "olvida restar $2$")], hab="Resolver problemas")
+    K.sm(S(1), "M", "Si $(k,5)$ pertenece a $y=2x-3$, entonces $k$ vale:", "$4$", [("$7$", "evalúa en lugar de despejar"), ("$1$", "resta en vez de sumar"), ("$13$", "multiplica $5\\cdot2+3$")], hab="Resolver problemas")
+    for (x1, y1), (x2, y2), dd in [((1, 2), (4, 6), "B"), ((-2, 3), (3, -1), "M"), ((0, 7), (24, 0), "M")]:
+        N = (x2 - x1)**2 + (y2 - y1)**2
+        ok = f"${RAD(N)}$"
+        dx, dy = abs(x2 - x1), abs(y2 - y1)
+        K.sm(S(2), dd, f"La distancia entre $A{PT(x1, y1)}$ y $B{PT(x2, y2)}$ es:", ok,
+             distintos(ok, [(f"${dx + dy}$", "suma las diferencias"), (f"${RAD(dx**2 + dy**2 + 2)}$", "error al elevar"), (f"${N}$", "olvida la raíz"), (f"${RAD(abs(dx**2 - dy**2))}$", "resta los cuadrados")]), hab="Resolver problemas")
+    K.sm(S(2), "A", "Si la distancia entre $(1,k)$ y $(4,0)$ es $5$ y $k>0$, entonces $k$ es:", "$4$", [("$2$", "usa $5-3$"), ("$16$", "olvida la raíz"), ("$\\sqrt{34}$", "suma $25+9$")], hab="Resolver problemas")
+    for (x1, y1), (x2, y2), dd in [((1, 2), (3, 6), "B"), ((-2, 5), (4, -1), "M"), ((2, 1), (6, 3), "M")]:
+        mm = sp.Rational(y2 - y1, x2 - x1)
+        ok = f"${R(mm)}$"
+        K.sm(S(3), dd, f"La pendiente de la recta que pasa por $A{PT(x1, y1)}$ y $B{PT(x2, y2)}$ es:", ok,
+             distintos(ok, [(f"${R(1 / mm)}$", "invierte el cociente"), (f"${R(-mm)}$", "error de signo"), (f"${R(sp.Rational(y2 + y1, x2 + x1))}$", "suma en vez de restar"), (f"${R(-1 / mm)}$", "invierte y cambia el signo"), (f"${R(sp.Rational(x2 - x1, y1 - y2) * 3)}$", "error al restar"), (f"${R(y2 - y1)}$", "no divide por $x_2-x_1$")]), hab="Resolver problemas")
+    K.sm(S(3), "M", "Una recta con pendiente negativa es:", "decreciente", [("creciente", "confunde el signo"), ("horizontal", "corresponde a $m=0$"), ("vertical", "pendiente no definida")], hab="Argumentar")
+    K.sm(S(3), "A", "Para que la recta por $(1,k)$ y $(3,7)$ tenga pendiente $2$, $k$ debe ser:", "$3$", [("$11$", "suma $4$"), ("$5$", "resta $2$"), ("$1$", "despeja mal")], hab="Resolver problemas")
+    K.sm(S(4), "B", "En la recta $y=-4x+7$, la pendiente y la ordenada al origen son:", "$m=-4$, $b=7$", [("$m=7$, $b=-4$", "intercambia"), ("$m=4$, $b=7$", "olvida el signo"), ("$m=-4$, $b=-7$", "error de signo")], hab="Representar")
+    K.sm(S(4), "M", "La recta $y=mx+5$ pasa por $(2,1)$. Entonces $m$ es:", "$-2$", [("$2$", "error de signo"), ("$3$", "resta mal"), ("$-3$", "despeja mal")], hab="Resolver problemas")
+    K.sm(S(4), "M", "La recta $y=\\dfrac{1}{2}x-3$ corta al eje $Y$ en:", "$(0,-3)$", [("$(-3,0)$", "confunde ejes"), ("$(6,0)$", "es el corte con $X$"), ("$\\left(0,\\dfrac{1}{2}\\right)$", "usa la pendiente")], hab="Representar")
+    for m_, (x1, y1), dd in [(2, (1, 3), "B"), (-3, (1, 4), "M"), (Rt(1, 2), (-2, 0), "A")]:
+        m_ = sp.Rational(m_)
+        b_ = y1 - m_ * x1
+        ok = f"${LIN(m_, b_)}$"
+        K.sm(S(5), dd, f"La recta de pendiente ${R(m_)}$ que pasa por ${PT(x1, y1)}$ es:", ok,
+             distintos(ok, [(f"${LIN(m_, y1 + m_ * x1)}$", "error de signo al despejar"), (f"${LIN(m_, y1)}$", "usa $y_1$ como ordenada"), (f"${LIN(x1, y1)}$", "confunde el punto con $m$ y $b$"), (f"${LIN(-m_, b_)}$", "cambia el signo de $m$")]), hab="Resolver problemas")
+    for (x1, y1), (x2, y2), dd in [((1, 2), (3, 6), "M"), ((-3, -2), (0, 4), "M"), ((3, 7), (6, 1), "A")]:
+        mm = sp.Rational(y2 - y1, x2 - x1)
+        b_ = y1 - mm * x1
+        ok = f"${LIN(mm, b_)}$"
+        K.sm(S(6), dd, f"La recta que pasa por $A{PT(x1, y1)}$ y $B{PT(x2, y2)}$ es:", ok,
+             distintos(ok, [(f"${LIN(1 / mm, y1 - x1 / mm)}$", "invierte la pendiente"), (f"${LIN(-mm, y1 + mm * x1)}$", "error de signo en la pendiente"), (f"${LIN(mm, y1)}$", "usa $y_1$ como ordenada"), (f"${LIN(mm, b_ + 1)}$", "error al despejar")]), hab="Resolver problemas")
+    K.sm(S(7), "M", "La forma explícita de $3x-2y+6=0$ es:", "$y=\\dfrac{3}{2}x+3$", [("$y=-\\dfrac{3}{2}x-3$", "no cambia los signos al dividir"), ("$y=3x+6$", "olvida dividir por $-2$"), ("$y=\\dfrac{2}{3}x+2$", "invierte")], hab="Resolver problemas")
+    K.sm(S(7), "M", "La pendiente de $2x+5y-10=0$ es:", "$-\\dfrac{2}{5}$", [("$\\dfrac{2}{5}$", "olvida el signo"), ("$2$", "toma el coeficiente de $x$"), ("$-\\dfrac{5}{2}$", "invierte")], hab="Resolver problemas")
+    K.sm(S(7), "A", "La forma general de $y=\\dfrac{2}{3}x-1$ es:", "$2x-3y-3=0$", [("$2x-3y-1=0$", "no multiplica el $-1$"), ("$2x+3y-3=0$", "error de signo"), ("$3x-2y-3=0$", "invierte coeficientes")], hab="Resolver problemas")
+    K.sm(S(8), "B", "La recta horizontal que pasa por $(4,-2)$ es:", "$y=-2$", [("$x=4$", "es la vertical"), ("$y=4$", "usa la abscisa"), ("$x=-2$", "confunde")], hab="Representar")
+    K.sm(S(8), "M", "La recta que pasa por $(3,-1)$ y $(3,7)$:", "es vertical, $x=3$", [("es horizontal, $y=3$", "confunde"), ("tiene pendiente $0$", "confunde horizontal y vertical"), ("tiene pendiente $8$", "no divide por $0$")], hab="Argumentar")
+    K.sm(S(9), "B", "¿Qué par de puntos sirve para graficar $y=2x+1$?", "$(0,1)$ y $(1,3)$", [("$(1,0)$ y $(3,1)$", "intercambia coordenadas"), ("$(0,2)$ y $(1,1)$", "confunde $m$ y $b$"), ("$(0,1)$ y $(1,2)$", "no aplica la pendiente")], hab="Representar")
+    K.sm(S(9), "M", "La recta $2x+y=4$ corta a los ejes en:", "$(2,0)$ y $(0,4)$", [("$(4,0)$ y $(0,2)$", "intercambia"), ("$(2,0)$ y $(0,2)$", "error al despejar"), ("$(-2,0)$ y $(0,4)$", "error de signo")], hab="Representar")
+    K.sm(S(9), "A", "Un taxi cobra $\\$500$ fijos más $\\$300$ por km. ¿Cuánto cuesta un viaje de $12$ km?", "$\\$4{.}100$", [("$\\$3{.}600$", "olvida el cargo fijo"), ("$\\$9{.}600$", "multiplica $800\\cdot12$"), ("$\\$6{.}500$", "multiplica el fijo")], hab="Modelar")
+    vf = [(S(1), "B", "El punto $(0,5)$ está sobre el eje $X$.", False, "Está sobre el eje $Y$."), (S(1), "B", "El punto $(-2,-3)$ está en el cuadrante III.", True, "Ambas coordenadas son negativas."),
+          (S(2), "B", "La distancia entre $(0,0)$ y $(3,4)$ es $5$.", True, "$\\sqrt{9+16}=5$."), (S(2), "M", "La distancia entre $(1,1)$ y $(4,5)$ es $7$.", False, "Es $\\sqrt{9+16}=5$."),
+          (S(3), "B", "Una recta con pendiente $0$ es horizontal.", True, "No varía $y$."), (S(3), "M", "La pendiente entre $(2,3)$ y $(4,7)$ es $\\dfrac{1}{2}$.", False, "Es $\\dfrac{4}{2}=2$."),
+          (S(3), "A", "Los puntos $(0,1)$, $(2,5)$ y $(4,9)$ están alineados.", True, "Pendiente $2$ entre cada par."),
+          (S(4), "B", "La recta $y=-x+3$ es decreciente.", True, "$m=-1<0$."), (S(4), "M", "La recta $y=3x$ pasa por el origen.", True, "$b=0$."),
+          (S(5), "M", "La recta de pendiente $2$ que pasa por $(1,5)$ es $y=2x+3$.", True, "$5=2+3$."), (S(6), "M", "La recta que pasa por $(0,2)$ y $(1,5)$ es $y=3x+2$.", True, "$m=3$, $b=2$."),
+          (S(7), "M", "La pendiente de $4x-2y+1=0$ es $-2$.", False, "Es $m=-\\dfrac{4}{-2}=2$."), (S(7), "A", "$y=\\dfrac{1}{2}x+3$ equivale a $x-2y+6=0$.", True, "Multiplicando por $2$ y ordenando."),
+          (S(8), "B", "La recta $x=4$ es horizontal.", False, "Es vertical."), (S(8), "M", "Una recta vertical tiene pendiente $0$.", False, "Su pendiente no está definida."),
+          (S(9), "M", "Para graficar una recta se necesitan al menos tres puntos.", False, "Bastan dos puntos.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(3), "B", "Relaciona cada pendiente con el tipo de recta.", [("$m=3$", "creciente"), ("$m=-2$", "decreciente"), ("$m=0$", "horizontal"), ("$m$ no definida", "vertical")], ["pasa por el origen"])
+    K.tp(S(4), "M", "Relaciona cada recta con su pendiente.", [("$y=2x-5$", "$2$"), ("$y=-3x+1$", "$-3$"), ("$y=\\dfrac{x}{2}+4$", "$\\dfrac{1}{2}$"), ("$y=7$", "$0$")], ["$4$"])
+    K.tp(S(7), "M", "Relaciona cada ecuación general con su forma explícita.", [("$2x-y+3=0$", "$y=2x+3$"), ("$x+y-4=0$", "$y=-x+4$"), ("$3x-3y=0$", "$y=x$"), ("$4x+2y-2=0$", "$y=-2x+1$")], ["$y=2x-3$"])
+    K.tp(S(2), "M", "Relaciona cada par de puntos con su distancia.", [("$(0,0)$ y $(3,4)$", "$5$"), ("$(0,0)$ y $(5,12)$", "$13$"), ("$(1,1)$ y $(2,2)$", "$\\sqrt{2}$"), ("$(0,7)$ y $(24,0)$", "$25$")], ["$7$"])
+
+    ficha = {"numero": 1, "titulo": "Ecuación de la recta",
+             "oa": {"numero": "5", "texto": "Graficar relaciones lineales en dos variables de la forma $f(x,y)=ax+by$; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas."},
+             "objetivo": "Calcular distancias y pendientes en el plano cartesiano y construir la ecuación de una recta en sus distintas formas.",
+             "indicadores": ["Ubican puntos en el plano cartesiano.", "Calculan la distancia entre dos puntos.", "Calculan e interpretan la pendiente de una recta.",
+                             "Construyen la ecuación de la recta dados un punto y la pendiente, o dos puntos.", "Transforman la ecuación entre la forma general y la explícita.",
+                             "Grafican rectas a partir de su ecuación."],
+             "definicion": "La \\textbf{ecuación de la recta} es una expresión algebraica que representa todos los puntos $(x,y)$ de una línea recta en el plano cartesiano.",
+             "ejemplo": "$y=2x+3$: pendiente $2$ y ordenada al origen $3$.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "1M", "funcion_lineal_y_afin", "P", "Ecuación de la recta", "OA 5",
+                      "Graficar relaciones lineales en dos variables de la forma f(x,y)=ax+by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas.",
+                      "Ecuación de la recta en el plano cartesiano.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     productos()
     factorizacion()
+    recta()

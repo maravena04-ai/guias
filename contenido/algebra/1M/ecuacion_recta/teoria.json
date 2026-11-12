@@ -1,0 +1,492 @@
+{
+ "contenido": "1M-ALG-RECTA",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Ecuación de la recta",
+  "oa": {
+   "numero": "5",
+   "texto": "Graficar relaciones lineales en dos variables de la forma $f(x,y)=ax+by$; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas."
+  },
+  "objetivo": "Calcular distancias y pendientes en el plano cartesiano y construir la ecuación de una recta en sus distintas formas.",
+  "indicadores": [
+   "Ubican puntos en el plano cartesiano.",
+   "Calculan la distancia entre dos puntos.",
+   "Calculan e interpretan la pendiente de una recta.",
+   "Construyen la ecuación de la recta dados un punto y la pendiente, o dos puntos.",
+   "Transforman la ecuación entre la forma general y la explícita.",
+   "Grafican rectas a partir de su ecuación."
+  ],
+  "definicion": "La \\textbf{ecuación de la recta} es una expresión algebraica que representa todos los puntos $(x,y)$ de una línea recta en el plano cartesiano.",
+  "ejemplo": "$y=2x+3$: pendiente $2$ y ordenada al origen $3$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-ALG-RECTA-01",
+   "titulo": "Plano cartesiano y puntos",
+   "explicacion": "El \\textbf{plano cartesiano} está formado por dos rectas numéricas perpendiculares, el eje $X$ (horizontal) y el eje $Y$ (vertical), que se cortan en el origen $O(0,0)$ y dividen el plano en cuatro cuadrantes. Un punto se representa por un par ordenado $(x,y)$: la primera componente indica la posición horizontal y la segunda, la vertical.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(3,2)$",
+     "resolucion": "Se ubica $3$ unidades a la derecha y $2$ hacia arriba del origen: cuadrante \\ro{I}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Describe la ubicación de cada punto e indica el cuadrante o eje en que se encuentra.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$P(3,2)$",
+      "solucion": "$3$ unidades a la derecha y $2$ hacia arriba; está en el \\ro{cuadrante I}."
+     },
+     {
+      "enunciado": "$P(-4,1)$",
+      "solucion": "$4$ unidades a la izquierda y $1$ hacia arriba; está en el \\ro{cuadrante II}."
+     },
+     {
+      "enunciado": "$P(-2,-5)$",
+      "solucion": "$2$ unidades a la izquierda y $5$ hacia abajo; está en el \\ro{cuadrante III}."
+     },
+     {
+      "enunciado": "$P(6,-3)$",
+      "solucion": "$6$ unidades a la derecha y $3$ hacia abajo; está en el \\ro{cuadrante IV}."
+     },
+     {
+      "enunciado": "$P(0,4)$",
+      "solucion": "$0$ unidades a la derecha y $4$ hacia arriba; está \\ro{sobre el eje $Y$}."
+     },
+     {
+      "enunciado": "$P(-7,0)$",
+      "solucion": "$7$ unidades a la izquierda y $0$ hacia arriba; está \\ro{sobre el eje $X$}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-02",
+   "titulo": "Distancia entre dos puntos",
+   "explicacion": "La distancia entre $A(x_1,y_1)$ y $B(x_2,y_2)$ se obtiene con el teorema de Pitágoras, usando las diferencias de las coordenadas como catetos.",
+   "definicion": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,1)$ y $B(5,4)$",
+     "resolucion": "$d=\\sqrt{4^2+3^2}=\\sqrt{25}=\\ro{5}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la distancia entre los puntos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$A(1,2)$ y $B(4,6)$",
+      "solucion": "$d=\\sqrt{9+16}=\\ro{5}$"
+     },
+     {
+      "enunciado": "$A(0,0)$ y $B(5,12)$",
+      "solucion": "$d=\\sqrt{25+144}=\\ro{13}$"
+     },
+     {
+      "enunciado": "$A(-4,-3)$ y $B(0,0)$",
+      "solucion": "$d=\\sqrt{16+9}=\\ro{5}$"
+     },
+     {
+      "enunciado": "$A(7,2)$ y $B(7,-5)$",
+      "solucion": "$d=\\sqrt{0+49}=\\ro{7}$"
+     },
+     {
+      "enunciado": "$A(-1,-1)$ y $B(2,3)$",
+      "solucion": "$d=\\sqrt{9+16}=\\ro{5}$"
+     },
+     {
+      "enunciado": "$A(3,4)$ y $B(6,8)$",
+      "solucion": "$d=\\sqrt{9+16}=\\ro{5}$"
+     },
+     {
+      "enunciado": "$A(0,7)$ y $B(24,0)$",
+      "solucion": "$d=\\sqrt{576+49}=\\ro{25}$"
+     },
+     {
+      "enunciado": "$A(0,0)$ y $B(9,12)$",
+      "solucion": "$d=\\sqrt{81+144}=\\ro{15}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-03",
+   "titulo": "Pendiente de una recta",
+   "explicacion": "La \\textbf{pendiente} mide la inclinación de la recta respecto del eje $X$: es la tangente del ángulo de inclinación. Con dos puntos de la recta se calcula como el cociente entre la variación de $y$ y la variación de $x$.",
+   "definicion": "m=\\dfrac{y_2-y_1}{x_2-x_1},\\quad x_2\\ne x_1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$m>0$: la recta es creciente; $m<0$: decreciente; $m=0$: horizontal; vertical: la pendiente no está definida."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(0,0)$ y $(4,3)$",
+     "resolucion": "$m=\\dfrac{3-0}{4-0}=\\ro{\\dfrac{3}{4}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la pendiente de la recta que pasa por los puntos e indica si es creciente, decreciente u horizontal.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$A(1,2)$ y $B(3,6)$",
+      "solucion": "$m=\\dfrac{6-2}{3-1}=\\ro{2}$ (creciente)."
+     },
+     {
+      "enunciado": "$A(-2,5)$ y $B(4,-1)$",
+      "solucion": "$m=\\dfrac{-1-5}{4--2}=\\ro{-1}$ (decreciente)."
+     },
+     {
+      "enunciado": "$A(0,0)$ y $B(2,4)$",
+      "solucion": "$m=\\dfrac{4-0}{2-0}=\\ro{2}$ (creciente)."
+     },
+     {
+      "enunciado": "$A(-3,-2)$ y $B(0,4)$",
+      "solucion": "$m=\\dfrac{4--2}{0--3}=\\ro{2}$ (creciente)."
+     },
+     {
+      "enunciado": "$A(1,-3)$ y $B(4,0)$",
+      "solucion": "$m=\\dfrac{0--3}{4-1}=\\ro{1}$ (creciente)."
+     },
+     {
+      "enunciado": "$A(-1,2)$ y $B(2,2)$",
+      "solucion": "$m=\\dfrac{2-2}{2--1}=\\ro{0}$ (horizontal)."
+     },
+     {
+      "enunciado": "$A(3,7)$ y $B(6,1)$",
+      "solucion": "$m=\\dfrac{1-7}{6-3}=\\ro{-2}$ (decreciente)."
+     },
+     {
+      "enunciado": "$A(0,-5)$ y $B(2,-1)$",
+      "solucion": "$m=\\dfrac{-1--5}{2-0}=\\ro{2}$ (creciente)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-04",
+   "titulo": "Forma explícita",
+   "explicacion": "En la forma explícita, $m$ es la pendiente y $b$ es la ordenada al origen: el valor donde la recta corta al eje $Y$.",
+   "definicion": "y=mx+b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=2x+3$",
+     "resolucion": "$m=\\ro{2}$ (sube $2$ por cada unidad en $x$) y corta al eje $Y$ en $\\ro{(0,3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica la pendiente $m$ y la ordenada al origen $b$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$y=2x+3$",
+      "solucion": "$m=\\ro{2}$, $b=\\ro{3}$; corta al eje $Y$ en $\\ro{(0,3)}$."
+     },
+     {
+      "enunciado": "$y=-x+4$",
+      "solucion": "$m=\\ro{-1}$, $b=\\ro{4}$; corta al eje $Y$ en $\\ro{(0,4)}$."
+     },
+     {
+      "enunciado": "$y=-3x$",
+      "solucion": "$m=\\ro{-3}$, $b=\\ro{0}$; corta al eje $Y$ en $\\ro{(0,0)}$."
+     },
+     {
+      "enunciado": "$y=5x-2$",
+      "solucion": "$m=\\ro{5}$, $b=\\ro{-2}$; corta al eje $Y$ en $\\ro{(0,-2)}$."
+     },
+     {
+      "enunciado": "$y=6$",
+      "solucion": "$m=\\ro{0}$, $b=\\ro{6}$; corta al eje $Y$ en $\\ro{(0,6)}$."
+     },
+     {
+      "enunciado": "$y=4x-7$",
+      "solucion": "$m=\\ro{4}$, $b=\\ro{-7}$; corta al eje $Y$ en $\\ro{(0,-7)}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-05",
+   "titulo": "Forma punto-pendiente",
+   "explicacion": "Si se conoce un punto $(x_1,y_1)$ de la recta y su pendiente $m$, la ecuación es:",
+   "definicion": "y-y_1=m(x-x_1)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Pasa por $P(1,4)$ con $m=-3$",
+     "resolucion": "$y-4=-3(x-1)\\Rightarrow y=-3x+3+4$: $\\ro{y=-3x+7}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Construye la ecuación de la recta con la pendiente y el punto dados. Escríbela en forma explícita.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$m=2$, punto $(1,3)$",
+      "solucion": "$y-3=2(x-1)$; $\\ro{y=2x+1}$"
+     },
+     {
+      "enunciado": "$m=-1$, punto $(4,5)$",
+      "solucion": "$y-5=-1(x-4)$; $\\ro{y=-x+9}$"
+     },
+     {
+      "enunciado": "$m=3$, punto $(0,-4)$",
+      "solucion": "$y--4=3(x-0)$; $\\ro{y=3x-4}$"
+     },
+     {
+      "enunciado": "$m=5$, punto $(-1,-1)$",
+      "solucion": "$y--1=5(x--1)$; $\\ro{y=5x+4}$"
+     },
+     {
+      "enunciado": "$m=0$, punto $(2,6)$",
+      "solucion": "$y-6=0(x-2)$; $\\ro{y=6}$"
+     },
+     {
+      "enunciado": "$m=-4$, punto $(0,2)$",
+      "solucion": "$y-2=-4(x-0)$; $\\ro{y=-4x+2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-06",
+   "titulo": "Recta que pasa por dos puntos",
+   "explicacion": "Con dos puntos, primero se calcula la pendiente y luego se usa la forma punto-pendiente con cualquiera de ellos.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,2)$ y $B(3,6)$",
+     "resolucion": "$m=\\dfrac{6-2}{3-1}=2$; $y-2=2(x-1)$: $\\ro{y=2x}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Construye la ecuación de la recta que pasa por los puntos. Escríbela en forma explícita.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$A(1,2)$ y $B(3,6)$",
+      "solucion": "$m=2$; $\\ro{y=2x}$"
+     },
+     {
+      "enunciado": "$A(-2,5)$ y $B(4,-1)$",
+      "solucion": "$m=-1$; $\\ro{y=-x+3}$"
+     },
+     {
+      "enunciado": "$A(0,0)$ y $B(2,4)$",
+      "solucion": "$m=2$; $\\ro{y=2x}$"
+     },
+     {
+      "enunciado": "$A(-3,-2)$ y $B(0,4)$",
+      "solucion": "$m=2$; $\\ro{y=2x+4}$"
+     },
+     {
+      "enunciado": "$A(1,-3)$ y $B(4,0)$",
+      "solucion": "$m=1$; $\\ro{y=x-4}$"
+     },
+     {
+      "enunciado": "$A(-1,2)$ y $B(2,2)$",
+      "solucion": "$m=0$; $\\ro{y=2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-07",
+   "titulo": "Forma general",
+   "explicacion": "La forma general es $Ax+By+C=0$, con $A$ y $B$ no simultáneamente nulos. Para pasarla a forma explícita se despeja $y$; así, $m=-\\dfrac{A}{B}$ y $b=-\\dfrac{C}{B}$.",
+   "definicion": "Ax+By+C=0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3x-2y+6=0$",
+     "resolucion": "$-2y=-3x-6\\Rightarrow\\ro{y=\\dfrac{3}{2}x+3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe cada ecuación en forma explícita e identifica $m$ y $b$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x+y-4=0$",
+      "solucion": "$\\ro{y=-2x+4}$; $m=-2$, $b=4$."
+     },
+     {
+      "enunciado": "$x-y+3=0$",
+      "solucion": "$\\ro{y=x+3}$; $m=1$, $b=3$."
+     },
+     {
+      "enunciado": "$4x+2y+8=0$",
+      "solucion": "$\\ro{y=-2x-4}$; $m=-2$, $b=-4$."
+     },
+     {
+      "enunciado": "$6x+3y-9=0$",
+      "solucion": "$\\ro{y=-2x+3}$; $m=-2$, $b=3$."
+     },
+     {
+      "enunciado": "$7x-y=0$",
+      "solucion": "$\\ro{y=7x}$; $m=7$, $b=0$."
+     },
+     {
+      "enunciado": "$3x-2y+6=0$",
+      "solucion": "$\\ro{y=\\dfrac{3}{2}x+3}$; $m=\\dfrac{3}{2}$, $b=3$."
+     },
+     {
+      "enunciado": "$5x-3y+15=0$",
+      "solucion": "$\\ro{y=\\dfrac{5}{3}x+5}$; $m=\\dfrac{5}{3}$, $b=5$."
+     },
+     {
+      "enunciado": "$x+2y-6=0$",
+      "solucion": "$\\ro{y=-\\dfrac{1}{2}x+3}$; $m=-\\dfrac{1}{2}$, $b=3$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-08",
+   "titulo": "Rectas horizontales y verticales",
+   "explicacion": "Una recta \\textbf{horizontal} tiene pendiente $0$ y su ecuación es $y=c$. Una recta \\textbf{vertical} no tiene pendiente definida y su ecuación es $x=a$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=5$",
+     "resolucion": "Horizontal: pasa por $(x,5)$ para todo $x$."
+    },
+    {
+     "enunciado": "$x=-2$",
+     "resolucion": "Vertical: pasa por $(-2,y)$ para todo $y$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe la ecuación de la recta descrita.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Recta horizontal que pasa por $(3,5)$",
+      "solucion": "$\\ro{y=5}$; $m=0$."
+     },
+     {
+      "enunciado": "Recta vertical que pasa por $(-2,1)$",
+      "solucion": "$\\ro{x=-2}$; pendiente no definida."
+     },
+     {
+      "enunciado": "Recta que pasa por $(1,4)$ y $(6,4)$",
+      "solucion": "$\\ro{y=4}$."
+     },
+     {
+      "enunciado": "Recta que pasa por $(3,-1)$ y $(3,7)$",
+      "solucion": "$\\ro{x=3}$."
+     },
+     {
+      "enunciado": "Eje $X$",
+      "solucion": "$\\ro{y=0}$."
+     },
+     {
+      "enunciado": "Eje $Y$",
+      "solucion": "$\\ro{x=0}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-RECTA-09",
+   "titulo": "Representación gráfica",
+   "explicacion": "Para graficar una recta basta con dos puntos. Lo más simple es usar la ordenada al origen $(0,b)$ y avanzar según la pendiente: si $m=\\dfrac{p}{q}$, se avanzan $q$ unidades en $x$ y $p$ en $y$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=2x+1$",
+     "resolucion": "Pasa por $(0,1)$; avanzando $1$ en $x$ sube $2$: $\\ro{(1,3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Encuentra dos puntos de la recta (por ejemplo, el intercepto con el eje $Y$ y otro) para graficarla.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$y=2x+1$",
+      "solucion": "Puntos $\\ro{(0,1)}$ y $\\ro{(1,3)}$; corta al eje $X$ en $(-\\dfrac{1}{2},0)$; creciente."
+     },
+     {
+      "enunciado": "$y=-x+4$",
+      "solucion": "Puntos $\\ro{(0,4)}$ y $\\ro{(1,3)}$; corta al eje $X$ en $(4,0)$; decreciente."
+     },
+     {
+      "enunciado": "$y=3x-2$",
+      "solucion": "Puntos $\\ro{(0,-2)}$ y $\\ro{(1,1)}$; corta al eje $X$ en $(\\dfrac{2}{3},0)$; creciente."
+     },
+     {
+      "enunciado": "$y=-2x+5$",
+      "solucion": "Puntos $\\ro{(0,5)}$ y $\\ro{(1,3)}$; corta al eje $X$ en $(\\dfrac{5}{2},0)$; decreciente."
+     },
+     {
+      "enunciado": "$y=x$",
+      "solucion": "Puntos $\\ro{(0,0)}$ y $\\ro{(1,1)}$; corta al eje $X$ en $(0,0)$; creciente."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
