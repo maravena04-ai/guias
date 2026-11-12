@@ -23,6 +23,12 @@ PRE = r"""\documentclass[10pt,letterpaper]{article}
 """
 
 
+
+def mlines(tex):
+    """Una \\mathline por renglón (el entorno $...$ no admite \\\\)."""
+    partes = [tex] if "\\begin" in tex else tex.split("\\\\")
+    return "".join(f"\\mathline{{{p}}}" for p in partes)
+
 def habilidad(r):
     """Habilidad del registro; si no la trae, se propone según la actividad (borrador, la decide el docente)."""
     if r.get("habilidad"):
@@ -75,9 +81,9 @@ def _teoria(b, k, oscuro):
     t.append(f"\\sectitle{{{oscuro}}}{{{k}. {b['titulo']}}}")
     t.append(L.tx(b["explicacion"]))
     if b.get("definicion"):
-        t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}\\mathline{{{L.tx(b['definicion'])}}}\\end{{keybox}}")
+        t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + mlines(L.tx(b['definicion'])) + "\\end{keybox}")
     if b.get("recuadro"):
-        t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}\\mathline{{{L.tx(b['recuadro']['contenido'])}}}\\end{{keybox}}")
+        t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + mlines(L.tx(b['recuadro']['contenido'])) + "\\end{keybox}")
     if b.get("ilustracion"):
         t.append(L.tx(b["ilustracion"]))
     for x in b.get("importante", []):
