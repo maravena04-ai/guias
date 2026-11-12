@@ -9,8 +9,14 @@ import re
 import sys
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from formulas_ayuda import F  # noqa: E402
+
+
 def latex(t):
     """Texto escrito en la página -> formato de los campos (texto con fórmulas entre $...$)."""
+    if t in F:
+        return F[t]
     if not t or "$" in t:
         return t
     t = re.sub(r"(?<!\\)%", lambda m: "\\%", t)
