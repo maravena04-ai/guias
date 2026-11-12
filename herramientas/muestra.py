@@ -36,7 +36,8 @@ def main():
     nivel = sys.argv[1]
     sem = int(sys.argv[sys.argv.index("--semilla") + 1]) if "--semilla" in sys.argv else 2026
     rnd = random.Random(f"{sem}-{nivel}")
-    cat = json.load(open("curriculo/numeros.json"))
+    from latex import catalogo_completo
+    cat = catalogo_completo(".")
     ACT = {"practica": "práctica", "representacion": "representación", "calculo_mental": "cálculo mental",
            "numero_que_falta": "número que falta", "detecta_el_error": "detecta el error",
            "problema_rutinario": "problema rutinario", "problema_no_rutinario": "problema no rutinario", "desafio": "desafío"}

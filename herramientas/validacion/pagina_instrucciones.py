@@ -54,7 +54,7 @@ def html(s, figs):
 FIGS = {}
 grupos = json.load(open(f"herramientas/migracion/grupos_{NIVEL}.json"))
 B = importlib.import_module(f"borradores_instrucciones_{NIVEL}").B
-cat = {c["id"]: c["titulo"] for c in json.load(open("curriculo/numeros.json"))["contenidos"]}
+cat = {c["id"]: c["titulo"] for c in [x for e in ("numeros", "algebra") for x in json.load(open(f"curriculo/{e}.json"))["contenidos"]]}
 for g in grupos:
     for e in g["ejercicios_texto"].values():
         for f in re.findall(r"\[\[fig:([A-Za-z0-9-]+)\]\]", e):

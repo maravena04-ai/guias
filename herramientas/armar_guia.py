@@ -31,7 +31,7 @@ SALIDA = os.path.join(RAIZ, "salida")
 
 # =============================================================================== datos
 def catalogo():
-    return L.cargar(os.path.join(RAIZ, "curriculo", "numeros.json"))
+    return L.catalogo_completo(RAIZ)
 
 
 def contenido(cod):

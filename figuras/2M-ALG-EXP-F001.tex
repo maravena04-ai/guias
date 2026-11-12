@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[xscale=0.55,yscale=1.6]
+\draw[->] (0,0)--(10.6,0) node[right]{\small $t$}; \draw[->] (0,0)--(0,2.4) node[above]{\small $f(t)$};
+\foreach \t in {2,4,6,8,10} \draw (\t,0.03)--(\t,-0.03) node[below,font=\scriptsize]{$\t$};
+\foreach \y/\l in {0.5/500,1/1{.}000,1.5/1{.}500,2/2{.}000} \draw (0.08,\y)--(-0.08,\y) node[left,font=\scriptsize]{$\l$};
+\draw[mpazul,thick,domain=0:10,samples=50] plot (\x,{0.5*1.15^\x}) node[right,font=\small]{$500\cdot1{,}15^t$};
+\draw[mprojo,thick,domain=0:10,samples=50] plot (\x,{2*0.85^\x}) node[right,font=\small]{$2{.}000\cdot0{,}85^t$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,399 @@
+{
+ "contenido": "2M-ALG-EXP",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Cambio porcentual constante",
+  "oa": {
+   "numero": "6",
+   "texto": "Explicar el cambio porcentual constante en intervalos de tiempo:\\begin{itemize}\\item por medio de situaciones de la vida real y de otras asignaturas;\\item identificándolo con el interés compuesto;\\item representándolo de forma concreta, pictórica y simbólica, de manera manual y/o con software educativo;\\item expresándolo en forma recursiva $f(t+1)-f(t)=a\\cdot f(t)$;\\item resolviendo problemas de la vida diaria y de otras asignaturas.\\end{itemize}"
+  },
+  "objetivo": "Explicar el cambio porcentual constante como una multiplicación repetida por el mismo factor, y usarlo para modelar crecimiento y decrecimiento.",
+  "indicadores": [
+   "Expresan aumentos y disminuciones porcentuales como un factor de cambio.",
+   "Calculan el valor de una cantidad después de varios cambios porcentuales iguales.",
+   "Expresan el cambio porcentual constante en forma recursiva y con una fórmula.",
+   "Identifican el interés compuesto como un cambio porcentual constante y lo comparan con el interés simple.",
+   "Distinguen crecimiento y decrecimiento exponencial de un cambio lineal en tablas y fórmulas.",
+   "Resuelven problemas de la vida diaria y de otras asignaturas."
+  ],
+  "definicion": "Una cantidad tiene un \\textbf{cambio porcentual constante} si en cada intervalo de tiempo cambia el mismo porcentaje $r$. Entonces se multiplica siempre por el mismo factor $1+\\dfrac{r}{100}$:\\[f(t)=C\\cdot\\left(1+\\dfrac{r}{100}\\right)^t\\]",
+  "ejemplo": "$\\$100{.}000$ que crecen un $10\\%$ anual: $f(t)=100{.}000\\cdot1{,}1^t$, y a los $2$ años hay $\\$121{.}000$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-ALG-EXP-01",
+   "titulo": "Factor de cambio",
+   "explicacion": "Aumentar o disminuir una cantidad en un porcentaje es lo mismo que \\textbf{multiplicarla por un número}, llamado factor de cambio. Si el factor es mayor que $1$ hay un aumento; si está entre $0$ y $1$ hay una disminución.",
+   "definicion": "\\text{aumento de }r\\%:\\ 1+\\dfrac{r}{100}\\qquad\\text{disminución de }r\\%:\\ 1-\\dfrac{r}{100}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Un aumento del $20\\%$ seguido de una disminución del $20\\%$ \\textbf{no} deja la cantidad igual: $1{,}2\\cdot0{,}8=0{,}96$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Aumentar un $15\\%$:",
+     "resolucion": "multiplicar por $\\ro{1{,}15}$. $\\$24{.}000\\cdot1{,}15=\\$27{.}600$."
+    },
+    {
+     "enunciado": "Disminuir un $20\\%$:",
+     "resolucion": "multiplicar por $\\ro{0{,}8}$. $\\$8{.}500\\cdot0{,}8=\\$6{.}800$."
+    },
+    {
+     "enunciado": "Factor $0{,}93$:",
+     "resolucion": "\\ro{disminución de un $7\\%$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe el factor por el que se multiplica la cantidad, o el cambio porcentual que representa el factor.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Aumento de un $15\\%$",
+      "solucion": "$1{,}15$"
+     },
+     {
+      "enunciado": "Disminución de un $20\\%$",
+      "solucion": "$0{,}8$"
+     },
+     {
+      "enunciado": "Aumento de un $7\\%$",
+      "solucion": "$1{,}07$"
+     },
+     {
+      "enunciado": "Disminución de un $35\\%$",
+      "solucion": "$0{,}65$"
+     },
+     {
+      "enunciado": "Aumento de un $2{,}5\\%$",
+      "solucion": "$1{,}025$"
+     },
+     {
+      "enunciado": "Disminución de un $0{,}8\\%$",
+      "solucion": "$0{,}992$"
+     },
+     {
+      "enunciado": "Factor $1{,}12$",
+      "solucion": "Aumento de un $12\\%$"
+     },
+     {
+      "enunciado": "Factor $0{,}75$",
+      "solucion": "Disminución de un $25\\%$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-EXP-02",
+   "titulo": "Cambio porcentual repetido",
+   "explicacion": "Cuando una cantidad cambia el \\textbf{mismo porcentaje en cada periodo} (cada año, cada mes, cada hora), se multiplica por el mismo factor una y otra vez. Así aparece una potencia: el exponente es el número de periodos.",
+   "definicion": "f(t)=C\\cdot\\left(1+\\dfrac{r}{100}\\right)^t",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$C$ es la cantidad inicial ($t=0$) y $r$ es el porcentaje de cambio, negativo si es disminución."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$C=1{.}000$ crece un $10\\%$ anual.",
+     "resolucion": "$f(1)=1{.}100$, $f(2)=1{.}210$, $f(3)=\\ro{1{.}331}$; en general $f(t)=1{.}000\\cdot1{,}1^t$."
+    },
+    {
+     "enunciado": "$C=800$ disminuye un $25\\%$ por periodo.",
+     "resolucion": "$f(t)=800\\cdot0{,}75^t$; $f(2)=\\ro{450}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el valor final multiplicando la cantidad inicial por el factor de cambio tantas veces como periodos haya.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una cantidad de $1{.}000$ aumenta un $10\\%$ cada año. ¿Cuánto vale al cabo de $2$ años?",
+      "solucion": "$1{.}000\\cdot1{,}1^{2}=1{.}210$"
+     },
+     {
+      "enunciado": "Una cantidad de $5{.}000$ aumenta un $20\\%$ cada año. ¿Cuánto vale al cabo de $2$ años?",
+      "solucion": "$5{.}000\\cdot1{,}2^{2}=7{.}200$"
+     },
+     {
+      "enunciado": "Una cantidad de $2{.}000$ aumenta un $50\\%$ cada año. ¿Cuánto vale al cabo de $3$ años?",
+      "solucion": "$2{.}000\\cdot1{,}5^{3}=6{.}750$"
+     },
+     {
+      "enunciado": "Una cantidad de $10{.}000$ disminuye un $10\\%$ cada año. ¿Cuánto vale al cabo de $2$ años?",
+      "solucion": "$10{.}000\\cdot0{,}9^{2}=8{.}100$"
+     },
+     {
+      "enunciado": "Una cantidad de $40{.}000$ aumenta un $5\\%$ cada año. ¿Cuánto vale al cabo de $3$ años?",
+      "solucion": "$40{.}000\\cdot1{,}05^{3}=46{.}305$"
+     },
+     {
+      "enunciado": "Una cantidad de $800$ disminuye un $25\\%$ cada año. ¿Cuánto vale al cabo de $3$ años?",
+      "solucion": "$800\\cdot0{,}75^{3}\\approx337{,}5$"
+     },
+     {
+      "enunciado": "Una cantidad de $150{.}000$ aumenta un $3\\%$ cada año. ¿Cuánto vale al cabo de $4$ años?",
+      "solucion": "$150{.}000\\cdot1{,}03^{4}\\approx168{.}826{,}32$"
+     },
+     {
+      "enunciado": "Una cantidad de $64{.}000$ disminuye un $50\\%$ cada año. ¿Cuánto vale al cabo de $4$ años?",
+      "solucion": "$64{.}000\\cdot0{,}5^{4}=4{.}000$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-EXP-03",
+   "titulo": "Forma recursiva",
+   "explicacion": "El cambio porcentual constante también se describe paso a paso: lo que cambia de un periodo al siguiente es siempre la misma fracción $a$ de la cantidad que había.",
+   "definicion": "f(t+1)-f(t)=a\\cdot f(t)\\quad\\Longleftrightarrow\\quad f(t+1)=(1+a)\\cdot f(t)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(t+1)-f(t)=0{,}05\\cdot f(t)$, $f(0)=200$.",
+     "resolucion": "Factor $1{,}05$: $f(1)=210$, $f(2)=\\ro{220{,}5}$."
+    },
+    {
+     "enunciado": "Valores $2{.}000$, $1{.}600$, $1{.}280$.",
+     "resolucion": "Cada valor es $0{,}8$ del anterior: $f(t+1)-f(t)=\\ro{-0{,}2}\\cdot f(t)$, disminuye un $20\\%$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa la forma recursiva $f(t+1)-f(t)=a\\cdot f(t)$, que equivale a $f(t+1)=(1+a)\\cdot f(t)$, para responder.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(t+1)=1{,}05\\cdot f(t)$ y $f(0)=200$. Calcula $f(1)$, $f(2)$ y $f(3)$.",
+      "solucion": "$f(1)=210$, $f(2)=220{,}5$, $f(3)=231{,}53$"
+     },
+     {
+      "enunciado": "$f(t+1)=0{,}9\\cdot f(t)$ y $f(0)=1{.}000$. Calcula $f(1)$, $f(2)$ y $f(3)$.",
+      "solucion": "$f(1)=900$, $f(2)=810$, $f(3)=729$"
+     },
+     {
+      "enunciado": "$f(t+1)=2\\cdot f(t)$ y $f(0)=50$. Calcula $f(1)$, $f(2)$ y $f(3)$.",
+      "solucion": "$f(1)=100$, $f(2)=200$, $f(3)=400$"
+     },
+     {
+      "enunciado": "$f(t+1)=1{,}5\\cdot f(t)$ y $f(0)=800$. Calcula $f(1)$, $f(2)$ y $f(3)$.",
+      "solucion": "$f(1)=1{.}200$, $f(2)=1{.}800$, $f(3)=2{.}700$"
+     },
+     {
+      "enunciado": "$f(t+1)-f(t)=0{,}08\\cdot f(t)$. ¿Cuál es el factor de cambio y qué porcentaje cambia en cada periodo?",
+      "solucion": "Factor $1{,}08$: aumenta un $8\\%$ por periodo."
+     },
+     {
+      "enunciado": "$f(t+1)-f(t)=-0{,}15\\cdot f(t)$. ¿Cuál es el factor de cambio y qué porcentaje cambia en cada periodo?",
+      "solucion": "Factor $0{,}85$: disminuye un $15\\%$ por periodo."
+     },
+     {
+      "enunciado": "$f(t+1)-f(t)=0{,}3\\cdot f(t)$. ¿Cuál es el factor de cambio y qué porcentaje cambia en cada periodo?",
+      "solucion": "Factor $1{,}3$: aumenta un $30\\%$ por periodo."
+     },
+     {
+      "enunciado": "$f(t+1)-f(t)=-0{,}02\\cdot f(t)$. ¿Cuál es el factor de cambio y qué porcentaje cambia en cada periodo?",
+      "solucion": "Factor $0{,}98$: disminuye un $2\\%$ por periodo."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-EXP-04",
+   "titulo": "Interés compuesto",
+   "explicacion": "En el \\textbf{interés compuesto}, los intereses de cada periodo se suman al capital y también ganan intereses en el periodo siguiente. Es un cambio porcentual constante: el capital se multiplica por $1+\\dfrac{i}{100}$ en cada periodo.",
+   "definicion": "M=C\\cdot\\left(1+\\dfrac{i}{100}\\right)^t",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "En el interés simple se suma siempre lo mismo (cambio lineal); en el compuesto se multiplica siempre por lo mismo (cambio exponencial)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\$100{.}000$ al $10\\%$ anual por $2$ años.",
+     "resolucion": "$M=100{.}000\\cdot1{,}1^2=\\ro{\\$121{.}000}$."
+    },
+    {
+     "enunciado": "Con interés simple serían",
+     "resolucion": "$100{.}000+2\\cdot10{.}000=\\$120{.}000$: el compuesto gana $\\ro{\\$1{.}000}$ más."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el monto final con interés compuesto, o el dato que se pide, y redondea a pesos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Capital $\\$100{.}000$ a un $10\\%$ anual de interés compuesto durante $2$ años.",
+      "solucion": "$\\$121{.}000$"
+     },
+     {
+      "enunciado": "Capital $\\$500{.}000$ a un $5\\%$ anual de interés compuesto durante $2$ años.",
+      "solucion": "$\\$551{.}250$"
+     },
+     {
+      "enunciado": "Capital $\\$200{.}000$ a un $20\\%$ anual de interés compuesto durante $3$ años.",
+      "solucion": "$\\$345{.}600$"
+     },
+     {
+      "enunciado": "Capital $\\$1{.}000{.}000$ a un $3\\%$ anual de interés compuesto durante $2$ años.",
+      "solucion": "$\\$1{.}060{.}900$"
+     },
+     {
+      "enunciado": "Capital $\\$350{.}000$ a un $4\\%$ anual de interés compuesto durante $3$ años.",
+      "solucion": "$\\$393{.}702$ (aprox.)"
+     },
+     {
+      "enunciado": "Capital $\\$800{.}000$ a un $6\\%$ anual de interés compuesto durante $4$ años.",
+      "solucion": "$\\$1{.}009{.}982$ (aprox.)"
+     },
+     {
+      "enunciado": "Capital $\\$1{.}500{.}000$ a un $2\\%$ anual de interés compuesto durante $5$ años.",
+      "solucion": "$\\$1{.}656{.}121$ (aprox.)"
+     },
+     {
+      "enunciado": "Capital $\\$250{.}000$ a un $8\\%$ anual de interés compuesto durante $3$ años.",
+      "solucion": "$\\$314{.}928$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-EXP-05",
+   "titulo": "Crecimiento y decrecimiento exponencial",
+   "explicacion": "La función $f(t)=C\\cdot b^t$, con $b>0$ y $b\\neq1$, modela el cambio porcentual constante. Si $b>1$ es un \\textbf{crecimiento exponencial}; si $0<b<1$ es un \\textbf{decrecimiento exponencial}. A la larga, un crecimiento exponencial supera a cualquier crecimiento lineal.",
+   "definicion": "f(t)=C\\cdot b^t\\qquad b>1:\\ \\text{crece}\\qquad 0<b<1:\\ \\text{decrece}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "En una tabla, el cambio lineal \\textbf{suma} siempre lo mismo y el cambio porcentual constante \\textbf{multiplica} siempre por lo mismo."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(t)=500\\cdot1{,}03^t$",
+     "resolucion": "\\ro{crece} un $3\\%$ por periodo."
+    },
+    {
+     "enunciado": "$f(t)=2{.}000\\cdot0{,}85^t$",
+     "resolucion": "\\ro{decrece} un $15\\%$ por periodo."
+    }
+   ],
+   "ilustracion": "[[fig:2M-ALG-EXP-F001]]",
+   "ejercicios": {
+    "instruccion": "Indica si hay crecimiento o decrecimiento y en qué porcentaje por periodo, o resuelve lo que se pide.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(t)=500\\cdot1{,}03^t$",
+      "solucion": "Crecimiento: aumenta un $3\\%$ por periodo; valor inicial $500$."
+     },
+     {
+      "enunciado": "$f(t)=2{.}000\\cdot0{,}85^t$",
+      "solucion": "Decrecimiento: disminuye un $15\\%$ por periodo; valor inicial $2{.}000$."
+     },
+     {
+      "enunciado": "$f(t)=80\\cdot1{,}5^t$",
+      "solucion": "Crecimiento: aumenta un $50\\%$ por periodo; valor inicial $80$."
+     },
+     {
+      "enunciado": "$f(t)=10\\cdot0{,}99^t$",
+      "solucion": "Decrecimiento: disminuye un $1\\%$ por periodo; valor inicial $10$."
+     },
+     {
+      "enunciado": "¿La tabla $100\\ ;\\ 120\\ ;\\ 140\\ ;\\ 160$ (para $t=0,1,2,3$) corresponde a un cambio porcentual constante?",
+      "solucion": "No: suma $20$ cada vez: cambio lineal."
+     },
+     {
+      "enunciado": "¿La tabla $100\\ ;\\ 120\\ ;\\ 144\\ ;\\ 172{,}8$ (para $t=0,1,2,3$) corresponde a un cambio porcentual constante?",
+      "solucion": "Sí: multiplica por $1{,}2$ cada vez: cambio porcentual constante del $20\\%$."
+     },
+     {
+      "enunciado": "¿La tabla $800\\ ;\\ 400\\ ;\\ 200\\ ;\\ 100$ (para $t=0,1,2,3$) corresponde a un cambio porcentual constante?",
+      "solucion": "Sí: multiplica por $0{,}5$: disminuye un $50\\%$ cada vez."
+     },
+     {
+      "enunciado": "¿La tabla $50\\ ;\\ 45\\ ;\\ 40\\ ;\\ 35$ (para $t=0,1,2,3$) corresponde a un cambio porcentual constante?",
+      "solucion": "No: resta $5$ cada vez: cambio lineal."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-EXP-06",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una ciudad de $50{.}000$ habitantes crece un $4\\%$ anual. ¿Cuántos habitantes tendrá en $3$ años?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la población después de $3$ años.",
+      "Datos: $C=50{.}000$, crece un $4\\%$ anual (factor $1{,}04$), $t=3$.",
+      "$f(3)=50{.}000\\cdot1{,}04^3=56{.}243{,}2$.",
+      "La población aumentó, como se esperaba. Tendrá unos \\ro{$56{.}243$ habitantes}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve el problema usando el cambio porcentual constante y responde con una oración completa.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Una ciudad tiene $80{.}000$ habitantes y su población crece un $2\\%$ anual. ¿Cuántos habitantes tendrá en $2$ años?",
+      "solucion": "$80{.}000\\cdot1{,}02^2=83{.}232$ habitantes."
+     },
+     {
+      "enunciado": "Una colonia de bacterias se duplica cada hora. Si parte con $300$ bacterias, ¿cuántas hay a las $5$ horas?",
+      "solucion": "$300\\cdot2^5=9{.}600$ bacterias."
+     },
+     {
+      "enunciado": "Un celular de $\\$400{.}000$ pierde un $25\\%$ de su valor cada año. ¿Cuánto vale después de $2$ años?",
+      "solucion": "$400{.}000\\cdot0{,}75^2=\\$225{.}000$."
+     },
+     {
+      "enunciado": "Si los precios suben un $5\\%$ anual, ¿cuánto costará en $2$ años un producto que hoy vale $\\$20{.}000$?",
+      "solucion": "$20{.}000\\cdot1{,}05^2=\\$22{.}050$."
+     },
+     {
+      "enunciado": "Una piscina pierde por evaporación un $3\\%$ de su agua cada día. Si tiene $50{.}000$ L, ¿cuánta agua queda después de $4$ días?",
+      "solucion": "$50{.}000\\cdot0{,}97^4\\approx44{.}264{,}64$ L."
+     },
+     {
+      "enunciado": "Un video tiene $1{.}000$ visitas y las visitas aumentan un $40\\%$ cada día. Escribe la forma recursiva y calcula las visitas del día $3$.",
+      "solucion": "$V(t+1)-V(t)=0{,}4\\cdot V(t)$; $V(3)=1{.}000\\cdot1{,}4^3=2{.}744$ visitas."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

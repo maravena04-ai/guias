@@ -320,3 +320,13 @@ def items_completo(it, nombres, docente=True):
 
 def cargar(ruta):
     return json.load(open(ruta, encoding="utf-8"))
+
+
+EJES_CATALOGO = ("numeros", "algebra")
+
+
+def catalogo_completo(raiz):
+    """Une los catálogos por eje (curriculo/numeros.json, curriculo/algebra.json, ...) en uno solo."""
+    cats = [cargar(os.path.join(raiz, "curriculo", e + ".json")) for e in EJES_CATALOGO
+            if os.path.exists(os.path.join(raiz, "curriculo", e + ".json"))]
+    return {"ejes": [c["eje"] for c in cats], "contenidos": [x for c in cats for x in c["contenidos"]]}

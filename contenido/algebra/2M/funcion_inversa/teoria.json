@@ -1,0 +1,463 @@
+{
+ "contenido": "2M-ALG-INV",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Función inversa",
+  "oa": {
+   "numero": "5",
+   "texto": "Mostrar que comprenden la inversa de una función:\\begin{itemize}\\item utilizando la metáfora de una máquina;\\item representándola por medio de tablas y gráficos, de manera manual y/o con software educativo;\\item utilizando la reflexión de la función representada en el gráfico en un plano cartesiano;\\item calculando las inversas en casos de funciones lineales y cuadráticas.\\end{itemize}"
+  },
+  "objetivo": "Comprender la función inversa como la que deshace lo que hace una función, y calcularla en funciones lineales, afines y cuadráticas.",
+  "indicadores": [
+   "Describen la inversa de una función como una máquina que deshace las operaciones en orden inverso.",
+   "Obtienen la inversa de una función dada por tablas o pares ordenados.",
+   "Representan la gráfica de la inversa como reflexión respecto de la recta $y=x$.",
+   "Calculan la inversa de funciones lineales y afines.",
+   "Comprueban si una función es la inversa de otra.",
+   "Calculan la inversa de funciones cuadráticas con dominio restringido.",
+   "Resuelven problemas usando la función inversa."
+  ],
+  "definicion": "La \\textbf{función inversa} de $f$, que se escribe $f^{-1}$, es la función que deshace lo que hace $f$: si $f$ transforma $a$ en $b$, entonces $f^{-1}$ transforma $b$ en $a$.\\[f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a\\]",
+  "ejemplo": "$f(x)=2x+1$ transforma $3$ en $7$, y $f^{-1}(x)=\\dfrac{x-1}{2}$ transforma $7$ en $3$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-ALG-INV-01",
+   "titulo": "La función como máquina",
+   "explicacion": "Una función es como una máquina: a cada número que entra le asigna un único número que sale. La \\textbf{función inversa} es la máquina que hace el camino de vuelta: recibe la salida y devuelve la entrada. Para construirla se deshacen las operaciones en \\textbf{orden inverso}, usando la operación contraria.",
+   "definicion": "x\\ \\overset{f}{\\rightarrow}\\ y\\qquad y\\ \\overset{f^{-1}}{\\rightarrow}\\ x",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$f^{-1}$ se lee «$f$ inversa». El $-1$ \\textbf{no} es un exponente: $f^{-1}(x)\\neq\\dfrac{1}{f(x)}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f$: multiplica por $2$ y suma $3$. Entra $5$: $5\\cdot2+3=13$.",
+     "resolucion": "$f^{-1}$: resta $3$ y divide por $2$. Entra $13$: $(13-3):2=\\ro{5}$."
+    },
+    {
+     "enunciado": "$f$: suma $4$ y divide por $3$.",
+     "resolucion": "$f^{-1}$: \\ro{multiplica por $3$ y resta $4$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Deshaz los pasos de la máquina en orden inverso para encontrar el número que entró.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una máquina multiplica por $3$ al número que entra. Si salió $21$, ¿qué número entró?",
+      "solucion": "$7$"
+     },
+     {
+      "enunciado": "Una máquina suma $8$ al número que entra. Si salió $15$, ¿qué número entró?",
+      "solucion": "$7$"
+     },
+     {
+      "enunciado": "Una máquina resta $5$ al número que entra. Si salió $12$, ¿qué número entró?",
+      "solucion": "$17$"
+     },
+     {
+      "enunciado": "Una máquina divide por $4$ al número que entra. Si salió $6$, ¿qué número entró?",
+      "solucion": "$24$"
+     },
+     {
+      "enunciado": "Una máquina multiplica por $-2$ al número que entra. Si salió $14$, ¿qué número entró?",
+      "solucion": "$-7$"
+     },
+     {
+      "enunciado": "Una máquina multiplica por $2$ y luego suma $5$. Si salió $17$, ¿qué número entró?",
+      "solucion": "$6$ (se deshace: resta $5$ y divide por $2$)"
+     },
+     {
+      "enunciado": "Una máquina multiplica por $3$ y luego resta $4$. Si salió $20$, ¿qué número entró?",
+      "solucion": "$8$ (se deshace: suma $4$ y divide por $3$)"
+     },
+     {
+      "enunciado": "Una máquina multiplica por $5$ y luego suma $1$. Si salió $-24$, ¿qué número entró?",
+      "solucion": "$-5$ (se deshace: resta $1$ y divide por $5$)"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-02",
+   "titulo": "Tablas y pares ordenados",
+   "explicacion": "Si $f$ transforma $a$ en $b$, la inversa transforma $b$ en $a$. Para obtener la inversa de una función dada por una tabla o por pares ordenados, se \\textbf{intercambian} las coordenadas de cada par. El dominio de $f$ pasa a ser el recorrido de $f^{-1}$, y el recorrido de $f$ pasa a ser el dominio de $f^{-1}$.",
+   "definicion": "f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Una función tiene inversa solo si \\textbf{no repite salidas}: si dos entradas distintas dan la misma salida, la inversa no sabría cuál devolver."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$f=\\{(1,3),(2,5),(3,7)\\}$",
+     "resolucion": "$f^{-1}=\\ro{\\{(3,1),(5,2),(7,3)\\}}$"
+    },
+    {
+     "enunciado": "Si $f(4)=-1$, entonces",
+     "resolucion": "$f^{-1}(-1)=\\ro{4}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa que $f(a)=b$ equivale a $f^{-1}(b)=a$ para responder.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $f(2)=7$, ¿cuánto es $f^{-1}(7)$?",
+      "solucion": "$f^{-1}(7)=2$"
+     },
+     {
+      "enunciado": "Si $f(5)=-1$, ¿cuánto es $f^{-1}(-1)$?",
+      "solucion": "$f^{-1}(-1)=5$"
+     },
+     {
+      "enunciado": "Si $f(-3)=4$, ¿cuánto es $f^{-1}(4)$?",
+      "solucion": "$f^{-1}(4)=-3$"
+     },
+     {
+      "enunciado": "Si $f(0)=6$, ¿cuánto es $f^{-1}(6)$?",
+      "solucion": "$f^{-1}(6)=0$"
+     },
+     {
+      "enunciado": "$f=\\{(1,4), (2,7), (3,10), (4,13)\\}$. Escribe $f^{-1}$ como conjunto de pares e indica su dominio y su recorrido.",
+      "solucion": "$f^{-1}=\\{(4,1), (7,2), (10,3), (13,4)\\}$; $\\mathrm{Dom}\\,f^{-1}=\\{4, 7, 10, 13\\}$, $\\mathrm{Rec}\\,f^{-1}=\\{1, 2, 3, 4\\}$"
+     },
+     {
+      "enunciado": "$f=\\{(-2,0), (0,1), (2,2), (4,3)\\}$. Escribe $f^{-1}$ como conjunto de pares e indica su dominio y su recorrido.",
+      "solucion": "$f^{-1}=\\{(0,-2), (1,0), (2,2), (3,4)\\}$; $\\mathrm{Dom}\\,f^{-1}=\\{0, 1, 2, 3\\}$, $\\mathrm{Rec}\\,f^{-1}=\\{-2, 0, 2, 4\\}$"
+     },
+     {
+      "enunciado": "$f=\\{(0,-5), (1,-3), (2,-1), (3,1)\\}$. Escribe $f^{-1}$ como conjunto de pares e indica su dominio y su recorrido.",
+      "solucion": "$f^{-1}=\\{(-5,0), (-3,1), (-1,2), (1,3)\\}$; $\\mathrm{Dom}\\,f^{-1}=\\{-5, -3, -1, 1\\}$, $\\mathrm{Rec}\\,f^{-1}=\\{0, 1, 2, 3\\}$"
+     },
+     {
+      "enunciado": "$f=\\{(1,1), (2,4), (3,9), (4,16)\\}$. Escribe $f^{-1}$ como conjunto de pares e indica su dominio y su recorrido.",
+      "solucion": "$f^{-1}=\\{(1,1), (4,2), (9,3), (16,4)\\}$; $\\mathrm{Dom}\\,f^{-1}=\\{1, 4, 9, 16\\}$, $\\mathrm{Rec}\\,f^{-1}=\\{1, 2, 3, 4\\}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-03",
+   "titulo": "Gráfico de la inversa",
+   "explicacion": "Como la inversa intercambia $x$ con $y$, el punto $(a,b)$ de la gráfica de $f$ se convierte en el punto $(b,a)$ de la gráfica de $f^{-1}$. Por eso la gráfica de $f^{-1}$ es la \\textbf{reflexión} de la gráfica de $f$ respecto de la recta $y=x$.",
+   "definicion": "(a,b)\\in f\\quad\\Longleftrightarrow\\quad(b,a)\\in f^{-1}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Las gráficas de $f$ y $f^{-1}$, si se cortan, lo hacen sobre la recta $y=x$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2x+1$ pasa por $(0,1)$ y $(1,3)$.",
+     "resolucion": "$f^{-1}$ pasa por $\\ro{(1,0)}$ y $\\ro{(3,1)}$."
+    },
+    {
+     "enunciado": "Si la recta de $f$ tiene pendiente $3$,",
+     "resolucion": "la recta de $f^{-1}$ tiene pendiente $\\ro{\\dfrac{1}{3}}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-ALG-INV-F001]]",
+   "ejercicios": {
+    "instruccion": "Usa que la gráfica de $f^{-1}$ es la reflexión de la gráfica de $f$ respecto de la recta $y=x$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El punto $(2,5)$ pertenece a la gráfica de $f$. ¿Qué punto pertenece a la gráfica de $f^{-1}$?",
+      "solucion": "$(5,2)$"
+     },
+     {
+      "enunciado": "El punto $(-1,3)$ pertenece a la gráfica de $f$. ¿Qué punto pertenece a la gráfica de $f^{-1}$?",
+      "solucion": "$(3,-1)$"
+     },
+     {
+      "enunciado": "El punto $(0,-4)$ pertenece a la gráfica de $f$. ¿Qué punto pertenece a la gráfica de $f^{-1}$?",
+      "solucion": "$(-4,0)$"
+     },
+     {
+      "enunciado": "El punto $(6,0)$ pertenece a la gráfica de $f$. ¿Qué punto pertenece a la gráfica de $f^{-1}$?",
+      "solucion": "$(0,6)$"
+     },
+     {
+      "enunciado": "La gráfica de $f$ es la recta que pasa por $(0,1)$ y $(2,5)$. Escribe dos puntos de la gráfica de $f^{-1}$ y calcula la pendiente de cada recta.",
+      "solucion": "$(1,0)$ y $(5,2)$; pendiente de $f$: $2$; de $f^{-1}$: $\\dfrac{1}{2}$"
+     },
+     {
+      "enunciado": "La gráfica de $f$ es la recta que pasa por $(1,-1)$ y $(3,5)$. Escribe dos puntos de la gráfica de $f^{-1}$ y calcula la pendiente de cada recta.",
+      "solucion": "$(-1,1)$ y $(5,3)$; pendiente de $f$: $3$; de $f^{-1}$: $\\dfrac{1}{3}$"
+     },
+     {
+      "enunciado": "La gráfica de $f$ es la recta que pasa por $(0,6)$ y $(3,0)$. Escribe dos puntos de la gráfica de $f^{-1}$ y calcula la pendiente de cada recta.",
+      "solucion": "$(6,0)$ y $(0,3)$; pendiente de $f$: $-2$; de $f^{-1}$: $-\\dfrac{1}{2}$"
+     },
+     {
+      "enunciado": "La gráfica de $f$ es la recta que pasa por $(-2,0)$ y $(2,2)$. Escribe dos puntos de la gráfica de $f^{-1}$ y calcula la pendiente de cada recta.",
+      "solucion": "$(0,-2)$ y $(2,2)$; pendiente de $f$: $\\dfrac{1}{2}$; de $f^{-1}$: $2$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-04",
+   "titulo": "Inversa de la función lineal y afín",
+   "explicacion": "Para calcular la inversa de una función afín: \\textbf{1)} se escribe $y=f(x)$; \\textbf{2)} se despeja $x$; \\textbf{3)} se intercambian las letras $x$ e $y$.",
+   "definicion": "f(x)=ax+b\\ (a\\neq0)\\quad\\Longrightarrow\\quad f^{-1}(x)=\\dfrac{x-b}{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "La función constante $f(x)=b$ ($a=0$) no tiene inversa: todas las entradas dan la misma salida."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3x-6$",
+     "resolucion": "$y=3x-6\\Rightarrow x=\\dfrac{y+6}{3}\\Rightarrow f^{-1}(x)=\\ro{\\dfrac{x+6}{3}}$."
+    },
+    {
+     "enunciado": "$f(x)=-2x+8$",
+     "resolucion": "$y=-2x+8\\Rightarrow x=\\dfrac{8-y}{2}\\Rightarrow f^{-1}(x)=\\ro{\\dfrac{8-x}{2}}$."
+    },
+    {
+     "enunciado": "$f(x)=5x$",
+     "resolucion": "$f^{-1}(x)=\\ro{\\dfrac{x}{5}}$: la inversa de una función lineal también es lineal."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina la función inversa: escribe $y=f(x)$, despeja $x$ e intercambia las variables.",
+    "columnas": 3,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=2x$",
+      "solucion": "$f^{-1}(x)=\\dfrac{x}{2}$"
+     },
+     {
+      "enunciado": "$f(x)=5x$",
+      "solucion": "$f^{-1}(x)=\\dfrac{x}{5}$"
+     },
+     {
+      "enunciado": "$f(x)=-3x$",
+      "solucion": "$f^{-1}(x)=-\\dfrac{x}{3}$"
+     },
+     {
+      "enunciado": "$f(x)=x+7$",
+      "solucion": "$f^{-1}(x)=x-7$"
+     },
+     {
+      "enunciado": "$f(x)=x-4$",
+      "solucion": "$f^{-1}(x)=x+4$"
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{2}x$",
+      "solucion": "$f^{-1}(x)=2x$"
+     },
+     {
+      "enunciado": "$f(x)=2x+6$",
+      "solucion": "$f^{-1}(x)=\\dfrac{x-6}{2}$"
+     },
+     {
+      "enunciado": "$f(x)=3x-5$",
+      "solucion": "$f^{-1}(x)=\\dfrac{x+5}{3}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-05",
+   "titulo": "Comprobar una inversa",
+   "explicacion": "Para comprobar que $g$ es la inversa de $f$, se aplica $f$ y luego $g$ (o al revés): si siempre se vuelve al número de partida, $g$ es la inversa de $f$.",
+   "definicion": "g(f(x))=x\\quad\\text{y}\\quad f(g(x))=x",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=4x-1$, $g(x)=\\dfrac{x+1}{4}$.",
+     "resolucion": "$f(2)=7$ y $g(7)=\\dfrac{8}{4}=2$ \\checkmark. En general $g(f(x))=\\dfrac{4x-1+1}{4}=x$: \\ro{sí es la inversa}."
+    },
+    {
+     "enunciado": "$f(x)=2x+6$, $g(x)=\\dfrac{x}{2}-6$.",
+     "resolucion": "$f(0)=6$ y $g(6)=3-6=-3\\neq0$: \\ro{no es la inversa}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Comprueba si $g$ es la inversa de $f$: calcula $f$ de un número y aplica $g$ al resultado; si siempre vuelves al número inicial, $g$ es la inversa.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Es $g(x)=x-4$ la inversa de $f(x)=x+4$?",
+      "solucion": "Sí: $f(1)=5$ y $g(5)=1$; en general $g(f(x))=x$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=\\dfrac{x}{3}$ la inversa de $f(x)=3x$?",
+      "solucion": "Sí: $f(1)=3$ y $g(3)=1$; en general $g(f(x))=x$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=\\dfrac{x}{2}-6$ la inversa de $f(x)=2x+6$?",
+      "solucion": "No: $f(1)=8$ pero $g(8)=-2\\neq1$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=\\dfrac{x+1}{5}$ la inversa de $f(x)=5x-1$?",
+      "solucion": "Sí: $f(1)=4$ y $g(4)=1$; en general $g(f(x))=x$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=x-2$ la inversa de $f(x)=-x+2$?",
+      "solucion": "No: $f(1)=1$ pero $g(1)=-1\\neq1$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=\\dfrac{x}{4}+2$ la inversa de $f(x)=4x-8$?",
+      "solucion": "Sí: $f(1)=-4$ y $g(-4)=1$; en general $g(f(x))=x$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=2x-2$ la inversa de $f(x)=\\dfrac{x}{2}+1$?",
+      "solucion": "Sí: $f(1)=\\dfrac{3}{2}$ y $g(\\dfrac{3}{2})=1$; en general $g(f(x))=x$."
+     },
+     {
+      "enunciado": "¿Es $g(x)=\\dfrac{6-x}{3}$ la inversa de $f(x)=6-3x$?",
+      "solucion": "Sí: $f(1)=3$ y $g(3)=1$; en general $g(f(x))=x$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-06",
+   "titulo": "Inversa de la función cuadrática",
+   "explicacion": "La función $f(x)=x^2$ repite salidas ($f(2)=f(-2)=4$), por lo que no tiene inversa en todos los reales. Si se \\textbf{restringe el dominio} a $x\\ge0$, cada salida viene de una sola entrada y la inversa es la raíz cuadrada.",
+   "definicion": "f(x)=x^2,\\ x\\ge0\\quad\\Longrightarrow\\quad f^{-1}(x)=\\sqrt{x},\\ x\\ge0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El dominio de $f^{-1}$ es el recorrido de $f$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^2+3$, $x\\ge0$.",
+     "resolucion": "$y=x^2+3\\Rightarrow x=\\sqrt{y-3}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x-3}}$, con $x\\ge3$."
+    },
+    {
+     "enunciado": "$f(x)=(x-1)^2$, $x\\ge1$.",
+     "resolucion": "$y=(x-1)^2\\Rightarrow x-1=\\sqrt{y}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x}+1}$, con $x\\ge0$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina la inversa de la función cuadrática con el dominio restringido que se indica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $f(x)=x^2$ con $x\\ge0$, calcula $f^{-1}(49)$.",
+      "solucion": "$f^{-1}(49)=\\sqrt{49}=7$"
+     },
+     {
+      "enunciado": "Si $f(x)=x^2$ con $x\\ge0$, calcula $f^{-1}(81)$.",
+      "solucion": "$f^{-1}(81)=\\sqrt{81}=9$"
+     },
+     {
+      "enunciado": "Si $f(x)=x^2$ con $x\\ge0$, calcula $f^{-1}(2)$.",
+      "solucion": "$f^{-1}(2)=\\sqrt{2}$"
+     },
+     {
+      "enunciado": "Si $f(x)=x^2$ con $x\\ge0$, calcula $f^{-1}(0)$.",
+      "solucion": "$f^{-1}(0)=\\sqrt{0}=0$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+3$, con $x\\ge0$. Determina $f^{-1}(x)$ y su dominio.",
+      "solucion": "$f^{-1}(x)=\\sqrt{x-3}$, con $x\\ge3$"
+     },
+     {
+      "enunciado": "$f(x)=x^2-5$, con $x\\ge0$. Determina $f^{-1}(x)$ y su dominio.",
+      "solucion": "$f^{-1}(x)=\\sqrt{x+5}$, con $x\\ge-5$"
+     },
+     {
+      "enunciado": "$f(x)=x^2+1$, con $x\\ge0$. Determina $f^{-1}(x)$ y su dominio.",
+      "solucion": "$f^{-1}(x)=\\sqrt{x-1}$, con $x\\ge1$"
+     },
+     {
+      "enunciado": "$f(x)=(x-2)^2$, con $x\\ge2$. Determina $f^{-1}(x)$ y su dominio.",
+      "solucion": "$f^{-1}(x)=\\sqrt{x}+2$, con $x\\ge0$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-07",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El costo de una carrera en aplicación es $C(k)=600k+900$ pesos por $k$ kilómetros. ¿Cuántos kilómetros se recorrieron si se pagó $\\$7{.}500$?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide la distancia $k$ cuando el costo es $\\$7{.}500$.",
+      "Datos: $C(k)=600k+900$ y $C=7{.}500$.",
+      "La inversa es $k(C)=\\dfrac{C-900}{600}$, así que $k(7{.}500)=\\dfrac{6{.}600}{600}=11$.",
+      "$600\\cdot11+900=7{.}500$ \\checkmark. Se recorrieron \\ro{$11$ km}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve el problema usando la función inversa y responde con una oración completa.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Para convertir grados Celsius a Fahrenheit se usa $F(C)=1{,}8C+32$. Escribe la función que convierte Fahrenheit a Celsius y úsala para convertir $77\\,^\\circ$F.",
+      "solucion": "$C(F)=\\dfrac{F-32}{1{,}8}$; $77\\,^\\circ$F equivalen a $25\\,^\\circ$C."
+     },
+     {
+      "enunciado": "Un taxi cobra $\\$350$ de bajada de bandera más $\\$180$ por cada $200$ m; es decir, $P(n)=180n+350$, con $n$ tramos de $200$ m. Si un viaje costó $\\$5{.}750$, ¿cuántos tramos recorrió?",
+      "solucion": "$n=\\dfrac{5{.}750-350}{180}=30$ tramos, es decir, $6$ km."
+     },
+     {
+      "enunciado": "El precio con IVA es $P(N)=1{,}19N$, donde $N$ es el precio neto. Escribe $N$ en función de $P$ y calcula el neto de un producto que cuesta $\\$23{.}800$.",
+      "solucion": "$N(P)=\\dfrac{P}{1{,}19}$; el neto es $\\$20{.}000$."
+     },
+     {
+      "enunciado": "Si un dólar cuesta $\\$950$, la función $P(d)=950d$ da los pesos que se pagan por $d$ dólares. Escribe la inversa y calcula cuántos dólares se compran con $\\$285{.}000$.",
+      "solucion": "$d(P)=\\dfrac{P}{950}$; se compran $300$ dólares."
+     },
+     {
+      "enunciado": "Un plan de celular cuesta $\\$8{.}990$ fijos más $\\$45$ por cada MB adicional. Escribe el costo $C(m)$, su inversa $m(C)$ y calcula cuántos MB adicionales se usaron si la boleta fue de $\\$12{.}590$.",
+      "solucion": "$C(m)=45m+8{.}990$; $m(C)=\\dfrac{C-8{.}990}{45}$; se usaron $80$ MB adicionales."
+     },
+     {
+      "enunciado": "Un estanque tiene $1{.}200$ L y se vacía a razón de $15$ L por minuto: $V(t)=1{.}200-15t$. Escribe $t$ en función de $V$ e indica a los cuántos minutos quedan $450$ L.",
+      "solucion": "$t(V)=\\dfrac{1{.}200-V}{15}$; quedan $450$ L a los $50$ minutos."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

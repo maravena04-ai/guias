@@ -95,14 +95,16 @@ def main():
     inf = Informe()
     listas = cargar(f"{RAIZ}/curriculo/listas.json")
     prog = cargar(f"{RAIZ}/curriculo/progresion.json")
-    cat = cargar(f"{RAIZ}/curriculo/numeros.json")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from latex import catalogo_completo
+    cat = catalogo_completo(RAIZ)
     lx = listas["latex"]
     permitidos = set(lx["color"] + lx["propios"] + lx["texto"] + lx["matematica"])
     entornos = set(lx["entornos"])
     codigos = collections.Counter()
 
     # ------------------------------------------------------------ catálogo y progresión (reglas 1, 3)
-    celdas = {(l["id"], c["nivel"]): c["fase"] for e in prog["ejes"] if e["id"] == cat["eje"] for l in e["lineas"] for c in l["celdas"]}
+    celdas = {(l["id"], c["nivel"]): c["fase"] for e in prog["ejes"] if e["id"] in cat["ejes"] for l in e["lineas"] for c in l["celdas"]}
     usadas = set()
     subtemas = {}
     for c in cat["contenidos"]:
