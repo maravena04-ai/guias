@@ -1,0 +1,149 @@
+% guiatp.sty · Diseño de la guía teórico-práctica (referencia del docente: guía de Función logarítmica).
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{guiatp}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[spanish,es-nodecimaldot]{babel}
+\RequirePackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage[left=1.35cm,right=1.35cm,top=1.42cm,bottom=1.35cm,headheight=20pt,headsep=4mm,footskip=8mm]{geometry}
+\RequirePackage[table]{xcolor}
+\RequirePackage{enumitem,multicol,fancyhdr,lastpage,needspace,microtype,array,tabularx}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,babel,decorations.pathreplacing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\multicolsep}{2pt}
+\raggedbottom
+
+\definecolor{Ink}{HTML}{21333C}
+\definecolor{Muted}{HTML}{61727A}
+\definecolor{Line}{HTML}{BCC8CC}
+\definecolor{Paper}{HTML}{F8FAF9}
+\definecolor{TealP}{HTML}{DCECEF}
+\definecolor{TealD}{HTML}{4F7883}
+\definecolor{PlumP}{HTML}{ECE5F0}
+\definecolor{PlumD}{HTML}{7A6785}
+\definecolor{SageP}{HTML}{E5EFE7}
+\definecolor{SageD}{HTML}{66816C}
+\definecolor{TerraP}{HTML}{F2E4DC}
+\definecolor{TerraD}{HTML}{936B58}
+\definecolor{RoseP}{HTML}{F4E2E4}
+\definecolor{RoseD}{HTML}{9B626B}
+\definecolor{GoldP}{HTML}{F6EDCF}
+\definecolor{GoldD}{HTML}{92752F}
+\definecolor{SolP}{HTML}{F0F5F1}
+\definecolor{SolD}{HTML}{607164}
+\definecolor{SandP}{HTML}{F3E9DD}
+\definecolor{SandD}{HTML}{8B735D}
+
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\tematp}{Tema}
+\lhead{\small\textcolor{Muted}{\tematp}}
+\rhead{\small\textcolor{Muted}{Guía teórico-práctica}}
+\cfoot{\small\textcolor{Muted}{\thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\lessonheader}[5]{%
+\colorlet{LessonLight}{#3}%
+\colorlet{LessonDark}{#4}%
+\thispagestyle{fancy}%
+\begin{tcolorbox}[enhanced,colback=#3,colframe=#4,boxrule=0pt,arc=0pt,
+  borderline north={3.2mm}{0pt}{#4},left=4mm,right=4mm,top=4.6mm,bottom=3.2mm,
+  before skip=0mm,after skip=2mm]
+\begin{tabularx}{\linewidth}{@{}m{17mm}X@{}}
+\begin{tikzpicture}[baseline=(n.base)]
+\node[circle,fill=white,draw=#4,line width=.9pt,minimum size=13mm,
+      text=#4,font=\bfseries\large] (n) {#1};
+\end{tikzpicture}
+&
+\begin{minipage}[h]{\linewidth}
+{\textcolor{#4}{\bfseries\scriptsize LECCIÓN #1}}\par\vspace{1mm}
+{\textcolor{Ink}{\bfseries\LARGE #2}}\par\vspace{.7mm}
+{\textcolor{Muted}{\small #5}}
+\end{minipage}
+\end{tabularx}
+\end{tcolorbox}
+\vspace{.5mm}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Nombre del estudiante: & \hrulefill\\[3.4mm]
+\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X @{}p{9mm}@{} >{\bfseries}l X@{}}
+Curso: & \hrulefill && Fecha: & \hrulefill
+\end{tabularx}}
+\vspace{2.2mm}
+}
+
+\newcommand{\objective}[1]{%
+\begin{tcolorbox}[enhanced,colback=GoldP!72,colframe=GoldD,boxrule=.5pt,arc=2mm,
+  left=4mm,right=4mm,top=1.7mm,bottom=1.7mm,borderline west={3mm}{0pt}{GoldD},
+  before skip=0mm,after skip=2mm]
+{\textcolor{GoldD}{\bfseries\scriptsize OBJETIVO DE APRENDIZAJE}}\par\vspace{1.2mm}
+{\small #1}
+\end{tcolorbox}}
+
+\newcommand{\sectitle}[2]{\Needspace{3\baselineskip}\vspace{.8mm}\noindent\textcolor{#1}{\large\bfseries #2}\par\vspace{.5mm}\textcolor{#1}{\rule{20mm}{.75pt}}\par\vspace{1.2mm}}
+\newcommand{\exampletitle}[2]{\textcolor{#1}{\bfseries Ejemplo guiado #2}\par\vspace{2mm}}
+\newcommand{\step}[2]{\par\vspace{2.8mm}\textbf{#1}\par\vspace{1.6mm}#2}
+\newcommand{\mathline}[1]{\par\vspace{.8mm}\begin{center}$\displaystyle #1$\end{center}\vspace{.8mm}}
+\newcommand{\solve}[1]{\textbf{Resolver:}\par\vspace{2mm}\mathline{#1}\vspace{1mm}}
+
+\newenvironment{guidedexample}[1]{%
+\Needspace{11\baselineskip}
+\noindent\begin{minipage}[h]{\textwidth}
+\begin{tcolorbox}[enhanced,frame hidden,colback=white,boxrule=0pt,left=4.5mm,right=1mm,
+  top=1.4mm,bottom=1.4mm,borderline west={2.4pt}{0pt}{#1},before skip=.8mm,after skip=.8mm,before upper={\small}]
+}{\end{tcolorbox}\end{minipage}\par\vspace{2.8mm}}
+
+\newtcolorbox{keybox}[1][]{enhanced,colback=GoldP!60,colframe=GoldD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{GoldD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{errorbox}[1][]{enhanced,colback=RoseP!62,colframe=RoseD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{RoseD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{solutionbox}[1][]{enhanced,breakable,colback=SolP!78,colframe=SolD,boxrule=.42pt,arc=1.4mm,
+  left=2.8mm,right=2.8mm,top=1.5mm,bottom=1.5mm,before skip=.9mm,after skip=.9mm,before upper={\small},#1}
+
+\newcommand{\worknote}{\textit{Desarrolla cada ejercicio en tu cuaderno. La guía no deja espacio de resolución para optimizar papel y concentrar el desarrollo escrito en el cuaderno.}}
+\newcommand{\pill}[3]{\tcbox[on line,boxrule=.35pt,arc=1.4mm,left=1.5mm,right=1.5mm,top=.6mm,bottom=.6mm,colback=#1,colframe=#2]{\scriptsize\textbf{#3}}}
+\newcommand{\skill}[1]{\pill{TealP}{TealD}{Habilidad: #1}}
+\newcommand{\diff}[1]{\pill{SandP}{SandD}{Dificultad: #1}}
+\newcommand{\ans}[1]{\pill{SageP}{SageD}{Respuesta: #1}}
+\newcommand{\solhead}[4]{\textbf{Pregunta #1}\par\vspace{.6mm}\skill{#2}\hspace{.7mm}\diff{#3}\hspace{.7mm}\ans{#4}\par\vspace{1.1mm}}
+
+\newcommand{\altqwide}[4]{%
+\begin{tcolorbox}[enhanced,colback=LessonLight!24,colframe=LessonDark,boxrule=.62pt,arc=2.2mm,
+  left=3.6mm,right=3.6mm,top=2.5mm,bottom=2.3mm,borderline west={3.4mm}{0pt}{LessonDark},
+  borderline north={.65pt}{0pt}{LessonDark},before skip=1.8mm,after skip=1.8mm]
+\begin{tabularx}{\linewidth}{@{}m{9mm}Xr@{}}
+\begin{tikzpicture}[baseline=(q.base)]
+\node[circle,fill=LessonDark,text=white,minimum size=8mm,inner sep=0pt,font=\bfseries\small] (q) {#1};
+\end{tikzpicture}
+& {\textcolor{LessonDark}{\bfseries\large PREGUNTA #1}} & \pill{white}{LessonDark}{Habilidad: #2}
+\end{tabularx}
+\vspace{1.0mm}
+{\color{LessonDark!55}\hrule height .35pt}
+\vspace{1.5mm}
+#3
+\vspace{1.2mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\Alph*),itemsep=.8mm,topsep=.4mm,parsep=0pt,leftmargin=6mm]
+#4
+\end{enumerate}
+\end{multicols}
+\end{tcolorbox}}
+
+\pgfplotsset{logaxis/.style={axis lines=middle,grid=both,major grid style={draw=Line!45},xmin=-1,xmax=8,ymin=-4,ymax=4,xtick distance=1,ytick distance=1,width=8cm,height=5.7cm,tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},axis line style={Ink},clip=true}}
+
+% ---- agregados para armar_guia (no estaban en la referencia)
+\newcommand{\ro}[1]{\textcolor{RoseD}{#1}}
+\newcommand{\az}[1]{\textcolor{TealD}{#1}}
+\newcommand{\ci}[1]{\textcolor{TealD}{#1}}
+\newcommand{\desafio}{\textbf{(Desafío)}\ }
+\colorlet{mpazul}{TealD}\colorlet{mprojo}{RoseD}
+\newcommand{\instr}[1]{\par\vspace{1.2mm}{\small\textit{#1}}\par\vspace{.6mm}}

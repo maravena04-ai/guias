@@ -17,7 +17,7 @@
    "Calculan la inversa de funciones cuadráticas con dominio restringido.",
    "Resuelven problemas usando la función inversa."
   ],
-  "definicion": "La \\textbf{función inversa} de $f$, que se escribe $f^{-1}$, es la función que deshace lo que hace $f$: si $f$ transforma $a$ en $b$, entonces $f^{-1}$ transforma $b$ en $a$.\\[f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a\\]",
+  "definicion": "Sea $f$ una función de $A$ en $B$. Se dice que $f$ tiene \\textbf{función inversa} si existe una función $f^{-1}$ de $B$ en $A$ tal que\\[f^{-1}(f(x))=x\\ \\text{para todo}\\ x\\in A\\qquad\\text{y}\\qquad f(f^{-1}(y))=y\\ \\text{para todo}\\ y\\in B.\\]Es decir, $f^{-1}$ deshace lo que hace $f$. Una función tiene inversa si y solo si es \\textbf{biyectiva}: cada salida proviene de una única entrada (inyectiva) y todo elemento de $B$ es salida de alguna entrada (sobreyectiva).",
   "ejemplo": "$f(x)=2x+1$ transforma $3$ en $7$, y $f^{-1}(x)=\\dfrac{x-1}{2}$ transforma $7$ en $3$.",
   "figuras": []
  },
@@ -80,6 +80,67 @@
      {
       "enunciado": "Una máquina multiplica por $5$ y luego suma $1$. Si salió $-24$, ¿qué número entró?",
       "solucion": "$-5$ (se deshace: resta $1$ y divide por $5$)"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-ALG-INV-08",
+   "titulo": "Imagen y preimagen",
+   "explicacion": "Evaluar una función es reemplazar $x$ por un número: el resultado es la \\textbf{imagen}. Buscar la \\textbf{preimagen} de $k$ es el camino contrario: encontrar el $x$ que cumple $f(x)=k$. Calcular preimágenes es justamente lo que hace la función inversa.",
+   "definicion": "f(a)=b\\qquad b\\ \\text{es la imagen de}\\ a\\qquad a\\ \\text{es la preimagen de}\\ b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3x-7$; imagen de $2$:",
+     "resolucion": "$f(2)=3\\cdot2-7=\\ro{-1}$."
+    },
+    {
+     "enunciado": "$g(x)=3x-5$; preimagen de $7$:",
+     "resolucion": "$3x-5=7\\Rightarrow x=\\ro{4}$, porque $g(4)=7$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la imagen evaluando la función en el valor indicado.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=3x-7$; calcula $f(2)$.",
+      "solucion": "$f(2)=-1$"
+     },
+     {
+      "enunciado": "$g(x)=-2x+4$; calcula $g(-5)$.",
+      "solucion": "$g(-5)=14$"
+     },
+     {
+      "enunciado": "$h(x)=\\dfrac{5}{2}x-1$; calcula $h(0)$.",
+      "solucion": "$h(0)=-1$"
+     },
+     {
+      "enunciado": "$p(x)=-\\dfrac{3}{4}x+6$; calcula $p(7)$.",
+      "solucion": "$p(7)=\\dfrac{3}{4}$"
+     },
+     {
+      "enunciado": "$q(x)=8x+9$; calcula $q(-3)$.",
+      "solucion": "$q(-3)=-15$"
+     },
+     {
+      "enunciado": "$r(x)=-5x-12$; calcula $r(4)$.",
+      "solucion": "$r(4)=-32$"
+     },
+     {
+      "enunciado": "$w(x)=2x^2-3x+5$; calcula $w(0)$.",
+      "solucion": "$w(0)=5$"
+     },
+     {
+      "enunciado": "$s(x)=\\dfrac{1}{3}x+\\dfrac{7}{2}$; calcula $s(-6)$.",
+      "solucion": "$s(-6)=\\dfrac{3}{2}$"
      }
     ]
    },
@@ -354,6 +415,10 @@
     {
      "enunciado": "$f(x)=x^2+3$, $x\\ge0$.",
      "resolucion": "$y=x^2+3\\Rightarrow x=\\sqrt{y-3}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x-3}}$, con $x\\ge3$."
+    },
+    {
+     "enunciado": "$f(x)=x^2+4x+3$, $x\\ge-2$ (completando cuadrado).",
+     "resolucion": "$y=(x+2)^2-1\\Rightarrow (x+2)^2=y+1\\Rightarrow x=-2+\\sqrt{y+1}$ (rama positiva, pues $x\\ge-2$). Así $f^{-1}(x)=\\ro{-2+\\sqrt{x+1}}$, con $x\\ge-1$."
     },
     {
      "enunciado": "$f(x)=(x-1)^2$, $x\\ge1$.",

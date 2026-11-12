@@ -78,7 +78,7 @@ class Contenido:
         self.ej, self.items, self.bloques = [], [], []
         self.nsm = self.nvf = self.ntp = 0
 
-    def seccion(self, titulo, sub, actividad, instruccion, lista, cols=2, cols_sol=2, ayuda=None):
+    def seccion(self, titulo, sub, actividad, instruccion, lista, cols=2, cols_sol=2, ayuda=None, origen=None):
         """lista: (dificultad, enunciado, solucion)."""
         k = len(self.banco["secciones"]) + 1
         self.banco["secciones"].append({"n": k, "titulo": titulo, "instruccion": instruccion, "columnas": cols,
@@ -89,6 +89,8 @@ class Contenido:
                  "verificado": False, "seccion": k}
             if ayuda:
                 r["ayuda"] = ayuda
+            if origen:
+                r["origen"] = origen
             self.ej.append(r)
 
     def sm(self, sub, d, enun, correcta, distractores):
@@ -345,6 +347,69 @@ def funcion_inversa():
     c.seccion("Problemas", S(7), "problema_rutinario",
               "Resuelve el problema usando la función inversa y responde con una oración completa.", L, cols=1, cols_sol=1)
 
+    # 8. Ejercicios de la ficha «Función inversa» del docente ----------------
+    ORI = "ficha Función inversa del docente (solución calculada, pendiente de revisión)"
+    P = [("f", r"3x-7", (0, 3, -7), 2, "B"), ("g", r"-2x+4", (0, -2, 4), -5, "B"), ("h", r"\dfrac{5}{2}x-1", (0, Q(5, 2), -1), 0, "B"),
+         ("p", r"-\dfrac{3}{4}x+6", (0, Q(-3, 4), 6), 7, "B"), ("q", r"8x+9", (0, 8, 9), -3, "B"), ("r", r"-5x-12", (0, -5, -12), 4, "B"),
+         ("s", r"\dfrac{1}{3}x+\dfrac{7}{2}", (0, Q(1, 3), Q(7, 2)), -6, "M"), ("t", r"-\dfrac{2}{5}x-8", (0, Q(-2, 5), -8), 5, "M"),
+         ("u", r"x^2-5x+6", (1, -5, 6), 3, "M"), ("v", r"-x^2+4x-1", (-1, 4, -1), -2, "M"), ("w", r"2x^2-3x+5", (2, -3, 5), 0, "B"),
+         ("m", r"-\dfrac{1}{2}x^2+2x+7", (Q(-1, 2), 2, 7), 5, "M"), ("n", r"3x^2+x-8", (3, 1, -8), -4, "M"),
+         ("k", r"-4x^2+5x-2", (-4, 5, -2), 1, "M"), ("z", r"\dfrac{1}{2}x^2-x+\dfrac{5}{2}", (Q(1, 2), -1, Q(5, 2)), -3, "M"),
+         ("y", r"-x^2-\dfrac{3}{2}x+4", (-1, Q(-3, 2), 4), 6, "A")]
+    L = []
+    for nom, tex, (a2, a1, a0), x, d in P:
+        v = Q(a2) * x * x + Q(a1) * x + Q(a0)
+        L.append((d, f"${nom}(x)={tex}$; calcula ${nom}({x})$.", f"${nom}({x})={fr(v)}$"))
+    c.seccion("Imagen de una función", S(8), "practica", "Calcula la imagen evaluando la función en el valor indicado.",
+              L, cols=2, cols_sol=3, origen=ORI)
+    L = []
+    for nom, tex, a1, a0, k, d in [("f", "x+1", 1, 1, 2, "B"), ("g", "3x-5", 3, -5, 7, "B"), ("h", "-2x+4", -2, 4, -6, "B"),
+                                   ("p", r"\dfrac{5}{2}x-1", Q(5, 2), -1, 9, "B"), ("q", r"-\dfrac{3}{4}x+6", Q(-3, 4), 6, 0, "M"),
+                                   ("r", "8x+9", 8, 9, 25, "M"), ("s", "-5x-12", -5, -12, -22, "M"),
+                                   ("t", r"\dfrac{1}{3}x+\dfrac{7}{2}", Q(1, 3), Q(7, 2), 5, "A")]:
+        x = (k - Q(a0)) / Q(a1)
+        L.append((d, f"${nom}(x)={tex}$, ${nom}(x)={k}$", f"$x={fr(x)}$"))
+    c.seccion("Preimagen de funciones afines", S(8), "practica",
+              "Determina la preimagen: encuentra el valor de $x$ que cumple $f(x)=k$.", L, cols=2, cols_sol=4, origen=ORI)
+    L = []
+    for nom, tex, (a2, a1, a0), _, d in P[:8]:
+        L.append(("M" if d == "B" else "A", f"${nom}(x)={tex}$", f"${nom}^{{-1}}(x)={inv_af(a1, a0)}$"))
+    c.seccion("Inversa de funciones afines (ficha docente)", S(4), "practica",
+              "Determina la función inversa: escribe $y=f(x)$, despeja $x$ e intercambia las variables.", L, cols=2, cols_sol=2,
+              origen=ORI, ayuda="Despeja $x$ en $y=ax+b$: $x=\\dfrac{y-b}{a}$.")
+    # cuadráticas: (nombre, función, dominio, inversa, valor k, preimagen, comprobación numérica)
+    import math
+    CU = [("u", "(x-2)^2+3", "x\\ge2", "2+\\sqrt{x-3}", "x\\ge3", 12, "5", lambda x: (x - 2) ** 2 + 3, lambda y: 2 + math.sqrt(y - 3)),
+          ("v", "-2(x+1)^2+5", "x\\le-1", "-1-\\sqrt{\\dfrac{5-x}{2}}", "x\\le5", -3, "-3", lambda x: -2 * (x + 1) ** 2 + 5, lambda y: -1 - math.sqrt((5 - y) / 2)),
+          ("w", "\\dfrac{1}{2}(x-4)^2-1", "x\\ge4", "4+\\sqrt{2x+2}", "x\\ge-1", 7, "8", lambda x: (x - 4) ** 2 / 2 - 1, lambda y: 4 + math.sqrt(2 * y + 2)),
+          ("m", "-3(x-5)^2+7", "x\\le5", "5-\\sqrt{\\dfrac{7-x}{3}}", "x\\le7", -5, "3", lambda x: -3 * (x - 5) ** 2 + 7, lambda y: 5 - math.sqrt((7 - y) / 3)),
+          ("n", "2x^2+4x-6", "x\\ge-1", "-1+\\sqrt{\\dfrac{x+8}{2}}", "x\\ge-8", 8, "-1+2\\sqrt{2}", lambda x: 2 * x * x + 4 * x - 6, lambda y: -1 + math.sqrt((y + 8) / 2)),
+          ("k", "-x^2+6x-5", "x\\le3", "3-\\sqrt{4-x}", "x\\le4", 0, "1", lambda x: -x * x + 6 * x - 5, lambda y: 3 - math.sqrt(4 - y)),
+          ("z", "3x^2-9x+2", "x\\ge\\dfrac{3}{2}", "\\dfrac{3}{2}+\\sqrt{\\dfrac{4x+19}{12}}", "x\\ge-\\dfrac{19}{4}", 11, "\\dfrac{3+\\sqrt{21}}{2}",
+           lambda x: 3 * x * x - 9 * x + 2, lambda y: 1.5 + math.sqrt((4 * y + 19) / 12)),
+          ("y", "-4x^2-8x+1", "x\\le-1", "-1-\\dfrac{\\sqrt{5-x}}{2}", "x\\le5", -15, "-1-\\sqrt{5}", lambda x: -4 * x * x - 8 * x + 1, lambda y: -1 - math.sqrt(5 - y) / 2)]
+    L, L2 = [], []
+    for nom, f, dom, inv, dinv, k, pre, F, G in CU:
+        for x0 in (0.5, 3.0, -7.0):
+            y0 = F(x0)
+            try:
+                x1 = G(y0)
+            except ValueError:
+                continue
+            # la inversa devuelve x0 solo si x0 está en el dominio restringido
+            if abs(x1 - x0) > 1e-9:
+                assert abs(F(x1) - y0) < 1e-9
+        assert abs(F(G(k)) - k) < 1e-9
+        d = "M" if nom in "uk" else "A"
+        L.append((d, f"${nom}(x)={f}$, con ${dom}$", f"${nom}^{{-1}}(x)={inv}$, con ${dinv}$"))
+        L2.append((d, f"${nom}(x)={f}$, con ${dom}$; ${nom}(x)={k}$", f"$x={pre}$"))
+    c.seccion("Inversa de cuadráticas con dominio restringido", S(6), "practica",
+              "Determina la función inversa de la función cuadrática con el dominio restringido que se indica; si no está en la forma $a(x-h)^2+k$, completa el cuadrado.",
+              L, cols=1, cols_sol=1, origen=ORI, ayuda="Si la función no está en la forma $a(x-h)^2+k$, completa el cuadrado antes de despejar.")
+    c.seccion("Preimagen en funciones cuadráticas", S(6), "practica",
+              "Determina la preimagen: encuentra el valor de $x$ que cumple $f(x)=k$ y que pertenece al dominio indicado.",
+              L2, cols=1, cols_sol=2, origen=ORI)
+
     # ---------------------------------------------------------------- teoría
     c.bloque(S(1), "La función como máquina",
              "Una función es como una máquina: a cada número que entra le asigna un único número que sale. La \\textbf{función inversa} es la máquina que hace el camino de vuelta: recibe la salida y devuelve la entrada. Para construirla se deshacen las operaciones en \\textbf{orden inverso}, usando la operación contraria.",
@@ -352,6 +417,11 @@ def funcion_inversa():
              [("$f$: multiplica por $2$ y suma $3$. Entra $5$: $5\\cdot2+3=13$.", "$f^{-1}$: resta $3$ y divide por $2$. Entra $13$: $(13-3):2=\\ro{5}$."),
               ("$f$: suma $4$ y divide por $3$.", "$f^{-1}$: \\ro{multiplica por $3$ y resta $4$}.")],
              importante=["$f^{-1}$ se lee «$f$ inversa». El $-1$ \\textbf{no} es un exponente: $f^{-1}(x)\\neq\\dfrac{1}{f(x)}$."])
+    c.bloque(S(8), "Imagen y preimagen",
+             "Evaluar una función es reemplazar $x$ por un número: el resultado es la \\textbf{imagen}. Buscar la \\textbf{preimagen} de $k$ es el camino contrario: encontrar el $x$ que cumple $f(x)=k$. Calcular preimágenes es justamente lo que hace la función inversa.",
+             "f(a)=b\\qquad b\\ \\text{es la imagen de}\\ a\\qquad a\\ \\text{es la preimagen de}\\ b",
+             [("$f(x)=3x-7$; imagen de $2$:", "$f(2)=3\\cdot2-7=\\ro{-1}$."),
+              ("$g(x)=3x-5$; preimagen de $7$:", "$3x-5=7\\Rightarrow x=\\ro{4}$, porque $g(4)=7$.")], cols=2)
     c.bloque(S(2), "Tablas y pares ordenados",
              "Si $f$ transforma $a$ en $b$, la inversa transforma $b$ en $a$. Para obtener la inversa de una función dada por una tabla o por pares ordenados, se \\textbf{intercambian} las coordenadas de cada par. El dominio de $f$ pasa a ser el recorrido de $f^{-1}$, y el recorrido de $f$ pasa a ser el dominio de $f^{-1}$.",
              "f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a",
@@ -381,6 +451,7 @@ def funcion_inversa():
              "La función $f(x)=x^2$ repite salidas ($f(2)=f(-2)=4$), por lo que no tiene inversa en todos los reales. Si se \\textbf{restringe el dominio} a $x\\ge0$, cada salida viene de una sola entrada y la inversa es la raíz cuadrada.",
              "f(x)=x^2,\\ x\\ge0\\quad\\Longrightarrow\\quad f^{-1}(x)=\\sqrt{x},\\ x\\ge0",
              [("$f(x)=x^2+3$, $x\\ge0$.", "$y=x^2+3\\Rightarrow x=\\sqrt{y-3}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x-3}}$, con $x\\ge3$."),
+              ("$f(x)=x^2+4x+3$, $x\\ge-2$ (completando cuadrado).", "$y=(x+2)^2-1\\Rightarrow (x+2)^2=y+1\\Rightarrow x=-2+\\sqrt{y+1}$ (rama positiva, pues $x\\ge-2$). Así $f^{-1}(x)=\\ro{-2+\\sqrt{x+1}}$, con $x\\ge-1$."),
               ("$f(x)=(x-1)^2$, $x\\ge1$.", "$y=(x-1)^2\\Rightarrow x-1=\\sqrt{y}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x}+1}$, con $x\\ge0$.")],
              importante=["El dominio de $f^{-1}$ es el recorrido de $f$."], cols=1)
     c.bloque(S(7), "Resolución de problemas", "",
@@ -483,7 +554,7 @@ def funcion_inversa():
                              "Comprueban si una función es la inversa de otra.",
                              "Calculan la inversa de funciones cuadráticas con dominio restringido.",
                              "Resuelven problemas usando la función inversa."],
-             "definicion": "La \\textbf{función inversa} de $f$, que se escribe $f^{-1}$, es la función que deshace lo que hace $f$: si $f$ transforma $a$ en $b$, entonces $f^{-1}$ transforma $b$ en $a$.\\[f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a\\]",
+             "definicion": "Sea $f$ una función de $A$ en $B$. Se dice que $f$ tiene \\textbf{función inversa} si existe una función $f^{-1}$ de $B$ en $A$ tal que\\[f^{-1}(f(x))=x\\ \\text{para todo}\\ x\\in A\\qquad\\text{y}\\qquad f(f^{-1}(y))=y\\ \\text{para todo}\\ y\\in B.\\]Es decir, $f^{-1}$ deshace lo que hace $f$. Una función tiene inversa si y solo si es \\textbf{biyectiva}: cada salida proviene de una única entrada (inyectiva) y todo elemento de $B$ es salida de alguna entrada (sobreyectiva).",
              "ejemplo": "$f(x)=2x+1$ transforma $3$ en $7$, y $f^{-1}(x)=\\dfrac{x-1}{2}$ transforma $7$ en $3$.",
              "figuras": []}
     c.escribir(ficha)

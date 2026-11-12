@@ -343,6 +343,12 @@ def doc_receta(ruta, pdf):
     r = L.cargar(ruta)
     base = r.get("nombre") or os.path.splitext(os.path.basename(ruta))[0]
     carpeta = os.path.join(SALIDA, "guias")
+    if r["tipo"] == "guia_tp":
+        import guia_tp
+        c, teo, ej, it = contenido(r["contenido"])
+        escribir(base + "_docente", guia_tp.guia(r, c, teo, ej, it, True), pdf, carpeta)
+        escribir(base + "_estudiante", guia_tp.guia(r, c, teo, ej, it, False), pdf, carpeta)
+        return
     escribir(base + "_docente", tex_receta(r, True), pdf, carpeta)
     escribir(base + "_estudiante", tex_receta(r, False), pdf, carpeta)
 
