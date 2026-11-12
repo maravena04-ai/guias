@@ -1,0 +1,456 @@
+{
+ "contenido": "8B-ALG-AFIN",
+ "ficha": {
+  "numero": 4,
+  "titulo": "Función afín, lineal y constante",
+  "oa": {
+   "numero": "10",
+   "texto": "Mostrar que comprenden la función afín:\\begin{itemize}\\item generalizándola como la suma de una constante con una función lineal;\\item trasladando funciones lineales en el plano cartesiano;\\item determinando el cambio constante de un intervalo a otro, de manera gráfica y simbólica, de manera manual y/o con software educativo;\\item relacionándola con el interés simple;\\item utilizándola para resolver problemas de la vida diaria y de otras asignaturas.\\end{itemize}"
+  },
+  "objetivo": "Diferenciar entre funciones afines, lineales y constantes, evaluarlas, determinar sus intersecciones con los ejes, su dominio y recorrido, y usarlas para resolver problemas.",
+  "indicadores": [
+   "Identifican la pendiente y el coeficiente de posición.",
+   "Calculan las intersecciones con los ejes.",
+   "Determinan si la función es creciente, decreciente o constante.",
+   "Calculan imágenes y preimágenes.",
+   "Distinguen funciones afines, lineales y constantes.",
+   "Determinan una función afín a partir de dos puntos.",
+   "Resuelven problemas que se modelan con funciones afines."
+  ],
+  "definicion": "Una \\textbf{función afín} es $f(x)=mx+n$; si $n=0$ es \\textbf{lineal} y si $m=0$ es \\textbf{constante}.",
+  "ejemplo": "$f(x)=-2x+5$: decreciente, corta al eje $Y$ en $(0,5)$ y al eje $X$ en $(2{,}5;\\ 0)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-ALG-AFIN-01",
+   "titulo": "Función afín",
+   "explicacion": "Una \\textbf{función afín} tiene la forma $f(x)=mx+n$. La \\textbf{pendiente} $m$ indica cuánto cambia $f(x)$ cuando $x$ aumenta en $1$ (la inclinación de la recta); el \\textbf{coeficiente de posición} $n$ es el valor de $f(0)$, donde la recta corta al eje $Y$. Su gráfica es una \\textbf{recta}; su dominio y su recorrido son todos los números (en este nivel, $\\mathbb{Q}$).",
+   "definicion": "f(x)=mx+n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Si $n=0$, la función es \\textbf{lineal}; si $m=0$, es \\textbf{constante}."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x+5$",
+     "resolucion": "Pendiente $m=\\ro{-2}$; coeficiente de posición $n=\\ro{5}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica la pendiente $m$ y el coeficiente de posición $n$.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=2x+3$",
+      "solucion": "$m=\\ro{2}$, $n=\\ro{3}$."
+     },
+     {
+      "enunciado": "$f(x)=-3x+1$",
+      "solucion": "$m=\\ro{-3}$, $n=\\ro{1}$."
+     },
+     {
+      "enunciado": "$f(x)=-x+5$",
+      "solucion": "$m=\\ro{-1}$, $n=\\ro{5}$."
+     },
+     {
+      "enunciado": "$f(x)=4x-2$",
+      "solucion": "$m=\\ro{4}$, $n=\\ro{-2}$."
+     },
+     {
+      "enunciado": "$f(x)=5x$",
+      "solucion": "$m=\\ro{5}$, $n=\\ro{0}$."
+     },
+     {
+      "enunciado": "$f(x)=-2x-7$",
+      "solucion": "$m=\\ro{-2}$, $n=\\ro{-7}$."
+     },
+     {
+      "enunciado": "$f(x)=x-9$",
+      "solucion": "$m=\\ro{1}$, $n=\\ro{-9}$."
+     },
+     {
+      "enunciado": "$f(x)=-4x+8$",
+      "solucion": "$m=\\ro{-4}$, $n=\\ro{8}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-02",
+   "titulo": "Intersecciones con los ejes",
+   "explicacion": "Con el eje $Y$: se evalúa $f(0)=n$, y el punto es $(0,n)$. Con el eje $X$: se resuelve $f(x)=0$, es decir, $x=-\\dfrac{n}{m}$, y el punto es $\\left(-\\dfrac{n}{m},0\\right)$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x+5$",
+     "resolucion": "$f(0)=5$: $\\ro{(0,5)}$. $-2x+5=0\\Rightarrow x=2{,}5$: $\\ro{(2{,}5;\\ 0)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula los puntos de intersección con los ejes coordenados.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=-x+5$",
+      "solucion": "Eje $Y$: $\\ro{(0,5)}$; eje $X$: $\\ro{(5,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=5x$",
+      "solucion": "Eje $Y$: $\\ro{(0,0)}$; eje $X$: $\\ro{(0,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=x-9$",
+      "solucion": "Eje $Y$: $\\ro{(0,-9)}$; eje $X$: $\\ro{(9,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=-4x+8$",
+      "solucion": "Eje $Y$: $\\ro{(0,8)}$; eje $X$: $\\ro{(2,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=3x-6$",
+      "solucion": "Eje $Y$: $\\ro{(0,-6)}$; eje $X$: $\\ro{(2,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=-5x+10$",
+      "solucion": "Eje $Y$: $\\ro{(0,10)}$; eje $X$: $\\ro{(2,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=2x-8$",
+      "solucion": "Eje $Y$: $\\ro{(0,-8)}$; eje $X$: $\\ro{(4,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=7x+14$",
+      "solucion": "Eje $Y$: $\\ro{(0,14)}$; eje $X$: $\\ro{(-2,0)}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-03",
+   "titulo": "Crecimiento y decrecimiento",
+   "explicacion": "Si $m>0$ la función es \\textbf{creciente} ($f(x)$ aumenta cuando $x$ aumenta); si $m<0$ es \\textbf{decreciente}; si $m=0$ es \\textbf{constante}. Mientras mayor es $|m|$, más inclinada es la recta.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x+5$",
+     "resolucion": "$m=-2<0$: \\ro{decreciente}."
+    },
+    {
+     "enunciado": "$f(x)=3x$",
+     "resolucion": "$m=3>0$: \\ro{creciente}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indica si la función es creciente, decreciente o constante y justifica.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=2x+3$",
+      "solucion": "\\ro{Creciente}, porque $m=2>0$."
+     },
+     {
+      "enunciado": "$f(x)=-3x+1$",
+      "solucion": "\\ro{Decreciente}, porque $m=-3<0$."
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{2}x-4$",
+      "solucion": "\\ro{Creciente}, porque $m=\\dfrac{1}{2}>0$."
+     },
+     {
+      "enunciado": "$f(x)=-x+5$",
+      "solucion": "\\ro{Decreciente}, porque $m=-1<0$."
+     },
+     {
+      "enunciado": "$f(x)=4x-2$",
+      "solucion": "\\ro{Creciente}, porque $m=4>0$."
+     },
+     {
+      "enunciado": "$f(x)=-\\dfrac{2}{3}x+6$",
+      "solucion": "\\ro{Decreciente}, porque $m=-\\dfrac{2}{3}<0$."
+     },
+     {
+      "enunciado": "$f(x)=5x$",
+      "solucion": "\\ro{Creciente}, porque $m=5>0$."
+     },
+     {
+      "enunciado": "$f(x)=-2x-7$",
+      "solucion": "\\ro{Decreciente}, porque $m=-2<0$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-04",
+   "titulo": "Imagen y preimagen",
+   "explicacion": "La \\textbf{imagen} de un número se obtiene evaluando; la \\textbf{preimagen} de $k$ se obtiene resolviendo $f(x)=k$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x+5$: imagen de $3$ y preimagen de $1$.",
+     "resolucion": "$f(3)=\\ro{-1}$; $-2x+5=1\\Rightarrow x=\\ro{2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responde para cada función.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Para $f(x)=2x+1$, calcula $f(4)$ y la preimagen de $7$.",
+      "solucion": "$f(4)=\\ro{9}$; preimagen de $7$: $x=\\ro{3}$."
+     },
+     {
+      "enunciado": "Para $f(x)=-3x+4$, calcula $f(2)$ y la preimagen de $-5$.",
+      "solucion": "$f(2)=\\ro{-2}$; preimagen de $-5$: $x=\\ro{3}$."
+     },
+     {
+      "enunciado": "Para $f(x)=6x$, calcula $f(-1)$ y la preimagen de $3$.",
+      "solucion": "$f(-1)=\\ro{-6}$; preimagen de $3$: $x=\\ro{\\dfrac{1}{2}}$."
+     },
+     {
+      "enunciado": "Para $f(x)=-5x+2$, calcula $f(1)$ y la preimagen de $-8$.",
+      "solucion": "$f(1)=\\ro{-3}$; preimagen de $-8$: $x=\\ro{2}$."
+     },
+     {
+      "enunciado": "Para $f(x)=x-6$, calcula $f(10)$ y la preimagen de $0$.",
+      "solucion": "$f(10)=\\ro{4}$; preimagen de $0$: $x=\\ro{6}$."
+     },
+     {
+      "enunciado": "Para $f(x)=-4x-1$, calcula $f(-2)$ y la preimagen de $3$.",
+      "solucion": "$f(-2)=\\ro{7}$; preimagen de $3$: $x=\\ro{-1}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-05",
+   "titulo": "Función lineal",
+   "explicacion": "Una \\textbf{función lineal} es de la forma $f(x)=mx$: es afín con $n=0$, su gráfica es una recta que \\textbf{pasa por el origen} y modela la proporcionalidad directa ($m$ es la constante de proporcionalidad).",
+   "definicion": "f(x)=mx",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3x$",
+     "resolucion": "$f(0)=0$; $f(2)=6$; pasa por \\ro{$(0,0)$} y es creciente."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Trabaja con funciones lineales $f(x)=mx$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Para $f(x)=3x$, calcula $f(4)$ e indica si pasa por el origen.",
+      "solucion": "$f(4)=\\ro{12}$; \\ro{sí} pasa por $(0,0)$."
+     },
+     {
+      "enunciado": "Para $f(x)=-2x$, calcula $f(5)$ e indica si pasa por el origen.",
+      "solucion": "$f(5)=\\ro{-10}$; \\ro{sí} pasa por $(0,0)$."
+     },
+     {
+      "enunciado": "Para $f(x)=\\dfrac{1}{2}x$, calcula $f(10)$ e indica si pasa por el origen.",
+      "solucion": "$f(10)=\\ro{5}$; \\ro{sí} pasa por $(0,0)$."
+     },
+     {
+      "enunciado": "Para $f(x)=-\\dfrac{4}{3}x$, calcula $f(6)$ e indica si pasa por el origen.",
+      "solucion": "$f(6)=\\ro{-8}$; \\ro{sí} pasa por $(0,0)$."
+     },
+     {
+      "enunciado": "Para $f(x)=6x$, calcula $f(-1)$ e indica si pasa por el origen.",
+      "solucion": "$f(-1)=\\ro{-6}$; \\ro{sí} pasa por $(0,0)$."
+     },
+     {
+      "enunciado": "Para $f(x)=-x$, calcula $f(-7)$ e indica si pasa por el origen.",
+      "solucion": "$f(-7)=\\ro{7}$; \\ro{sí} pasa por $(0,0)$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-06",
+   "titulo": "Función constante",
+   "explicacion": "Una \\textbf{función constante} es de la forma $f(x)=n$: todas las imágenes son iguales. Su gráfica es una recta \\textbf{horizontal} que corta al eje $Y$ en $(0,n)$; su recorrido es $\\{n\\}$ y su pendiente es $0$.",
+   "definicion": "f(x)=n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3$",
+     "resolucion": "$f(-5)=f(0)=f(8)=\\ro{3}$; recorrido $\\ro{\\{3\\}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Trabaja con funciones constantes $f(x)=n$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=3$: calcula $f(-2)$, $f(0)$ y $f(7)$.",
+      "solucion": "\\ro{Todas valen $3$}."
+     },
+     {
+      "enunciado": "$f(x)=-5$: calcula $f(-2)$, $f(0)$ y $f(7)$.",
+      "solucion": "\\ro{Todas valen $-5$}."
+     },
+     {
+      "enunciado": "$f(x)=0$: calcula $f(-2)$, $f(0)$ y $f(7)$.",
+      "solucion": "\\ro{Todas valen $0$}."
+     },
+     {
+      "enunciado": "¿Cuál es la pendiente de $f(x)=-4$?",
+      "solucion": "$m=\\ro{0}$."
+     },
+     {
+      "enunciado": "¿Dónde corta al eje $Y$ la función $f(x)=6$?",
+      "solucion": "En $\\ro{(0,6)}$."
+     },
+     {
+      "enunciado": "¿Corta al eje $X$ la función $f(x)=2$? Justifica.",
+      "solucion": "\\ro{No}: $f(x)=2\\ne0$ para todo $x$; es una recta horizontal."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-07",
+   "titulo": "Función a partir de dos puntos",
+   "explicacion": "Si la recta pasa por $(x_1,y_1)$ y $(x_2,y_2)$, su pendiente es la razón de cambio $m=\\dfrac{y_2-y_1}{x_2-x_1}$. Luego se calcula $n$ reemplazando un punto en $y=mx+n$.",
+   "definicion": "m=\\dfrac{y_2-y_1}{x_2-x_1}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Pasa por $(0,1)$ y $(2,5)$.",
+     "resolucion": "$m=\\dfrac{5-1}{2-0}=2$ y $n=1$: $f(x)=\\ro{2x+1}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la pendiente $m=\\dfrac{y_2-y_1}{x_2-x_1}$ y luego el coeficiente de posición.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Determina la función afín que pasa por $(0,1)$ y $(2,5)$.",
+      "solucion": "$m=\\dfrac{5-(1)}{2-(0)}=2$: $f(x)=\\ro{2x+1}$."
+     },
+     {
+      "enunciado": "Determina la función afín que pasa por $(0,-3)$ y $(4,5)$.",
+      "solucion": "$m=\\dfrac{5-(-3)}{4-(0)}=2$: $f(x)=\\ro{2x-3}$."
+     },
+     {
+      "enunciado": "Determina la función afín que pasa por $(0,5)$ y $(5,0)$.",
+      "solucion": "$m=\\dfrac{0-(5)}{5-(0)}=-1$: $f(x)=\\ro{-x+5}$."
+     },
+     {
+      "enunciado": "Determina la función afín que pasa por $(0,2)$ y $(3,2)$.",
+      "solucion": "$m=\\dfrac{2-(2)}{3-(0)}=0$: $f(x)=\\ro{2}$."
+     },
+     {
+      "enunciado": "Determina la función afín que pasa por $(1,4)$ y $(3,0)$.",
+      "solucion": "$m=\\dfrac{0-(4)}{3-(1)}=-2$: $f(x)=\\ro{-2x+6}$."
+     },
+     {
+      "enunciado": "Determina la función afín que pasa por $(2,3)$ y $(6,5)$.",
+      "solucion": "$m=\\dfrac{5-(3)}{6-(2)}=\\dfrac{1}{2}$: $f(x)=\\ro{\\dfrac{1}{2}x+2}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-AFIN-08",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un taxi cobra $\\$800$ de bajada de bandera y $\\$500$ por km. ¿Cuánto cuesta un viaje de $7$ km?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el costo de $7$ km.",
+      "Cargo fijo $n=800$; costo por km $m=500$.",
+      "$C(k)=500k+800$; $C(7)=3{.}500+800=4{.}300$.",
+      "$\\$4{.}300$ es mayor que el cargo fijo, como se esperaba. Cuesta \\ro{$\\$4{.}300$}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Modela con una función afín y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Un kilo de pan cuesta $\\$1{.}500$. Escribe el costo $C(k)$ de $k$ kilos. ¿Es lineal o afín?",
+      "solucion": "$C(k)=\\ro{1{.}500k}$: \\ro{lineal}."
+     },
+     {
+      "enunciado": "Un gimnasio cobra $\\$15{.}000$ de matrícula y $\\$20{.}000$ al mes. Escribe el costo de $x$ meses.",
+      "solucion": "$C(x)=\\ro{20{.}000x+15{.}000}$."
+     },
+     {
+      "enunciado": "Un taxi cobra $\\$800$ de bajada de bandera y $\\$500$ por km. Escribe $C(k)$ y calcula el costo de $7$ km.",
+      "solucion": "$C(k)=\\ro{500k+800}$; $C(7)=\\ro{\\$4{.}300}$."
+     },
+     {
+      "enunciado": "Una vela de $24$ cm se consume $3$ cm por hora. Escribe $h(t)$ y calcula cuándo se apaga.",
+      "solucion": "$h(t)=\\ro{24-3t}$; se apaga a las \\ro{$8$ horas}."
+     },
+     {
+      "enunciado": "Un plan de celular cuesta $\\$9{.}000$ fijos más $\\$40$ por minuto. Escribe $C(m)$ e interpreta $m$ y $n$.",
+      "solucion": "$C(m)=\\ro{40m+9{.}000}$: $40$ es el costo por minuto; $9{.}000$, el cargo fijo."
+     },
+     {
+      "enunciado": "Un estanque tiene $1{.}200$ L y se vacía a $15$ L por minuto. ¿En cuánto tiempo quedan $450$ L?",
+      "solucion": "$1{.}200-15t=450\\Rightarrow\\ro{50}$ minutos."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

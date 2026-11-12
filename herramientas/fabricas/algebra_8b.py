@@ -653,8 +653,8 @@ def relaciones():
            (S(5), "B", "Si $f(x)=3x-2$, entonces $f(4)$ es:", "$10$", [("$14$", "suma $2$"), ("$\\dfrac{2}{3}$", "calcula la preimagen de $0$"), ("$32$", "pega $3$ y $4$")], "Resolver problemas"),
            (S(5), "B", "Si $f(x)=x^2+1$, entonces $f(-2)$ es:", "$5$", [("$-3$", "calcula $-2^2$"), ("$-4$", "multiplica por $2$"), ("$3$", "suma $x+1$ sin elevar")], "Resolver problemas"),
            (S(5), "M", "Si $f(x)=2x+1$, entonces $f(3)+f(-1)$ es:", "$6$", [("$f(2)$", "suma dentro"), ("$5$", "evalúa en $2$"), ("$8$", "error de signo")], "Resolver problemas"),
-           (S(5), "M", "Si $f(x)=ax+3$ y $f(2)=11$, entonces $a$ es:", "$4$", [("$7$", "resta $11-3$ sin dividir... y luego $-1$"), ("$8$", "no divide por $2$"), ("$\\dfrac{11}{2}$", "olvida el $3$")], "Resolver problemas"),
-           (S(5), "A", "Si $f(x)=3x-4$, entonces $f(a+1)$ es:", "$3a-1$", [("$3a-3$", "no multiplica el $1$"), ("$3a+1-4$", "no reduce... y no multiplica"), ("$3a-4+1$", "suma $1$ al final")], "Resolver problemas"),
+           (S(5), "M", "Si $f(x)=ax+3$ y $f(2)=11$, entonces $a$ es:", "$4$", [("$7$", "suma $3$ en vez de restar"), ("$8$", "no divide por $2$"), ("$\\dfrac{11}{2}$", "olvida el $3$")], "Resolver problemas"),
+           (S(5), "A", "Si $f(x)=3x-4$, entonces $f(a+1)$ es:", "$3a-1$", [("$3a-3$", "no multiplica el $1$"), ("$3a+7$", "suma $4$ en vez de restar"), ("$3a-4+1$", "suma $1$ al final")], "Resolver problemas"),
            (S(5), "A", "Un taxi cobra $f(k)=500k+800$. Con $\\$6{.}300$ se recorrieron:", "$11$ km", [("$12{,}6$ km", "olvida el cargo fijo"), ("$3{.}150{.}800$ km", "evalúa $f(6{.}300)$"), ("$14{,}2$ km", "suma el cargo fijo")], "Modelar"),
            (S(6), "B", "Para $f(x)=2x+1$, el par que pertenece a su gráfico es:", "$(3,7)$", [("$(7,3)$", "invierte el par"), ("$(3,6)$", "olvida el $1$"), ("$(0,0)$", "cree que pasa por el origen")], "Representar"),
            (S(6), "M", "La regla de la tabla $(0,1),(1,3),(2,5),(3,7)$ es:", "$f(x)=2x+1$", [("$f(x)=x+1$", "mira solo el primer par"), ("$f(x)=2x$", "olvida el valor inicial"), ("$f(x)=3x-2$", "usa solo el segundo par")], "Representar"),
@@ -705,7 +705,195 @@ def relaciones():
                       "Relaciones y noción de función.", K.carpeta, subs))
 
 
+
+# ====================================================================================== FUNCIÓN AFÍN
+def afin():
+    cod = "8B-ALG-AFIN"
+    subs = ["Pendiente y coeficiente de posición", "Intersecciones con los ejes", "Crecimiento y decrecimiento",
+            "Imagen y preimagen", "Función lineal", "Función constante", "Función a partir de puntos", "Resolución de problemas"]
+    K = Contenido(cod, "contenido/algebra/8B/funcion_afin", "Función afín, lineal y constante", "Función afín (OA 10)",
+                  "Pendiente, coeficiente de posición, intersecciones, crecimiento, función lineal y constante", "OA 10")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+    Rt = sp.Rational
+    fs = [(2, 3), (-3, 1), (Rt(1, 2), -4), (-1, 5), (4, -2), (Rt(-2, 3), 6), (5, 0), (-2, -7), (Rt(3, 4), 1), (1, -9), (-4, 8), (Rt(5, 2), -5)]
+
+    def F_(m_, n_):
+        return P(m_ * x + n_) if n_ or m_ else "0"
+
+    l1 = [("B" if sp.Rational(m_).q == 1 else "M", f"$f(x)={F_(m_, n_)}$", f"$m=\\ro{{{R(m_)}}}$, $n=\\ro{{{R(n_)}}}$.") for m_, n_ in fs]
+    l1 += [("M", "$f(x)=7-3x$", "$m=\\ro{-3}$, $n=\\ro{7}$."), ("M", "$f(x)=\\dfrac{x-4}{2}$", "$m=\\ro{\\dfrac{1}{2}}$, $n=\\ro{-2}$."),
+           ("A", "$2x+3y=6$ (escribe $y=f(x)$)", "$y=-\\dfrac{2}{3}x+2$: $m=\\ro{-\\dfrac{2}{3}}$, $n=\\ro{2}$."), ("A", "$y-5=4(x+1)$", "$y=4x+9$: $m=\\ro{4}$, $n=\\ro{9}$.")]
+    K.seccion("Pendiente y coeficiente de posición", S(1), "representacion", "Identifica la pendiente $m$ y el coeficiente de posición $n$.", l1, hab="Representar")
+    l2 = []
+    for m_, n_ in fs + [(3, -6), (-5, 10), (Rt(1, 3), 2), (-6, -3), (2, -8), (-4, 2), (Rt(3, 2), -6), (7, 14), (-1, -1), (Rt(-1, 4), 3), (8, 4), (-3, -9)]:
+        if m_ == 0:
+            continue
+        x0 = -sp.Rational(n_) / m_
+        l2.append(("B" if sp.Rational(x0).q == 1 and sp.Rational(m_).q == 1 else "M", f"$f(x)={F_(m_, n_)}$",
+                   f"Eje $Y$: $\\ro{{(0,{R(n_)})}}$; eje $X$: $\\ro{{({R(x0)},0)}}$."))
+    K.seccion("Intersecciones con los ejes", S(2), "practica", "Calcula los puntos de intersección con los ejes coordenados.", l2, hab="Resolver problemas")
+    l3 = [("B", f"$f(x)={F_(m_, n_)}$", f"\\ro{{{'Creciente' if m_ > 0 else 'Decreciente'}}}, porque $m={R(m_)}{'>' if m_ > 0 else '<'}0$.") for m_, n_ in fs[:10]]
+    l3 += [("M", "Ordena de menor a mayor inclinación: $y=3x$, $y=\\dfrac{1}{2}x$, $y=-5x$.", "Por $|m|$: \\ro{$\\dfrac{1}{2}x$, $3x$, $-5x$}."),
+           ("M", "¿Para qué valores de $k$ la función $f(x)=(k-2)x+1$ es creciente?", "$k-2>0$: \\ro{$k>2$}."),
+           ("A", "¿Para qué valores de $k$ la función $f(x)=(3-k)x+k$ es decreciente? ¿Y constante?", "Decreciente si \\ro{$k>3$}; constante si \\ro{$k=3$}."),
+           ("A", "Si $f$ es afín, $f(1)=4$ y $f(3)=0$, ¿es creciente o decreciente? Justifica.", "$m=\\dfrac{0-4}{3-1}=-2<0$: \\ro{decreciente}.")]
+    K.seccion("Crecimiento y decrecimiento", S(3), "practica", "Indica si la función es creciente, decreciente o constante y justifica.", l3, hab="Argumentar")
+    l4 = []
+    for m_, n_, v0, k_ in [(2, 1, 4, 7), (-3, 4, 2, -5), (6, 0, -1, 3), (Rt(1, 3), 1, 9, 2), (-5, 2, 1, -8), (1, -6, 10, 0), (-4, -1, -2, 3), (Rt(2, 5), -2, 5, 2),
+                           (-2, 5, 3, 1), (3, -1, -2, 8), (Rt(1, 2), 4, 6, 0), (-1, 7, 0, -3), (4, 3, Rt(1, 2), 11), (Rt(-3, 4), 2, 8, 5), (5, -10, 2, 0), (-3, 6, -1, 0)]:
+        f_ = m_ * x + n_
+        pre = sp.solve(sp.Eq(f_, k_), x)[0]
+        l4.append(("B" if sp.Rational(m_).q == 1 else "M", f"Para $f(x)={F_(m_, n_)}$, calcula $f({R(v0)})$ y la preimagen de ${k_}$.",
+                   f"$f({R(v0)})=\\ro{{{R(f_.subs(x, v0))}}}$; preimagen de ${k_}$: $x=\\ro{{{R(pre)}}}$."))
+    l4 += [("M", "¿Cuál es el dominio y el recorrido de $f(x)=-2x+5$?", "Dominio \\ro{$\\mathbb{Q}$} (todos los números); recorrido \\ro{$\\mathbb{Q}$}."),
+           ("M", "¿Cuál es el recorrido de $f(x)=4$?", "\\ro{$\\{4\\}$}."),
+           ("A", "Si $f(x)=2x-1$ con dominio $\\{0,1,2,3\\}$, ¿cuál es su recorrido?", "$\\ro{\\{-1,1,3,5\\}}$."),
+           ("A", "Si $f(x)=3x+1$ y $f(a)=f(5)$, ¿cuánto vale $a$? ¿Por qué?", "$a=\\ro{5}$: una función afín con $m\\ne0$ no repite imágenes.")]
+    K.seccion("Imagen, preimagen, dominio y recorrido", S(4), "practica", "Responde para cada función.", l4, cols=1, cols_sol=1, hab="Resolver problemas")
+    l5 = []
+    for k_, v0 in [(3, 4), (-2, 5), (Rt(1, 2), 10), (Rt(-4, 3), 6), (6, -1), (-1, -7)]:
+        l5.append(("B", f"Para $f(x)={P(k_ * x)}$, calcula $f({v0})$ e indica si pasa por el origen.", f"$f({v0})=\\ro{{{R(k_ * v0)}}}$; \\ro{{sí}} pasa por $(0,0)$."))
+    for (x1, y1) in [(2, 6), (5, -10), (4, 2), (-3, 12), (8, 6)]:
+        mm = Rt(y1, x1)
+        l5.append(("M", f"Una función lineal pasa por $({x1},{y1})$. Escribe $f(x)$.", f"$m=\\dfrac{{{y1}}}{{{x1}}}$: $f(x)=\\ro{{{P(mm * x)}}}$."))
+    l5 += [("M", "¿Es lineal $f(x)=3x+2$? Justifica.", "\\ro{No}: $f(0)=2\\ne0$; es afín."),
+           ("A", "Si $f$ es lineal y $f(3)=12$, ¿cuánto vale $f(5)$?", "$m=4$: $f(5)=\\ro{20}$."),
+           ("A", "Muestra que si $f$ es lineal, $f(a+b)=f(a)+f(b)$.", "$m(a+b)=ma+mb$: \\ro{se cumple}.")]
+    K.seccion("Función lineal", S(5), "practica", "Trabaja con funciones lineales $f(x)=mx$.", l5, cols=1, cols_sol=1, hab="Resolver problemas")
+    l6 = [("B", f"$f(x)={k_}$: calcula $f(-2)$, $f(0)$ y $f(7)$.", f"\\ro{{Todas valen ${k_}$}}.") for k_ in [3, -5, 0]]
+    l6 += [("B", "¿Cuál es la pendiente de $f(x)=-4$?", "$m=\\ro{0}$."), ("B", "¿Dónde corta al eje $Y$ la función $f(x)=6$?", "En $\\ro{(0,6)}$."),
+           ("M", "¿Corta al eje $X$ la función $f(x)=2$? Justifica.", "\\ro{No}: $f(x)=2\\ne0$ para todo $x$; es una recta horizontal."),
+           ("M", "¿Cuál es la preimagen de $4$ en $f(x)=4$? ¿Y la de $1$?", "De $4$: \\ro{todos los números}; de $1$: \\ro{ninguno}."),
+           ("M", "Un estacionamiento cobra $\\$3{.}000$ por día sin importar las horas. Escribe la función y su gráfica.", "$C(h)=\\ro{3{.}000}$: recta horizontal."),
+           ("A", "¿Para qué valor de $k$ la función $f(x)=(2k-6)x+k$ es constante? ¿Cuál es esa constante?", "$k=\\ro{3}$; $f(x)=\\ro{3}$."),
+           ("A", "¿Es la recta $x=2$ el gráfico de una función constante? Justifica.", "\\ro{No}: es vertical; ni siquiera es función.")]
+    K.seccion("Función constante", S(6), "practica", "Trabaja con funciones constantes $f(x)=n$.", l6, cols=1, cols_sol=1, hab="Representar")
+    l7 = []
+    for (x1, y1), (x2, y2) in [((0, 1), (2, 5)), ((1, 4), (3, 0)), ((0, -3), (4, 5)), ((2, 3), (6, 5)), ((-1, 2), (1, 8)), ((0, 5), (5, 0)),
+                               ((3, 7), (5, 11)), ((-2, -1), (2, 1)), ((1, 1), (4, -5)), ((0, 2), (3, 2))]:
+        mm = Rt(y2 - y1, x2 - x1)
+        nn_ = y1 - mm * x1
+        l7.append(("M" if (x1 and x2) else "B", f"Determina la función afín que pasa por $({x1},{y1})$ y $({x2},{y2})$.",
+                   f"$m=\\dfrac{{{y2}-({y1})}}{{{x2}-({x1})}}={R(mm)}$: $f(x)=\\ro{{{F_(mm, nn_)}}}$."))
+    l7 += [("A", "Una función afín tiene pendiente $-3$ y pasa por $(2,1)$. Escríbela.", "$n=1+6=7$: $f(x)=\\ro{-3x+7}$."),
+           ("A", "Si $f$ es afín, $f(0)=4$ y $f(2)=10$, calcula $f(5)$.", "$f(x)=3x+4$: $f(5)=\\ro{19}$."),
+           ("A", "¿Están alineados $(0,1)$, $(2,5)$ y $(5,11)$? Justifica.", "$f(x)=2x+1$ y $f(5)=11$: \\ro{sí}.")]
+    K.seccion("Función a partir de puntos", S(7), "practica", "Calcula la pendiente $m=\\dfrac{y_2-y_1}{x_2-x_1}$ y luego el coeficiente de posición.", l7, cols=1, cols_sol=1, hab="Resolver problemas")
+    l8 = [("M", "Un taxi cobra $\\$800$ de bajada de bandera y $\\$500$ por km. Escribe $C(k)$ y calcula el costo de $7$ km.", "$C(k)=\\ro{500k+800}$; $C(7)=\\ro{\\$4{.}300}$."),
+          ("M", "Una vela de $24$ cm se consume $3$ cm por hora. Escribe $h(t)$ y calcula cuándo se apaga.", "$h(t)=\\ro{24-3t}$; se apaga a las \\ro{$8$ horas}."),
+          ("M", "Un plan de celular cuesta $\\$9{.}000$ fijos más $\\$40$ por minuto. Escribe $C(m)$ e interpreta $m$ y $n$.", "$C(m)=\\ro{40m+9{.}000}$: $40$ es el costo por minuto; $9{.}000$, el cargo fijo."),
+          ("M", "Un estanque tiene $1{.}200$ L y se vacía a $15$ L por minuto. ¿En cuánto tiempo quedan $450$ L?", "$1{.}200-15t=450\\Rightarrow\\ro{50}$ minutos."),
+          ("M", "Un vendedor gana $\\$400{.}000$ fijos más un $5\\%$ de sus ventas $v$. Escribe $S(v)$ y calcula su sueldo si vende $\\$2{.}000{.}000$.", "$S(v)=\\ro{0{,}05v+400{.}000}$; $\\ro{\\$500{.}000}$."),
+          ("A", "Una empresa A cobra $\\$20{.}000$ más $\\$150$ por km; otra B, $\\$300$ por km. ¿Desde cuántos km conviene A?", "$20{.}000+150k<300k\\Rightarrow k>133{,}\\overline{3}$: \\ro{desde $134$ km}."),
+          ("A", "La temperatura baja $6^\\circ$C por cada km de altura. Si a nivel del mar hay $20^\\circ$C, ¿a qué altura hay $-4^\\circ$C?", "$T(h)=20-6h=-4\\Rightarrow\\ro{4}$ km."),
+          ("A", "Un resorte mide $10$ cm y se alarga $2$ cm por cada kg colgado. ¿Cuánto mide con $3{,}5$ kg? ¿Qué peso lo deja en $25$ cm?", "$L=10+2p$: \\ro{$17$ cm}; \\ro{$7{,}5$ kg}."),
+          ("B", "Un kilo de pan cuesta $\\$1{.}500$. Escribe el costo $C(k)$ de $k$ kilos. ¿Es lineal o afín?", "$C(k)=\\ro{1{.}500k}$: \\ro{lineal}."),
+          ("B", "Un gimnasio cobra $\\$15{.}000$ de matrícula y $\\$20{.}000$ al mes. Escribe el costo de $x$ meses.", "$C(x)=\\ro{20{.}000x+15{.}000}$.")]
+    K.seccion("Problemas con funciones afines", S(8), "problema_rutinario", "Modela con una función afín y responde.", l8, cols=1, cols_sol=1, hab="Modelar")
+
+    # teoría
+    K.bloque(S(1), "Función afín",
+             "Una \\textbf{función afín} tiene la forma $f(x)=mx+n$. La \\textbf{pendiente} $m$ indica cuánto cambia $f(x)$ cuando $x$ aumenta en $1$ (la inclinación de la recta); el \\textbf{coeficiente de posición} $n$ es el valor de $f(0)$, donde la recta corta al eje $Y$. Su gráfica es una \\textbf{recta}; su dominio y su recorrido son todos los números (en este nivel, $\\mathbb{Q}$).",
+             "f(x)=mx+n", [("$f(x)=-2x+5$", "Pendiente $m=\\ro{-2}$; coeficiente de posición $n=\\ro{5}$.")],
+             observacion=["Si $n=0$, la función es \\textbf{lineal}; si $m=0$, es \\textbf{constante}."], n_ej=8)
+    K.bloque(S(2), "Intersecciones con los ejes",
+             "Con el eje $Y$: se evalúa $f(0)=n$, y el punto es $(0,n)$. Con el eje $X$: se resuelve $f(x)=0$, es decir, $x=-\\dfrac{n}{m}$, y el punto es $\\left(-\\dfrac{n}{m},0\\right)$.",
+             "", [("$f(x)=-2x+5$", "$f(0)=5$: $\\ro{(0,5)}$. $-2x+5=0\\Rightarrow x=2{,}5$: $\\ro{(2{,}5;\\ 0)}$.")], n_ej=8)
+    K.bloque(S(3), "Crecimiento y decrecimiento",
+             "Si $m>0$ la función es \\textbf{creciente} ($f(x)$ aumenta cuando $x$ aumenta); si $m<0$ es \\textbf{decreciente}; si $m=0$ es \\textbf{constante}. Mientras mayor es $|m|$, más inclinada es la recta.",
+             "", [("$f(x)=-2x+5$", "$m=-2<0$: \\ro{decreciente}."), ("$f(x)=3x$", "$m=3>0$: \\ro{creciente}.")], n_ej=8)
+    K.bloque(S(4), "Imagen y preimagen",
+             "La \\textbf{imagen} de un número se obtiene evaluando; la \\textbf{preimagen} de $k$ se obtiene resolviendo $f(x)=k$.",
+             "", [("$f(x)=-2x+5$: imagen de $3$ y preimagen de $1$.", "$f(3)=\\ro{-1}$; $-2x+5=1\\Rightarrow x=\\ro{2}$.")], n_ej=6, cols=1)
+    K.bloque(S(5), "Función lineal",
+             "Una \\textbf{función lineal} es de la forma $f(x)=mx$: es afín con $n=0$, su gráfica es una recta que \\textbf{pasa por el origen} y modela la proporcionalidad directa ($m$ es la constante de proporcionalidad).",
+             "f(x)=mx", [("$f(x)=3x$", "$f(0)=0$; $f(2)=6$; pasa por \\ro{$(0,0)$} y es creciente.")], n_ej=6, cols=1)
+    K.bloque(S(6), "Función constante",
+             "Una \\textbf{función constante} es de la forma $f(x)=n$: todas las imágenes son iguales. Su gráfica es una recta \\textbf{horizontal} que corta al eje $Y$ en $(0,n)$; su recorrido es $\\{n\\}$ y su pendiente es $0$.",
+             "f(x)=n", [("$f(x)=3$", "$f(-5)=f(0)=f(8)=\\ro{3}$; recorrido $\\ro{\\{3\\}}$.")], n_ej=6, cols=1)
+    K.bloque(S(7), "Función a partir de dos puntos",
+             "Si la recta pasa por $(x_1,y_1)$ y $(x_2,y_2)$, su pendiente es la razón de cambio $m=\\dfrac{y_2-y_1}{x_2-x_1}$. Luego se calcula $n$ reemplazando un punto en $y=mx+n$.",
+             "m=\\dfrac{y_2-y_1}{x_2-x_1}", [("Pasa por $(0,1)$ y $(2,5)$.", "$m=\\dfrac{5-1}{2-0}=2$ y $n=1$: $f(x)=\\ro{2x+1}$.")], n_ej=6, cols=1)
+    K.bloque(S(8), "Resolución de problemas", "",
+             problemas=("Un taxi cobra $\\$800$ de bajada de bandera y $\\$500$ por km. ¿Cuánto cuesta un viaje de $7$ km?",
+                        ["Se pide el costo de $7$ km.", "Cargo fijo $n=800$; costo por km $m=500$.", "$C(k)=500k+800$; $C(7)=3{.}500+800=4{.}300$.",
+                         "$\\$4{.}300$ es mayor que el cargo fijo, como se esperaba. Cuesta \\ro{$\\$4{.}300$}."]), n_ej=6)
+
+    # ítems
+    its = [(S(1), "B", "En $f(x)=-3x+7$, la pendiente y el coeficiente de posición son:", "$m=-3$, $n=7$", [("$m=7$, $n=-3$", "intercambia"), ("$m=3$, $n=7$", "olvida el signo"), ("$m=-3$, $n=0$", "cree que es lineal")], "Representar"),
+           (S(1), "M", "En $2x+3y=6$, la pendiente es:", "$-\\dfrac{2}{3}$", [("$2$", "lee el coeficiente de $x$"), ("$\\dfrac{2}{3}$", "olvida el signo"), ("$-\\dfrac{3}{2}$", "invierte")], "Representar"),
+           (S(1), "M", "En $f(x)=\\dfrac{x-4}{2}$, el coeficiente de posición es:", "$-2$", [("$-4$", "no divide"), ("$\\dfrac{1}{2}$", "da la pendiente"), ("$4$", "olvida el signo y no divide")], "Representar"),
+           (S(2), "B", "La función $f(x)=2x-6$ corta al eje $X$ en:", "$(3,0)$", [("$(0,-6)$", "da el corte con $Y$"), ("$(-3,0)$", "error de signo"), ("$(6,0)$", "no divide por $2$")], "Resolver problemas"),
+           (S(2), "B", "La función $f(x)=-4x+8$ corta al eje $Y$ en:", "$(0,8)$", [("$(2,0)$", "da el corte con $X$"), ("$(8,0)$", "invierte las coordenadas"), ("$(0,-4)$", "usa la pendiente")], "Resolver problemas"),
+           (S(2), "M", "La función $f(x)=\\dfrac{1}{3}x+2$ corta al eje $X$ en:", "$(-6,0)$", [("$(6,0)$", "error de signo"), ("$\\left(-\\dfrac{2}{3},0\\right)$", "multiplica en vez de dividir"), ("$(0,2)$", "da el corte con $Y$")], "Resolver problemas"),
+           (S(2), "A", "Si $f(x)=mx+4$ corta al eje $X$ en $(2,0)$, entonces $m$ es:", "$-2$", [("$2$", "error de signo"), ("$-\\dfrac{1}{2}$", "invierte"), ("$4$", "usa $n$")], "Resolver problemas"),
+           (S(3), "B", "¿Cuál función es decreciente?", "$f(x)=5-2x$", [("$f(x)=2x-5$", "mira el signo de $n$"), ("$f(x)=3$", "es constante"), ("$f(x)=\\dfrac{x}{2}$", "es creciente")], "Representar"),
+           (S(3), "M", "$f(x)=(k-2)x+1$ es creciente si:", "$k>2$", [("$k<2$", "invierte"), ("$k>0$", "olvida el $-2$"), ("$k=2$", "la hace constante")], "Argumentar"),
+           (S(3), "M", "Si $f$ es afín, $f(1)=4$ y $f(3)=0$, entonces $f$ es:", "decreciente", [("creciente", "mira solo el $4$"), ("constante", "no calcula $m$"), ("lineal", "confunde")], "Argumentar"),
+           (S(3), "A", "¿Cuál recta es más inclinada?", "$y=-5x$", [("$y=3x$", "compara sin valor absoluto"), ("$y=\\dfrac{1}{2}x+10$", "mira el coeficiente de posición"), ("$y=4$", "es horizontal")], "Argumentar"),
+           (S(4), "B", "Si $f(x)=-2x+5$, entonces $f(3)$ es:", "$-1$", [("$11$", "error de signo"), ("$1$", "resta mal"), ("$-6$", "olvida el $5$")], "Resolver problemas"),
+           (S(4), "M", "Si $f(x)=-2x+5$, la preimagen de $1$ es:", "$2$", [("$3$", "calcula $f(1)$"), ("$-2$", "error de signo"), ("$3$ y $-3$", "confunde con cuadrática")], "Resolver problemas"),
+           (S(4), "A", "Si $f(x)=2x-1$ con dominio $\\{0,1,2,3\\}$, su recorrido es:", "$\\{-1,1,3,5\\}$", [("$\\{0,1,2,3\\}$", "da el dominio"), ("$\\mathbb{Q}$", "no considera el dominio"), ("$\\{1,3,5,7\\}$", "suma $1$")], "Resolver problemas"),
+           (S(5), "B", "¿Cuál función es lineal?", "$f(x)=-4x$", [("$f(x)=-4x+1$", "es afín"), ("$f(x)=4$", "es constante"), ("$f(x)=x^2$", "es cuadrática")], "Representar"),
+           (S(5), "M", "Si $f$ es lineal y $f(3)=12$, entonces $f(5)$ es:", "$20$", [("$14$", "suma $2$"), ("$15$", "suma $3$"), ("$60$", "multiplica $12\\cdot5$")], "Resolver problemas"),
+           (S(5), "M", "La gráfica de una función lineal:", "pasa siempre por el origen", [("es siempre creciente", "puede ser decreciente"), ("es horizontal", "confunde con constante"), ("corta al eje $Y$ en $(0,1)$", "confunde")], "Representar"),
+           (S(6), "B", "La gráfica de $f(x)=-3$ es:", "una recta horizontal", [("una recta vertical", "confunde con $x=-3$"), ("una recta decreciente", "mira el signo"), ("un punto", "cree que es un solo valor")], "Representar"),
+           (S(6), "M", "El recorrido de $f(x)=4$ es:", "$\\{4\\}$", [("$\\mathbb{Q}$", "confunde con afín"), ("$\\{0\\}$", "usa la pendiente"), ("$\\{0,4\\}$", "mezcla pendiente y constante")], "Representar"),
+           (S(6), "A", "$f(x)=(2k-6)x+k$ es constante si $k$ vale:", "$3$", [("$6$", "no divide"), ("$-3$", "error de signo"), ("$0$", "anula $n$")], "Resolver problemas"),
+           (S(7), "B", "La pendiente de la recta que pasa por $(0,1)$ y $(2,5)$ es:", "$2$", [("$\\dfrac{1}{2}$", "invierte la razón"), ("$4$", "no divide"), ("$3$", "suma mal")], "Resolver problemas"),
+           (S(7), "M", "La función afín que pasa por $(1,4)$ y $(3,0)$ es:", "$f(x)=-2x+6$", [("$f(x)=2x+2$", "error de signo en $m$"), ("$f(x)=-2x+4$", "usa $n=4$"), ("$f(x)=-\\dfrac{1}{2}x+\\dfrac{9}{2}$", "invierte la razón")], "Resolver problemas"),
+           (S(7), "A", "Una función afín tiene pendiente $-3$ y pasa por $(2,1)$. Es:", "$f(x)=-3x+7$", [("$f(x)=-3x+1$", "usa la ordenada como $n$"), ("$f(x)=-3x-5$", "error de signo"), ("$f(x)=2x+1$", "usa el punto como coeficientes")], "Resolver problemas"),
+           (S(8), "B", "Un taxi cobra $\\$800$ fijos y $\\$500$ por km. ¿Qué función modela el costo?", "$C(k)=500k+800$", [("$C(k)=800k+500$", "intercambia"), ("$C(k)=1{.}300k$", "suma ambos"), ("$C(k)=500k$", "olvida el fijo")], "Modelar"),
+           (S(8), "M", "Una vela de $24$ cm baja $3$ cm por hora. Se apaga a las:", "$8$ horas", [("$72$ horas", "multiplica"), ("$21$ horas", "resta"), ("$27$ horas", "suma")], "Modelar"),
+           (S(8), "M", "Un estanque de $1{.}200$ L se vacía a $15$ L/min. Quedan $450$ L a los:", "$50$ min", [("$80$ min", "lo vacía entero"), ("$30$ min", "usa $450$ como lo que sale"), ("$110$ min", "suma")], "Modelar"),
+           (S(8), "A", "A cobra $\\$20{.}000+\\$150$ por km y B $\\$300$ por km. A conviene desde:", "$134$ km", [("$133$ km", "no redondea hacia arriba"), ("$67$ km", "divide por $300$"), ("$100$ km", "estima")], "Modelar")]
+    for sub, d_, e, ok, ds, h in its:
+        K.sm(sub, d_, e, ok, ds, hab=h)
+    vf = [(S(1), "B", "En $f(x)=4x-1$, la pendiente es $4$.", True, "Coeficiente de $x$."),
+          (S(1), "M", "En $f(x)=5-x$, la pendiente es $5$.", False, "Es $-1$."),
+          (S(2), "B", "Toda función afín corta al eje $Y$ en $(0,n)$.", True, "$f(0)=n$."),
+          (S(2), "M", "$f(x)=3x-6$ corta al eje $X$ en $(-2,0)$.", False, "En $(2,0)$."),
+          (S(3), "B", "Si $m<0$ la función es decreciente.", True, "Al aumentar $x$, $f(x)$ disminuye."),
+          (S(3), "M", "$f(x)=-2+3x$ es decreciente porque tiene un $-2$.", False, "Es creciente: $m=3$."),
+          (S(4), "M", "Si $f(x)=2x+3$, la preimagen de $7$ es $17$.", False, "Es $2$; $17$ es $f(7)$."),
+          (S(4), "A", "Una función afín con $m\\ne0$ no repite imágenes.", True, "Si $ma+n=mb+n$, entonces $a=b$."),
+          (S(5), "B", "Toda función lineal pasa por el origen.", True, "$f(0)=0$."),
+          (S(5), "M", "$f(x)=2x+1$ es lineal.", False, "Es afín: $f(0)=1$."),
+          (S(5), "A", "Si $f$ es lineal, $f(2a)=2f(a)$.", True, "$m\\cdot2a=2ma$."),
+          (S(6), "B", "La pendiente de una función constante es $0$.", True, "No cambia."),
+          (S(6), "M", "$f(x)=5$ corta al eje $X$.", False, "Es horizontal en $y=5$."),
+          (S(7), "M", "La recta que pasa por $(1,3)$ y $(2,5)$ tiene pendiente $2$.", True, "$\\dfrac{5-3}{2-1}$."),
+          (S(8), "M", "En $C(k)=500k+800$, el $800$ es el costo por kilómetro.", False, "Es el cargo fijo; $500$ es el costo por km."),
+          (S(8), "A", "Un gimnasio con matrícula y mensualidad se modela con una función lineal.", False, "Es afín: la matrícula es el coeficiente de posición.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(1), "B", "Relaciona cada función con su tipo.",
+         [("$f(x)=3x+2$", "afín"), ("$f(x)=-x$", "lineal"), ("$f(x)=7$", "constante"), ("$f(x)=x^2$", "no es afín")], ["inversa"])
+    K.tp(S(2), "M", "Relaciona cada función con su intersección con el eje $X$.",
+         [("$f(x)=2x-4$", "$(2,0)$"), ("$f(x)=x+3$", "$(-3,0)$"), ("$f(x)=-x+5$", "$(5,0)$"), ("$f(x)=3x$", "$(0,0)$")], ["$(0,5)$"])
+    K.tp(S(3), "M", "Relaciona cada función con su comportamiento.",
+         [("$f(x)=2x-1$", "creciente"), ("$f(x)=1-2x$", "decreciente"), ("$f(x)=-1$", "constante"), ("$f(x)=0{,}5x$", "creciente y lineal")], ["decreciente y lineal"])
+    K.tp(S(8), "M", "Relaciona cada situación con su función.",
+         [("Pan a $\\$1{.}500$ el kilo", "$1{.}500x$"), ("Taxi: $\\$800$ fijos y $\\$500$ por km", "$500x+800$"),
+          ("Estacionamiento a $\\$3{.}000$ el día", "$3{.}000$"), ("Vela de $24$ cm que baja $3$ cm por hora", "$24-3x$")], ["$800x+500$"])
+
+    ficha = {"numero": 4, "titulo": "Función afín, lineal y constante",
+             "oa": {"numero": "10", "texto": "Mostrar que comprenden la función afín:\\begin{itemize}\\item generalizándola como la suma de una constante con una función lineal;\\item trasladando funciones lineales en el plano cartesiano;\\item determinando el cambio constante de un intervalo a otro, de manera gráfica y simbólica, de manera manual y/o con software educativo;\\item relacionándola con el interés simple;\\item utilizándola para resolver problemas de la vida diaria y de otras asignaturas.\\end{itemize}"},
+             "objetivo": "Diferenciar entre funciones afines, lineales y constantes, evaluarlas, determinar sus intersecciones con los ejes, su dominio y recorrido, y usarlas para resolver problemas.",
+             "indicadores": ["Identifican la pendiente y el coeficiente de posición.", "Calculan las intersecciones con los ejes.",
+                             "Determinan si la función es creciente, decreciente o constante.", "Calculan imágenes y preimágenes.",
+                             "Distinguen funciones afines, lineales y constantes.", "Determinan una función afín a partir de dos puntos.",
+                             "Resuelven problemas que se modelan con funciones afines."],
+             "definicion": "Una \\textbf{función afín} es $f(x)=mx+n$; si $n=0$ es \\textbf{lineal} y si $m=0$ es \\textbf{constante}.",
+             "ejemplo": "$f(x)=-2x+5$: decreciente, corta al eje $Y$ en $(0,5)$ y al eje $X$ en $(2{,}5;\\ 0)$.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "8B", "funcion_lineal_y_afin", "I", "Función afín, lineal y constante", "OA 10",
+                      "Mostrar que comprenden la función afín: generalizándola como la suma de una constante con una función lineal; trasladando funciones lineales en el plano cartesiano; determinando el cambio constante de un intervalo a otro, de manera gráfica y simbólica, de manera manual y/o con software educativo; relacionándola con el interés simple; utilizándola para resolver problemas de la vida diaria y de otras asignaturas.",
+                      "Función afín, lineal y constante.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     ecuaciones()
     inecuaciones()
     relaciones()
+    afin()
