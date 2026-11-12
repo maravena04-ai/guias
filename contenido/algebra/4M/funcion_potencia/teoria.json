@@ -1,0 +1,437 @@
+{
+ "contenido": "4M-ALG-POT",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Funciones potencia",
+  "oa": {
+   "numero": "3",
+   "texto": "Construir modelos de situaciones o fenómenos de crecimiento, decrecimiento y periódicos que involucren funciones potencias de exponente entero y trigonométricas sen(x) y cos(x), de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información en ambientes digitales y redes sociales."
+  },
+  "objetivo": "Reconocer las características de las funciones potencia $f(x)=ax^n$ con $n$ entero y usarlas para modelar situaciones de crecimiento y decrecimiento.",
+  "indicadores": [
+   "Evalúan funciones potencia.",
+   "Determinan dominio, recorrido, simetría y monotonía según la paridad y el signo de $n$.",
+   "Reconocen asíntotas cuando $n<0$.",
+   "Describen el efecto del coeficiente $a$ y de las traslaciones.",
+   "Modelan situaciones con funciones potencia."
+  ],
+  "definicion": "Una \\textbf{función potencia} es $f(x)=ax^n$, con $a\\ne0$ y $n$ entero.",
+  "ejemplo": "$f(x)=x^3$ es impar y creciente; $f(x)=\\dfrac{1}{x^2}$ es par con asíntotas $x=0$ e $y=0$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-ALG-POT-01",
+   "titulo": "Función potencia y evaluación",
+   "explicacion": "Una \\textbf{función potencia} tiene la forma $f(x)=ax^n$, con $a\\ne0$ y $n$ entero: la variable está en la base y el exponente es fijo (al revés de la exponencial). Si $n<0$, $ax^n=\\dfrac{a}{x^{|n|}}$.",
+   "definicion": "f(x)=ax^n,\\quad a\\ne0,\\ n\\in\\mathbb{Z}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2x^{-3}$; $f\\left(\\dfrac12\\right)$",
+     "resolucion": "$2\\cdot2^3=\\ro{16}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Evalúa la función en el valor indicado.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^{3}$; calcula $f(2)$",
+      "solucion": "$f(2)=2^{3}=\\ro{8}$"
+     },
+     {
+      "enunciado": "$f(x)=2x^{2}$; calcula $f(-3)$",
+      "solucion": "$f(-3)=2\\cdot \\left(-3\\right)^{2}=\\ro{18}$"
+     },
+     {
+      "enunciado": "$f(x)=-x^{4}$; calcula $f(2)$",
+      "solucion": "$f(2)=-1\\cdot 2^{4}=\\ro{-16}$"
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{2}x^{3}$; calcula $f(4)$",
+      "solucion": "$f(4)=\\dfrac{1}{2}\\cdot 4^{3}=\\ro{32}$"
+     },
+     {
+      "enunciado": "$f(x)=-\\dfrac{1}{3}x^{3}$; calcula $f(-3)$",
+      "solucion": "$f(-3)=-\\dfrac{1}{3}\\cdot \\left(-3\\right)^{3}=\\ro{9}$"
+     },
+     {
+      "enunciado": "$f(x)=x^{5}$; calcula $f(-1)$",
+      "solucion": "$f(-1)=\\left(-1\\right)^{5}=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$f(x)=3x^{-1}$; calcula $f(6)$",
+      "solucion": "$f(6)=3\\cdot 6^{-1}=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "$f(x)=x^{-2}$; calcula $f(-2)$",
+      "solucion": "$f(-2)=\\left(-2\\right)^{-2}=\\ro{\\dfrac{1}{4}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-02",
+   "titulo": "Exponente natural par",
+   "explicacion": "Si $n$ es par y positivo, $f(x)=x^n$ tiene dominio $\\mathbb{R}$, recorrido $\\left[0,+\\infty\\right[$, es \\textbf{par} (simétrica respecto del eje $y$), decrece en $\\left]-\\infty,0\\right]$ y crece en $\\left[0,+\\infty\\right[$. Pasa por $(-1,1)$, $(0,0)$ y $(1,1)$; a mayor $n$, más plana cerca de $0$ y más empinada fuera de $[-1,1]$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^4$",
+     "resolucion": "$f(-2)=f(2)=\\ro{16}$; mínimo en $(0,0)$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina dominio, recorrido, simetría, monotonía y dos puntos de la gráfica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^{2}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left[0,+\\infty\\right[}$; par (simétrica respecto del eje $y$); decreciente en $\\left]-\\infty,0\\right]$ y creciente en $\\left[0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=x^{4}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left[0,+\\infty\\right[}$; par (simétrica respecto del eje $y$); decreciente en $\\left]-\\infty,0\\right]$ y creciente en $\\left[0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=x^{6}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left[0,+\\infty\\right[}$; par (simétrica respecto del eje $y$); decreciente en $\\left]-\\infty,0\\right]$ y creciente en $\\left[0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=2x^{2}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left[0,+\\infty\\right[}$; par (simétrica respecto del eje $y$); decreciente en $\\left]-\\infty,0\\right]$ y creciente en $\\left[0,+\\infty\\right[$; pasa por $(1,2)$ y $(-1,2)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=-x^{2}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left]-\\infty,0\\right]}$; par (simétrica respecto del eje $y$); creciente en $\\left]-\\infty,0\\right]$ y decreciente en $\\left[0,+\\infty\\right[$; pasa por $(1,-1)$ y $(-1,-1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=-3x^{4}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\left]-\\infty,0\\right]}$; par (simétrica respecto del eje $y$); creciente en $\\left]-\\infty,0\\right]$ y decreciente en $\\left[0,+\\infty\\right[$; pasa por $(1,-3)$ y $(-1,-3)$; sin asíntotas."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-03",
+   "titulo": "Exponente natural impar",
+   "explicacion": "Si $n$ es impar y positivo, $f(x)=x^n$ tiene dominio y recorrido $\\mathbb{R}$, es \\textbf{impar} (simétrica respecto del origen) y creciente. Pasa por $(-1,-1)$, $(0,0)$ y $(1,1)$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=x^3$",
+     "resolucion": "$f(-2)=\\ro{-8}$ y $f(2)=\\ro{8}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina dominio, recorrido, simetría, monotonía y dos puntos de la gráfica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^{3}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); creciente en $\\mathbb{R}$; pasa por $(1,1)$ y $(-1,-1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=x^{5}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); creciente en $\\mathbb{R}$; pasa por $(1,1)$ y $(-1,-1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=x$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); creciente en $\\mathbb{R}$; pasa por $(1,1)$ y $(-1,-1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=2x^{3}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); creciente en $\\mathbb{R}$; pasa por $(1,2)$ y $(-1,-2)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=-x^{3}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); decreciente en $\\mathbb{R}$; pasa por $(1,-1)$ y $(-1,1)$; sin asíntotas."
+     },
+     {
+      "enunciado": "$f(x)=-2x^{5}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}}$; recorrido $\\ro{\\mathbb{R}}$; impar (simétrica respecto del origen); decreciente en $\\mathbb{R}$; pasa por $(1,-2)$ y $(-1,2)$; sin asíntotas."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-04",
+   "titulo": "Exponente entero negativo",
+   "explicacion": "Si $n<0$, $f(x)=x^n=\\dfrac{1}{x^{|n|}}$ no está definida en $0$: su dominio es $\\mathbb{R}-\\{0\\}$ y tiene asíntotas $x=0$ e $y=0$. Con $|n|$ impar (como $\\dfrac1x$) es impar y su recorrido es $\\mathbb{R}-\\{0\\}$; con $|n|$ par (como $\\dfrac{1}{x^2}$) es par y su recorrido es $\\left]0,+\\infty\\right[$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=\\dfrac{1}{x^2}$",
+     "resolucion": "Par; asíntotas $x=0$, $y=0$; recorrido $\\ro{\\left]0,+\\infty\\right[}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina dominio, recorrido, simetría, monotonía, asíntotas y dos puntos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=x^{-1}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$; impar (simétrica respecto del origen); decreciente en $\\left]-\\infty,0\\right[$ y en $\\left]0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,-1)$; asíntotas $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "$f(x)=x^{-2}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\left]0,+\\infty\\right[}$; par (simétrica respecto del eje $y$); creciente en $\\left]-\\infty,0\\right[$ y decreciente en $\\left]0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,1)$; asíntotas $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "$f(x)=x^{-3}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$; impar (simétrica respecto del origen); decreciente en $\\left]-\\infty,0\\right[$ y en $\\left]0,+\\infty\\right[$; pasa por $(1,1)$ y $(-1,-1)$; asíntotas $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "$f(x)=2x^{-1}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$; impar (simétrica respecto del origen); decreciente en $\\left]-\\infty,0\\right[$ y en $\\left]0,+\\infty\\right[$; pasa por $(1,2)$ y $(-1,-2)$; asíntotas $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "$f(x)=-x^{-1}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$; impar (simétrica respecto del origen); creciente en $\\left]-\\infty,0\\right[$ y en $\\left]0,+\\infty\\right[$; pasa por $(1,-1)$ y $(-1,1)$; asíntotas $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "$f(x)=-x^{-2}$",
+      "solucion": "Dominio $\\ro{\\mathbb{R}-\\{0\\}}$; recorrido $\\ro{\\left]-\\infty,0\\right[}$; par (simétrica respecto del eje $y$); decreciente en $\\left]-\\infty,0\\right[$ y creciente en $\\left]0,+\\infty\\right[$; pasa por $(1,-1)$ y $(-1,-1)$; asíntotas $x=0$ e $y=0$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-05",
+   "titulo": "Efecto del coeficiente a",
+   "explicacion": "El coeficiente $a$ multiplica las imágenes: si $|a|>1$ estira verticalmente, si $0<|a|<1$ comprime, y si $a<0$ refleja respecto del eje $x$ (cambiando la monotonía y el recorrido).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=-2x^2$",
+     "resolucion": "Reflexión y estiramiento por $2$: recorrido $\\ro{\\left]-\\infty,0\\right]}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Describe el efecto de $a$ sobre la gráfica básica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=2x^{2}$ respecto de $y=x^{2}$",
+      "solucion": "\\ro{estiramiento vertical por $2$}."
+     },
+     {
+      "enunciado": "$f(x)=-x^{3}$ respecto de $y=x^{3}$",
+      "solucion": "\\ro{reflexión respecto del eje $x$}."
+     },
+     {
+      "enunciado": "$f(x)=-2x^{-1}$ respecto de $y=x^{-1}$",
+      "solucion": "\\ro{reflexión y estiramiento por $2$}."
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{3}x^{2}$ respecto de $y=x^{2}$",
+      "solucion": "\\ro{compresión vertical por $\\dfrac{1}{3}$}."
+     },
+     {
+      "enunciado": "$f(x)=-4x^{2}$ respecto de $y=x^{2}$",
+      "solucion": "\\ro{reflexión y estiramiento por $4$}."
+     },
+     {
+      "enunciado": "$f(x)=\\dfrac{1}{2}x^{3}$ respecto de $y=x^{3}$",
+      "solucion": "\\ro{compresión vertical por $\\dfrac{1}{2}$}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-06",
+   "titulo": "Características de la función potencia",
+   "explicacion": "Las características de $f(x)=ax^n$ dependen de la paridad y el signo de $n$, y del signo de $a$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Una función es \\textbf{par} si $f(-x)=f(x)$ e \\textbf{impar} si $f(-x)=-f(x)$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$n$ par positivo, $a>0$",
+     "resolucion": "Dom $\\mathbb{R}$; Rec $\\left[0,+\\infty\\right[$; par; mínimo en $(0,0)$."
+    },
+    {
+     "enunciado": "$n$ impar positivo, $a>0$",
+     "resolucion": "Dom y Rec $\\mathbb{R}$; impar; creciente."
+    },
+    {
+     "enunciado": "$n$ par negativo, $a>0$",
+     "resolucion": "Dom $\\mathbb{R}-\\{0\\}$; Rec $\\left]0,+\\infty\\right[$; par; asíntotas $x=0$, $y=0$."
+    },
+    {
+     "enunciado": "$n$ impar negativo, $a>0$",
+     "resolucion": "Dom y Rec $\\mathbb{R}-\\{0\\}$; impar; decreciente en cada intervalo; asíntotas."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responde y justifica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué funciones $ax^n$ son pares?",
+      "solucion": "Las de \\ro{$n$ par}."
+     },
+     {
+      "enunciado": "¿Qué funciones $ax^n$ tienen asíntotas?",
+      "solucion": "Las de \\ro{$n$ negativo}: $x=0$ e $y=0$."
+     },
+     {
+      "enunciado": "¿Qué tienen en común las gráficas de $x^2$, $x^4$ y $x^6$?",
+      "solucion": "Pasan por \\ro{$(-1,1)$, $(0,0)$ y $(1,1)$}, son pares y tienen recorrido $\\left[0,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "¿Qué tienen en común $x^{-1}$ y $x^{-3}$?",
+      "solucion": "Pasan por \\ro{$(1,1)$ y $(-1,-1)$}, son impares y tienen asíntotas $x=0$, $y=0$."
+     },
+     {
+      "enunciado": "¿El recorrido de $f(x)=x^5$ es $\\left[0,+\\infty\\right[$?",
+      "solucion": "\\ro{No}: es $\\mathbb{R}$, porque $n$ es impar."
+     },
+     {
+      "enunciado": "Una función $ax^n$ es par, decreciente para $x>0$ y tiene asíntotas. ¿Qué signo tiene $a$ y cómo es $n$?",
+      "solucion": "\\ro{$a>0$ y $n$ par negativo} (por ejemplo, $x^{-2}$)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-07",
+   "titulo": "Traslaciones",
+   "explicacion": "En $f(x)=a(x-h)^n+k$ la gráfica de $ax^n$ se traslada $h$ unidades horizontalmente y $k$ verticalmente: el punto $(0,0)$ pasa a $(h,k)$ y, si $n<0$, las asíntotas pasan a ser $x=h$ e $y=k$.",
+   "definicion": "f(x)=a(x-h)^n+k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=\\dfrac{1}{x-2}+3$",
+     "resolucion": "Asíntotas $\\ro{x=2}$ e $\\ro{y=3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Describe las transformaciones respecto de $y=x^n$ e indica el punto clave o las asíntotas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=(x-3)^{2}+1$",
+      "solucion": "Desde $x^{2}$: 3 a la derecha, 1 hacia arriba; vértice o centro en $\\ro{(3,1)}$."
+     },
+     {
+      "enunciado": "$f(x)=(x+2)^{3}$",
+      "solucion": "Desde $x^{3}$: 2 a la izquierda; vértice o centro en $\\ro{(-2,0)}$."
+     },
+     {
+      "enunciado": "$f(x)=x^{2}-4$",
+      "solucion": "Desde $x^{2}$: 4 hacia abajo; vértice o centro en $\\ro{(0,-4)}$."
+     },
+     {
+      "enunciado": "$f(x)=2x^{3}+1$",
+      "solucion": "Desde $x^{3}$: 1 hacia arriba, estiramiento por $2$; vértice o centro en $\\ro{(0,1)}$."
+     },
+     {
+      "enunciado": "$f(x)=(x-2)^{-1}$",
+      "solucion": "Desde $x^{-1}$: 2 a la derecha; asíntotas $\\ro{x=2}$ e $\\ro{y=0}$."
+     },
+     {
+      "enunciado": "$f(x)=x^{-2}+3$",
+      "solucion": "Desde $x^{-2}$: 3 hacia arriba; asíntotas $\\ro{x=0}$ e $\\ro{y=3}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-ALG-POT-08",
+   "titulo": "Modelación con funciones potencia",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Muchas magnitudes son proporcionales a una potencia de otra: áreas ($x^2$), volúmenes ($x^3$), leyes del inverso del cuadrado ($\\dfrac{k}{d^2}$) o proporcionalidad inversa ($\\dfrac{k}{x}$). Si $x$ se multiplica por $c$, $ax^n$ se multiplica por $c^n$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "La intensidad de la luz es $I(d)=\\dfrac{k}{d^2}$. Si la distancia se triplica, ¿qué pasa con la intensidad?",
+     "resolucion": "",
+     "pasos": [
+      "Se compara $I(3d)$ con $I(d)$.",
+      "$I(3d)=\\dfrac{k}{9d^2}=\\dfrac{1}{9}I(d)$.",
+      "La intensidad se divide por $9$."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Modela con una función potencia y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "El área de un cuadrado de lado $x$ es $A(x)=x^2$. ¿Qué pasa con el área si el lado se triplica?",
+      "solucion": "\\ro{Se multiplica por $9$}."
+     },
+     {
+      "enunciado": "El volumen de un cubo es $V(x)=x^3$. ¿Qué pasa si la arista se duplica?",
+      "solucion": "\\ro{Se multiplica por $8$}."
+     },
+     {
+      "enunciado": "La intensidad de la luz es $I(d)=\\dfrac{k}{d^2}$. Si la distancia se duplica, ¿qué pasa con la intensidad?",
+      "solucion": "\\ro{Se divide por $4$}."
+     },
+     {
+      "enunciado": "La fuerza de atracción entre dos cargas es inversamente proporcional al cuadrado de la distancia. Si $F(1)=36$ N, calcula $F(3)$.",
+      "solucion": "$F(d)=\\dfrac{36}{d^2}$: $\\ro{4}$ N."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
