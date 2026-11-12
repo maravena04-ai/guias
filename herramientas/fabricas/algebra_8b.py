@@ -254,9 +254,9 @@ def ineq(txt):
     lat = TX(l_) + TEXOP[next(o for o in OPS if o in txt)] + TX(r_)
     des = f"x{TEXOP[op]}{R(r0)}"
     if op in ("<", "<="):
-        iv = f"\\left]-\\infty,{R(r0)}\\right{'[' if op == '<' else ']'}"
+        iv = f"\\left]-\\infty,\\,{R(r0)}\\right{'[' if op == '<' else ']'}"
     else:
-        iv = f"\\left{'[' if op == '>=' else ']'}{R(r0)},+\\infty\\right["
+        iv = f"\\left{'[' if op == '>=' else ']'}{R(r0)},\\,+\\infty\\right["
     return lat, des, iv, r0, op
 
 
@@ -386,7 +386,7 @@ def inecuaciones():
         ok = f"${iv}$"
         inv = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op2]
         def ivf(r_, o_):
-            return f"$\\left]-\\infty,{R(r_)}\\right{'[' if o_ == '<' else ']'}$" if o_ in ("<", "<=") else f"$\\left{'[' if o_ == '>=' else ']'}{R(r_)},+\\infty\\right[$"
+            return f"$\\left]-\\infty,\\,{R(r_)}\\right{'[' if o_ == '<' else ']'}$" if o_ in ("<", "<=") else f"$\\left{'[' if o_ == '>=' else ']'}{R(r_)},\\,+\\infty\\right[$"
         cands = [(ivf(r0, inv), "no invierte el signo (o lo invierte sin razón)"), (ivf(-r0, op2), "error de signo al despejar"),
                  (ivf(r0, {"<": "<=", "<=": "<", ">": ">=", ">=": ">"}[op2]), "confunde intervalo abierto y cerrado"), (ivf(r0 + 1, op2), "error al reducir")]
         K.sm(sub, d_, f"La solución de ${lat}$ es:", ok, distintos(ok, cands), hab=h)
@@ -456,6 +456,256 @@ def inecuaciones():
                       "Inecuaciones lineales y problemas.", K.carpeta, subs))
 
 
+
+# ====================================================================================== RELACIONES Y FUNCIONES
+def conj(xs):
+    return "\\{" + ",".join(str(v) for v in xs) + "\\}"
+
+
+def pares(ps):
+    return "\\{" + ",".join(f"({u},{v})" for u, v in ps) + "\\}"
+
+
+def relaciones():
+    cod = "8B-ALG-FUN"
+    subs = ["Relación: dominio, codominio y recorrido", "Producto cartesiano", "Imagen y preimagen", "Relación y función",
+            "Notación y evaluación de funciones", "Tablas y gráficos de funciones"]
+    K = Contenido(cod, "contenido/algebra/8B/relaciones_funciones", "Relaciones y funciones", "Relaciones y funciones (OA 7)",
+                  "Relación, producto cartesiano, imagen y preimagen, concepto de función y evaluación", "OA 7")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+    rr = random.Random(77)
+
+    # 1. dominio, codominio y recorrido ---------------------------------------------
+    l1 = []
+    casos = [(["a", "b", "c", "d"], [1, 2, 3, 4, 5], [("a", 1), ("b", 2), ("c", 3), ("d", 4), ("d", 5)]),
+             (["a", "b", "c", "d", "e"], [1, 2, 3], [("a", 1), ("c", 3), ("e", 1)]),
+             ([1, 2, 3], [4, 5, 6, 7], [(1, 4), (2, 6), (3, 7)]), ([1, 2, 3, 4], ["x", "y"], [(1, "x"), (3, "x"), (4, "y")]),
+             ([0, 1, 2], [0, 1, 4, 9], [(0, 0), (1, 1), (2, 4)]), (["p", "q", "r"], [1, 2], [("p", 2), ("q", 2)]),
+             ([-1, 0, 1], [-2, 0, 2, 4], [(-1, -2), (0, 0), (1, 2)]), ([2, 4, 6, 8], [1, 2, 3, 4], [(2, 1), (4, 2), (6, 3), (8, 4)]),
+             (["m", "n"], [5, 6, 7], [("m", 5), ("m", 6), ("n", 7)]), ([1, 2, 3, 4, 5], [10, 20], [(1, 10), (2, 10), (5, 20)])]
+    for i, (A, B, R_) in enumerate(casos):
+        dom = sorted({u for u, _ in R_}, key=str)
+        rec = sorted({v for _, v in R_}, key=str)
+        l1.append(("B" if i < 6 else "M", f"Sea $A={conj(A)}$, $B={conj(B)}$ y $R={pares(R_)}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+                   f"$\\mathrm{{Dom}}(R)=\\ro{{{conj(dom)}}}$; codominio $\\ro{{{conj(B)}}}$; $\\mathrm{{Rec}}(R)=\\ro{{{conj(rec)}}}$."))
+    for regla, A in [("y=2x", [1, 2, 3]), ("y=x+3", [0, 1, 2, 3]), ("y=x^2", [-2, -1, 0, 1, 2]), ("y=10-x", [2, 4, 6]), ("y=3x-1", [0, 1, 2])]:
+        f_ = sp.lambdify(x, SY(regla.split("=")[1]))
+        ps = [(u, int(f_(u))) for u in A]
+        l1.append(("M", f"La relación $R$ asocia a cada $x\\in{conj(A)}$ el valor ${regla}$. Escríbela como pares ordenados y da su recorrido.",
+                   f"$R=\\ro{{{pares(ps)}}}$; $\\mathrm{{Rec}}(R)=\\ro{{{conj(sorted(set(v for _, v in ps)))}}}$."))
+    l1 += [("A", "En $A=\\{1,2,3,4\\}$ se define $R=\\{(x,y)\\in A\\times A\\mid x<y\\}$. Escribe $R$, su dominio y su recorrido.", "$R=\\{(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)\\}$; $\\mathrm{Dom}=\\ro{\\{1,2,3\\}}$, $\\mathrm{Rec}=\\ro{\\{2,3,4\\}}$."),
+           ("A", "En $A=\\{1,2,3,4,6\\}$ se define $R=\\{(x,y)\\in A\\times A\\mid y=2x\\}$. Escribe $R$, su dominio y su recorrido.", "$R=\\{(1,2),(2,4),(3,6)\\}$; $\\mathrm{Dom}=\\ro{\\{1,2,3\\}}$, $\\mathrm{Rec}=\\ro{\\{2,4,6\\}}$."),
+           ("A", "En $A=\\{1,2,3,4,5,6\\}$ se define $R=\\{(x,y)\\in A\\times A\\mid x\\text{ es divisor de }y,\\ x\\ne y\\}$. Escribe su recorrido.", "$\\mathrm{Rec}=\\ro{\\{2,3,4,5,6\\}}$."),
+           ("A", "¿Puede el recorrido de una relación tener más elementos que el codominio? Explica.", "\\ro{No}: el recorrido está contenido en el codominio.")]
+    K.seccion("Dominio, codominio y recorrido", S(1), "representacion", "Determina lo pedido para cada relación.", l1, cols=1, cols_sol=1, hab="Representar")
+
+    # 2. producto cartesiano ---------------------------------------------------------
+    l2 = []
+    for A, B in [([1, 2], ["a", "b", "c"]), ([5, 7, 9], ["z", "p"]), (["a", "b", "c"], ["a", "b", "c", "d"]), ([1, 2, 3, 4], ["a", "c"]),
+                 (["\\alpha", "\\beta"], ["\\star", "\\circ", "\\diamond"]), ([0, 1], [0, 1]), (["x"], [1, 2, 3]), ([2, 3], [4])]:
+        AB = [(u, v) for u in A for v in B]
+        big = len(AB) > 8
+        l2.append(("B" if not big else "M", f"Sea $A={conj(A)}$ y $B={conj(B)}$. Determina $A\\times B$ y su número de elementos.",
+                   ("$A\\times B=\\ro{" + pares(AB) + "}$" if not big else f"Tiene $\\ro{{{len(A)}\\cdot{len(B)}={len(AB)}}}$ pares, de $({A[0]},{B[0]})$ a $({A[-1]},{B[-1]})$") + f"; $\\ro{{{len(AB)}}}$ elementos."))
+    for na, nb in [(3, 4), (5, 2), (6, 6), (10, 3)]:
+        l2.append(("M", f"Si $A$ tiene ${na}$ elementos y $B$ tiene ${nb}$, ¿cuántos elementos tiene $A\\times B$?", f"$\\ro{{{na * nb}}}$."))
+    l2 += [("M", "Si $A=\\{1,2\\}$ y $B=\\{3,4\\}$, ¿es $A\\times B=B\\times A$? Justifica.", "\\ro{No}: $(1,3)\\in A\\times B$, pero $(1,3)\\notin B\\times A$."),
+           ("A", "Si $A\\times B$ tiene $12$ elementos y $A$ tiene $3$, ¿cuántos tiene $B$?", "$\\ro{4}$."),
+           ("A", "Si $A\\times A$ tiene $25$ elementos, ¿cuántos tiene $A$?", "$\\ro{5}$."),
+           ("A", "Sea $A=\\{1,2,3\\}$. ¿Cuántas relaciones de $A$ en $A$ contienen el par $(1,1)$ y otros dos pares?", "Se eligen $2$ de los $8$ pares restantes: $\\ro{28}$ relaciones.")]
+    K.seccion("Producto cartesiano", S(2), "practica", "Calcula el producto cartesiano o el número de pares.", l2, cols=1, cols_sol=1, hab="Representar")
+
+    # 3. imagen y preimagen ----------------------------------------------------------
+    l3 = [("B", "Sea $R=\\{(1,2),(2,3),(3,4),(4,5)\\}$. ¿Cuál es la imagen de $1$ y de $4$?", "\\ro{$2$ y $5$}."),
+          ("B", "Sea $R=\\{(1,2),(2,3),(3,4),(4,5)\\}$. ¿Cuál es la preimagen de $3$ y de $5$?", "\\ro{$2$ y $4$}."),
+          ("B", "Sea $C=\\{(a,b),(b,b),(c,b)\\}$. ¿Cuál es la preimagen de $b$?", "\\ro{$a$, $b$ y $c$}."),
+          ("B", "Sea $P=\\{(a,2),(b,4),(c,6)\\}$. ¿Cuál es la imagen de $a$?", "$\\ro{2}$."),
+          ("M", "Sea $R=\\{(\\circ,\\star),(\\star,\\clubsuit),(\\circ,\\clubsuit)\\}$. ¿Cuál es la preimagen de $\\clubsuit$ y las imágenes de $\\circ$?", "Preimagen de $\\clubsuit$: \\ro{$\\star$ y $\\circ$}; imágenes de $\\circ$: \\ro{$\\star$ y $\\clubsuit$}."),
+          ("M", "Sea $Q=\\{(1,1),(1,2),(1,3),(1,4)\\}$. ¿Cuál es la imagen de $1$?", "\\ro{$1$, $2$, $3$ y $4$} (tiene cuatro imágenes)."),
+          ("B", "Sea $Z=\\{(a,a),(b,b),(c,c),(d,d),(e,e)\\}$. ¿Cuál es la imagen de $a$?", "\\ro{$a$}."),
+          ("M", "Sea $R=\\{(a,2),(b,3),(c,4),(d,5),(e,2),(f,3)\\}$. ¿Cuál es la imagen de $f$ y la preimagen de $2$?", "Imagen de $f$: \\ro{$3$}; preimagen de $2$: \\ro{$a$ y $e$}."),
+          ("M", "Sea $R=\\{(a,1),(c,3),(e,1)\\}$ con $A=\\{a,b,c,d,e\\}$ y $B=\\{1,2,3\\}$. ¿Qué elementos de $A$ no tienen imagen? ¿Qué elementos de $B$ no tienen preimagen?", "Sin imagen: \\ro{$b$ y $d$}; sin preimagen: \\ro{$2$}.")]
+    for regla in ["2x+1", "x^2", "5-x", "3x-4", "{x}/{2}", "x^2-1"]:
+        f_ = SY(regla)
+        v0 = rr.choice([-2, -1, 2, 3, 4])
+        l3.append(("B", f"Si $f(x)={TX(regla)}$, ¿cuál es la imagen de ${v0}$?", f"$f({v0})=\\ro{{{R(f_.subs(x, v0))}}}$."))
+    for regla, k_ in [("2x+1", 9), ("5-x", -3), ("3x-4", 11), ("{x}/{2}", 7), ("4x+2", 0), ("x^2", 16), ("x^2+1", 10), ("-2x+6", 2)]:
+        f_ = SY(regla)
+        sols = sp.solve(sp.Eq(f_, k_), x)
+        l3.append(("M" if len(sols) == 1 else "A", f"Si $f(x)={TX(regla)}$, ¿cuál es la preimagen de ${k_}$?",
+                   ("$x=\\ro{" + R(sols[0]) + "}$." if len(sols) == 1 else "\\ro{" + " y ".join(f"${R(v)}$" for v in sorted(sols)) + "}.")))
+    for regla, k_ in [("x+7", 3), ("6x", -18), ("2x-5", 0), ("{x}/{3}+1", 4), ("7-3x", 1), ("5x+2", 12), ("{x-1}/{2}", -3), ("10-2x", 10)]:
+        sols = sp.solve(sp.Eq(SY(regla), k_), x)
+        l3.append(("M", f"Si $f(x)={TX(regla)}$, ¿cuál es la preimagen de ${k_}$?", f"$x=\\ro{{{R(sols[0])}}}$."))
+    K.seccion("Imagen y preimagen", S(3), "practica", "Determina la imagen o la preimagen pedida.", l3, cols=1, cols_sol=1, hab="Resolver problemas")
+
+    # 4. relación y función ----------------------------------------------------------
+    l4 = []
+    for R_, A in [([(1, 2), (2, 3), (3, 4)], [1, 2, 3]), ([(1, 2), (1, 3), (2, 4)], [1, 2]), ([(1, 5), (2, 5), (3, 5)], [1, 2, 3]),
+                  ([(1, 1), (2, 4)], [1, 2, 3]), ([("a", 1), ("b", 1), ("c", 2), ("d", 3)], ["a", "b", "c", "d"]), ([("a", 1), ("a", 2)], ["a"]),
+                  ([(0, 0), (1, 1), (-1, 1)], [-1, 0, 1]), ([(2, 3), (2, 3), (4, 5)], [2, 4]), ([(1, 4), (2, 5), (3, 6), (3, 7)], [1, 2, 3]),
+                  ([(-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4)], [-2, -1, 0, 1, 2])]:
+        dom = {u for u, _ in R_}
+        uni = all(len({v for u2, v in R_ if u2 == u}) == 1 for u in dom)
+        es = uni and dom == set(A)
+        why = ("cada elemento de $A$ tiene exactamente una imagen" if es else
+               "algún elemento tiene más de una imagen" if not uni else "algún elemento de $A$ no tiene imagen")
+        l4.append(("B" if len(R_) <= 3 else "M", f"Sea $A={conj(A)}$ y $R={pares(R_)}$. ¿Es $R$ una función de $A$ en su codominio?",
+                   f"\\ro{{{'Sí' if es else 'No'}}}: {why}."))
+    for tab, es, why in [("$x$: $1,2,3,4$; $y$: $3,5,7,9$", True, "a cada $x$ le corresponde un solo $y$"),
+                         ("$x$: $1,1,2,3$; $y$: $2,4,6,8$", False, "el $1$ tiene dos valores de $y$"),
+                         ("$x$: $-1,0,1,2$; $y$: $5,5,5,5$", True, "todos tienen una sola imagen, aunque sea la misma"),
+                         ("$x$: $4,4,9,9$; $y$: $2,-2,3,-3$", False, "el $4$ y el $9$ tienen dos imágenes")]:
+        l4.append(("M", f"¿Representa una función la tabla {tab}?", f"\\ro{{{'Sí' if es else 'No'}}}: {why}."))
+    l4 += [("A", "¿Toda función es una relación? ¿Toda relación es una función? Explica.", "Toda función es una relación, pero \\ro{no toda relación es función}: en una relación un elemento puede tener varias imágenes o ninguna."),
+           ("A", "¿Representa $y$ una función de $x$ la relación $x=y^2$, con $x,y$ números reales? Justifica.", "\\ro{No}: $x=4$ se relaciona con $y=2$ y con $y=-2$."),
+           ("A", "La relación que asocia a cada estudiante con su RUT, ¿es función? ¿Y la que asocia cada curso con sus estudiantes?", "La primera \\ro{sí} (un RUT por estudiante); la segunda \\ro{no} (un curso tiene muchos estudiantes)."),
+           ("A", "¿Qué condición debe cumplir un gráfico para representar una función?", "Toda recta vertical lo corta \\ro{a lo más en un punto} (en cada $x$ del dominio, exactamente en uno).")]
+    K.seccion("Relación y función", S(4), "practica", "Decide si es función y justifica.", l4, cols=1, cols_sol=1, hab="Argumentar")
+
+    # 5. notación y evaluación -------------------------------------------------------
+    l5 = []
+    for regla, vals in [("3x-2", [0, 2, -1]), ("x^2+1", [0, 3, -2]), ("-2x+5", [1, -3, 4]), ("{x+1}/{2}", [1, 5, -3]), ("x^2-x", [2, -1, 3]),
+                        ("4-x^2", [0, 1, -2]), ("2x^2-3x+1", [1, 0, 2]), ("{3x}/{4}-1", [4, 0, -8])]:
+        f_ = SY(regla)
+        l5.append(("B" if "^" not in regla else "M", f"Si $f(x)={TX(regla)}$, calcula " + ", ".join(f"$f({v})$" for v in vals) + ".",
+                   ", ".join(f"$f({v})=\\ro{{{R(f_.subs(x, v))}}}$" for v in vals) + "."))
+    for regla, expr_, res in [("2x+1", "f(3)+f(-1)", None), ("x^2", "f(2)\\cdot f(-3)", None), ("3x-4", "f(a+1)", 3 * a - 1), ("x^2+1", "f(a)-f(-a)", 0),
+                              ("5x", "f(2a)", 10 * a), ("x-2", "f(x+2)", x)]:
+        f_ = SY(regla)
+        if res is None:
+            val = sp.sympify(expr_.replace("\\cdot", "*").replace("f(", "F(")).subs("F", sp.Lambda(x, f_)) if False else None
+            if expr_ == "f(3)+f(-1)":
+                val = f_.subs(x, 3) + f_.subs(x, -1)
+            else:
+                val = f_.subs(x, 2) * f_.subs(x, -3)
+            l5.append(("M", f"Si $f(x)={TX(regla)}$, calcula ${expr_}$.", f"$\\ro{{{R(val)}}}$."))
+        else:
+            l5.append(("A", f"Si $f(x)={TX(regla)}$, calcula ${expr_}$.", f"$\\ro{{{P(res)}}}$."))
+    l5 += [("A", "Si $f(x)=ax+3$ y $f(2)=11$, ¿cuánto vale $a$?", "$2a+3=11\\Rightarrow a=\\ro{4}$."),
+           ("A", "Si $f(x)=2x+b$ y $f(-1)=5$, ¿cuánto vale $f(3)$?", "$b=7$: $f(3)=\\ro{13}$."),
+           ("M", "Un taxi cobra $f(k)=500k+800$ pesos por $k$ km. ¿Cuánto cuesta un viaje de $6$ km?", "$f(6)=\\ro{\\$3{.}800}$."),
+           ("M", "El costo de producir $n$ poleras es $C(n)=2{.}500n+30{.}000$. Calcula $C(20)$ e interprétalo.", "$C(20)=\\ro{\\$80{.}000}$: es el costo de producir $20$ poleras.")]
+    for regla, v0 in [("5x-3", 2), ("7-2x", -3), ("x^2+2x", -1), ("{2x-1}/{3}", 5), ("3x^2", -2), ("10-x^2", 4), ("x^3", -2), ("{x}/{4}+3", -8),
+                      ("6x+1", {1}/{2} if False else 0), ("-x+9", 9), ("2(x-1)", 6), ("x^2-4x+4", 2)]:
+        l5.append(("B" if "^" not in regla else "M", f"Si $f(x)={TX(regla)}$, calcula $f({v0})$.", f"$f({v0})=\\ro{{{R(SY(regla).subs(x, v0))}}}$."))
+    K.seccion("Notación y evaluación de funciones", S(5), "practica", "Evalúa la función en los valores indicados.", l5, cols=1, cols_sol=1, hab="Resolver problemas")
+
+    # 6. tablas y gráficos -----------------------------------------------------------
+    l6 = []
+    for m_, n_ in [(2, 1), (3, -2), (-1, 4), (Q2 := sp.Rational(1, 2), 0), (-2, 3), (5, 0)]:
+        f_ = m_ * x + n_
+        l6.append(("B", f"Completa la tabla de $f(x)={P(f_)}$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+                   "Pares: \\ro{" + ", ".join(f"$({v},{R(f_.subs(x, v))})$" for v in [-2, -1, 0, 1, 2]) + "}."))
+    for ps, regla in [([(0, 1), (1, 3), (2, 5), (3, 7)], "2x+1"), ([(0, 10), (1, 8), (2, 6), (3, 4)], "10-2x"), ([(1, 3), (2, 6), (3, 9), (4, 12)], "3x"),
+                      ([(0, -1), (2, 0), (4, 1), (6, 2)], "{x}/{2}-1")]:
+        l6.append(("M", f"Encuentra una regla $f(x)$ para la tabla de pares ${pares(ps)}$.", f"$f(x)=\\ro{{{TX(regla)}}}$."))
+    l6 += [("M", "Una vela de $20$ cm se consume $2$ cm por hora. Escribe la altura $h(t)$ y haz una tabla para $t=0,1,2,3,4$.", "$h(t)=\\ro{20-2t}$: $20,18,16,14,12$."),
+           ("M", "Un estanque tiene $50$ L y recibe $5$ L por minuto. Escribe $V(t)$ y calcula $V(8)$.", "$V(t)=\\ro{50+5t}$; $V(8)=\\ro{90}$ L."),
+           ("A", "En una tabla, cuando $x$ aumenta en $1$, $f(x)$ aumenta siempre en $3$, y $f(0)=-4$. Escribe $f(x)$ y calcula $f(10)$.", "$f(x)=\\ro{3x-4}$; $f(10)=\\ro{26}$."),
+           ("A", "Los puntos $(1,4)$, $(2,7)$ y $(3,10)$ están en la gráfica de una función de cambio constante. ¿Pertenece $(10,31)$?", "$f(x)=3x+1$: $f(10)=31$, \\ro{sí pertenece}."),
+           ("A", "¿Pueden los puntos $(2,5)$ y $(2,8)$ pertenecer a la gráfica de una misma función? Justifica.", "\\ro{No}: el $2$ tendría dos imágenes.")]
+    K.seccion("Tablas y gráficos de funciones", S(6), "representacion", "Representa la función con tablas, pares o reglas.", l6, cols=1, cols_sol=1, hab="Representar")
+
+    # ---------------------------------------------------------------- teoría
+    K.bloque(S(1), "Relación",
+             "Una \\textbf{relación} $R$ entre dos conjuntos $A$ y $B$ es un conjunto de pares ordenados $(a,b)$, con $a\\in A$ y $b\\in B$; es decir, $R\\subseteq A\\times B$. El \\textbf{dominio} de $R$ son los primeros elementos de los pares; el \\textbf{codominio} es el conjunto $B$ completo; el \\textbf{recorrido} son los segundos elementos de los pares. Se puede representar con un \\textbf{diagrama sagital}: flechas desde los elementos de $A$ hacia los de $B$.",
+             "\\mathrm{Dom}(R)=\\{a\\in A\\mid(a,b)\\in R\\},\\quad\\mathrm{Rec}(R)=\\{b\\in B\\mid(a,b)\\in R\\}",
+             [("$A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3\\}$, $R=\\{(a,1),(c,3),(e,1)\\}$.", "$\\mathrm{Dom}(R)=\\ro{\\{a,c,e\\}}$, codominio $\\ro{\\{1,2,3\\}}$, $\\mathrm{Rec}(R)=\\ro{\\{1,3\\}}$.")], n_ej=6, cols=1)
+    K.bloque(S(2), "Producto cartesiano",
+             "El \\textbf{producto cartesiano} $A\\times B$ es el conjunto de \\textbf{todos} los pares ordenados con primer elemento en $A$ y segundo en $B$. Si $A$ tiene $m$ elementos y $B$ tiene $n$, $A\\times B$ tiene $m\\cdot n$ pares.",
+             "A\\times B=\\{(a,b)\\mid a\\in A\\ \\text{y}\\ b\\in B\\}",
+             [("$A=\\{1,2\\}$, $B=\\{x,y\\}$.", "$A\\times B=\\ro{\\{(1,x),(1,y),(2,x),(2,y)\\}}$: $2\\cdot2=4$ pares.")], n_ej=6, cols=1)
+    K.bloque(S(3), "Imagen y preimagen",
+             "Si $(a,b)\\in R$, se dice que $b$ es \\textbf{imagen} de $a$ y que $a$ es \\textbf{preimagen} de $b$. El conjunto de las imágenes es el recorrido; el de las preimágenes es el dominio.",
+             "", [("$R=\\{(a,1),(c,3),(e,1)\\}$", "La imagen de $a$ es $1$; la de $c$ es $3$. La preimagen de $1$ es \\ro{$a$ y también $e$}; la de $3$ es \\ro{$c$}; $2$ no tiene preimagen, y $b$ y $d$ no tienen imagen.")], n_ej=8, cols=1)
+    K.bloque(S(4), "Relación y función",
+             "Una \\textbf{función} $f:A\\to B$ es una relación especial: \\textbf{a cada elemento de $A$ le corresponde exactamente un elemento de $B$}. Toda función es una relación, pero no toda relación es función: en una relación un elemento puede tener varias imágenes o ninguna.",
+             "f:A\\to B,\\quad x\\mapsto f(x)",
+             [("$A=\\{1,2,3\\}$, $R=\\{(1,5),(2,5),(3,5)\\}$.", "\\ro{Es función}: cada elemento tiene una sola imagen (que todas lleguen al $5$ no importa)."),
+              ("$A=\\{\\alpha,\\beta,\\delta\\}$, $R=\\{(\\alpha,1),(\\beta,2),(\\delta,1),(\\delta,3)\\}$.", "\\ro{No es función}: $\\delta$ tiene dos imágenes.")], n_ej=8, cols=1)
+    K.bloque(S(5), "Notación y evaluación de funciones",
+             "Una función se escribe $f(x)$: $f$ es su nombre y $x$ la variable independiente. \\textbf{Evaluar} $f$ en un número es reemplazar $x$ por ese número; el resultado es la imagen.",
+             "", [("$f(x)=3x-2$", "$f(4)=3\\cdot4-2=\\ro{10}$; $f(-1)=\\ro{-5}$.")], n_ej=6, cols=1)
+    K.bloque(S(6), "Tablas y gráficos de funciones",
+             "Una función se puede representar con una regla $f(x)$, con una tabla de valores, con pares ordenados o con un gráfico en el plano cartesiano. Un gráfico representa una función si \\textbf{cada recta vertical lo corta a lo más en un punto}.",
+             "", [("$f(x)=2x+1$ para $x=0,1,2$", "Tabla: $1,3,5$. Pares: $\\ro{(0,1),(1,3),(2,5)}$; en el gráfico, puntos sobre una recta.")], n_ej=6, cols=1)
+
+    # ---------------------------------------------------------------- ítems
+    its = [(S(1), "B", "Si $R=\\{(1,4),(2,6),(3,4)\\}$, su recorrido es:", "$\\{4,6\\}$", [("$\\{1,2,3\\}$", "da el dominio"), ("$\\{4,6,4\\}$", "repite elementos"), ("$\\{1,2,3,4,6\\}$", "une dominio y recorrido")], "Representar"),
+           (S(1), "B", "Si $R=\\{(a,1),(c,3),(e,1)\\}\\subseteq\\{a,b,c,d,e\\}\\times\\{1,2,3\\}$, su dominio es:", "$\\{a,c,e\\}$", [("$\\{a,b,c,d,e\\}$", "da el conjunto de partida completo"), ("$\\{1,3\\}$", "da el recorrido"), ("$\\{1,2,3\\}$", "da el codominio")], "Representar"),
+           (S(1), "M", "Si $R\\subseteq A\\times B$, siempre se cumple que:", "el recorrido está contenido en $B$", [("el recorrido es igual a $B$", "confunde recorrido con codominio"), ("el dominio es igual a $A$", "solo vale para funciones"), ("$A$ y $B$ tienen igual cantidad de elementos", "no es necesario")], "Argumentar"),
+           (S(1), "M", "En $A=\\{1,2,3,4\\}$, $R=\\{(x,y)\\mid x<y\\}$ tiene recorrido:", "$\\{2,3,4\\}$", [("$\\{1,2,3\\}$", "da el dominio"), ("$\\{1,2,3,4\\}$", "da todo $A$"), ("$\\{4\\}$", "toma solo el mayor")], "Resolver problemas"),
+           (S(2), "B", "Si $A=\\{1,2\\}$ y $B=\\{a,b,c\\}$, $A\\times B$ tiene:", "$6$ elementos", [("$5$ elementos", "suma"), ("$8$ elementos", "calcula $2^3$"), ("$9$ elementos", "calcula $3^2$")], "Resolver problemas"),
+           (S(2), "B", "¿Cuál par pertenece a $\\{1,2\\}\\times\\{x,y\\}$?", "$(2,x)$", [("$(x,2)$", "invierte el orden"), ("$(1,2)$", "toma ambos de $A$"), ("$(x,y)$", "toma ambos de $B$")], "Representar"),
+           (S(2), "M", "Si $A\\times B$ tiene $12$ elementos y $A$ tiene $3$, entonces $B$ tiene:", "$4$", [("$9$", "resta"), ("$36$", "multiplica"), ("$15$", "suma")], "Resolver problemas"),
+           (S(2), "A", "Si $A=\\{1,2\\}$ y $B=\\{3,4\\}$, ¿cuál es verdadera?", "$(1,3)\\in A\\times B$ y $(1,3)\\notin B\\times A$", [("$A\\times B=B\\times A$", "cree que es conmutativo"), ("$(3,1)\\in A\\times B$", "invierte el par"), ("$A\\times B$ tiene $4$ pares y $B\\times A$ tiene $2$", "cuenta mal")], "Argumentar"),
+           (S(3), "B", "Si $R=\\{(1,2),(2,3),(3,4)\\}$, la imagen de $2$ es:", "$3$", [("$1$", "da la preimagen"), ("$2$", "repite el número"), ("$4$", "toma el último")], "Resolver problemas"),
+           (S(3), "B", "Si $R=\\{(1,2),(2,3),(3,4)\\}$, la preimagen de $2$ es:", "$1$", [("$3$", "da la imagen"), ("$2$", "repite el número"), ("No tiene", "busca en el dominio")], "Resolver problemas"),
+           (S(3), "M", "Si $R=\\{(a,2),(b,3),(e,2),(f,3)\\}$, la preimagen de $2$ es:", "$a$ y $e$", [("solo $a$", "toma solo la primera"), ("$3$", "da otra imagen"), ("$b$ y $f$", "confunde con la de $3$")], "Resolver problemas"),
+           (S(3), "M", "Si $f(x)=3x-4$, la preimagen de $11$ es:", "$5$", [("$29$", "calcula la imagen"), ("$\\dfrac{7}{3}$", "resta en vez de sumar"), ("$15$", "suma $4$ sin dividir")], "Resolver problemas"),
+           (S(3), "A", "Si $f(x)=x^2+1$, la preimagen de $10$ es:", "$3$ y $-3$", [("solo $3$", "olvida la raíz negativa"), ("$101$", "calcula la imagen"), ("$\\pm\\sqrt{11}$", "suma $1$")], "Resolver problemas"),
+           (S(4), "B", "¿Cuál relación es una función de $A=\\{1,2,3\\}$ en $B$?", "$\\{(1,5),(2,5),(3,5)\\}$", [("$\\{(1,4),(1,5),(2,6),(3,7)\\}$", "el $1$ tiene dos imágenes"), ("$\\{(1,4),(2,5)\\}$", "el $3$ no tiene imagen"), ("$\\{(4,1),(5,2),(6,3)\\}$", "los pares están al revés")], "Argumentar"),
+           (S(4), "M", "La tabla $x$: $1,1,2,3$; $y$: $2,4,6,8$:", "no es función, porque el $1$ tiene dos imágenes", [("es función, porque los $y$ son distintos", "mira la columna equivocada"), ("es función, porque los $y$ son pares", "criterio sin sentido"), ("no es función, porque el $2$ tiene una imagen", "criterio incorrecto")], "Argumentar"),
+           (S(4), "M", "La tabla $x$: $-1,0,1,2$; $y$: $5,5,5,5$:", "es función", [("no es función, porque las imágenes se repiten", "confunde la condición"), ("no es función, porque no tiene negativos en $y$", "criterio sin sentido"), ("es relación pero no función", "confunde la condición")], "Argumentar"),
+           (S(4), "A", "Un gráfico representa una función si:", "toda recta vertical lo corta a lo más una vez", [("toda recta horizontal lo corta a lo más una vez", "confunde vertical con horizontal"), ("pasa por el origen", "condición innecesaria"), ("es una recta", "condición innecesaria")], "Argumentar"),
+           (S(4), "A", "¿Cuál afirmación es verdadera?", "Toda función es una relación", [("Toda relación es una función", "invierte la implicación"), ("Una función no puede repetir imágenes", "confunde con inyectiva"), ("Una relación siempre tiene dominio igual a $A$", "solo vale para funciones")], "Argumentar"),
+           (S(5), "B", "Si $f(x)=3x-2$, entonces $f(4)$ es:", "$10$", [("$14$", "suma $2$"), ("$\\dfrac{2}{3}$", "calcula la preimagen de $0$"), ("$32$", "pega $3$ y $4$")], "Resolver problemas"),
+           (S(5), "B", "Si $f(x)=x^2+1$, entonces $f(-2)$ es:", "$5$", [("$-3$", "calcula $-2^2$"), ("$-4$", "multiplica por $2$"), ("$3$", "suma $x+1$ sin elevar")], "Resolver problemas"),
+           (S(5), "M", "Si $f(x)=2x+1$, entonces $f(3)+f(-1)$ es:", "$6$", [("$f(2)$", "suma dentro"), ("$5$", "evalúa en $2$"), ("$8$", "error de signo")], "Resolver problemas"),
+           (S(5), "M", "Si $f(x)=ax+3$ y $f(2)=11$, entonces $a$ es:", "$4$", [("$7$", "resta $11-3$ sin dividir... y luego $-1$"), ("$8$", "no divide por $2$"), ("$\\dfrac{11}{2}$", "olvida el $3$")], "Resolver problemas"),
+           (S(5), "A", "Si $f(x)=3x-4$, entonces $f(a+1)$ es:", "$3a-1$", [("$3a-3$", "no multiplica el $1$"), ("$3a+1-4$", "no reduce... y no multiplica"), ("$3a-4+1$", "suma $1$ al final")], "Resolver problemas"),
+           (S(5), "A", "Un taxi cobra $f(k)=500k+800$. Con $\\$6{.}300$ se recorrieron:", "$11$ km", [("$12{,}6$ km", "olvida el cargo fijo"), ("$3{.}150{.}800$ km", "evalúa $f(6{.}300)$"), ("$14{,}2$ km", "suma el cargo fijo")], "Modelar"),
+           (S(6), "B", "Para $f(x)=2x+1$, el par que pertenece a su gráfico es:", "$(3,7)$", [("$(7,3)$", "invierte el par"), ("$(3,6)$", "olvida el $1$"), ("$(0,0)$", "cree que pasa por el origen")], "Representar"),
+           (S(6), "M", "La regla de la tabla $(0,1),(1,3),(2,5),(3,7)$ es:", "$f(x)=2x+1$", [("$f(x)=x+1$", "mira solo el primer par"), ("$f(x)=2x$", "olvida el valor inicial"), ("$f(x)=3x-2$", "usa solo el segundo par")], "Representar"),
+           (S(6), "M", "Una vela de $20$ cm baja $2$ cm por hora. Su altura es:", "$h(t)=20-2t$", [("$h(t)=20+2t$", "suma en vez de restar"), ("$h(t)=2t-20$", "invierte"), ("$h(t)=20t-2$", "intercambia los números")], "Modelar"),
+           (S(6), "A", "Si $f$ aumenta $3$ cada vez que $x$ aumenta $1$ y $f(0)=-4$, entonces $f(10)$ es:", "$26$", [("$30$", "olvida el $-4$"), ("$34$", "suma $4$"), ("$-1$", "suma solo un $3$")], "Resolver problemas"),
+           (S(6), "A", "¿Cuál par de puntos NO puede estar en el gráfico de una misma función?", "$(2,5)$ y $(2,8)$", [("$(2,5)$ y $(3,5)$", "las imágenes pueden repetirse"), ("$(0,0)$ y $(1,1)$", "es posible"), ("$(-1,4)$ y $(1,4)$", "las imágenes pueden repetirse")], "Argumentar")]
+    for sub, d_, e, ok, ds, h in its:
+        K.sm(sub, d_, e, ok, ds, hab=h)
+    vf = [(S(1), "B", "El codominio de una relación es el conjunto de llegada completo.", True, "El recorrido son las imágenes efectivas."),
+          (S(1), "M", "El recorrido de una relación siempre es igual al codominio.", False, "Puede ser un subconjunto."),
+          (S(2), "B", "$(1,a)$ y $(a,1)$ son el mismo par ordenado.", False, "El orden importa."),
+          (S(2), "M", "Si $A$ tiene $4$ elementos y $B$ tiene $3$, $A\\times B$ tiene $12$.", True, "$4\\cdot3$."),
+          (S(2), "A", "$A\\times B=B\\times A$ para cualquier par de conjuntos.", False, "Solo si $A=B$ (o alguno es vacío)."),
+          (S(3), "B", "En $R=\\{(1,2),(3,4)\\}$, la imagen de $3$ es $4$.", True, "Par $(3,4)$."),
+          (S(3), "M", "En una relación, un elemento puede tener más de una preimagen.", True, "Por ejemplo $(a,1)$ y $(e,1)$."),
+          (S(3), "M", "Si $f(x)=2x$, la preimagen de $8$ es $16$.", False, "Es $4$."),
+          (S(4), "B", "Toda función es una relación.", True, "Es una relación especial."),
+          (S(4), "B", "Toda relación es una función.", False, "Puede haber elementos con varias imágenes o sin imagen."),
+          (S(4), "M", "En una función, dos elementos distintos pueden tener la misma imagen.", True, "Lo que no puede pasar es que uno tenga dos imágenes."),
+          (S(4), "A", "La relación $x=y^2$ define a $y$ como función de $x$.", False, "$x=4$ tiene $y=2$ e $y=-2$."),
+          (S(5), "B", "Si $f(x)=x^2$, entonces $f(-3)=-9$.", False, "$(-3)^2=9$."),
+          (S(5), "M", "Si $f(x)=5x$, entonces $f(2a)=10a$.", True, "$5\\cdot2a$."),
+          (S(6), "M", "Los puntos $(0,1)$, $(1,3)$ y $(2,5)$ pertenecen a $f(x)=2x+1$.", True, "Se comprueba evaluando."),
+          (S(6), "A", "Un gráfico que una recta vertical corta en dos puntos representa una función.", False, "Ese $x$ tendría dos imágenes.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(1), "B", "Para $R=\\{(a,1),(c,3),(e,1)\\}\\subseteq\\{a,b,c,d,e\\}\\times\\{1,2,3\\}$, relaciona cada concepto con su conjunto.",
+         [("Dominio", "$\\{a,c,e\\}$"), ("Codominio", "$\\{1,2,3\\}$"), ("Recorrido", "$\\{1,3\\}$"), ("Conjunto de partida", "$\\{a,b,c,d,e\\}$")], ["$\\{b,d\\}$"])
+    K.tp(S(5), "M", "Si $f(x)=2x-3$, relaciona cada expresión con su valor.",
+         [("$f(0)$", "$-3$"), ("$f(2)$", "$1$"), ("$f(-1)$", "$-5$"), ("$f(5)$", "$7$")], ["$3$"])
+    K.tp(S(4), "M", "Relaciona cada relación en $A=\\{1,2\\}$ con su clasificación.",
+         [("$\\{(1,3),(2,4)\\}$", "función con imágenes distintas"), ("$\\{(1,3),(2,3)\\}$", "función con imagen repetida"), ("$\\{(1,3),(1,4)\\}$", "no es función: el $1$ tiene dos imágenes"),
+          ("$\\{(1,3)\\}$", "no es función: el $2$ no tiene imagen")], ["no es relación"])
+    K.tp(S(6), "M", "Relaciona cada tabla con su regla.",
+         [("$(0,1),(1,3),(2,5)$", "$2x+1$"), ("$(0,0),(1,3),(2,6)$", "$3x$"), ("$(0,4),(1,3),(2,2)$", "$4-x$"), ("$(0,0),(1,1),(2,4)$", "$x^2$")], ["$x+1$"])
+
+    ficha = {"numero": 3, "titulo": "Relaciones y funciones",
+             "oa": {"numero": "7", "texto": "Mostrar que comprenden la noción de función por medio de un cambio lineal:\\begin{itemize}\\item utilizando tablas;\\item usando metáforas de máquinas;\\item estableciendo reglas entre $x$ e $y$;\\item representando de manera gráfica (plano cartesiano, diagramas de Venn), de manera manual y/o con software educativo.\\end{itemize}"},
+             "objetivo": "Diferenciar entre relaciones y funciones y comprender el concepto de función.",
+             "indicadores": ["Determinan dominio, codominio y recorrido de una relación.", "Calculan productos cartesianos.",
+                             "Determinan imágenes y preimágenes.", "Distinguen relaciones que son funciones de las que no lo son, y lo justifican.",
+                             "Evalúan funciones y las representan con tablas, pares ordenados y reglas."],
+             "definicion": "Una \\textbf{función} $f:A\\to B$ es una relación que asigna a cada elemento de $A$ exactamente un elemento de $B$.",
+             "ejemplo": "$\\{(1,5),(2,5),(3,5)\\}$ es función de $\\{1,2,3\\}$ en $\\{5\\}$; $\\{(1,4),(1,5)\\}$ no lo es.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "8B", "funcion_lineal_y_afin", "I", "Relaciones y funciones", "OA 7",
+                      "Mostrar que comprenden la noción de función por medio de un cambio lineal: utilizando tablas; usando metáforas de máquinas; estableciendo reglas entre x e y; representando de manera gráfica (plano cartesiano, diagramas de Venn), de manera manual y/o con software educativo.",
+                      "Relaciones y noción de función.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     ecuaciones()
     inecuaciones()
+    relaciones()

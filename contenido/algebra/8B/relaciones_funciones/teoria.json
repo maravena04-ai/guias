@@ -1,0 +1,338 @@
+{
+ "contenido": "8B-ALG-FUN",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Relaciones y funciones",
+  "oa": {
+   "numero": "7",
+   "texto": "Mostrar que comprenden la noción de función por medio de un cambio lineal:\\begin{itemize}\\item utilizando tablas;\\item usando metáforas de máquinas;\\item estableciendo reglas entre $x$ e $y$;\\item representando de manera gráfica (plano cartesiano, diagramas de Venn), de manera manual y/o con software educativo.\\end{itemize}"
+  },
+  "objetivo": "Diferenciar entre relaciones y funciones y comprender el concepto de función.",
+  "indicadores": [
+   "Determinan dominio, codominio y recorrido de una relación.",
+   "Calculan productos cartesianos.",
+   "Determinan imágenes y preimágenes.",
+   "Distinguen relaciones que son funciones de las que no lo son, y lo justifican.",
+   "Evalúan funciones y las representan con tablas, pares ordenados y reglas."
+  ],
+  "definicion": "Una \\textbf{función} $f:A\\to B$ es una relación que asigna a cada elemento de $A$ exactamente un elemento de $B$.",
+  "ejemplo": "$\\{(1,5),(2,5),(3,5)\\}$ es función de $\\{1,2,3\\}$ en $\\{5\\}$; $\\{(1,4),(1,5)\\}$ no lo es.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-ALG-FUN-01",
+   "titulo": "Relación",
+   "explicacion": "Una \\textbf{relación} $R$ entre dos conjuntos $A$ y $B$ es un conjunto de pares ordenados $(a,b)$, con $a\\in A$ y $b\\in B$; es decir, $R\\subseteq A\\times B$. El \\textbf{dominio} de $R$ son los primeros elementos de los pares; el \\textbf{codominio} es el conjunto $B$ completo; el \\textbf{recorrido} son los segundos elementos de los pares. Se puede representar con un \\textbf{diagrama sagital}: flechas desde los elementos de $A$ hacia los de $B$.",
+   "definicion": "\\mathrm{Dom}(R)=\\{a\\in A\\mid(a,b)\\in R\\},\\quad\\mathrm{Rec}(R)=\\{b\\in B\\mid(a,b)\\in R\\}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3\\}$, $R=\\{(a,1),(c,3),(e,1)\\}$.",
+     "resolucion": "$\\mathrm{Dom}(R)=\\ro{\\{a,c,e\\}}$, codominio $\\ro{\\{1,2,3\\}}$, $\\mathrm{Rec}(R)=\\ro{\\{1,3\\}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina lo pedido para cada relación.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sea $A=\\{a,b,c,d\\}$, $B=\\{1,2,3,4,5\\}$ y $R=\\{(a,1),(b,2),(c,3),(d,4),(d,5)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{a,b,c,d\\}}$; codominio $\\ro{\\{1,2,3,4,5\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{1,2,3,4,5\\}}$."
+     },
+     {
+      "enunciado": "Sea $A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3\\}$ y $R=\\{(a,1),(c,3),(e,1)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{a,c,e\\}}$; codominio $\\ro{\\{1,2,3\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{1,3\\}}$."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2,3\\}$, $B=\\{4,5,6,7\\}$ y $R=\\{(1,4),(2,6),(3,7)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{1,2,3\\}}$; codominio $\\ro{\\{4,5,6,7\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{4,6,7\\}}$."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2,3,4\\}$, $B=\\{x,y\\}$ y $R=\\{(1,x),(3,x),(4,y)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{1,3,4\\}}$; codominio $\\ro{\\{x,y\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{x,y\\}}$."
+     },
+     {
+      "enunciado": "Sea $A=\\{0,1,2\\}$, $B=\\{0,1,4,9\\}$ y $R=\\{(0,0),(1,1),(2,4)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{0,1,2\\}}$; codominio $\\ro{\\{0,1,4,9\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{0,1,4\\}}$."
+     },
+     {
+      "enunciado": "Sea $A=\\{p,q,r\\}$, $B=\\{1,2\\}$ y $R=\\{(p,2),(q,2)\\}\\subseteq A\\times B$. Determina dominio, codominio y recorrido de $R$.",
+      "solucion": "$\\mathrm{Dom}(R)=\\ro{\\{p,q\\}}$; codominio $\\ro{\\{1,2\\}}$; $\\mathrm{Rec}(R)=\\ro{\\{2\\}}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-FUN-02",
+   "titulo": "Producto cartesiano",
+   "explicacion": "El \\textbf{producto cartesiano} $A\\times B$ es el conjunto de \\textbf{todos} los pares ordenados con primer elemento en $A$ y segundo en $B$. Si $A$ tiene $m$ elementos y $B$ tiene $n$, $A\\times B$ tiene $m\\cdot n$ pares.",
+   "definicion": "A\\times B=\\{(a,b)\\mid a\\in A\\ \\text{y}\\ b\\in B\\}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A=\\{1,2\\}$, $B=\\{x,y\\}$.",
+     "resolucion": "$A\\times B=\\ro{\\{(1,x),(1,y),(2,x),(2,y)\\}}$: $2\\cdot2=4$ pares."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el producto cartesiano o el número de pares.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sea $A=\\{1,2\\}$ y $B=\\{a,b,c\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\\}}$; $\\ro{6}$ elementos."
+     },
+     {
+      "enunciado": "Sea $A=\\{5,7,9\\}$ y $B=\\{z,p\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(5,z),(5,p),(7,z),(7,p),(9,z),(9,p)\\}}$; $\\ro{6}$ elementos."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2,3,4\\}$ y $B=\\{a,c\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(1,a),(1,c),(2,a),(2,c),(3,a),(3,c),(4,a),(4,c)\\}}$; $\\ro{8}$ elementos."
+     },
+     {
+      "enunciado": "Sea $A=\\{\\alpha,\\beta\\}$ y $B=\\{\\star,\\circ,\\diamond\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(\\alpha,\\star),(\\alpha,\\circ),(\\alpha,\\diamond),(\\beta,\\star),(\\beta,\\circ),(\\beta,\\diamond)\\}}$; $\\ro{6}$ elementos."
+     },
+     {
+      "enunciado": "Sea $A=\\{0,1\\}$ y $B=\\{0,1\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(0,0),(0,1),(1,0),(1,1)\\}}$; $\\ro{4}$ elementos."
+     },
+     {
+      "enunciado": "Sea $A=\\{x\\}$ y $B=\\{1,2,3\\}$. Determina $A\\times B$ y su número de elementos.",
+      "solucion": "$A\\times B=\\ro{\\{(x,1),(x,2),(x,3)\\}}$; $\\ro{3}$ elementos."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-FUN-03",
+   "titulo": "Imagen y preimagen",
+   "explicacion": "Si $(a,b)\\in R$, se dice que $b$ es \\textbf{imagen} de $a$ y que $a$ es \\textbf{preimagen} de $b$. El conjunto de las imágenes es el recorrido; el de las preimágenes es el dominio.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$R=\\{(a,1),(c,3),(e,1)\\}$",
+     "resolucion": "La imagen de $a$ es $1$; la de $c$ es $3$. La preimagen de $1$ es \\ro{$a$ y también $e$}; la de $3$ es \\ro{$c$}; $2$ no tiene preimagen, y $b$ y $d$ no tienen imagen."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina la imagen o la preimagen pedida.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sea $R=\\{(1,2),(2,3),(3,4),(4,5)\\}$. ¿Cuál es la imagen de $1$ y de $4$?",
+      "solucion": "\\ro{$2$ y $5$}."
+     },
+     {
+      "enunciado": "Sea $R=\\{(1,2),(2,3),(3,4),(4,5)\\}$. ¿Cuál es la preimagen de $3$ y de $5$?",
+      "solucion": "\\ro{$2$ y $4$}."
+     },
+     {
+      "enunciado": "Sea $C=\\{(a,b),(b,b),(c,b)\\}$. ¿Cuál es la preimagen de $b$?",
+      "solucion": "\\ro{$a$, $b$ y $c$}."
+     },
+     {
+      "enunciado": "Sea $P=\\{(a,2),(b,4),(c,6)\\}$. ¿Cuál es la imagen de $a$?",
+      "solucion": "$\\ro{2}$."
+     },
+     {
+      "enunciado": "Sea $Z=\\{(a,a),(b,b),(c,c),(d,d),(e,e)\\}$. ¿Cuál es la imagen de $a$?",
+      "solucion": "\\ro{$a$}."
+     },
+     {
+      "enunciado": "Si $f(x)=2x+1$, ¿cuál es la imagen de $2$?",
+      "solucion": "$f(2)=\\ro{5}$."
+     },
+     {
+      "enunciado": "Si $f(x)=x^2$, ¿cuál es la imagen de $2$?",
+      "solucion": "$f(2)=\\ro{4}$."
+     },
+     {
+      "enunciado": "Si $f(x)=5-x$, ¿cuál es la imagen de $-1$?",
+      "solucion": "$f(-1)=\\ro{6}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-FUN-04",
+   "titulo": "Relación y función",
+   "explicacion": "Una \\textbf{función} $f:A\\to B$ es una relación especial: \\textbf{a cada elemento de $A$ le corresponde exactamente un elemento de $B$}. Toda función es una relación, pero no toda relación es función: en una relación un elemento puede tener varias imágenes o ninguna.",
+   "definicion": "f:A\\to B,\\quad x\\mapsto f(x)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A=\\{1,2,3\\}$, $R=\\{(1,5),(2,5),(3,5)\\}$.",
+     "resolucion": "\\ro{Es función}: cada elemento tiene una sola imagen (que todas lleguen al $5$ no importa)."
+    },
+    {
+     "enunciado": "$A=\\{\\alpha,\\beta,\\delta\\}$, $R=\\{(\\alpha,1),(\\beta,2),(\\delta,1),(\\delta,3)\\}$.",
+     "resolucion": "\\ro{No es función}: $\\delta$ tiene dos imágenes."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Decide si es función y justifica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sea $A=\\{1,2,3\\}$ y $R=\\{(1,2),(2,3),(3,4)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{Sí}: cada elemento de $A$ tiene exactamente una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2\\}$ y $R=\\{(1,2),(1,3),(2,4)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{No}: algún elemento tiene más de una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2,3\\}$ y $R=\\{(1,5),(2,5),(3,5)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{Sí}: cada elemento de $A$ tiene exactamente una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{1,2,3\\}$ y $R=\\{(1,1),(2,4)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{No}: algún elemento de $A$ no tiene imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{a\\}$ y $R=\\{(a,1),(a,2)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{No}: algún elemento tiene más de una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{-1,0,1\\}$ y $R=\\{(0,0),(1,1),(-1,1)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{Sí}: cada elemento de $A$ tiene exactamente una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{2,4\\}$ y $R=\\{(2,3),(2,3),(4,5)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{Sí}: cada elemento de $A$ tiene exactamente una imagen."
+     },
+     {
+      "enunciado": "Sea $A=\\{a,b,c,d\\}$ y $R=\\{(a,1),(b,1),(c,2),(d,3)\\}$. ¿Es $R$ una función de $A$ en su codominio?",
+      "solucion": "\\ro{Sí}: cada elemento de $A$ tiene exactamente una imagen."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-FUN-05",
+   "titulo": "Notación y evaluación de funciones",
+   "explicacion": "Una función se escribe $f(x)$: $f$ es su nombre y $x$ la variable independiente. \\textbf{Evaluar} $f$ en un número es reemplazar $x$ por ese número; el resultado es la imagen.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3x-2$",
+     "resolucion": "$f(4)=3\\cdot4-2=\\ro{10}$; $f(-1)=\\ro{-5}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Evalúa la función en los valores indicados.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $f(x)=3x-2$, calcula $f(0)$, $f(2)$, $f(-1)$.",
+      "solucion": "$f(0)=\\ro{-2}$, $f(2)=\\ro{4}$, $f(-1)=\\ro{-5}$."
+     },
+     {
+      "enunciado": "Si $f(x)=-2x+5$, calcula $f(1)$, $f(-3)$, $f(4)$.",
+      "solucion": "$f(1)=\\ro{3}$, $f(-3)=\\ro{11}$, $f(4)=\\ro{-3}$."
+     },
+     {
+      "enunciado": "Si $f(x)=\\dfrac{x+1}{2}$, calcula $f(1)$, $f(5)$, $f(-3)$.",
+      "solucion": "$f(1)=\\ro{1}$, $f(5)=\\ro{3}$, $f(-3)=\\ro{-1}$."
+     },
+     {
+      "enunciado": "Si $f(x)=\\dfrac{3x}{4}-1$, calcula $f(4)$, $f(0)$, $f(-8)$.",
+      "solucion": "$f(4)=\\ro{2}$, $f(0)=\\ro{-1}$, $f(-8)=\\ro{-7}$."
+     },
+     {
+      "enunciado": "Si $f(x)=5x-3$, calcula $f(2)$.",
+      "solucion": "$f(2)=\\ro{7}$."
+     },
+     {
+      "enunciado": "Si $f(x)=7-2x$, calcula $f(-3)$.",
+      "solucion": "$f(-3)=\\ro{13}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-FUN-06",
+   "titulo": "Tablas y gráficos de funciones",
+   "explicacion": "Una función se puede representar con una regla $f(x)$, con una tabla de valores, con pares ordenados o con un gráfico en el plano cartesiano. Un gráfico representa una función si \\textbf{cada recta vertical lo corta a lo más en un punto}.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2x+1$ para $x=0,1,2$",
+     "resolucion": "Tabla: $1,3,5$. Pares: $\\ro{(0,1),(1,3),(2,5)}$; en el gráfico, puntos sobre una recta."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Representa la función con tablas, pares o reglas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Completa la tabla de $f(x)=2x+1$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,-3)$, $(-1,-1)$, $(0,1)$, $(1,3)$, $(2,5)$}."
+     },
+     {
+      "enunciado": "Completa la tabla de $f(x)=3x-2$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,-8)$, $(-1,-5)$, $(0,-2)$, $(1,1)$, $(2,4)$}."
+     },
+     {
+      "enunciado": "Completa la tabla de $f(x)=-x+4$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,6)$, $(-1,5)$, $(0,4)$, $(1,3)$, $(2,2)$}."
+     },
+     {
+      "enunciado": "Completa la tabla de $f(x)=\\dfrac{1}{2}x$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,-1)$, $(-1,-\\dfrac{1}{2})$, $(0,0)$, $(1,\\dfrac{1}{2})$, $(2,1)$}."
+     },
+     {
+      "enunciado": "Completa la tabla de $f(x)=-2x+3$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,7)$, $(-1,5)$, $(0,3)$, $(1,1)$, $(2,-1)$}."
+     },
+     {
+      "enunciado": "Completa la tabla de $f(x)=5x$ para $x=-2,-1,0,1,2$ y escribe los pares ordenados.",
+      "solucion": "Pares: \\ro{$(-2,-10)$, $(-1,-5)$, $(0,0)$, $(1,5)$, $(2,10)$}."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
