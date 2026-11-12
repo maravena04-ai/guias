@@ -278,7 +278,7 @@ def inecuaciones():
         na, nb = f_(a1), f_(b1)
         rel = "<" if na < nb else ">"
         l1.append(("B", f"Se sabe que ${a1}<{b1}$. Si a ambos lados se le {op_.replace('suma', 'suma').replace('resta', 'resta')}, ¿qué desigualdad se obtiene?",
-                   f"${R(na)}\\ro{{{rel}}}{R(nb)}$" + (" (el signo se invierte)." if rel == ">" else ".")))
+                   f"$\\ro{{{R(na)}{rel}{R(nb)}}}$" + (" (el signo se invierte)." if rel == ">" else ".")))
     l1 += [("M", "Si $a<b$ y $c<0$, ¿qué relación hay entre $ac$ y $bc$?", "$\\ro{ac>bc}$: al multiplicar por un negativo se invierte."),
            ("M", "Si $a<b$ y $b<c$, ¿qué se puede concluir?", "$\\ro{a<c}$ (propiedad transitiva)."),
            ("M", "Si $x>5$, ¿qué se puede decir de $-x$?", "$\\ro{-x<-5}$."),
