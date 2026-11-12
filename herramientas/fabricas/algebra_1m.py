@@ -622,7 +622,219 @@ def recta():
                       "Ecuación de la recta en el plano cartesiano.", K.carpeta, subs))
 
 
+
+# ====================================================================================== SISTEMAS DE ECUACIONES
+def SIST(e1, e2):
+    """Sistema en texto simple -> (LaTeX, solución) con solución 'unica' (x,y), 'infinitas' o 'ninguna'."""
+    E1, E2 = SY(e1), SY(e2)
+    A, bb = sp.linear_eq_to_matrix([E1, E2], [x, y])
+    Ab = A.row_join(bb)
+    if A.rank() == 2:
+        sol = sp.solve([E1, E2], [x, y], dict=True)[0]
+        res = ("unica", sol[x], sol[y])
+    elif Ab.rank() == 1:
+        res = ("infinitas",)
+    else:
+        res = ("ninguna",)
+    return SIS(TX(e1), TX(e2)), res
+
+
+def sistemas():
+    cod = "1M-ALG-SIST"
+    subs = ["Sistemas de ecuaciones y su solución", "Clasificación de sistemas", "Sistemas con parámetro", "Método de sustitución",
+            "Método de igualación", "Método de reducción", "Resolución de problemas"]
+    K = Contenido(cod, "contenido/algebra/1M/sistemas_ecuaciones", "Sistemas de ecuaciones lineales", "Sistemas de ecuaciones (OA 4)",
+                  "Solución, clasificación, sustitución, igualación, reducción y problemas", "OA 4")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+    TXT = {"unica": "compatible determinado (una solución)", "infinitas": "compatible indeterminado (infinitas soluciones)", "ninguna": "incompatible (sin solución)"}
+
+    def solu(res):
+        if res[0] == "unica":
+            L_, R_ = ("\\left(", "\\right)") if sp.Rational(res[1]).q > 1 or sp.Rational(res[2]).q > 1 else ("(", ")")
+            return f"$\\ro{{(x,y)={L_}{R(res[1])},{R(res[2])}{R_}}}$"
+        return "\\ro{Infinitas soluciones}" if res[0] == "infinitas" else "\\ro{No tiene solución}"
+
+    def dif(res, base="B"):
+        if res[0] != "unica":
+            return "M"
+        return base if sp.Rational(res[1]).q == 1 and sp.Rational(res[2]).q == 1 else "A"
+
+    # 01 verificar
+    ver = [("x+y=5", "x-y=1", (3, 2)), ("2x+y=7", "x-y=2", (3, 1)), ("x+2y=8", "3x-y=3", (4, 2)), ("x+y=4", "x-y=0", (3, 1)), ("2x-3y=1", "x+y=3", (1, 2)),
+           ("5x+2y=1", "x-y=-4", (-1, 3)), ("x-4y=-9", "2x+y=0", (-1, 2)), ("3x+y=10", "x+2y=5", (2, 4)), ("4x-y=6", "x+y=4", (3, 6)), ("x+y=0", "2x-y=6", (2, -2))]
+    l1 = []
+    for e1, e2, (px, py) in ver:
+        L, res = SIST(e1, e2)
+        ok = res[0] == "unica" and (res[1], res[2]) == (px, py)
+        v1 = SY(e1).subs({x: px, y: py}) == 0
+        v2 = SY(e2).subs({x: px, y: py}) == 0
+        assert ok == (v1 and v2)
+        l1.append(("B" if ok else "M", f"${L}$, ¿es ${PT(px, py)}$ solución?",
+                   "\\ro{Sí}: cumple ambas ecuaciones." if ok else f"\\ro{{No}}: {'cumple la primera pero no la segunda' if v1 else ('cumple la segunda pero no la primera' if v2 else 'no cumple ninguna')}."))
+    l1 += [("M", "Escribe un sistema cuya solución sea $(2,-1)$.", "Por ejemplo, $\\ro{\\begin{cases}x+y=1\\\\x-y=3\\end{cases}}$."),
+           ("A", "Halla $a$ y $b$ si $(1,2)$ es solución de $\\begin{cases}ax+y=5\\\\x+by=7\\end{cases}$.", "$a+2=5$ y $1+2b=7$: $\\ro{a=3}$, $\\ro{b=3}$.")]
+    K.seccion("Sistemas de ecuaciones y su solución", S(1), "practica", "Verifica si el par ordenado es solución del sistema.", l1, hab="Argumentar")
+
+    # 02 clasificación
+    cl = [("x+y=5", "x-y=1"), ("2x+3y=12", "x-y=1"), ("x+2y=4", "2x+4y=8"), ("3x-y=7", "6x-2y=14"), ("x-2y=3", "2x+y=5"), ("x+y=2", "x+y=5"),
+          ("4x-y=9", "2x+y=5"), ("x-y=0", "x+y=4"), ("x=3", "y=-2"), ("3x+2y=6", "6x+4y=10"), ("2x-y=4", "4x-2y=10"), ("2x+4y=6", "x+2y=3")]
+    l2 = []
+    for e1, e2 in cl:
+        L, res = SIST(e1, e2)
+        l2.append(("B" if res[0] == "unica" else "M", f"${L}$", f"\\ro{{{TXT[res[0]]}}}."))
+    K.seccion("Clasificación de sistemas", S(2), "practica", "Determina si el sistema tiene solución única, infinitas soluciones o ninguna.", l2, hab="Argumentar")
+
+    # 03 parámetro
+    l3 = [("M", "$\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$", "Única si $\\ro{k\\ne2}$; infinitas si $\\ro{k=2}$; nunca incompatible."),
+          ("M", "$\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$", "Única si $\\ro{k\\ne2}$; ninguna si $\\ro{k=2}$; nunca infinitas."),
+          ("M", "$\\begin{cases}2x+3y=6\\\\4x+ky=12\\end{cases}$", "Única si $\\ro{k\\ne6}$; infinitas si $\\ro{k=6}$; nunca incompatible."),
+          ("A", "$\\begin{cases}kx-2y=5\\\\3x-6y=15\\end{cases}$", "Única si $\\ro{k\\ne1}$; infinitas si $\\ro{k=1}$; nunca incompatible."),
+          ("A", "$\\begin{cases}2x+ky=3\\\\4x+6y=7\\end{cases}$", "Única si $\\ro{k\\ne3}$; ninguna si $\\ro{k=3}$; nunca infinitas."),
+          ("A", "$\\begin{cases}kx+3y=6\\\\2x+y=2\\end{cases}$", "Única si $\\ro{k\\ne6}$; infinitas si $\\ro{k=6}$; nunca incompatible.")]
+    for e1, e2, kk in [("x+ky=4", "3x+6y=12", 2), ("kx+y=2", "4x+2y=5", 2), ("2x+3y=6", "4x+ky=12", 6), ("kx-2y=5", "3x-6y=15", 1), ("2x+ky=3", "4x+6y=7", 3), ("kx+3y=6", "2x+y=2", 6)]:
+        from alg import k as kS
+        E1, E2 = SY(e1).subs(kS, kk), SY(e2).subs(kS, kk)
+        A, bb = sp.linear_eq_to_matrix([E1, E2], [x, y])
+        assert A.rank() == 1
+    K.seccion("Sistemas con parámetro", S(3), "practica", "Determina los valores de $k$ para que el sistema tenga i) una única solución, ii) ninguna solución, iii) infinitas soluciones.", l3, cols=1, cols_sol=1, hab="Argumentar")
+
+    def lista_sis(pares, base="B"):
+        out = []
+        for e1, e2 in pares:
+            L, res = SIST(e1, e2)
+            out.append((dif(res, base), f"${L}$", solu(res)))
+        return out
+    sus = [("x+y=7", "x-y=3"), ("2x+y=10", "x=y-2"), ("x=3y", "x+y=8"), ("x+2y=5", "x=y+1"), ("x=2y+4", "3x-y=11"), ("y=2x-1", "x+y=9"), ("x=y-3", "2x+y=12"),
+           ("x=5-y", "x+2y=9"), ("x-y=6", "x=2y+1"), ("y=3x+2", "2x+y=10"), ("y=4x", "3x+y=14"), ("x=2y", "5x-3y=14")]
+    K.seccion("Método de sustitución", S(4), "practica", "Resuelve usando el método de sustitución: despeja una variable en una ecuación y reemplázala en la otra.", lista_sis(sus), hab="Resolver problemas")
+    ig = [("x-2y=1", "x-y=4"), ("y-3x=-5", "x+y=3"), ("y+x=4", "x-2y=1"), ("y-x=-3", "y-2x=5"), ("-y+x=6", "x-2y=-1"), ("y=5x", "y-2x=9"), ("x-3y=4", "y+x=8"),
+          ("2y=x", "y+x=6"), ("x=y-1", "y={x}/{2}+4"), ("2+y=4x", "y=x+5"), ("y=2x+1", "y=-x+7"), ("y=3x-4", "y=x+2"), ("x=4-2y", "x=y+1")]
+    K.seccion("Método de igualación", S(5), "practica", "Resuelve usando el método de igualación: despeja la misma variable en ambas ecuaciones e iguala.", lista_sis(ig, "M"), hab="Resolver problemas")
+    red = [("3x+2y=12", "2x-3y=-1"), ("5x-y=4", "2x+3y=17"), ("4x+5y=11", "-3x+2y=7"), ("6x-2y=10", "3x+y=5"), ("7x+4y=6", "5x-6y=8"), ("3x+2y=1", "5x-4y=9"),
+           ("2x-3y=7", "3x+5y=4"), ("4x+6y=18", "7x-2y=10"), ("5x+3y=2", "-x+4y=10"), ("8x-3y=17", "6x+5y=19"), ("x+y=10", "x-y=2"), ("2x+y=8", "x-y=1"), ("3x-y=5", "x+y=7"), ("2x+5y=-4", "3x-2y=13")]
+    K.seccion("Método de reducción", S(6), "practica", "Resuelve usando el método de reducción: amplifica las ecuaciones si es necesario y súmalas para eliminar una incógnita.", lista_sis(red, "M"), hab="Resolver problemas")
+
+    # 07 problemas (planteo y solución calculados)
+    def prob(enun, e1, e2, resp, d_="M"):
+        L, res = SIST(e1, e2)
+        assert res[0] == "unica"
+        return (d_, enun, f"${L}$; " + resp.replace("{X}", R(res[1])).replace("{Y}", R(res[2])).replace("{{", "{").replace("}}", "}"))
+    l7 = [prob("En una librería, $3$ cuadernos y $4$ lápices cuestan $\\$3{.}600$. En cambio, $2$ cuadernos y $6$ lápices cuestan $\\$3{.}200$. ¿Cuál es el precio de un cuaderno y de un lápiz?",
+               "3x+4y=3600", "2x+6y=3200", "cuaderno $\\ro{\\${X}}$, lápiz $\\ro{\\${Y}}$."),
+          prob("La suma de dos números es $38$. Si al mayor se le resta el doble del menor, se obtiene $2$. ¿Cuáles son los números?", "x+y=38", "x-2y=2", "$\\ro{{{X}}}$ y $\\ro{{{Y}}}$."),
+          prob("Una entrada de pie cuesta $\\$12{.}000$ y una numerada $\\$18{.}000$. Si se vendieron $80$ entradas y se recaudaron $\\$1{.}260{.}000$, ¿cuántas se vendieron de cada tipo?",
+               "x+y=80", "12000x+18000y=1260000", "$\\ro{{{X}}}$ de pie y $\\ro{{{Y}}}$ numeradas."),
+          prob("Una persona tiene el doble de años que su hijo. Hace $5$ años, la suma de sus edades era $50$. ¿Qué edad tiene cada uno?", "x=2y", "(x-5)+(y-5)=50", "$\\ro{{{X}}}$ y $\\ro{{{Y}}}$ años."),
+          prob("Un triángulo isósceles tiene $52$ cm de perímetro. El lado desigual mide $8$ cm menos que uno de los lados iguales. ¿Cuánto mide cada lado?", "2x+y=52", "y=x-8", "iguales $\\ro{{{X}}}$ cm, desigual $\\ro{{{Y}}}$ cm."),
+          prob("Dos personas tienen en total $\\$240{.}000$. Una tiene $\\$30{.}000$ más que el doble de la otra. ¿Cuánto tiene cada una?", "x+y=240000", "x=2y+30000", "$\\ro{\\${X}}$ y $\\ro{\\${Y}}$."),
+          prob("En un taller hay $20$ vehículos entre bicicletas y triciclos, con $48$ ruedas en total. ¿Cuántos hay de cada uno?", "x+y=20", "2x+3y=48", "$\\ro{{{X}}}$ bicicletas y $\\ro{{{Y}}}$ triciclos."),
+          prob("$5$ manzanas y $3$ peras cuestan $\\$2{.}700$; $3$ manzanas y $4$ peras cuestan $\\$2{.}500$. ¿Cuál es el precio de cada fruta?", "5x+3y=2700", "3x+4y=2500", "manzana $\\ro{\\${X}}$, pera $\\ro{\\${Y}}$."),
+          prob("Un rectángulo tiene $54$ cm de perímetro y su base mide el triple de su altura. ¿Cuáles son sus dimensiones?", "2x+2y=54", "x=3y", "base $\\ro{{{X}}}$ cm, altura $\\ro{{{Y}}}$ cm.", "A"),
+          prob("En una cafetería, $2$ cafés y $3$ pasteles cuestan $\\$6{.}600$, y $3$ cafés y $2$ pasteles cuestan $\\$6{.}900$. ¿Cuánto cuesta cada uno?", "2x+3y=6600", "3x+2y=6900", "café $\\ro{\\${X}}$, pastel $\\ro{\\${Y}}$."),
+          prob("En un corral hay gallinas y conejos: $35$ cabezas y $94$ patas. ¿Cuántos animales hay de cada tipo?", "x+y=35", "2x+4y=94", "$\\ro{{{X}}}$ gallinas y $\\ro{{{Y}}}$ conejos."),
+          prob("Un número de dos cifras suma $9$ entre sus cifras. Si se invierten, el número disminuye en $27$. ¿Cuál es el número? ($x$: decenas, $y$: unidades)", "x+y=9", "10y+x=10x+y-27", "el número es $\\ro{{{X}{Y}}}$.", "A")]
+    l7.insert(5, ("M", "Un bus y un automóvil salen al mismo tiempo desde ciudades separadas por $660$ km y viajan uno hacia el otro. El bus va a $60$ km/h y se encuentran después de $5$ horas. ¿Cuál es la velocidad del automóvil?",
+                  "$5\\cdot60+5v=660$: $\\ro{72}$ km/h."))
+    K.seccion("Resolución de problemas", S(7), "problema_rutinario", "Plantea un sistema de dos ecuaciones con dos incógnitas, resuélvelo con el método que prefieras y responde.", l7, cols=1, cols_sol=1, hab="Modelar")
+    err = [("M", "Al resolver $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$ por reducción, Javiera restó y obtuvo $0=4$, concluyendo que no tiene solución.", "Al restar queda $2y=4$, no $0=4$: \\ro{la solución es $(3,2)$}."),
+           ("M", "Benjamín dijo que $\\begin{cases}x+2y=4\\\\2x+4y=8\\end{cases}$ no tiene solución porque las rectas son paralelas.", "Las ecuaciones son proporcionales ($c$ también): \\ro{son la misma recta, infinitas soluciones}."),
+           ("A", "Al sustituir $x=y+1$ en $x+2y=5$, Antonia escribió $y+1+2y=5\\Rightarrow3y=6$.", "$3y=4$: $\\ro{y=\\dfrac{4}{3}}$ y $x=\\dfrac{7}{3}$."),
+           ("A", "Matías amplificó $2x+3y=5$ por $5$ y escribió $10x+15y=5$.", "Debe amplificar ambos lados: $\\ro{10x+15y=25}$.")]
+    K.seccion("Detecta y corrige el error", S(7), "detecta_el_error", "Encuentra el error y corrígelo.", err, cols=1, cols_sol=1, hab="Argumentar")
+
+    # teoría
+    K.bloque(S(1), "Sistemas de ecuaciones y su solución", "Un \\textbf{sistema de ecuaciones lineales} es un conjunto de dos o más ecuaciones que comparten las mismas incógnitas. Resolverlo es encontrar los valores que satisfacen simultáneamente todas las ecuaciones. La \\textbf{solución} de un sistema $2\\times2$ es un par ordenado $(x,y)$ que cumple ambas ecuaciones.",
+             "\\begin{cases}a_1x+b_1y=c_1\\\\a_2x+b_2y=c_2\\end{cases}", [("$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$, ¿es $(3,2)$ solución?", "$3+2=5$ y $3-2=1$: \\ro{sí}.")], n_ej=6, cols=1)
+    K.bloque(S(2), "Clasificación de sistemas", "Cada ecuación representa una recta. El sistema es \\textbf{compatible determinado} si las rectas se cortan en un punto (una solución); \\textbf{compatible indeterminado} si son la misma recta (infinitas soluciones), e \\textbf{incompatible} si son paralelas (sin solución). Se reconoce comparando las razones entre los coeficientes.",
+             "\\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2}\\ \\text{(única)};\\quad \\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}=\\dfrac{c_1}{c_2}\\ \\text{(infinitas)};\\quad \\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}\\ne\\dfrac{c_1}{c_2}\\ \\text{(ninguna)}",
+             [("$\\begin{cases}2x+y=5\\\\x-y=1\\end{cases}$", "$\\dfrac{2}{1}\\ne\\dfrac{1}{-1}$: \\ro{compatible determinado}."),
+              ("$\\begin{cases}2x+4y=6\\\\x+2y=3\\end{cases}$", "$\\dfrac{2}{1}=\\dfrac{4}{2}=\\dfrac{6}{3}$: \\ro{compatible indeterminado}."),
+              ("$\\begin{cases}2x-y=4\\\\4x-2y=10\\end{cases}$", "$\\dfrac{2}{4}=\\dfrac{-1}{-2}\\ne\\dfrac{4}{10}$: \\ro{incompatible}.")], n_ej=8, cols=1)
+    K.bloque(S(3), "Sistemas con parámetro", "Si un coeficiente depende de un parámetro $k$, se usan las razones entre coeficientes para decidir qué valores de $k$ dan una, ninguna o infinitas soluciones: primero se iguala $\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}$ y luego se compara con $\\dfrac{c_1}{c_2}$.",
+             "", [("$\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$", "$\\dfrac{1}{3}=\\dfrac{k}{6}\\Rightarrow k=2$, y $\\dfrac{4}{12}=\\dfrac{1}{3}$: infinitas si $\\ro{k=2}$, única si $\\ro{k\\ne2}$.")], n_ej=4, cols=1)
+    K.bloque(S(4), "Método de sustitución", "Se despeja una incógnita en una de las ecuaciones y se reemplaza en la otra, obteniendo una ecuación con una sola incógnita.",
+             "", [("$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$", "$x=y+1$; $(y+1)+y=5\\Rightarrow y=2$; $x=3$: $\\ro{(3,2)}$.")], n_ej=8)
+    K.bloque(S(5), "Método de igualación", "Se despeja la misma incógnita en ambas ecuaciones y se igualan las expresiones obtenidas.",
+             "", [("$\\begin{cases}x-2y=1\\\\x-y=4\\end{cases}$", "$x=2y+1$ y $x=y+4$; $2y+1=y+4\\Rightarrow y=3$; $x=7$: $\\ro{(7,3)}$.")], n_ej=8)
+    K.bloque(S(6), "Método de reducción", "Se amplifican las ecuaciones para que una incógnita tenga coeficientes opuestos (usando el m.c.m.) y luego se suman para eliminarla.",
+             "", [("$\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$", "Por $5$ y por $3$: $10x+15y=25$ y $9x-15y=-63$. Sumando, $19x=-38\\Rightarrow x=-2$; $y=3$: $\\ro{(-2,3)}$.")], n_ej=8)
+    K.bloque(S(7), "Resolución de problemas", "Para resolver un problema con un sistema: 1) define las incógnitas; 2) plantea dos ecuaciones con la información; 3) resuelve con un método adecuado; 4) responde e interpreta en el contexto.",
+             "", problemas=("En una cafetería, $2$ cafés y $3$ pasteles cuestan $\\$6{.}600$, y $3$ cafés y $2$ pasteles cuestan $\\$6{.}900$. ¿Cuánto cuesta cada uno?",
+                            ["Sea $x$ el precio de un café e $y$ el de un pastel.", "$\\begin{cases}2x+3y=6600\\\\3x+2y=6900\\end{cases}$",
+                             "Por $3$ y por $2$: $6x+9y=19800$ y $6x+4y=13800$; restando, $5y=6000\\Rightarrow y=1200$; luego $x=1500$.",
+                             "El café cuesta $\\$1{.}500$ y el pastel $\\$1{.}200$."]), n_ej=4)
+
+    # ítems
+    def sm_sis(sub, d_, e1, e2, extra=(), h="Resolver problemas"):
+        L, res = SIST(e1, e2)
+        X, Y = res[1], res[2]
+        ok = f"$({R(X)},{R(Y)})$"
+        E1, E2 = SY(e1), SY(e2)
+        y1 = sp.solve(E1.subs(x, X + 1), y)
+        cands = [(f"$({R(Y)},{R(X)})$", "intercambia $x$ e $y$"), (f"$({R(-X)},{R(Y)})$", "error de signo en $x$"), (f"$({R(X)},{R(-Y)})$", "error de signo en $y$")]
+        if y1:
+            cands.append((f"$({R(X + 1)},{R(y1[0])})$", "cumple solo la primera ecuación"))
+        cands += [(f"$({R(X + 1)},{R(Y - 1)})$", "error de cálculo"), (f"$({R(X - 1)},{R(Y + 2)})$", "error de cálculo")]
+        K.sm(sub, d_, f"La solución de ${L}$ es:", ok, distintos(ok, list(extra) + cands), hab=h)
+    K.sm(S(1), "B", "¿Cuál par es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$?", "$(3,2)$", [("$(2,3)$", "intercambia"), ("$(4,1)$", "cumple solo la primera"), ("$(1,0)$", "cumple solo la segunda")], hab="Argumentar")
+    K.sm(S(1), "M", "¿Cuál par es solución de $\\begin{cases}2x-y=4\\\\x+y=5\\end{cases}$?", "$(3,2)$", [("$(2,0)$", "cumple solo la primera"), ("$(1,4)$", "cumple solo la segunda"), ("$(2,3)$", "intercambia")], hab="Argumentar")
+    K.sm(S(1), "A", "Si $(1,2)$ es solución de $\\begin{cases}ax+y=5\\\\x+by=7\\end{cases}$, entonces $a+b$ es:", "$6$", [("$5$", "error en $b$"), ("$7$", "error en $a$"), ("$12$", "suma los términos libres")], hab="Resolver problemas")
+    K.sm(S(2), "B", "El sistema $\\begin{cases}x+y=2\\\\x+y=5\\end{cases}$:", "no tiene solución", [("tiene una solución", "no compara"), ("tiene infinitas soluciones", "confunde paralelas con coincidentes"), ("tiene dos soluciones", "un sistema lineal no tiene exactamente dos")], hab="Argumentar")
+    K.sm(S(2), "M", "El sistema $\\begin{cases}3x-y=7\\\\6x-2y=14\\end{cases}$:", "tiene infinitas soluciones", [("no tiene solución", "no compara $c_1/c_2$"), ("tiene una solución", "no compara las razones"), ("tiene la solución $(0,0)$", "no verifica")], hab="Argumentar")
+    K.sm(S(2), "M", "Gráficamente, un sistema incompatible corresponde a dos rectas:", "paralelas", [("coincidentes", "infinitas soluciones"), ("que se cortan en un punto", "solución única"), ("perpendiculares", "se cortan en un punto")], hab="Representar")
+    K.sm(S(2), "A", "El sistema $\\begin{cases}3x+2y=6\\\\6x+4y=10\\end{cases}$ es:", "incompatible", [("compatible determinado", "no compara las razones"), ("compatible indeterminado", "no compara $c_1/c_2$"), ("compatible con solución $(2,0)$", "verifica solo la primera")], hab="Argumentar")
+    K.sm(S(3), "M", "¿Para qué valor de $k$ el sistema $\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$ tiene infinitas soluciones?", "$k=2$", [("$k=6$", "usa $b_2$"), ("$k=18$", "multiplica"), ("$k=\\dfrac{1}{2}$", "invierte")], hab="Resolver problemas")
+    K.sm(S(3), "A", "¿Para qué valor de $k$ el sistema $\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$ no tiene solución?", "$k=2$", [("$k=4$", "usa $a_2$"), ("$k=8$", "multiplica"), ("ningún valor", "no compara las razones")], hab="Resolver problemas")
+    K.sm(S(3), "A", "El sistema $\\begin{cases}2x+3y=6\\\\4x+ky=12\\end{cases}$ tiene solución única si:", "$k\\ne6$", [("$k=6$", "confunde con infinitas"), ("$k\\ne3$", "no amplifica"), ("$k\\ne12$", "usa $c_2$")], hab="Resolver problemas")
+    for e1, e2, d_ in [("x+y=7", "x-y=3", "B"), ("x=y-2", "x+y=10", "B"), ("x=3y", "x+y=8", "M"), ("y=2x-1", "x+y=8", "M"), ("x=2y+4", "3x-y=17", "M")]:
+        sm_sis(S(4), d_, e1, e2)
+    for e1, e2, d_ in [("x-2y=1", "x-y=4", "B"), ("y-3x=-5", "x+y=3", "M"), ("y=5x", "y-2x=9", "M"), ("2y=x", "y+x=6", "M"), ("x=y-1", "y={x}/{2}+4", "A")]:
+        sm_sis(S(5), d_, e1, e2)
+    for e1, e2, d_ in [("3x+2y=12", "2x-3y=-5", "M"), ("5x-y=4", "2x+3y=22", "M"), ("2x+3y=5", "3x-5y=-21", "M"), ("8x-3y=7", "6x+5y=27", "A"), ("4x+6y=18", "7x-2y=19", "A")]:
+        sm_sis(S(6), d_, e1, e2)
+    K.sm(S(6), "M", "Para eliminar $y$ en $\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$ conviene amplificar:", "la primera por $5$ y la segunda por $3$", [("la primera por $3$ y la segunda por $2$", "elimina $x$, no $y$"), ("ambas por $15$", "no elimina"), ("la primera por $3$ y la segunda por $5$", "intercambia")], hab="Argumentar")
+    K.sm(S(7), "M", "En un taller hay $20$ vehículos entre bicicletas y triciclos, con $48$ ruedas. ¿Cuántos triciclos hay?", "$8$", [("$12$", "responde las bicicletas"), ("$16$", "divide $48:3$"), ("$4$", "error al restar")], hab="Modelar")
+    K.sm(S(7), "M", "La suma de dos números es $38$ y su diferencia es $12$. El mayor es:", "$25$", [("$13$", "responde el menor"), ("$26$", "suma $38-12$"), ("$19$", "divide $38:2$")], hab="Modelar")
+    K.sm(S(7), "A", "$2$ cafés y $3$ pasteles cuestan $\\$6{.}600$; $3$ cafés y $2$ pasteles, $\\$6{.}900$. Un café cuesta:", "$\\$1{.}500$", [("$\\$1{.}200$", "responde el pastel"), ("$\\$2{.}700$", "suma ambos precios"), ("$\\$1{.}350$", "promedia")], hab="Modelar")
+    K.sm(S(7), "A", "¿Qué sistema modela «Una persona tiene el doble de años que su hijo y hace $5$ años sumaban $50$»?",
+         "$\\begin{cases}x=2y\\\\x+y-10=50\\end{cases}$", [("$\\begin{cases}y=2x\\\\x+y-10=50\\end{cases}$", "invierte el doble"), ("$\\begin{cases}x=2y\\\\x+y-5=50\\end{cases}$", "resta $5$ una sola vez"), ("$\\begin{cases}x=2y\\\\x+y=50\\end{cases}$", "olvida «hace 5 años»")], hab="Modelar")
+    vf = [(S(1), "B", "$(3,2)$ es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$.", True, "Cumple ambas."), (S(1), "M", "$(4,1)$ es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$.", False, "No cumple la segunda."),
+          (S(2), "B", "Si dos rectas son paralelas distintas, el sistema no tiene solución.", True, "No se cortan."), (S(2), "M", "El sistema $\\begin{cases}x+2y=4\\\\2x+4y=8\\end{cases}$ tiene infinitas soluciones.", True, "Son la misma recta."),
+          (S(2), "M", "Un sistema lineal $2\\times2$ puede tener exactamente dos soluciones.", False, "Tiene una, ninguna o infinitas."),
+          (S(2), "A", "Si $\\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2}$, el sistema tiene solución única.", True, "Las rectas se cortan."),
+          (S(3), "A", "El sistema $\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$ tiene infinitas soluciones para $k=2$.", False, "Para $k=2$ es incompatible."),
+          (S(4), "B", "En el método de sustitución se despeja una incógnita y se reemplaza en la otra ecuación.", True, "Definición del método."),
+          (S(4), "M", "La solución de $\\begin{cases}x=3y\\\\x+y=8\\end{cases}$ es $(6,2)$.", True, "$4y=8$."),
+          (S(5), "M", "En el método de igualación se despeja la misma incógnita en ambas ecuaciones.", True, "Luego se igualan."),
+          (S(5), "M", "La solución de $\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$ es $(3,15)$.", True, "$3x=9$."),
+          (S(6), "M", "Para eliminar una incógnita por reducción, sus coeficientes deben ser opuestos.", True, "Así se anulan al sumar."),
+          (S(6), "A", "La solución de $\\begin{cases}3x+2y=12\\\\2x-3y=-5\\end{cases}$ es $(3,2)$.", False, "Es $(2,3)$."),
+          (S(7), "M", "Con $35$ cabezas y $94$ patas entre gallinas y conejos, hay $12$ conejos.", True, "$2y=24$."),
+          (S(7), "M", "Si la base de un rectángulo es el triple de su altura y su perímetro es $56$ cm, la altura mide $7$ cm.", True, "$8h=56$."),
+          (S(7), "A", "En un problema, siempre basta con encontrar $x$ para responder.", False, "Hay que interpretar ambas incógnitas en el contexto.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(2), "M", "Relaciona cada sistema con su clasificación.", [("$\\begin{cases}x+y=2\\\\x+y=5\\end{cases}$", "incompatible"), ("$\\begin{cases}x+y=2\\\\2x+2y=4\\end{cases}$", "compatible indeterminado"), ("$\\begin{cases}x+y=2\\\\x-y=0\\end{cases}$", "compatible determinado")], ["sin incógnitas"])
+    K.tp(S(4), "M", "Relaciona cada método con su primer paso.", [("Sustitución", "despejar una incógnita y reemplazarla en la otra ecuación"), ("Igualación", "despejar la misma incógnita en ambas ecuaciones"), ("Reducción", "amplificar para obtener coeficientes opuestos"), ("Gráfico", "trazar ambas rectas")], ["sumar los términos libres"])
+    K.tp(S(4), "B", "Relaciona cada sistema con su solución.", [("$\\begin{cases}x+y=7\\\\x-y=3\\end{cases}$", "$(5,2)$"), ("$\\begin{cases}x+y=8\\\\x=3y\\end{cases}$", "$(6,2)$"), ("$\\begin{cases}x+y=4\\\\x-y=0\\end{cases}$", "$(2,2)$"), ("$\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$", "$(3,15)$")], ["$(2,5)$"])
+    K.tp(S(2), "M", "Relaciona cada posición de las rectas con el número de soluciones.", [("se cortan en un punto", "una solución"), ("son paralelas distintas", "ninguna solución"), ("son coincidentes", "infinitas soluciones")], ["dos soluciones"])
+
+    ficha = {"numero": 2, "titulo": "Sistemas de ecuaciones lineales",
+             "oa": {"numero": "4", "texto": "Resolver sistemas de ecuaciones lineales ($2\\times2$) relacionados con problemas de la vida diaria y de otras asignaturas, mediante representaciones gráficas y simbólicas, de manera manual y/o con software educativo."},
+             "objetivo": "Resolver e interpretar sistemas de ecuaciones lineales con dos incógnitas, justificando el procedimiento y evaluando la coherencia de las soluciones.",
+             "indicadores": ["Verifican si un par ordenado es solución de un sistema.", "Clasifican sistemas según su número de soluciones y lo interpretan gráficamente.",
+                             "Determinan valores de un parámetro según el tipo de solución.", "Resuelven sistemas por sustitución, igualación y reducción.",
+                             "Plantean y resuelven problemas con sistemas de ecuaciones."],
+             "definicion": "Un \\textbf{sistema de ecuaciones lineales} es un conjunto de ecuaciones que comparten las mismas incógnitas.",
+             "ejemplo": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$ tiene solución $(3,2)$.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "1M", "ecuaciones_e_inecuaciones_lineales", "C", "Sistemas de ecuaciones lineales", "OA 4",
+                      "Resolver sistemas de ecuaciones lineales (2x2) relacionados con problemas de la vida diaria y de otras asignaturas, mediante representaciones gráficas y simbólicas, de manera manual y/o con software educativo.",
+                      "Sistemas de ecuaciones lineales 2x2.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     productos()
     factorizacion()
     recta()
+    sistemas()

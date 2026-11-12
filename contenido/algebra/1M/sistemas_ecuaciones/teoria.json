@@ -1,0 +1,399 @@
+{
+ "contenido": "1M-ALG-SIST",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Sistemas de ecuaciones lineales",
+  "oa": {
+   "numero": "4",
+   "texto": "Resolver sistemas de ecuaciones lineales ($2\\times2$) relacionados con problemas de la vida diaria y de otras asignaturas, mediante representaciones gráficas y simbólicas, de manera manual y/o con software educativo."
+  },
+  "objetivo": "Resolver e interpretar sistemas de ecuaciones lineales con dos incógnitas, justificando el procedimiento y evaluando la coherencia de las soluciones.",
+  "indicadores": [
+   "Verifican si un par ordenado es solución de un sistema.",
+   "Clasifican sistemas según su número de soluciones y lo interpretan gráficamente.",
+   "Determinan valores de un parámetro según el tipo de solución.",
+   "Resuelven sistemas por sustitución, igualación y reducción.",
+   "Plantean y resuelven problemas con sistemas de ecuaciones."
+  ],
+  "definicion": "Un \\textbf{sistema de ecuaciones lineales} es un conjunto de ecuaciones que comparten las mismas incógnitas.",
+  "ejemplo": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$ tiene solución $(3,2)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-ALG-SIST-01",
+   "titulo": "Sistemas de ecuaciones y su solución",
+   "explicacion": "Un \\textbf{sistema de ecuaciones lineales} es un conjunto de dos o más ecuaciones que comparten las mismas incógnitas. Resolverlo es encontrar los valores que satisfacen simultáneamente todas las ecuaciones. La \\textbf{solución} de un sistema $2\\times2$ es un par ordenado $(x,y)$ que cumple ambas ecuaciones.",
+   "definicion": "\\begin{cases}a_1x+b_1y=c_1\\\\a_2x+b_2y=c_2\\end{cases}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$, ¿es $(3,2)$ solución?",
+     "resolucion": "$3+2=5$ y $3-2=1$: \\ro{sí}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Verifica si el par ordenado es solución del sistema.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$, ¿es $(3,2)$ solución?",
+      "solucion": "\\ro{Sí}: cumple ambas ecuaciones."
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+y=7\\\\x-y=2\\end{cases}$, ¿es $(3,1)$ solución?",
+      "solucion": "\\ro{Sí}: cumple ambas ecuaciones."
+     },
+     {
+      "enunciado": "$\\begin{cases}5x+2y=1\\\\x-y=-4\\end{cases}$, ¿es $(-1,3)$ solución?",
+      "solucion": "\\ro{Sí}: cumple ambas ecuaciones."
+     },
+     {
+      "enunciado": "$\\begin{cases}x-4y=-9\\\\2x+y=0\\end{cases}$, ¿es $(-1,2)$ solución?",
+      "solucion": "\\ro{Sí}: cumple ambas ecuaciones."
+     },
+     {
+      "enunciado": "$\\begin{cases}x+y=0\\\\2x-y=6\\end{cases}$, ¿es $(2,-2)$ solución?",
+      "solucion": "\\ro{Sí}: cumple ambas ecuaciones."
+     },
+     {
+      "enunciado": "$\\begin{cases}x+2y=8\\\\3x-y=3\\end{cases}$, ¿es $(4,2)$ solución?",
+      "solucion": "\\ro{No}: cumple la primera pero no la segunda."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-02",
+   "titulo": "Clasificación de sistemas",
+   "explicacion": "Cada ecuación representa una recta. El sistema es \\textbf{compatible determinado} si las rectas se cortan en un punto (una solución); \\textbf{compatible indeterminado} si son la misma recta (infinitas soluciones), e \\textbf{incompatible} si son paralelas (sin solución). Se reconoce comparando las razones entre los coeficientes.",
+   "definicion": "\\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2}\\ \\text{(única)};\\quad \\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}=\\dfrac{c_1}{c_2}\\ \\text{(infinitas)};\\quad \\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}\\ne\\dfrac{c_1}{c_2}\\ \\text{(ninguna)}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}2x+y=5\\\\x-y=1\\end{cases}$",
+     "resolucion": "$\\dfrac{2}{1}\\ne\\dfrac{1}{-1}$: \\ro{compatible determinado}."
+    },
+    {
+     "enunciado": "$\\begin{cases}2x+4y=6\\\\x+2y=3\\end{cases}$",
+     "resolucion": "$\\dfrac{2}{1}=\\dfrac{4}{2}=\\dfrac{6}{3}$: \\ro{compatible indeterminado}."
+    },
+    {
+     "enunciado": "$\\begin{cases}2x-y=4\\\\4x-2y=10\\end{cases}$",
+     "resolucion": "$\\dfrac{2}{4}=\\dfrac{-1}{-2}\\ne\\dfrac{4}{10}$: \\ro{incompatible}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina si el sistema tiene solución única, infinitas soluciones o ninguna.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+3y=12\\\\x-y=1\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}x-2y=3\\\\2x+y=5\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}4x-y=9\\\\2x+y=5\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}x-y=0\\\\x+y=4\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}x=3\\\\y=-2\\end{cases}$",
+      "solucion": "\\ro{compatible determinado (una solución)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}x+2y=4\\\\2x+4y=8\\end{cases}$",
+      "solucion": "\\ro{compatible indeterminado (infinitas soluciones)}."
+     },
+     {
+      "enunciado": "$\\begin{cases}3x-y=7\\\\6x-2y=14\\end{cases}$",
+      "solucion": "\\ro{compatible indeterminado (infinitas soluciones)}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-03",
+   "titulo": "Sistemas con parámetro",
+   "explicacion": "Si un coeficiente depende de un parámetro $k$, se usan las razones entre coeficientes para decidir qué valores de $k$ dan una, ninguna o infinitas soluciones: primero se iguala $\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}$ y luego se compara con $\\dfrac{c_1}{c_2}$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$",
+     "resolucion": "$\\dfrac{1}{3}=\\dfrac{k}{6}\\Rightarrow k=2$, y $\\dfrac{4}{12}=\\dfrac{1}{3}$: infinitas si $\\ro{k=2}$, única si $\\ro{k\\ne2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Determina los valores de $k$ para que el sistema tenga i) una única solución, ii) ninguna solución, iii) infinitas soluciones.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$",
+      "solucion": "Única si $\\ro{k\\ne2}$; infinitas si $\\ro{k=2}$; nunca incompatible."
+     },
+     {
+      "enunciado": "$\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$",
+      "solucion": "Única si $\\ro{k\\ne2}$; ninguna si $\\ro{k=2}$; nunca infinitas."
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+3y=6\\\\4x+ky=12\\end{cases}$",
+      "solucion": "Única si $\\ro{k\\ne6}$; infinitas si $\\ro{k=6}$; nunca incompatible."
+     },
+     {
+      "enunciado": "$\\begin{cases}kx-2y=5\\\\3x-6y=15\\end{cases}$",
+      "solucion": "Única si $\\ro{k\\ne1}$; infinitas si $\\ro{k=1}$; nunca incompatible."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-04",
+   "titulo": "Método de sustitución",
+   "explicacion": "Se despeja una incógnita en una de las ecuaciones y se reemplaza en la otra, obteniendo una ecuación con una sola incógnita.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$",
+     "resolucion": "$x=y+1$; $(y+1)+y=5\\Rightarrow y=2$; $x=3$: $\\ro{(3,2)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve usando el método de sustitución: despeja una variable en una ecuación y reemplázala en la otra.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}x+y=7\\\\x-y=3\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(5,2)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x=3y\\\\x+y=8\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(6,2)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x=y-3\\\\2x+y=12\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,6)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x=5-y\\\\x+2y=9\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(1,4)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x-y=6\\\\x=2y+1\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(11,5)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}y=4x\\\\3x+y=14\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(2,8)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x=2y\\\\5x-3y=14\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(4,2)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+y=10\\\\x=y-2\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=\\left(\\dfrac{8}{3},\\dfrac{14}{3}\\right)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-05",
+   "titulo": "Método de igualación",
+   "explicacion": "Se despeja la misma incógnita en ambas ecuaciones y se igualan las expresiones obtenidas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}x-2y=1\\\\x-y=4\\end{cases}$",
+     "resolucion": "$x=2y+1$ y $x=y+4$; $2y+1=y+4\\Rightarrow y=3$; $x=7$: $\\ro{(7,3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve usando el método de igualación: despeja la misma variable en ambas ecuaciones e iguala.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}x-2y=1\\\\x-y=4\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(7,3)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}y-3x=-5\\\\x+y=3\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(2,1)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}y+x=4\\\\x-2y=1\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,1)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}y-x=-3\\\\y-2x=5\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(-8,-11)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}-y+x=6\\\\x-2y=-1\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(13,7)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,15)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x-3y=4\\\\y+x=8\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(7,1)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}2y=x\\\\y+x=6\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(4,2)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-06",
+   "titulo": "Método de reducción",
+   "explicacion": "Se amplifican las ecuaciones para que una incógnita tenga coeficientes opuestos (usando el m.c.m.) y luego se suman para eliminarla.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$",
+     "resolucion": "Por $5$ y por $3$: $10x+15y=25$ y $9x-15y=-63$. Sumando, $19x=-38\\Rightarrow x=-2$; $y=3$: $\\ro{(-2,3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve usando el método de reducción: amplifica las ecuaciones si es necesario y súmalas para eliminar una incógnita.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\begin{cases}3x+2y=1\\\\5x-4y=9\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(1,-1)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}x+y=10\\\\x-y=2\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(6,4)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+y=8\\\\x-y=1\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,2)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}3x-y=5\\\\x+y=7\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,4)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}2x+5y=-4\\\\3x-2y=13\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=(3,-2)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}3x+2y=12\\\\2x-3y=-1\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=\\left(\\dfrac{34}{13},\\dfrac{27}{13}\\right)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}5x-y=4\\\\2x+3y=17\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=\\left(\\dfrac{29}{17},\\dfrac{77}{17}\\right)}$"
+     },
+     {
+      "enunciado": "$\\begin{cases}4x+5y=11\\\\-3x+2y=7\\end{cases}$",
+      "solucion": "$\\ro{(x,y)=\\left(-\\dfrac{13}{23},\\dfrac{61}{23}\\right)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-ALG-SIST-07",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "Para resolver un problema con un sistema: 1) define las incógnitas; 2) plantea dos ecuaciones con la información; 3) resuelve con un método adecuado; 4) responde e interpreta en el contexto.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En una cafetería, $2$ cafés y $3$ pasteles cuestan $\\$6{.}600$, y $3$ cafés y $2$ pasteles cuestan $\\$6{.}900$. ¿Cuánto cuesta cada uno?",
+     "resolucion": "",
+     "pasos": [
+      "Sea $x$ el precio de un café e $y$ el de un pastel.",
+      "$\\begin{cases}2x+3y=6600\\\\3x+2y=6900\\end{cases}$",
+      "Por $3$ y por $2$: $6x+9y=19800$ y $6x+4y=13800$; restando, $5y=6000\\Rightarrow y=1200$; luego $x=1500$.",
+      "El café cuesta $\\$1{.}500$ y el pastel $\\$1{.}200$."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea un sistema de dos ecuaciones con dos incógnitas, resuélvelo con el método que prefieras y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "En una librería, $3$ cuadernos y $4$ lápices cuestan $\\$3{.}600$. En cambio, $2$ cuadernos y $6$ lápices cuestan $\\$3{.}200$. ¿Cuál es el precio de un cuaderno y de un lápiz?",
+      "solucion": "$\\begin{cases}3x+4y=3600\\\\2x+6y=3200\\end{cases}$; cuaderno $\\ro{\\$880}$, lápiz $\\ro{\\$240}$."
+     },
+     {
+      "enunciado": "La suma de dos números es $38$. Si al mayor se le resta el doble del menor, se obtiene $2$. ¿Cuáles son los números?",
+      "solucion": "$\\begin{cases}x+y=38\\\\x-2y=2\\end{cases}$; $\\ro{26}$ y $\\ro{12}$."
+     },
+     {
+      "enunciado": "Una entrada de pie cuesta $\\$12{.}000$ y una numerada $\\$18{.}000$. Si se vendieron $80$ entradas y se recaudaron $\\$1{.}260{.}000$, ¿cuántas se vendieron de cada tipo?",
+      "solucion": "$\\begin{cases}x+y=80\\\\12000x+18000y=1260000\\end{cases}$; $\\ro{30}$ de pie y $\\ro{50}$ numeradas."
+     },
+     {
+      "enunciado": "Una persona tiene el doble de años que su hijo. Hace $5$ años, la suma de sus edades era $50$. ¿Qué edad tiene cada uno?",
+      "solucion": "$\\begin{cases}x=2y\\\\(x-5)+(y-5)=50\\end{cases}$; $\\ro{40}$ y $\\ro{20}$ años."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

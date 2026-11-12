@@ -1,0 +1,922 @@
+{
+ "contenido": "1M-ALG-SIST",
+ "banco_items": {
+  "titulo": "Sistemas de ecuaciones lineales",
+  "tema_corto": "Sistemas de ecuaciones (OA 4)",
+  "oa": "OA 4"
+ },
+ "items": [
+  {
+   "id": "1M-ALG-SIST-SM01",
+   "subtema": "1M-ALG-SIST-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál par es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$?",
+   "alternativas": [
+    "$(3,2)$",
+    "$(2,3)$",
+    "$(4,1)$",
+    "$(1,0)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia",
+    "C": "cumple solo la primera",
+    "D": "cumple solo la segunda"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM02",
+   "subtema": "1M-ALG-SIST-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Cuál par es solución de $\\begin{cases}2x-y=4\\\\x+y=5\\end{cases}$?",
+   "alternativas": [
+    "$(2,0)$",
+    "$(3,2)$",
+    "$(1,4)$",
+    "$(2,3)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cumple solo la primera",
+    "C": "cumple solo la segunda",
+    "D": "intercambia"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM03",
+   "subtema": "1M-ALG-SIST-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Si $(1,2)$ es solución de $\\begin{cases}ax+y=5\\\\x+by=7\\end{cases}$, entonces $a+b$ es:",
+   "alternativas": [
+    "$5$",
+    "$7$",
+    "$6$",
+    "$12$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "error en $b$",
+    "B": "error en $a$",
+    "D": "suma los términos libres"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM04",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El sistema $\\begin{cases}x+y=2\\\\x+y=5\\end{cases}$:",
+   "alternativas": [
+    "tiene una solución",
+    "tiene infinitas soluciones",
+    "tiene dos soluciones",
+    "no tiene solución"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no compara",
+    "B": "confunde paralelas con coincidentes",
+    "C": "un sistema lineal no tiene exactamente dos"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM05",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El sistema $\\begin{cases}3x-y=7\\\\6x-2y=14\\end{cases}$:",
+   "alternativas": [
+    "tiene infinitas soluciones",
+    "no tiene solución",
+    "tiene una solución",
+    "tiene la solución $(0,0)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "no compara $c_1/c_2$",
+    "C": "no compara las razones",
+    "D": "no verifica"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM06",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Gráficamente, un sistema incompatible corresponde a dos rectas:",
+   "alternativas": [
+    "coincidentes",
+    "paralelas",
+    "que se cortan en un punto",
+    "perpendiculares"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "infinitas soluciones",
+    "C": "solución única",
+    "D": "se cortan en un punto"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM07",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El sistema $\\begin{cases}3x+2y=6\\\\6x+4y=10\\end{cases}$ es:",
+   "alternativas": [
+    "compatible determinado",
+    "compatible indeterminado",
+    "incompatible",
+    "compatible con solución $(2,0)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "no compara las razones",
+    "B": "no compara $c_1/c_2$",
+    "D": "verifica solo la primera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM08",
+   "subtema": "1M-ALG-SIST-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Para qué valor de $k$ el sistema $\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$ tiene infinitas soluciones?",
+   "alternativas": [
+    "$k=6$",
+    "$k=18$",
+    "$k=\\dfrac{1}{2}$",
+    "$k=2$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa $b_2$",
+    "B": "multiplica",
+    "C": "invierte"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM09",
+   "subtema": "1M-ALG-SIST-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "¿Para qué valor de $k$ el sistema $\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$ no tiene solución?",
+   "alternativas": [
+    "$k=2$",
+    "$k=4$",
+    "$k=8$",
+    "ningún valor"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa $a_2$",
+    "C": "multiplica",
+    "D": "no compara las razones"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM10",
+   "subtema": "1M-ALG-SIST-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El sistema $\\begin{cases}2x+3y=6\\\\4x+ky=12\\end{cases}$ tiene solución única si:",
+   "alternativas": [
+    "$k=6$",
+    "$k\\ne6$",
+    "$k\\ne3$",
+    "$k\\ne12$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde con infinitas",
+    "C": "no amplifica",
+    "D": "usa $c_2$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM11",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La solución de $\\begin{cases}x+y=7\\\\x-y=3\\end{cases}$ es:",
+   "alternativas": [
+    "$(2,5)$",
+    "$(-5,2)$",
+    "$(5,2)$",
+    "$(5,-2)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM12",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La solución de $\\begin{cases}x=y-2\\\\x+y=10\\end{cases}$ es:",
+   "alternativas": [
+    "$(6,4)$",
+    "$(-4,6)$",
+    "$(4,-6)$",
+    "$(4,6)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "C": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM13",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}x=3y\\\\x+y=8\\end{cases}$ es:",
+   "alternativas": [
+    "$(6,2)$",
+    "$(2,6)$",
+    "$(-6,2)$",
+    "$(6,-2)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM14",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}y=2x-1\\\\x+y=8\\end{cases}$ es:",
+   "alternativas": [
+    "$(5,3)$",
+    "$(3,5)$",
+    "$(-3,5)$",
+    "$(3,-5)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM15",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}x=2y+4\\\\3x-y=17\\end{cases}$ es:",
+   "alternativas": [
+    "$(1,6)$",
+    "$(-6,1)$",
+    "$(6,1)$",
+    "$(6,-1)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM16",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La solución de $\\begin{cases}x-2y=1\\\\x-y=4\\end{cases}$ es:",
+   "alternativas": [
+    "$(3,7)$",
+    "$(-7,3)$",
+    "$(7,-3)$",
+    "$(7,3)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "C": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM17",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}y-3x=-5\\\\x+y=3\\end{cases}$ es:",
+   "alternativas": [
+    "$(2,1)$",
+    "$(1,2)$",
+    "$(-2,1)$",
+    "$(2,-1)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM18",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$ es:",
+   "alternativas": [
+    "$(15,3)$",
+    "$(3,15)$",
+    "$(-3,15)$",
+    "$(3,-15)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM19",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}2y=x\\\\y+x=6\\end{cases}$ es:",
+   "alternativas": [
+    "$(2,4)$",
+    "$(-4,2)$",
+    "$(4,2)$",
+    "$(4,-2)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM20",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La solución de $\\begin{cases}x=y-1\\\\y=\\dfrac{x}{2}+4\\end{cases}$ es:",
+   "alternativas": [
+    "$(7,6)$",
+    "$(-6,7)$",
+    "$(6,-7)$",
+    "$(6,7)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "C": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM21",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}3x+2y=12\\\\2x-3y=-5\\end{cases}$ es:",
+   "alternativas": [
+    "$(2,3)$",
+    "$(3,2)$",
+    "$(-2,3)$",
+    "$(2,-3)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM22",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}5x-y=4\\\\2x+3y=22\\end{cases}$ es:",
+   "alternativas": [
+    "$(6,2)$",
+    "$(2,6)$",
+    "$(-2,6)$",
+    "$(2,-6)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM23",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$ es:",
+   "alternativas": [
+    "$(3,-2)$",
+    "$(2,3)$",
+    "$(-2,3)$",
+    "$(-2,-3)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM24",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La solución de $\\begin{cases}8x-3y=7\\\\6x+5y=27\\end{cases}$ es:",
+   "alternativas": [
+    "$(3,2)$",
+    "$(-2,3)$",
+    "$(2,-3)$",
+    "$(2,3)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia $x$ e $y$",
+    "B": "error de signo en $x$",
+    "C": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM25",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La solución de $\\begin{cases}4x+6y=18\\\\7x-2y=19\\end{cases}$ es:",
+   "alternativas": [
+    "$(3,1)$",
+    "$(1,3)$",
+    "$(-3,1)$",
+    "$(3,-1)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia $x$ e $y$",
+    "C": "error de signo en $x$",
+    "D": "error de signo en $y$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM26",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Para eliminar $y$ en $\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$ conviene amplificar:",
+   "alternativas": [
+    "la primera por $3$ y la segunda por $2$",
+    "la primera por $5$ y la segunda por $3$",
+    "ambas por $15$",
+    "la primera por $3$ y la segunda por $5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "elimina $x$, no $y$",
+    "C": "no elimina",
+    "D": "intercambia"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM27",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un taller hay $20$ vehículos entre bicicletas y triciclos, con $48$ ruedas. ¿Cuántos triciclos hay?",
+   "alternativas": [
+    "$12$",
+    "$16$",
+    "$8$",
+    "$4$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "responde las bicicletas",
+    "B": "divide $48:3$",
+    "D": "error al restar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM28",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La suma de dos números es $38$ y su diferencia es $12$. El mayor es:",
+   "alternativas": [
+    "$13$",
+    "$26$",
+    "$19$",
+    "$25$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "responde el menor",
+    "B": "suma $38-12$",
+    "C": "divide $38:2$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM29",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "$2$ cafés y $3$ pasteles cuestan $\\$6{.}600$; $3$ cafés y $2$ pasteles, $\\$6{.}900$. Un café cuesta:",
+   "alternativas": [
+    "$\\$1{.}500$",
+    "$\\$1{.}200$",
+    "$\\$2{.}700$",
+    "$\\$1{.}350$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "responde el pastel",
+    "C": "suma ambos precios",
+    "D": "promedia"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-SM30",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "¿Qué sistema modela «Una persona tiene el doble de años que su hijo y hace $5$ años sumaban $50$»?",
+   "alternativas": [
+    "$\\begin{cases}y=2x\\\\x+y-10=50\\end{cases}$",
+    "$\\begin{cases}x=2y\\\\x+y-10=50\\end{cases}$",
+    "$\\begin{cases}x=2y\\\\x+y-5=50\\end{cases}$",
+    "$\\begin{cases}x=2y\\\\x+y=50\\end{cases}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte el doble",
+    "C": "resta $5$ una sola vez",
+    "D": "olvida «hace 5 años»"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF01",
+   "subtema": "1M-ALG-SIST-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "$(3,2)$ es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$.",
+   "valor": true,
+   "justificacion": "Cumple ambas.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF02",
+   "subtema": "1M-ALG-SIST-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "$(4,1)$ es solución de $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$.",
+   "valor": false,
+   "justificacion": "No cumple la segunda.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF03",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Si dos rectas son paralelas distintas, el sistema no tiene solución.",
+   "valor": true,
+   "justificacion": "No se cortan.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF04",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "El sistema $\\begin{cases}x+2y=4\\\\2x+4y=8\\end{cases}$ tiene infinitas soluciones.",
+   "valor": true,
+   "justificacion": "Son la misma recta.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF05",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Un sistema lineal $2\\times2$ puede tener exactamente dos soluciones.",
+   "valor": false,
+   "justificacion": "Tiene una, ninguna o infinitas.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF06",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si $\\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2}$, el sistema tiene solución única.",
+   "valor": true,
+   "justificacion": "Las rectas se cortan.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF07",
+   "subtema": "1M-ALG-SIST-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "El sistema $\\begin{cases}kx+y=2\\\\4x+2y=5\\end{cases}$ tiene infinitas soluciones para $k=2$.",
+   "valor": false,
+   "justificacion": "Para $k=2$ es incompatible.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF08",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "En el método de sustitución se despeja una incógnita y se reemplaza en la otra ecuación.",
+   "valor": true,
+   "justificacion": "Definición del método.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF09",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}x=3y\\\\x+y=8\\end{cases}$ es $(6,2)$.",
+   "valor": true,
+   "justificacion": "$4y=8$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF10",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "En el método de igualación se despeja la misma incógnita en ambas ecuaciones.",
+   "valor": true,
+   "justificacion": "Luego se igualan.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF11",
+   "subtema": "1M-ALG-SIST-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La solución de $\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$ es $(3,15)$.",
+   "valor": true,
+   "justificacion": "$3x=9$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF12",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Para eliminar una incógnita por reducción, sus coeficientes deben ser opuestos.",
+   "valor": true,
+   "justificacion": "Así se anulan al sumar.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF13",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "La solución de $\\begin{cases}3x+2y=12\\\\2x-3y=-5\\end{cases}$ es $(3,2)$.",
+   "valor": false,
+   "justificacion": "Es $(2,3)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF14",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Con $35$ cabezas y $94$ patas entre gallinas y conejos, hay $12$ conejos.",
+   "valor": true,
+   "justificacion": "$2y=24$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF15",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si la base de un rectángulo es el triple de su altura y su perímetro es $56$ cm, la altura mide $7$ cm.",
+   "valor": true,
+   "justificacion": "$8h=56$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-VF16",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "En un problema, siempre basta con encontrar $x$ para responder.",
+   "valor": false,
+   "justificacion": "Hay que interpretar ambas incógnitas en el contexto.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-TP01",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada sistema con su clasificación.",
+   "columna_a": [
+    "$\\begin{cases}x+y=2\\\\x+y=5\\end{cases}$",
+    "$\\begin{cases}x+y=2\\\\2x+2y=4\\end{cases}$",
+    "$\\begin{cases}x+y=2\\\\x-y=0\\end{cases}$"
+   ],
+   "columna_b": [
+    "incompatible",
+    "sin incógnitas",
+    "compatible determinado",
+    "compatible indeterminado"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "d",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-TP02",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada método con su primer paso.",
+   "columna_a": [
+    "Sustitución",
+    "Igualación",
+    "Reducción",
+    "Gráfico"
+   ],
+   "columna_b": [
+    "trazar ambas rectas",
+    "sumar los términos libres",
+    "amplificar para obtener coeficientes opuestos",
+    "despejar la misma incógnita en ambas ecuaciones",
+    "despejar una incógnita y reemplazarla en la otra ecuación"
+   ],
+   "pares": {
+    "1": "e",
+    "2": "d",
+    "3": "c",
+    "4": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-TP03",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada sistema con su solución.",
+   "columna_a": [
+    "$\\begin{cases}x+y=7\\\\x-y=3\\end{cases}$",
+    "$\\begin{cases}x+y=8\\\\x=3y\\end{cases}$",
+    "$\\begin{cases}x+y=4\\\\x-y=0\\end{cases}$",
+    "$\\begin{cases}y=5x\\\\y-2x=9\\end{cases}$"
+   ],
+   "columna_b": [
+    "$(2,2)$",
+    "$(2,5)$",
+    "$(5,2)$",
+    "$(6,2)$",
+    "$(3,15)$"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "d",
+    "3": "a",
+    "4": "e"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-ALG-SIST-TP04",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada posición de las rectas con el número de soluciones.",
+   "columna_a": [
+    "se cortan en un punto",
+    "son paralelas distintas",
+    "son coincidentes"
+   ],
+   "columna_b": [
+    "una solución",
+    "dos soluciones",
+    "ninguna solución",
+    "infinitas soluciones"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "c",
+    "3": "d"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  }
+ ]
+}
