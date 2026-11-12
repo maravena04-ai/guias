@@ -1,0 +1,384 @@
+{
+ "contenido": "3M-ALG-FEXP",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Función exponencial",
+  "oa": {
+   "numero": "3",
+   "texto": "Aplicar modelos matemáticos que describen fenómenos o situaciones de crecimiento y decrecimiento, que involucran las funciones exponencial y logarítmica, de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información en ambientes digitales y redes sociales."
+  },
+  "objetivo": "Analizar la función exponencial a partir de su expresión y su gráfica, resolver ecuaciones exponenciales y modelar situaciones de crecimiento y decrecimiento.",
+  "indicadores": [
+   "Reconocen la función exponencial y las condiciones de su base.",
+   "Determinan dominio, recorrido, asíntota y monotonía.",
+   "Interpretan los parámetros de $A\\cdot b^{x-h}+k$.",
+   "Resuelven ecuaciones exponenciales.",
+   "Reconstruyen modelos a partir de datos.",
+   "Modelan crecimiento y decrecimiento porcentual, duplicación y vida media."
+  ],
+  "definicion": "Una \\textbf{función exponencial} básica es $f(x)=b^x$, con $b>0$ y $b\\ne1$.",
+  "ejemplo": "$f(x)=2^x$: $f(3)=8$ y $f(-1)=\\dfrac12$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "3M-ALG-FEXP-01",
+   "titulo": "Función exponencial básica",
+   "explicacion": "Una \\textbf{función exponencial} básica tiene la forma $f(x)=b^x$, con $b>0$ y $b\\ne1$: la variable está en el exponente. Se excluyen las bases negativas (no dan valores reales para todo exponente) y la base $1$ (función constante).",
+   "definicion": "f(x)=b^x,\\quad b>0,\\ b\\ne1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2^{-2}$, $9^{1/2}$, $4^{0{,}5}$",
+     "resolucion": "$\\ro{\\dfrac{1}{4}}$, $\\ro{3}$, $\\ro{2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En $f(x)=5^x$, identifica la base y verifica las condiciones que debe cumplir.",
+      "solucion": "En $f(x)=5^x$, la base es $5$. Cumple $5>0$ y $5\\neq1$, por lo que define una función exponencial básica."
+     },
+     {
+      "enunciado": "Calcula $2^{-3}$, $2^0$ y $2^4$.",
+      "solucion": "$2^{-3}=\\dfrac{1}{2^3}=\\dfrac{1}{8}$, $2^0=1$ y $2^4=16$."
+     },
+     {
+      "enunciado": "Ordena de menor a mayor: $2^{-2}$, $2^{-1}$, $2^0$, $2^1$.",
+      "solucion": "$2^{-2}=\\dfrac{1}{4}$, $2^{-1}=\\dfrac{1}{2}$, $2^0=1$, $2^1=2$. Por tanto, $\\dfrac{1}{4}<\\dfrac{1}{2}<1<2$."
+     },
+     {
+      "enunciado": "Calcula $9^{1/2}$ y $27^{2/3}$.",
+      "solucion": "$9^{1/2}=\\sqrt9=3$ y $27^{2/3}=(\\sqrt[3]{27})^2=3^2=9$."
+     },
+     {
+      "enunciado": "Calcula $4^{0{,}5}$ y $16^{0{,}25}$.",
+      "solucion": "$4^{0{,}5}=4^{1/2}=2$ y $16^{0{,}25}=16^{1/4}=2$."
+     },
+     {
+      "enunciado": "Explica por qué $h(x)=1^x$ no se considera función exponencial en esta definición.",
+      "solucion": "$1^x=1$ para todo $x$, por lo que es una función constante. Por eso se excluye la base $b=1$."
+     },
+     {
+      "enunciado": "Explica por qué $(-2)^x$ no define una función exponencial real con dominio $\\mathbb{R}$.",
+      "solucion": "Una base negativa no permite obtener valores reales para todos los exponentes reales; por ejemplo, $(-2)^{1/2}$ no es real. Por eso se exige $b>0$."
+     },
+     {
+      "enunciado": "Si $f(x)=a^x$ y $f(3)=64$, determina $a$.",
+      "solucion": "$a^3=64$. Como $a>0$, $a=4$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-02",
+   "titulo": "Gráfica, asíntota y monotonía",
+   "explicacion": "Toda función $b^x$ tiene dominio $\\mathbb{R}$, recorrido $\\left]0,+\\infty\\right[$, asíntota horizontal $y=0$ y pasa por $(0,1)$; no corta al eje $x$. Es creciente si $b>1$ y decreciente si $0<b<1$. Los puntos de referencia son $\\left(-1,\\dfrac{1}{b}\\right)$, $(0,1)$ y $(1,b)$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=3^x$",
+     "resolucion": "Puntos $\\left(-1,\\dfrac13\\right)$, $(0,1)$, $(1,3)$; \\ro{creciente}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Determina los puntos de referencia de $f(x)=5^x$ para $x=-1,0,1$.",
+      "solucion": "$5^{-1}=\\dfrac{1}{5}$, $5^0=1$ y $5^1=5$. Los puntos son $(-1,\\dfrac{1}{5})$, $(0,1)$ y $(1,5)$."
+     },
+     {
+      "enunciado": "Construye una ficha de $f(x)=3^x$: dominio, recorrido, asíntota, intersecciones y monotonía.",
+      "solucion": "Para $3^x$: dominio $\\mathbb{R}$; recorrido $]0,+\\infty[$; asíntota $y=0$; corte con $y$: $(0,1)$; no corta $x$; es creciente porque $3>1$."
+     },
+     {
+      "enunciado": "Construye una ficha de $g(x)=\\left(\\dfrac{1}{4}\\right)^x$.",
+      "solucion": "Para $\\left(\\dfrac{1}{4}\\right)^x$: dominio $\\mathbb{R}$; recorrido $]0,+\\infty[$; asíntota $y=0$; corte con $y$: $(0,1)$; no corta $x$; es decreciente porque $0<\\dfrac{1}{4}<1$."
+     },
+     {
+      "enunciado": "Compara $2^x$ y $4^x$ en $x=2$ y en $x=-1$. ¿Qué observas?",
+      "solucion": "En $x=2$: $2^2=4$ y $4^2=16$. En $x=-1$: $2^{-1}=\\dfrac{1}{2}$ y $4^{-1}=\\dfrac{1}{4}$. Una base mayor crece más rápido hacia la derecha, pero produce valores más pequeños para exponentes negativos."
+     },
+     {
+      "enunciado": "Usa una tabla para justificar que $2^x$ se aproxima a $0$ cuando $x$ disminuye.",
+      "solucion": "Por ejemplo, para $x=-1,-2,-3,-4$, los valores son $\\dfrac{1}{2},\\dfrac{1}{4},\\dfrac{1}{8},\\dfrac{1}{16}$. Se hacen cada vez menores y positivos, aproximándose a $0$ sin alcanzarlo."
+     },
+     {
+      "enunciado": "Bosqueja $f(x)=3^x$ usando al menos cuatro puntos de referencia.",
+      "solucion": "Puede usarse $(-1,\\dfrac{1}{3})$, $(0,1)$, $(1,3)$ y $(2,9)$. La curva es creciente y se aproxima a $y=0$ hacia la izquierda."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-03",
+   "titulo": "Transformaciones y parámetros",
+   "explicacion": "En $f(x)=A\\cdot b^{x-h}+k$: $h$ traslada horizontalmente, $k$ verticalmente y fija la asíntota $y=k$; $|A|$ estira o comprime y $A<0$ refleja, de modo que el recorrido queda bajo la asíntota. El dominio sigue siendo $\\mathbb{R}$.",
+   "definicion": "f(x)=A\\cdot b^{x-h}+k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2^{x-3}+4$",
+     "resolucion": "Asíntota $y=4$; recorrido $\\left]4,+\\infty\\right[$; $f(0)=\\dfrac18+4=\\ro{\\dfrac{33}{8}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En $f(x)=2^{x-3}+4$, identifica $A$, $b$, $h$ y $k$.",
+      "solucion": "$A=1$, $b=2$, $h=3$ y $k=4$."
+     },
+     {
+      "enunciado": "Describe las transformaciones que llevan $2^x$ a $2^{x+2}-3$.",
+      "solucion": "$2^{x+2}-3$ corresponde a trasladar $2^x$ dos unidades a la izquierda y tres unidades hacia abajo."
+     },
+     {
+      "enunciado": "Determina asíntota, dominio, recorrido y monotonía de $f(x)=2^{x-3}+4$.",
+      "solucion": "Asíntota $y=4$; dominio $\\mathbb{R}$; recorrido $]4,+\\infty[$; creciente porque $b=2>1$ y $A>0$."
+     },
+     {
+      "enunciado": "Analiza $g(x)=-3\\cdot2^x+1$.",
+      "solucion": "En $-3\\cdot2^x+1$: $A=-3$, $b=2$, $h=0$, $k=1$. Asíntota $y=1$, dominio $\\mathbb{R}$, recorrido $]-\\infty,1[$ y es decreciente."
+     },
+     {
+      "enunciado": "Compara $h(x)=\\dfrac{1}{2}\\cdot3^x$ con $3^x$.",
+      "solucion": "Multiplicar por $\\dfrac{1}{2}$ comprime verticalmente todos los valores respecto de $3^x$. La asíntota $y=0$, el dominio y la monotonía no cambian."
+     },
+     {
+      "enunciado": "Determina la intersección con $y$ de $f(x)=2^{x-1}+3$.",
+      "solucion": "$f(0)=2^{-1}+3=\\dfrac{1}{2}+3=\\dfrac{7}{2}$. El corte es $(0,\\dfrac{7}{2})$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-04",
+   "titulo": "Ecuaciones exponenciales",
+   "explicacion": "Si se pueden escribir ambos lados con la misma base, se igualan los exponentes. Cuando la potencia aparece más de una vez, se factoriza o se sustituye $u=b^x$. Si no hay base común, se usan logaritmos.",
+   "definicion": "b^u=b^v\\Rightarrow u=v",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4^x=8$",
+     "resolucion": "$2^{2x}=2^3$: $\\ro{x=\\dfrac32}$."
+    },
+    {
+     "enunciado": "$2^x+2^{x+1}=24$",
+     "resolucion": "$3\\cdot2^x=24\\Rightarrow2^x=8$: $\\ro{x=3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Resuelve $2^x=32$.",
+      "solucion": "$2^x=32=2^5$, luego $x=5$."
+     },
+     {
+      "enunciado": "Resuelve $3^{x-1}=27$.",
+      "solucion": "$3^{x-1}=27=3^3$, así $x-1=3$ y $x=4$."
+     },
+     {
+      "enunciado": "Resuelve $5^{2x}=125$.",
+      "solucion": "$5^{2x}=125=5^3$, entonces $2x=3$ y $x=\\dfrac{3}{2}$."
+     },
+     {
+      "enunciado": "Resuelve $4^x=8$.",
+      "solucion": "$4^x=8\\Rightarrow2^{2x}=2^3$, por tanto $x=\\dfrac{3}{2}$."
+     },
+     {
+      "enunciado": "Resuelve $9^{x+1}=27$.",
+      "solucion": "$9^{x+1}=27\\Rightarrow3^{2x+2}=3^3$. Así $2x+2=3$ y $x=\\dfrac{1}{2}$."
+     },
+     {
+      "enunciado": "Resuelve $2^x+2^{x+1}=24$.",
+      "solucion": "$2^x+2\\cdot2^x=3\\cdot2^x=24$, de modo que $2^x=8$ y $x=3$."
+     },
+     {
+      "enunciado": "Resuelve $3^{x+1}-3^x=18$.",
+      "solucion": "$3^{x+1}-3^x=3\\cdot3^x-3^x=2\\cdot3^x=18$. Entonces $3^x=9$ y $x=2$."
+     },
+     {
+      "enunciado": "Resuelve $5^{x-1}=\\dfrac{1}{25}$.",
+      "solucion": "$5^{x-1}=\\dfrac{1}{25}=5^{-2}$, por lo tanto $x-1=-2$ y $x=-1$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-05",
+   "titulo": "Reconstrucción de modelos",
+   "explicacion": "En $f(x)=C\\cdot a^x$, el valor inicial es $C=f(0)$ y el factor $a$ se obtiene comparando dos valores.",
+   "definicion": "f(0)=C",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$f(0)=4$, $f(2)=36$",
+     "resolucion": "$C=4$; $4a^2=36\\Rightarrow a=3$: $\\ro{f(x)=4\\cdot3^x}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $f(x)=C\\cdot2^x$ y $f(0)=6$, determina $C$.",
+      "solucion": "$f(0)=C\\cdot2^0=C$, por tanto $C=6$."
+     },
+     {
+      "enunciado": "Si $f(x)=C\\cdot3^x$ y $f(2)=45$, determina $C$.",
+      "solucion": "$45=C\\cdot3^2=9C$, luego $C=5$."
+     },
+     {
+      "enunciado": "Si $f(x)=a^x$ y $f(4)=81$, determina $a$.",
+      "solucion": "$a^4=81=3^4$. Como $a>0$, $a=3$."
+     },
+     {
+      "enunciado": "Si $f(x)=a^x$ y $f(-2)=16$, determina $a$.",
+      "solucion": "$a^{-2}=16\\Rightarrow a^2=\\dfrac{1}{16}$. Como $a>0$, $a=\\dfrac{1}{4}$."
+     },
+     {
+      "enunciado": "Determina $C$ y $a$ si $f(x)=C\\cdot a^x$, $f(0)=4$ y $f(2)=36$.",
+      "solucion": "$f(0)=C=4$. Luego $36=4a^2$, así $a^2=9$ y $a=3$. Entonces $f(x)=4\\cdot3^x$."
+     },
+     {
+      "enunciado": "Determina $C$ y $a$ si $f(x)=C\\cdot a^x$, $f(1)=10$ y $f(3)=90$.",
+      "solucion": "$Ca=10$ y $Ca^3=90$. Al dividir, $a^2=9$, así $a=3$. Luego $C=\\dfrac{10}{3}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-06",
+   "titulo": "Crecimiento y decrecimiento porcentual",
+   "explicacion": "En un modelo $Q(t)=Q_0\\cdot a^t$, $Q_0$ es el valor inicial y $a$ el factor de cambio: si aumenta $r\\%$, $a=1+\\dfrac{r}{100}$; si disminuye $r\\%$, $a=1-\\dfrac{r}{100}$.",
+   "definicion": "Q(t)=Q_0\\cdot a^t",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$400$ que aumenta $25\\%$ por hora",
+     "resolucion": "$Q(t)=400\\cdot1{,}25^t$; $Q(3)=\\ro{781{,}25}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una cantidad inicial de $800$ aumenta un $12\\%$ anual. Escribe el modelo.",
+      "solucion": "Factor $1+0{,}12=1{,}12$. Modelo: $Q(t)=800(1{,}12)^t$."
+     },
+     {
+      "enunciado": "Una cantidad inicial de $2500$ disminuye un $8\\%$ anual. Escribe el modelo.",
+      "solucion": "Se conserva el $92\\%$: $Q(t)=2500(0{,}92)^t$."
+     },
+     {
+      "enunciado": "En $Q(t)=1500(1{,}06)^t$, identifica valor inicial y tasa de crecimiento.",
+      "solucion": "Valor inicial: $1500$. Factor $1{,}06$, por lo tanto la tasa de crecimiento es $6\\%$."
+     },
+     {
+      "enunciado": "Interpreta $Q(t)=75(0{,}90)^t$: valor inicial y porcentaje de disminución.",
+      "solucion": "Valor inicial $75$. Como el factor es $0{,}90$, disminuye un $10\\%$ por período."
+     },
+     {
+      "enunciado": "Construye un modelo para una cantidad inicial de $900$ que aumenta $3{,}5\\%$ por período.",
+      "solucion": "Factor $1+0{,}035=1{,}035$. Modelo: $Q(t)=900(1{,}035)^t$."
+     },
+     {
+      "enunciado": "Calcula el valor después de $4$ períodos en $Q(t)=2000(1{,}05)^t$.",
+      "solucion": "$Q(4)=2000(1{,}05)^4\\approx2000(1{,}21550625)=2431{,}01$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-ALG-FEXP-07",
+   "titulo": "Duplicación, vida media y número e",
+   "explicacion": "Si una cantidad se duplica cada $T$ unidades de tiempo, $Q(t)=Q_0\\cdot2^{t/T}$; si se reduce a la mitad cada $T$ (vida media), $Q(t)=Q_0\\cdot\\left(\\dfrac12\\right)^{t/T}$. Con la base $e$, $Q(t)=Q_0e^{kt}$ modela crecimiento continuo si $k>0$ y decrecimiento si $k<0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$120$ que se duplica cada $4$ horas",
+     "resolucion": "$\\ro{Q(t)=120\\cdot2^{t/4}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Desarrolla cada ejercicio en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una población inicial de $120$ se duplica cada $3$ horas. Modela la situación.",
+      "solucion": "Si se duplica cada $3$ horas, $Q(t)=120\\cdot2^{t/3}$."
+     },
+     {
+      "enunciado": "Una cantidad inicial de $640$ se reduce a la mitad cada $5$ días. Modela la situación.",
+      "solucion": "Si se reduce a la mitad cada $5$ días, $Q(t)=640(\\dfrac{1}{2})^{t/5}$."
+     },
+     {
+      "enunciado": "Interpreta $Q(t)=200e^{0{,}04t}$.",
+      "solucion": "$Q_0=200$ y $k=0{,}04>0$, por lo tanto representa crecimiento exponencial continuo."
+     },
+     {
+      "enunciado": "Interpreta $Q(t)=500e^{-0{,}12t}$.",
+      "solucion": "$Q_0=500$ y $k=-0{,}12<0$, por lo tanto representa decrecimiento exponencial continuo."
+     },
+     {
+      "enunciado": "Determina el tiempo necesario para que $Q(t)=100\\cdot2^{t/4}$ alcance $800$.",
+      "solucion": "$100\\cdot2^{t/4}=800\\Rightarrow2^{t/4}=8=2^3$. Entonces $t/4=3$ y $t=12$."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
