@@ -626,6 +626,7 @@ def funcion_inversa():
              "definicion": "Sea $f$ una función de $A$ en $B$. Se dice que $f$ tiene \\textbf{función inversa} si existe una función $f^{-1}$ de $B$ en $A$ tal que\\[f^{-1}(f(x))=x\\ \\text{para todo}\\ x\\in A\\qquad\\text{y}\\qquad f(f^{-1}(y))=y\\ \\text{para todo}\\ y\\in B.\\]Es decir, $f^{-1}$ deshace lo que hace $f$. Una función tiene inversa si y solo si es \\textbf{biyectiva}: cada salida proviene de una única entrada (inyectiva) y todo elemento de $B$ es salida de alguna entrada (sobreyectiva).",
              "ejemplo": "$f(x)=2x+1$ transforma $3$ en $7$, y $f^{-1}(x)=\\dfrac{x-1}{2}$ transforma $7$ en $3$.",
              "figuras": []}
+    extra_inv(c, s)
     c.escribir(ficha)
 
 
@@ -914,7 +915,69 @@ def cambio_porcentual():
              "definicion": "Una cantidad tiene un \\textbf{cambio porcentual constante} si en cada intervalo de tiempo cambia el mismo porcentaje $r$. Entonces se multiplica siempre por el mismo factor $1+\\dfrac{r}{100}$:\\[f(t)=C\\cdot\\left(1+\\dfrac{r}{100}\\right)^t\\]",
              "ejemplo": "$\\$100{.}000$ que crecen un $10\\%$ anual: $f(t)=100{.}000\\cdot1{,}1^t$, y a los $2$ años hay $\\$121{.}000$.",
              "figuras": []}
+    extra_exp(c, s)
     c.escribir(ficha)
+
+
+# ====================================================================================== ÍTEMS ADICIONALES (meta: ~58 por contenido)
+def extra_inv(c, s):
+    c.sm(s(1), "B", "Una máquina multiplica por $5$. Su máquina inversa:", "divide por $5$", [("multiplica por $-5$", "confunde inverso aditivo"), ("resta $5$", "deshace otra operación"), ("suma $5$", "deshace otra operación")])
+    c.sm(s(1), "M", "Una máquina resta $3$ y luego divide por $2$. Si salió $7$, ¿qué número entró?", "$17$", [("$11$", "invierte las operaciones pero no el orden"), ("$2$", "aplica la máquina directa"), ("$20$", "invierte el orden pero no las operaciones")])
+    c.sm(s(1), "A", "La máquina «eleva al cuadrado y suma $1$» (para $x\\ge0$) tiene como inversa:", "resta $1$ y extrae la raíz cuadrada", [("extrae la raíz cuadrada y resta $1$", "no invierte el orden"), ("eleva al cuadrado y resta $1$", "no invierte la potencia"), ("divide por $2$ y resta $1$", "confunde cuadrado con doble")])
+    c.sm(s(2), "B", "Si $f=\\{(1,4),(2,7),(3,10)\\}$, entonces $f^{-1}(7)$ es:", "$2$", [("$22$", "calcula $f(7)$"), ("$\\dfrac{1}{7}$", "confunde con el recíproco"), ("$10$", "lee otra fila")])
+    c.sm(s(2), "M", "Si $f(x)=2x-1$, ¿qué par pertenece a $f^{-1}$?", "$(5,3)$", [("$(3,5)$", "es un par de $f$"), ("$(5,9)$", "evalúa $f(5)$"), ("$(1,-1)$", "error de signo")])
+    c.sm(s(2), "A", "Si $f$ es afín, $f(0)=6$ y $f^{-1}(4)=-2$, entonces $f(x)$ es:", "$x+6$", [("$-x+6$", "error de signo en la pendiente"), ("$2x+6$", "calcula mal la pendiente"), ("$x+4$", "usa $4$ como coeficiente de posición")])
+    c.sm(s(3), "B", "El gráfico de $f^{-1}$ es simétrico al de $f$ respecto de:", "la recta $y=x$", [("el eje $X$", "confunde con $-f$"), ("el eje $Y$", "confunde con $f(-x)$"), ("el origen", "confunde con $-f(-x)$")])
+    c.sm(s(3), "M", "Si $(3,-1)$ está en el gráfico de $f$, en el de $f^{-1}$ está:", "$(-1,3)$", [("$(3,1)$", "refleja en el eje $X$"), ("$(-3,-1)$", "refleja en el eje $Y$"), ("$(1,-3)$", "cambia los signos")])
+    c.sm(s(3), "A", "Los gráficos de $f(x)=2x-3$ y de su inversa se cortan en:", "$(3,3)$", [("$(0,-3)$", "da el corte de $f$ con el eje $Y$"), ("$\\left(\\dfrac{3}{2},0\\right)$", "da el corte de $f$ con el eje $X$"), ("$(-3,-3)$", "error de signo")])
+    c.sm(s(4), "B", "La inversa de $f(x)=x+7$ es:", "$f^{-1}(x)=x-7$", [("$f^{-1}(x)=x+7$", "no invierte"), ("$f^{-1}(x)=7-x$", "error de signo"), ("$f^{-1}(x)=\\dfrac{x}{7}$", "confunde suma con producto")])
+    c.sm(s(4), "M", "La inversa de $f(x)=4x-8$ es:", "$f^{-1}(x)=\\dfrac{x+8}{4}$", [("$f^{-1}(x)=\\dfrac{x-8}{4}$", "no cambia el signo"), ("$f^{-1}(x)=4x+8$", "no invierte el producto"), ("$f^{-1}(x)=\\dfrac{x}{4}+8$", "divide solo la $x$")])
+    c.sm(s(4), "M", "La inversa de $f(x)=-3x+6$ es:", "$f^{-1}(x)=\\dfrac{6-x}{3}$", [("$f^{-1}(x)=\\dfrac{x-6}{3}$", "pierde el signo de la pendiente"), ("$f^{-1}(x)=-3x-6$", "no invierte"), ("$f^{-1}(x)=-\\dfrac{x+6}{3}$", "error de signo en el $6$")])
+    c.sm(s(4), "A", "La inversa de $f(x)=\\dfrac{2x+1}{3}$ es:", "$f^{-1}(x)=\\dfrac{3x-1}{2}$", [("$f^{-1}(x)=\\dfrac{3x+1}{2}$", "error de signo"), ("$f^{-1}(x)=\\dfrac{2x-1}{3}$", "solo cambia el signo"), ("$f^{-1}(x)=\\dfrac{3}{2x+1}$", "confunde con el recíproco")])
+    c.sm(s(5), "B", "Para comprobar que $g$ es la inversa de $f$ basta verificar que:", "$f(g(x))=x$ y $g(f(x))=x$", [("$f(x)\\cdot g(x)=1$", "confunde con el recíproco"), ("$f(x)+g(x)=0$", "confunde con el opuesto"), ("$f(0)=g(0)$", "compara un solo valor")])
+    c.sm(s(5), "M", "¿Cuál par de funciones son inversas entre sí?", "$f(x)=2x+3$ y $g(x)=\\dfrac{x-3}{2}$", [("$f(x)=2x+3$ y $g(x)=\\dfrac{x+3}{2}$", "no cambia el signo"), ("$f(x)=2x+3$ y $g(x)=-2x-3$", "confunde con la opuesta"), ("$f(x)=2x+3$ y $g(x)=\\dfrac{1}{2x+3}$", "confunde con el recíproco")])
+    c.sm(s(5), "A", "Si $f(x)=3x-2$ y $g(x)=\\dfrac{x+2}{3}$, entonces $f(g(5))$ es:", "$5$", [("$13$", "calcula $f(5)$"), ("$\\dfrac{7}{3}$", "calcula $g(5)$"), ("$15$", "multiplica")])
+    c.sm(s(6), "B", "La inversa de $f(x)=x^2$, con $x\\ge0$, es:", "$f^{-1}(x)=\\sqrt{x}$", [("$f^{-1}(x)=x^2$", "no invierte"), ("$f^{-1}(x)=-\\sqrt{x}$", "toma la otra rama"), ("$f^{-1}(x)=\\dfrac{1}{x^2}$", "confunde con el recíproco")])
+    c.sm(s(6), "M", "$f(x)=x^2$, definida en $\\mathbb{R}$, no tiene inversa porque:", "no es inyectiva", [("no es continua", "es continua"), ("su dominio no es $\\mathbb{R}$", "sí lo es"), ("no pasa por el origen", "sí pasa")])
+    c.sm(s(6), "A", "La inversa de $f(x)=x^2+1$, con $x\\ge0$, es:", "$f^{-1}(x)=\\sqrt{x-1}$", [("$f^{-1}(x)=\\sqrt{x}-1$", "no invierte el orden"), ("$f^{-1}(x)=\\sqrt{x+1}$", "error de signo"), ("$f^{-1}(x)=(x-1)^2$", "no invierte la potencia")])
+    c.sm(s(7), "M", "Un taxi cobra $C(d)=500+300d$ pesos por $d$ km. La función inversa entrega:", "la distancia según el costo: $d=\\dfrac{C-500}{300}$", [("el costo según la distancia", "describe $C$"), ("$d=\\dfrac{C+500}{300}$", "error de signo"), ("$d=300C+500$", "no invierte")])
+    c.sm(s(7), "A", "Para pasar de $^\\circ$C a $^\\circ$F se usa $F=\\dfrac{9}{5}C+32$. La inversa es:", "$C=\\dfrac{5}{9}(F-32)$", [("$C=\\dfrac{5}{9}F-32$", "no invierte el orden"), ("$C=\\dfrac{9}{5}(F-32)$", "no invierte la fracción"), ("$C=\\dfrac{5}{9}(F+32)$", "error de signo")])
+    c.sm(s(8), "B", "Si $f(x)=3x+1$, la imagen de $2$ es:", "$7$", [("$\\dfrac{1}{3}$", "calcula la preimagen"), ("$5$", "suma"), ("$6$", "olvida sumar $1$")])
+    c.sm(s(8), "M", "Si $f(x)=3x+1$, la preimagen de $10$ es:", "$3$", [("$31$", "calcula la imagen"), ("$\\dfrac{11}{3}$", "error de signo"), ("$\\dfrac{10}{3}$", "olvida restar $1$")])
+    c.vf(s(8), "M", "La preimagen de $y$ por $f$ es la imagen de $y$ por $f^{-1}$.", True, "$f^{-1}(y)=x$ si y solo si $f(x)=y$.")
+    c.vf(s(3), "B", "Toda función tiene inversa.", False, "Solo las biyectivas; por ejemplo, $x^2$ en $\\mathbb{R}$ no la tiene.")
+    c.tp(s(4), "B", "Relaciona cada función con su inversa.", [("$x+2$", "$x-2$"), ("$2x$", "$\\dfrac{x}{2}$"), ("$x-5$", "$x+5$"), ("$3x+1$", "$\\dfrac{x-1}{3}$")], ["$-2x$"])
+    c.tp(s(8), "M", "Si $f(x)=2x-4$, relaciona cada expresión con su valor.", [("$f(3)$", "$2$"), ("$f(0)$", "$-4$"), ("$f^{-1}(6)$", "$5$"), ("$f^{-1}(-2)$", "$1$")], ["$8$"])
+
+
+def extra_exp(c, s):
+    c.sm(s(1), "B", "Un aumento del $15\\%$ corresponde al factor:", "$1{,}15$", [("$0{,}15$", "usa solo el porcentaje"), ("$1{,}5$", "corre la coma"), ("$0{,}85$", "confunde aumento con disminución")])
+    c.sm(s(1), "B", "Una disminución del $8\\%$ corresponde al factor:", "$0{,}92$", [("$1{,}08$", "confunde disminución con aumento"), ("$0{,}08$", "usa solo el porcentaje"), ("$0{,}8$", "corre la coma")])
+    c.sm(s(1), "M", "El factor $0{,}75$ corresponde a:", "una disminución del $25\\%$", [("un aumento del $75\\%$", "lee el factor como porcentaje"), ("una disminución del $75\\%$", "lee el factor como porcentaje"), ("un aumento del $25\\%$", "confunde el sentido")])
+    c.sm(s(1), "M", "El factor $1{,}04$ corresponde a:", "un aumento del $4\\%$", [("un aumento del $104\\%$", "lee el factor como porcentaje"), ("un aumento del $40\\%$", "corre la coma"), ("una disminución del $4\\%$", "confunde el sentido")])
+    c.sm(s(2), "M", "Un precio de $\\$10{.}000$ sube un $10\\%$ dos veces seguidas. El precio final es:", "$\\$12{.}100$", [("$\\$12{.}000$", "suma los porcentajes"), ("$\\$11{.}000$", "aplica una sola vez"), ("$\\$13{.}310$", "aplica tres veces")])
+    c.sm(s(2), "M", "Subir un $20\\%$ y luego bajar un $20\\%$ equivale a:", "bajar un $4\\%$", [("no cambiar", "suma los porcentajes"), ("subir un $4\\%$", "error de sentido"), ("bajar un $40\\%$", "suma los cambios")])
+    c.sm(s(2), "A", "Tres aumentos sucesivos del $10\\%$ equivalen a un aumento de:", "$33{,}1\\%$", [("$30\\%$", "suma los porcentajes"), ("$133{,}1\\%$", "lee el factor como porcentaje"), ("$13{,}31\\%$", "corre la coma")])
+    c.sm(s(3), "B", "Si $P_{n+1}=1{,}05\\cdot P_n$ y $P_0=200$, entonces $P_1$ es:", "$210$", [("$205$", "suma $5$"), ("$10$", "calcula solo el aumento"), ("$250$", "suma el $25\\%$")])
+    c.sm(s(3), "M", "La forma recursiva de una población que disminuye un $3\\%$ por año es:", "$P_{n+1}=0{,}97\\cdot P_n$", [("$P_{n+1}=1{,}03\\cdot P_n$", "confunde el sentido"), ("$P_{n+1}=P_n-3$", "cambio lineal"), ("$P_{n+1}=0{,}03\\cdot P_n$", "usa solo el porcentaje")])
+    c.sm(s(3), "A", "Si $P_{n+1}=1{,}2\\cdot P_n$ y $P_2=144$, entonces $P_0$ es:", "$100$", [("$120$", "retrocede un solo paso"), ("$172{,}8$", "avanza en vez de retroceder"), ("$96$", "resta el $20\\%$ dos veces")])
+    c.sm(s(4), "B", "Un capital de $\\$100{.}000$ al $5\\%$ anual compuesto, durante $2$ años, se convierte en:", "$\\$110{.}250$", [("$\\$110{.}000$", "usa interés simple"), ("$\\$105{.}000$", "aplica un solo año"), ("$\\$100{.}250$", "suma solo los intereses del interés")])
+    c.sm(s(4), "M", "La fórmula del capital final con interés compuesto es:", "$C=C_0(1+i)^n$", [("$C=C_0(1+i\\cdot n)$", "es interés simple"), ("$C=C_0\\cdot i^n$", "olvida el $1$"), ("$C=C_0+i^n$", "suma en vez de multiplicar")])
+    c.sm(s(4), "M", "$\\$500{.}000$ al $2\\%$ mensual compuesto durante $3$ meses se convierten en:", "$\\$530{.}604$", [("$\\$530{.}000$", "usa interés simple"), ("$\\$510{.}000$", "aplica un solo mes"), ("$\\$520{.}200$", "aplica dos meses")])
+    c.sm(s(4), "A", "Un capital pasa de $\\$200{.}000$ a $\\$242{.}000$ en $2$ años con interés compuesto. La tasa anual es:", "$10\\%$", [("$21\\%$", "da el aumento total"), ("$10{,}5\\%$", "divide el aumento total por $2$"), ("$42\\%$", "usa la diferencia en miles")])
+    c.sm(s(5), "B", "La función $f(t)=300\\cdot1{,}2^t$ representa:", "un crecimiento del $20\\%$ por período", [("un decrecimiento del $20\\%$ por período", "confunde el sentido"), ("un crecimiento del $120\\%$ por período", "lee el factor como porcentaje"), ("un crecimiento de $1{,}2$ unidades por período", "confunde con crecimiento lineal")])
+    c.sm(s(5), "M", "Si $f(t)=5{.}000\\cdot0{,}9^t$, entonces $f(2)$ es:", "$4{.}050$", [("$4{.}000$", "resta el $20\\%$"), ("$4{.}500$", "aplica un solo período"), ("$5{.}000$", "no aplica el cambio")])
+    c.sm(s(5), "M", "¿Cuál función representa un decrecimiento exponencial?", "$f(t)=800\\cdot0{,}85^t$", [("$f(t)=800\\cdot1{,}15^t$", "es crecimiento"), ("$f(t)=800-0{,}85t$", "es decrecimiento lineal"), ("$f(t)=0{,}85\\cdot800t$", "es lineal")])
+    c.sm(s(5), "A", "Una población de bacterias se duplica cada hora. Si hay $50$, después de $5$ horas hay:", "$1{.}600$", [("$500$", "multiplica $50\\cdot2\\cdot5$"), ("$3{.}200$", "cuenta $6$ duplicaciones"), ("$800$", "cuenta $4$ duplicaciones")])
+    c.sm(s(6), "M", "Un auto de $\\$10{.}000{.}000$ se deprecia un $15\\%$ anual. Después de $2$ años vale:", "$\\$7{.}225{.}000$", [("$\\$7{.}000{.}000$", "resta el $30\\%$"), ("$\\$8{.}500{.}000$", "aplica un solo año"), ("$\\$7{.}500{.}000$", "resta el $25\\%$")])
+    c.sm(s(6), "M", "Una ciudad de $80{.}000$ habitantes crece un $2\\%$ anual. El modelo es:", "$P(t)=80{.}000\\cdot1{,}02^t$", [("$P(t)=80{.}000\\cdot0{,}02^t$", "olvida el $1$"), ("$P(t)=80{.}000+0{,}02t$", "modelo lineal"), ("$P(t)=80{.}000\\cdot1{,}2^t$", "usa el $20\\%$")])
+    c.sm(s(6), "A", "Un medicamento se elimina un $20\\%$ por hora. ¿Después de cuántas horas completas queda menos de la mitad?", "$4$", [("$3$", "$0{,}8^3=0{,}512$ aún supera la mitad"), ("$2{,}5$", "divide $50$ entre $20$"), ("$5$", "piensa en eliminación lineal del $100\\%$")])
+    c.vf(s(1), "B", "Un factor de cambio mayor que $1$ indica un aumento.", True, "Se multiplica por más que $1$.")
+    c.vf(s(2), "M", "Subir un $10\\%$ y luego bajar un $10\\%$ deja el precio igual.", False, "$1{,}1\\cdot0{,}9=0{,}99$: baja un $1\\%$.")
+    c.vf(s(4), "M", "Con interés compuesto, los intereses también generan intereses.", True, "Se suman al capital cada período.")
+    c.vf(s(5), "M", "En $f(t)=a\\cdot b^t$ con $a>0$ y $0<b<1$ hay crecimiento.", False, "Hay decrecimiento.")
+    c.tp(s(1), "B", "Relaciona cada cambio con su factor.", [("aumento del $5\\%$", "$1{,}05$"), ("disminución del $5\\%$", "$0{,}95$"), ("aumento del $50\\%$", "$1{,}5$"), ("disminución del $50\\%$", "$0{,}5$")], ["$0{,}05$"])
+    c.tp(s(5), "M", "Relaciona cada modelo con su descripción.", [("$100\\cdot1{,}1^t$", "crece un $10\\%$ por período"), ("$100\\cdot0{,}9^t$", "decrece un $10\\%$ por período"), ("$100\\cdot2^t$", "se duplica cada período"), ("$100\\cdot0{,}5^t$", "se reduce a la mitad cada período")], ["crece $10$ unidades por período"])
 
 
 if __name__ == "__main__":
