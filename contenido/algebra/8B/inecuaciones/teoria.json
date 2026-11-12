@@ -1,0 +1,322 @@
+{
+ "contenido": "8B-ALG-INEC",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Inecuaciones lineales",
+  "oa": {
+   "numero": "9",
+   "texto": "Resolver inecuaciones lineales con coeficientes racionales en el contexto de la resolución de problemas, por medio de representaciones gráficas, simbólicas, de manera manual y/o con software educativo."
+  },
+  "objetivo": "Usar las propiedades de las desigualdades para resolver inecuaciones lineales, representar sus soluciones como intervalos y resolver problemas.",
+  "indicadores": [
+   "Aplican las propiedades de las desigualdades.",
+   "Representan conjuntos de números como desigualdad, intervalo y en la recta numérica.",
+   "Resuelven inecuaciones lineales con coeficientes enteros y fraccionarios.",
+   "Resuelven problemas que se modelan con inecuaciones."
+  ],
+  "definicion": "Una \\textbf{inecuación} es una desigualdad con una incógnita; su solución es el conjunto de valores que la cumplen.",
+  "ejemplo": "$2x+3<7\\Rightarrow x<2$, es decir, $\\left]-\\infty,2\\right[$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-ALG-INEC-01",
+   "titulo": "Desigualdades y sus propiedades",
+   "explicacion": "Una \\textbf{desigualdad} relaciona dos expresiones que no son iguales: $a<b$ ($a$ es menor que $b$), $a>b$, $a\\le b$ ($a$ es menor o igual que $b$) o $a\\ge b$. Las dos primeras son \\textbf{estrictas}. Propiedades: sumar o restar un número a ambos lados no cambia la desigualdad; multiplicar o dividir por un número \\textbf{positivo} tampoco; multiplicar o dividir por un número \\textbf{negativo} la \\textbf{invierte}. Además, si $a<b$ y $b<c$, entonces $a<c$ (transitividad).",
+   "definicion": "a<b\\ \\text{y}\\ c<0\\ \\Rightarrow\\ ac>bc",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Al multiplicar o dividir por un número negativo, se invierte el signo de la desigualdad."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3<7$. Multiplica por $-2$.",
+     "resolucion": "$-6>-14$: el signo \\ro{se invierte}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Aplica las propiedades de las desigualdades.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se sabe que $3<7$. Si a ambos lados se le suma $4$, ¿qué desigualdad se obtiene?",
+      "solucion": "$7\\ro{<}11$."
+     },
+     {
+      "enunciado": "Se sabe que $-2<5$. Si a ambos lados se le resta $6$, ¿qué desigualdad se obtiene?",
+      "solucion": "$-8\\ro{<}-1$."
+     },
+     {
+      "enunciado": "Se sabe que $4<9$. Si a ambos lados se le multiplica por $3$, ¿qué desigualdad se obtiene?",
+      "solucion": "$12\\ro{<}27$."
+     },
+     {
+      "enunciado": "Se sabe que $4<9$. Si a ambos lados se le multiplica por $-2$, ¿qué desigualdad se obtiene?",
+      "solucion": "$-8\\ro{>}-18$ (el signo se invierte)."
+     },
+     {
+      "enunciado": "Se sabe que $-6<12$. Si a ambos lados se le divide por $3$, ¿qué desigualdad se obtiene?",
+      "solucion": "$-2\\ro{<}4$."
+     },
+     {
+      "enunciado": "Se sabe que $-6<12$. Si a ambos lados se le divide por $-3$, ¿qué desigualdad se obtiene?",
+      "solucion": "$2\\ro{>}-4$ (el signo se invierte)."
+     },
+     {
+      "enunciado": "Se sabe que $5<-1$. Si a ambos lados se le multiplica por $-1$, ¿qué desigualdad se obtiene?",
+      "solucion": "$-5\\ro{<}1$."
+     },
+     {
+      "enunciado": "Se sabe que $-8<-2$. Si a ambos lados se le divide por $-2$, ¿qué desigualdad se obtiene?",
+      "solucion": "$4\\ro{>}1$ (el signo se invierte)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-INEC-02",
+   "titulo": "Intervalos",
+   "explicacion": "La solución de una inecuación es un conjunto de números que se escribe como desigualdad, como \\textbf{intervalo} o en la recta numérica. El corchete hacia adentro $[\\,$ incluye el extremo (círculo cerrado); hacia afuera $]\\,$ lo excluye (círculo abierto). En $\\pm\\infty$ el corchete va siempre abierto.",
+   "definicion": "x<a:\\ \\left]-\\infty,a\\right[;\\quad x\\ge a:\\ \\left[a,+\\infty\\right[;\\quad a\\le x<b:\\ \\left[a,b\\right[",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$-1<x\\le4$",
+     "resolucion": "$\\ro{\\left]-1,4\\right]}$: abierto en $-1$ y cerrado en $4$."
+    },
+    {
+     "enunciado": "$\\{x\\in\\mathbb{Q}\\mid x>2\\}$",
+     "resolucion": "$\\ro{\\left]2,+\\infty\\right[}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Cambia de una notación a otra.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe como intervalo: $x<3$.",
+      "solucion": "$\\ro{\\left]-\\infty,3\\right[}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $x\\ge-2$.",
+      "solucion": "$\\ro{\\left[-2,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $x\\le5$.",
+      "solucion": "$\\ro{\\left]-\\infty,5\\right]}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $x>0$.",
+      "solucion": "$\\ro{\\left]0,+\\infty\\right[}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $-1<x<4$.",
+      "solucion": "$\\ro{\\left]-1,4\\right[}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $2\\le x\\le7$.",
+      "solucion": "$\\ro{\\left[2,7\\right]}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $-3<x\\le1$.",
+      "solucion": "$\\ro{\\left]-3,1\\right]}$"
+     },
+     {
+      "enunciado": "Escribe como intervalo: $0\\le x<6$.",
+      "solucion": "$\\ro{\\left[0,6\\right[}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-INEC-03",
+   "titulo": "Inecuaciones con coeficientes enteros",
+   "explicacion": "Una \\textbf{inecuación} se resuelve como una ecuación: se eliminan paréntesis, se reducen términos y se aísla la variable. La única diferencia es que \\textbf{al multiplicar o dividir por un negativo se invierte el signo}. La solución es un intervalo.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x+3<7$",
+     "resolucion": "$2x<4\\Rightarrow x<2$: $\\ro{\\left]-\\infty,2\\right[}$."
+    },
+    {
+     "enunciado": "$5-(x-4)\\le x+3$",
+     "resolucion": "$9-x\\le x+3\\Rightarrow-2x\\le-6\\Rightarrow x\\ge3$: $\\ro{\\left[3,+\\infty\\right[}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada inecuación y escribe la solución como intervalo.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3x+8\\ge 23$",
+      "solucion": "$\\ro{x\\ge 5}$, es decir, $\\left[5,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$4x+2>30$",
+      "solucion": "$\\ro{x>7}$, es decir, $\\left]7,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$5x-4<31$",
+      "solucion": "$\\ro{x<7}$, es decir, $\\left]-\\infty,7\\right[$."
+     },
+     {
+      "enunciado": "$3x-8>10$",
+      "solucion": "$\\ro{x>6}$, es decir, $\\left]6,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$4x+2<26$",
+      "solucion": "$\\ro{x<6}$, es decir, $\\left]-\\infty,6\\right[$."
+     },
+     {
+      "enunciado": "$2x+6\\le 8$",
+      "solucion": "$\\ro{x\\le 1}$, es decir, $\\left]-\\infty,1\\right]$."
+     },
+     {
+      "enunciado": "$6x+6<48$",
+      "solucion": "$\\ro{x<7}$, es decir, $\\left]-\\infty,7\\right[$."
+     },
+     {
+      "enunciado": "$4x+9>29$",
+      "solucion": "$\\ro{x>5}$, es decir, $\\left]5,+\\infty\\right[$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-INEC-04",
+   "titulo": "Inecuaciones con coeficientes fraccionarios",
+   "explicacion": "Se multiplica toda la inecuación por el m.c.m. de los denominadores (un número positivo, así que el signo no cambia) y se resuelve como antes.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{2}{3}x+\\dfrac{5}{2}\\le0$",
+     "resolucion": "Por $6$: $4x+15\\le0\\Rightarrow x\\le-\\dfrac{15}{4}$: $\\ro{\\left]-\\infty,-\\dfrac{15}{4}\\right]}$."
+    },
+    {
+     "enunciado": "$\\dfrac{3(x-5)}{5}+\\dfrac{2(1-x)}{2}>\\dfrac{x-4}{3}$",
+     "resolucion": "Por $30$: $-12x-60>10x-40\\Rightarrow-22x>20\\Rightarrow x<-\\dfrac{10}{11}$ (se invierte): $\\ro{\\left]-\\infty,-\\dfrac{10}{11}\\right[}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica por el m.c.m. de los denominadores (positivo), resuelve y escribe la solución como intervalo.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{x}{3}\\le 4$",
+      "solucion": "$\\ro{x\\le 12}$, es decir, $\\left]-\\infty,12\\right]$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{2}>-3$",
+      "solucion": "$\\ro{x>-6}$, es decir, $\\left]-6,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}+1<3$",
+      "solucion": "$\\ro{x<10}$, es decir, $\\left]-\\infty,10\\right[$."
+     },
+     {
+      "enunciado": "$\\dfrac{2x}{3}\\ge 6$",
+      "solucion": "$\\ro{x\\ge 9}$, es decir, $\\left[9,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{2}+3<7$",
+      "solucion": "$\\ro{x<8}$, es decir, $\\left]-\\infty,8\\right[$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}-1\\ge 4$",
+      "solucion": "$\\ro{x\\ge 15}$, es decir, $\\left[15,+\\infty\\right[$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{4}+2\\le -1$",
+      "solucion": "$\\ro{x\\le -12}$, es decir, $\\left]-\\infty,-12\\right]$."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}-3>2$",
+      "solucion": "$\\ro{x>25}$, es decir, $\\left]25,+\\infty\\right[$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-ALG-INEC-05",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cada cuaderno cuesta $\\$2{.}500$ y Pedro tiene a lo más $\\$20{.}000$. ¿Cuántos cuadernos puede comprar?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el número máximo de cuadernos $c$.",
+      "Precio $\\$2{.}500$; «a lo más $\\$20{.}000$» significa $\\le20{.}000$.",
+      "$2{.}500c\\le20{.}000\\Rightarrow c\\le8$.",
+      "$8\\cdot2{.}500=20{.}000$ \\checkmark. Puede comprar \\ro{$8$ cuadernos} como máximo."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea una inecuación, resuélvela y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Cada cuaderno cuesta $\\$2{.}500$ y Pedro tiene a lo más $\\$20{.}000$. ¿Cuántos cuadernos puede comprar como máximo?",
+      "solucion": "$2{.}500c\\le20{.}000\\Rightarrow\\ro{8}$."
+     },
+     {
+      "enunciado": "A Juan le pagan $\\$12{.}000$ por hora y necesita ganar al menos $\\$180{.}000$ a la semana. ¿Cuántas horas debe trabajar como mínimo?",
+      "solucion": "$12{.}000h\\ge180{.}000\\Rightarrow h\\ge15$: \\ro{$15$ horas}."
+     },
+     {
+      "enunciado": "Una fábrica tiene un costo fijo de $\\$500{.}000$ y $\\$25{.}000$ por bicicleta. Si no quiere gastar más de $\\$1{.}000{.}000$, ¿cuántas bicicletas puede producir como máximo?",
+      "solucion": "$500{.}000+25{.}000b\\le1{.}000{.}000\\Rightarrow b\\le20$: \\ro{$20$}."
+     },
+     {
+      "enunciado": "Con un $10\\%$ de descuento, el precio final no debe superar $\\$45{.}000$. ¿Cuál es el precio original máximo?",
+      "solucion": "$0{,}9x\\le45{.}000\\Rightarrow\\ro{\\$50{.}000}$."
+     },
+     {
+      "enunciado": "María tiene $\\$200{.}000$, gasta $\\$80{.}000$ en comida y cada bebida cuesta $\\$5{.}000$. ¿Cuántas bebidas puede comprar como máximo?",
+      "solucion": "$80{.}000+5{.}000b\\le200{.}000\\Rightarrow\\ro{24}$."
+     },
+     {
+      "enunciado": "Un rectángulo tiene $8$ cm de ancho. ¿Cuánto puede medir el largo para que el perímetro sea menor que $50$ cm?",
+      "solucion": "$16+2\\ell<50\\Rightarrow\\ro{\\ell<17}$ cm."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

@@ -236,5 +236,226 @@ def ecuaciones():
                       "Ecuaciones de primer grado y problemas.", K.carpeta, subs))
 
 
+
+# ====================================================================================== INECUACIONES
+OPS = ["<=", ">=", "<", ">"]
+TEXOP = {"<=": "\\le ", ">=": "\\ge ", "<": "<", ">": ">"}
+
+
+def ineq(txt):
+    """'3x-4<=9' -> (latex, solución en notación de desigualdad, intervalo)."""
+    op = next(o for o in OPS if o in txt)
+    l_, r_ = txt.split(op)
+    e = sp.expand(SY(l_ + "=" + r_))
+    k_ = e.coeff(x)
+    r0 = sp.solve(e, x)[0]
+    if k_ < 0:
+        op = {"<=": ">=", ">=": "<=", "<": ">", ">": "<"}[op]
+    lat = TX(l_) + TEXOP[next(o for o in OPS if o in txt)] + TX(r_)
+    des = f"x{TEXOP[op]}{R(r0)}"
+    if op in ("<", "<="):
+        iv = f"\\left]-\\infty,{R(r0)}\\right{'[' if op == '<' else ']'}"
+    else:
+        iv = f"\\left{'[' if op == '>=' else ']'}{R(r0)},+\\infty\\right["
+    return lat, des, iv, r0, op
+
+
+def inecuaciones():
+    cod = "8B-ALG-INEC"
+    subs = ["Desigualdades y sus propiedades", "Intervalos y representación", "Inecuaciones con coeficientes enteros",
+            "Inecuaciones con coeficientes fraccionarios", "Resolución de problemas"]
+    K = Contenido(cod, "contenido/algebra/8B/inecuaciones", "Inecuaciones lineales", "Inecuaciones lineales (OA 9)",
+                  "Desigualdades, intervalos e inecuaciones de primer grado con coeficientes enteros y fraccionarios", "OA 9")
+    S = lambda k: f"{cod}-{k:02d}"  # noqa: E731
+    rr = random.Random(91)
+
+    # 1. propiedades --------------------------------------------------------------
+    l1 = []
+    for a1, b1, op_, c1 in [(3, 7, "suma $4$", None), (-2, 5, "resta $6$", None), (4, 9, "multiplica por $3$", None), (4, 9, "multiplica por $-2$", None),
+                            (-6, 12, "divide por $3$", None), (-6, 12, "divide por $-3$", None), (5, -1, "multiplica por $-1$", None), (-8, -2, "divide por $-2$", None)]:
+        oper = op_.split("$")[1]
+        f_ = {"suma": lambda v: v + int(oper), "resta": lambda v: v - int(oper), "multiplica": lambda v: v * int(oper), "divide": lambda v: sp.Rational(v, int(oper))}[op_.split()[0]]
+        na, nb = f_(a1), f_(b1)
+        rel = "<" if na < nb else ">"
+        l1.append(("B", f"Se sabe que ${a1}<{b1}$. Si a ambos lados se le {op_.replace('suma', 'suma').replace('resta', 'resta')}, ¿qué desigualdad se obtiene?",
+                   f"${R(na)}\\ro{{{rel}}}{R(nb)}$" + (" (el signo se invierte)." if rel == ">" else ".")))
+    l1 += [("M", "Si $a<b$ y $c<0$, ¿qué relación hay entre $ac$ y $bc$?", "$\\ro{ac>bc}$: al multiplicar por un negativo se invierte."),
+           ("M", "Si $a<b$ y $b<c$, ¿qué se puede concluir?", "$\\ro{a<c}$ (propiedad transitiva)."),
+           ("M", "Si $x>5$, ¿qué se puede decir de $-x$?", "$\\ro{-x<-5}$."),
+           ("M", "Si $x<3$, ¿qué se puede decir de $2x-1$?", "$\\ro{2x-1<5}$."),
+           ("M", "Si $-2\\le x\\le4$, ¿entre qué valores está $3x$?", "$\\ro{-6\\le3x\\le12}$."),
+           ("A", "Si $0<x<1$, ¿es cierto que $x^2<x$? Justifica.", "\\ro{Sí}: al multiplicar $x<1$ por $x>0$ se obtiene $x^2<x$."),
+           ("A", "Si $0<x<1$, ¿es cierto que $\\dfrac{1}{x}>1$? Justifica.", "\\ro{Sí}: al dividir $x<1$ por $x>0$ se obtiene $1<\\dfrac{1}{x}$."),
+           ("A", "Si $-3<x<-1$, ¿entre qué valores está $-2x+1$?", "$\\ro{3<-2x+1<7}$.")]
+    K.seccion("Propiedades de las desigualdades", S(1), "practica", "Aplica las propiedades de las desigualdades.", l1, cols=1, cols_sol=2, hab="Argumentar")
+
+    # 2. intervalos -----------------------------------------------------------------
+    l2 = []
+    for des, iv in [("x<3", "\\left]-\\infty,3\\right["), ("x\\ge-2", "\\left[-2,+\\infty\\right["), ("x\\le5", "\\left]-\\infty,5\\right]"),
+                    ("x>0", "\\left]0,+\\infty\\right["), ("-1<x<4", "\\left]-1,4\\right["), ("2\\le x\\le7", "\\left[2,7\\right]"),
+                    ("-3<x\\le1", "\\left]-3,1\\right]"), ("0\\le x<6", "\\left[0,6\\right[")]:
+        l2.append(("B", f"Escribe como intervalo: ${des}$.", f"$\\ro{{{iv}}}$"))
+    for iv, des in [("\\left]-\\infty,-4\\right]", "x\\le-4"), ("\\left]2,+\\infty\\right[", "x>2"), ("\\left[-5,5\\right[", "-5\\le x<5"),
+                    ("\\left]\\dfrac{1}{2},3\\right]", "\\dfrac{1}{2}<x\\le3"), ("\\left]-\\infty,0\\right[", "x<0"), ("\\left[-\\dfrac{3}{4},+\\infty\\right[", "x\\ge-\\dfrac{3}{4}")]:
+        l2.append(("M", f"Escribe como desigualdad: ${iv}$.", f"$\\ro{{{des}}}$"))
+    l2 += [("M", "Escribe como intervalo el conjunto $\\{x\\in\\mathbb{Q}\\mid x>-1\\}$ e indica si el $-1$ pertenece.", "$\\ro{\\left]-1,+\\infty\\right[}$; el $-1$ \\ro{no} pertenece (círculo abierto)."),
+           ("M", "¿Cuántos números enteros hay en $\\left[-2,3\\right[$?", "$-2,-1,0,1,2$: \\ro{$5$}."),
+           ("A", "Escribe como intervalo los números que están a $3$ o más unidades y a $5$ o menos unidades del $7$.", "\\ro{$\\left[2,4\\right]$ y $\\left[10,12\\right]$}."),
+           ("A", "Escribe como intervalo la intersección de $x>-2$ y $x\\le3$.", "$\\ro{\\left]-2,3\\right]}$.")]
+    K.seccion("Intervalos", S(2), "representacion", "Cambia de una notación a otra.", l2, cols=2, cols_sol=2, hab="Representar")
+
+    # 3. enteras --------------------------------------------------------------------
+    l3, vis = [], set()
+    while len(l3) < 38:
+        aa, bb, op = rr.choice([2, 3, 4, 5, 6, -2, -3, -4, -5]), rr.randint(-10, 12), rr.choice(OPS)
+        x0 = rr.randint(-5, 7)
+        if bb == 0 or (aa, bb, op) in vis:
+            continue
+        vis.add((aa, bb, op))
+        txt = f"{P(aa * x + bb)}{op}{aa * x0 + bb}"
+        lat, des, iv, r0, op2 = ineq(txt)
+        l3.append(("B" if aa > 0 else "M", f"${lat}$", f"$\\ro{{{des}}}$, es decir, ${iv}$" + (" (se invierte el signo)." if aa < 0 else ".")))
+    for txt, dd in [("3x-4<=9", "B"), ("5-(x-4)<=x+3", "M"), ("5(x-4)-4(3-x)>x+2(x-6)", "A"), ("7(3x+5)-4(3-2x)<3x-2(3x-5)", "A"),
+                    ("4(1-x)+x-3(x-4)<=2x+7", "A"), ("2(x+1)>=3(x-2)", "M"), ("6x-(2x+5)<3(x+1)", "M"), ("-2(x-3)+5>4x-1", "M")]:
+        lat, des, iv, r0, op2 = ineq(txt)
+        l3.append((dd, f"${lat.replace('*', '')}$", f"$\\ro{{{des}}}$, es decir, ${iv}$."))
+    K.seccion("Inecuaciones con coeficientes enteros", S(3), "practica", "Resuelve cada inecuación y escribe la solución como intervalo.", l3, cols=2, cols_sol=1, hab="Resolver problemas")
+
+    # 4. fraccionarias -------------------------------------------------------------
+    l4 = []
+    for txt, dd in [("{x}/{3}<=4", "B"), ("{x}/{2}>-3", "B"), ("{x}/{5}+1<3", "B"), ("{2x}/{3}>=6", "B"), ("{x}/{4}+{1}/{2}<={x}/{2}", "M"),
+                    ("{x+4}/{3}-1<={x-2}/{4}", "M"), ("{2x-1}/{7}+{x-3}/{14}<={x+1}/{21}-1", "A"), ("{2}/{3}x+{5}/{2}<=0", "M"),
+                    ("{3(x-5)}/{5}+{2(1-x)}/{2}>{x-4}/{3}", "A"), ("{x}/{6}-{x}/{4}>1", "M"), ("{1-x}/{2}<{1}/{3}", "M"),
+                    ("{3x+1}/{4}-{x}/{2}>={x-1}/{3}", "A"), ("{-x}/{5}+2>0", "M"), ("{5x-2}/{2}<{4-x}/{3}", "A"),
+                    ("{x}/{3}-{2x}/{9}<=-1", "M"), ("{2(x+1)}/{3}-{x}/{6}>={1}/{2}", "A"), ("{x-1}/{2}-{x+1}/{3}<1", "M"), ("{3}/{4}x-2>{x}/{2}", "M")]:
+        lat, des, iv, r0, op2 = ineq(txt)
+        l4.append((dd, f"${lat}$", f"$\\ro{{{des}}}$, es decir, ${iv}$."))
+    for den, h, rhs, op in [(2, 3, 7, "<"), (3, -1, 4, ">="), (4, 2, -1, "<="), (5, -3, 2, ">"), (2, -5, -2, ">="), (3, 4, 10, "<"),
+                            (6, 1, 3, "<="), (4, -2, 0, ">"), (5, 1, -3, "<"), (2, 7, 9, ">=")]:
+        lat, des, iv, r0, op2 = ineq(f"{{x}}/{{{den}}}{'+' if h > 0 else ''}{h}{op}{rhs}")
+        l4.append(("B", f"${lat}$", f"$\\ro{{{des}}}$, es decir, ${iv}$."))
+    K.seccion("Inecuaciones con coeficientes fraccionarios", S(4), "practica", "Multiplica por el m.c.m. de los denominadores (positivo), resuelve y escribe la solución como intervalo.", l4, cols=2, cols_sol=1, hab="Resolver problemas")
+
+    # 5. problemas -------------------------------------------------------------------
+    pr = [("M", "A Juan le pagan $\\$12{.}000$ por hora y necesita ganar al menos $\\$180{.}000$ a la semana. ¿Cuántas horas debe trabajar como mínimo?", "$12{.}000h\\ge180{.}000\\Rightarrow h\\ge15$: \\ro{$15$ horas}."),
+          ("M", "Una fábrica tiene un costo fijo de $\\$500{.}000$ y $\\$25{.}000$ por bicicleta. Si no quiere gastar más de $\\$1{.}000{.}000$, ¿cuántas bicicletas puede producir como máximo?", "$500{.}000+25{.}000b\\le1{.}000{.}000\\Rightarrow b\\le20$: \\ro{$20$}."),
+          ("M", "Con un $10\\%$ de descuento, el precio final no debe superar $\\$45{.}000$. ¿Cuál es el precio original máximo?", "$0{,}9x\\le45{.}000\\Rightarrow\\ro{\\$50{.}000}$."),
+          ("M", "María tiene $\\$200{.}000$, gasta $\\$80{.}000$ en comida y cada bebida cuesta $\\$5{.}000$. ¿Cuántas bebidas puede comprar como máximo?", "$80{.}000+5{.}000b\\le200{.}000\\Rightarrow\\ro{24}$."),
+          ("B", "Cada cuaderno cuesta $\\$2{.}500$ y Pedro tiene a lo más $\\$20{.}000$. ¿Cuántos cuadernos puede comprar como máximo?", "$2{.}500c\\le20{.}000\\Rightarrow\\ro{8}$."),
+          ("A", "Laura quiere juntar $\\$450{.}000$ en $8$ meses y ya tiene $\\$120{.}000$. ¿Cuánto debe ahorrar como mínimo cada mes?", "$120{.}000+8x\\ge450{.}000\\Rightarrow x\\ge\\ro{\\$41{.}250}$."),
+          ("A", "Marta quiere pagar un curso de $\\$300{.}000$; tiene $\\$50{.}000$ y ahorrará $x$ cada mes durante $6$ meses. ¿Cuál es el ahorro mensual mínimo?", "$50{.}000+6x\\ge300{.}000\\Rightarrow x\\ge41{.}666{,}\\overline{6}$: \\ro{unos $\\$41{.}667$}."),
+          ("A", "Si el cuádruple de un número no es mayor o igual que el triple del número más $4$, ¿cuántos números naturales cumplen la condición?", "$4x<3x+4\\Rightarrow x<4$: \\ro{$1$, $2$ y $3$} (tres números)."),
+          ("M", "Un rectángulo tiene $8$ cm de ancho. ¿Cuánto puede medir el largo para que el perímetro sea menor que $50$ cm?", "$16+2\\ell<50\\Rightarrow\\ro{\\ell<17}$ cm."),
+          ("M", "Un plan de celular cuesta $\\$9{.}000$ más $\\$40$ por minuto. ¿Cuántos minutos se pueden usar para no pagar más de $\\$15{.}000$?", "$9{.}000+40m\\le15{.}000\\Rightarrow\\ro{m\\le150}$."),
+          ("A", "Una empresa de arriendo cobra $\\$20{.}000$ más $\\$150$ por km; otra, $\\$300$ por km. ¿Desde cuántos km conviene la primera?", "$20{.}000+150k<300k\\Rightarrow\\ro{k>133{,}3}$: desde $134$ km."),
+          ("A", "La nota final es el promedio de tres notas. Si tienes $4{,}5$ y $5{,}2$, ¿qué nota necesitas como mínimo para aprobar con $4{,}0$?", "$\\dfrac{9{,}7+n}{3}\\ge4\\Rightarrow\\ro{n\\ge2{,}3}$.")]
+    K.seccion("Problemas con inecuaciones", S(5), "problema_rutinario", "Plantea una inecuación, resuélvela y responde.", pr, cols=1, cols_sol=1, hab="Modelar")
+    err = [("M", "Al resolver $-3x<12$, Camila escribió $x<-4$.", "Al dividir por $-3$ se invierte el signo: \\ro{$x>-4$}."),
+           ("M", "Diego escribió que $x\\le5$ es el intervalo $\\left]-\\infty,5\\right[$.", "El $5$ pertenece: \\ro{$\\left]-\\infty,5\\right]$}."),
+           ("A", "En la ficha, $a\\le x<b$ aparece como $\\left]a,b\\right]$.", "Se incluye $a$ y no $b$: \\ro{$\\left[a,b\\right[$}."),
+           ("A", "En la ficha, $38x>20$ se resolvió como $x>\\dfrac{10}{17}$.", "$\\dfrac{20}{38}=\\dfrac{10}{19}$; además, el paso anterior tenía un error: la solución correcta de la inecuación del ejemplo es \\ro{$x<-\\dfrac{10}{11}$}.")]
+    K.seccion("Detecta y corrige el error", S(3), "detecta_el_error", "Encuentra el error y corrígelo.", err, cols=1, cols_sol=1, hab="Argumentar")
+
+    # ---------------------------------------------------------------- teoría
+    K.bloque(S(1), "Desigualdades y sus propiedades",
+             "Una \\textbf{desigualdad} relaciona dos expresiones que no son iguales: $a<b$ ($a$ es menor que $b$), $a>b$, $a\\le b$ ($a$ es menor o igual que $b$) o $a\\ge b$. Las dos primeras son \\textbf{estrictas}. Propiedades: sumar o restar un número a ambos lados no cambia la desigualdad; multiplicar o dividir por un número \\textbf{positivo} tampoco; multiplicar o dividir por un número \\textbf{negativo} la \\textbf{invierte}. Además, si $a<b$ y $b<c$, entonces $a<c$ (transitividad).",
+             "a<b\\ \\text{y}\\ c<0\\ \\Rightarrow\\ ac>bc",
+             [("$3<7$. Multiplica por $-2$.", "$-6>-14$: el signo \\ro{se invierte}.")],
+             importante=["Al multiplicar o dividir por un número negativo, se invierte el signo de la desigualdad."], n_ej=8, cols=1)
+    K.bloque(S(2), "Intervalos",
+             "La solución de una inecuación es un conjunto de números que se escribe como desigualdad, como \\textbf{intervalo} o en la recta numérica. El corchete hacia adentro $[\\,$ incluye el extremo (círculo cerrado); hacia afuera $]\\,$ lo excluye (círculo abierto). En $\\pm\\infty$ el corchete va siempre abierto.",
+             "x<a:\\ \\left]-\\infty,a\\right[;\\quad x\\ge a:\\ \\left[a,+\\infty\\right[;\\quad a\\le x<b:\\ \\left[a,b\\right[",
+             [("$-1<x\\le4$", "$\\ro{\\left]-1,4\\right]}$: abierto en $-1$ y cerrado en $4$."),
+              ("$\\{x\\in\\mathbb{Q}\\mid x>2\\}$", "$\\ro{\\left]2,+\\infty\\right[}$.")], n_ej=8)
+    K.bloque(S(3), "Inecuaciones con coeficientes enteros",
+             "Una \\textbf{inecuación} se resuelve como una ecuación: se eliminan paréntesis, se reducen términos y se aísla la variable. La única diferencia es que \\textbf{al multiplicar o dividir por un negativo se invierte el signo}. La solución es un intervalo.",
+             "", [("$2x+3<7$", "$2x<4\\Rightarrow x<2$: $\\ro{\\left]-\\infty,2\\right[}$."),
+                  ("$5-(x-4)\\le x+3$", "$9-x\\le x+3\\Rightarrow-2x\\le-6\\Rightarrow x\\ge3$: $\\ro{\\left[3,+\\infty\\right[}$.")], n_ej=8)
+    K.bloque(S(4), "Inecuaciones con coeficientes fraccionarios",
+             "Se multiplica toda la inecuación por el m.c.m. de los denominadores (un número positivo, así que el signo no cambia) y se resuelve como antes.",
+             "", [("$\\dfrac{2}{3}x+\\dfrac{5}{2}\\le0$", "Por $6$: $4x+15\\le0\\Rightarrow x\\le-\\dfrac{15}{4}$: $\\ro{\\left]-\\infty,-\\dfrac{15}{4}\\right]}$."),
+                  ("$\\dfrac{3(x-5)}{5}+\\dfrac{2(1-x)}{2}>\\dfrac{x-4}{3}$", "Por $30$: $-12x-60>10x-40\\Rightarrow-22x>20\\Rightarrow x<-\\dfrac{10}{11}$ (se invierte): $\\ro{\\left]-\\infty,-\\dfrac{10}{11}\\right[}$.")], n_ej=8)
+    K.bloque(S(5), "Resolución de problemas", "",
+             problemas=("Cada cuaderno cuesta $\\$2{.}500$ y Pedro tiene a lo más $\\$20{.}000$. ¿Cuántos cuadernos puede comprar?",
+                        ["Se pide el número máximo de cuadernos $c$.", "Precio $\\$2{.}500$; «a lo más $\\$20{.}000$» significa $\\le20{.}000$.",
+                         "$2{.}500c\\le20{.}000\\Rightarrow c\\le8$.", "$8\\cdot2{.}500=20{.}000$ \\checkmark. Puede comprar \\ro{$8$ cuadernos} como máximo."]), n_ej=6)
+
+    # ---------------------------------------------------------------- ítems
+    def sm_in(sub, d_, txt, h="Resolver problemas"):
+        lat, des, iv, r0, op2 = ineq(txt)
+        ok = f"${iv}$"
+        inv = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op2]
+        def ivf(r_, o_):
+            return f"$\\left]-\\infty,{R(r_)}\\right{'[' if o_ == '<' else ']'}$" if o_ in ("<", "<=") else f"$\\left{'[' if o_ == '>=' else ']'}{R(r_)},+\\infty\\right[$"
+        cands = [(ivf(r0, inv), "no invierte el signo (o lo invierte sin razón)"), (ivf(-r0, op2), "error de signo al despejar"),
+                 (ivf(r0, {"<": "<=", "<=": "<", ">": ">=", ">=": ">"}[op2]), "confunde intervalo abierto y cerrado"), (ivf(r0 + 1, op2), "error al reducir")]
+        K.sm(sub, d_, f"La solución de ${lat}$ es:", ok, distintos(ok, cands), hab=h)
+    for d_, txt in [("B", "3x-4<=9"), ("B", "2x+3<7"), ("B", "x+5>2"), ("M", "-3x<12"), ("M", "5-(x-4)<=x+3"), ("M", "-2x+1>=7"), ("A", "5(x-4)-4(3-x)>x+2(x-6)"), ("A", "4(1-x)+x-3(x-4)<=2x+7")]:
+        sm_in(S(3), d_, txt)
+    for d_, txt in [("B", "{x}/{3}<=4"), ("M", "{x}/{4}+{1}/{2}<={x}/{2}"), ("M", "{2}/{3}x+{5}/{2}<=0"), ("A", "{x+4}/{3}-1<={x-2}/{4}"), ("A", "{3(x-5)}/{5}+{2(1-x)}/{2}>{x-4}/{3}")]:
+        sm_in(S(4), d_, txt)
+    prop = [("B", "Si $a<b$, entonces $a+5$ y $b+5$ cumplen:", "$a+5<b+5$", [("$a+5>b+5$", "invierte sin razón"), ("$a+5=b+5$", "iguala"), ("No se puede saber", "desconoce la propiedad")], "Argumentar"),
+            ("B", "Si $a<b$ y $c<0$, entonces:", "$ac>bc$", [("$ac<bc$", "no invierte"), ("$ac=bc$", "iguala"), ("$a+c>b+c$", "aplica la regla a la suma")], "Argumentar"),
+            ("M", "Si $x>5$, entonces $-x$ cumple:", "$-x<-5$", [("$-x>-5$", "no invierte"), ("$-x>5$", "solo cambia el signo de $x$"), ("$-x<5$", "solo cambia el signo de $x$ e invierte")], "Argumentar"),
+            ("M", "Si $-2\\le x\\le4$, entonces $3x$ está entre:", "$-6$ y $12$", [("$1$ y $7$", "suma $3$"), ("$-\\dfrac{2}{3}$ y $\\dfrac{4}{3}$", "divide"), ("$6$ y $-12$", "invierte sin razón")], "Resolver problemas"),
+            ("A", "Si $0<x<1$, ¿cuál es verdadera?", "$x^2<x$", [("$x^2>x$", "cree que elevar siempre aumenta"), ("$\\dfrac{1}{x}<1$", "no invierte al dividir"), ("$x^2>1$", "eleva el extremo")], "Argumentar"),
+            ("A", "Si $-3<x<-1$, entonces $-2x+1$ está entre:", "$3$ y $7$", [("$-5$ y $-1$", "no invierte al multiplicar por $-2$"), ("$7$ y $3$, con $-2x+1<3$", "invierte mal"), ("$-7$ y $-3$", "error de signo")], "Resolver problemas")]
+    for d_, e, ok, ds, h in prop:
+        K.sm(S(1), d_, e, ok, ds, hab=h)
+    ivs = [("B", "El intervalo que corresponde a $x<3$ es:", "$\\left]-\\infty,3\\right[$", [("$\\left]-\\infty,3\\right]$", "incluye el $3$"), ("$\\left]3,+\\infty\\right[$", "confunde el sentido"), ("$\\left[3,+\\infty\\right[$", "confunde el sentido y el extremo")]),
+           ("B", "El intervalo que corresponde a $2\\le x\\le7$ es:", "$\\left[2,7\\right]$", [("$\\left]2,7\\right[$", "excluye los extremos"), ("$\\left[2,7\\right[$", "excluye el $7$"), ("$\\left]2,7\\right]$", "excluye el $2$")]),
+           ("M", "La desigualdad que corresponde a $\\left]-5,1\\right]$ es:", "$-5<x\\le1$", [("$-5\\le x<1$", "lee los corchetes al revés"), ("$-5\\le x\\le1$", "incluye el $-5$"), ("$-5<x<1$", "excluye el $1$")]),
+           ("M", "¿Cuántos números enteros hay en $\\left[-2,3\\right[$?", "$5$", [("$6$", "incluye el $3$"), ("$4$", "excluye el $-2$"), ("$5{,}5$", "resta los extremos")]),
+           ("A", "Los números que están a $3$ o más y a $5$ o menos unidades del $7$ son:", "$\\left[2,4\\right]\\cup\\left[10,12\\right]$", [("$\\left[4,10\\right]$", "toma los de distancia menor que $3$"), ("$\\left[2,12\\right]$", "une todo"), ("$\\left]2,4\\right[\\cup\\left]10,12\\right[$", "excluye los extremos")])]
+    for d_, e, ok, ds in ivs:
+        K.sm(S(2), d_, e, ok, ds, hab="Representar")
+    prs = [("M", "Le pagan $\\$12{.}000$ por hora y necesita al menos $\\$180{.}000$. Las horas mínimas son:", "$15$", [("$14$", "redondea hacia abajo"), ("$16$", "agrega una"), ("$168$", "resta")]),
+           ("M", "Costo fijo $\\$500{.}000$ y $\\$25{.}000$ por bicicleta, sin pasar de $\\$1{.}000{.}000$. Máximo de bicicletas:", "$20$", [("$40$", "olvida el costo fijo"), ("$60$", "suma el costo fijo"), ("$21$", "agrega una")]),
+           ("A", "Laura junta $\\$450{.}000$ en $8$ meses y ya tiene $\\$120{.}000$. Ahorro mensual mínimo:", "$\\$41{.}250$", [("$\\$56{.}250$", "olvida lo ahorrado"), ("$\\$71{.}250$", "suma lo ahorrado"), ("$\\$330{.}000$", "no divide por $8$")]),
+           ("A", "Si el cuádruple de un número no es mayor o igual que su triple más $4$, ¿cuántos naturales cumplen?", "$3$", [("$4$", "incluye el $4$"), ("Infinitos", "invierte el signo"), ("$0$", "no considera los naturales")]),
+           ("M", "Plan de $\\$9{.}000$ más $\\$40$ por minuto, sin pasar de $\\$15{.}000$. Máximo de minutos:", "$150$", [("$375$", "olvida el cargo fijo"), ("$600$", "suma el cargo fijo"), ("$149$", "usa desigualdad estricta")])]
+    for d_, e, ok, ds in prs:
+        K.sm(S(5), d_, e, ok, ds, hab="Modelar")
+    vf = [(S(1), "B", "Si $a<b$, entonces $a-3<b-3$.", True, "Restar no cambia la desigualdad."),
+          (S(1), "B", "Si $a<b$, entonces $-a<-b$.", False, "Multiplicar por $-1$ invierte: $-a>-b$."),
+          (S(1), "M", "Si $0<x<1$, entonces $\\dfrac{1}{x}>1$.", True, "Al dividir $x<1$ por $x>0$."),
+          (S(1), "M", "Si $a<b$ y $b<c$, entonces $a<c$.", True, "Propiedad transitiva."),
+          (S(2), "B", "El intervalo $\\left[-1,4\\right[$ incluye al $4$.", False, "El corchete hacia afuera lo excluye."),
+          (S(2), "B", "$x\\ge2$ se escribe $\\left[2,+\\infty\\right[$.", True, "Cerrado en $2$."),
+          (S(2), "M", "En la recta numérica, $x<3$ se marca con círculo cerrado en $3$.", False, "Círculo abierto: el $3$ no pertenece."),
+          (S(2), "A", "$\\left]-\\infty,+\\infty\\right[$ representa a todos los números.", True, "No tiene extremos."),
+          (S(3), "B", "La solución de $2x>8$ es $x>4$.", True, "Se divide por $2$."),
+          (S(3), "M", "La solución de $-2x>8$ es $x>-4$.", False, "Se invierte: $x<-4$."),
+          (S(3), "M", "$x=3$ es solución de $5-(x-4)\\le x+3$.", True, "$6\\le6$."),
+          (S(4), "M", "Al multiplicar una inecuación por el m.c.m. de los denominadores se invierte el signo.", False, "El m.c.m. es positivo: no se invierte."),
+          (S(4), "A", "La solución de $\\dfrac{x}{6}-\\dfrac{x}{4}>1$ es $x<-12$.", True, "$2x-3x>12\\Rightarrow-x>12$."),
+          (S(5), "B", "«A lo más $10$» se escribe $\\le10$.", True, "Puede ser $10$ o menos."),
+          (S(5), "M", "«Al menos $5$» se escribe $<5$.", False, "Se escribe $\\ge5$."),
+          (S(5), "A", "Si con $\\$20{.}000$ compro cuadernos de $\\$3{.}000$, puedo comprar $7$.", False, "$7\\cdot3{.}000=21{.}000>20{.}000$: máximo $6$.")]
+    for sub, d_, e, v, j in vf:
+        K.vf(sub, d_, e, v, j)
+    K.tp(S(2), "B", "Relaciona cada desigualdad con su intervalo.",
+         [("$x<1$", "$\\left]-\\infty,1\\right[$"), ("$x\\ge1$", "$\\left[1,+\\infty\\right[$"), ("$-1<x\\le1$", "$\\left]-1,1\\right]$"), ("$x\\le1$", "$\\left]-\\infty,1\\right]$")], ["$\\left]1,+\\infty\\right[$"])
+    K.tp(S(3), "M", "Relaciona cada inecuación con su solución.",
+         [("$x+3>5$", "$x>2$"), ("$-x>2$", "$x<-2$"), ("$2x\\le-4$", "$x\\le-2$"), ("$-3x\\ge-6$", "$x\\le2$")], ["$x\\ge-2$"])
+    K.tp(S(5), "M", "Relaciona cada expresión con su desigualdad.",
+         [("a lo más $8$", "$x\\le8$"), ("al menos $8$", "$x\\ge8$"), ("más de $8$", "$x>8$"), ("menos de $8$", "$x<8$")], ["$x=8$"])
+    K.tp(S(1), "M", "Relaciona cada operación sobre $a<b$ con el resultado.",
+         [("sumar $2$", "$a+2<b+2$"), ("multiplicar por $2$", "$2a<2b$"), ("multiplicar por $-2$", "$-2a>-2b$"), ("dividir por $-1$", "$-a>-b$")], ["$-2a<-2b$"])
+
+    ficha = {"numero": 2, "titulo": "Inecuaciones lineales",
+             "oa": {"numero": "9", "texto": "Resolver inecuaciones lineales con coeficientes racionales en el contexto de la resolución de problemas, por medio de representaciones gráficas, simbólicas, de manera manual y/o con software educativo."},
+             "objetivo": "Usar las propiedades de las desigualdades para resolver inecuaciones lineales, representar sus soluciones como intervalos y resolver problemas.",
+             "indicadores": ["Aplican las propiedades de las desigualdades.", "Representan conjuntos de números como desigualdad, intervalo y en la recta numérica.",
+                             "Resuelven inecuaciones lineales con coeficientes enteros y fraccionarios.", "Resuelven problemas que se modelan con inecuaciones."],
+             "definicion": "Una \\textbf{inecuación} es una desigualdad con una incógnita; su solución es el conjunto de valores que la cumplen.",
+             "ejemplo": "$2x+3<7\\Rightarrow x<2$, es decir, $\\left]-\\infty,2\\right[$.", "figuras": []}
+    K.escribir(ficha)
+    registrar(entrada(cod, "8B", "ecuaciones_e_inecuaciones_lineales", "P", "Inecuaciones lineales", "OA 9",
+                      "Resolver inecuaciones lineales con coeficientes racionales en el contexto de la resolución de problemas, por medio de representaciones gráficas, simbólicas, de manera manual y/o con software educativo.",
+                      "Inecuaciones lineales y problemas.", K.carpeta, subs))
+
+
 if __name__ == "__main__":
     ecuaciones()
+    inecuaciones()
