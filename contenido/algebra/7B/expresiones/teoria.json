@@ -1,0 +1,504 @@
+{
+ "contenido": "7B-ALG-EXPR",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Expresiones algebraicas",
+  "oa": {
+   "numero": "6 y 7",
+   "texto": "\\textbf{OA 6.} Utilizar el lenguaje algebraico para generalizar relaciones entre números, para establecer y formular reglas y propiedades y construir ecuaciones. \\textbf{OA 7.} Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma $ax+by+cz$ ($a,b,c\\in\\mathbb{Z}$)."
+  },
+  "objetivo": "Traducir entre el lenguaje común y el algebraico, reconocer las partes de un término, clasificar y valorizar expresiones y reducir términos semejantes.",
+  "indicadores": [
+   "Traducen expresiones del lenguaje común al algebraico y viceversa.",
+   "Reconocen el coeficiente numérico, la parte literal y el grado de un término algebraico.",
+   "Clasifican expresiones algebraicas según su número de términos y determinan su grado.",
+   "Valorizan expresiones algebraicas.",
+   "Reducen términos semejantes, también con paréntesis.",
+   "Resuelven problemas escribiendo y reduciendo expresiones algebraicas."
+  ],
+  "definicion": "Un \\textbf{término algebraico} es el producto de un coeficiente numérico por una parte literal; una \\textbf{expresión algebraica} es la suma de uno o más términos.",
+  "ejemplo": "$9x+6y-4x+3y=5x+9y$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-ALG-EXPR-01",
+   "titulo": "Término algebraico",
+   "explicacion": "Un \\textbf{término algebraico} es el producto de un factor numérico por una o más variables. En cada término se distingue el \\textbf{coeficiente numérico} (que incluye el signo) y la \\textbf{parte literal} (las variables con sus exponentes). El \\textbf{grado} de un término es la suma de los exponentes de su parte literal.",
+   "definicion": "-\\dfrac{5}{6}a^3b^2:\\quad\\text{coeficiente }-\\dfrac{5}{6},\\ \\text{parte literal }a^3b^2,\\ \\text{grado }3+2=5",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Si el término no muestra coeficiente, el coeficiente es $1$ (o $-1$ si tiene signo menos)."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$a^3bc^2$",
+     "resolucion": "Coeficiente $1$, parte literal $a^3bc^2$, grado $3+1+2=\\ro{6}$."
+    },
+    {
+     "enunciado": "$-x^3y^2z$",
+     "resolucion": "Coeficiente $-1$, parte literal $x^3y^2z$, grado $\\ro{6}$."
+    },
+    {
+     "enunciado": "$\\dfrac{2}{3}xy^2$",
+     "resolucion": "Coeficiente $\\dfrac{2}{3}$, parte literal $xy^2$, grado $\\ro{3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Indica el coeficiente numérico, la parte literal y el grado de cada término algebraico.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$5x^2$",
+      "solucion": "Coeficiente $\\ro{5}$, parte literal $\\ro{x^2}$, grado $\\ro{2}$."
+     },
+     {
+      "enunciado": "$-3ab$",
+      "solucion": "Coeficiente $\\ro{-3}$, parte literal $\\ro{ab}$, grado $\\ro{2}$."
+     },
+     {
+      "enunciado": "$7m^3$",
+      "solucion": "Coeficiente $\\ro{7}$, parte literal $\\ro{m^3}$, grado $\\ro{3}$."
+     },
+     {
+      "enunciado": "$-xy^2$",
+      "solucion": "Coeficiente $\\ro{-1}$, parte literal $\\ro{xy^2}$, grado $\\ro{3}$."
+     },
+     {
+      "enunciado": "$4p^2q$",
+      "solucion": "Coeficiente $\\ro{4}$, parte literal $\\ro{p^2q}$, grado $\\ro{3}$."
+     },
+     {
+      "enunciado": "$-9z$",
+      "solucion": "Coeficiente $\\ro{-9}$, parte literal $\\ro{z}$, grado $\\ro{1}$."
+     },
+     {
+      "enunciado": "$a^4$",
+      "solucion": "Coeficiente $\\ro{1}$, parte literal $\\ro{a^4}$, grado $\\ro{4}$."
+     },
+     {
+      "enunciado": "$2x^3y$",
+      "solucion": "Coeficiente $\\ro{2}$, parte literal $\\ro{x^3y}$, grado $\\ro{4}$."
+     },
+     {
+      "enunciado": "$-6mn$",
+      "solucion": "Coeficiente $\\ro{-6}$, parte literal $\\ro{mn}$, grado $\\ro{2}$."
+     },
+     {
+      "enunciado": "$12c^2$",
+      "solucion": "Coeficiente $\\ro{12}$, parte literal $\\ro{c^2}$, grado $\\ro{2}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-02",
+   "titulo": "Lenguaje algebraico",
+   "explicacion": "El álgebra permite traducir enunciados del lenguaje común al lenguaje algebraico y viceversa. Para traducir conviene destacar las palabras clave: \\textit{doble} ($2x$), \\textit{triple} ($3x$), \\textit{mitad} ($\\dfrac{x}{2}$), \\textit{cuadrado} ($x^2$), \\textit{aumentado en} ($+$), \\textit{disminuido en} ($-$), \\textit{sucesor} ($x+1$), \\textit{antecesor} ($x-1$), \\textit{semisuma} ($\\dfrac{a+b}{2}$), \\textit{número par} ($2n$), \\textit{número impar} ($2n+1$).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "No es lo mismo \\textit{el doble de la suma} $2(a+b)$ que \\textit{la suma de un doble} $2a+b$: la coma y el orden de las palabras cambian la expresión."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "El doble de un número disminuido en la tercera parte de otro.",
+     "resolucion": "$\\ro{2x-\\dfrac{y}{3}}$."
+    },
+    {
+     "enunciado": "$3x^2$",
+     "resolucion": "El triple del cuadrado de un número."
+    },
+    {
+     "enunciado": "La suma de tres números consecutivos.",
+     "resolucion": "$\\ro{a+(a+1)+(a+2)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe cada enunciado en lenguaje algebraico. Usa $x$ e $y$ para los números (y $n$ para un número natural).",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El doble de un número.",
+      "solucion": "$\\ro{2x}$"
+     },
+     {
+      "enunciado": "Un número aumentado en $7$.",
+      "solucion": "$\\ro{x+7}$"
+     },
+     {
+      "enunciado": "El triple de un número disminuido en $4$.",
+      "solucion": "$\\ro{3x-4}$"
+     },
+     {
+      "enunciado": "La mitad de un número.",
+      "solucion": "$\\ro{\\dfrac{x}{2}}$"
+     },
+     {
+      "enunciado": "El cuadrado de un número.",
+      "solucion": "$\\ro{x^2}$"
+     },
+     {
+      "enunciado": "El sucesor de un número.",
+      "solucion": "$\\ro{x+1}$"
+     },
+     {
+      "enunciado": "El antecesor de un número.",
+      "solucion": "$\\ro{x-1}$"
+     },
+     {
+      "enunciado": "La suma de dos números.",
+      "solucion": "$\\ro{x+y}$"
+     },
+     {
+      "enunciado": "El doble de un número disminuido en el triple de otro.",
+      "solucion": "$\\ro{2x-3y}$"
+     },
+     {
+      "enunciado": "La quinta parte de un número, aumentada en $2$.",
+      "solucion": "$\\ro{\\dfrac{x}{5}+2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-03",
+   "titulo": "Expresiones algebraicas",
+   "explicacion": "Una \\textbf{expresión algebraica} es la suma de uno o más términos algebraicos. Según su número de términos se llama \\textbf{monomio} (un término), \\textbf{binomio} (dos), \\textbf{trinomio} (tres) o, en general, \\textbf{polinomio} (si todos los exponentes son naturales). El \\textbf{grado} de una expresión es el mayor de los grados de sus términos.",
+   "definicion": "3x^2+4x^5-3:\\quad\\text{trinomio de grado }5",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2x-5$",
+     "resolucion": "Binomio de grado $\\ro{1}$."
+    },
+    {
+     "enunciado": "$2x^5+5y^2-1$",
+     "resolucion": "Trinomio de grado $\\ro{5}$."
+    },
+    {
+     "enunciado": "$9x^3y^6z^4$",
+     "resolucion": "Monomio de grado $\\ro{13}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Clasifica cada expresión (monomio, binomio, trinomio o polinomio) e indica su grado.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$a^4+2x$",
+      "solucion": "\\ro{Binomio} de grado $\\ro{4}$."
+     },
+     {
+      "enunciado": "$3x^4y^3$",
+      "solucion": "\\ro{Monomio} de grado $\\ro{7}$."
+     },
+     {
+      "enunciado": "$-z^5+y^2+x$",
+      "solucion": "\\ro{Trinomio} de grado $\\ro{5}$."
+     },
+     {
+      "enunciado": "$a+b+c+d$",
+      "solucion": "\\ro{Polinomio de 4 términos} de grado $\\ro{1}$."
+     },
+     {
+      "enunciado": "$13a^8$",
+      "solucion": "\\ro{Monomio} de grado $\\ro{8}$."
+     },
+     {
+      "enunciado": "$a^2+4$",
+      "solucion": "\\ro{Binomio} de grado $\\ro{2}$."
+     },
+     {
+      "enunciado": "$-2m^2n^3$",
+      "solucion": "\\ro{Monomio} de grado $\\ro{5}$."
+     },
+     {
+      "enunciado": "$5x-1$",
+      "solucion": "\\ro{Binomio} de grado $\\ro{1}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-04",
+   "titulo": "Valorización de expresiones algebraicas",
+   "explicacion": "\\textbf{Valorizar} una expresión es reemplazar cada variable por un número y resolver las operaciones, respetando la prioridad: potencias, luego multiplicaciones y divisiones, y al final sumas y restas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Reemplaza siempre con paréntesis: $(-2)^2=4$, pero $-2^2=-4$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3x-2y^2+4z$, con $x=1$, $y=-2$, $z=-3$.",
+     "resolucion": "$3\\cdot(1)-2\\cdot(-2)^2+4\\cdot(-3)=3-8-12=\\ro{-17}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Valoriza cada expresión reemplazando el valor de cada variable.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x+5$, si $x=3$",
+      "solucion": "$\\ro{11}$"
+     },
+     {
+      "enunciado": "$4a-7$, si $a=2$",
+      "solucion": "$\\ro{1}$"
+     },
+     {
+      "enunciado": "$3x-2y$, si $x=4$, $y=1$",
+      "solucion": "$\\ro{10}$"
+     },
+     {
+      "enunciado": "$x^2+1$, si $x=3$",
+      "solucion": "$\\ro{10}$"
+     },
+     {
+      "enunciado": "$5m+2n$, si $m=1$, $n=6$",
+      "solucion": "$\\ro{17}$"
+     },
+     {
+      "enunciado": "$ab+3$, si $a=2$, $b=5$",
+      "solucion": "$\\ro{13}$"
+     },
+     {
+      "enunciado": "$7m^2-7m+7$, si $m=7$",
+      "solucion": "$\\ro{301}$"
+     },
+     {
+      "enunciado": "$-3p+10$, si $p=2$",
+      "solucion": "$\\ro{4}$"
+     },
+     {
+      "enunciado": "$2x+3y-z$, si $x=1$, $y=2$, $z=3$",
+      "solucion": "$\\ro{5}$"
+     },
+     {
+      "enunciado": "$2x^2+3x-5$, si $x=-2$",
+      "solucion": "$\\ro{-3}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-05",
+   "titulo": "Reducción de términos semejantes",
+   "explicacion": "Dos o más términos son \\textbf{semejantes} si tienen la misma parte literal (mismas variables con los mismos exponentes). \\textbf{Reducir} es sumar los coeficientes de los términos semejantes y conservar la parte literal.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$3x^2$ y $2y^3$ no son semejantes; $5x$ y $4x^2$ tampoco: la variable es la misma, pero no el exponente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$4x+7x$",
+     "resolucion": "$\\ro{11x}$."
+    },
+    {
+     "enunciado": "$10mn-5nm+8mn-12mn$",
+     "resolucion": "Como $nm=mn$, los cuatro son semejantes: $\\ro{mn}$."
+    },
+    {
+     "enunciado": "$2x^2+6y-5x^2-9y+z$",
+     "resolucion": "$\\ro{-3x^2-3y+z}$."
+    },
+    {
+     "enunciado": "$\\dfrac{2}{3}p^2-\\dfrac{5}{4}p^2+\\dfrac{4}{6}p^2$",
+     "resolucion": "$\\dfrac{8-15+8}{12}p^2=\\ro{\\dfrac{1}{12}p^2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reduce los términos semejantes.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$7x+10x+9x$",
+      "solucion": "$\\ro{26x}$"
+     },
+     {
+      "enunciado": "$4a+7a$",
+      "solucion": "$\\ro{11a}$"
+     },
+     {
+      "enunciado": "$8b-3b+5b$",
+      "solucion": "$\\ro{10b}$"
+     },
+     {
+      "enunciado": "$8y+4y+4y$",
+      "solucion": "$\\ro{16y}$"
+     },
+     {
+      "enunciado": "$9m+4m+2m$",
+      "solucion": "$\\ro{15m}$"
+     },
+     {
+      "enunciado": "$4k+6k-5k$",
+      "solucion": "$\\ro{5k}$"
+     },
+     {
+      "enunciado": "$4p+5p+6p$",
+      "solucion": "$\\ro{15p}$"
+     },
+     {
+      "enunciado": "$8q+4q+3q$",
+      "solucion": "$\\ro{15q}$"
+     },
+     {
+      "enunciado": "$2r+7r+6r$",
+      "solucion": "$\\ro{15r}$"
+     },
+     {
+      "enunciado": "$9s+7s+9s$",
+      "solucion": "$\\ro{25s}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-06",
+   "titulo": "Reducción con paréntesis",
+   "explicacion": "Para reducir expresiones con paréntesis se eliminan los signos de agrupación de adentro hacia afuera: un $+$ delante del paréntesis conserva los signos; un $-$ los cambia todos; un número delante multiplica cada término.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$5a^3-(2a^3+a^3)$",
+     "resolucion": "$5a^3-2a^3-a^3=\\ro{2a^3}$."
+    },
+    {
+     "enunciado": "$7a-[2a-(a+3)]$",
+     "resolucion": "$7a-[2a-a-3]=7a-a+3=\\ro{6a+3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Elimina los paréntesis (de adentro hacia afuera) y reduce los términos semejantes.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$(2x^2y+3x^2y)+4x^2y$",
+      "solucion": "$\\ro{9x^2y}$"
+     },
+     {
+      "enunciado": "$5a^3-(2a^3+a^3)$",
+      "solucion": "$\\ro{2a^3}$"
+     },
+     {
+      "enunciado": "$-(3b^2c+2b^2c)+5b^2c$",
+      "solucion": "$\\ro{0}$"
+     },
+     {
+      "enunciado": "$4y^2z-(y^2z+2y^2z)$",
+      "solucion": "$\\ro{y^2z}$"
+     },
+     {
+      "enunciado": "$2(m^3n-3m^3n)+4m^3n$",
+      "solucion": "$\\ro{0}$"
+     },
+     {
+      "enunciado": "$5a^3-(2a^3+a^2)+a^3$",
+      "solucion": "$\\ro{4a^3-a^2}$"
+     },
+     {
+      "enunciado": "$-(3b^2c+2b^2c)+[5b^3c+b^2c]$",
+      "solucion": "$\\ro{5b^3c-4b^2c}$"
+     },
+     {
+      "enunciado": "$4y^2z-(y^2z+2y^2)+(y^2z)$",
+      "solucion": "$\\ro{4y^2z-2y^2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-EXPR-07",
+   "titulo": "Resolución de problemas",
+   "tipo": "problemas",
+   "explicacion_estandar": true,
+   "explicacion": "",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un rectángulo mide $3x$ de largo y $x+2$ de ancho. ¿Cuál es su perímetro?",
+     "resolucion": "",
+     "pasos": [
+      "Se pide el perímetro: la suma de los cuatro lados.",
+      "Largo $3x$ y ancho $x+2$.",
+      "$P=2\\cdot3x+2(x+2)=6x+2x+4=8x+4$.",
+      "Para $x=1$: lados $3$ y $3$, $P=12=8+4$ \\checkmark. El perímetro es \\ro{$8x+4$}."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe una expresión algebraica para cada situación, redúcela y responde.",
+    "columnas": 1,
+    "numeracion": "Alph",
+    "lista": [
+     {
+      "enunciado": "Escribe el perímetro de un cuadrado de lado $a$.",
+      "solucion": "$\\ro{4a}$."
+     },
+     {
+      "enunciado": "Escribe el perímetro de un rectángulo de largo $x$ y ancho $y$.",
+      "solucion": "$\\ro{2x+2y}$."
+     },
+     {
+      "enunciado": "Un rectángulo mide $3x$ de largo y $x+2$ de ancho. Escribe su perímetro reducido.",
+      "solucion": "$2(3x)+2(x+2)=\\ro{8x+4}$."
+     },
+     {
+      "enunciado": "Un triángulo tiene lados $2a$, $3a+1$ y $a+4$. Escribe su perímetro reducido.",
+      "solucion": "$2a+3a+1+a+4=\\ro{6a+5}$."
+     },
+     {
+      "enunciado": "Si $n$ es un número natural, escribe la suma de tres números consecutivos a partir de $n$ y redúcela.",
+      "solucion": "$n+(n+1)+(n+2)=\\ro{3n+3}$."
+     },
+     {
+      "enunciado": "Hoy Ana tiene $x$ años y su madre el triple. Escribe la suma de sus edades dentro de $5$ años.",
+      "solucion": "$(x+5)+(3x+5)=\\ro{4x+10}$."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

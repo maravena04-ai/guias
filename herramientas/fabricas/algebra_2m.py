@@ -112,7 +112,10 @@ def habilidad_ejercicio(e):
         return "Argumentar"
     if any(p in t for p in MODELAR):
         return "Modelar"
-    return HAB_SECCION[(e["subtema"], e["actividad"])]
+    if (e["subtema"], e["actividad"]) in HAB_SECCION:
+        return HAB_SECCION[(e["subtema"], e["actividad"])]
+    return {"representacion": "Representar", "problema_rutinario": "Modelar", "problema_no_rutinario": "Modelar",
+            "detecta_el_error": "Argumentar", "desafio": "Argumentar"}.get(e["actividad"], "Resolver problemas")
 
 
 def habilidad_item(i):
@@ -120,7 +123,7 @@ def habilidad_item(i):
         return "Argumentar"
     if i["tipo"] == "terminos_pareados":
         return "Representar"
-    return HAB_ITEM[i["id"]]
+    return HAB_ITEM.get(i["id"], "Resolver problemas")
 
 
 # ------------------------------------------------------------------ estructura común
@@ -131,8 +134,8 @@ class Contenido:
         self.ej, self.items, self.bloques = [], [], []
         self.nsm = self.nvf = self.ntp = 0
 
-    def seccion(self, titulo, sub, actividad, instruccion, lista, cols=2, cols_sol=2, ayuda=None, origen=None):
-        """lista: (dificultad, enunciado, solucion)."""
+    def seccion(self, titulo, sub, actividad, instruccion, lista, cols=2, cols_sol=2, ayuda=None, origen=None, hab=None):
+        """lista: (dificultad, enunciado, solucion). hab: habilidad de toda la sección (si no, la regla del contenido)."""
         k = len(self.banco["secciones"]) + 1
         self.banco["secciones"].append({"n": k, "titulo": titulo, "instruccion": instruccion, "columnas": cols,
                                         "columnas_solucion": cols_sol, "nota": "", "subtema": sub, "actividad": actividad})
@@ -144,9 +147,11 @@ class Contenido:
                 r["ayuda"] = ayuda
             if origen:
                 r["origen"] = origen
+            if hab:
+                r["habilidad"] = hab
             self.ej.append(r)
 
-    def sm(self, sub, d, enun, correcta, distractores):
+    def sm(self, sub, d, enun, correcta, distractores, hab=None):
         """distractores: [(texto, error)]. La clave rota A, B, C, D para repartirlas en partes iguales."""
         self.nsm += 1
         pos = (self.nsm - 1) % 4
@@ -158,6 +163,8 @@ class Contenido:
         self.items.append({"id": f"{self.cod}-SM{self.nsm:02d}", "subtema": sub, "tipo": "seleccion_multiple",
                            "dificultad": d, "enunciado": enun, "alternativas": alts, "clave": letras[pos],
                            "errores": {letras[i]: e for i, e in enumerate(errs) if e}})
+        if hab:
+            self.items[-1]["habilidad"] = hab
 
     def vf(self, sub, d, enun, valor, just):
         self.nvf += 1
@@ -188,10 +195,10 @@ class Contenido:
 
     def escribir(self, ficha):
         for e in self.ej:
-            e["habilidad"] = habilidad_ejercicio(e)
+            e["habilidad"] = e.get("habilidad") or habilidad_ejercicio(e)
             e["habilidad_verificada"] = False
         for i in self.items:
-            i["habilidad"] = habilidad_item(i)
+            i["habilidad"] = i.get("habilidad") or habilidad_item(i)
             i["habilidad_verificada"] = False
         # ejercicios de la ficha: los primeros del banco en la primera sección de cada subtema, mezclando dificultades
         for b in self.bloques:
