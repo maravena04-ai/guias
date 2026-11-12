@@ -70,6 +70,59 @@ def porc(r):
     return n(Q(r) * 100) + "\\%"
 
 
+# ------------------------------------------------------------------ habilidad
+# Criterio tomado de la guía de logaritmos del docente (borrador hasta que él la revise):
+#   Resolver problemas: calcular valores, despejar, resolver ecuaciones o determinar la inversa.
+#   Representar: pasar de una representación a otra (máquina, pares, tabla, gráfico, fórmula) o leer
+#                dominio, recorrido y parámetros.
+#   Argumentar: decidir y justificar (¿es...?, ¿por qué?, ¿corresponde...?, errores típicos).
+#   Modelar: situaciones en contexto y construcción de un modelo (factor de cambio, fórmula f(t)=C·a^t).
+HAB_SECCION = {
+    ("2M-ALG-INV-01", "practica"): "Resolver problemas", ("2M-ALG-INV-01", "representacion"): "Representar",
+    ("2M-ALG-INV-02", "practica"): "Representar", ("2M-ALG-INV-03", "representacion"): "Representar",
+    ("2M-ALG-INV-04", "practica"): "Resolver problemas", ("2M-ALG-INV-05", "practica"): "Argumentar",
+    ("2M-ALG-INV-05", "numero_que_falta"): "Resolver problemas", ("2M-ALG-INV-06", "practica"): "Resolver problemas",
+    ("2M-ALG-INV-07", "problema_rutinario"): "Modelar", ("2M-ALG-INV-08", "practica"): "Resolver problemas",
+    ("2M-ALG-EXP-01", "practica"): "Modelar", ("2M-ALG-EXP-01", "problema_rutinario"): "Modelar",
+    ("2M-ALG-EXP-02", "practica"): "Resolver problemas", ("2M-ALG-EXP-02", "representacion"): "Representar",
+    ("2M-ALG-EXP-03", "practica"): "Resolver problemas", ("2M-ALG-EXP-04", "practica"): "Modelar",
+    ("2M-ALG-EXP-05", "practica"): "Representar", ("2M-ALG-EXP-06", "problema_rutinario"): "Modelar",
+}
+HAB_ITEM = {  # selección múltiple, una por una
+    "2M-ALG-INV-SM01": "Representar", "2M-ALG-INV-SM02": "Resolver problemas", "2M-ALG-INV-SM03": "Representar",
+    "2M-ALG-INV-SM04": "Representar", "2M-ALG-INV-SM05": "Resolver problemas", "2M-ALG-INV-SM06": "Representar",
+    "2M-ALG-INV-SM07": "Representar", "2M-ALG-INV-SM08": "Resolver problemas", "2M-ALG-INV-SM09": "Resolver problemas",
+    "2M-ALG-INV-SM10": "Resolver problemas", "2M-ALG-INV-SM11": "Resolver problemas", "2M-ALG-INV-SM12": "Resolver problemas",
+    "2M-ALG-INV-SM13": "Resolver problemas", "2M-ALG-INV-SM14": "Resolver problemas", "2M-ALG-INV-SM15": "Resolver problemas",
+    "2M-ALG-INV-SM16": "Representar", "2M-ALG-INV-SM17": "Modelar", "2M-ALG-INV-SM18": "Modelar",
+    "2M-ALG-EXP-SM01": "Modelar", "2M-ALG-EXP-SM02": "Representar", "2M-ALG-EXP-SM03": "Argumentar",
+    "2M-ALG-EXP-SM04": "Resolver problemas", "2M-ALG-EXP-SM05": "Modelar", "2M-ALG-EXP-SM06": "Resolver problemas",
+    "2M-ALG-EXP-SM07": "Resolver problemas", "2M-ALG-EXP-SM08": "Representar", "2M-ALG-EXP-SM09": "Resolver problemas",
+    "2M-ALG-EXP-SM10": "Modelar", "2M-ALG-EXP-SM11": "Modelar", "2M-ALG-EXP-SM12": "Modelar",
+    "2M-ALG-EXP-SM13": "Representar", "2M-ALG-EXP-SM14": "Representar", "2M-ALG-EXP-SM15": "Modelar",
+    "2M-ALG-EXP-SM16": "Modelar", "2M-ALG-EXP-SM17": "Modelar",
+}
+ARGUMENTAR = ("explica", "justifica", "por qué", "¿es ", "¿son ", "¿corresponde", "¿la tabla")
+MODELAR = ("escribe la función", "función modela", "modelo")
+
+
+def habilidad_ejercicio(e):
+    t = e["enunciado"].lower()
+    if any(p in t for p in ARGUMENTAR):
+        return "Argumentar"
+    if any(p in t for p in MODELAR):
+        return "Modelar"
+    return HAB_SECCION[(e["subtema"], e["actividad"])]
+
+
+def habilidad_item(i):
+    if i["tipo"] == "verdadero_falso":
+        return "Argumentar"
+    if i["tipo"] == "terminos_pareados":
+        return "Representar"
+    return HAB_ITEM[i["id"]]
+
+
 # ------------------------------------------------------------------ estructura común
 class Contenido:
     def __init__(self, cod, carpeta, titulo, tema_corto, subtitulo, oa):
@@ -134,6 +187,12 @@ class Contenido:
         self.bloques.append(b)
 
     def escribir(self, ficha):
+        for e in self.ej:
+            e["habilidad"] = habilidad_ejercicio(e)
+            e["habilidad_verificada"] = False
+        for i in self.items:
+            i["habilidad"] = habilidad_item(i)
+            i["habilidad_verificada"] = False
         # ejercicios de la ficha: los primeros del banco en la primera sección de cada subtema, mezclando dificultades
         for b in self.bloques:
             sec = next(s for s in self.banco["secciones"] if s["subtema"] == b["subtema"])
@@ -452,8 +511,11 @@ def funcion_inversa():
              "f(x)=x^2,\\ x\\ge0\\quad\\Longrightarrow\\quad f^{-1}(x)=\\sqrt{x},\\ x\\ge0",
              [("$f(x)=x^2+3$, $x\\ge0$.", "$y=x^2+3\\Rightarrow x=\\sqrt{y-3}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x-3}}$, con $x\\ge3$."),
               ("$f(x)=x^2+4x+3$, $x\\ge-2$ (completando cuadrado).", "$y=(x+2)^2-1\\Rightarrow (x+2)^2=y+1\\Rightarrow x=-2+\\sqrt{y+1}$ (rama positiva, pues $x\\ge-2$). Así $f^{-1}(x)=\\ro{-2+\\sqrt{x+1}}$, con $x\\ge-1$."),
-              ("$f(x)=(x-1)^2$, $x\\ge1$.", "$y=(x-1)^2\\Rightarrow x-1=\\sqrt{y}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x}+1}$, con $x\\ge0$.")],
+              ("$f(x)=(x-1)^2$, $x\\ge1$.", "$y=(x-1)^2\\Rightarrow x-1=\\sqrt{y}\\Rightarrow f^{-1}(x)=\\ro{\\sqrt{x}+1}$, con $x\\ge0$."),
+              ("$f(x)=-(x-1)^2+4$, $x\\le1$ (ejemplo de la ficha docente, con la tabla corregida).",
+               "Tabla de $f$: $f(-2)=-5$, $f(-1)=0$, $f(0)=3$, $f(1)=4$. Luego $y=-(x-1)^2+4\\Rightarrow(x-1)^2=4-y\\Rightarrow x=1\\pm\\sqrt{4-y}$. Como $x\\le1$, se toma la \\textbf{rama negativa}: $f^{-1}(x)=\\ro{1-\\sqrt{4-x}}$, con $x\\le4$. Tabla de $f^{-1}$: $f^{-1}(-5)=-2$, $f^{-1}(0)=-1$, $f^{-1}(3)=0$, $f^{-1}(4)=1$.")],
              importante=["El dominio de $f^{-1}$ es el recorrido de $f$."], cols=1)
+    assert [-(x - 1) ** 2 + 4 for x in (-2, -1, 0, 1)] == [-5, 0, 3, 4] and [1 - math.sqrt(4 - y) for y in (-5, 0, 3, 4)] == [-2, -1, 0, 1]
     c.bloque(S(7), "Resolución de problemas", "",
              problemas=("El costo de una carrera en aplicación es $C(k)=600k+900$ pesos por $k$ kilómetros. ¿Cuántos kilómetros se recorrieron si se pagó $\\$7{.}500$?",
                         ["Se pide la distancia $k$ cuando el costo es $\\$7{.}500$.",
