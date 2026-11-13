@@ -93,7 +93,7 @@
    "subtema": "8B-ALG-ECU-02",
    "titulo": "Ecuaciones con paréntesis",
    "explicacion": "Si la ecuación tiene paréntesis, primero se eliminan multiplicando (propiedad distributiva y regla de los signos), luego se reducen términos semejantes y se resuelve como antes.",
-   "definicion": "",
+   "definicion": "a(b+c)=ab+ac\\qquad-(b-c)=-b+c",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -102,6 +102,11 @@
     {
      "enunciado": "$-3(x-8)=2(x+7)$",
      "resolucion": "$-3x+24=2x+14\\Rightarrow-5x=-10\\Rightarrow x=\\ro{2}$."
+    },
+    {
+     "enunciado": "$4(2x-1)-3(x+2)=5$",
+     "resolucion": "$8x-4-3x-6=5\\Rightarrow5x-10=5\\Rightarrow5x=15\\Rightarrow x=\\ro{3}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -144,7 +149,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "8B-ALG-ECU-03",
@@ -152,7 +161,10 @@
    "explicacion": "Para eliminar los denominadores se multiplica \\textbf{toda} la ecuación por el m.c.m. de los denominadores. Queda una ecuación con coeficientes enteros.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Coeficientes fraccionarios:",
+    "contenido": "\\text{se multiplica toda la ecuación por el m.c.m. de los denominadores}"
+   },
    "importante": [
     "Al multiplicar por el m.c.m., cada término se multiplica, también los que no tienen denominador."
    ],
@@ -207,13 +219,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "8B-ALG-ECU-04",
    "titulo": "Ecuaciones literales y fórmulas",
    "explicacion": "Una \\textbf{ecuación literal} tiene letras que representan constantes, además de la incógnita. Se resuelve igual que una ecuación numérica: se \\textbf{despeja} la letra pedida y las demás se tratan como números. Así se despejan las fórmulas de las ciencias.",
-   "definicion": "",
+   "definicion": "ax+b=c\\ \\Rightarrow\\ x=\\dfrac{c-b}{a},\\quad a\\ne0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -268,29 +283,40 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-ALG-ECU-05",
    "titulo": "Resolución de problemas",
    "tipo": "problemas",
    "explicacion_estandar": true,
-   "explicacion": "",
+   "explicacion": "Para resolver un problema, identifica qué se pregunta y qué representa cada letra, traduce el enunciado al lenguaje algebraico, resuelve y responde con una oración en el contexto del problema.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "El doble de un número aumentado en $5$ es igual a $35$. ¿Cuál es el número?",
-     "resolucion": "",
+     "resolucion": "$2x+5=35\\Rightarrow2x=30\\Rightarrow x=\\ro{15}$. Comprobación: $2\\cdot15+5=35$ \\checkmark.",
      "pasos": [
       "Se pide un número: lo llamamos $x$.",
       "«El doble de un número aumentado en $5$»: $2x+5$; «es igual a $35$»: $=35$.",
       "$2x+5=35\\Rightarrow2x=30\\Rightarrow x=15$.",
       "$2\\cdot15+5=35$ \\checkmark. El número es \\ro{$15$}."
      ]
+    },
+    {
+     "enunciado": "La suma de dos números consecutivos es $47$. ¿Cuáles son?",
+     "resolucion": "$x+(x+1)=47\\Rightarrow2x=46\\Rightarrow x=23$: los números son $\\ro{23}$ y $\\ro{24}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -325,7 +351,13 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "explicacion",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

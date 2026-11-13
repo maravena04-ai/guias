@@ -33,6 +33,11 @@
     {
      "enunciado": "$f(x)=2x^{-3}$; $f\\left(\\dfrac12\\right)$",
      "resolucion": "$2\\cdot2^3=\\ro{16}$."
+    },
+    {
+     "enunciado": "$g(x)=-3x^2$; $g(-2)$",
+     "resolucion": "$-3\\cdot(-2)^2=-3\\cdot4=\\ro{-12}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -75,13 +80,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-02",
    "titulo": "Exponente natural par",
    "explicacion": "Si $n$ es par y positivo, $f(x)=x^n$ tiene dominio $\\mathbb{R}$, recorrido $\\left[0,+\\infty\\right[$, es \\textbf{par} (simétrica respecto del eje $y$), decrece en $\\left]-\\infty,0\\right]$ y crece en $\\left[0,+\\infty\\right[$. Pasa por $(-1,1)$, $(0,0)$ y $(1,1)$; a mayor $n$, más plana cerca de $0$ y más empinada fuera de $[-1,1]$.",
-   "definicion": "",
+   "definicion": "n\\ \\text{par}:\\ \\mathrm{Dom}=\\mathbb{R},\\ \\mathrm{Rec}=\\left[0,+\\infty\\right[,\\ f(-x)=f(x)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -90,6 +98,11 @@
     {
      "enunciado": "$f(x)=x^4$",
      "resolucion": "$f(-2)=f(2)=\\ro{16}$; mínimo en $(0,0)$."
+    },
+    {
+     "enunciado": "Compara $x^2$ y $x^4$ en $x=\\dfrac12$ y en $x=2$.",
+     "resolucion": "En $\\dfrac12$: $\\dfrac14$ y $\\dfrac1{16}$ ($x^4$ \\ro{más plana} cerca de $0$). En $2$: $4$ y $16$ ($x^4$ \\ro{más empinada}).",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -124,13 +137,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-03",
    "titulo": "Exponente natural impar",
    "explicacion": "Si $n$ es impar y positivo, $f(x)=x^n$ tiene dominio y recorrido $\\mathbb{R}$, es \\textbf{impar} (simétrica respecto del origen) y creciente. Pasa por $(-1,-1)$, $(0,0)$ y $(1,1)$.",
-   "definicion": "",
+   "definicion": "n\\ \\text{impar}:\\ \\mathrm{Dom}=\\mathrm{Rec}=\\mathbb{R},\\ f(-x)=-f(x)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -139,6 +156,11 @@
     {
      "enunciado": "$f(x)=x^3$",
      "resolucion": "$f(-2)=\\ro{-8}$ y $f(2)=\\ro{8}$."
+    },
+    {
+     "enunciado": "$f(x)=x^5$",
+     "resolucion": "$f(-x)=(-x)^5=-x^5=-f(x)$: \\ro{impar}; $f(-1)=-1$, $f(1)=1$; creciente.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -173,13 +195,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-04",
    "titulo": "Exponente entero negativo",
    "explicacion": "Si $n<0$, $f(x)=x^n=\\dfrac{1}{x^{|n|}}$ no está definida en $0$: su dominio es $\\mathbb{R}-\\{0\\}$ y tiene asíntotas $x=0$ e $y=0$. Con $|n|$ impar (como $\\dfrac1x$) es impar y su recorrido es $\\mathbb{R}-\\{0\\}$; con $|n|$ par (como $\\dfrac{1}{x^2}$) es par y su recorrido es $\\left]0,+\\infty\\right[$.",
-   "definicion": "",
+   "definicion": "x^{-n}=\\dfrac{1}{x^n},\\ \\ x\\ne0\\qquad\\text{asíntotas }x=0\\ \\text{e}\\ y=0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -188,6 +214,11 @@
     {
      "enunciado": "$f(x)=\\dfrac{1}{x^2}$",
      "resolucion": "Par; asíntotas $x=0$, $y=0$; recorrido $\\ro{\\left]0,+\\infty\\right[}$."
+    },
+    {
+     "enunciado": "$f(x)=x^{-3}$",
+     "resolucion": "$f(x)=\\dfrac{1}{x^3}$: impar; $f(-1)=-1$, $f(2)=\\dfrac18$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -222,13 +253,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-05",
    "titulo": "Efecto del coeficiente a",
    "explicacion": "El coeficiente $a$ multiplica las imágenes: si $|a|>1$ estira verticalmente, si $0<|a|<1$ comprime, y si $a<0$ refleja respecto del eje $x$ (cambiando la monotonía y el recorrido).",
-   "definicion": "",
+   "definicion": "|a|>1:\\ \\text{estira}\\qquad0<|a|<1:\\ \\text{comprime}\\qquad a<0:\\ \\text{refleja respecto del eje }x",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -237,6 +272,11 @@
     {
      "enunciado": "$f(x)=-2x^2$",
      "resolucion": "Reflexión y estiramiento por $2$: recorrido $\\ro{\\left]-\\infty,0\\right]}$."
+    },
+    {
+     "enunciado": "$f(x)=\\dfrac{1}{2}x^3$",
+     "resolucion": "$f(2)=4$ en vez de $8$: \\ro{compresión} vertical a la mitad; sigue creciente y su recorrido es $\\mathbb{R}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -271,13 +311,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-06",
    "titulo": "Características de la función potencia",
    "explicacion": "Las características de $f(x)=ax^n$ dependen de la paridad y el signo de $n$, y del signo de $a$.",
-   "definicion": "",
+   "definicion": "f(-x)=f(x):\\ \\text{par}\\qquad f(-x)=-f(x):\\ \\text{impar}",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -334,7 +378,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-07",
@@ -349,6 +396,11 @@
     {
      "enunciado": "$f(x)=\\dfrac{1}{x-2}+3$",
      "resolucion": "Asíntotas $\\ro{x=2}$ e $\\ro{y=3}$."
+    },
+    {
+     "enunciado": "$f(x)=(x+1)^2-4$",
+     "resolucion": "$(0,0)$ pasa a $\\ro{(-1,-4)}$: es el mínimo; recorrido $\\left[-4,+\\infty\\right[$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -383,7 +435,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "4M-ALG-POT-08",
@@ -391,7 +446,7 @@
    "tipo": "problemas",
    "explicacion_estandar": true,
    "explicacion": "Muchas magnitudes son proporcionales a una potencia de otra: áreas ($x^2$), volúmenes ($x^3$), leyes del inverso del cuadrado ($\\dfrac{k}{d^2}$) o proporcionalidad inversa ($\\dfrac{k}{x}$). Si $x$ se multiplica por $c$, $ax^n$ se multiplica por $c^n$.",
-   "definicion": "",
+   "definicion": "f(x)=ax^n\\ \\Rightarrow\\ f(cx)=c^n\\cdot f(x)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -399,12 +454,17 @@
    "ejemplos": [
     {
      "enunciado": "La intensidad de la luz es $I(d)=\\dfrac{k}{d^2}$. Si la distancia se triplica, ¿qué pasa con la intensidad?",
-     "resolucion": "",
+     "resolucion": "$I(3d)=\\dfrac{k}{9d^2}=\\dfrac{1}{9}I(d)$: la intensidad \\ro{se reduce a la novena parte}.",
      "pasos": [
       "Se compara $I(3d)$ con $I(d)$.",
       "$I(3d)=\\dfrac{k}{9d^2}=\\dfrac{1}{9}I(d)$.",
       "La intensidad se divide por $9$."
      ]
+    },
+    {
+     "enunciado": "El volumen de un cubo de arista $x$ es $V(x)=x^3$. ¿Qué pasa con el volumen si la arista se duplica?",
+     "resolucion": "$V(2x)=(2x)^3=8x^3$: el volumen \\ro{se multiplica por $8$}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -431,7 +491,12 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

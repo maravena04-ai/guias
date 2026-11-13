@@ -102,7 +102,10 @@
    "explicacion": "El álgebra permite traducir enunciados del lenguaje común al lenguaje algebraico y viceversa. Para traducir conviene destacar las palabras clave: \\textit{doble} ($2x$), \\textit{triple} ($3x$), \\textit{mitad} ($\\dfrac{x}{2}$), \\textit{cuadrado} ($x^2$), \\textit{aumentado en} ($+$), \\textit{disminuido en} ($-$), \\textit{sucesor} ($x+1$), \\textit{antecesor} ($x-1$), \\textit{semisuma} ($\\dfrac{a+b}{2}$), \\textit{número par} ($2n$), \\textit{número impar} ($2n+1$).",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Traducciones frecuentes:",
+    "contenido": "\\text{doble: }2x\\qquad\\text{triple: }3x\\qquad\\text{mitad: }\\dfrac{x}{2}\\qquad\\text{cuadrado: }x^2\\\\\\text{sucesor: }x+1\\qquad\\text{antecesor: }x-1\\qquad\\text{par: }2n\\qquad\\text{impar: }2n+1"
+   },
    "importante": [
     "No es lo mismo \\textit{el doble de la suma} $2(a+b)$ que \\textit{la suma de un doble} $2a+b$: la coma y el orden de las palabras cambian la expresión."
    ],
@@ -169,7 +172,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-ALG-EXPR-03",
@@ -242,7 +248,10 @@
    "explicacion": "\\textbf{Valorizar} una expresión es reemplazar cada variable por un número y resolver las operaciones, respetando la prioridad: potencias, luego multiplicaciones y divisiones, y al final sumas y restas.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Valorizar:",
+    "contenido": "\\text{reemplazar cada variable por su valor, entre paréntesis, y operar}\\\\\\text{potencias}\\ \\to\\ \\cdot\\ \\text{y}\\ :\\ \\to\\ +\\ \\text{y}\\ -"
+   },
    "importante": [
     "Reemplaza siempre con paréntesis: $(-2)^2=4$, pero $-2^2=-4$."
    ],
@@ -251,6 +260,11 @@
     {
      "enunciado": "$3x-2y^2+4z$, con $x=1$, $y=-2$, $z=-3$.",
      "resolucion": "$3\\cdot(1)-2\\cdot(-2)^2+4\\cdot(-3)=3-8-12=\\ro{-17}$."
+    },
+    {
+     "enunciado": "$\\dfrac{a^2-b}{2}+ab$, con $a=-3$ y $b=5$.",
+     "resolucion": "$\\dfrac{(-3)^2-5}{2}+(-3)\\cdot5=\\dfrac{9-5}{2}-15=2-15=\\ro{-13}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -301,13 +315,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "7B-ALG-EXPR-05",
    "titulo": "Reducción de términos semejantes",
    "explicacion": "Dos o más términos son \\textbf{semejantes} si tienen la misma parte literal (mismas variables con los mismos exponentes). \\textbf{Reducir} es sumar los coeficientes de los términos semejantes y conservar la parte literal.",
-   "definicion": "",
+   "definicion": "ax^n+bx^n=(a+b)\\,x^n",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -380,7 +398,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-ALG-EXPR-06",
@@ -388,7 +409,10 @@
    "explicacion": "Para reducir expresiones con paréntesis se eliminan los signos de agrupación de adentro hacia afuera: un $+$ delante del paréntesis conserva los signos; un $-$ los cambia todos; un número delante multiplica cada término.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Signos de agrupación:",
+    "contenido": "+(a-b)=a-b\\qquad-(a-b)=-a+b\\qquad k(a+b)=ka+kb"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -441,29 +465,40 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-ALG-EXPR-07",
    "titulo": "Resolución de problemas",
    "tipo": "problemas",
    "explicacion_estandar": true,
-   "explicacion": "",
+   "explicacion": "Para resolver un problema, identifica qué se pregunta y qué representa cada letra, traduce el enunciado al lenguaje algebraico, resuelve y responde con una oración en el contexto del problema.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "Un rectángulo mide $3x$ de largo y $x+2$ de ancho. ¿Cuál es su perímetro?",
-     "resolucion": "",
+     "resolucion": "$P=2\\cdot3x+2(x+2)=6x+2x+4=\\ro{8x+4}$.",
      "pasos": [
       "Se pide el perímetro: la suma de los cuatro lados.",
       "Largo $3x$ y ancho $x+2$.",
       "$P=2\\cdot3x+2(x+2)=6x+2x+4=8x+4$.",
       "Para $x=1$: lados $3$ y $3$, $P=12=8+4$ \\checkmark. El perímetro es \\ro{$8x+4$}."
      ]
+    },
+    {
+     "enunciado": "Ana tiene $x$ años; su hermano tiene el doble de su edad más $3$ años, y su padre, el triple de la edad de Ana más $5$. Escribe la suma de las tres edades y calcúlala si Ana tiene $10$ años.",
+     "resolucion": "$x+(2x+3)+(3x+5)=\\ro{6x+8}$. Con $x=10$: $6\\cdot10+8=\\ro{68}$ años.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -498,7 +533,13 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "explicacion",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

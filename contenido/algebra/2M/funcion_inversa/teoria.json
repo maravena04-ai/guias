@@ -477,7 +477,7 @@
    "tipo": "problemas",
    "explicacion_estandar": true,
    "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
-   "definicion": "",
+   "definicion": "y=f(x)\\ \\Leftrightarrow\\ x=f^{-1}(y)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -485,13 +485,18 @@
    "ejemplos": [
     {
      "enunciado": "El costo de una carrera en aplicación es $C(k)=600k+900$ pesos por $k$ kilómetros. ¿Cuántos kilómetros se recorrieron si se pagó $\\$7{.}500$?",
-     "resolucion": "",
+     "resolucion": "$600k+900=7{.}500\\Rightarrow600k=6{.}600\\Rightarrow k=\\ro{11}$ km. Con la inversa: $C^{-1}(y)=\\dfrac{y-900}{600}$ y $C^{-1}(7{.}500)=11$.",
      "pasos": [
       "Se pide la distancia $k$ cuando el costo es $\\$7{.}500$.",
       "Datos: $C(k)=600k+900$ y $C=7{.}500$.",
       "La inversa es $k(C)=\\dfrac{C-900}{600}$, así que $k(7{.}500)=\\dfrac{6{.}600}{600}=11$.",
       "$600\\cdot11+900=7{.}500$ \\checkmark. Se recorrieron \\ro{$11$ km}."
      ]
+    },
+    {
+     "enunciado": "La temperatura en grados Fahrenheit es $F(c)=1{,}8c+32$. Encuentra la inversa y úsala para convertir $77$ °F a grados Celsius.",
+     "resolucion": "$F^{-1}(f)=\\dfrac{f-32}{1{,}8}$; $F^{-1}(77)=\\dfrac{45}{1{,}8}=\\ro{25}$ °C.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -526,7 +531,12 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

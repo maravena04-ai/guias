@@ -1,4 +1,4 @@
-<title>Aprobación de Álgebra</title>
+<title>__NOMBRE__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
@@ -73,6 +73,10 @@ article[data-estado="rehacer"] { border-left: 4px solid var(--redo) }
 .d { font: 500 .7rem var(--f-mono); color: var(--muted); margin-right: 4px }
 .sol { display: block; color: var(--muted); font-size: .86rem; margin-top: 2px }
 .r { color: var(--sol); font-weight: 500 }
+.expl { font-size: .92rem; line-height: 1.5 }
+.caja { border: 1px solid var(--line, #d4d4d4); border-radius: 8px; padding: 8px 12px; overflow-x: auto; text-align: center }
+.caja .lbl { display: block; text-align: left }
+.ml { margin: 4px 0 }
 .ver { background: none; border: 0; color: var(--accent); font: 500 .82rem var(--f-body); cursor: pointer; padding: 6px 0 0 }
 textarea { width: 100%; font: 15px/1.45 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; min-height: 2.6em }
 textarea.instr { font-weight: 500 }
@@ -90,8 +94,8 @@ button:disabled { opacity: .45; cursor: not-allowed }
 
 <header class="top">
   <div class="wrap">
-    <h1>Aprobación de Álgebra · 7° básico a 4° medio</h1>
-    <p class="lead">Una tarjeta por contenido (OA y subtemas) y una por cada sección del banco. En cada sección revisa la instrucción y los ejercicios con su solución y corrige la instrucción si hace falta. Marca solo lo que quieres cambiar o rehacer; el resto lo apruebas de una vez con el botón «Aprobar las pendientes que se ven», que respeta los filtros. Si algo está mal, pide que se rehaga y escribe qué cambiar. Las secciones marcadas «Nueva» son las de la ampliación: todos sus ejercicios salen del mismo modelo.</p>
+    <h1>__TITULO__</h1>
+    <p class="lead">__LEAD__</p>
     <div class="progress" aria-live="polite">
       <div class="bar" id="bar"></div>
       <span id="cuenta">Cargando…</span>
@@ -175,6 +179,19 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
         <div class="cab"><div><h2>${esc(g.tema)}: OA y subtemas</h2><span class="cod">${g.id}</span></div><span class="estado pendiente">Pendiente</span></div>
         <div><span class="lbl">Objetivo de aprendizaje (${esc(g.oa_num)}, borrador)</span><div class="oa">${esc(g.oa)}</div><div class="nota">${esc(g.nota)}</div></div>
         <div class="ejemplos"><span class="lbl">Subtemas (entre paréntesis, ejercicios del banco)</span><ul>${g.subtemas.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+        <label><span class="lbl">Comentario para Claude (si pides cambios)</span><textarea class="com" id="c-${g.id}" rows="1"></textarea></label>
+        <div class="acciones"><button class="b ok" type="button">Aprobar</button><button class="b redo" type="button">Pedir cambios</button>
+          <button class="undo" type="button" hidden>Volver a pendiente</button><span class="nota" aria-live="polite"></span></div>`;
+    } else if (g.tipo === "teoria") {
+      const nuevo = x => x ? '<span class="tag nueva">Nuevo</span> ' : "";
+      const caja = g.caja ? `<div class="caja"><span class="lbl">${nuevo(g.caja.nuevo)}${esc(g.caja.titulo)}</span>${g.caja.lineas.map(l => `<div class="ml">$\\displaystyle ${l}$</div>`).join("")}</div>` : "";
+      a.innerHTML = `
+        <div class="cab"><div><h2>${g.titulo}</h2><span class="cod">${g.id} · ${esc(g.sub)}</span></div><span class="estado pendiente">Pendiente</span></div>
+        <div class="meta">${g.agregado.map(t => `<span class="tag nueva">${esc(t)}</span>`).join("")}</div>
+        ${g.explicacion ? `<div class="expl">${nuevo(g.exp_nueva)}${g.explicacion}</div>` : ""}
+        ${caja}
+        <div class="ejemplos"><span class="lbl">Ejemplos resueltos</span>
+          <ol class="ej">${g.ejemplos.map(e => `<li>${nuevo(e[2])}${e[0]}<span class="sol">${e[3] ? '<span class="tag nueva">Resolución nueva</span> ' : ""}Resolución: ${e[1]}</span></li>`).join("")}</ol></div>
         <label><span class="lbl">Comentario para Claude (si pides cambios)</span><textarea class="com" id="c-${g.id}" rows="1"></textarea></label>
         <div class="acciones"><button class="b ok" type="button">Aprobar</button><button class="b redo" type="button">Pedir cambios</button>
           <button class="undo" type="button" hidden>Volver a pendiente</button><span class="nota" aria-live="polite"></span></div>`;

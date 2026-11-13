@@ -34,6 +34,11 @@
     {
      "enunciado": "$3x^2=4x-1$",
      "resolucion": "$3x^2-4x+1=0$: $a=\\ro{3}$, $b=\\ro{-4}$, $c=\\ro{1}$."
+    },
+    {
+     "enunciado": "$(x+2)(x-3)=2x$",
+     "resolucion": "$x^2-x-6-2x=0\\Rightarrow x^2-3x-6=0$: $a=\\ro{1}$, $b=\\ro{-3}$, $c=\\ro{-6}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -68,13 +73,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-02",
    "titulo": "Ecuaciones incompletas",
    "explicacion": "Una ecuación cuadrática es \\textbf{incompleta} si $b=0$ o $c=0$. Si $b=0$ ($ax^2+c=0$), se despeja $x^2$ y se extrae raíz; si $c=0$ ($ax^2+bx=0$), se factoriza por $x$; si $b=c=0$, la única solución es $x=0$.",
-   "definicion": "",
+   "definicion": "ax^2+c=0:\\ x^2=-\\dfrac{c}{a}\\qquad ax^2+bx=0:\\ x=0\\ \\ \\text{o}\\ \\ x=-\\dfrac{b}{a}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -133,13 +141,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-03",
    "titulo": "Resolución por factorización",
    "explicacion": "Se factoriza el trinomio y se iguala cada factor a cero, usando que si $p\\cdot q=0$, entonces $p=0$ o $q=0$.",
-   "definicion": "",
+   "definicion": "p\\cdot q=0\\ \\Rightarrow\\ p=0\\ \\ \\text{o}\\ \\ q=0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -194,7 +205,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-04",
@@ -209,6 +223,11 @@
     {
      "enunciado": "$x^2+6x+5=0$",
      "resolucion": "$(x+3)^2-9+5=0\\Rightarrow(x+3)^2=4\\Rightarrow x+3=\\pm2$: $\\ro{x=-1}$ o $\\ro{x=-5}$."
+    },
+    {
+     "enunciado": "$x^2-4x-12=0$",
+     "resolucion": "$(x-2)^2-4-12=0\\Rightarrow(x-2)^2=16\\Rightarrow x-2=\\pm4$: $\\ro{x=6}$ o $\\ro{x=-2}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -239,7 +258,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-05",
@@ -315,6 +337,11 @@
     {
      "enunciado": "$x^2-6x+13=0$",
      "resolucion": "$\\Delta=36-52=-16<0$: \\ro{no tiene soluciones reales}."
+    },
+    {
+     "enunciado": "$4x^2-12x+9=0$",
+     "resolucion": "$\\Delta=144-144=0$: \\ro{una solución real (doble)}, $x=\\dfrac{12}{8}=\\dfrac{3}{2}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -357,7 +384,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-07",
@@ -372,6 +402,11 @@
     {
      "enunciado": "$2x^2+5x-3=0$",
      "resolucion": "$x_1+x_2=\\ro{-\\dfrac{5}{2}}$; $x_1\\cdot x_2=\\ro{-\\dfrac{3}{2}}$."
+    },
+    {
+     "enunciado": "$x^2-7x+10=0$",
+     "resolucion": "$x_1+x_2=\\ro{7}$; $x_1\\cdot x_2=\\ro{10}$ (las soluciones son $2$ y $5$).",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -406,7 +441,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-08",
@@ -475,7 +513,10 @@
    "explicacion": "Si un coeficiente depende de un parámetro, se usa la condición pedida: reemplazar una solución conocida, imponer una condición al discriminante o a la suma o producto de las soluciones.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Condiciones frecuentes:",
+    "contenido": "\\text{solución conocida: se reemplaza}\\qquad\\text{raíces iguales: }\\Delta=0\\\\\\text{suma o producto dado: }x_1+x_2=-\\dfrac{b}{a},\\ \\ x_1x_2=\\dfrac{c}{a}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -520,7 +561,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "2M-ALG-ECUAD-10",
@@ -530,19 +574,27 @@
    "explicacion": "Para resolver un problema: define la incógnita, plantea la ecuación, resuélvela y verifica qué soluciones tienen sentido en el contexto (por ejemplo, una longitud no puede ser negativa).",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "Un rectángulo tiene un largo $3$ cm mayor que su ancho y un área de $40$ cm$^2$. ¿Cuáles son sus dimensiones?",
-     "resolucion": "",
+     "resolucion": "Ancho $x$, largo $x+3$: $x(x+3)=40\\Rightarrow x^2+3x-40=0\\Rightarrow(x+8)(x-5)=0$. Se descarta $-8$: mide $\\ro{5}$ cm por $\\ro{8}$ cm.",
      "pasos": [
       "Sea $x$ el ancho; el largo es $x+3$.",
       "$x(x+3)=40\\Rightarrow x^2+3x-40=0$.",
       "$(x+8)(x-5)=0$: $x=5$ o $x=-8$.",
       "Se descarta $-8$: mide $5$ cm por $8$ cm."
      ]
+    },
+    {
+     "enunciado": "El producto de dos números naturales consecutivos es $132$. ¿Cuáles son?",
+     "resolucion": "$n(n+1)=132\\Rightarrow n^2+n-132=0\\Rightarrow(n+12)(n-11)=0$. Como son naturales, $n=11$: los números son $\\ro{11}$ y $\\ro{12}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -569,7 +621,12 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

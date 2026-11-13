@@ -33,6 +33,11 @@
     {
      "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$, ¿es $(3,2)$ solución?",
      "resolucion": "$3+2=5$ y $3-2=1$: \\ro{sí}."
+    },
+    {
+     "enunciado": "$\\begin{cases}2x-y=4\\\\x+y=6\\end{cases}$, ¿es $(3,2)$ solución?",
+     "resolucion": "$2\\cdot3-2=4$ cumple, pero $3+2=5\\ne6$: \\ro{no}; debe cumplir las dos.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -67,7 +72,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-SIST-02",
@@ -138,7 +146,7 @@
    "subtema": "1M-ALG-SIST-03",
    "titulo": "Sistemas con parámetro",
    "explicacion": "Si un coeficiente depende de un parámetro $k$, se usan las razones entre coeficientes para decidir qué valores de $k$ dan una, ninguna o infinitas soluciones: primero se iguala $\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}$ y luego se compara con $\\dfrac{c_1}{c_2}$.",
-   "definicion": "",
+   "definicion": "\\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2}:\\ \\text{única}\\qquad\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}\\ne\\dfrac{c_1}{c_2}:\\ \\text{ninguna}\\qquad\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}=\\dfrac{c_1}{c_2}:\\ \\text{infinitas}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -147,6 +155,11 @@
     {
      "enunciado": "$\\begin{cases}x+ky=4\\\\3x+6y=12\\end{cases}$",
      "resolucion": "$\\dfrac{1}{3}=\\dfrac{k}{6}\\Rightarrow k=2$, y $\\dfrac{4}{12}=\\dfrac{1}{3}$: infinitas si $\\ro{k=2}$, única si $\\ro{k\\ne2}$."
+    },
+    {
+     "enunciado": "$\\begin{cases}kx+2y=3\\\\6x+4y=5\\end{cases}$",
+     "resolucion": "$\\dfrac{k}{6}=\\dfrac{2}{4}\\Rightarrow k=3$, y $\\dfrac{3}{5}\\ne\\dfrac{2}{4}$: ninguna solución si $\\ro{k=3}$; única si $\\ro{k\\ne3}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -173,7 +186,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-SIST-04",
@@ -181,13 +198,21 @@
    "explicacion": "Se despeja una incógnita en una de las ecuaciones y se reemplaza en la otra, obteniendo una ecuación con una sola incógnita.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Sustitución:",
+    "contenido": "\\text{despejar una incógnita}\\ \\to\\ \\text{reemplazarla en la otra ecuación}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "$\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$",
      "resolucion": "$x=y+1$; $(y+1)+y=5\\Rightarrow y=2$; $x=3$: $\\ro{(3,2)}$."
+    },
+    {
+     "enunciado": "$\\begin{cases}y=2x-1\\\\3x+y=9\\end{cases}$",
+     "resolucion": "$3x+(2x-1)=9\\Rightarrow5x=10\\Rightarrow x=2$; $y=2\\cdot2-1=3$: $\\ro{(2,3)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -230,13 +255,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-SIST-05",
    "titulo": "Método de igualación",
    "explicacion": "Se despeja la misma incógnita en ambas ecuaciones y se igualan las expresiones obtenidas.",
-   "definicion": "",
+   "definicion": "y=f(x)\\ \\ \\text{e}\\ \\ y=g(x)\\ \\Rightarrow\\ f(x)=g(x)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -245,6 +274,11 @@
     {
      "enunciado": "$\\begin{cases}x-2y=1\\\\x-y=4\\end{cases}$",
      "resolucion": "$x=2y+1$ y $x=y+4$; $2y+1=y+4\\Rightarrow y=3$; $x=7$: $\\ro{(7,3)}$."
+    },
+    {
+     "enunciado": "$\\begin{cases}y=3x-2\\\\y=-x+6\\end{cases}$",
+     "resolucion": "$3x-2=-x+6\\Rightarrow4x=8\\Rightarrow x=2$; $y=4$: $\\ro{(2,4)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -287,7 +321,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-SIST-06",
@@ -295,13 +333,21 @@
    "explicacion": "Se amplifican las ecuaciones para que una incógnita tenga coeficientes opuestos (usando el m.c.m.) y luego se suman para eliminarla.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Reducción:",
+    "contenido": "\\text{amplificar para que una incógnita tenga coeficientes opuestos y sumar}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "$\\begin{cases}2x+3y=5\\\\3x-5y=-21\\end{cases}$",
      "resolucion": "Por $5$ y por $3$: $10x+15y=25$ y $9x-15y=-63$. Sumando, $19x=-38\\Rightarrow x=-2$; $y=3$: $\\ro{(-2,3)}$."
+    },
+    {
+     "enunciado": "$\\begin{cases}x+y=10\\\\x-y=4\\end{cases}$",
+     "resolucion": "Sumando: $2x=14\\Rightarrow x=7$; $7+y=10\\Rightarrow y=3$: $\\ro{(7,3)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -344,7 +390,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-SIST-07",
@@ -354,19 +404,27 @@
    "explicacion": "Para resolver un problema con un sistema: 1) define las incógnitas; 2) plantea dos ecuaciones con la información; 3) resuelve con un método adecuado; 4) responde e interpreta en el contexto.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "En una cafetería, $2$ cafés y $3$ pasteles cuestan $\\$6{.}600$, y $3$ cafés y $2$ pasteles cuestan $\\$6{.}900$. ¿Cuánto cuesta cada uno?",
-     "resolucion": "",
+     "resolucion": "$c$: precio del café; $p$: del pastel. $2c+3p=6{.}600$ y $3c+2p=6{.}900$. Sumando, $c+p=2{.}700$; restando, $c-p=300$. Café $\\ro{\\$1{.}500}$ y pastel $\\ro{\\$1{.}200}$.",
      "pasos": [
       "Sea $x$ el precio de un café e $y$ el de un pastel.",
       "$\\begin{cases}2x+3y=6600\\\\3x+2y=6900\\end{cases}$",
       "Por $3$ y por $2$: $6x+9y=19800$ y $6x+4y=13800$; restando, $5y=6000\\Rightarrow y=1200$; luego $x=1500$.",
       "El café cuesta $\\$1{.}500$ y el pastel $\\$1{.}200$."
      ]
+    },
+    {
+     "enunciado": "En un corral hay gallinas y conejos: $20$ cabezas y $56$ patas. ¿Cuántos hay de cada uno?",
+     "resolucion": "$g+c=20$ y $2g+4c=56$. Restando el doble de la primera: $2c=16\\Rightarrow c=8$; $g=12$: $\\ro{12}$ gallinas y $\\ro{8}$ conejos.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -393,7 +451,12 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

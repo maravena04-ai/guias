@@ -98,6 +98,11 @@
     {
      "enunciado": "$f(x)=\\log_{1/3}x$",
      "resolucion": "Base entre $0$ y $1$: \\ro{decreciente}; pasa por $(1,0)$."
+    },
+    {
+     "enunciado": "$f(x)=\\log_2x$",
+     "resolucion": "Pasa por $\\left(\\dfrac12,-1\\right)$, $(1,0)$, $(2,1)$ y $(8,3)$; base mayor que $1$: \\ro{creciente}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -132,7 +137,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "3M-ALG-LOG-03",
@@ -212,6 +220,11 @@
     {
      "enunciado": "$\\log_2 7$",
      "resolucion": "$\\ro{\\dfrac{\\log 7}{\\log 2}}\\approx2{,}81$."
+    },
+    {
+     "enunciado": "$\\log_5125$",
+     "resolucion": "$\\dfrac{\\log125}{\\log5}=\\dfrac{3\\log5}{\\log5}=\\ro{3}$; en efecto, $5^3=125$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -246,7 +259,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "3M-ALG-LOG-05",
@@ -261,6 +277,11 @@
     {
      "enunciado": "$g(x)=-2\\log_3(x+1)+4$",
      "resolucion": "Izquierda $1$, reflexión y estiramiento por $2$, arriba $4$; asíntota $x=-1$; \\ro{decreciente}."
+    },
+    {
+     "enunciado": "$f(x)=\\log_2(x-3)+1$",
+     "resolucion": "Derecha $3$, arriba $1$; asíntota $x=3$; dominio $\\left]3,+\\infty\\right[$; \\ro{creciente}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -295,13 +316,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "3M-ALG-LOG-06",
    "titulo": "Dominio, asíntota e intersecciones",
    "explicacion": "El argumento debe ser positivo: en $A\\log_b(x-h)+k$ el dominio es $x>h$ y la asíntota es $x=h$. El corte con el eje $x$ se obtiene igualando a cero; el corte con el eje $y$ existe solo si $0$ está en el dominio.",
-   "definicion": "",
+   "definicion": "f(x)=A\\log_b(x-h)+k:\\ \\ \\mathrm{Dom}=\\left]h,+\\infty\\right[,\\ \\ \\text{asíntota }x=h",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -310,6 +334,11 @@
     {
      "enunciado": "$f(x)=\\log_2(x-1)-3$",
      "resolucion": "$\\log_2(x-1)=3\\Rightarrow x-1=8$: corta en $\\ro{(9,0)}$; no corta al eje $y$."
+    },
+    {
+     "enunciado": "$f(x)=\\log_3(x+9)-2$",
+     "resolucion": "Dominio $x>-9$, asíntota $x=-9$. $\\log_3(x+9)=2\\Rightarrow x+9=9\\Rightarrow x=0$, y $f(0)=2-2=0$: corta a ambos ejes en el \\ro{origen $(0,0)$}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -344,7 +373,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "3M-ALG-LOG-07",
@@ -359,6 +392,11 @@
     {
      "enunciado": "$\\log_2x+\\log_2(x-2)=3$",
      "resolucion": "$x(x-2)=8\\Rightarrow x=4$ o $x=-2$; se descarta $-2$: $\\ro{x=4}$."
+    },
+    {
+     "enunciado": "$\\log_3(2x+1)=2$",
+     "resolucion": "$2x+1=3^2=9\\Rightarrow\\ro{x=4}$. El argumento queda $9>0$ \\checkmark.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -401,7 +439,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "3M-ALG-LOG-08",
@@ -416,6 +457,11 @@
     {
      "enunciado": "$[H^+]=10^{-4}$",
      "resolucion": "$\\mathrm{pH}=-\\log10^{-4}=\\ro{4}$."
+    },
+    {
+     "enunciado": "Un sonido tiene intensidad $I=10^6I_0$. ¿Cuál es su nivel en decibeles?",
+     "resolucion": "$L=10\\log10^6=10\\cdot6=\\ro{60}$ dB.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -446,7 +492,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   }
  ]
 }

@@ -34,6 +34,11 @@
     {
      "enunciado": "$4x^3+8x^2$",
      "resolucion": "El factor común es $4x^2$: $\\ro{4x^2(x+2)}$."
+    },
+    {
+     "enunciado": "$6a^2b-9ab^2+3ab$",
+     "resolucion": "El factor común es $3ab$: $\\ro{3ab(2a-3b+1)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -76,13 +81,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-02",
    "titulo": "Factor común polinomio",
    "explicacion": "Si todos los términos tienen un polinomio común, se extrae igual que un monomio.",
-   "definicion": "",
+   "definicion": "a(x+y)+b(x+y)=(x+y)(a+b)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -91,6 +99,11 @@
     {
      "enunciado": "$3x(x-2)+2y(x-2)$",
      "resolucion": "$\\ro{(x-2)(3x+2y)}$."
+    },
+    {
+     "enunciado": "$a(m+1)-(m+1)$",
+     "resolucion": "$a(m+1)-1\\cdot(m+1)=\\ro{(m+1)(a-1)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -125,13 +138,17 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-03",
    "titulo": "Agrupación de términos",
    "explicacion": "Se agrupan los términos de a dos de modo que cada grupo tenga un factor común; al extraerlo aparece un binomio común, que se extrae al final.",
-   "definicion": "",
+   "definicion": "ax+ay+bx+by=a(x+y)+b(x+y)=(x+y)(a+b)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -178,7 +195,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-04",
@@ -317,6 +337,11 @@
     {
      "enunciado": "$x^2+7x+12$",
      "resolucion": "$3\\cdot4=12$ y $3+4=7$: $\\ro{(x+3)(x+4)}$."
+    },
+    {
+     "enunciado": "$x^2-2x-15$",
+     "resolucion": "$(-5)\\cdot3=-15$ y $-5+3=-2$: $\\ro{(x-5)(x+3)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -359,7 +384,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-07",
@@ -374,6 +402,11 @@
     {
      "enunciado": "$8y^3+1$",
      "resolucion": "$\\ro{(2y+1)(4y^2-2y+1)}$."
+    },
+    {
+     "enunciado": "$27x^3-8$",
+     "resolucion": "$a=3x$, $b=2$: $\\ro{(3x-2)(9x^2+6x+4)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -408,13 +441,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-08",
    "titulo": "Trinomio de la forma ax²+bx+c",
    "explicacion": "Se buscan dos números cuyo producto sea $a\\cdot c$ y su suma $b$; con ellos se separa el término central y se factoriza por agrupación.",
-   "definicion": "",
+   "definicion": "ax^2+bx+c=ax^2+px+qx+c,\\quad p\\cdot q=a\\cdot c,\\ p+q=b",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -423,6 +459,11 @@
     {
      "enunciado": "$2x^2+7x+3$",
      "resolucion": "$a\\cdot c=6$: $6$ y $1$. $2x^2+6x+x+3=2x(x+3)+(x+3)=\\ro{(x+3)(2x+1)}$."
+    },
+    {
+     "enunciado": "$3x^2-5x-2$",
+     "resolucion": "$a\\cdot c=-6$: $-6$ y $1$. $3x^2-6x+x-2=3x(x-2)+(x-2)=\\ro{(x-2)(3x+1)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -457,7 +498,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-FACT-09",
@@ -465,13 +510,21 @@
    "explicacion": "Para factorizar completamente: 1) extrae el factor común; 2) identifica el caso (diferencia de cuadrados, trinomio, cubos, agrupación); 3) revisa si algún factor se puede seguir factorizando.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Orden para factorizar:",
+    "contenido": "\\text{1) factor común}\\\\\\text{2) caso que corresponda}\\\\\\text{3) revisar si algún factor se puede seguir factorizando}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "$2x^3-2x$",
      "resolucion": "$2x(x^2-1)=\\ro{2x(x+1)(x-1)}$."
+    },
+    {
+     "enunciado": "$3x^3-12x^2+12x$",
+     "resolucion": "$3x(x^2-4x+4)=\\ro{3x(x-2)^2}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -506,7 +559,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

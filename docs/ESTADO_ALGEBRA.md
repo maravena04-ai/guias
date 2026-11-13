@@ -99,8 +99,9 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
 
 ## Pendiente
 
-- **Teoría (aviso 7)**: hay 138 bloques con un solo ejemplo o sin definición explícita. Vienen así desde las fichas.
-  Se completan cuando apruebes el contenido o si me pides que los redacte.
+- **Teoría**: completé 99 bloques (`herramientas/fabricas/algebra_teoria_complemento.py`): 34 definiciones,
+  19 recuadros, 5 explicaciones, 11 resoluciones de problemas y 85 ejemplos nuevos. Ya no queda ningún aviso 7 en
+  Álgebra. Falta tu aprobación en el menú «Teoría de Álgebra» (`herramientas/menu_teoria_algebra.py`).
 - Los ítems de alternativas (con su mezcla de dificultad, punto 7) y la habilidad de cada ejercicio (punto 6) no
   pasaron por el menú.
 - Las guías TP de Álgebra todavía usan el banco anterior a la ampliación.
@@ -110,6 +111,7 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
 ```
 python3 herramientas/fabricas/algebra_7b.py      # (y 8b, 1m, 2m, 2m_cuad, 3m, 4m): reescriben teoría, banco original e ítems
 python3 herramientas/fabricas/algebra_ampliacion.py   # agrega la ampliación al final de cada banco (idempotente)
+python3 herramientas/fabricas/algebra_teoria_complemento.py  # completa la teoría (idempotente)
 python3 herramientas/aplicar_aprobacion_algebra.py  # vuelve a marcar verificado / oa_verificado según tus decisiones
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 1M-ALG-SIST --pdf

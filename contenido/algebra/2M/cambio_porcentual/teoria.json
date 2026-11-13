@@ -346,19 +346,27 @@
    "explicacion": "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Cambio porcentual constante:",
+    "contenido": "C_n=C_0\\cdot\\left(1\\pm\\dfrac{r}{100}\\right)^n"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "Una ciudad de $50{.}000$ habitantes crece un $4\\%$ anual. ¿Cuántos habitantes tendrá en $3$ años?",
-     "resolucion": "",
+     "resolucion": "Factor $1{,}04$: $50{.}000\\cdot1{,}04^3=50{.}000\\cdot1{,}124864\\approx\\ro{56{.}243}$ habitantes.",
      "pasos": [
       "Se pide la población después de $3$ años.",
       "Datos: $C=50{.}000$, crece un $4\\%$ anual (factor $1{,}04$), $t=3$.",
       "$f(3)=50{.}000\\cdot1{,}04^3=56{.}243{,}2$.",
       "La población aumentó, como se esperaba. Tendrá unos \\ro{$56{.}243$ habitantes}."
      ]
+    },
+    {
+     "enunciado": "Un auto de $\\$12{.}000{.}000$ pierde un $15\\%$ de su valor cada año. ¿Cuánto valdrá en $2$ años?",
+     "resolucion": "Factor $0{,}85$: $12{.}000{.}000\\cdot0{,}85^2=12{.}000{.}000\\cdot0{,}7225=\\ro{\\$8{.}670{.}000}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -393,7 +401,12 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

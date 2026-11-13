@@ -13,6 +13,10 @@ NIV = {"7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° m
 ACT = {"practica": "Práctica", "representacion": "Representación", "calculo_mental": "Cálculo mental",
        "numero_que_falta": "Número que falta", "detecta_el_error": "Detecta el error",
        "problema_rutinario": "Problema rutinario", "problema_no_rutinario": "Problema no rutinario", "desafio": "Desafío"}
+LEAD = 'Una tarjeta por contenido (OA y subtemas) y una por cada sección del banco. En cada sección revisa la instrucción y los ejercicios con su solución y corrige la instrucción si hace falta. Marca solo lo que quieres cambiar o rehacer; el resto lo apruebas de una vez con el botón «Aprobar las pendientes que se ven», que respeta los filtros. Si algo está mal, pide que se rehaga y escribe qué cambiar. Las secciones marcadas «Nueva» son las de la ampliación: todos sus ejercicios salen del mismo modelo.'
+# Comandos de texto (fuera de $...$) que MathJax no procesa: se pasan a HTML.
+TEXTO = {"\\ro": ('<span class="r">', "</span>"), "\\textbf": ("<b>", "</b>"), "\\textit": ("<i>", "</i>"),
+         "\\emph": ("<i>", "</i>"), "\\underline": ("<u>", "</u>")}
 
 
 def web(t):
@@ -30,12 +34,19 @@ def web(t):
             out.append("$")
             i += 1
             continue
-        if not mat and t.startswith("\\ro{", i):
-            j, dep = i + 4, 1
+        if not mat and t.startswith("\\checkmark", i):
+            out.append("✓")
+            i += len("\\checkmark")
+            continue
+        cmd = next((c for c in TEXTO if t.startswith(c + "{", i)), None) if not mat else None
+        if cmd:
+            k = i + len(cmd) + 1
+            j, dep = k, 1
             while j < len(t) and dep:
                 dep += {"{": 1, "}": -1}.get(t[j], 0)
                 j += 1
-            out.append('<span class="r">' + web(t[i + 4:j - 1]) + "</span>")
+            a, b = TEXTO[cmd]
+            out.append(a + web(t[k:j - 1]) + b)
             i = j
             continue
         out.append(html.escape(ch, quote=False))
@@ -73,7 +84,9 @@ def main():
     datos = json.dumps(G, ensure_ascii=False).replace("</", "<\\/")
     os.makedirs("salida", exist_ok=True)
     ruta = "salida/menu_aprobacion_algebra.html"
-    open(ruta, "w", encoding="utf-8").write(plantilla.replace("__DATOS__", datos))
+    pagina = (plantilla.replace("__NOMBRE__", "Aprobación de Álgebra").replace("__TITULO__", "Aprobación de Álgebra · 7° básico a 4° medio")
+              .replace("__LEAD__", LEAD).replace("__DATOS__", datos))
+    open(ruta, "w", encoding="utf-8").write(pagina)
     print(ruta, len(G), "tarjetas", sum(len(g["ids"]) for g in G), "ejercicios")
 
 

@@ -34,6 +34,11 @@
     {
      "enunciado": "$3<7$. Multiplica por $-2$.",
      "resolucion": "$-6>-14$: el signo \\ro{se invierte}."
+    },
+    {
+     "enunciado": "Si $x<5$, ¿qué se cumple para $-3x$?",
+     "resolucion": "Se multiplica por $-3$ (negativo) y se invierte el signo: $\\ro{-3x>-15}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -76,7 +81,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "8B-ALG-INEC-02",
@@ -143,7 +151,7 @@
    "subtema": "8B-ALG-INEC-03",
    "titulo": "Inecuaciones con coeficientes enteros",
    "explicacion": "Una \\textbf{inecuación} se resuelve como una ecuación: se eliminan paréntesis, se reducen términos y se aísla la variable. La única diferencia es que \\textbf{al multiplicar o dividir por un negativo se invierte el signo}. La solución es un intervalo.",
-   "definicion": "",
+   "definicion": "ax<b,\\ a<0\\ \\Rightarrow\\ x>\\dfrac{b}{a}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -198,7 +206,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-ALG-INEC-04",
@@ -206,7 +217,10 @@
    "explicacion": "Se multiplica toda la inecuación por el m.c.m. de los denominadores (un número positivo, así que el signo no cambia) y se resuelve como antes.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Coeficientes fraccionarios:",
+    "contenido": "\\text{se multiplica por el m.c.m. (positivo): el signo se mantiene}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -259,29 +273,40 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "8B-ALG-INEC-05",
    "titulo": "Resolución de problemas",
    "tipo": "problemas",
    "explicacion_estandar": true,
-   "explicacion": "",
+   "explicacion": "Para resolver un problema, identifica qué se pregunta y qué representa cada letra, traduce el enunciado al lenguaje algebraico, resuelve y responde con una oración en el contexto del problema.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
     {
      "enunciado": "Cada cuaderno cuesta $\\$2{.}500$ y Pedro tiene a lo más $\\$20{.}000$. ¿Cuántos cuadernos puede comprar?",
-     "resolucion": "",
+     "resolucion": "$2{.}500x\\le20{.}000\\Rightarrow x\\le8$: puede comprar \\ro{a lo más $8$} cuadernos.",
      "pasos": [
       "Se pide el número máximo de cuadernos $c$.",
       "Precio $\\$2{.}500$; «a lo más $\\$20{.}000$» significa $\\le20{.}000$.",
       "$2{.}500c\\le20{.}000\\Rightarrow c\\le8$.",
       "$8\\cdot2{.}500=20{.}000$ \\checkmark. Puede comprar \\ro{$8$ cuadernos} como máximo."
      ]
+    },
+    {
+     "enunciado": "Un taxi cobra $\\$800$ fijos más $\\$500$ por km. Con $\\$5{.}800$, ¿cuántos kilómetros se pueden recorrer como máximo?",
+     "resolucion": "$800+500x\\le5{.}800\\Rightarrow500x\\le5{.}000\\Rightarrow x\\le10$: \\ro{a lo más $10$ km}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -316,7 +341,13 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "explicacion",
+    "resolucion",
+    "ejemplos"
+   ]
   }
  ]
 }

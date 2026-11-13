@@ -25,7 +25,7 @@
    "subtema": "1M-ALG-RECTA-01",
    "titulo": "Plano cartesiano y puntos",
    "explicacion": "El \\textbf{plano cartesiano} está formado por dos rectas numéricas perpendiculares, el eje $X$ (horizontal) y el eje $Y$ (vertical), que se cortan en el origen $O(0,0)$ y dividen el plano en cuatro cuadrantes. Un punto se representa por un par ordenado $(x,y)$: la primera componente indica la posición horizontal y la segunda, la vertical.",
-   "definicion": "",
+   "definicion": "P(x,y):\\ x\\ \\text{abscisa},\\ y\\ \\text{ordenada}\\qquad\\text{origen }O(0,0)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -34,6 +34,11 @@
     {
      "enunciado": "$A(3,2)$",
      "resolucion": "Se ubica $3$ unidades a la derecha y $2$ hacia arriba del origen: cuadrante \\ro{I}."
+    },
+    {
+     "enunciado": "$B(-4,-1)$ y $C(0,-3)$",
+     "resolucion": "$B$: $4$ a la izquierda y $1$ hacia abajo: cuadrante \\ro{III}. $C$ tiene abscisa $0$: está \\ro{sobre el eje $Y$}.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -68,7 +73,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-02",
@@ -83,6 +92,11 @@
     {
      "enunciado": "$A(1,1)$ y $B(5,4)$",
      "resolucion": "$d=\\sqrt{4^2+3^2}=\\sqrt{25}=\\ro{5}$."
+    },
+    {
+     "enunciado": "$A(-2,3)$ y $B(4,-5)$",
+     "resolucion": "$d=\\sqrt{6^2+(-8)^2}=\\sqrt{100}=\\ro{10}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -125,7 +139,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-03",
@@ -142,6 +159,11 @@
     {
      "enunciado": "$(0,0)$ y $(4,3)$",
      "resolucion": "$m=\\dfrac{3-0}{4-0}=\\ro{\\dfrac{3}{4}}$."
+    },
+    {
+     "enunciado": "$(1,5)$ y $(3,1)$",
+     "resolucion": "$m=\\dfrac{1-5}{3-1}=\\ro{-2}$: la recta es decreciente.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -184,7 +206,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-04",
@@ -199,6 +224,11 @@
     {
      "enunciado": "$y=2x+3$",
      "resolucion": "$m=\\ro{2}$ (sube $2$ por cada unidad en $x$) y corta al eje $Y$ en $\\ro{(0,3)}$."
+    },
+    {
+     "enunciado": "$y=-\\dfrac{1}{2}x-4$",
+     "resolucion": "$m=\\ro{-\\dfrac{1}{2}}$ (baja $1$ cada $2$ unidades en $x$) y corta al eje $Y$ en $\\ro{(0,-4)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -233,7 +263,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-05",
@@ -248,6 +281,11 @@
     {
      "enunciado": "Pasa por $P(1,4)$ con $m=-3$",
      "resolucion": "$y-4=-3(x-1)\\Rightarrow y=-3x+3+4$: $\\ro{y=-3x+7}$."
+    },
+    {
+     "enunciado": "Pasa por $P(-2,1)$ con $m=\\dfrac{1}{2}$",
+     "resolucion": "$y-1=\\dfrac{1}{2}(x+2)\\Rightarrow y=\\dfrac{1}{2}x+1+1$: $\\ro{y=\\dfrac{1}{2}x+2}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -282,13 +320,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-06",
    "titulo": "Recta que pasa por dos puntos",
    "explicacion": "Con dos puntos, primero se calcula la pendiente y luego se usa la forma punto-pendiente con cualquiera de ellos.",
-   "definicion": "",
+   "definicion": "y-y_1=\\dfrac{y_2-y_1}{x_2-x_1}\\,(x-x_1)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -297,6 +338,11 @@
     {
      "enunciado": "$A(1,2)$ y $B(3,6)$",
      "resolucion": "$m=\\dfrac{6-2}{3-1}=2$; $y-2=2(x-1)$: $\\ro{y=2x}$."
+    },
+    {
+     "enunciado": "$A(-1,5)$ y $B(2,-1)$",
+     "resolucion": "$m=\\dfrac{-1-5}{2+1}=-2$; $y-5=-2(x+1)$: $\\ro{y=-2x+3}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -331,7 +377,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-07",
@@ -346,6 +396,11 @@
     {
      "enunciado": "$3x-2y+6=0$",
      "resolucion": "$-2y=-3x-6\\Rightarrow\\ro{y=\\dfrac{3}{2}x+3}$."
+    },
+    {
+     "enunciado": "$4x+2y-8=0$",
+     "resolucion": "$2y=-4x+8\\Rightarrow\\ro{y=-2x+4}$: $m=-2$ y $b=4$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -388,13 +443,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "ejemplos"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-08",
    "titulo": "Rectas horizontales y verticales",
    "explicacion": "Una recta \\textbf{horizontal} tiene pendiente $0$ y su ecuación es $y=c$. Una recta \\textbf{vertical} no tiene pendiente definida y su ecuación es $x=a$.",
-   "definicion": "",
+   "definicion": "\\text{horizontal: }y=c\\ \\ (m=0)\\qquad\\text{vertical: }x=a\\ \\ (m\\ \\text{no definida})",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -441,13 +499,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "1M-ALG-RECTA-09",
    "titulo": "Representación gráfica",
    "explicacion": "Para graficar una recta basta con dos puntos. Lo más simple es usar la ordenada al origen $(0,b)$ y avanzar según la pendiente: si $m=\\dfrac{p}{q}$, se avanzan $q$ unidades en $x$ y $p$ en $y$.",
-   "definicion": "",
+   "definicion": "m=\\dfrac{p}{q}:\\ \\text{desde }(0,b)\\text{ avanza }q\\text{ en }x\\text{ y }p\\text{ en }y",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -456,6 +517,11 @@
     {
      "enunciado": "$y=2x+1$",
      "resolucion": "Pasa por $(0,1)$; avanzando $1$ en $x$ sube $2$: $\\ro{(1,3)}$."
+    },
+    {
+     "enunciado": "$y=-\\dfrac{2}{3}x+2$",
+     "resolucion": "Pasa por $(0,2)$; avanzando $3$ en $x$ baja $2$: $\\ro{(3,0)}$.",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -486,7 +552,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion",
+    "ejemplos"
+   ]
   }
  ]
 }
