@@ -103,9 +103,10 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
   19 recuadros, 5 explicaciones, 11 resoluciones de problemas y 85 ejemplos nuevos. Ya no queda ningún aviso 7 en
   Álgebra. Aprobado por ti el 13-11-2026 sin cambios (decisiones en `curriculo/aprobaciones/algebra_teoria.json`).
 - **Ítems**: agregué 37 ítems de selección múltiple (`herramientas/fabricas/algebra_items_complemento.py`) y ya no
-  queda ningún aviso 9 de ítems en Álgebra. Los 955 ítems esperan tu aprobación en el menú «Ítems de Álgebra»
-  (`herramientas/menu_items_algebra.py`). La habilidad de cada ejercicio (punto 6) sigue sin revisar.
-- Las guías TP de Álgebra todavía usan el banco anterior a la ampliación.
+  queda ningún aviso 9 de ítems en Álgebra. Los 955 ítems quedaron aprobados por ti el 13-11-2026 sin cambios
+  (`curriculo/aprobaciones/algebra_items.json`). La habilidad de cada ejercicio (punto 6) sigue sin revisar.
+- Las 17 guías TP de Álgebra se regeneraron el 13-11-2026 con el banco ampliado, la teoría completa y los ítems
+  aprobados.
 
 ## Cómo se rehace
 
