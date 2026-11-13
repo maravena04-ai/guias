@@ -101,7 +101,7 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
 
 - **Teoría**: completé 99 bloques (`herramientas/fabricas/algebra_teoria_complemento.py`): 34 definiciones,
   19 recuadros, 5 explicaciones, 11 resoluciones de problemas y 85 ejemplos nuevos. Ya no queda ningún aviso 7 en
-  Álgebra. Falta tu aprobación en el menú «Teoría de Álgebra» (`herramientas/menu_teoria_algebra.py`).
+  Álgebra. Aprobado por ti el 13-11-2026 sin cambios (decisiones en `curriculo/aprobaciones/algebra_teoria.json`).
 - Los ítems de alternativas (con su mezcla de dificultad, punto 7) y la habilidad de cada ejercicio (punto 6) no
   pasaron por el menú.
 - Las guías TP de Álgebra todavía usan el banco anterior a la ampliación.
