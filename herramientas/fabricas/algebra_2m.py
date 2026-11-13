@@ -2,7 +2,7 @@
 
 Borrador para revisión docente: escribe teoria.json, ejercicios.json e items.json de cada contenido.
 Los resultados numéricos se calculan aquí (Fraction), así enunciado y solución no se separan.
-Todo queda con verificado: false hasta que el docente lo revise.
+Todo queda con revision.estado: pendiente hasta que el docente lo revise.
 Uso (desde la raíz):  python3 herramientas/fabricas/algebra_2m.py"""
 import json
 import os
@@ -70,6 +70,13 @@ def porc(r):
     return n(Q(r) * 100) + "\\%"
 
 
+def habilidad_sm(enun):
+    """Habilidad propuesta para un ítem de selección múltiple (decisión D03: solo en alternativas)."""
+    sys.path.insert(0, os.path.join(RAIZ, "herramientas", "migracion"))
+    from aplicar_decisiones_auditoria import habilidad_sm as h
+    return h({"enunciado": enun, "alternativas": []})
+
+
 # ------------------------------------------------------------------ estructura común
 class Contenido:
     def __init__(self, cod, carpeta, titulo, tema_corto, subtitulo, oa):
@@ -86,7 +93,7 @@ class Contenido:
         for d, e, s in lista:
             r = {"id": f"{self.cod}-E{len(self.ej) + 1:03d}", "subtema": sub, "actividad": actividad, "dificultad": d,
                  "instruccion": instruccion, "instruccion_original": instruccion, "enunciado": e, "solucion": s,
-                 "verificado": False, "seccion": k}
+                 "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "seccion": k}
             if ayuda:
                 r["ayuda"] = ayuda
             if origen:
@@ -104,12 +111,14 @@ class Contenido:
         letras = "ABCD"
         self.items.append({"id": f"{self.cod}-SM{self.nsm:02d}", "subtema": sub, "tipo": "seleccion_multiple",
                            "dificultad": d, "enunciado": enun, "alternativas": alts, "clave": letras[pos],
-                           "errores": {letras[i]: e for i, e in enumerate(errs) if e}})
+                           "errores": {letras[i]: e for i, e in enumerate(errs) if e},
+                           "habilidad": habilidad_sm(enun), "revision": {"estado": "pendiente", "fecha": "", "obs": ""}})
 
     def vf(self, sub, d, enun, valor, just):
         self.nvf += 1
         self.items.append({"id": f"{self.cod}-VF{self.nvf:02d}", "subtema": sub, "tipo": "verdadero_falso",
-                           "dificultad": d, "enunciado": enun, "valor": valor, "justificacion": just})
+                           "dificultad": d, "enunciado": enun, "valor": valor, "justificacion": just,
+                           "revision": {"estado": "pendiente", "fecha": "", "obs": ""}})
 
     def tp(self, sub, d, enun, pares, extra):
         """pares: [(a, b)]; extra: distractores de la columna B. La columna B se ordena alfabéticamente por texto."""
@@ -117,7 +126,8 @@ class Contenido:
         col_b = sorted([b for _, b in pares] + extra, key=lambda s: (len(s), s))
         self.items.append({"id": f"{self.cod}-TP{self.ntp:02d}", "subtema": sub, "tipo": "terminos_pareados",
                            "dificultad": d, "enunciado": enun, "columna_a": [a for a, _ in pares], "columna_b": col_b,
-                           "pares": {str(i + 1): "abcdefghij"[col_b.index(b)] for i, (_, b) in enumerate(pares)}})
+                           "pares": {str(i + 1): "abcdefghij"[col_b.index(b)] for i, (_, b) in enumerate(pares)},
+                           "revision": {"estado": "pendiente", "fecha": "", "obs": ""}})
 
     def bloque(self, sub, titulo, explicacion, definicion="", ejemplos=(), importante=(), observacion=(),
                recuadro=None, ilustracion="", n_ej=8, cols=2, problemas=None):

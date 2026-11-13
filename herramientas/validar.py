@@ -8,13 +8,16 @@ Estructura (si falla, es ERROR y el contenido no pasa a la app):
   5. Cada ítem de selección múltiple tiene 4 alternativas distintas, una clave y un error escrito para cada distractor.
   6. El texto solo usa comandos LaTeX permitidos, y cada figura citada existe en figuras/ (.tex y .svg).
 Cobertura (si falla, es AVISO para el docente):
-  7. Cada subtema tiene definición y al menos 2 ejemplos en teoria.json.
-  8. Cada subtema tiene al menos 4 ejercicios de cada dificultad en ejercicios.json.
+  7. Cada subtema tiene definición (o recuadro) y al menos 2 ejemplos en teoria.json. El subtema de resolución de
+     problemas (tipo "problemas") no necesita definición y le basta 1 ejemplo resuelto en 4 pasos. (Auditoría D05)
+  8. Cada subtema tiene al menos 8 ejercicios, con al menos 2 B, 2 M y 1 A. (Auditoría D04)
   9. Cada contenido se acerca a la mezcla del estándar (35 % B, 45 % M, 20 % A), con tolerancia de 10 puntos.
  10. Las claves de selección múltiple están repartidas en partes iguales entre A, B, C y D.
  11. (6.1) Cada ejercicio tiene instrucción aprobada por el docente (campo instruccion no vacío).
- 12. (6.1) Ninguna instrucción depende de la posición ("los primeros", "en los dos últimos", "1 a 6", ...).
-Además informa cuántos ejercicios están con verificado: no.
+ 12. (6.1) Ninguna instrucción en uso (campo instruccion) depende de la posición ("los primeros", "1 a 6", ...).
+     instruccion_original es historial y no se revisa. (Auditoría D06)
+Además valida revision.estado (lista cerrada) y la habilidad de los ítems de selección múltiple (Auditoría D02, D03),
+e informa cuántos registros hay en cada estado de revisión.
 
 Uso (desde la raíz):  python3 herramientas/validar.py [--detalle] [--json salida/validacion.json]
 Devuelve código 1 si hay errores (para usarlo antes de publicar o en integración continua)."""
@@ -27,7 +30,8 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOL_MEZCLA = 0.10
-MIN_EJ_DIF = 4
+MIN_EJ_SUB = 8
+MIN_EJ_DIF = {"B": 2, "M": 2, "A": 1}
 
 RE_ID = {
     "contenido": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}$"),
@@ -55,7 +59,7 @@ def cargar(p):
 
 
 def textos(reg, campos_excluidos=("id", "subtema", "tipo", "dificultad", "actividad", "clave", "valor", "pares",
-                                   "figura", "figuras", "verificado", "seccion", "contenido")):
+                                   "figura", "figuras", "revision", "habilidad", "seccion", "contenido")):
     """Todos los textos de un registro (recursivo), con su ruta."""
     out = []
 
@@ -165,16 +169,17 @@ def main():
             if not bl:
                 inf.aviso(7, s, "sin bloque de teoría")
                 continue
-            if not any(b.get("definicion") or b.get("recuadro") or b.get("recordemos") for b in bl):
+            prob = all(b.get("tipo") == "problemas" for b in bl)
+            if not prob and not any(b.get("definicion") or b.get("recuadro") or b.get("recordemos") for b in bl):
                 inf.aviso(7, s, "sin definición (recuadro Definición/Recordemos)")
             n_ej = sum(len(b["ejemplos"]) for b in bl)
-            if n_ej < 2:
-                inf.aviso(7, s, f"{n_ej} ejemplo(s) en teoria.json (mínimo 2)")
+            if n_ej < (1 if prob else 2):
+                inf.aviso(7, s, f"{n_ej} ejemplo(s) en teoria.json (mínimo {1 if prob else 2})")
 
         # ejercicios
         dif_cont = collections.Counter()
         por_sub_dif = collections.defaultdict(collections.Counter)
-        no_verif = 0
+        estados = collections.Counter()
         for e in ej["ejercicios"]:
             donde = f"{cod}/ejercicios.json:{e.get('id')}"
             codigos[e["id"]] += 1
@@ -187,23 +192,27 @@ def main():
                 inf.error(4, donde, f"actividad '{e.get('actividad')}' fuera de la lista")
             if not e.get("enunciado") or e.get("solucion") is None:
                 inf.error(5, donde, "falta enunciado o solución")
-            if e.get("verificado") is not True:
-                no_verif += 1
+            rev = (e.get("revision") or {}).get("estado")
+            if rev not in listas["revision"]:
+                inf.error(4, donde, f"revision.estado '{rev}' fuera de la lista")
+            estados[rev] += 1
             if not e.get("instruccion", "").strip():
                 inf.aviso(11, donde, "instrucción pendiente (instruccion vacía)")
-            for campo in ("instruccion", "instruccion_original"):
+            for campo in ("instruccion",):
                 if POSICION.search(e.get(campo, "")):
                     inf.aviso(12, donde, f"{campo} depende de la posición: «{e[campo]}»")
             dif_cont[e.get("dificultad")] += 1
             por_sub_dif[e.get("subtema")][e.get("dificultad")] += 1
             revisar_latex(inf, donde, e, permitidos, entornos)
         for s in subs:
-            faltan = {d: MIN_EJ_DIF - por_sub_dif[s][d] for d in "BMA" if por_sub_dif[s][d] < MIN_EJ_DIF}
-            if faltan:
-                inf.aviso(8, s, "faltan ejercicios: " + ", ".join(f"{n} {d}" for d, n in faltan.items())
-                          + f" (hay B {por_sub_dif[s]['B']}, M {por_sub_dif[s]['M']}, A {por_sub_dif[s]['A']})")
-        if no_verif:
-            inf.info.append(f"{cod}: {no_verif} ejercicios con verificado: no (pendientes de revisión docente)")
+            c = por_sub_dif[s]
+            faltan = {d: MIN_EJ_DIF[d] - c[d] for d in "BMA" if c[d] < MIN_EJ_DIF[d]}
+            tot = sum(c[d] for d in "BMA")
+            if faltan or tot < MIN_EJ_SUB:
+                inf.aviso(8, s, "cobertura insuficiente: " + ", ".join([f"faltan {n} {d}" for d, n in faltan.items()]
+                          + ([f"total {tot} (mínimo {MIN_EJ_SUB})"] if tot < MIN_EJ_SUB else []))
+                          + f" (hay B {c['B']}, M {c['M']}, A {c['A']})")
+        inf.info.append(f"{cod}: revisión de ejercicios: " + ", ".join(f"{k} {estados[k]}" for k in listas["revision"] if estados[k]))
 
         # ítems
         dif_items = collections.Counter()
@@ -241,6 +250,10 @@ def main():
                 letras = [chr(97 + k) for k in range(len(b))]
                 if len(p) != len(a) or any(v not in letras for v in p.values()) or len(set(p.values())) != len(p):
                     inf.error(5, donde, "pares inconsistentes con las columnas")
+            if (i.get("revision") or {}).get("estado") not in listas["revision"]:
+                inf.error(4, donde, "revision.estado fuera de la lista")
+            if i.get("tipo") == "seleccion_multiple" and i.get("habilidad") not in listas["habilidades"]:
+                inf.error(4, donde, f"habilidad '{i.get('habilidad')}' fuera de la lista")
             dif_items[i.get("dificultad")] += 1
             revisar_latex(inf, donde, i, permitidos, entornos)
 

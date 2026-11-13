@@ -63,7 +63,7 @@ def main():
                 continue
             e = rnd.choice(pool)
             meta = (f"{nom[e['subtema']]} · {ACT[e['actividad']]} · dificultad {e['dificultad']} · "
-                    f"{'verificado' if e['verificado'] else r'\textcolor{red}{no verificado}'}")
+                    f"{e['revision']['estado'] if e['revision']['estado'] != 'pendiente' else r'\textcolor{red}{pendiente}'}")
             doc.append(tarjeta(e["id"], meta, [("Instrucción aprobada", v(e["instruccion"])),
                                                ("Instrucción original", v(e.get("instruccion_original"))),
                                                ("Enunciado", v(e["enunciado"])), ("Solución", v(e["solucion"]))]))
