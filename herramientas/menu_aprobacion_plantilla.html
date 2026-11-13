@@ -59,6 +59,7 @@ article[data-estado="rehacer"] { border-left: 4px solid var(--redo) }
 .tag.nueva { background: var(--new-soft); color: var(--new); font-weight: 600 }
 .estado { font: 600 .74rem var(--f-body); text-transform: uppercase; letter-spacing: .06em; border-radius: 4px; padding: 2px 8px; white-space: nowrap }
 .estado.pendiente { background: var(--code); color: var(--muted) }
+.masivo { margin-left: auto }
 .estado.aprobada { background: var(--ok-soft); color: var(--ok) }
 .estado.editada { background: var(--edit-soft); color: var(--edit) }
 .estado.rehacer { background: var(--redo-soft); color: var(--redo) }
@@ -90,7 +91,7 @@ button:disabled { opacity: .45; cursor: not-allowed }
 <header class="top">
   <div class="wrap">
     <h1>Aprobación de Álgebra · 7° básico a 4° medio</h1>
-    <p class="lead">Una tarjeta por contenido (OA y subtemas) y una por cada sección del banco. En cada sección revisa la instrucción y los ejercicios con su solución, corrige la instrucción si hace falta y aprueba. Si algo está mal, pide que se rehaga y escribe qué cambiar. Las secciones marcadas «Nueva» son las de la ampliación: todos sus ejercicios salen del mismo modelo.</p>
+    <p class="lead">Una tarjeta por contenido (OA y subtemas) y una por cada sección del banco. En cada sección revisa la instrucción y los ejercicios con su solución y corrige la instrucción si hace falta. Marca solo lo que quieres cambiar o rehacer; el resto lo apruebas de una vez con el botón «Aprobar las pendientes que se ven», que respeta los filtros. Si algo está mal, pide que se rehaga y escribe qué cambiar. Las secciones marcadas «Nueva» son las de la ampliación: todos sus ejercicios salen del mismo modelo.</p>
     <div class="progress" aria-live="polite">
       <div class="bar" id="bar"></div>
       <span id="cuenta">Cargando…</span>
@@ -100,6 +101,7 @@ button:disabled { opacity: .45; cursor: not-allowed }
       <div class="chips" id="fOrigen" role="group" aria-label="Filtrar por origen"></div>
       <select id="fNivel" aria-label="Filtrar por nivel"></select>
       <select id="fTema" aria-label="Filtrar por contenido"></select>
+      <button type="button" class="b ok masivo" id="masivo" disabled>Aprobar las pendientes que se ven</button>
     </div>
   </div>
 </header>
@@ -244,8 +246,36 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
     });
     lista.querySelectorAll(".grupo-tema").forEach(h => h.hidden = !temas.has(h.dataset.tema));
     vacio.hidden = vis > 0;
+    botonMasivo();
   }
   function todo() { cards.forEach(pintar); resumen(); filtrar(); }
+
+  // Aprobación en bloque: todas las tarjetas pendientes que dejan ver los filtros, con su instrucción tal como está.
+  // Las que tienen texto escrito sin guardar se saltan para no perder lo escrito. Pide un segundo clic para confirmar.
+  var masivo = $("#masivo"), armado = false, enCurso = false;
+  function pendVisibles() { return cards.filter(a => !a.hidden && a.dataset.estado === "pendiente" && !a.dataset.sucio); }
+  function botonMasivo() {
+    if (!masivo || enCurso) return;
+    const n = pendVisibles().length;
+    masivo.disabled = !db || !listo || n === 0;
+    masivo.textContent = armado ? `Confirmar: aprobar ${n}` : `Aprobar las ${n} pendientes que se ven`;
+  }
+  masivo.onclick = async () => {
+    if (!armado) { armado = true; botonMasivo(); setTimeout(() => { if (armado && !enCurso) { armado = false; botonMasivo(); } }, 6000); return; }
+    armado = false; enCurso = true; masivo.disabled = true;
+    const lote = pendVisibles(); let hechas = 0, fallas = 0;
+    for (const a of lote) {
+      const g = G.find(x => x.id === a.dataset.id);
+      try {
+        await db.collection("decisiones").doc(g.id).set({ tarjeta: g.id, tipo: g.tipo, contenido: g.contenido, estado: "aprobada",
+          instruccion: g.borrador, comentario: "", borrador: g.borrador, ejercicios: g.ids, fecha: new Date().toISOString(), en_bloque: true });
+        hechas++;
+      } catch (e) { fallas++; }
+      masivo.textContent = `Aprobando… ${hechas + fallas} de ${lote.length}`;
+    }
+    enCurso = false; botonMasivo();
+    if (fallas) { banner.hidden = false; banner.textContent = `Se aprobaron ${hechas}; ${fallas} no se pudieron guardar. Vuelve a apretar el botón para reintentar.`; }
+  };
 
   async function guardar(g, a, accion) {
     const nota = $(".nota", a), it = $(".instr", a);
@@ -272,8 +302,8 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
     } catch (e) { $(".nota", a).textContent = "No se pudo cambiar (" + (e && e.code || "error") + ")."; }
   }
 
-  todo();
   const banner = $("#banner");
+  todo();
   const t = setTimeout(() => { if (!listo) { banner.hidden = false; banner.textContent = "No pude cargar las decisiones guardadas. Recarga la página para intentarlo de nuevo."; } }, 10000);
   (async () => {
     db = window.claude && claude.use ? await claude.use("db") : null;
