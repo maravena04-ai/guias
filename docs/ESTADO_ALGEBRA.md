@@ -102,8 +102,9 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
 - **Teoría**: completé 99 bloques (`herramientas/fabricas/algebra_teoria_complemento.py`): 34 definiciones,
   19 recuadros, 5 explicaciones, 11 resoluciones de problemas y 85 ejemplos nuevos. Ya no queda ningún aviso 7 en
   Álgebra. Aprobado por ti el 13-11-2026 sin cambios (decisiones en `curriculo/aprobaciones/algebra_teoria.json`).
-- Los ítems de alternativas (con su mezcla de dificultad, punto 7) y la habilidad de cada ejercicio (punto 6) no
-  pasaron por el menú.
+- **Ítems**: agregué 37 ítems de selección múltiple (`herramientas/fabricas/algebra_items_complemento.py`) y ya no
+  queda ningún aviso 9 de ítems en Álgebra. Los 955 ítems esperan tu aprobación en el menú «Ítems de Álgebra»
+  (`herramientas/menu_items_algebra.py`). La habilidad de cada ejercicio (punto 6) sigue sin revisar.
 - Las guías TP de Álgebra todavía usan el banco anterior a la ampliación.
 
 ## Cómo se rehace
@@ -112,6 +113,7 @@ los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones
 python3 herramientas/fabricas/algebra_7b.py      # (y 8b, 1m, 2m, 2m_cuad, 3m, 4m): reescriben teoría, banco original e ítems
 python3 herramientas/fabricas/algebra_ampliacion.py   # agrega la ampliación al final de cada banco (idempotente)
 python3 herramientas/fabricas/algebra_teoria_complemento.py  # completa la teoría (idempotente)
+python3 herramientas/fabricas/algebra_items_complemento.py   # equilibra la dificultad de los ítems (idempotente)
 python3 herramientas/aplicar_aprobacion_algebra.py  # vuelve a marcar verificado / oa_verificado según tus decisiones
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 1M-ALG-SIST --pdf

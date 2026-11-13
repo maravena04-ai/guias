@@ -77,6 +77,10 @@ article[data-estado="rehacer"] { border-left: 4px solid var(--redo) }
 .caja { border: 1px solid var(--line, #d4d4d4); border-radius: 8px; padding: 8px 12px; overflow-x: auto; text-align: center }
 .caja .lbl { display: block; text-align: left }
 .ml { margin: 4px 0 }
+.ejemplos ol.alts { list-style: upper-alpha; margin: 4px 0 2px; padding-left: 22px; display: grid; gap: 2px }
+.ejemplos .alts li.k { color: var(--sol); font-weight: 600 }
+.pares { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 4px 0 }
+.icod { font: .72rem var(--f-mono, monospace); color: var(--muted) }
 .ver { background: none; border: 0; color: var(--accent); font: 500 .82rem var(--f-body); cursor: pointer; padding: 6px 0 0 }
 textarea { width: 100%; font: 15px/1.45 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; min-height: 2.6em }
 textarea.instr { font-weight: 500 }
@@ -180,6 +184,14 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
         <div><span class="lbl">Objetivo de aprendizaje (${esc(g.oa_num)}, borrador)</span><div class="oa">${esc(g.oa)}</div><div class="nota">${esc(g.nota)}</div></div>
         <div class="ejemplos"><span class="lbl">Subtemas (entre paréntesis, ejercicios del banco)</span><ul>${g.subtemas.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
         <label><span class="lbl">Comentario para Claude (si pides cambios)</span><textarea class="com" id="c-${g.id}" rows="1"></textarea></label>
+        <div class="acciones"><button class="b ok" type="button">Aprobar</button><button class="b redo" type="button">Pedir cambios</button>
+          <button class="undo" type="button" hidden>Volver a pendiente</button><span class="nota" aria-live="polite"></span></div>`;
+    } else if (g.tipo === "items") {
+      a.innerHTML = `
+        <div class="cab"><div><h2>${g.titulo}</h2><span class="cod">${g.id} · ${g.n} ítem${g.n > 1 ? "s" : ""} (B ${g.dif.B}, M ${g.dif.M}, A ${g.dif.A})</span></div><span class="estado pendiente">Pendiente</span></div>
+        ${g.nuevos ? `<div class="meta"><span class="tag nueva">${g.nuevos} nuevo${g.nuevos > 1 ? "s" : ""}</span></div>` : ""}
+        <div class="ejemplos"><ol class="ej">${g.html}</ol></div>
+        <label><span class="lbl">Comentario para Claude (si pides cambios, indica el ítem)</span><textarea class="com" id="c-${g.id}" rows="1"></textarea></label>
         <div class="acciones"><button class="b ok" type="button">Aprobar</button><button class="b redo" type="button">Pedir cambios</button>
           <button class="undo" type="button" hidden>Volver a pendiente</button><span class="nota" aria-live="polite"></span></div>`;
     } else if (g.tipo === "teoria") {
