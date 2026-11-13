@@ -16,7 +16,8 @@ import latex as L  # noqa: E402
 
 def limpiar(s):
     s = s.replace("\\mbox{", "").replace("\\left", "").replace("\\right", "").replace("\\,", "").replace("\\;", "")
-    s = s.replace("\\ ", " ").replace("{.}", "").replace("{,}", ".").replace("\\cdot", "*").replace("\\times", "*")
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s.replace("{,}", "."))  # coma decimal con o sin {,}
+    s = s.replace("\\ ", " ").replace("{.}", "").replace("\\cdot", "*").replace("\\times", "*")
     s = s.replace("\\div", "/").replace(":", "/").replace("[", "(").replace("]", ")").replace("\\{", "(").replace("\\}", ")")
     s = re.sub(r"(\d+)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}", r"((\1)+(\2)/(\3))", s)  # número mixto
     s = re.sub(r"\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", s)
@@ -42,7 +43,7 @@ def evaluar(expr):
 
 def numeros(s):
     """Números que aparecen en la solución (enteros, decimales, fracciones \\dfrac{a}{b})."""
-    t = s.replace("{.}", "").replace("{,}", ".")
+    t = re.sub(r"(?<=\d),(?=\d)", ".", s.replace("{.}", "").replace("{,}", "."))
     out = []
     for m in re.finditer(r"(-?)(\d+)\\[dt]?frac\{(\d+)\}\{(\d+)\}", t):  # número mixto
         out.append((int(m.group(2)) + Q(int(m.group(3)), int(m.group(4)))) * (-1 if m.group(1) else 1))
@@ -113,7 +114,7 @@ def divisibilidad(e, sol):
 
 def verificar(e):
     en, sol = e["enunciado"], e["solucion"] or ""
-    r = divisibilidad(e, sol)
+    r = None if "10^" in sol else divisibilidad(e, sol)  # «Descompón» en potencias de 10 no es factorización
     if r is not None:
         return ("ok" if r[0] else "difiere"), str(r[1])
     m = re.fullmatch(r"\s*(?:\\mbox\{)?\$(.+?)\$\}?\s*", en, re.S)
@@ -121,13 +122,15 @@ def verificar(e):
         v = evaluar(m.group(1))
         if v is not None:
             ns = numeros(sol)
-            return ("ok" if ns and ns[-1] == v else "difiere"), str(v)
+            vs = evaluar(re.split(r"=", sol.strip().strip("$"))[-1])  # la solución como expresión (p. ej. 8\cdot10^{8})
+            return ("ok" if (ns and ns[-1] == v) or vs == v else "difiere"), str(v)
     m = re.search(r"\$([^$]*\d[^$]*)=\s*(-?\d[^$]*)\$", sol)  # la solución trae su propia cuenta: a op b = c
     if m:
         v = evaluar(m.group(1))
         ns = numeros(m.group(2))
         if v is not None and ns:
-            return ("ok" if ns[0] == v else "difiere"), f"{v} (cuenta de la solución)"
+            pct = "\\%" in m.group(2) and ns[0] / 100 == v
+            return ("ok" if ns[0] == v or pct else "difiere"), f"{v} (cuenta de la solución)"
     return "no_calculable", ""
 
 

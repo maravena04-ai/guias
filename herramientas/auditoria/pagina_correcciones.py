@@ -36,7 +36,7 @@ const ETQ = {dificultad: "Dificultad", claridad: "Claridad", formato: "Formato",
 const dec = {}; let db = null, listo = false, filtro = "todas";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const txt = s => s == null || s === "" ? "<em>(vacío)</em>" : esc(s).replace(/\\\\\\\\(\\[[0-9a-z]+\\])?/g, "<br>").replace(/\\[\\[fig:[^\\]]+\\]\\]/g, "[figura]");
+const txt = s => s == null || s === "" ? "<em>(vacío)</em>" : esc(Array.isArray(s) ? s.join("  ·  ") : s).replace(/\\\\\\\\(\\[[0-9a-z]+\\])?/g, "<br>").replace(/\\[\\[fig:[^\\]]+\\]\\]/g, "[figura]");
 const tipos = [...new Set(P.map(p => p.tipo))];
 $("#chips").innerHTML = ["todas", ...tipos].map(t => `<button class="chip" data-t="${t}" aria-pressed="${t === filtro}">${t === "todas" ? "Todas" : ETQ[t] || t}</button>`).join("");
 $("#chips").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; filtro = b.dataset.t; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.t === filtro)); pintar(); };
