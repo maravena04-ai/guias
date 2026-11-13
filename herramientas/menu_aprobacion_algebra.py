@@ -5,6 +5,7 @@ En cada sección: instrucción editable, ejercicios con solución, Aprobar o Ped
 Las decisiones quedan en la base de datos del artifact (colección "decisiones") y se leen después desde Claude.
 
 Uso (desde la raíz):  python3 herramientas/menu_aprobacion_algebra.py  -> salida/menu_aprobacion_algebra.html"""
+import base64
 import html
 import json
 import os
@@ -17,6 +18,15 @@ LEAD = 'Una tarjeta por contenido (OA y subtemas) y una por cada sección del ba
 # Comandos de texto (fuera de $...$) que MathJax no procesa: se pasan a HTML.
 TEXTO = {"\\ro": ('<span class="r">', "</span>"), "\\textbf": ("<b>", "</b>"), "\\textit": ("<i>", "</i>"),
          "\\emph": ("<i>", "</i>"), "\\underline": ("<u>", "</u>")}
+
+
+def figura_img(cod):
+    """Figura del repositorio (figuras/<código>.svg) como imagen incrustada; si falta el SVG, se nombra."""
+    ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figuras", cod + ".svg")
+    if not os.path.exists(ruta):
+        return f"<em>(figura {html.escape(cod)})</em>"
+    datos = base64.b64encode(open(ruta, "rb").read()).decode()
+    return f'<img class="fig" alt="Figura {html.escape(cod)}" src="data:image/svg+xml;base64,{datos}">'
 
 
 def web(t):
@@ -33,6 +43,11 @@ def web(t):
             mat = not mat
             out.append("$")
             i += 1
+            continue
+        if not mat and t.startswith("[[fig:", i):
+            j = t.index("]]", i)
+            out.append(figura_img(t[i + 6:j]))
+            i = j + 2
             continue
         if not mat and t.startswith("\\checkmark", i):
             out.append("✓")
