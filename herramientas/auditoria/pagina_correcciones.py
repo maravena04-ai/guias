@@ -32,11 +32,11 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
 <script>
 (() => {
 const P = ''' + json.dumps(P, ensure_ascii=False) + ''';
-const ETQ = {dificultad: "Dificultad", claridad: "Claridad", formato: "Formato", matematica: "Error matemático", curricular: "Currículo"};
+const ETQ = {dificultad: "Dificultad", claridad: "Claridad", formato: "Formato", matematica: "Error matemático", curricular: "Currículo", correccion: "Error matemático", solucion: "Solución faltante"};
 const dec = {}; let db = null, listo = false, filtro = "todas";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const txt = s => esc(s).replace(/\\\\\\\\(\\[[0-9a-z]+\\])?/g, "<br>").replace(/\\[\\[fig:[^\\]]+\\]\\]/g, "[figura]");
+const txt = s => s == null || s === "" ? "<em>(vacío)</em>" : esc(s).replace(/\\\\\\\\(\\[[0-9a-z]+\\])?/g, "<br>").replace(/\\[\\[fig:[^\\]]+\\]\\]/g, "[figura]");
 const tipos = [...new Set(P.map(p => p.tipo))];
 $("#chips").innerHTML = ["todas", ...tipos].map(t => `<button class="chip" data-t="${t}" aria-pressed="${t === filtro}">${t === "todas" ? "Todas" : ETQ[t] || t}</button>`).join("");
 $("#chips").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; filtro = b.dataset.t; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.t === filtro)); pintar(); };
@@ -49,7 +49,7 @@ function pintar() {
     const a = document.createElement("article"); a.dataset.estado = est === "rechazada" ? "rehacer" : est;
     a.innerHTML = `<div class="cab"><h2>${esc(ETQ[p.tipo] || p.tipo)}${p.campo !== p.tipo ? " · " + esc(p.campo) : ""}</h2><span class="estado ${est === "rechazada" ? "rehacer" : est}">${est === "editada" ? "con comentario" : est}</span></div>
       <span class="cod">${p.ejercicio}</span>
-      <div><span class="lbl">Ejercicio</span>${txt(p.enunciado)}<div class="nota">Solución: ${txt(p.solucion)}</div></div>
+      ${p.enunciado ? `<div><span class="lbl">Ejercicio</span>${txt(p.enunciado)}${p.solucion ? `<div class="nota">Solución: ${txt(p.solucion)}</div>` : ""}</div>` : ""}
       <div class="cmp"><div><span class="lbl">Actual</span>${txt(p.actual)}</div><div class="n"><span class="lbl">Propuesta</span>${txt(p.propuesta)}</div></div>
       <div class="nota">${txt(p.motivo)}</div>
       <textarea rows="1" placeholder="Comentario (opcional)">${esc(d.comentario || "")}</textarea>

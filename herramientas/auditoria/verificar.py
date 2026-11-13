@@ -18,6 +18,7 @@ def limpiar(s):
     s = s.replace("\\mbox{", "").replace("\\left", "").replace("\\right", "").replace("\\,", "").replace("\\;", "")
     s = s.replace("\\ ", " ").replace("{.}", "").replace("{,}", ".").replace("\\cdot", "*").replace("\\times", "*")
     s = s.replace("\\div", "/").replace(":", "/").replace("[", "(").replace("]", ")").replace("\\{", "(").replace("\\}", ")")
+    s = re.sub(r"(\d+)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}", r"((\1)+(\2)/(\3))", s)  # número mixto
     s = re.sub(r"\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", s)
     s = re.sub(r"\^\{([^{}]+)\}", r"**(\1)", s)
     s = re.sub(r"\^(\d)", r"**\1", s)
@@ -43,6 +44,9 @@ def numeros(s):
     """Números que aparecen en la solución (enteros, decimales, fracciones \\dfrac{a}{b})."""
     t = s.replace("{.}", "").replace("{,}", ".")
     out = []
+    for m in re.finditer(r"(-?)(\d+)\\[dt]?frac\{(\d+)\}\{(\d+)\}", t):  # número mixto
+        out.append((int(m.group(2)) + Q(int(m.group(3)), int(m.group(4)))) * (-1 if m.group(1) else 1))
+    t = re.sub(r"-?\d+\\[dt]?frac\{\d+\}\{\d+\}", " ", t)
     for m in re.finditer(r"(-?)\\[dt]?frac\{(\d+)\}\{(\d+)\}", t):
         out.append(Q(int(m.group(2)), int(m.group(3))) * (-1 if m.group(1) else 1))
     t = re.sub(r"\\[dt]?frac\{\d+\}\{\d+\}", " ", t)
