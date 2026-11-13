@@ -175,7 +175,7 @@
    "subtema": "2M-NUM-REAL-03",
    "titulo": "Números irracionales",
    "explicacion": "Son irracionales: las raíces no exactas (como $\\sqrt{2}$, $\\sqrt[3]{5}$), números como $\\pi$, $e$ y $\\varphi=\\dfrac{1+\\sqrt5}{2}$, y los decimales infinitos sin período.",
-   "definicion": "",
+   "definicion": "\\mathbb{I}:\\ \\text{decimales infinitos no periódicos}\\qquad\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -244,7 +244,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-NUM-REAL-04",
@@ -320,7 +323,10 @@
    "explicacion": "Un irracional se puede \\textbf{aproximar} por defecto (truncando) o por exceso. Por \\textbf{redondeo}, si la cifra siguiente es $5$ o más, se sube la anterior.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Aproximar:",
+    "contenido": "\\text{truncamiento: se eliminan las cifras siguientes}\\\\\\text{redondeo: si la cifra siguiente es }5\\text{ o más, se sube la anterior}"
+   },
    "importante": [],
    "observacion": [
     "$3{,}14$ y $\\dfrac{22}{7}$ son \\textbf{aproximaciones} de $\\pi$, no su valor exacto."
@@ -383,13 +389,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "2M-NUM-REAL-06",
    "titulo": "Intervalos encajados",
    "explicacion": "Sin calculadora se encierra un irracional entre decimales cada vez más cercanos, elevando al cuadrado para comprobar.",
-   "definicion": "",
+   "definicion": "a^2<n<b^2\\ \\Rightarrow\\ a<\\sqrt{n}<b\\qquad(a,b\\ge0)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -450,13 +459,16 @@
    },
    "figuras": [
     "2M-NUM-REAL-F002"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
    "subtema": "2M-NUM-REAL-07",
    "titulo": "Ubicación en la recta numérica",
    "explicacion": "Con el teorema de Pitágoras se construyen segmentos de longitud $\\sqrt{2}$, $\\sqrt{5}$, \\dots, y se trasladan a la recta con un compás.",
-   "definicion": "",
+   "definicion": "\\sqrt{a^2+b^2}=\\text{hipotenusa del triángulo rectángulo de catetos }a\\text{ y }b",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -517,13 +529,16 @@
    },
    "figuras": [
     "2M-NUM-REAL-F003"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
    "subtema": "2M-NUM-REAL-08",
    "titulo": "Espiral de raíces",
    "explicacion": "Repitiendo triángulos rectángulos con un cateto $1$ se obtienen todas las raíces $\\sqrt{2},\\sqrt3,\\sqrt4,\\dots$: es la \\textbf{espiral de Teodoro}.",
-   "definicion": "",
+   "definicion": "\\left(\\sqrt{n}\\right)^2+1^2=n+1\\ \\Rightarrow\\ \\text{nueva hipotenusa}=\\sqrt{n+1}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -584,6 +599,9 @@
    },
    "figuras": [
     "2M-NUM-REAL-F004"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -726,7 +744,10 @@
    "explicacion": "La suma o el producto de dos irracionales \\textbf{puede} ser racional. La suma de un racional y un irracional siempre es irracional, y el producto de un racional no nulo por un irracional también.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Clausura:",
+    "contenido": "\\text{racional}+\\text{irracional}=\\text{irracional}\\\\\\text{racional}\\ (\\neq0)\\cdot\\text{irracional}=\\text{irracional}\\\\\\text{irracional}+\\text{irracional},\\ \\text{irracional}\\cdot\\text{irracional}:\\ \\text{pueden ser racionales}"
+   },
    "importante": [
     "Racional $\\times$ irracional (distinto de $0$) es irracional, pero irracional $\\times$ irracional \\textbf{puede} ser racional: $\\sqrt2\\cdot\\sqrt2=2$."
    ],
@@ -793,7 +814,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "2M-NUM-REAL-12",
@@ -870,7 +894,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -883,6 +910,17 @@
       "Por Pitágoras, diagonal $=\\sqrt{1^2+1^2}=\\sqrt{2}$.",
       "$\\sqrt{2}$ no es cuadrado de ningún racional: su decimal es infinito no periódico. La diagonal es \\ro{irracional}."
      ]
+    },
+    {
+     "enunciado": "Un triángulo rectángulo tiene catetos de $1$ cm y $3$ cm. ¿Su hipotenusa mide un número racional o irracional? Ubícala entre dos décimas.",
+     "pasos": [
+      "Se pide clasificar la hipotenusa y aproximarla.",
+      "Datos: catetos $1$ cm y $3$ cm; teorema de Pitágoras.",
+      "$h=\\sqrt{1^2+3^2}=\\sqrt{10}$; $10$ no es cuadrado perfecto, es irracional. $3{,}1^2=9{,}61<10<10{,}24=3{,}2^2$.",
+      "$3^2=9<10<16=4^2$, coherente \\checkmark. Mide \\ro{$\\sqrt{10}$ cm, irracional}, entre \\ro{$3{,}1$ y $3{,}2$}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -925,7 +963,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

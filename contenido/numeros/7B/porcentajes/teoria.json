@@ -27,7 +27,7 @@
    "subtema": "7B-NUM-PORC-01",
    "titulo": "Representación de porcentajes",
    "explicacion": "Una cuadrícula de $10\\times10$ tiene $100$ cuadrados: cada uno es el $1\\%$. Una barra dividida en $10$ partes iguales tiene partes de $10\\%$.",
-   "definicion": "",
+   "definicion": "p\\%=\\dfrac{p}{100}\\qquad100\\%=\\text{el total}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -101,6 +101,9 @@
     "7B-NUM-PORC-F006",
     "7B-NUM-PORC-F007",
     "7B-NUM-PORC-F008"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -277,7 +280,10 @@
    "explicacion": "Desde los porcentajes de referencia se obtienen otros: el $5\\%$ es la mitad del $10\\%$, el $30\\%$ es el triple del $10\\%$, el $75\\%$ es $50\\%+25\\%$, el $15\\%$ es $10\\%+5\\%$.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Porcentajes de referencia:",
+    "contenido": "50\\%=\\dfrac{1}{2}\\qquad25\\%=\\dfrac{1}{4}\\qquad10\\%=\\dfrac{1}{10}\\qquad1\\%=\\dfrac{1}{100}"
+   },
    "importante": [],
    "observacion": [
     "El $10\\%$ se obtiene corriendo la coma un lugar a la izquierda; desde ahí se calculan mentalmente $5\\%$, $20\\%$, $30\\%$\\dots"
@@ -354,7 +360,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-PORC-05",
@@ -686,7 +695,7 @@
    "subtema": "7B-NUM-PORC-09",
    "titulo": "Porcentajes mayores que $100\\%$ y menores que $1\\%$",
    "explicacion": "Un porcentaje mayor que $100\\%$ es más que el total (por ejemplo, el doble es $200\\%$). Uno menor que $1\\%$ es una parte muy pequeña.",
-   "definicion": "",
+   "definicion": "p\\%\\text{ de }C=\\dfrac{p}{100}\\cdot C\\\\p>100:\\ \\text{más que }C\\qquad p<1:\\ \\text{menos que el }1\\%\\text{ de }C",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -764,7 +773,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-PORC-10",
@@ -772,7 +784,10 @@
    "explicacion": "Para comparar se calculan las cantidades o se escriben todos los números en la misma forma (porcentaje, fracción o decimal).",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Para comparar:",
+    "contenido": "\\text{se escribe todo como porcentaje: }\\dfrac{a}{b}=\\dfrac{a}{b}\\cdot100\\%"
+   },
    "importante": [],
    "observacion": [
     "El $a\\%$ de $b$ es igual al $b\\%$ de $a$: $30\\%$ de $50=50\\%$ de $30$."
@@ -837,7 +852,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-PORC-11",
@@ -922,7 +940,7 @@
    "subtema": "7B-NUM-PORC-12",
    "titulo": "Aumentos y descuentos sencillos",
    "explicacion": "En un \\textbf{descuento} se resta el porcentaje al precio; en un \\textbf{aumento} se suma. También se puede calcular directo lo que queda.",
-   "definicion": "",
+   "definicion": "\\text{descuento de }p\\%:\\ C\\cdot\\dfrac{100-p}{100}\\qquad\\text{aumento de }p\\%:\\ C\\cdot\\dfrac{100+p}{100}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -989,7 +1007,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-PORC-13",
@@ -999,7 +1020,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -1012,6 +1036,17 @@
       "Usa $15\\%+40\\%=55\\%$; le queda el $45\\%$: $0{,}45\\cdot48{.}000=21{.}600$.",
       "Ahorro $7{.}200$ + transporte $19{.}200$ + resto $21{.}600=48{.}000$ \\checkmark. Le quedan \\ro{$\\$\\,21{.}600$}."
      ]
+    },
+    {
+     "enunciado": "Un curso de $40$ estudiantes votó por el paseo de fin de año: el $45\\%$ eligió la playa, el $35\\%$ la montaña y el resto un parque. ¿Cuántos eligieron el parque?",
+     "pasos": [
+      "Se pide cuántos estudiantes eligieron el parque.",
+      "Datos: $40$ estudiantes; playa $45\\%$; montaña $35\\%$.",
+      "Parque: $100\\%-45\\%-35\\%=20\\%$; \\ $20\\%$ de $40=\\dfrac{20}{100}\\cdot40=8$.",
+      "Playa $18$, montaña $14$, parque $8$: $18+14+8=40$ \\checkmark. Eligieron el parque \\ro{$8$ estudiantes}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -1054,7 +1089,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

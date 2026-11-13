@@ -27,7 +27,10 @@
    "explicacion": "Los signos $+$ y $-$ indican \\textbf{sentidos opuestos} respecto de un punto de referencia, que se representa con el $0$: sobre o bajo cero, sobre o bajo el nivel del mar, ganancia o pérdida, subir o bajar, después o antes de Cristo.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Sentidos opuestos:",
+    "contenido": "\\text{sobre cero, sobre el nivel del mar, ganancia, subir, depósito: }+\\\\\\text{bajo cero, bajo el nivel del mar, pérdida, bajar, cargo: }-\\\\\\text{punto de referencia: }0"
+   },
    "importante": [],
    "observacion": [
     "El $0$ no siempre significa ``nada'': es el \\textbf{punto de referencia}. $0\\,^\\circ$C es una temperatura y el nivel del mar es una altura."
@@ -88,6 +91,9 @@
    },
    "figuras": [
     "7B-NUM-ENT-F001"
+   ],
+   "complemento": [
+    "recuadro"
    ]
   },
   {
@@ -420,7 +426,7 @@
    "subtema": "7B-NUM-ENT-06",
    "titulo": "Adición en la recta numérica",
    "explicacion": "Para sumar en la recta se parte del \\textbf{primer sumando}. Si el segundo sumando es positivo se avanza hacia la derecha; si es negativo, hacia la izquierda.",
-   "definicion": "",
+   "definicion": "a+b:\\ \\text{desde }a\\text{ se avanzan }|b|\\text{ unidades}\\\\\\text{a la derecha si }b>0\\text{, a la izquierda si }b<0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -481,6 +487,9 @@
    },
    "figuras": [
     "7B-NUM-ENT-F005"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -704,7 +713,10 @@
    "explicacion": "Se transforman las sustracciones en adiciones, se \\textbf{agrupan} los números positivos y los negativos, y al final se suman ambos grupos.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Varios términos:",
+    "contenido": "a-b=a+(-b)\\\\\\text{suma de los positivos}+\\text{suma de los negativos}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -757,13 +769,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-ENT-11",
    "titulo": "Operaciones combinadas con paréntesis",
    "explicacion": "Primero se resuelve lo que está dentro de los paréntesis (o corchetes) y luego las adiciones y sustracciones de izquierda a derecha. Un signo $-$ delante de un paréntesis cambia el signo de su resultado.",
-   "definicion": "",
+   "definicion": "-(a-b)=-a+b\\qquad-(-a)=a\\qquad+(a-b)=a-b",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -824,7 +839,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-ENT-12",
@@ -907,7 +925,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -920,6 +941,17 @@
       "$-18+7-12=-11-12=-23$.",
       "Bajó en total $12-7=5$ m más que su posición inicial: $-18-5=-23$ \\checkmark. Queda a \\ro{$23$ m de profundidad}."
      ]
+    },
+    {
+     "enunciado": "A las 6:00 en Calama la temperatura era $-4\\,^\\circ$C. Al mediodía había subido $15\\,^\\circ$C y a las 22:00 había bajado $9\\,^\\circ$C respecto del mediodía. ¿Qué temperatura marcaba a las 22:00?",
+     "pasos": [
+      "Se pide la temperatura a las 22:00.",
+      "Datos: parte en $-4$; sube $15$ ($+15$); baja $9$ ($-9$).",
+      "$-4+15-9=11-9=2$.",
+      "En total subió $15-9=6$ grados: $-4+6=2$ \\checkmark. Marcaba \\ro{$2\\,^\\circ$C}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -950,7 +982,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

@@ -71,12 +71,20 @@ def elegir(pool, n, rng):
 def _teoria(b, k, oscuro):
     t = []
     if b.get("tipo") == "problemas":
-        ej = b["ejemplos"][0]
         t.append(f"\\sectitle{{{oscuro}}}{{{k}. {b['titulo']}}}")
         t.append(L.tx(b["explicacion"]))
-        t.append(f"\\begin{{guidedexample}}{{{oscuro}}}\n\\exampletitle{{{oscuro}}}{{}}\n{L.tx(ej['enunciado'])}")
-        t += [f"\\step{{Paso {i}.}}{{{L.tx(p)}}}" for i, p in enumerate(ej["pasos"], 1)]
-        t.append("\\end{guidedexample}")
+        if b.get("definicion"):
+            t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + mlines(L.tx(b['definicion'])) + "\\end{keybox}")
+        if b.get("recuadro"):
+            t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + mlines(L.tx(b['recuadro']['contenido'])) + "\\end{keybox}")
+        varios = len(b["ejemplos"]) > 1
+        for n, ej in enumerate(b["ejemplos"], 1):
+            t.append(f"\\begin{{guidedexample}}{{{oscuro}}}\n\\exampletitle{{{oscuro}}}{{{n if varios else ''}}}\n{L.tx(ej['enunciado'])}")
+            if ej.get("pasos"):
+                t += [f"\\step{{Paso {i}.}}{{{L.tx(p)}}}" for i, p in enumerate(ej["pasos"], 1)]
+            elif ej.get("resolucion"):
+                t.append(f"\\step{{Resolución.}}{{{L.tx(ej['resolucion'])}}}")
+            t.append("\\end{guidedexample}")
         return t
     t.append(f"\\sectitle{{{oscuro}}}{{{k}. {b['titulo']}}}")
     t.append(L.tx(b["explicacion"]))

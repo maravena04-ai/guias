@@ -271,7 +271,7 @@
    "subtema": "7B-NUM-POT-04",
    "titulo": "Valor posicional y potencias de 10",
    "explicacion": "En el sistema decimal cada posición vale $10$ veces la posición de su derecha, por eso cada posición corresponde a una potencia de $10$.",
-   "definicion": "",
+   "definicion": "\\text{valor de una cifra}=\\text{cifra}\\cdot10^{\\,n}\\qquad(n=0\\text{ unidades},\\ n=1\\text{ decenas},\\ n=2\\text{ centenas},\\ \\dots)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -350,6 +350,9 @@
    },
    "figuras": [
     "7B-NUM-POT-F002"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -443,7 +446,10 @@
    "explicacion": "Para componer un número a partir de su descomposición se calcula cada término y se suman. Conviene ordenar por posición y completar con ceros las posiciones que faltan.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Componer un número:",
+    "contenido": "\\text{se calcula cada término }a\\cdot10^n\\text{ y se suman}\\\\\\text{las posiciones que faltan se completan con }0"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -516,7 +522,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-POT-07",
@@ -858,7 +867,7 @@
    "subtema": "7B-NUM-POT-11",
    "titulo": "Lectura y comparación en notación científica",
    "explicacion": "Para escribir en forma estándar, la coma se mueve a la derecha tantos lugares como indica el exponente. Para comparar, primero se mira el \\textbf{exponente}: es mayor el de mayor exponente; si son iguales, se compara el número que acompaña.",
-   "definicion": "",
+   "definicion": "\\text{notación científica: }a\\cdot10^n,\\quad1\\le a<10",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -934,7 +943,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-POT-12",
@@ -944,7 +956,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -957,6 +972,17 @@
       "La coma se desplaza $7$ lugares: $1{,}96\\cdot10^7$. Descomposición: $1\\cdot10^7+9\\cdot10^6+6\\cdot10^5$.",
       "$1{,}96\\cdot10^7=19{.}600{.}000$ \\checkmark. \\ Respuesta: \\ro{$1{,}96\\cdot10^7$} habitantes."
      ]
+    },
+    {
+     "enunciado": "La distancia de la Tierra al Sol es aproximadamente $150{.}000{.}000$ km. Escríbela en notación científica y como descomposición en potencias de $10$.",
+     "pasos": [
+      "Se pide escribir la distancia de dos formas.",
+      "Dato: $150{.}000{.}000$ km.",
+      "Notación científica: la coma se mueve $8$ lugares: $1{,}5\\cdot10^8$. Descomposición: $1\\cdot10^8+5\\cdot10^7$.",
+      "$1{,}5\\cdot100{.}000{.}000=150{.}000{.}000$ \\checkmark. Es \\ro{$1{,}5\\cdot10^8$ km}, o \\ro{$1\\cdot10^8+5\\cdot10^7$ km}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -999,7 +1025,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

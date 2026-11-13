@@ -112,10 +112,24 @@
    "explicacion": "Observemos un \\textbf{patrón}: cada vez que el primer factor baja en $1$, el producto aumenta en $2$.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Regla de los signos:",
+    "contenido": "(+)\\cdot(+)=+\\qquad(-)\\cdot(-)=+\\qquad(+)\\cdot(-)=-\\qquad(-)\\cdot(+)=-"
+   },
    "importante": [],
    "observacion": [],
-   "ejemplos": [],
+   "ejemplos": [
+    {
+     "enunciado": "Con $(-3)$: $2\\cdot(-3)=-6$, $1\\cdot(-3)=-3$, $0\\cdot(-3)=0$; el producto aumenta de $3$ en $3$, entonces $(-1)\\cdot(-3)=\\ro{3}$ y $(-2)\\cdot(-3)=\\ro{6}$.",
+     "resolucion": "",
+     "origen": "complemento"
+    },
+    {
+     "enunciado": "Con opuestos: $(-2)\\cdot5+(-2)\\cdot(-5)=(-2)\\cdot\\bigl(5+(-5)\\bigr)=(-2)\\cdot0=0$. Como $(-2)\\cdot5=-10$, debe ser $(-2)\\cdot(-5)=\\ro{10}$.",
+     "resolucion": "",
+     "origen": "complemento"
+    }
+   ],
    "ilustracion": "\\[3\\cdot(-2)=-6,\\quad 2\\cdot(-2)=-4,\\quad 1\\cdot(-2)=-2,\\quad 0\\cdot(-2)=0,\\quad (-1)\\cdot(-2)=\\ro{2},\\quad(-2)\\cdot(-2)=\\ro{4}\\]",
    "ejercicios": {
     "instruccion": "Completar el patrón.",
@@ -132,7 +146,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   },
   {
    "subtema": "8B-NUM-ENT-03",
@@ -203,7 +221,7 @@
    "subtema": "8B-NUM-ENT-04",
    "titulo": "Signo de un producto de varios factores",
    "explicacion": "Para conocer el signo de un producto basta \\textbf{contar los factores negativos}: si la cantidad es par el producto es positivo; si es impar, negativo. Si algún factor es $0$, el producto es $0$.",
-   "definicion": "",
+   "definicion": "\\text{cantidad par de factores negativos: }+\\qquad\\text{cantidad impar: }-",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -264,7 +282,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-NUM-ENT-05",
@@ -474,7 +495,7 @@
    "subtema": "8B-NUM-ENT-08",
    "titulo": "Múltiplos y divisores en los enteros",
    "explicacion": "En $\\mathbb{Z}$ un número tiene divisores positivos y negativos: si $d$ divide a $a$, también lo divide $-d$. Los múltiplos de un entero también pueden ser negativos.",
-   "definicion": "",
+   "definicion": "d\\text{ divide a }a\\Leftrightarrow a=d\\cdot k,\\ k\\in\\mathbb{Z}\\\\\\text{si }d\\text{ divide a }a\\text{, también }-d\\text{ divide a }a",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -533,7 +554,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-NUM-ENT-09",
@@ -541,7 +565,10 @@
    "explicacion": "Se respeta la prioridad: paréntesis, luego multiplicaciones y divisiones (de izquierda a derecha) y al final adiciones y sustracciones.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Prioridad de las operaciones:",
+    "contenido": "\\text{1) paréntesis}\\\\\\text{2) multiplicaciones y divisiones, de izquierda a derecha}\\\\\\text{3) adiciones y sustracciones}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -598,7 +625,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "8B-NUM-ENT-10",
@@ -734,7 +764,7 @@
    "subtema": "8B-NUM-ENT-12",
    "titulo": "Secuencias con números enteros",
    "explicacion": "En una secuencia, cada término se obtiene del anterior con una regla: sumar o restar un entero, o multiplicar por un entero (por ejemplo por $-2$, que alterna los signos).",
-   "definicion": "",
+   "definicion": "\\text{sumar }d:\\ a,\\ a+d,\\ a+2d,\\ \\dots\\qquad\\text{multiplicar por }r:\\ a,\\ a\\cdot r,\\ a\\cdot r\\cdot r,\\ \\dots",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -789,7 +819,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-NUM-ENT-13",
@@ -799,7 +832,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -812,6 +848,17 @@
       "$12\\cdot4+8\\cdot(-1)=48-8=40$.",
       "Si todas fueran correctas tendría $80$; cada incorrecta le quita $5$ respecto de eso: $80-8\\cdot5=40$ \\checkmark. Obtuvo \\ro{$40$ puntos}."
      ]
+    },
+    {
+     "enunciado": "Un submarino está a $120$ m bajo el nivel del mar. Desciende $3$ veces $25$ m y luego asciende $40$ m. ¿A qué profundidad queda?",
+     "pasos": [
+      "Se pide la posición final del submarino.",
+      "Datos: parte en $-120$ m; baja $3$ veces $25$ m: $3\\cdot(-25)$; sube $40$ m: $+40$.",
+      "$-120+3\\cdot(-25)+40=-120-75+40=-155$.",
+      "Bajó $75$ y subió $40$: en total $-35$; $-120-35=-155$ \\checkmark. Queda a \\ro{$155$ m de profundidad}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -842,7 +889,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

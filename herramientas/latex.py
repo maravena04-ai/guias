@@ -112,12 +112,20 @@ def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
     t = []
     if b.get("tipo") == "problemas":
         t.append(f"\\item \\textbf{{Resolución de problemas:}} {tx(b['explicacion'])}")
-        ej = b["ejemplos"][0]
+        if b.get("definicion"):
+            t.append(f"\\definicion{{{tx(b['definicion'])}}}")
+        if b.get("recuadro"):
+            t.append(f"\\recuadro{{{tx(b['recuadro']['titulo'])}}}{{{tx(b['recuadro']['contenido'])}}}")
         t += _recuadros(b)
-        t.append(f"\\textbf{{Ejemplo:}} {tx(ej['enunciado'])}")
-        t.append(r"\begin{enumerate}[label=\textbf{Paso \arabic*:},leftmargin=*]")
-        t += [f"  \\item {tx(p)}" for p in ej["pasos"]]
-        t.append(r"\end{enumerate}")
+        varios = len(b["ejemplos"]) > 1
+        for i, ej in enumerate(b["ejemplos"], 1):
+            t.append(f"\\textbf{{Ejemplo{f' {i}' if varios else ''}:}} {tx(ej['enunciado'])}")
+            if ej.get("pasos"):
+                t.append(r"\begin{enumerate}[label=\textbf{Paso \arabic*:},leftmargin=*]")
+                t += [f"  \\item {tx(p)}" for p in ej["pasos"]]
+                t.append(r"\end{enumerate}")
+            elif ej.get("resolucion"):
+                t.append(f"\\textbf{{Resolución:}} {tx(ej['resolucion'])}")
         lista = b["ejercicios"]["lista"] if ejercicios is None else ejercicios
         if con_ejercicios and lista:
             t.append(r"\textbf{Ejercicios:}")

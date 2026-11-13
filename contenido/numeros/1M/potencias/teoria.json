@@ -168,7 +168,7 @@
    "subtema": "1M-NUM-POT-03",
    "titulo": "Potencias de base decimal",
    "explicacion": "Se puede multiplicar directamente (el resultado tiene $n$ veces la cantidad de decimales de la base) o transformar el decimal a fracción.",
-   "definicion": "",
+   "definicion": "(0{,}a)^n=\\left(\\dfrac{a}{10}\\right)^n=\\dfrac{a^n}{10^n}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -231,7 +231,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "1M-NUM-POT-04",
@@ -899,7 +902,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -912,6 +918,17 @@
       "$800\\cdot\\left(\\dfrac{1}{2}\\right)^4=800\\cdot\\dfrac{1}{16}=50$ mg.",
       "$800\\to400\\to200\\to100\\to50$ \\checkmark. Quedan \\ro{$50$ mg}."
      ]
+    },
+    {
+     "enunciado": "Una hoja de $0{,}1$ mm de grosor se dobla por la mitad $5$ veces seguidas. ¿Qué grosor tiene el papel doblado?",
+     "pasos": [
+      "Se pide el grosor final del papel.",
+      "Datos: grosor $0{,}1$ mm; cada doblez duplica el grosor; $5$ dobleces.",
+      "$0{,}1\\cdot2^5=0{,}1\\cdot32=3{,}2$ mm.",
+      "$0{,}1\\to0{,}2\\to0{,}4\\to0{,}8\\to1{,}6\\to3{,}2$ \\checkmark. Mide \\ro{$3{,}2$ mm}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -954,7 +971,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

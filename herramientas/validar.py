@@ -165,7 +165,8 @@ def main():
             if not bl:
                 inf.aviso(7, s, "sin bloque de teoría")
                 continue
-            if not any(b.get("definicion") or b.get("recuadro") or b.get("recordemos") for b in bl):
+            if not any(b.get("definicion") or b.get("recuadro") or b.get("recordemos")
+                       or "\\definicion{" in b.get("ilustracion", "") for b in bl):
                 inf.aviso(7, s, "sin definición (recuadro Definición/Recordemos)")
             n_ej = sum(len(b["ejemplos"]) for b in bl)
             if n_ej < 2:

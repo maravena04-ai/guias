@@ -251,7 +251,7 @@
    "subtema": "3M-NUM-COMP-04",
    "titulo": "Representación en el plano complejo",
    "explicacion": "El complejo $z=a+bi$ se representa como el punto $(a,b)$ (o como un vector desde el origen) del \\textbf{plano complejo}: el eje horizontal es el \\textbf{real} y el vertical el \\textbf{imaginario}.",
-   "definicion": "",
+   "definicion": "z=a+bi\\ \\Leftrightarrow\\ (a,b)\\qquad\\mathrm{Re}(z)=a\\ (\\text{eje real})\\quad\\mathrm{Im}(z)=b\\ (\\text{eje imaginario})",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -316,6 +316,9 @@
    },
    "figuras": [
     "3M-NUM-COMP-F002"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -833,7 +836,10 @@
    "explicacion": "Las ecuaciones de primer grado se resuelven como en $\\mathbb{R}$, despejando y dividiendo en forma binomial. También se puede plantear $z=x+yi$ e igualar partes.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Para despejar z:",
+    "contenido": "a\\,z=b\\ \\Rightarrow\\ z=\\dfrac{b}{a}=\\dfrac{b\\cdot\\bar a}{a\\cdot\\bar a}\\\\\\text{o bien }z=x+yi\\text{ y se igualan las partes reales e imaginarias}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -898,7 +904,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "3M-NUM-COMP-13",
@@ -981,7 +990,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -994,6 +1006,17 @@
       "$Z=4+2i$; $|Z|=\\sqrt{16+4}=\\sqrt{20}=2\\sqrt5$.",
       "$2\\sqrt5\\approx4{,}47$ \\checkmark. Impedancia \\ro{$4+2i$}, módulo \\ro{$2\\sqrt5\\,\\Omega$}."
      ]
+    },
+    {
+     "enunciado": "Dos fuerzas sobre un objeto se representan con $z_1=2+3i$ y $z_2=4-i$. La fuerza resultante es la suma. ¿Qué complejo la representa y cuál es su módulo?",
+     "pasos": [
+      "Se pide la fuerza resultante y su módulo.",
+      "Datos: $z_1=2+3i$, $z_2=4-i$; resultante $z=z_1+z_2$; $|a+bi|=\\sqrt{a^2+b^2}$.",
+      "$z=(2+4)+(3-1)i=6+2i$; \\ $|z|=\\sqrt{6^2+2^2}=\\sqrt{40}=2\\sqrt{10}\\approx6{,}32$.",
+      "$(6+2i)-(4-i)=2+3i=z_1$ \\checkmark. La resultante es \\ro{$6+2i$} y su módulo \\ro{$2\\sqrt{10}\\approx6{,}32$}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -1036,7 +1059,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

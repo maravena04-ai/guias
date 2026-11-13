@@ -103,7 +103,7 @@
    "subtema": "7B-NUM-DIV-02",
    "titulo": "Números pares e impares",
    "explicacion": "Un número es \\textbf{par} si es múltiplo de $2$ ($2k$) e \\textbf{impar} si no lo es ($2k+1$). La paridad de una suma o de un producto se puede predecir sin calcular.",
-   "definicion": "",
+   "definicion": "\\text{par: }2k\\qquad\\text{impar: }2k+1\\qquad(k\\text{ natural o }0)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -169,13 +169,16 @@
    },
    "figuras": [
     "7B-NUM-DIV-F001"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
    "subtema": "7B-NUM-DIV-03",
    "titulo": "Criterios de divisibilidad",
    "explicacion": "Permiten saber si un número es divisible por otro sin hacer la división.",
-   "definicion": "",
+   "definicion": "a\\text{ es divisible por }b\\Leftrightarrow a=b\\cdot k\\text{ con }k\\text{ natural (la división }a:b\\text{ es exacta)}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -184,6 +187,11 @@
     {
      "enunciado": "$360$: termina en $0$ (divisible por $2$, $5$ y $10$) y $3+6+0=9$ (divisible por $3$ y $9$).",
      "resolucion": ""
+    },
+    {
+     "enunciado": "$1{.}245$: termina en $5$, es divisible por \\ro{$5$}; $1+2+4+5=12$, es divisible por \\ro{$3$} pero no por $9$; es impar, no es divisible por $2$.",
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "[[fig:7B-NUM-DIV-F002]]",
@@ -234,13 +242,17 @@
    },
    "figuras": [
     "7B-NUM-DIV-F002"
+   ],
+   "complemento": [
+    "definicion",
+    "ejemplos"
    ]
   },
   {
    "subtema": "7B-NUM-DIV-04",
    "titulo": "Criterios de divisibilidad por 4, 6 y 8",
    "explicacion": "Estos criterios completan la tabla anterior y se usan mucho para simplificar y para descomponer en factores.",
-   "definicion": "",
+   "definicion": "\\text{divisible por }b\\text{ y por }c\\text{, sin divisores comunes salvo el }1\\ \\Rightarrow\\ \\text{divisible por }b\\cdot c\\\\6=2\\cdot3\\ \\text{sirve};\\qquad8=2\\cdot4\\ \\text{no sirve (}2\\text{ y }4\\text{ comparten el }2\\text{)}",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -309,13 +321,16 @@
    },
    "figuras": [
     "7B-NUM-DIV-F003"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
    "subtema": "7B-NUM-DIV-05",
    "titulo": "Números primos y descomposición en factores primos",
    "explicacion": "Un número \\textbf{primo} tiene exactamente dos divisores: $1$ y él mismo. Un número \\textbf{compuesto} tiene más de dos. El $1$ no es primo ni compuesto. Todo número compuesto se puede escribir como producto de primos usando un \\textbf{árbol de factores}.",
-   "definicion": "",
+   "definicion": "\\text{primo: exactamente dos divisores, }1\\text{ y él mismo}\\\\\\text{compuesto: más de dos divisores; se escribe como producto de primos}",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -385,6 +400,9 @@
    },
    "figuras": [
     "7B-NUM-DIV-F004"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -393,7 +411,10 @@
    "explicacion": "Es un método para encontrar todos los primos hasta un número: se tacha el $1$; se encierra el $2$ y se tachan sus múltiplos; se encierra el siguiente número no tachado ($3$) y se tachan sus múltiplos, y así sucesivamente. Los números encerrados son los primos.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Criba hasta n:",
+    "contenido": "\\text{basta tachar los múltiplos de los primos }p\\text{ con }p\\cdot p\\le n"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -451,13 +472,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-DIV-07",
    "titulo": "Divisores comunes y múltiplos comunes",
    "explicacion": "Los \\textbf{divisores comunes} de dos números son los que dividen a ambos; el mayor de ellos es el MCD. Los \\textbf{múltiplos comunes} son los que son múltiplos de ambos; el menor (distinto de $0$) es el m.c.m.",
-   "definicion": "",
+   "definicion": "\\mathrm{MCD}(a,b)=\\text{mayor divisor común}\\\\\\mathrm{m.c.m.}(a,b)=\\text{menor múltiplo común distinto de }0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -520,7 +544,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-DIV-08",
@@ -533,7 +560,18 @@
    "observacion": [
     "El \\textbf{MCD} sirve para \\textbf{repartir} en partes iguales lo más grandes posible; el \\textbf{m.c.m.} para encontrar cuándo \\textbf{coinciden} eventos que se repiten."
    ],
-   "ejemplos": [],
+   "ejemplos": [
+    {
+     "enunciado": "$12$ y $18$: por $\\az{2}$ (ambos) $\\to6,\\ 9$; por $\\az{3}$ (ambos) $\\to2,\\ 3$; por $2\\to1,\\ 3$; por $3\\to1,\\ 1$. \\ $\\mathrm{MCD}=\\az{2}\\cdot\\az{3}=\\ro{6}$; \\ $\\mathrm{m.c.m.}=2\\cdot3\\cdot2\\cdot3=\\ro{36}$.",
+     "resolucion": "",
+     "origen": "complemento"
+    },
+    {
+     "enunciado": "$8$, $12$ y $20$: por $\\az{2}$ (todos) $\\to4,\\ 6,\\ 10$; por $\\az{2}$ (todos) $\\to2,\\ 3,\\ 5$; por $2\\to1,\\ 3,\\ 5$; por $3\\to1,\\ 1,\\ 5$; por $5\\to1,\\ 1,\\ 1$. \\ $\\mathrm{MCD}=\\az{2}\\cdot\\az{2}=\\ro{4}$; \\ $\\mathrm{m.c.m.}=2^3\\cdot3\\cdot5=\\ro{120}$.",
+     "resolucion": "",
+     "origen": "complemento"
+    }
+   ],
    "ilustracion": "[[fig:7B-NUM-DIV-F005]]",
    "ejercicios": {
     "instruccion": "Calcular el MCD y el m.c.m. usando una tabla.",
@@ -594,13 +632,16 @@
    },
    "figuras": [
     "7B-NUM-DIV-F005"
+   ],
+   "complemento": [
+    "ejemplos"
    ]
   },
   {
    "subtema": "7B-NUM-DIV-09",
    "titulo": "MCD y m.c.m. con descomposición en factores primos",
    "explicacion": "Se descompone cada número en factores primos. El \\textbf{MCD} es el producto de los factores primos \\textbf{comunes}, con el \\textbf{menor} exponente. El \\textbf{m.c.m.} es el producto de \\textbf{todos} los factores primos, con el \\textbf{mayor} exponente.",
-   "definicion": "",
+   "definicion": "\\mathrm{MCD}:\\ \\text{primos comunes, con el menor exponente}\\\\\\mathrm{m.c.m.}:\\ \\text{todos los primos, con el mayor exponente}",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -665,13 +706,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-DIV-10",
    "titulo": "Números primos entre sí",
    "explicacion": "Dos números son \\textbf{primos entre sí} (o coprimos) si su único divisor común es el $1$, es decir, si su MCD es $1$. No es necesario que sean primos. En ese caso su m.c.m. es su producto.",
-   "definicion": "",
+   "definicion": "a\\text{ y }b\\text{ primos entre sí}\\Leftrightarrow\\mathrm{MCD}(a,b)=1\\ \\Rightarrow\\ \\mathrm{m.c.m.}(a,b)=a\\cdot b",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -734,7 +778,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "7B-NUM-DIV-11",
@@ -742,7 +789,10 @@
    "explicacion": "Antes de calcular hay que decidir qué se busca. Si se trata de \\textbf{repartir o dividir} en partes iguales lo más grandes posible, se usa el \\textbf{MCD}. Si se busca cuándo \\textbf{vuelven a coincidir} sucesos que se repiten, o la menor cantidad que se puede agrupar de varias formas, se usa el \\textbf{m.c.m.}",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "¿MCD o m.c.m.?",
+    "contenido": "\\text{repartir en partes iguales, lo más grandes posible: MCD}\\\\\\text{volver a coincidir, o la menor cantidad común: m.c.m.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -787,7 +837,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-DIV-12",
@@ -797,7 +850,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -810,6 +866,17 @@
       "Coinciden en un múltiplo común; el primero es el m.c.m.: $\\mathrm{m.c.m.}(12,18)=36$ minutos.",
       "$36$ es múltiplo de $12$ ($3$ viajes) y de $18$ ($2$ viajes) \\checkmark. Salen juntos a las \\ro{8:36}."
      ]
+    },
+    {
+     "enunciado": "Se quieren cortar dos cintas de $48$ cm y $72$ cm en trozos iguales, lo más largos posible, sin que sobre. ¿Cuánto mide cada trozo y cuántos trozos salen?",
+     "pasos": [
+      "Se pide el largo de cada trozo y la cantidad de trozos.",
+      "Datos: $48$ cm y $72$ cm; se reparte en partes iguales lo más grandes posible: se usa el \\textbf{MCD}.",
+      "$48=2^4\\cdot3$ y $72=2^3\\cdot3^2$: $\\mathrm{MCD}=2^3\\cdot3=24$. Trozos: $48:24+72:24=2+3=5$.",
+      "$5\\cdot24=120=48+72$ \\checkmark. Cada trozo mide \\ro{$24$ cm} y salen \\ro{$5$ trozos}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -836,7 +903,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

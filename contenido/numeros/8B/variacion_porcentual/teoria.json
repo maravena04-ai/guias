@@ -733,7 +733,7 @@
    "subtema": "8B-NUM-PORC-11",
    "titulo": "Variaciones en tablas y gráficos",
    "explicacion": "En tablas y gráficos se calcula la variación de un período al siguiente siempre respecto del valor \\textbf{anterior}.",
-   "definicion": "",
+   "definicion": "\\text{variación porcentual}=\\dfrac{V_{\\text{final}}-V_{\\text{inicial}}}{V_{\\text{inicial}}}\\cdot100\\%",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -794,6 +794,9 @@
    },
    "figuras": [
     "8B-NUM-PORC-F003"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -804,7 +807,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -817,6 +823,17 @@
       "$15{.}990\\cdot0{,}8\\cdot0{,}9=11{.}512{,}8\\approx11{.}513$.",
       "Descuento total $28\\%$: $15{.}990\\cdot0{,}72=11{.}512{,}8$ \\checkmark. Se pagan \\ro{$\\$\\,11{.}513$}."
      ]
+    },
+    {
+     "enunciado": "Un celular cuesta $\\$\\,200{.}000$. En diciembre sube un $10\\%$ y en enero baja un $10\\%$. ¿Cuánto cuesta en enero? ¿Volvió a su precio original?",
+     "pasos": [
+      "Se pide el precio en enero y compararlo con el original.",
+      "Datos: $\\$\\,200{.}000$; alza de $10\\%$ (factor $1{,}1$); baja de $10\\%$ (factor $0{,}9$).",
+      "$200{.}000\\cdot1{,}1=220{.}000$; \\ $220{.}000\\cdot0{,}9=198{.}000$.",
+      "$200{.}000\\cdot1{,}1\\cdot0{,}9=200{.}000\\cdot0{,}99=198{.}000$ \\checkmark. Cuesta \\ro{$\\$\\,198{.}000$}: \\ro{no} vuelve al original, queda $1\\%$ más barato."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -859,7 +876,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

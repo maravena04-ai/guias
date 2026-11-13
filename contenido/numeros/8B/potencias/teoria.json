@@ -250,7 +250,7 @@
    "subtema": "8B-NUM-POT-04",
    "titulo": "Comparación de potencias",
    "explicacion": "Para comparar potencias se pueden calcular, o razonar: con \\textbf{igual exponente} es mayor la de mayor base; con \\textbf{igual base} (mayor que $1$) es mayor la de mayor exponente.",
-   "definicion": "",
+   "definicion": "\\text{igual exponente: }a<b\\Rightarrow a^n<b^n\\qquad\\text{igual base }a>1:\\ m<n\\Rightarrow a^m<a^n",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -319,7 +319,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "8B-NUM-POT-05",
@@ -623,7 +626,10 @@
    "explicacion": "Se respeta la prioridad: \\textbf{1)} paréntesis, \\textbf{2)} potencias, \\textbf{3)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{4)} sumas y restas.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Prioridad de las operaciones:",
+    "contenido": "\\text{1) paréntesis}\\\\\\text{2) potencias}\\\\\\text{3) multiplicaciones y divisiones, de izquierda a derecha}\\\\\\text{4) adiciones y sustracciones}"
+   },
    "importante": [
     "$2\\cdot5^2=50$ pero $(2\\cdot5)^2=100$: el exponente afecta solo a lo que está inmediatamente antes, salvo que haya paréntesis."
    ],
@@ -690,13 +696,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "8B-NUM-POT-10",
    "titulo": "Potencias y crecimiento",
    "explicacion": "Cuando una cantidad se multiplica por el mismo número en cada etapa, la cantidad en la etapa $n$ es una potencia. Un \\textbf{diagrama de árbol} ayuda a verlo.",
-   "definicion": "",
+   "definicion": "\\text{se parte de }1\\text{ y se multiplica por }a\\text{ en cada etapa: en la etapa }n\\text{ hay }a^n",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -757,6 +766,9 @@
    },
    "figuras": [
     "8B-NUM-POT-F003"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -767,7 +779,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -780,6 +795,17 @@
       "Cada hora se multiplica por $2$: $1\\cdot2\\cdot2\\cdot2=2^3=8$.[[fig:8B-NUM-POT-F004]]",
       "Contando en el dibujo: $1\\to2\\to4\\to8$ \\checkmark. Hay \\ro{$8$ bacterias}."
      ]
+    },
+    {
+     "enunciado": "Un cubo grande está armado con cubitos iguales: $5$ cubitos en cada arista. ¿Cuántos cubitos tiene en total?",
+     "pasos": [
+      "Se pide la cantidad total de cubitos.",
+      "Datos: $5$ cubitos por arista; el largo, el ancho y el alto son iguales.",
+      "$5\\cdot5\\cdot5=5^3=125$.",
+      "Cada capa tiene $5^2=25$ cubitos y hay $5$ capas: $25\\cdot5=125$ \\checkmark. Tiene \\ro{$125$ cubitos}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -824,6 +850,10 @@
    },
    "figuras": [
     "8B-NUM-POT-F004"
+   ],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
    ]
   }
  ]

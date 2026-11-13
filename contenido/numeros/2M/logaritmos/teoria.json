@@ -102,7 +102,7 @@
    "subtema": "2M-NUM-LOG-02",
    "titulo": "Cálculo de logaritmos",
    "explicacion": "Se busca el exponente escribiendo el argumento como potencia de la base.",
-   "definicion": "",
+   "definicion": "\\log_b a=c\\Leftrightarrow b^c=a\\qquad(b>0,\\ b\\neq1,\\ a>0)",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -169,13 +169,16 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-NUM-LOG-03",
    "titulo": "Logaritmos con fracciones y raíces",
    "explicacion": "Si el argumento es una fracción o una raíz, se escribe como potencia de la base con exponente negativo o fraccionario.",
-   "definicion": "",
+   "definicion": "\\log_b\\dfrac{1}{b^n}=-n\\qquad\\log_b\\sqrt[n]{b^m}=\\dfrac{m}{n}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -246,7 +249,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-NUM-LOG-04",
@@ -777,7 +783,7 @@
    "subtema": "2M-NUM-LOG-11",
    "titulo": "Ecuaciones exponenciales y logarítmicas simples",
    "explicacion": "Se usa la definición para pasar de una forma a la otra, o se igualan bases. Si las bases no se pueden igualar, se aplica logaritmo a ambos lados.",
-   "definicion": "",
+   "definicion": "b^x=b^y\\Leftrightarrow x=y\\qquad b^x=a\\Leftrightarrow x=\\log_b a=\\dfrac{\\log a}{\\log b}",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
@@ -844,7 +850,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "definicion"
+   ]
   },
   {
    "subtema": "2M-NUM-LOG-12",
@@ -854,7 +863,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -867,6 +879,17 @@
       "$2^t=1{.}024\\Rightarrow t=\\log_2 1{.}024=10$.",
       "$2^{10}=1{.}024$ \\checkmark. Pasan \\ro{$10$ horas}."
      ]
+    },
+    {
+     "enunciado": "Una población de aves crece un $10\\%$ cada año. ¿En cuántos años se duplica?",
+     "pasos": [
+      "Se pide cuántos años tarda la población en duplicarse.",
+      "Datos: crece $10\\%$ al año, factor $1{,}1$; se busca $x$ tal que $1{,}1^x=2$.",
+      "$x=\\log_{1{,}1}2=\\dfrac{\\log2}{\\log1{,}1}\\approx\\dfrac{0{,}3010}{0{,}0414}\\approx7{,}3$.",
+      "$1{,}1^7\\approx1{,}95<2<2{,}14\\approx1{,}1^8$ \\checkmark. Se duplica en \\ro{$7{,}3$ años}: al cumplir $8$ años ya es más del doble."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -909,7 +932,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }

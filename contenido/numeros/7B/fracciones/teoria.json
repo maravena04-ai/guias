@@ -29,7 +29,7 @@
    "subtema": "7B-NUM-FRAC-01",
    "titulo": "Representaciones de una fracción",
    "explicacion": "Una misma fracción puede representarse como parte de una figura, parte de una colección, parte de una medida o un punto en la recta. Lo importante es que las partes sean \\textbf{iguales}.",
-   "definicion": "",
+   "definicion": "\\dfrac{a}{b}:\\ \\text{el entero se divide en }b\\text{ partes iguales y se toman }a",
    "recordemos": "",
    "recuadro": null,
    "importante": [
@@ -97,6 +97,9 @@
     "7B-NUM-FRAC-F004",
     "7B-NUM-FRAC-F005",
     "7B-NUM-FRAC-F006"
+   ],
+   "complemento": [
+    "definicion"
    ]
   },
   {
@@ -417,12 +420,23 @@
    "subtema": "7B-NUM-FRAC-06",
    "titulo": "Fracciones en la recta numérica",
    "explicacion": "El \\textbf{denominador} indica en cuántas partes iguales se divide cada unidad; el \\textbf{numerador}, cuántas partes avanzamos desde el cero.",
-   "definicion": "",
+   "definicion": "\\dfrac{a}{b}:\\ \\text{cada unidad se divide en }b\\text{ partes iguales y se avanzan }a\\text{ partes desde el }0",
    "recordemos": "",
    "recuadro": null,
    "importante": [],
    "observacion": [],
-   "ejemplos": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{7}{4}=1\\dfrac{3}{4}$: cada unidad se divide en $4$ partes y se avanzan $7$; queda \\ro{entre $1$ y $2$}, $3$ partes después del $1$.",
+     "resolucion": "",
+     "origen": "complemento"
+    },
+    {
+     "enunciado": "$\\dfrac{2}{3}$ y $\\dfrac{4}{6}$ quedan en el \\ro{mismo punto} de la recta: son fracciones equivalentes.",
+     "resolucion": "",
+     "origen": "complemento"
+    }
+   ],
    "ilustracion": "[[fig:7B-NUM-FRAC-F009]]",
    "ejercicios": {
     "instruccion": "Ubicar en una recta numérica.",
@@ -441,6 +455,10 @@
    },
    "figuras": [
     "7B-NUM-FRAC-F009"
+   ],
+   "complemento": [
+    "definicion",
+    "ejemplos"
    ]
   },
   {
@@ -753,7 +771,10 @@
    "explicacion": "Para sumar o restar se alinean las comas. Para multiplicar se opera sin coma y el resultado lleva tantas cifras decimales como la suma de las de los factores. Para dividir se amplifican ambos números por $10$, $100$, \\dots hasta que el divisor sea entero.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Operaciones con decimales:",
+    "contenido": "+\\ \\text{y}\\ -:\\ \\text{se alinean las comas}\\\\\\cdot:\\ \\text{decimales del producto}=\\text{suma de los decimales de los factores}\\\\:\\ \\text{se amplifica hasta que el divisor sea entero}"
+   },
    "importante": [],
    "observacion": [
     "En la multiplicación de decimales \\textbf{no} se alinean las comas; se cuentan las cifras decimales de ambos factores."
@@ -812,7 +833,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-FRAC-12",
@@ -820,7 +844,10 @@
    "explicacion": "Se respeta la prioridad: \\textbf{1)} paréntesis, \\textbf{2)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{3)} adiciones y sustracciones.",
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Prioridad de las operaciones:",
+    "contenido": "\\text{1) paréntesis}\\\\\\text{2) multiplicaciones y divisiones, de izquierda a derecha}\\\\\\text{3) adiciones y sustracciones}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -865,7 +892,10 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro"
+   ]
   },
   {
    "subtema": "7B-NUM-FRAC-13",
@@ -875,7 +905,10 @@
    "explicacion_estandar": true,
    "definicion": "",
    "recordemos": "",
-   "recuadro": null,
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identificar qué se pregunta.}\\\\\\text{2) Identificar los datos útiles.}\\\\\\text{3) Pensar una estrategia y llevarla a cabo.}\\\\\\text{4) Comprobar la solución y responder.}"
+   },
    "importante": [],
    "observacion": [],
    "ejemplos": [
@@ -888,6 +921,17 @@
       "Jueves: $\\dfrac{2}{5}\\cdot30{.}000=12{.}000$; quedan $18{.}000$. Sábado: $\\dfrac{3}{4}\\cdot18{.}000=13{.}500$; quedan $4{.}500$.",
       "$12{.}000+13{.}500+4{.}500=30{.}000$ \\checkmark. \\ Le quedan \\ro{$\\$\\,4{.}500$}."
      ]
+    },
+    {
+     "enunciado": "Un estanque de $120$ litros está lleno hasta sus $\\dfrac{3}{4}$. Se usan $\\dfrac{2}{5}$ de lo que contiene. ¿Cuántos litros quedan?",
+     "pasos": [
+      "Se piden los litros que quedan en el estanque.",
+      "Datos: capacidad $120$ L; contiene $\\dfrac{3}{4}$; se usan $\\dfrac{2}{5}$ de lo que contiene.",
+      "Contiene $\\dfrac{3}{4}\\cdot120=90$ L; se usan $\\dfrac{2}{5}\\cdot90=36$ L; quedan $90-36=54$ L.",
+      "Quedan $\\dfrac{3}{5}$ de $90$: $\\dfrac{3}{5}\\cdot90=54$ \\checkmark. Quedan \\ro{$54$ litros}."
+     ],
+     "resolucion": "",
+     "origen": "complemento"
     }
    ],
    "ilustracion": "",
@@ -938,7 +982,11 @@
      }
     ]
    },
-   "figuras": []
+   "figuras": [],
+   "complemento": [
+    "recuadro",
+    "ejemplos"
+   ]
   }
  ]
 }
