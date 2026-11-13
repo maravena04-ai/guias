@@ -41,8 +41,9 @@ def _norm(t):
     return "".join(t.split()).lower()
 
 
-def ampliar(cod, specs, total=TOTAL):
-    cat = json.load(open(os.path.join(RAIZ, "curriculo", "algebra.json"), encoding="utf-8"))
+def ampliar(cod, specs, total=TOTAL, catalogo="algebra", habilidad=True):
+    """catalogo: "algebra" o "numeros". habilidad: Números no la usa en sus ejercicios."""
+    cat = json.load(open(os.path.join(RAIZ, "curriculo", f"{catalogo}.json"), encoding="utf-8"))
     ent = next(c for c in cat["contenidos"] if c["id"] == cod)
     ruta = os.path.join(RAIZ, ent["carpeta"], "ejercicios.json")
     doc = json.load(open(ruta, encoding="utf-8"))
@@ -122,8 +123,9 @@ def ampliar(cod, specs, total=TOTAL):
             r = {"id": f"{cod}-E{len(ej) + 1:03d}", "subtema": x.sub, "actividad": x.actividad, "dificultad": d,
                  "instruccion": x.instruccion, "instruccion_original": x.instruccion, "enunciado": e, "solucion": s,
                  "verificado": False, "seccion": k, "origen": ORIGEN}
-            r["habilidad"] = x.hab or habilidad_ejercicio(r)
-            r["habilidad_verificada"] = False
+            if habilidad:
+                r["habilidad"] = x.hab or habilidad_ejercicio(r)
+                r["habilidad_verificada"] = False
             ej.append(r)
             nuevos += 1
     doc["ejercicios"] = ej
