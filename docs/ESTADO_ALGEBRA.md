@@ -40,7 +40,13 @@ Comprobaciones:
 - Los 17 bancos compilan en PDF.
 - No hay enunciados repetidos dentro de un banco (se comparan sin espacios).
 
-## Lo que debes aprobar (no bloquea)
+## Aprobado en el menú (13-11-2026)
+
+Las 318 tarjetas del menú quedaron aprobadas sin cambios: los 17 OA con su catálogo de subtemas y las 301 secciones
+del banco (177 de las fichas y 124 nuevas). Quedó `oa_verificado: true` en los 17 contenidos y `verificado: true` en
+los 3.592 ejercicios. Las decisiones están guardadas en `curriculo/aprobaciones/algebra.json`.
+
+## Lo que quedaba por aprobar (los puntos 1, 2 y 4 ya están aprobados)
 
 1. **Ampliación del banco, por sección.** Cada sección nueva sale de un solo modelo: sus ejercicios tienen la misma
    forma y solo cambian los números. Por eso se aprueba el modelo, no ejercicio por ejercicio.
@@ -95,13 +101,16 @@ Comprobaciones:
 
 - **Teoría (aviso 7)**: hay 138 bloques con un solo ejemplo o sin definición explícita. Vienen así desde las fichas.
   Se completan cuando apruebes el contenido o si me pides que los redacte.
-- `verificado: true`: se marca contenido por contenido cuando des tu visto bueno.
+- Los ítems de alternativas (con su mezcla de dificultad, punto 7) y la habilidad de cada ejercicio (punto 6) no
+  pasaron por el menú.
+- Las guías TP de Álgebra todavía usan el banco anterior a la ampliación.
 
 ## Cómo se rehace
 
 ```
 python3 herramientas/fabricas/algebra_7b.py      # (y 8b, 1m, 2m, 2m_cuad, 3m, 4m): reescriben teoría, banco original e ítems
 python3 herramientas/fabricas/algebra_ampliacion.py   # agrega la ampliación al final de cada banco (idempotente)
+python3 herramientas/aplicar_aprobacion_algebra.py  # vuelve a marcar verificado / oa_verificado según tus decisiones
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 1M-ALG-SIST --pdf
 python3 herramientas/revision_algebra.py --pdf         # cuaderno de aprobación de la ampliación
