@@ -51,3 +51,20 @@ o dar un ejemplo, si la respuesta es una frase o si la solución es una figura.
   Para corregir el código de un distractor puntual: `curriculo/app/errores_asignacion.json` con `{"ID-ÍTEM:LETRA": "CÓDIGO"}`.
 - Pistas: `herramientas/web/pistas.py` escribe `curriculo/app/pistas.json`, que es la fuente editable (no pisa lo editado).
 - Menú de aprobación: `python3 herramientas/menu_app_etapa2.py`.
+
+# Preparación para el generador de guías (formato versión 3)
+
+| Campo | Dónde | Qué es |
+|---|---|---|
+| `grupo` | cada ejercicio | Grupo de casi clones: `<contenido>-S<sección>-<forma>`. Los ejercicios de un mismo grupo son el mismo ejercicio con otros números (`herramientas/web/forma.py`). |
+| `minutos` | cada ejercicio | Tiempo estimado para un estudiante promedio del nivel, en múltiplos de 0,5 (`herramientas/web/estimar.py`). |
+| `espacio` | cada ejercicio | Espacio de respuesta en la versión del estudiante: `linea`, `corto` (3 líneas), `medio` (6), `largo` (media página), `recta` (recta numérica) o `grafico` (plano con cuadrícula). |
+
+Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (`{"<contenido>-Snn": {"factor": 1.5, "espacio": "medio"}}`), que se llena con lo que el docente aprueba en el menú `herramientas/menu_estimaciones.py`.
+
+## Reglas del generador (`armar_guia.py receta`)
+
+- **Sin casi clones:** una guía usa a lo más un ejercicio por `grupo`. Si no alcanzan los grupos distintos, completa con hermanos y avisa.
+- **Filas A y B:** con `"versiones": 2` en la receta se escriben `<nombre>_A_…` y `<nombre>_B_…`. La fila B cambia cada pregunta por un hermano del mismo grupo y dificultad; si no hay, por otra de la misma sección y dificultad, y después del mismo subtema y dificultad. Con `"version": "B"` se arma solo la fila B.
+- **Espacio de respuesta:** con `"espacio_respuesta": true`, la versión del estudiante deja bajo cada ejercicio el espacio de su campo `espacio` (y dibuja la recta o el plano cuando corresponde).
+- **Duración:** el encabezado de talleres y guías con teoría dice «unos N minutos» (suma de `minutos`, redondeada a 5).

@@ -92,7 +92,7 @@
   \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
 % \tituloguia: igual a \titulobanco pero con el título libre (guías armadas a pedido con armar_guia.py)
 \newcommand{\tituloguia}[3]{%
-  \begin{center}{\LARGE\bfseries #1}\\[4pt]{\large #2}\\[2pt]{\small #3}\end{center}
+  \begin{center}{\LARGE\bfseries #1}\\[4pt]\if\relax\detokenize{#2}\relax\else{\large #2}\\[2pt]\fi{\small #3}\end{center}
   \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
 \newcommand{\seccion}[2]{\needspace{8\baselineskip}\section*{#1}\if\relax\detokenize{#2}\relax\else\textit{#2}\par\smallskip\fi}
 % \oa{número}{texto oficial del OA}{nivel}

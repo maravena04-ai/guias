@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from respuesta import analizar_completo as analizar  # noqa: E402
 from tex_web import formula_web, formulas, restos, texto_web  # noqa: E402
 from errores import CATALOGO, clasificar  # noqa: E402
-import hashlib  # noqa: E402
-import re  # noqa: E402
+from forma import forma, grupo  # noqa: E402
+from estimar import estimar, secciones_de  # noqa: E402
 
 RUTA_PISTAS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "curriculo", "app")
 
@@ -30,16 +30,9 @@ def _json_o_vacio(nombre):
     return json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else {}
 
 
-def forma(t):
-    """Huella de la forma del enunciado (números y letras sueltas reemplazados): dos ejercicios con la misma forma
-    son casi iguales."""
-    f = re.sub(r"\d+(\{[.,]\}\d+)*", "#", t)
-    f = re.sub(r"\b[a-z]\b", "v", f)
-    return hashlib.sha1(f.encode("utf-8")).hexdigest()[:8]
-
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EJES = ("algebra", "numeros")
-VERSION = 2
+VERSION = 3
 PISTAS, ASIGNACION = {}, {}
 
 
@@ -104,12 +97,15 @@ def exportar_eje(eje, F, R):
                 sec["pistas"] = [{"tipo": p["tipo"], "html": tw(p["tex"], clave)} for p in pi["pistas"]]
                 sec["pistas_aprobadas"] = pi.get("aprobada", False)
             cont["secciones"].append(sec)
+        instr = secciones_de(ej or {})
         for e in (ej or {}).get("ejercicios", []):
             a = analizar(e)
+            est = estimar(e, instr.get(e["seccion"], ""), f"{c['id']}-S{e['seccion']:02d}")
             x = {"id": e["id"], "subtema": e["subtema"], "dificultad": e["dificultad"], "actividad": e.get("actividad"),
                  "instruccion": tw(e.get("instruccion", ""), e["id"]), "enunciado": tw(e["enunciado"], e["id"]),
                  "solucion": tw(e["solucion"], e["id"]), "correccion": a["correccion"], "verificado": e.get("verificado", False),
-                 "familia": f"{c['id']}-S{e['seccion']:02d}", "forma": forma(e["enunciado"])}
+                 "familia": f"{c['id']}-S{e['seccion']:02d}", "forma": forma(e["enunciado"]),
+                 "grupo": grupo(c["id"], e), "minutos": est["minutos"], "espacio": est["espacio"]}
             if a["respuesta"]:
                 x["respuesta"] = a["respuesta"]
             else:

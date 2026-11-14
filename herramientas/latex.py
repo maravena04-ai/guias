@@ -41,6 +41,21 @@ PREAMBULO_BANCO = r"""\documentclass[11pt,letterpaper]{article}
 """
 
 
+ESPACIO_CM = {"linea": 0.8, "corto": 2, "medio": 3.8, "largo": 8}
+
+
+def espacio_tex(esp):
+    """Espacio de respuesta bajo un ejercicio en la versión del estudiante (herramientas/web/estimar.py)."""
+    if esp == "recta":
+        return (r"\par\smallskip{\centering\begin{tikzpicture}\draw[{Stealth}-{Stealth}] (-7.3,0)--(7.3,0);"
+                r"\foreach \x in {-7,...,7} \draw (\x*0.95,0.12)--(\x*0.95,-0.12);\end{tikzpicture}\par}")
+    if esp == "grafico":
+        return (r"\par\smallskip{\centering\begin{tikzpicture}[scale=0.45]\draw[gray!35,very thin] (-6,-5) grid (6,5);"
+                r"\draw[-{Stealth}] (-6.3,0)--(6.4,0) node[right]{\small $x$};\draw[-{Stealth}] (0,-5.3)--(0,5.4) "
+                r"node[above]{\small $y$};\end{tikzpicture}\par}")
+    return f"\\par\\vspace{{{ESPACIO_CM.get(esp, 2)}cm}}"
+
+
 def _lista(items, start, cols, sol=False):
     out = []
     if cols > 1:
@@ -48,7 +63,8 @@ def _lista(items, start, cols, sol=False):
     opt = f"start={start}" + (",itemsep=1pt" if sol else "")
     out.append(f"\\begin{{enumerate}}[{opt}]")
     for e in items:
-        out.append("\\item " + (tx(e["solucion"]) if sol else f"\\dif{{{e['dificultad']}}} " + tx(e["enunciado"])))
+        out.append("\\item " + (tx(e["solucion"]) if sol else f"\\dif{{{e['dificultad']}}} " + tx(e["enunciado"])
+                                 + e.get("_espacio_tex", "")))
     out.append("\\end{enumerate}")
     if cols > 1:
         out.append("\\end{multicols}")

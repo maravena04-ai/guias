@@ -24,6 +24,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import latex as L  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+from forma import grupo as _grupo  # noqa: E402
+from estimar import estimar, secciones_de  # noqa: E402
 
 RAIZ = L.RAIZ
 SALIDA = os.path.join(RAIZ, "salida")
@@ -113,25 +116,84 @@ def _orden(nom_orden):
     return lambda r: (nom_orden.get(r["subtema"], 999), r["id"])
 
 
-def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=()):
-    """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra)."""
+def grupo(r):
+    """Grupo de casi clones del registro (herramientas/web/forma.py)."""
+    return _grupo("-".join(r["id"].split("-")[:3]), r)
+
+
+def _muestra(cand, n, rng, vistos):
+    """n registros de cand, a lo más uno por grupo de casi clones (vistos: grupos ya usados en la guía). Si no
+    alcanzan los grupos distintos, completa con hermanos y avisa."""
+    cand = list(cand)
+    rng.shuffle(cand)
+    out = []
+    for r in cand:
+        if len(out) == n:
+            break
+        if grupo(r) not in vistos:
+            out.append(r)
+            vistos.add(grupo(r))
+    if len(out) < n:
+        resto = [r for r in cand if r not in out][:n - len(out)]
+        if resto:
+            print(f"  aviso: no hay {n} ejercicios distintos; {len(resto)} son casi clones de otros de la guía")
+        out += resto
+        vistos.update(grupo(r) for r in resto)
+    return out
+
+
+def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
+    """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra).
+    Usa a lo más uno por grupo de casi clones (vistos se comparte entre las llamadas de una misma guía)."""
+    vistos = set() if vistos is None else vistos
     pool = [r for r in pool if r["id"] not in excluir]
     elegidos = [r for r in pool if r["id"] in fijos]
+    vistos.update(grupo(r) for r in elegidos)
     resto = [r for r in pool if r["id"] not in fijos]
     if isinstance(dificultad, dict):
         for d, n in dificultad.items():
             cand = [r for r in resto if r["dificultad"] == d]
-            elegidos += rng.sample(cand, min(n, len(cand)))
+            elegidos += _muestra(cand, min(n, len(cand)), rng, vistos)
             if len(cand) < n:
                 print(f"  aviso: se pidieron {n} de dificultad {d} y solo hay {len(cand)}")
     else:
         if dificultad:
             resto = [r for r in resto if r["dificultad"] in dificultad]
         falta = max(0, (cantidad or len(resto)) - len(elegidos))
-        elegidos += rng.sample(resto, min(falta, len(resto)))
+        elegidos += _muestra(resto, min(falta, len(resto)), rng, vistos)
         if falta > len(resto):
             print(f"  aviso: se pidieron {cantidad} y solo hay {len(resto) + len(fijos)} disponibles")
     return elegidos
+
+
+def version_b(sel, pools, rng):
+    """Versión B de una guía: cada registro se cambia por otro que no esté en la versión A, en este orden de
+    preferencia: un hermano (mismo grupo de casi clones), otro de la misma sección y dificultad, otro del mismo
+    subtema y dificultad. Si no hay, se repite el de la versión A y se avisa."""
+    usados = {x["id"] for v in sel.values() for x in v}
+    out, repetidos = {}, 0
+    for t, lista in sel.items():
+        pool = pools.get(t, [])
+        out[t] = []
+        for x in lista:
+            criterios = (lambda r: grupo(r) == grupo(x) and r["dificultad"] == x["dificultad"],
+                         lambda r: grupo(r) == grupo(x),
+                         lambda r: r.get("seccion") is not None and r.get("seccion") == x.get("seccion")
+                         and r["subtema"] == x["subtema"] and r["dificultad"] == x["dificultad"],
+                         lambda r: r["subtema"] == x["subtema"] and r["dificultad"] == x["dificultad"])
+            nuevo = None
+            for crit in criterios:
+                cand = [r for r in pool if r["id"] not in usados and crit(r)]
+                if cand:
+                    nuevo = rng.choice(cand)
+                    break
+            if nuevo is None:
+                nuevo, repetidos = x, repetidos + 1
+            usados.add(nuevo["id"])
+            out[t].append(nuevo)
+    if repetidos:
+        print(f"  aviso: versión B repite {repetidos} pregunta(s) de la versión A (no hay otra equivalente)")
+    return out
 
 
 def datos_receta(r):
@@ -145,7 +207,11 @@ def datos_receta(r):
         c, t, e, i = contenido(cod)
         cats.append(c)
         teo.update({b["subtema"]: b for b in t["bloques"]})
-        ejs += [x for x in e["ejercicios"] if x["subtema"] in subtemas]
+        instr = secciones_de(e)
+        for x in e["ejercicios"]:
+            if x["subtema"] in subtemas:
+                est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
+                ejs.append(dict(x, _min=est["minutos"], _esp=est["espacio"]))
         its += [x for x in i["items"] if x["subtema"] in subtemas]
     orden = {s: k for k, s in enumerate(subtemas)}
     return cats, teo, ejs, its, orden
@@ -157,16 +223,17 @@ def armar(r):
     cats, teo, ejs, its, orden = datos_receta(r)
     fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
     tipo = r["tipo"]
+    vistos = set()
     sel = {"sm": [], "vf": [], "tp": [], "ej": []}
     sm = [x for x in its if x["tipo"] == "seleccion_multiple"]
     vf = [x for x in its if x["tipo"] == "verdadero_falso"]
     tp = [x for x in its if x["tipo"] == "terminos_pareados"]
     if tipo == "alternativas":
-        sel["sm"] = elegir(sm, r.get("cantidad", 10), r.get("dificultad"), rng, fijos, excl)
+        sel["sm"] = elegir(sm, r.get("cantidad", 10), r.get("dificultad"), rng, fijos, excl, vistos)
     elif tipo == "ticket":
         assert len(r["subtemas"]) == 1 and 3 <= r.get("cantidad", 3) <= 5, "ticket: un subtema y de 3 a 5 preguntas"
         pool = [x for x in sm + vf if x["tipo"] in ["seleccion_multiple" if t == "SM" else "verdadero_falso" for t in r.get("tipos", ["SM", "VF"])]]
-        el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl)
+        el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl, vistos)
         sel["sm"] = [x for x in el if x["tipo"] == "seleccion_multiple"]
         sel["vf"] = [x for x in el if x["tipo"] == "verdadero_falso"]
     elif tipo in ("teoria", "taller"):
@@ -175,20 +242,24 @@ def armar(r):
         por_sub = r.get("ejercicios_por_subtema")
         if por_sub:
             for s in r["subtemas"]:
-                sel["ej"] += elegir([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng, fijos, excl)
+                sel["ej"] += elegir([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng, fijos, excl, vistos)
         else:
-            sel["ej"] = elegir(pool, r.get("cantidad", 20), r.get("dificultad"), rng, fijos, excl)
+            sel["ej"] = elegir(pool, r.get("cantidad", 20), r.get("dificultad"), rng, fijos, excl, vistos)
         if tipo == "taller" and r.get("items_sm"):
-            sel["sm"] = elegir(sm, r["items_sm"], None, rng, fijos, excl)
+            sel["sm"] = elegir(sm, r["items_sm"], None, rng, fijos, excl, vistos)
     elif tipo == "prueba":
         cant = r.get("cantidad_por_tipo", {})
         dif = r.get("dificultad")
-        sel["sm"] = elegir(sm, cant.get("seleccion_multiple", 0), dif, rng, fijos, excl) if cant.get("seleccion_multiple") else []
-        sel["vf"] = elegir(vf, cant.get("verdadero_falso", 0), dif, rng, fijos, excl) if cant.get("verdadero_falso") else []
-        sel["tp"] = elegir(tp, cant.get("terminos_pareados", 0), None, rng, fijos, excl) if cant.get("terminos_pareados") else []
-        sel["ej"] = elegir(ejs, cant.get("desarrollo", 0), dif, rng, fijos, excl) if cant.get("desarrollo") else []
+        sel["sm"] = elegir(sm, cant.get("seleccion_multiple", 0), dif, rng, fijos, excl, vistos) if cant.get("seleccion_multiple") else []
+        sel["vf"] = elegir(vf, cant.get("verdadero_falso", 0), dif, rng, fijos, excl, vistos) if cant.get("verdadero_falso") else []
+        sel["tp"] = elegir(tp, cant.get("terminos_pareados", 0), None, rng, fijos, excl, vistos) if cant.get("terminos_pareados") else []
+        sel["ej"] = elegir(ejs, cant.get("desarrollo", 0), dif, rng, fijos, excl, vistos) if cant.get("desarrollo") else []
     else:
         sys.exit("tipo de guía desconocido: " + tipo)
+    if r.get("version", "A") == "B":
+        pools = {"sm": sm, "vf": vf, "tp": tp,
+                 "ej": [x for x in ejs if not r.get("actividades") or x["actividad"] in r["actividades"]]}
+        sel = version_b(sel, pools, random.Random(r.get("semilla", 1) + 1))
     k = _orden(orden)
     for t in sel:
         sel[t].sort(key=k)
@@ -213,8 +284,17 @@ def grupos_instruccion(ejs, docente):
     return res
 
 
+def minutos(sel):
+    """Tiempo estimado de los ejercicios de desarrollo de la guía, redondeado a 5 minutos."""
+    m = sum(e.get("_min", 0) for e in sel["ej"])
+    return int(5 * round(m / 5)) if m >= 5 else int(round(m))
+
+
 def tex_receta(r, docente):
     cats, teo, sel = armar(r)
+    if not docente and r.get("espacio_respuesta"):
+        sel["ej"] = [dict(e, _espacio_tex=L.espacio_tex(e["_esp"])) for e in sel["ej"]]
+    dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and minutos(sel) else ""
     nom = nombres_subtemas()
     nivel = cats[0]["nivel"]
     cab = dict(titulo=r.get("titulo", "Guía"), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
@@ -243,10 +323,10 @@ def tex_receta(r, docente):
             secs.append(dict(titulo=nom[s], instruccion=instr, columnas=1, columnas_solucion=1,
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
     if tipo == "taller":
-        tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else ""),
+        tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else "") + dur,
                       titulo_libre=True)
     else:
-        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False))
+        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur)
     if not docente:
         tex = _sin_solucionario(tex)
     return tex
@@ -257,7 +337,7 @@ def _sin_solucionario(tex):
     return tex if i < 0 else tex[:i] + "\\end{document}"
 
 
-def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False):
+def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur=""):
     """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
     previo, desde = None, 1
     for s in secs:
@@ -265,7 +345,7 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False):
         desde = s["_desde"] + len(s["ejercicios"])
         previo = s["subtema"]
     t = [L.PREAMBULO_BANCO, f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
-         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}}}",
+         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}",
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
@@ -275,7 +355,7 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False):
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
         t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
-        t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}" for e in s["ejercicios"]]
+        t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
         ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
         if con_ficha and ult and b["ejercicios"]["lista"]:  # ejercicios de la ficha del mismo subtema
@@ -348,6 +428,12 @@ def doc_receta(ruta, pdf):
         c, teo, ej, it = contenido(r["contenido"])
         escribir(base + "_docente", guia_tp.guia(r, c, teo, ej, it, True), pdf, carpeta)
         escribir(base + "_estudiante", guia_tp.guia(r, c, teo, ej, it, False), pdf, carpeta)
+        return
+    if r.get("versiones") == 2:      # filas A y B: misma guía con otros ejercicios equivalentes
+        for v in ("A", "B"):
+            rv = dict(r, version=v, subtitulo=(r.get("subtitulo", "") + f" (Fila {v})").strip())
+            escribir(f"{base}_{v}_docente", tex_receta(rv, True), pdf, carpeta)
+            escribir(f"{base}_{v}_estudiante", tex_receta(rv, False), pdf, carpeta)
         return
     escribir(base + "_docente", tex_receta(r, True), pdf, carpeta)
     escribir(base + "_estudiante", tex_receta(r, False), pdf, carpeta)
