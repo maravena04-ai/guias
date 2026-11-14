@@ -64,3 +64,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import huellas  # congela lo recién aprobado (regla 13)
+    huellas.main()

@@ -267,6 +267,10 @@ def main():
         if n > 1:
             inf.error(1, k, f"código repetido {n} veces")
 
+    # ids aprobados congelados (regla 13)
+    import huellas
+    huellas.revisar(inf)
+
     # ------------------------------------------------------------ informe
     print("Contenidos migrados:")
     for cod, nb, ne, ni, de, di in resumen:
