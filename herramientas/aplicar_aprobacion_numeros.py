@@ -5,22 +5,33 @@
                                        se editó, se reemplaza la de la sección.
 - Tarjeta IT-<subtema> aprobada     -> verificado: true en los ítems guardados en la decisión.
 Solo agrega aprobaciones: no quita verificado: true a lo que ya estaba aprobado antes de este menú.
-Uso (desde la raíz):  python3 herramientas/aplicar_aprobacion_numeros.py"""
+También sirve para el menú de secciones completadas (los dos ejes): se le pasa la ruta del archivo de decisiones.
+Uso (desde la raíz):  python3 herramientas/aplicar_aprobacion_numeros.py [curriculo/aprobaciones/<archivo>.json]"""
 import json
 import os
+import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OK = {"aprobada", "editada"}
 
 
 def main():
-    dec = json.load(open(os.path.join(RAIZ, "curriculo", "aprobaciones", "numeros.json"), encoding="utf-8"))["decisiones"]
+    arg = [a for a in sys.argv[1:] if a.endswith(".json")]
+    ruta_dec = arg[0] if arg else os.path.join(RAIZ, "curriculo", "aprobaciones", "numeros.json")
+    dec = json.load(open(ruta_dec, encoding="utf-8"))["decisiones"]
     ok = {k: d for k, d in dec.items() if d["estado"] in OK}
     ej_ok = {i for k, d in ok.items() if not k.startswith("IT-") for i in d["ejercicios"]}
     it_ok = {i for k, d in ok.items() if k.startswith("IT-") for i in d["ejercicios"]}
-    ruta_cat = os.path.join(RAIZ, "curriculo", "numeros.json")
-    cat = json.load(open(ruta_cat, encoding="utf-8"))
     n = {"oa": 0, "ej": 0, "it": 0, "instr": 0}
+    for eje in ("numeros", "algebra"):
+        aplicar_eje(eje, ok, ej_ok, it_ok, n)
+    print(f"OA verificados ahora: {n['oa']} · ejercicios: {n['ej']} · ítems: {n['it']} · instrucciones editadas: {n['instr']}")
+
+
+def aplicar_eje(eje, ok, ej_ok, it_ok, n):
+    ruta_cat = os.path.join(RAIZ, "curriculo", f"{eje}.json")
+    cat = json.load(open(ruta_cat, encoding="utf-8"))
+    oa0 = n["oa"]
     for c in cat["contenidos"]:
         if f"{c['id']}-CAT" in ok and not c.get("oa_verificado"):
             c["oa_verificado"] = True
@@ -46,9 +57,9 @@ def main():
                 n["it"] += 1
         with open(ruta_i, "w", encoding="utf-8") as f:
             json.dump(di, f, ensure_ascii=False, indent=1)
-    with open(ruta_cat, "w", encoding="utf-8") as f:
-        json.dump(cat, f, ensure_ascii=False, indent=1)
-    print(f"OA verificados ahora: {n['oa']} · ejercicios: {n['ej']} · ítems: {n['it']} · instrucciones editadas: {n['instr']}")
+    if n["oa"] != oa0:
+        with open(ruta_cat, "w", encoding="utf-8") as f:
+            json.dump(cat, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

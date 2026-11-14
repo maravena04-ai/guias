@@ -79,6 +79,8 @@ def g_factoriza(d, r):
         A_, B_, C_ = de_raices(r1, r2)
         return f"${EQ0(A_, B_, C_)}$", SOLS(A_, B_, C_)
     r1, r2 = r.sample([v for v in range(-8, 9) if v != 0], 2)
+    while r1 + r2 == 0:                       # si no, queda x(x)=K
+        r1, r2 = r.sample([v for v in range(-8, 9) if v != 0], 2)
     c_ = nz(r, -6, 6)
     # x(x + c) = K  con raíces r1, r2:  x^2 - (r1+r2)x + r1 r2 = 0
     cc = -(r1 + r2)
