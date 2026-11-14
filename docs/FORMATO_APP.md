@@ -36,3 +36,18 @@ el validador da error. Para cambiarlo a propósito: `python3 herramientas/huella
 `herramientas/web/respuesta.py`: en Álgebra cada `\ro{…}` es una parte; en Números, la última fórmula de la
 solución (lo que sigue al último = o ≈). Es con pauta si el enunciado pide justificar, explicar, representar, comparar
 o dar un ejemplo, si la respuesta es una frase o si la solución es una figura.
+
+# Etapa 2: retroalimentación y variedad
+
+| Campo | Dónde | Contenido |
+|---|---|---|
+| `errores_codigo` | cada ítem de selección múltiple | `{letra: código}` del catálogo de errores para cada distractor. |
+| `familia` | cada ejercicio | Sección del banco (`<contenido>-Snn`): ejercicios del mismo tipo. La app no debería dar dos seguidos de la misma familia. |
+| `forma` | cada ejercicio | Huella de la forma del enunciado: igual forma = ejercicio casi igual con otros números. |
+| `secciones[].pistas` | cada contenido | Dos pistas por sección: `idea` (definición o recuadro) y `ejemplo` (ejemplo resuelto de la teoría). |
+| `errores.json` | archivo aparte | Catálogo: código → grupo, nombre y mensaje para el estudiante. |
+
+- Catálogo y clasificador: `herramientas/web/errores.py` (reglas por patrones, de lo específico a lo general).
+  Para corregir el código de un distractor puntual: `curriculo/app/errores_asignacion.json` con `{"ID-ÍTEM:LETRA": "CÓDIGO"}`.
+- Pistas: `herramientas/web/pistas.py` escribe `curriculo/app/pistas.json`, que es la fuente editable (no pisa lo editado).
+- Menú de aprobación: `python3 herramientas/menu_app_etapa2.py`.

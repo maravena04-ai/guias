@@ -18,10 +18,29 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from respuesta import analizar_completo as analizar  # noqa: E402
 from tex_web import formula_web, formulas, restos, texto_web  # noqa: E402
+from errores import CATALOGO, clasificar  # noqa: E402
+import hashlib  # noqa: E402
+import re  # noqa: E402
+
+RUTA_PISTAS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "curriculo", "app")
+
+
+def _json_o_vacio(nombre):
+    ruta = os.path.join(RUTA_PISTAS, nombre)
+    return json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else {}
+
+
+def forma(t):
+    """Huella de la forma del enunciado (números y letras sueltas reemplazados): dos ejercicios con la misma forma
+    son casi iguales."""
+    f = re.sub(r"\d+(\{[.,]\}\d+)*", "#", t)
+    f = re.sub(r"\b[a-z]\b", "v", f)
+    return hashlib.sha1(f.encode("utf-8")).hexdigest()[:8]
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EJES = ("algebra", "numeros")
-VERSION = 1
+VERSION = 2
+PISTAS, ASIGNACION = {}, {}
 
 
 def _cargar(c, nombre):
@@ -76,11 +95,21 @@ def exportar_eje(eje, F, R):
                 bl["ejemplos"].append(x)
             cont["teoria"].append(bl)
         cont["ejercicios"] = []
+        cont["secciones"] = []
+        for s in (ej or {}).get("banco", {}).get("secciones", []):
+            clave = f"{c['id']}-S{s['n']:02d}"
+            sec = {"id": clave, "titulo": tw(s["titulo"], clave), "instruccion": tw(s.get("instruccion", ""), clave)}
+            pi = PISTAS.get(clave)
+            if pi:
+                sec["pistas"] = [{"tipo": p["tipo"], "html": tw(p["tex"], clave)} for p in pi["pistas"]]
+                sec["pistas_aprobadas"] = pi.get("aprobada", False)
+            cont["secciones"].append(sec)
         for e in (ej or {}).get("ejercicios", []):
             a = analizar(e)
             x = {"id": e["id"], "subtema": e["subtema"], "dificultad": e["dificultad"], "actividad": e.get("actividad"),
                  "instruccion": tw(e.get("instruccion", ""), e["id"]), "enunciado": tw(e["enunciado"], e["id"]),
-                 "solucion": tw(e["solucion"], e["id"]), "correccion": a["correccion"], "verificado": e.get("verificado", False)}
+                 "solucion": tw(e["solucion"], e["id"]), "correccion": a["correccion"], "verificado": e.get("verificado", False),
+                 "familia": f"{c['id']}-S{e['seccion']:02d}", "forma": forma(e["enunciado"])}
             if a["respuesta"]:
                 x["respuesta"] = a["respuesta"]
             else:
@@ -94,6 +123,8 @@ def exportar_eje(eje, F, R):
                 x["alternativas"] = [tw(alt, i["id"]) for alt in i["alternativas"]]
                 x["clave"] = i["clave"]
                 x["errores"] = {k: tw(v, i["id"]) for k, v in i.get("errores", {}).items()}
+                x["errores_codigo"] = {k: ASIGNACION.get(f"{i['id']}:{k}") or clasificar(v, c["id"])
+                                       for k, v in i.get("errores", {}).items()}
             else:
                 for k, v in i.items():
                     if k not in x and k not in ("enunciado",):
@@ -107,6 +138,8 @@ def main():
     dest = os.path.join(RAIZ, "salida", "app")
     os.makedirs(dest, exist_ok=True)
     F, R, resumen = [], collections.defaultdict(list), {}
+    global PISTAS, ASIGNACION
+    PISTAS, ASIGNACION = _json_o_vacio("pistas.json"), _json_o_vacio("errores_asignacion.json")
     for eje in EJES:
         d = exportar_eje(eje, F, R)
         json.dump(d, open(os.path.join(dest, f"{eje}.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -121,6 +154,11 @@ def main():
                         "bloques_teoria": sum(len(c["teoria"]) for c in d["contenidos"])}
     resumen["latex_fuera_de_formula"] = {k: {"n": len(v), "ejemplos": v[:5]} for k, v in sorted(R.items(), key=lambda x: -len(x[1]))}
     resumen["formulas"] = len(F)
+    cat = {k: {"grupo": v["grupo"], "nombre": v["nombre"], "mensaje": texto_web(v["mensaje"])} for k, v in CATALOGO.items()}
+    for k, v in cat.items():
+        for f, d in formulas(v["mensaje"]):
+            F.append({"id": k, "f": f, "d": d})
+    json.dump(cat, open(os.path.join(dest, "errores.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(F, open(os.path.join(dest, "formulas.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(resumen, open(os.path.join(dest, "resumen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(resumen, ensure_ascii=False, indent=1)[:3000])

@@ -15,7 +15,7 @@ import re
 TEXTO_SIMPLE = {"\\dots": "…", "\\ldots": "…", "\\checkmark": "✓", "\\quad": "\u2003", "\\qquad": "\u2003\u2003",
                 "\\%": "%", "\\&": "&amp;", "\\#": "#", "\\_": "_", "\\,": "\u2009", "\\;": " ", "\\ ": " ",
                 "\\desafio": "<strong>(Desafío)</strong> ", "\\par": "<br>", "\\newline": "<br>", "\\noindent": "",
-                "\\smallskip": "", "\\medskip": "", "\\bigskip": "", "\\centering": "", "\\hfill": " "}
+                "\\fp": '<span class="ficha mas">+</span>', "\\fn": '<span class="ficha menos">−</span>', "\\smallskip": "", "\\medskip": "", "\\bigskip": "", "\\centering": "", "\\hfill": " "}
 ENVOLTORIOS = {"\\textbf": ("<strong>", "</strong>"), "\\textit": ("<em>", "</em>"), "\\emph": ("<em>", "</em>"),
                "\\underline": ("<u>", "</u>"), "\\textsf": ("", ""), "\\text": ("", ""), "\\mbox": ("", ""),
                "\\fbox": ('<span class="caja">', "</span>"), "\\ro": ('<span class="ro">', "</span>"),
