@@ -196,7 +196,7 @@ def ent8():
     return [
         S("01", "Multiplicación de enteros", "practica", "Calcula el producto o encuentra el factor que falta.", g_e8_mult, 3, 3),
         S("02", "Negativo por negativo", "representacion", "Completa el patrón o explica, según se pida.", g_e8_patron, 1, 1),
-        S("03", "Por 0, por 1 y por −1", "practica", "Calcula el producto o responde la pregunta.", g_e8_01, 2, 2),
+        S("03", "Por 0, por 1 y por $-1$", "practica", "Calcula el producto o responde la pregunta.", g_e8_01, 2, 2),
         S("04", "Signo de un producto", "practica", "Calcula el producto o determina su signo sin calcular.", g_e8_signo, 2, 2),
         S("05", "División de enteros", "practica", "Calcula el cociente o encuentra el divisor que falta.", g_e8_div, 3, 3),
         S("06", "Multiplicación y división", "practica", "Relaciona la multiplicación y la división como se pide.",

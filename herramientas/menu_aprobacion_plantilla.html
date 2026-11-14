@@ -204,7 +204,7 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
         ${g.explicacion ? `<div class="expl">${nuevo(g.exp_nueva)}${g.explicacion}</div>` : ""}
         ${caja}
         <div class="ejemplos"><span class="lbl">Ejemplos resueltos</span>
-          <ol class="ej">${g.ejemplos.map(e => `<li>${nuevo(e[2])}${e[0]}<span class="sol">${e[3] ? '<span class="tag nueva">Resolución nueva</span> ' : ""}Resolución: ${e[1]}</span></li>`).join("")}</ol></div>
+          <ol class="ej">${g.ejemplos.map(e => `<li>${nuevo(e[2])}${e[0]}${e[1] ? `<span class="sol">${e[3] ? '<span class="tag nueva">Resolución nueva</span> ' : ""}Resolución: ${e[1]}</span>` : ""}</li>`).join("")}</ol></div>
         <label><span class="lbl">Comentario para Claude (si pides cambios)</span><textarea class="com" id="c-${g.id}" rows="1"></textarea></label>
         <div class="acciones"><button class="b ok" type="button">Aprobar</button><button class="b redo" type="button">Pedir cambios</button>
           <button class="undo" type="button" hidden>Volver a pendiente</button><span class="nota" aria-live="polite"></span></div>`;
@@ -214,7 +214,7 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
       a.innerHTML = `
         <div class="cab"><div><h2>Sección ${g.seccion}: ${g.titulo}</h2><span class="cod">${g.id} · ${n} ejercicio${n > 1 ? "s" : ""} (B ${g.dif.B}, M ${g.dif.M}, A ${g.dif.A})</span></div>
           <span class="estado pendiente">Pendiente</span></div>
-        <div class="meta">${g.origen === "nueva" ? '<span class="tag nueva">Nueva</span>' : '<span class="tag">De tus fichas</span>'}<span class="tag">${g.actividad}</span>${g.subtemas.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+        <div class="meta">${g.origen !== "ficha" ? '<span class="tag nueva">Nueva</span>' : '<span class="tag">De tus fichas</span>'}<span class="tag">${g.actividad}</span>${g.subtemas.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
         <div class="ejemplos"><span class="lbl">${n > muestra.length ? "Un ejercicio de cada dificultad" : "Ejercicios"}</span>
           <ol class="ej">${muestra.map(li).join("")}</ol>
           ${n > muestra.length ? `<button class="ver" type="button">Ver los ${n} ejercicios</button>` : ""}</div>
