@@ -15,7 +15,7 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
 | `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (los scripts originales); `migracion/` (cómo se migró 7°). |
 | `legado/bancos_a_mano/` | Bancos de enteros escritos a mano. El de 7° ya está en datos; los de 8° y 1° medio, pendientes. |
-| `docs/` | Este archivo, `ESTANDAR.md`, `PROPUESTA_7B.md`, `ESTADO_NIVELES.md` (migración de 8° a 4° medio), las tablas `PROPUESTA_<NIVEL>_tablas.md` y la progresión en .tex. |
+| `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. En `docs/historico/` quedan las propuestas, pendientes e informes de la migración, ya aplicados. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
 Por ahora solo 7° básico está migrado (estado `migrado` en `numeros.json`). Los demás niveles se siguen produciendo con las fábricas.
@@ -66,7 +66,7 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 
 `id`, `subtema`, `actividad`, `dificultad`, `instruccion`, `instruccion_original`, `enunciado`, `solucion`, `figura` (opcional), `ayuda` (opcional), `verificado`, `seccion`.
 
-- `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/PENDIENTES_INSTRUCCIONES_7B.md`). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
+- `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/historico/PENDIENTES_INSTRUCCIONES_7B.md`). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
 - `ayuda` (opcional): estrategia o recordatorio ("Simplifica antes de multiplicar"). Se imprime en cursiva bajo la instrucción.
 
 ## Campos de teoría en modo matemático (teoria.json)
