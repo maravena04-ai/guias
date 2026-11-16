@@ -1,0 +1,55 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[above right=1pt, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (A) at (-1.504,-0.547);
+  \node[font=\small] at (-1.785,-0.65) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.504,-0.547);
+  \node[font=\small] at (1.785,-0.65) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (P) at (-0.278,1.576);
+  \node[font=\small] at (-0.33,1.871) {$P$};
+  \fill (P) circle (1.1pt);
+  \draw[] (A) -- (O) -- (B);
+  \draw[] (A) -- (P) -- (B);
+  \pic[angx=5mm, "$\alpha$"] {angle=A--O--B};
+  \pic[angx=6mm, "$\beta$"] {angle=A--P--B};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[below left, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (A) at (-1.6,0);
+  \node[font=\small] at (-1.9,0) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.6,0);
+  \node[font=\small] at (1.9,0) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (P) at (-0.676,1.45);
+  \node[font=\small] at (-0.803,1.722) {$P$};
+  \fill (P) circle (1.1pt);
+  \draw[] (A) -- (B);
+  \draw[] (A) -- (P) -- (B);
+  \recto{A}{P}{B}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \coordinate (A) at (-1.311,-0.918);
+  \node[font=\small] at (-1.556,-1.09) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.311,-0.918);
+  \node[font=\small] at (1.556,-1.09) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (P) at (0.547,1.504);
+  \node[font=\small] at (0.65,1.785) {$P$};
+  \fill (P) circle (1.1pt);
+  \coordinate (Q) at (-1.131,1.131);
+  \node[font=\small] at (-1.344,1.344) {$Q$};
+  \fill (Q) circle (1.1pt);
+  \draw[] (A) -- (P) -- (B);
+  \draw[] (A) -- (Q) -- (B);
+  \pic[angx=5mm, "$x$"] {angle=A--P--B};
+  \pic[angx=5mm, "$y$"] {angle=A--Q--B};
+\end{tikzpicture}\end{center}

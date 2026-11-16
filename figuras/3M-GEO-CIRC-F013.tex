@@ -1,0 +1,42 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[below left, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (A) at (-1.6,0);
+  \node[font=\small] at (-1.9,0) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.6,0);
+  \node[font=\small] at (1.9,0) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (C) at (-1.311,-0.918);
+  \node[font=\small] at (-1.556,-1.09) {$C$};
+  \fill (C) circle (1.1pt);
+  \coordinate (D) at (0.278,-1.576);
+  \node[font=\small] at (0.33,-1.871) {$D$};
+  \fill (D) circle (1.1pt);
+  \coordinate (T) at (0.8,1.386);
+  \node[font=\small] at (0.95,1.645) {$T$};
+  \fill (T) circle (1.1pt);
+  \draw[] (A) -- (B);
+  \draw[] (C) -- (D);
+  \draw (-0.326,2.036) -- (1.926,0.736); \draw[thin] (O) -- (T);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[below left, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (P) at (3.6,0);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \fill (P) circle (1.1pt);
+  \coordinate (T) at (0.711,1.433);
+  \node[font=\small] at (0.844,1.702) {$T_1$};
+  \fill (T) circle (1.1pt);
+  \coordinate (U) at (0.711,-1.433);
+  \node[font=\small] at (0.844,-1.702) {$T_2$};
+  \fill (U) circle (1.1pt);
+  \draw[] (P) -- (T);
+  \draw[] (P) -- (U);
+  \draw[] (T) -- (O) -- (U);
+  \recto{O}{T}{P}
+  \recto{P}{U}{O}
+\end{tikzpicture}\end{center}
