@@ -1,0 +1,295 @@
+{
+ "contenido": "1M-GEO-HOM",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Homotecia",
+  "oa": {
+   "numero": "7",
+   "texto": "Mostrar que comprenden el concepto de homotecia: relacionándola con la perspectiva, el funcionamiento de instrumentos ópticos y el ojo humano; midiendo segmentos adecuados para determinar las propiedades de la homotecia; aplicando propiedades de la homotecia en la construcción de objetos, de manera manual y/o con software educativo; resolviendo problemas de la vida cotidiana y de otras asignaturas."
+  },
+  "objetivo": "Aplicar homotecias en el plano y en el plano cartesiano, reconocer sus propiedades y resolver problemas de escalas.",
+  "indicadores": [
+   "Resuelven proporciones y repartos.",
+   "Reconocen el centro y la razón de una homotecia.",
+   "Aplican homotecias en el plano cartesiano.",
+   "Relacionan la razón con el perímetro y el área.",
+   "Determinan el centro y la razón de una homotecia.",
+   "Resuelven problemas con escalas."
+  ],
+  "definicion": "La \\textbf{homotecia} de centro $O$ y razón $k$ lleva $P$ a $P'$ con $\\overrightarrow{OP'}=k\\cdot\\overrightarrow{OP}$.",
+  "ejemplo": "Con centro en el origen y $k=2$, $A(1,1)$ va a $A'(2,2)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-GEO-HOM-01",
+   "titulo": "Razones y proporciones",
+   "explicacion": "Una \\textbf{razón} compara dos cantidades por cociente: $\\dfrac{a}{b}$ o $a:b$. Una \\textbf{proporción} es una igualdad de razones; $a$ y $d$ son los extremos y $b$ y $c$ los medios. Si $\\dfrac{a}{x}=\\dfrac{x}{b}$, $x$ es la \\textbf{media proporcional} entre $a$ y $b$.",
+   "definicion": "\\dfrac{a}{b}=\\dfrac{c}{d}\\ \\Leftrightarrow\\ a\\cdot d=b\\cdot c\\qquad x=\\sqrt{ab}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac35=\\dfrac{x}{20}$.",
+     "resolucion": "$x=\\ro{12}$."
+    },
+    {
+     "enunciado": "$42$ cm en la razón $3:4$.",
+     "resolucion": "$\\ro{18}$ y $\\ro{24}$ cm."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa la propiedad fundamental: en $\\dfrac{a}{b}=\\dfrac{c}{d}$, el producto de los extremos es igual al de los medios.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Resuelve la proporción $\\dfrac{x}{8}=\\dfrac{15}{24}$.",
+      "solucion": "$\\ro{x=5}$"
+     },
+     {
+      "enunciado": "Resuelve la proporción $\\dfrac{5}{x}=\\dfrac{2}{7}$.",
+      "solucion": "$\\ro{x=17{,}5}$"
+     },
+     {
+      "enunciado": "Resuelve la proporción $\\dfrac{3}{5}=\\dfrac{x}{20}$.",
+      "solucion": "$\\ro{x=12}$"
+     },
+     {
+      "enunciado": "¿Cuál es la media proporcional entre $4$ y $9$?",
+      "solucion": "$\\sqrt{36}=\\ro{6}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-HOM-02",
+   "titulo": "Homotecia: centro y razón",
+   "explicacion": "La \\textbf{homotecia} de centro $O$ y razón $k\\neq0$ lleva cada punto $P$ a $P'$ con $O$, $P$, $P'$ colineales y $\\overline{OP'}=|k|\\cdot\\overline{OP}$. Si $k>0$ la imagen queda al mismo lado de $O$ (directa); si $k<0$, al lado opuesto (inversa). Si $|k|>1$ amplía, si $|k|<1$ reduce y si $k=-1$ es una simetría central.",
+   "definicion": "\\overrightarrow{OP'}=k\\cdot\\overrightarrow{OP}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\overline{OA}=4$ y $\\overline{OA'}=10$, mismo rayo.",
+     "resolucion": "$k=\\ro{2{,}5}$."
+    },
+    {
+     "enunciado": "$k=-2$ y $\\overline{OP}=3$.",
+     "resolucion": "$P'$ a $\\ro{6}$ del otro lado."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-HOM-F005]]",
+   "ejercicios": {
+    "instruccion": "En la homotecia $H_{(O,k)}$, $O$, $P$ y $P'$ son colineales y $\\overline{OP'}=|k|\\cdot\\overline{OP}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En la figura, $A'B'C'$ es la imagen de $ABC$ por una homotecia de centro $O$ con $\\overline{OA'}=2\\cdot\\overline{OA}$. ¿Es ampliación o reducción? ¿Cuál es $k$?\\\\[[fig:1M-GEO-HOM-F001]]",
+      "solucion": "\\ro{Ampliación} de razón $k=\\ro{2}$."
+     },
+     {
+      "enunciado": "En una homotecia de razón $k=3$, $\\overline{OP}=4$ cm. ¿Cuánto mide $\\overline{OP'}$?",
+      "solucion": "\\ro{12} cm"
+     },
+     {
+      "enunciado": "¿Qué efecto tiene una homotecia de razón $k=\\dfrac12$?",
+      "solucion": "Una \\ro{reducción a la mitad}, al mismo lado del centro."
+     },
+     {
+      "enunciado": "¿Qué significa que la razón de una homotecia sea negativa?",
+      "solucion": "La imagen queda al \\ro{lado opuesto del centro}, invertida."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-HOM-03",
+   "titulo": "Homotecia en el plano cartesiano",
+   "explicacion": "Con centro en el origen se multiplican ambas coordenadas por $k$. Con otro centro, se resta el centro, se multiplica por $k$ y se vuelve a sumar.",
+   "definicion": "H_{(O,k)}(x,y)=(kx,\\ ky)\\qquad H_{(C,k)}(x,y)=(a+k(x-a),\\ b+k(y-b))",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(3,1)$, centro $(1,2)$, $k=3$.",
+     "resolucion": "$\\ro{(7,-1)}$."
+    },
+    {
+     "enunciado": "$A(2,1)$, centro en el origen, $k=2$.",
+     "resolucion": "$\\ro{(4,2)}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-HOM-F006]]",
+   "ejercicios": {
+    "instruccion": "Con centro en el origen, $(x,y)\\to(kx,\\ ky)$; con centro $C(a,b)$, $(a+k(x-a),\\ b+k(y-b))$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Aplica al triángulo $A(2,1)$, $B(4,1)$, $C(2,3)$ la homotecia de centro en el origen y $k=2$.\\\\[[fig:1M-GEO-HOM-F004]]",
+      "solucion": "$\\ro{A'(4,2),\\ B'(8,2),\\ C'(4,6)}$"
+     },
+     {
+      "enunciado": "Aplica la homotecia de centro en el origen y $k=\\dfrac12$ a $P(6,-4)$.",
+      "solucion": "$\\ro{(3,-2)}$"
+     },
+     {
+      "enunciado": "Aplica la homotecia de centro en el origen y $k=-1$ a $P(2,5)$.",
+      "solucion": "$\\ro{(-2,-5)}$"
+     },
+     {
+      "enunciado": "Aplica la homotecia de centro en el origen y $k=3$ a $P(-1,2)$.",
+      "solucion": "$\\ro{(-3,6)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-HOM-04",
+   "titulo": "Propiedades: perímetro y área",
+   "explicacion": "En una homotecia de razón $k$, cada segmento se transforma en uno paralelo de longitud $|k|$ veces la original; los ángulos se conservan. Por eso la figura y su imagen son semejantes, y si $|k|\\neq1$ no es una isometría.",
+   "definicion": "\\overline{A'B'}=|k|\\cdot\\overline{AB}\\qquad P'=|k|\\cdot P\\qquad A'=k^2\\cdot A",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cuadrado de lado $3$ con $k=-4$.",
+     "resolucion": "Lado $12$, perímetro $48$ y área $\\ro{144}$."
+    },
+    {
+     "enunciado": "Área $36$ con $k=-\\dfrac12$.",
+     "resolucion": "$\\ro{9}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "En una homotecia de razón $k$, las longitudes se multiplican por $|k|$, el área por $k^2$, y los ángulos se conservan.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un cuadrado de lado $3$ cm se transforma con $k=-4$. Calcula el lado, el perímetro y el área de la imagen.",
+      "solucion": "\\ro{$12$ cm, $48$ cm y $144$ cm$^2$}."
+     },
+     {
+      "enunciado": "Un triángulo de perímetro $15$ cm se transforma con $k=2$. ¿Cuál es el perímetro de la imagen?",
+      "solucion": "\\ro{30} cm"
+     },
+     {
+      "enunciado": "Un triángulo de área $5$ cm$^2$ se transforma con $k=3$. ¿Cuál es el área de la imagen?",
+      "solucion": "\\ro{45} cm$^2$"
+     },
+     {
+      "enunciado": "¿Se conservan los ángulos en una homotecia?",
+      "solucion": "\\ro{Sí}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-HOM-05",
+   "titulo": "Encontrar el centro y la razón",
+   "explicacion": "La razón se obtiene comparando longitudes homólogas, con signo negativo si la imagen está al otro lado. El centro es el punto donde se cortan las rectas que unen puntos homólogos; en coordenadas, se despeja de la regla de la homotecia.",
+   "definicion": "|k|=\\dfrac{\\overline{A'B'}}{\\overline{AB}}\\qquad O=AA'\\cap BB'",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,1)\\to(3,5)$ y $B(2,1)\\to(5,5)$.",
+     "resolucion": "$k=\\ro{2}$ y centro $\\ro{(-1,-3)}$."
+    },
+    {
+     "enunciado": "$A(2,3)\\to(6,9)$ con centro en el origen.",
+     "resolucion": "$k=\\ro{3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "La razón es el cociente entre longitudes homólogas (con signo); el centro está donde se cortan las rectas que unen puntos homólogos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$A(2,3)$ tiene imagen $A'(6,9)$ por una homotecia de centro en el origen. ¿Cuál es $k$?",
+      "solucion": "\\ro{3}"
+     },
+     {
+      "enunciado": "$A(4,-2)$ tiene imagen $A'(-2,1)$ por una homotecia de centro en el origen. ¿Cuál es $k$?",
+      "solucion": "$\\ro{-\\dfrac12}$"
+     },
+     {
+      "enunciado": "$\\overline{AB}=5$ cm y su imagen mide $15$ cm. ¿Cuál es $|k|$?",
+      "solucion": "\\ro{3}"
+     },
+     {
+      "enunciado": "¿Cómo se encuentra gráficamente el centro de una homotecia?",
+      "solucion": "Se trazan las rectas $AA'$ y $BB'$: se cortan en el \\ro{centro}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-HOM-06",
+   "titulo": "Modelos a escala y problemas",
+   "explicacion": "Mapas, planos, maquetas, fotos ampliadas y proyectores son homotecias. Una escala $1:n$ indica que $1$ unidad del modelo equivale a $n$ unidades reales: las áreas reales son $n^2$ veces las del modelo.",
+   "definicion": "\\text{escala }1:n\\ \\Rightarrow\\ \\text{longitud real}=n\\cdot\\text{modelo},\\ \\text{área real}=n^2\\cdot\\text{modelo}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Mapa $1:50{.}000$, $8$ cm.",
+     "resolucion": "$\\ro{4}$ km."
+    },
+    {
+     "enunciado": "Plano $1:200$, sala de $3\\times2{,}5$ cm.",
+     "resolucion": "$\\ro{30}$ m$^2$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Una escala $1:n$ es una homotecia de razón $\\dfrac1n$: las longitudes se multiplican por $n$ y las áreas por $n^2$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un mapa a escala $1:50{.}000$, dos ciudades están a $8$ cm. ¿Cuál es la distancia real?",
+      "solucion": "$400{.}000$ cm $=\\ro{4}$ km"
+     },
+     {
+      "enunciado": "Una foto de $10\\times15$ cm se amplía al doble. ¿Qué medidas tiene?",
+      "solucion": "\\ro{$20\\times30$ cm}."
+     },
+     {
+      "enunciado": "Una maqueta está a escala $1:100$. Una puerta mide $2$ cm en la maqueta. ¿Cuánto mide la real?",
+      "solucion": "\\ro{2} m"
+     },
+     {
+      "enunciado": "Un proyector amplía una diapositiva con $k=50$. Una figura de $2$ cm, ¿cuánto mide en la pantalla?",
+      "solucion": "\\ro{100} cm"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
