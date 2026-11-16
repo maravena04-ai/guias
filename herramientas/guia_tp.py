@@ -106,6 +106,7 @@ def _teoria(b, k, oscuro):
 
 
 def guia(r, cat_contenido, teo, ej, it, docente=True):
+    ver_hab = r.get("mostrar_habilidad", False)   # la habilidad es dato interno: no se muestra salvo que se pida
     rng = random.Random(r.get("semilla", 1))
     bloques = {b["subtema"]: b for b in teo["bloques"]}
     t = [PRE % r.get("tema", teo["ficha"]["titulo"])]
@@ -149,7 +150,7 @@ def guia(r, cat_contenido, teo, ej, it, docente=True):
             t.append(f"\\Needspace{{12\\baselineskip}}\\sectitle{{{oscuro}}}{{{k}. Preguntas de cierre}}")
             for j, i in enumerate(sm, 1):
                 alts = "\n".join(f"\\item {L.tx(a)}" for a in i["alternativas"])
-                t.append(f"\\altqwide{{{j}}}{{{habilidad(i)}}}{{{L.tx(i['enunciado'])}}}{{\n{alts}}}")
+                t.append(f"\\altqwide{{{j}}}{{{habilidad(i) if ver_hab else ''}}}{{{L.tx(i['enunciado'])}}}{{\n{alts}}}")
         t.append("\\newpage")
         sol.append((n, lec, oscuro, sorted(lista, key=lambda e: e["_n"]), sm))
     if docente:
@@ -157,7 +158,7 @@ def guia(r, cat_contenido, teo, ej, it, docente=True):
         for n, lec, oscuro, lista, sm in sol:
             t.append(f"\\sectitle{{{oscuro}}}{{Lección {n} - {lec['titulo']}}}")
             for e in lista:
-                t.append(f"\\begin{{solutionbox}}\\textbf{{Pregunta {e['_n']}}}\\par\\vspace{{.6mm}}\\skill{{{habilidad(e)}}}\\hspace{{.7mm}}"
+                t.append(f"\\begin{{solutionbox}}\\textbf{{Pregunta {e['_n']}}}\\par\\vspace{{.6mm}}" + (f"\\skill{{{habilidad(e)}}}\\hspace{{.7mm}}" if ver_hab else "") +
                          f"\\diff{{{DIF[e['dificultad']]}}}\\par\\vspace{{1.1mm}}\\textbf{{Respuesta.}} {L.tx(e['solucion'])}\\end{{solutionbox}}")
             if sm:
                 claves = " - ".join(i["clave"] for i in sm)

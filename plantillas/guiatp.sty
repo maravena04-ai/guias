@@ -124,7 +124,7 @@ Curso: & \hrulefill && Fecha: & \hrulefill
 \begin{tikzpicture}[baseline=(q.base)]
 \node[circle,fill=LessonDark,text=white,minimum size=8mm,inner sep=0pt,font=\bfseries\small] (q) {#1};
 \end{tikzpicture}
-& {\textcolor{LessonDark}{\bfseries\large PREGUNTA #1}} & \pill{white}{LessonDark}{Habilidad: #2}
+& {\textcolor{LessonDark}{\bfseries\large PREGUNTA #1}} & \if\relax\detokenize{#2}\relax\else\pill{white}{LessonDark}{Habilidad: #2}\fi
 \end{tabularx}
 \vspace{1.0mm}
 {\color{LessonDark!55}\hrule height .35pt}

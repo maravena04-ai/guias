@@ -68,3 +68,8 @@ Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (
 - **Filas A y B:** con `"versiones": 2` en la receta se escriben `<nombre>_A_…` y `<nombre>_B_…`. La fila B cambia cada pregunta por un hermano del mismo grupo y dificultad; si no hay, por otra de la misma sección y dificultad, y después del mismo subtema y dificultad. Con `"version": "B"` se arma solo la fila B.
 - **Espacio de respuesta:** con `"espacio_respuesta": true`, la versión del estudiante deja bajo cada ejercicio el espacio de su campo `espacio` (y dibuja la recta o el plano cuando corresponde).
 - **Duración:** el encabezado de talleres y guías con teoría dice «unos N minutos» (suma de `minutos`, redondeada a 5).
+
+## Habilidad y orden de dificultad
+
+- `habilidad` (Resolver problemas, Modelar, Representar o Argumentar) viene en cada ejercicio de los dos ejes, pero es un **dato interno**: sirve para filtrar o para informes, y **no se muestra en las guías**. Las guías TP la muestran solo si la receta trae `"mostrar_habilidad": true`.
+- La dificultad se gradúa **por subtema**, no por sección: muchas secciones de Números traen un solo nivel (así venían en las fichas), pero cada subtema tiene los tres. El generador ordena cada subtema de lo básico a lo avanzado: primero los grupos de instrucción más fáciles y, dentro de cada uno, B, M y A.

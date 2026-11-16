@@ -113,7 +113,9 @@ def doc_nivel(nivel, pdf):
 
 # =============================================================================== recetas
 def _orden(nom_orden):
-    return lambda r: (nom_orden.get(r["subtema"], 999), r["id"])
+    """Orden de la guía: por subtema (el de la receta) y, dentro de cada subtema, de lo básico a lo avanzado,
+    aunque los ejercicios vengan de secciones distintas del banco (muchas secciones traen un solo nivel)."""
+    return lambda r: (nom_orden.get(r["subtema"], 999), "BMA".index(r.get("dificultad", "M")), r["id"])
 
 
 def grupo(r):
@@ -277,7 +279,11 @@ def grupos_instruccion(ejs, docente):
         k = (texto, pend, e.get("ayuda", ""))
         out.setdefault(k, []).append(e)
     res = []
-    for (texto, pend, ayuda), lista in out.items():
+    # de lo básico a lo avanzado: primero los grupos más fáciles (promedio de dificultad), cada uno ordenado por dificultad
+    nivel = lambda e: "BMA".index(e.get("dificultad", "M"))  # noqa: E731
+    grupos = sorted(out.items(), key=lambda kv: sum(map(nivel, kv[1])) / len(kv[1]))
+    for (texto, pend, ayuda), lista in grupos:
+        lista = sorted(lista, key=nivel)
         if pend and docente:
             texto = (texto + " " if texto else "") + r"\textcolor{red}{[instrucción pendiente]}"
         res.append((L.tx(texto), L.tx(ayuda), lista))

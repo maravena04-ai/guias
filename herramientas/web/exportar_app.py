@@ -105,7 +105,8 @@ def exportar_eje(eje, F, R):
                  "instruccion": tw(e.get("instruccion", ""), e["id"]), "enunciado": tw(e["enunciado"], e["id"]),
                  "solucion": tw(e["solucion"], e["id"]), "correccion": a["correccion"], "verificado": e.get("verificado", False),
                  "familia": f"{c['id']}-S{e['seccion']:02d}", "forma": forma(e["enunciado"]),
-                 "grupo": grupo(c["id"], e), "minutos": est["minutos"], "espacio": est["espacio"]}
+                 "grupo": grupo(c["id"], e), "minutos": est["minutos"], "espacio": est["espacio"],
+                 "habilidad": e.get("habilidad")}
             if a["respuesta"]:
                 x["respuesta"] = a["respuesta"]
             else:
