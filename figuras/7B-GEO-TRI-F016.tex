@@ -1,0 +1,54 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.5]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2.4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.2,2.078);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[l1] (A) -- (B);
+  \draw[l1] (B) -- (C);
+  \draw[l1] (C) -- (A);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.5]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1,2.475);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[l1] (B) -- (C);
+  \draw[l1] (C) -- (A);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.5]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2.8,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.946,1.752);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[l1] (A) -- (B);
+  \draw[l2] (B) -- (C);
+  \draw[l3] (C) -- (A);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.5]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2.6,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (0,1.959);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \recto{B}{A}{C}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.5]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2.8,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (-0.65,1.609);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+\end{tikzpicture}\end{center}

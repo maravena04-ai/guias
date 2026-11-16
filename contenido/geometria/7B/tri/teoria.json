@@ -1,0 +1,382 @@
+{
+ "contenido": "7B-GEO-TRI",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Triángulos",
+  "oa": {
+   "numero": "10",
+   "texto": "Descubrir relaciones que involucran ángulos exteriores o interiores de diferentes polígonos."
+  },
+  "objetivo": "Reconocer los elementos de un triángulo, clasificarlo, aplicar los teoremas de sus ángulos, la desigualdad triangular y los criterios de congruencia.",
+  "indicadores": [
+   "Nombran los elementos primarios de un triángulo con la notación correcta.",
+   "Clasifican triángulos según sus lados y según sus ángulos.",
+   "Calculan ángulos interiores y exteriores de un triángulo.",
+   "Usan las propiedades del triángulo isósceles y del equilátero.",
+   "Aplican la desigualdad triangular y la relación entre lados y ángulos.",
+   "Reconocen los criterios de congruencia de triángulos (ampliación)."
+  ],
+  "definicion": "Un \\textbf{triángulo} es el polígono formado por tres puntos no colineales y los segmentos que los unen.",
+  "ejemplo": "Si $\\alpha=48^\\circ$ y $\\beta=67^\\circ$, entonces $\\gamma=65^\\circ$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-GEO-TRI-01",
+   "titulo": "Elementos primarios y notación",
+   "explicacion": "Tres puntos $A$, $B$ y $C$ no colineales determinan el \\textbf{triángulo} $\\triangle ABC$. Sus \\textbf{elementos primarios} son los vértices, los lados y los ángulos. Cada lado se nombra con la minúscula del vértice opuesto: $a=\\overline{BC}$, $b=\\overline{CA}$, $c=\\overline{AB}$. El ángulo exterior lo forman un lado y la prolongación del lado contiguo.",
+   "definicion": "P=a+b+c\\qquad s=\\dfrac{a+b+c}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "El lado $a$ es opuesto al ángulo $\\alpha$, y los lados $b$ y $c$ forman el ángulo $\\alpha$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En el $\\triangle PQR$, ¿cuál es el lado opuesto a $Q$?",
+     "resolucion": "Es el que no toca a $Q$: $\\ro{\\overline{PR}}$, denotado $q$."
+    },
+    {
+     "enunciado": "¿Qué ángulo está comprendido entre $\\overline{PQ}$ y $\\overline{QR}$?",
+     "resolucion": "Se juntan en $Q$: $\\ro{\\angle PQR}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-TRI-F015]]",
+   "ejercicios": {
+    "instruccion": "Responde usando la notación del triángulo: cada lado se nombra con la minúscula del vértice opuesto.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el $\\triangle ABC$, ¿cuál es el lado opuesto al vértice $A$? ¿Con qué letra se denota?",
+      "solucion": "$\\ro{\\overline{BC}}$, se denota $\\ro{a}$."
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, ¿cuál es el lado opuesto al vértice $B$? ¿Con qué letra se denota?",
+      "solucion": "$\\ro{\\overline{CA}}$, se denota $\\ro{b}$."
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, ¿qué ángulo es opuesto al lado $\\overline{AB}$?",
+      "solucion": "$\\ro{\\angle C=\\gamma}$"
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, ¿qué lados forman el ángulo $\\angle B$?",
+      "solucion": "$\\ro{\\overline{AB}}$ y $\\ro{\\overline{BC}}$"
+     },
+     {
+      "enunciado": "En el $\\triangle PQR$, ¿qué ángulo está comprendido entre $\\overline{PQ}$ y $\\overline{QR}$?",
+      "solucion": "$\\ro{\\angle PQR}$ (se juntan en $Q$)."
+     },
+     {
+      "enunciado": "En el $\\triangle PQR$, ¿con qué letra minúscula se denota el lado $\\overline{PR}$?",
+      "solucion": "$\\ro{q}$ (es el lado opuesto a $Q$)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-02",
+   "titulo": "Clasificación según lados y ángulos",
+   "explicacion": "Según sus lados, un triángulo es \\textbf{equilátero} (tres lados iguales), \\textbf{isósceles} (al menos dos iguales) o \\textbf{escaleno} (tres distintos). Según sus ángulos es \\textbf{acutángulo} (tres agudos), \\textbf{rectángulo} (un ángulo recto: sus lados son los \\textbf{catetos} y el opuesto, la \\textbf{hipotenusa}) u \\textbf{obtusángulo} (un ángulo obtuso). Para clasificar por ángulos basta mirar el ángulo mayor.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Todo triángulo tiene dos nombres:",
+    "contenido": "\\text{por sus lados y por sus ángulos}"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Ángulos $35^\\circ$, $35^\\circ$ y $110^\\circ$.",
+     "resolucion": "El mayor es obtuso y hay dos ángulos iguales: \\ro{obtusángulo isósceles}."
+    },
+    {
+     "enunciado": "Ángulos $30^\\circ$, $60^\\circ$ y $90^\\circ$.",
+     "resolucion": "Tiene un ángulo recto y tres ángulos distintos: \\ro{rectángulo escaleno}."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-TRI-F016]]",
+   "ejercicios": {
+    "instruccion": "Clasifica cada triángulo. Por sus ángulos basta mirar el ángulo mayor; por sus lados, a ángulos iguales se oponen lados iguales.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de ángulos $40^\\circ$, $55^\\circ$ y $85^\\circ$.",
+      "solucion": "\\ro{Acutángulo}: su ángulo mayor mide $85^\\circ$."
+     },
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de ángulos $90^\\circ$, $45^\\circ$ y $45^\\circ$.",
+      "solucion": "\\ro{Rectángulo}: su ángulo mayor mide $90^\\circ$."
+     },
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de ángulos $35^\\circ$, $35^\\circ$ y $110^\\circ$.",
+      "solucion": "\\ro{Obtusángulo}: su ángulo mayor mide $110^\\circ$."
+     },
+     {
+      "enunciado": "Clasifica según sus lados el triángulo de lados $5$, $5$ y $5$ cm.",
+      "solucion": "\\ro{Equilátero}."
+     },
+     {
+      "enunciado": "Clasifica según sus lados el triángulo de lados $4$, $4$ y $6$ cm.",
+      "solucion": "\\ro{Isósceles}."
+     },
+     {
+      "enunciado": "Clasifica según sus lados el triángulo de lados $3$, $5$ y $7$ cm.",
+      "solucion": "\\ro{Escaleno}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-03",
+   "titulo": "Ángulos interiores y exteriores del triángulo",
+   "explicacion": "Al trazar por $C$ una paralela a $\\overline{AB}$, los ángulos alternos internos muestran que $\\alpha$, $\\gamma$ y $\\beta$ forman un ángulo extendido. Cada ángulo exterior es adyacente a un interior, por lo que mide la suma de los otros dos interiores.",
+   "definicion": "\\alpha+\\beta+\\gamma=180^\\circ\\qquad\\gamma'=\\alpha+\\beta\\qquad\\alpha'+\\beta'+\\gamma'=360^\\circ",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Un triángulo tiene a lo más un ángulo recto u obtuso; en un triángulo rectángulo, los ángulos agudos son complementarios."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\alpha=48^\\circ$ y $\\beta=67^\\circ$.",
+     "resolucion": "$\\gamma=\\ro{65^\\circ}$ y $\\gamma'=48^\\circ+67^\\circ=\\ro{115^\\circ}$."
+    },
+    {
+     "enunciado": "Los ángulos miden $x$, $2x$ y $3x$.",
+     "resolucion": "$6x=180^\\circ$, $x=30^\\circ$: $\\ro{30^\\circ}$, $\\ro{60^\\circ}$ y $\\ro{90^\\circ}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-TRI-F017]]",
+   "ejercicios": {
+    "instruccion": "Usa que los ángulos interiores suman $180^\\circ$ y que el ángulo exterior es la suma de los interiores no adyacentes.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\alpha=48^\\circ$ y $\\beta=67^\\circ$. Calcula $x$.\\\\[[fig:7B-GEO-TRI-F001]]",
+      "solucion": "$x=180^\\circ-48^\\circ-67^\\circ=\\ro{65^\\circ}$"
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\alpha=70^\\circ$ y $\\beta=45^\\circ$. Calcula $x$.\\\\[[fig:7B-GEO-TRI-F002]]",
+      "solucion": "$x=180^\\circ-70^\\circ-45^\\circ=\\ro{65^\\circ}$"
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\alpha=35^\\circ$ y $\\beta=105^\\circ$. Calcula $x$.\\\\[[fig:7B-GEO-TRI-F003]]",
+      "solucion": "$x=180^\\circ-35^\\circ-105^\\circ=\\ro{40^\\circ}$"
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\alpha=52^\\circ$ y el ángulo exterior en $B$ mide $\\beta'=128^\\circ$. Calcula $x$ e $y$.\\\\[[fig:7B-GEO-TRI-F004]]",
+      "solucion": "$y=180^\\circ-128^\\circ=\\ro{52^\\circ}$ y, por el ángulo exterior, $x={G(180 - b)}-{G(a)}=\\ro{76^\\circ}$."
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\alpha=40^\\circ$ y el ángulo exterior en $B$ mide $\\beta'=105^\\circ$. Calcula $x$ e $y$.\\\\[[fig:7B-GEO-TRI-F005]]",
+      "solucion": "$y=180^\\circ-105^\\circ=\\ro{75^\\circ}$ y, por el ángulo exterior, $x={G(180 - b)}-{G(a)}=\\ro{65^\\circ}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-04",
+   "titulo": "Triángulo isósceles y equilátero",
+   "explicacion": "En un triángulo isósceles, los ángulos opuestos a los lados iguales (\\textbf{ángulos basales}) son iguales, y si un triángulo tiene dos ángulos iguales, es isósceles. Un triángulo es equilátero si y solo si sus tres ángulos miden $60^\\circ$.",
+   "definicion": "\\text{basal}=\\dfrac{180^\\circ-\\gamma}{2}\\quad(\\gamma:\\text{ ángulo del vértice})",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un ángulo basal mide $38^\\circ$.",
+     "resolucion": "El otro basal mide $38^\\circ$ y el del vértice, $180^\\circ-76^\\circ=\\ro{104^\\circ}$."
+    },
+    {
+     "enunciado": "El ángulo del vértice mide $40^\\circ$.",
+     "resolucion": "Cada basal mide $\\dfrac{140^\\circ}{2}=\\ro{70^\\circ}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-TRI-F018]]",
+   "ejercicios": {
+    "instruccion": "Recuerda: en un triángulo isósceles los ángulos basales son congruentes.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El $\\triangle ABC$ es isósceles con $\\overline{AC}=\\overline{BC}$ y $\\alpha=38^\\circ$. Calcula $\\beta$ y $x$.\\\\[[fig:7B-GEO-TRI-F007]]",
+      "solucion": "Los ángulos basales son iguales: $\\beta=\\ro{38^\\circ}$ y $x=180^\\circ-2\\cdot38^\\circ=\\ro{104^\\circ}$."
+     },
+     {
+      "enunciado": "El $\\triangle ABC$ es isósceles con $\\overline{AC}=\\overline{BC}$ y $\\alpha=50^\\circ$. Calcula $\\beta$ y $x$.\\\\[[fig:7B-GEO-TRI-F008]]",
+      "solucion": "Los ángulos basales son iguales: $\\beta=\\ro{50^\\circ}$ y $x=180^\\circ-2\\cdot50^\\circ=\\ro{80^\\circ}$."
+     },
+     {
+      "enunciado": "El $\\triangle ABC$ es isósceles con $\\overline{AC}=\\overline{BC}$ y $\\gamma=40^\\circ$. Calcula $x$.\\\\[[fig:7B-GEO-TRI-F009]]",
+      "solucion": "$x=\\dfrac{180^\\circ-40^\\circ}{2}=\\ro{70^\\circ}$"
+     },
+     {
+      "enunciado": "¿Cuánto mide cada ángulo de un triángulo equilátero?",
+      "solucion": "$\\ro{60^\\circ}$, porque $3x=180^\\circ$."
+     },
+     {
+      "enunciado": "¿Cuánto miden los ángulos agudos de un triángulo rectángulo isósceles?",
+      "solucion": "$\\ro{45^\\circ}$ cada uno: $\\dfrac{90^\\circ}{2}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-05",
+   "titulo": "Desigualdad triangular y relación entre lados y ángulos",
+   "explicacion": "El camino más corto entre dos puntos es el segmento que los une: por eso cada lado es menor que la suma de los otros dos. Tres medidas forman un triángulo si y solo si la mayor es menor que la suma de las otras dos. Además, a mayor lado se opone mayor ángulo.",
+   "definicion": "|b-c|<a<b+c\\qquad a>b\\Leftrightarrow\\alpha>\\beta",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "¿Existe un triángulo de lados $4$, $7$ y $12$?",
+     "resolucion": "$4+7=11<12$: \\ro{no existe}."
+    },
+    {
+     "enunciado": "Dos lados miden $5$ y $9$. ¿Entre qué valores está el tercero?",
+     "resolucion": "$\\ro{4<x<14}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Decide si con las tres medidas se puede construir un triángulo: la mayor debe ser menor que la suma de las otras dos.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3$, $4$, $5$",
+      "solucion": "\\ro{Sí}: $3+4=7>5$"
+     },
+     {
+      "enunciado": "$2$, $6$, $9$",
+      "solucion": "\\ro{No}: $2+6=8<9$"
+     },
+     {
+      "enunciado": "$5$, $5$, $10$",
+      "solucion": "\\ro{No}: $5+5=10=10$"
+     },
+     {
+      "enunciado": "$6$, $6$, $6$",
+      "solucion": "\\ro{Sí}: $6+6=12>6$"
+     },
+     {
+      "enunciado": "$4$, $7$, $12$",
+      "solucion": "\\ro{No}: $4+7=11<12$"
+     },
+     {
+      "enunciado": "$5$, $7$, $9$",
+      "solucion": "\\ro{Sí}: $5+7=12>9$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-06",
+   "titulo": "Congruencia de triángulos",
+   "explicacion": "Dos triángulos son \\textbf{congruentes} ($\\triangle ABC\\cong\\triangle DEF$) si sus lados y ángulos correspondientes son iguales; el orden de las letras indica la correspondencia. Basta comprobar un \\textbf{criterio}: LAL (dos lados y el ángulo comprendido), ALA (dos ángulos y el lado comprendido), LLL (los tres lados) o LLA$>$ (dos lados y el ángulo opuesto al mayor).",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Criterios de congruencia:",
+    "contenido": "\\text{LAL}\\qquad\\text{ALA}\\qquad\\text{LLL}\\qquad\\text{LLA}>"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Si $\\triangle ABC\\cong\\triangle DEF$, ¿qué lado corresponde a $\\overline{AB}$?",
+     "resolucion": "$\\ro{\\overline{DE}}$."
+    },
+    {
+     "enunciado": "Dos triángulos tienen los tres ángulos iguales. ¿Son congruentes?",
+     "resolucion": "\\ro{No necesariamente}: AAA no es criterio."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-TRI-F019]]",
+   "ejercicios": {
+    "instruccion": "Observa las marcas: las rayitas indican lados iguales y los arcos, ángulos iguales.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué criterio permite asegurar que $\\triangle ABC\\cong\\triangle DEF$?\\\\[[fig:7B-GEO-TRI-F010]]",
+      "solucion": "Criterio \\ro{LAL}."
+     },
+     {
+      "enunciado": "¿Qué criterio permite asegurar que $\\triangle ABC\\cong\\triangle DEF$?\\\\[[fig:7B-GEO-TRI-F011]]",
+      "solucion": "Criterio \\ro{ALA}."
+     },
+     {
+      "enunciado": "¿Qué criterio permite asegurar que $\\triangle ABC\\cong\\triangle DEF$?\\\\[[fig:7B-GEO-TRI-F012]]",
+      "solucion": "Criterio \\ro{LLL}."
+     },
+     {
+      "enunciado": "¿Qué criterio permite asegurar que $\\triangle ABC\\cong\\triangle DEF$?\\\\[[fig:7B-GEO-TRI-F013]]",
+      "solucion": "Criterio \\ro{LLA$>$}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-TRI-07",
+   "titulo": "Problemas",
+   "explicacion": "Para resolver un problema con triángulos: identifica qué relación usar (suma de ángulos, ángulo exterior, isósceles o desigualdad triangular), plantea la ecuación o la desigualdad, resuelve y comprueba.",
+   "definicion": "\\alpha+\\beta+\\gamma=180^\\circ\\qquad c<a+b",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una cercha isósceles tiene un ángulo superior de $120^\\circ$.",
+     "resolucion": "Cada ángulo de la base mide $\\ro{30^\\circ}$."
+    },
+    {
+     "enunciado": "Varillas de $5$ y $8$ cm y una tercera de largo entero.",
+     "resolucion": "$3<x<13$: \\ro{9 largos} posibles."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve justificando con la propiedad que usas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La cercha de un techo es un triángulo isósceles cuyo ángulo superior mide $120^\\circ$. ¿Qué ángulo forma cada viga inclinada con la viga horizontal?",
+      "solucion": "$\\dfrac{180^\\circ-120^\\circ}{2}=\\ro{30^\\circ}$."
+     },
+     {
+      "enunciado": "Un terreno triangular tiene lados de $12$ m, $15$ m y $20$ m. ¿Cuántos metros de cerca se necesitan para rodearlo?",
+      "solucion": "$12+15+20=\\ro{47}$ m."
+     },
+     {
+      "enunciado": "La distancia entre dos pueblos $A$ y $B$ es de $8$ km y entre $B$ y $C$ es de $5$ km. ¿Puede la distancia entre $A$ y $C$ ser de $15$ km si no están en línea recta?",
+      "solucion": "\\ro{No}: debe ser menor que $8+5=13$ km."
+     },
+     {
+      "enunciado": "Una señal de tránsito tiene forma de triángulo equilátero y su borde mide $2{,}7$ m en total. ¿Cuánto mide cada lado?",
+      "solucion": "$2{,}7\\div3=\\ro{0{,}9}$ m."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

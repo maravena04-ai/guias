@@ -247,7 +247,7 @@ def zigzag(alfa, beta, lado="der", nombres=("\\alpha", "\\beta", "x"), scale=0.8
 
 
 def triangulo(alfa, beta, nombres=("\\alpha", "\\beta", "\\gamma"), exterior=None, nombre_ext="x",
-              vertices=("A", "B", "C"), paralela=False, base=4.0, scale=0.8):
+              vertices=("A", "B", "C"), paralela=False, base=4.0, scale=0.8, marcas=None, lados=None, recto=None):
     """Triángulo ABC con ángulo alfa en A y beta en B (AB horizontal). nombres: rótulos de los ángulos
     interiores (None para no marcar). exterior: 'B' o 'C' marca el ángulo exterior en ese vértice.
     paralela: dibuja L1 por C paralela a AB (L2)."""
@@ -263,8 +263,14 @@ def triangulo(alfa, beta, nombres=("\\alpha", "\\beta", "\\gamma"), exterior=Non
         F.draw(f"\\draw[paralela=0.95] ({_f(lo)},{_f(cy)}) -- ({_f(hi)},{_f(cy)}) node[right] {{$L_1$}};")
         F.draw(f"\\draw[paralela=0.95] ({_f(lo)},0) -- ({_f(hi)},0) node[right] {{$L_2$}};")
     F.draw("\\draw (A) -- (B) -- (C) -- cycle;")
+    for lado, estilo in (marcas or {}).items():
+        F.draw(f"\\draw[{estilo}] ({lado[0]}) -- ({lado[1]});")
+    for lado, texto in (lados or {}).items():
+        F.draw(f"\\med{{{lado[0]}}}{{{lado[1]}}}{{${texto}$}}")
     for v, p1, p2, n in (("A", "B", "C", nombres[0]), ("B", "C", "A", nombres[1]), ("C", "A", "B", nombres[2])):
-        if n:
+        if recto == v:
+            F.arco(v, p1, p2, recto=True)
+        elif n:
             F.arco(v, p1, p2, n)
     if exterior == "B":
         F.pt("D", base + 1.3, 0)
@@ -342,3 +348,30 @@ def transportador(a1, a2, scale=0.75):
          "  \\fill (0,0) circle (1.4pt);",
          "\\end{tikzpicture}"]
     return "\n".join(s)
+
+
+def pareja(criterio, scale=0.7):
+    """Dos triángulos ABC y DEF (DEF es el reflejo de ABC) con las marcas de un criterio de congruencia:
+    'LAL', 'ALA', 'LLL', 'LLA' (ángulo opuesto al lado mayor) o 'AAA' (el segundo, más pequeño)."""
+    F = Fig(scale)
+    A, B, C = (0, 0), (2.8, 0), (0.9, 1.8)
+    k = 0.7 if criterio == "AAA" else 1.0
+    ox = 7.6
+    D, E, Fp = (ox, 0), (ox - 2.8 * k, 0), (ox - 0.9 * k, 1.8 * k)
+    for n, p, pos in (("A", A, "below left"), ("B", B, "below right"), ("C", C, "above"),
+                      ("D", D, "below right"), ("E", E, "below left"), ("F", Fp, "above")):
+        F.pt(n, p[0], p[1], n, pos)
+    F.draw("\\draw (A) -- (B) -- (C) -- cycle; \\draw (D) -- (E) -- (F) -- cycle;")
+    lados = {"LAL": [("AB", "DE", "l1"), ("AC", "DF", "l2")], "ALA": [("AB", "DE", "l1")],
+             "LLL": [("AB", "DE", "l1"), ("BC", "EF", "l2"), ("CA", "FD", "l3")],
+             "LLA": [("AB", "DE", "l1"), ("AC", "DF", "l2")], "AAA": []}[criterio]
+    angs = {"LAL": [("A", "D", 1)], "ALA": [("A", "D", 1), ("B", "E", 2)], "LLL": [],
+            "LLA": [("C", "F", 1)], "AAA": [("A", "D", 1), ("B", "E", 2), ("C", "F", 3)]}[criterio]
+    for l1, l2, est in lados:
+        F.draw(f"\\draw[{est}] ({l1[0]}) -- ({l1[1]}); \\draw[{est}] ({l2[0]}) -- ({l2[1]});")
+    otros = {"A": ("B", "C"), "B": ("C", "A"), "C": ("A", "B"), "D": ("E", "F"), "E": ("F", "D"), "F": ("D", "E")}
+    for v1, v2, n in angs:
+        for v in (v1, v2):
+            for j in range(n):
+                F.arco(v, *otros[v], "", r=4 + 1.3 * j)
+    return F.tex()
