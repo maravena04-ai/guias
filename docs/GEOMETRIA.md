@@ -25,11 +25,11 @@ Las figuras se dibujan en TikZ con los estilos de `plantillas/modopaes.sty` (blo
 2. **Relleno.** Se rellena solo la región que se pregunta: `somb` para un área sombreada, `fig` y `img` para una figura y su imagen.
 3. **Ángulos.** Cada ángulo dato o incógnita lleva un arco delgado y su rótulo fuera del trazo (`angx`). El ángulo recto se marca con un cuadrado (`\recto`). Los ángulos iguales llevan el mismo arco coloreado (`angf`).
 4. **Marcas.** Los lados iguales llevan una, dos o tres rayitas (`l1`, `l2`, `l3`). Las paralelas llevan una flecha (`paralela`).
-5. **Ubicación de las medidas** (para que no haya dos lecturas posibles):
-   - La medida de un lado va junto a su punto medio y por fuera de la figura (`\med{P}{Q}{texto}`, con el polígono recorrido en sentido antihorario).
-   - Si un lado está dividido en partes, o la medida no es un lado (radio de un cono, alturas exteriores), va con una línea de cota con topes en ambos extremos (`\cota{P}{Q}{texto}`). Así se ve exactamente desde dónde hasta dónde se mide.
-   - Un ángulo lleva un arco y su valor dentro de la abertura, justo después del arco (`angx`, radio 6 mm). Nunca un número suelto lejos de su arco.
-   - Vértices en mayúscula cursiva, por fuera. La incógnita va como $x$. Ningún rótulo toca un trazo ni queda entre dos elementos.
+5. **Las medidas van en el enunciado.** La figura lleva solo los nombres (vértices, lados, ángulos como $\alpha$ o $\beta'$), las marcas (ángulo recto, rayitas, flechas de paralelas) y la incógnita $x$. Todo valor numérico se escribe en el enunciado: «$\overline{AB}=8$ cm», «$\alpha=130^\circ$». Así la figura no admite dos lecturas.
+   - Excepción: cuando el ejercicio consiste en leer la figura (cuadrícula, plano cartesiano), la figura es el dato.
+   - Si un nombre de lado o de segmento va en la figura, se ubica junto al punto medio y por fuera (`\med{P}{Q}{texto}`, con el polígono recorrido en sentido antihorario). Si lo que se nombra no es un lado completo, va con línea de cota (`\cota{P}{Q}{texto}`).
+   - Un ángulo lleva un arco y su nombre dentro de la abertura, justo después del arco (`angx`, radio 6 mm).
+   - Vértices en mayúscula cursiva, por fuera. Ningún rótulo toca un trazo.
 6. **Proporción.** La figura respeta las medidas del enunciado: un ángulo de 52° se ve de 52°. Si no se puede, va `\noescala`.
 7. **Plano cartesiano.** Se dibuja con `\plano{xmin}{xmax}{ymin}{ymax}`. La unidad mínima es 0,5 cm (`scale=0.5`) y el 0 no se rotula.
 8. **Tamaño.** Una figura de ejercicio cabe en 6 × 4,5 cm. Si un ejercicio pide dibujar, se entrega la cuadrícula vacía.
