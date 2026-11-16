@@ -74,12 +74,13 @@ def main():
         f = os.path.join(SAL, "app", k)
         if os.path.exists(f):
             shutil.copy2(f, os.path.join(tmp, "app"))
+    shutil.copy2(os.path.join(RAIZ, "docs", "FORMATO_APP.md"), os.path.join(tmp, "app"))
     shutil.copy2(os.path.join(RAIZ, "plantillas", "modopaes.sty"), os.path.join(tmp, "latex"))
     md += ["## Carpetas", "",
            "- `algebra/<nivel>/` y `numeros/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
            "claves) e `items_..._estudiante`.",
            "- `guias_tp/`: guías de trabajo práctico, versión docente y estudiante.",
-           "- `app/`: exportación para la aplicación (formato en `docs/FORMATO_APP.md` del repositorio).",
+           "- `app/`: exportación para la página web, con su formato descrito en `app/FORMATO_APP.md`.",
            "- `latex/`: fuentes `.tex`; compilan con `pdflatex` junto a `modopaes.sty`.", ""]
     open(os.path.join(tmp, "ENTREGA.md"), "w", encoding="utf-8").write("\n".join(md))
     # publicar: vigente/ se reemplaza completa
