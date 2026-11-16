@@ -1,0 +1,40 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,0);
+  \coordinate (B) at (1.157,1.379);
+  \draw (A) -- (O) -- (B);
+  \pic[angx=5mm] {angle=A--O--B};
+  \node[font=\small] at (0,-0.55) {agudo};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,0);
+  \coordinate (B) at (0,1.8);
+  \draw (A) -- (O) -- (B);
+  \recto{A}{O}{B}
+  \node[font=\small] at (0,-0.55) {recto};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,0);
+  \coordinate (B) at (-1.273,1.273);
+  \draw (A) -- (O) -- (B);
+  \pic[angx=5mm] {angle=A--O--B};
+  \node[font=\small] at (0,-0.55) {obtuso};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,0);
+  \coordinate (B) at (-1.8,0);
+  \draw (A) -- (O) -- (B);
+  \pic[angx=5mm] {angle=A--O--B};
+  \node[font=\small] at (0,-0.55) {extendido};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,0);
+  \coordinate (B) at (0.9,1.559);
+  \draw (A) -- (O) -- (B);
+  \pic[angx=4mm] {angle=B--O--A};
+  \node[font=\small] at (0,-0.9) {cóncavo};
+\end{tikzpicture}\end{center}

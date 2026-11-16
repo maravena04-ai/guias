@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (O) at (0,0);
+  \node[below left, inner sep=2pt] at (O) {$O$};
+  \coordinate (A) at (2.4,0);
+  \node[below, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (1.377,1.966);
+  \node[above left, inner sep=2pt] at (B) {$B$};
+  \draw (A) -- (O) -- (B);
+  \pic[angx=6mm] {angle=A--O--B};
+\end{tikzpicture}\end{center}

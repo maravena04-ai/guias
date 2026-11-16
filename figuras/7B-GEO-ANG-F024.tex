@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (R0) at (2.2,0);
+  \coordinate (R1) at (1.414,1.685);
+  \coordinate (R2) at (-1.1,1.905);
+  \coordinate (R3) at (-2.2,0);
+  \coordinate (R4) at (-1.414,-1.685);
+  \coordinate (R5) at (1.1,-1.905);
+  \draw (O) -- (R0);
+  \draw (O) -- (R1);
+  \draw (O) -- (R2);
+  \draw (O) -- (R3);
+  \draw (O) -- (R4);
+  \draw (O) -- (R5);
+  \fill (O) circle (1.3pt); \node[below, inner sep=3pt] at (O) {$O$};
+  \pic[angx=7.5mm, "$\alpha$"] {angle=R0--O--R1};
+  \pic[angx=6mm, "$\beta$"] {angle=R1--O--R2};
+  \pic[angx=6mm, "$x$"] {angle=R2--O--R3};
+\end{tikzpicture}\end{center}

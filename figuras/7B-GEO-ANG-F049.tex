@@ -1,0 +1,41 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.65]
+  \draw[paralela=0.93] (-0.3,2) -- (5.5,2) node[right] {$L_1$};
+  \draw[paralela=0.93] (-0.3,0) -- (5.5,0) node[right] {$L_2$};
+  \coordinate (Q) at (3.225,2);
+  \coordinate (P) at (1.975,0);
+  \coordinate (T1) at (3.756,2.85);
+  \coordinate (T0) at (1.444,-0.85);
+  \draw (T0) -- (T1) node[above] {$T$};
+  \coordinate (Qr) at (4.225,2);
+  \coordinate (Ql) at (2.225,2);
+  \coordinate (Qu) at (3.755,2.848);
+  \coordinate (Qd) at (2.695,1.152);
+  \node[font=\small] at (3.592,2.204) {$1$};
+  \node[font=\small] at (3.041,2.332) {$2$};
+  \node[font=\small] at (2.858,1.796) {$3$};
+  \node[font=\small] at (3.409,1.668) {$4$};
+  \coordinate (Pr) at (2.975,0);
+  \coordinate (Pl) at (0.975,0);
+  \coordinate (Pu) at (2.505,0.848);
+  \coordinate (Pd) at (1.445,-0.848);
+  \node[font=\small] at (2.342,0.204) {$5$};
+  \node[font=\small] at (1.791,0.332) {$6$};
+  \node[font=\small] at (1.608,-0.204) {$7$};
+  \node[font=\small] at (2.159,-0.332) {$8$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+  \draw[paralela=0.93] (-0.3,2.2) -- (5,2.2) node[right] {$L_1$};
+  \draw[paralela=0.93] (-0.3,0) -- (5,0) node[right] {$L_2$};
+  \coordinate (P) at (3.9,1.1);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \coordinate (A) at (2.329,2.2);
+  \node[above, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2.589,0);
+  \node[below, inner sep=2pt] at (B) {$B$};
+  \coordinate (Ar) at (4.7,2.2);
+  \coordinate (Br) at (4.7,0);
+  \draw (A) -- (P) -- (B);
+  \pic[angx=7.5mm, "$\alpha$"] {angle=P--A--Ar};
+  \pic[angx=7.5mm, "$\beta$"] {angle=Br--B--P};
+  \pic[angx=6mm, "$x$"] {angle=A--P--B};
+\end{tikzpicture}\end{center}

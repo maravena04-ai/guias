@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (Q) at (0,0);
+  \node[below left, inner sep=2pt] at (Q) {$Q$};
+  \coordinate (P) at (2.4,0);
+  \node[below, inner sep=2pt] at (P) {$P$};
+  \coordinate (R) at (-0.821,2.255);
+  \node[above, inner sep=2pt] at (R) {$R$};
+  \draw (P) -- (Q) -- (R);
+  \pic[angx=6mm] {angle=P--Q--R};
+\end{tikzpicture}\end{center}

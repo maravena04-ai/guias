@@ -1,0 +1,27 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (R0) at (2.2,0);
+  \coordinate (R1) at (1.685,1.414);
+  \coordinate (R2) at (0,2.2);
+  \coordinate (R3) at (-1.905,1.1);
+  \coordinate (R4) at (-2.2,0);
+  \draw (O) -- (R0);
+  \coordinate (N0) at (2.52,0);
+  \node at (N0) {$A$};
+  \draw (O) -- (R1);
+  \coordinate (N1) at (1.93,1.62);
+  \node at (N1) {$B$};
+  \draw (O) -- (R2);
+  \coordinate (N2) at (0,2.52);
+  \node at (N2) {$C$};
+  \draw (O) -- (R3);
+  \coordinate (N3) at (-2.182,1.26);
+  \node at (N3) {$D$};
+  \draw (O) -- (R4);
+  \coordinate (N4) at (-2.52,0);
+  \node at (N4) {$E$};
+  \fill (O) circle (1.3pt); \node[below, inner sep=3pt] at (O) {$O$};
+  \pic[angx=7.5mm] {angle=R0--O--R1};
+  \pic[angx=6mm] {angle=R2--O--R3};
+  \recto{R0}{O}{R2}
+\end{tikzpicture}\end{center}
