@@ -1,0 +1,5 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\draw[thin] (0,0) circle (1.6); \coordinate (O) at (0,0); \coordinate (A) at (-20:1.6); \coordinate (B) at (70:1.6);
+\filldraw[fig] (A) arc (-20:70:1.6) -- cycle; \draw[aux] (A) -- (O) -- (B); \fill (O) circle (1.3pt);
+\node[below left] at (O) {$O$}; \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \recto{A}{O}{B}
+\end{tikzpicture}\end{center}

@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\draw[thin] (0,0) circle (1.6); \coordinate (O) at (0,0); \coordinate (A) at (-20:1.6); \coordinate (B) at (70:1.6);
+\filldraw[fig] (A) arc (-20:70:1.6) -- cycle; \draw[aux] (A) -- (O) -- (B); \fill (O) circle (1.3pt);
+\node[below left] at (O) {$O$}; \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \recto{A}{O}{B}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+\fill[fig] (0,0) circle (1.6); \filldraw[fill=white, line width=0.8pt] (0,0) circle (0.9); \draw[line width=0.8pt] (0,0) circle (1.6);
+\fill (0,0) circle (1.3pt); \draw (0,0) -- (20:1.6) node[pos=0.8, above] {$R$}; \draw (0,0) -- (250:0.9) node[midway, left] {$r$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.8]
+\draw[thin] (0,0) circle (1.6); \draw[thin] (0,0) circle (0.9);
+\filldraw[fig] (60:0.9) -- (60:1.6) arc (60:120:1.6) -- (120:0.9) arc (120:60:0.9) -- cycle;
+\coordinate (O) at (0,0); \coordinate (A) at (60:0.9); \coordinate (B) at (120:0.9); \fill (O) circle (1.3pt);
+\draw[aux] (O) -- (A) (O) -- (B); \pic[angx=4mm, "$\alpha$"] {angle=A--O--B};
+\end{tikzpicture}\end{center}

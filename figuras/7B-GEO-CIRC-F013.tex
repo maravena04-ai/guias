@@ -1,0 +1,5 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\fill[azul!12] (-1.4,-1.4) rectangle (1.4,1.4);
+\foreach \x/\y/\a in {-1.4/-1.4/0, 1.4/-1.4/90, 1.4/1.4/180, -1.4/1.4/270}{\filldraw[fill=white, line width=0.8pt] (\x,\y) -- ++(\a:1.4) arc (\a:\a+90:1.4) -- cycle;}
+\draw[line width=0.8pt] (-1.4,-1.4) rectangle (1.4,1.4);
+\end{tikzpicture}\end{center}

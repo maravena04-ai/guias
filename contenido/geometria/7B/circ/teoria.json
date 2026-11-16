@@ -1,0 +1,389 @@
+{
+ "contenido": "7B-GEO-CIRC",
+ "ficha": {
+  "numero": 5,
+  "titulo": "Circunferencia y círculo",
+  "oa": {
+   "numero": "12",
+   "texto": "Construir y comprobar la fórmula de la longitud de la circunferencia y del área del círculo, y aplicarlas en la resolución de problemas."
+  },
+  "objetivo": "Diferenciar circunferencia y círculo, reconocer sus elementos y calcular longitudes y áreas de círculos, sectores, segmentos, coronas y regiones sombreadas.",
+  "indicadores": [
+   "Distinguen circunferencia y círculo y ubican puntos respecto de ellos.",
+   "Reconocen los elementos de la circunferencia.",
+   "Explican el número $\\pi$ y calculan la longitud de la circunferencia.",
+   "Calculan el área del círculo.",
+   "Calculan arcos, sectores, segmentos y coronas.",
+   "Resuelven problemas con regiones sombreadas."
+  ],
+  "definicion": "La \\textbf{circunferencia} es el conjunto de puntos a distancia $r$ del centro; el \\textbf{círculo} es la región que encierra.",
+  "ejemplo": "Un círculo de radio $5$ cm tiene $P=10\\pi\\approx31{,}4$ cm y $A=25\\pi\\approx78{,}5$ cm$^2$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-GEO-CIRC-01",
+   "titulo": "Circunferencia y círculo",
+   "explicacion": "La \\textbf{circunferencia} de centro $O$ y radio $r$ es el conjunto de todos los puntos del plano que están a la distancia $r$ de $O$: es una línea curva cerrada. El \\textbf{círculo} es la región formada por la circunferencia y su interior. Un punto $P$ es interior si $\\overline{OP}<r$, está sobre la circunferencia si $\\overline{OP}=r$ y es exterior si $\\overline{OP}>r$.",
+   "definicion": "\\text{circunferencia}=\\{P:\\ \\overline{OP}=r\\}\\qquad\\text{círculo}=\\{P:\\ \\overline{OP}\\leq r\\}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "A la circunferencia le corresponde una longitud y al círculo, un área. Es incorrecto hablar del «área de una circunferencia»."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$r=5$ cm; $A$, $B$ y $C$ a $3$, $5$ y $7{,}2$ cm de $O$.",
+     "resolucion": "$A$ \\ro{interior}, $B$ \\ro{sobre} y $C$ \\ro{exterior}."
+    },
+    {
+     "enunciado": "¿Qué mide una circunferencia y qué mide un círculo?",
+     "resolucion": "Longitud y \\ro{área}."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F018]]",
+   "ejercicios": {
+    "instruccion": "Compara la distancia al centro con el radio.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una circunferencia tiene radio $5$ cm. Un punto está a $3$ cm del centro. ¿Es interior, exterior o está sobre la circunferencia?",
+      "solucion": "$3<5$: \\ro{interior}."
+     },
+     {
+      "enunciado": "Una circunferencia tiene radio $5$ cm. Un punto está a $7{,}2$ cm del centro. ¿Es interior, exterior o está sobre la circunferencia?",
+      "solucion": "$7{,}2>5$: \\ro{exterior}."
+     },
+     {
+      "enunciado": "Una circunferencia tiene radio $6$ cm. Un punto está a $6$ cm del centro. ¿Es interior, exterior o está sobre la circunferencia?",
+      "solucion": "$6=6$: \\ro{sobre la circunferencia}."
+     },
+     {
+      "enunciado": "Una circunferencia tiene radio $4$ cm. Un punto está a $3{,}9$ cm del centro. ¿Es interior, exterior o está sobre la circunferencia?",
+      "solucion": "$3{,}9<4$: \\ro{interior}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-02",
+   "titulo": "Elementos de la circunferencia",
+   "explicacion": "\\textbf{Radio}: segmento del centro a la circunferencia. \\textbf{Cuerda}: segmento entre dos puntos de la circunferencia. \\textbf{Diámetro}: cuerda que pasa por el centro. \\textbf{Arco}: parte de la circunferencia entre dos puntos. \\textbf{Ángulo del centro}: vértice en el centro y lados que son radios. \\textbf{Secante}: recta que la corta en dos puntos. \\textbf{Tangente}: recta con un único punto común.",
+   "definicion": "d=2r\\qquad\\text{tangente}\\perp\\text{radio}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El diámetro es la cuerda más larga. El radio perpendicular a una cuerda la divide en dos partes iguales. Las dos tangentes desde un punto exterior miden lo mismo."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Recta a $3$ cm del centro, $r=5$ cm.",
+     "resolucion": "$3<5$: \\ro{secante}."
+    },
+    {
+     "enunciado": "Diámetro de $15$ cm.",
+     "resolucion": "$r=\\ro{7{,}5}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F019]]",
+   "ejercicios": {
+    "instruccion": "Reconoce cada elemento y usa sus propiedades.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En la figura, ¿qué elemento es el segmento $a$?\\\\[[fig:7B-GEO-CIRC-F002]]",
+      "solucion": "Un \\ro{diámetro}."
+     },
+     {
+      "enunciado": "En la figura, ¿qué elementos son $b$, $c$ y $d$?\\\\[[fig:7B-GEO-CIRC-F002]]",
+      "solucion": "\\ro{Radio, cuerda y arco}."
+     },
+     {
+      "enunciado": "En la figura, ¿qué son las rectas $e$ y $f$, y el punto $g$?\\\\[[fig:7B-GEO-CIRC-F002]]",
+      "solucion": "\\ro{Secante, tangente y centro}."
+     },
+     {
+      "enunciado": "Si el radio mide $7$ cm, ¿cuánto mide el diámetro?",
+      "solucion": "\\ro{14} cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-03",
+   "titulo": "El número $\\pi$ y la longitud de la circunferencia",
+   "explicacion": "En toda circunferencia, el cociente entre su longitud y su diámetro es constante: es el número $\\pi=3{,}14159\\ldots$, que es irracional. En los cálculos se deja expresado o se usa $\\pi\\approx3{,}14$.",
+   "definicion": "\\pi=\\dfrac{P}{d}\\qquad P=\\pi d=2\\pi r",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Radio $5$ cm.",
+     "resolucion": "$P=10\\pi\\approx\\ro{31{,}4}$ cm."
+    },
+    {
+     "enunciado": "$P=18\\pi$ cm.",
+     "resolucion": "$r=\\ro{9}$ cm."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $P=2\\pi r=\\pi d$. Expresa en función de $\\pi$ y aproxima con $\\pi\\approx3{,}14$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la longitud de una circunferencia de radio $5$ cm.",
+      "solucion": "$P=2\\pi\\cdot5=\\ro{10\\pi\\approx31{,}4}$ cm"
+     },
+     {
+      "enunciado": "Calcula la longitud de una circunferencia de radio $3$ cm.",
+      "solucion": "$P=2\\pi\\cdot3=\\ro{6\\pi\\approx18{,}84}$ cm"
+     },
+     {
+      "enunciado": "Calcula la longitud de una circunferencia de radio $10$ cm.",
+      "solucion": "$P=2\\pi\\cdot10=\\ro{20\\pi\\approx62{,}8}$ cm"
+     },
+     {
+      "enunciado": "Calcula la longitud de una circunferencia de diámetro $14$ m.",
+      "solucion": "$P=\\pi\\cdot14=\\ro{14\\pi\\approx43{,}96}$ m"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-04",
+   "titulo": "Área del círculo",
+   "explicacion": "Si el círculo se divide en muchos sectores iguales y se reordenan alternados, se obtiene casi un paralelogramo de base $\\pi r$ (media circunferencia) y altura $r$. Si el radio se multiplica por $k$, el área se multiplica por $k^2$.",
+   "definicion": "A=\\pi r^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Radio $6$ cm.",
+     "resolucion": "$A=36\\pi\\approx\\ro{113{,}04}$ cm$^2$."
+    },
+    {
+     "enunciado": "Diámetro $10$.",
+     "resolucion": "$r=5$ y $A=\\ro{25\\pi}$, no $100\\pi$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F020]]",
+   "ejercicios": {
+    "instruccion": "Usa $A=\\pi r^2$. Si te dan el diámetro, calcula antes el radio.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el área de un círculo de radio $6$ cm.",
+      "solucion": "$A=\\pi\\cdot6^2=\\ro{36\\pi\\approx113{,}04}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de un círculo de radio $3$ cm.",
+      "solucion": "$A=\\pi\\cdot3^2=\\ro{9\\pi\\approx28{,}26}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de un círculo de radio $8$ cm.",
+      "solucion": "$A=\\pi\\cdot8^2=\\ro{64\\pi\\approx200{,}96}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de un círculo de diámetro $10$ cm.",
+      "solucion": "$r=5$: $A=\\ro{25\\pi\\approx78{,}5}$ cm$^2$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-05",
+   "titulo": "Arco y sector circular",
+   "explicacion": "Un \\textbf{sector circular} es la región limitada por dos radios y el arco entre ellos. Su ángulo del centro $\\alpha$ indica qué fracción del círculo es: $\\dfrac{\\alpha}{360^\\circ}$. La longitud del arco y el área del sector son directamente proporcionales a $\\alpha$.",
+   "definicion": "\\ell=\\dfrac{\\alpha}{360^\\circ}\\cdot2\\pi r\\qquad A_s=\\dfrac{\\alpha}{360^\\circ}\\cdot\\pi r^2\\qquad P_s=2r+\\ell",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Radio $6$ cm y $\\alpha=120^\\circ$.",
+     "resolucion": "$\\ell=\\ro{4\\pi}$ cm y $A_s=\\ro{12\\pi}$ cm$^2$."
+    },
+    {
+     "enunciado": "Arco de $3\\pi$ en $r=9$.",
+     "resolucion": "$\\alpha=\\ro{60^\\circ}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F021]]",
+   "ejercicios": {
+    "instruccion": "Usa la fracción $\\dfrac{\\alpha}{360^\\circ}$: $\\ell=\\dfrac{\\alpha}{360^\\circ}\\cdot2\\pi r$ y $A_s=\\dfrac{\\alpha}{360^\\circ}\\cdot\\pi r^2$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la longitud del arco y el área del sector de radio $6$ cm y $\\alpha=120^\\circ$.\\\\[[fig:7B-GEO-CIRC-F005]]",
+      "solucion": "$\\ell=\\ro{4\\pi}$ cm y $A=\\ro{12\\pi}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula la longitud del arco y el área del sector de radio $12$ cm y $\\alpha=90^\\circ$.\\\\[[fig:7B-GEO-CIRC-F006]]",
+      "solucion": "$\\ell=\\ro{6\\pi}$ cm y $A=\\ro{36\\pi}$ cm$^2$"
+     },
+     {
+      "enunciado": "¿Qué fracción del círculo es un sector de $45^\\circ$?",
+      "solucion": "$\\dfrac{45}{360}=\\ro{\\dfrac18}$"
+     },
+     {
+      "enunciado": "¿Qué fracción del círculo es un sector de $60^\\circ$?",
+      "solucion": "$\\ro{\\dfrac16}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-06",
+   "titulo": "Segmento circular, corona y trapecio circular",
+   "explicacion": "Un \\textbf{segmento circular} es la región limitada por una cuerda y su arco: su área es la del sector menos la del triángulo $AOB$. Una \\textbf{corona} es la región entre dos circunferencias concéntricas de radios $R>r$. Un \\textbf{trapecio circular} es la parte de una corona limitada por dos radios.",
+   "definicion": "A_{\\text{seg}}=A_{\\text{sector}}-A_{\\triangle AOB}\\qquad A_{\\text{corona}}=\\pi(R^2-r^2)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Segmento de $90^\\circ$ con $r=4$.",
+     "resolucion": "$4\\pi-8\\approx\\ro{4{,}56}$ cm$^2$."
+    },
+    {
+     "enunciado": "Corona de radios $5$ y $3$.",
+     "resolucion": "$\\ro{16\\pi}$ cm$^2$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F022]]",
+   "ejercicios": {
+    "instruccion": "Segmento: sector menos triángulo. Corona: $\\pi(R^2-r^2)$. Trapecio circular: la fracción $\\dfrac{\\alpha}{360^\\circ}$ de la corona.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el área de la corona circular si $R=5$ cm y $r=3$ cm.\\\\[[fig:7B-GEO-CIRC-F010]]",
+      "solucion": "$\\pi(25-9)=\\ro{16\\pi\\approx50{,}24}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de una corona de radios $10$ cm y $6$ cm.",
+      "solucion": "$\\ro{64\\pi\\approx200{,}96}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de una corona de radios $4$ cm y $2$ cm.",
+      "solucion": "$\\ro{12\\pi\\approx37{,}68}$ cm$^2$"
+     },
+     {
+      "enunciado": "¿Qué región limita una cuerda y el arco que ella subtiende?",
+      "solucion": "Un \\ro{segmento circular}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-07",
+   "titulo": "Regiones sombreadas",
+   "explicacion": "Para calcular un área sombreada se identifica qué figuras conocidas la forman y se suman o restan sus áreas. Para el perímetro se suman los tramos rectos y los arcos del contorno.",
+   "definicion": "A_{\\text{sombreada}}=A_{\\text{figura}}-A_{\\text{lo que no se sombrea}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cuadrado de lado $4$ con cuatro cuartos de círculo de radio $2$.",
+     "resolucion": "$16-4\\pi\\approx\\ro{3{,}44}$ cm$^2$."
+    },
+    {
+     "enunciado": "Semicírculo de diámetro $12$ menos dos de diámetro $6$.",
+     "resolucion": "$\\ro{9\\pi}$ cm$^2$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CIRC-F023]]",
+   "ejercicios": {
+    "instruccion": "Calcula el área de la región sombreada sumando o restando áreas conocidas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El círculo es tangente a los lados del cuadrado de lado $4$ cm. Calcula el área sombreada.\\\\[[fig:7B-GEO-CIRC-F012]]",
+      "solucion": "$16-4\\pi\\approx\\ro{3{,}44}$ cm$^2$"
+     },
+     {
+      "enunciado": "El cuadrado mide $4$ cm de lado y en cada vértice hay un cuarto de círculo de radio $2$ cm. Calcula el área sombreada.\\\\[[fig:7B-GEO-CIRC-F013]]",
+      "solucion": "Los cuatro cuartos forman un círculo: $16-4\\pi\\approx\\ro{3{,}44}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de un círculo de radio $5$ cm al que se le quita otro de radio $2$ cm.",
+      "solucion": "$\\ro{21\\pi\\approx65{,}94}$ cm$^2$"
+     },
+     {
+      "enunciado": "Un cuadrado de $10$ cm de lado tiene un círculo inscrito. ¿Qué área del cuadrado queda fuera del círculo?",
+      "solucion": "$100-25\\pi\\approx\\ro{21{,}5}$ cm$^2$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CIRC-08",
+   "titulo": "Problemas",
+   "explicacion": "En los problemas con círculos, decide si se pide una longitud (borde, vueltas, distancia recorrida) o un área (superficie). Expresa el resultado en función de $\\pi$ y aproxima solo al final.",
+   "definicion": "\\text{borde}\\to2\\pi r\\qquad\\text{superficie}\\to\\pi r^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Rueda de radio $35$ cm, $100$ vueltas.",
+     "resolucion": "$7{.}000\\pi$ cm $\\approx\\ro{219{,}8}$ m."
+    },
+    {
+     "enunciado": "Plaza de radio $20$ m con camino de $2$ m.",
+     "resolucion": "$\\ro{84\\pi}$ m$^2$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve decidiendo si se pide una longitud o un área. Usa $\\pi\\approx3{,}14$ cuando se pida aproximar.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una mesa circular tiene $1{,}2$ m de diámetro. ¿Cuánto mide su borde?",
+      "solucion": "$1{,}2\\pi\\approx\\ro{3{,}77}$ m"
+     },
+     {
+      "enunciado": "Un jardín circular tiene $3$ m de radio. ¿Qué área tiene?",
+      "solucion": "$\\ro{9\\pi\\approx28{,}26}$ m$^2$"
+     },
+     {
+      "enunciado": "Una moneda tiene $2$ cm de diámetro. ¿Cuál es su área?",
+      "solucion": "$\\ro{\\pi\\approx3{,}14}$ cm$^2$"
+     },
+     {
+      "enunciado": "¿Cuánta cinta se necesita para rodear una torta de $24$ cm de diámetro?",
+      "solucion": "$\\ro{24\\pi\\approx75{,}36}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
