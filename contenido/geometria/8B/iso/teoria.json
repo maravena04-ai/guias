@@ -1,0 +1,385 @@
+{
+ "contenido": "8B-GEO-ISO",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Vectores y transformaciones isométricas",
+  "oa": {
+   "numero": "13",
+   "texto": "Describir la posición y el movimiento (traslaciones, rotaciones y reflexiones) de figuras 2D, de manera manual y/o con software educativo, utilizando los vectores para la traslación, los ejes del plano cartesiano como ejes de reflexión y los puntos del plano para las rotaciones."
+  },
+  "objetivo": "Reconocer y aplicar traslaciones, reflexiones, simetrías centrales y rotaciones en el plano cartesiano, y componerlas.",
+  "indicadores": [
+   "Reconocen isometrías y su efecto en la orientación.",
+   "Usan vectores para trasladar figuras.",
+   "Reflejan figuras respecto de ejes.",
+   "Aplican simetrías centrales y rotaciones de $90^\\circ$, $180^\\circ$ y $270^\\circ$.",
+   "Componen isometrías.",
+   "Reconocen simetrías y teselaciones."
+  ],
+  "definicion": "Una \\textbf{isometría} es una transformación que conserva las distancias: la figura y su imagen son congruentes.",
+  "ejemplo": "La traslación según $(4,2)$ lleva $A(1,1)$ a $A'(5,3)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-GEO-ISO-01",
+   "titulo": "Transformaciones, isometrías y orientación",
+   "explicacion": "Una \\textbf{transformación} asigna a cada punto $P$ una imagen $P'$. Es una \\textbf{isometría} si conserva las distancias: así conserva longitudes, ángulos, paralelismo, perímetro y área, y la figura y su imagen son congruentes. Dos figuras tienen la \\textbf{misma orientación} si sus vértices homólogos se recorren en el mismo sentido.",
+   "definicion": "\\overline{P'Q'}=\\overline{PQ}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Triángulo de perímetro $18$ y área $15$, reflejado.",
+     "resolucion": "Imagen: $\\ro{18}$ y $\\ro{15}$."
+    },
+    {
+     "enunciado": "¿Qué isometría invierte la orientación?",
+     "resolucion": "La \\ro{reflexión axial}."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F014]]",
+   "ejercicios": {
+    "instruccion": "Reconoce la isometría y decide qué conserva: longitudes, ángulos, área y, a veces, la orientación.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué isometría transforma la bandera azul en la roja?\\\\[[fig:8B-GEO-ISO-F001]]",
+      "solucion": "Una \\ro{traslación}."
+     },
+     {
+      "enunciado": "¿Qué isometría transforma la bandera azul en la roja?\\\\[[fig:8B-GEO-ISO-F002]]",
+      "solucion": "Una \\ro{reflexión} respecto del eje $Y$."
+     },
+     {
+      "enunciado": "¿Qué isometría transforma la bandera azul en la roja?\\\\[[fig:8B-GEO-ISO-F003]]",
+      "solucion": "Una \\ro{rotación} de $90^\\circ$ con centro en el origen."
+     },
+     {
+      "enunciado": "¿Qué significa que una transformación sea isométrica?",
+      "solucion": "Que \\ro{conserva las distancias}: la figura y su imagen son congruentes."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-02",
+   "titulo": "Vectores y traslación",
+   "explicacion": "Un \\textbf{vector} $\\vec v=(a,b)$ tiene módulo, dirección y sentido. La \\textbf{traslación} según $\\vec v$ mueve cada punto en ese vector: los segmentos $\\overline{PP'}$ son paralelos y miden $|\\vec v|$. Conserva la orientación y no tiene puntos fijos.",
+   "definicion": "T_{\\vec v}(x,y)=(x+a,\\ y+b)\\qquad|\\vec v|=\\sqrt{a^2+b^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(3,-2)$ según $(-5,4)$.",
+     "resolucion": "$P'\\ro{(-2,2)}$."
+    },
+    {
+     "enunciado": "De $P(-2,5)$ a $P'(3,1)$.",
+     "resolucion": "$\\vec v=\\ro{(5,-4)}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F015]]",
+   "ejercicios": {
+    "instruccion": "Trasladar según $\\vec v=(a,b)$ es sumar: $(x,y)\\to(x+a,\\ y+b)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes de $\\vec v$ y las coordenadas de la imagen del triángulo $A(1,1)$, $B(4,1)$, $C(2,3)$.\\\\[[fig:8B-GEO-ISO-F004]]",
+      "solucion": "$\\vec v=\\ro{(4,2)}$; $\\ro{A'(5,3),\\ B'(8,3),\\ C'(6,5)}$"
+     },
+     {
+      "enunciado": "Traslada $P(3,-2)$ según $\\vec v=(-5,4)$.",
+      "solucion": "$\\ro{P'(-2,2)}$"
+     },
+     {
+      "enunciado": "Traslada $Q(0,6)$ según $\\vec v=(-2,5)$.",
+      "solucion": "$\\ro{Q'(-2,11)}$"
+     },
+     {
+      "enunciado": "¿Qué vector traslada $P(-2,5)$ hasta $P'(3,1)$?",
+      "solucion": "$\\ro{(5,-4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-03",
+   "titulo": "Reflexión axial",
+   "explicacion": "La \\textbf{reflexión} respecto de un eje $L$ asigna a $P$ el punto $P'$ tal que $L$ es la simetral de $\\overline{PP'}$. Los puntos del eje quedan fijos e invierte la orientación (efecto espejo).",
+   "definicion": "R_X:(x,-y)\\quad R_Y:(-x,y)\\quad R_{y=x}:(y,x)\\quad R_{x=k}:(2k-x,\\ y)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$M(2,3)$ respecto de $x=4$.",
+     "resolucion": "$M'\\ro{(6,3)}$."
+    },
+    {
+     "enunciado": "$P(3,2)$ respecto de $y=x$.",
+     "resolucion": "$\\ro{(2,3)}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F016]]",
+   "ejercicios": {
+    "instruccion": "El eje es la simetral de $\\overline{PP'}$: $(x,y)\\to(x,-y)$ en el eje $X$, $(-x,y)$ en el eje $Y$, $(y,x)$ en $y=x$, $(2k-x,\\ y)$ en $x=k$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Refleja el triángulo $A(1,2)$, $B(4,1)$, $C(2,5)$ respecto del eje $Y$.\\\\[[fig:8B-GEO-ISO-F005]]",
+      "solucion": "$\\ro{A'(-1,2),\\ B'(-4,1),\\ C'(-2,5)}$"
+     },
+     {
+      "enunciado": "Refleja $P(3,2)$ respecto del eje $X$.",
+      "solucion": "$\\ro{(3,-2)}$"
+     },
+     {
+      "enunciado": "Refleja $P(3,2)$ respecto de la recta $y=x$.",
+      "solucion": "$\\ro{(2,3)}$"
+     },
+     {
+      "enunciado": "¿Qué puntos quedan fijos en una reflexión axial?",
+      "solucion": "Los \\ro{puntos del eje}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-04",
+   "titulo": "Simetría central",
+   "explicacion": "La \\textbf{simetría central} de centro $C$ asigna a $P$ el punto $P'$ tal que $C$ es el punto medio de $\\overline{PP'}$. Equivale a una rotación de $180^\\circ$, así que conserva la orientación.",
+   "definicion": "S_O(x,y)=(-x,-y)\\qquad S_C(x,y)=(2h-x,\\ 2k-y)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$R(5,1)$ con centro $C(2,3)$.",
+     "resolucion": "$R'\\ro{(-1,5)}$."
+    },
+    {
+     "enunciado": "$(-5,-3)$ con centro en el origen.",
+     "resolucion": "$\\ro{(5,3)}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F017]]",
+   "ejercicios": {
+    "instruccion": "El centro es el punto medio de $\\overline{PP'}$: con centro en el origen, $(x,y)\\to(-x,-y)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las coordenadas de la bandera roja, simétrica de la azul respecto del origen. La azul tiene vértices $(1,1)$, $(1,4)$, $(2{,}6;\\ 3{,}4)$ y $(1;\\ 2{,}8)$.\\\\[[fig:8B-GEO-ISO-F006]]",
+      "solucion": "$\\ro{(-1,-1),\\ (-1,-4),\\ (-2{,}6;\\ -3{,}4),\\ (-1;\\ -2{,}8)}$"
+     },
+     {
+      "enunciado": "Encuentra la imagen de $(-5,-3)$ por la simetría de centro en el origen.",
+      "solucion": "$\\ro{(5,3)}$"
+     },
+     {
+      "enunciado": "¿A qué rotación equivale la simetría central?",
+      "solucion": "A una rotación de \\ro{$180^\\circ$}."
+     },
+     {
+      "enunciado": "En la simetría de centro $C$, ¿qué es $C$ del segmento $\\overline{PP'}$?",
+      "solucion": "Su \\ro{punto medio}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-05",
+   "titulo": "Rotación",
+   "explicacion": "La \\textbf{rotación} de centro $O$ y ángulo $\\alpha$ lleva $P$ a $P'$ con $\\overline{OP'}=\\overline{OP}$ y $\\angle POP'=\\alpha$. Si $\\alpha>0$ gira en sentido antihorario. Conserva la orientación y su único punto fijo es el centro. Con otro centro, se resta el centro, se rota y se vuelve a sumar.",
+   "definicion": "90^\\circ:(-y,x)\\qquad180^\\circ:(-x,-y)\\qquad270^\\circ:(y,-x)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,1)$, $B(4,1)$, $C(1,3)$ rotados $90^\\circ$.",
+     "resolucion": "$\\ro{(-1,1)}$, $\\ro{(-1,4)}$, $\\ro{(-3,1)}$."
+    },
+    {
+     "enunciado": "$P(5,3)$, $90^\\circ$, centro $(2,1)$.",
+     "resolucion": "$\\ro{(0,4)}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F018]]",
+   "ejercicios": {
+    "instruccion": "Con centro en el origen: $90^\\circ$, $(x,y)\\to(-y,x)$; $180^\\circ$, $(-x,-y)$; $270^\\circ$, $(y,-x)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Rota $P(3,1)$ en $90^\\circ$ con centro en el origen.",
+      "solucion": "$\\ro{(-1,3)}$"
+     },
+     {
+      "enunciado": "Rota $P(3,1)$ en $180^\\circ$ con centro en el origen.",
+      "solucion": "$\\ro{(-3,-1)}$"
+     },
+     {
+      "enunciado": "Rota $(2,5)$ en $270^\\circ$ con centro en el origen.",
+      "solucion": "$\\ro{(5,-2)}$"
+     },
+     {
+      "enunciado": "¿En qué sentido gira una rotación de ángulo positivo?",
+      "solucion": "En sentido \\ro{antihorario}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-06",
+   "titulo": "Composición de isometrías",
+   "explicacion": "Componer es aplicar una isometría y, a la imagen, otra. El resultado es una isometría, pero el orden importa. Dos traslaciones dan una traslación; dos reflexiones en ejes paralelos, una traslación del doble de la distancia; en ejes que se cortan en ángulo $\\theta$, una rotación de $2\\theta$.",
+   "definicion": "T_{\\vec u}\\circ T_{\\vec w}=T_{\\vec u+\\vec w}\\qquad R_Y\\circ R_X=S_O",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(2,5)$: $R_X$ y luego $T_{(-3,1)}$.",
+     "resolucion": "$\\ro{(-1,-4)}$; en orden inverso, $(-1,-6)$."
+    },
+    {
+     "enunciado": "$P(1,2)$ reflejado en $x=3$ y luego en $x=7$.",
+     "resolucion": "Traslación $\\ro{(8,0)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Aplica la primera isometría y, a la imagen, la segunda. El orden puede cambiar el resultado.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "A $P(2,5)$ se le aplica la reflexión respecto del eje $X$ y luego la traslación $(-3,1)$. ¿Dónde queda?",
+      "solucion": "$(2,-5)\\to\\ro{(-1,-4)}$"
+     },
+     {
+      "enunciado": "Aplica a $P(1,1)$ la traslación $(2,0)$ y luego $(0,3)$.",
+      "solucion": "$\\ro{(3,4)}$"
+     },
+     {
+      "enunciado": "Aplica a $P(1,2)$ dos rotaciones de $90^\\circ$ con centro en el origen.",
+      "solucion": "$\\ro{(-1,-2)}$"
+     },
+     {
+      "enunciado": "¿Es una isometría la composición de dos isometrías?",
+      "solucion": "\\ro{Sí}: conserva las distancias."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-07",
+   "titulo": "Simetrías de figuras y teselaciones",
+   "explicacion": "Una figura tiene un \\textbf{eje de simetría} si la reflexión en ese eje la deja igual, y un \\textbf{centro de simetría} si la simetría central la deja igual. Una \\textbf{teselación} cubre el plano sin huecos ni superposiciones; solo el triángulo equilátero, el cuadrado y el hexágono regular teselan solos.",
+   "definicion": "\\text{polígono regular de }n\\text{ lados}:\\ n\\text{ ejes; centro si }n\\text{ es par}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Rectángulo.",
+     "resolucion": "$\\ro{2}$ ejes y centro."
+    },
+    {
+     "enunciado": "Hexágono regular.",
+     "resolucion": "$3\\cdot120^\\circ=\\ro{360^\\circ}$: tesela."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-ISO-F019]]",
+   "ejercicios": {
+    "instruccion": "Busca las rectas y los puntos que dejan la figura igual a sí misma.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Cuántos ejes de simetría tiene la figura (un rectángulo)?\\\\[[fig:8B-GEO-ISO-F007]]",
+      "solucion": "\\ro{2}"
+     },
+     {
+      "enunciado": "¿Cuántos ejes de simetría tiene el cuadrado?\\\\[[fig:8B-GEO-ISO-F008]]",
+      "solucion": "\\ro{4}"
+     },
+     {
+      "enunciado": "¿Cuántos ejes de simetría tiene el triángulo isósceles de la figura?\\\\[[fig:8B-GEO-ISO-F009]]",
+      "solucion": "\\ro{1}"
+     },
+     {
+      "enunciado": "¿Cuántos ejes de simetría tiene un círculo?",
+      "solucion": "\\ro{Infinitos}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-ISO-08",
+   "titulo": "Problemas",
+   "explicacion": "Espejos, giros de ruedas, movimientos de robots y diseños de mosaicos son isometrías. Para resolver, identifica la isometría, escribe su regla en coordenadas y aplícala.",
+   "definicion": "\\text{deslizar}\\to T\\qquad\\text{espejo}\\to R\\qquad\\text{girar}\\to\\text{rotación}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Robot en $(2,3)$ según $(4,-1)$.",
+     "resolucion": "$\\ro{(6,2)}$."
+    },
+    {
+     "enunciado": "Pelota en $(1,3)$ reflejada en $x=5$.",
+     "resolucion": "$\\ro{(9,3)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Modela el movimiento con una isometría y calcula la posición final.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un robot en $(2,3)$ avanza según el vector $(4,-1)$. ¿Dónde queda?",
+      "solucion": "$\\ro{(6,2)}$"
+     },
+     {
+      "enunciado": "Una ficha de ajedrez se mueve de $(1,1)$ a $(1,4)$. ¿Qué vector describe el movimiento?",
+      "solucion": "$\\ro{(0,3)}$"
+     },
+     {
+      "enunciado": "Un espejo vertical está sobre el eje $Y$. ¿Dónde se ve el reflejo de un objeto en $(-3,2)$?",
+      "solucion": "$\\ro{(3,2)}$"
+     },
+     {
+      "enunciado": "Una rueda gira media vuelta en torno a su centro. ¿Qué isometría es?",
+      "solucion": "Una \\ro{rotación de $180^\\circ$} (simetría central)."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
