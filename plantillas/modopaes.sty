@@ -112,4 +112,44 @@
 \newcommand{\dif}[1]{\ignorespaces}
 \newcommand{\desafio}{\textbf{(Desafío)}\ }
 
+% ---------- Figuras de geometría (estándar del eje Geometría) ----------
+% Tomado de las fichas del docente (01 a 10). Reglas de diseño en docs/GEOMETRIA.md:
+% trazo negro grueso, relleno solo si la región se pregunta, una marca por igualdad, rótulos que no tocan el trazo.
+\usetikzlibrary{calc,angles,quotes,patterns,decorations.markings,decorations.pathreplacing}
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\tikzset{
+  geo/.style={line width=0.8pt, line join=round, line cap=round, font=\small},
+  fig/.style={line width=0.8pt, draw=black, fill=azul!12},
+  img/.style={line width=0.8pt, draw=rojo!80!black, fill=rojo!15},
+  somb/.style={fill=naranjo!30},
+  aux/.style={dashed, thin, naranjo},
+  oculta/.style={dashed, thin},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, line width=0.8pt, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  angx/.style={draw=black, thin, angle radius=#1, angle eccentricity=1.55}, angx/.default=5mm,
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}. Unidad mínima 0,5 cm (scale=0.5); el 0 no se rotula.
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+}
+\newcommand{\noescala}{\par\smallskip{\scriptsize\itshape La figura no está a escala.}}
+
 \endinput
