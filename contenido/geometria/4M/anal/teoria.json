@@ -1,0 +1,251 @@
+{
+ "contenido": "4M-GEO-ANAL",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Geometría analítica",
+  "oa": {
+   "numero": "2",
+   "texto": "Resolver problemas en el plano cartesiano usando la distancia entre dos puntos, el punto medio de un segmento y la ecuación de la circunferencia."
+  },
+  "objetivo": "Calcular distancias, puntos medios, perímetros y áreas en el plano cartesiano, escribir e interpretar la ecuación de la circunferencia, y resolver problemas.",
+  "indicadores": [
+   "Calculan la distancia entre dos puntos.",
+   "Calculan el punto medio de un segmento.",
+   "Calculan perímetros y áreas de polígonos en el plano.",
+   "Escriben e interpretan la ecuación de la circunferencia.",
+   "Resuelven problemas con coordenadas."
+  ],
+  "definicion": "La distancia entre $(x_1,y_1)$ y $(x_2,y_2)$ es $\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.",
+  "ejemplo": "Entre $A(-1,-2)$ y $B(5,6)$ hay $10$ unidades; su punto medio es $(2,2)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-GEO-ANAL-01",
+   "titulo": "Distancia entre dos puntos",
+   "explicacion": "La distancia entre $P(x_1,y_1)$ y $Q(x_2,y_2)$ es la hipotenusa del triángulo rectángulo de catetos $|x_2-x_1|$ (horizontal) y $|y_2-y_1|$ (vertical). Por Pitágoras se obtiene la fórmula. En una recta horizontal o vertical, basta restar.",
+   "definicion": "d(P,Q)=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(-1,-2)$ y $B(5,6)$.",
+     "resolucion": "$\\sqrt{36+64}=\\ro{10}$."
+    },
+    {
+     "enunciado": "$(2,-5)$ y $(2,4)$.",
+     "resolucion": "Vertical: $\\ro{9}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-ANAL-F007]]",
+   "ejercicios": {
+    "instruccion": "Usa $d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$: es Pitágoras con catetos horizontal y vertical.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la distancia entre $A$ y $B$ usando el triángulo de la figura.\\\\[[fig:4M-GEO-ANAL-F001]]",
+      "solucion": "$\\sqrt{6^2+8^2}=\\ro{10}$"
+     },
+     {
+      "enunciado": "Calcula la distancia entre $(1,2)$ y $(4,6)$.",
+      "solucion": "$\\ro{5}$"
+     },
+     {
+      "enunciado": "Calcula la distancia entre $(-3,1)$ y $(9,6)$.",
+      "solucion": "$\\ro{13}$"
+     },
+     {
+      "enunciado": "Calcula la distancia entre $(2,-5)$ y $(2,4)$.",
+      "solucion": "$\\ro{9}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-GEO-ANAL-02",
+   "titulo": "Punto medio de un segmento",
+   "explicacion": "El punto medio de $\\overline{AB}$ tiene por coordenadas el promedio de las de $A$ y $B$. Si se conocen un extremo $A$ y el punto medio $M$, el otro extremo es $B=(2x_M-x_1,\\ 2y_M-y_1)$.",
+   "definicion": "M=\\left(\\dfrac{x_1+x_2}{2},\\ \\dfrac{y_1+y_2}{2}\\right)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(2,1)$ y $B(8,5)$.",
+     "resolucion": "$M=\\ro{(5,3)}$."
+    },
+    {
+     "enunciado": "$A(1,4)$ y $M(3,-1)$.",
+     "resolucion": "$B=\\ro{(5,-6)}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-ANAL-F008]]",
+   "ejercicios": {
+    "instruccion": "El punto medio es el promedio de las coordenadas: $M=\\left(\\dfrac{x_1+x_2}{2},\\dfrac{y_1+y_2}{2}\\right)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Lee en la figura las coordenadas de $A$, $B$ y $M$, y comprueba que $M$ es el punto medio de $\\overline{AB}$.\\\\[[fig:4M-GEO-ANAL-F002]]",
+      "solucion": "$\\left(\\dfrac{2+8}{2},\\dfrac{1+5}{2}\\right)=\\ro{(5,3)}$"
+     },
+     {
+      "enunciado": "Calcula el punto medio del segmento de extremos $(2,4)$ y $(8,10)$.",
+      "solucion": "$\\ro{(5,7)}$"
+     },
+     {
+      "enunciado": "Calcula el punto medio del segmento de extremos $(-3,5)$ y $(7,-1)$.",
+      "solucion": "$\\ro{(2,2)}$"
+     },
+     {
+      "enunciado": "Calcula el punto medio del segmento de extremos $(0,0)$ y $(-6,4)$.",
+      "solucion": "$\\ro{(-3,2)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-GEO-ANAL-03",
+   "titulo": "Perímetro y área de figuras en el plano",
+   "explicacion": "El perímetro de un polígono es la suma de las distancias entre vértices consecutivos. Para el área conviene usar una base horizontal o vertical; si no la hay, se encierra la figura en un rectángulo y se restan triángulos, o se usa la fórmula de Gauss con los vértices en orden.",
+   "definicion": "A=\\dfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,1)$, $B(6,1)$, $C(3,5)$.",
+     "resolucion": "Base $5$, altura $4$: $\\ro{10}$."
+    },
+    {
+     "enunciado": "$(1,2)$, $(5,4)$, $(2,7)$.",
+     "resolucion": "Gauss: $\\ro{9}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-ANAL-F009]]",
+   "ejercicios": {
+    "instruccion": "Elige lados horizontales o verticales como base; si no los hay, encierra la figura en un rectángulo y resta triángulos, o usa la fórmula de Gauss.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el área del triángulo $ABC$ de la figura.\\\\[[fig:4M-GEO-ANAL-F003]]",
+      "solucion": "Base $5$, altura $4$: \\ro{10}"
+     },
+     {
+      "enunciado": "Calcula el perímetro del triángulo $ABC$ de la figura del ejercicio anterior.",
+      "solucion": "$5+\\sqrt{25}+\\sqrt{20}=\\ro{10+2\\sqrt5}\\approx14{,}5$"
+     },
+     {
+      "enunciado": "Calcula el área del rectángulo de vértices $(1,1)$, $(7,1)$, $(7,4)$ y $(1,4)$.",
+      "solucion": "\\ro{18}"
+     },
+     {
+      "enunciado": "Calcula el perímetro del cuadrado de vértices $(0,0)$, $(3,4)$, $(-1,7)$ y $(-4,3)$.",
+      "solucion": "Lado $5$: \\ro{20}"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-GEO-ANAL-04",
+   "titulo": "Ecuación de la circunferencia",
+   "explicacion": "Un punto $(x,y)$ está en la circunferencia de centro $(h,k)$ y radio $r$ si su distancia al centro es $r$. Elevando al cuadrado se obtiene la ecuación ordinaria. Al desarrollarla queda la forma general $x^2+y^2+Dx+Ey+F=0$; para volver a la ordinaria se completan cuadrados. Un punto está dentro, sobre o fuera según su distancia al centro sea menor, igual o mayor que $r$.",
+   "definicion": "(x-h)^2+(y-k)^2=r^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Esta sección no tenía material de origen: se redactó a partir de la distancia entre dos puntos y queda para revisión docente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Centro $(2,1)$ y radio $4$.",
+     "resolucion": "$\\ro{(x-2)^2+(y-1)^2=16}$."
+    },
+    {
+     "enunciado": "$x^2+y^2-6x+4y-12=0$.",
+     "resolucion": "Centro $\\ro{(3,-2)}$, radio $\\ro{5}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-ANAL-F010]]",
+   "ejercicios": {
+    "instruccion": "La circunferencia de centro $(h,k)$ y radio $r$ tiene ecuación $(x-h)^2+(y-k)^2=r^2$; si viene desarrollada, completa cuadrados.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe la ecuación de la circunferencia de la figura: centro $C$ y radio $4$.\\\\[[fig:4M-GEO-ANAL-F005]]",
+      "solucion": "$\\ro{(x-2)^2+(y-1)^2=16}$"
+     },
+     {
+      "enunciado": "Escribe la ecuación de la circunferencia de centro $(0,0)$ y radio $5$.",
+      "solucion": "$\\ro{x^2+y^2=25}$"
+     },
+     {
+      "enunciado": "Escribe la ecuación de la circunferencia de centro $(-3,2)$ y radio $6$.",
+      "solucion": "$\\ro{(x+3)^2+(y-2)^2=36}$"
+     },
+     {
+      "enunciado": "Indica el centro y el radio de $(x-1)^2+(y+4)^2=9$.",
+      "solucion": "Centro $\\ro{(1,-4)}$, radio \\ro{3}"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-GEO-ANAL-05",
+   "titulo": "Problemas",
+   "explicacion": "Mapas, antenas, aspersores, terrenos y recorridos se modelan en el plano cartesiano. La distancia mide recorridos en línea recta, el punto medio da el lugar equidistante entre dos puntos y la circunferencia describe los puntos a una distancia fija de un centro.",
+   "definicion": "\\text{zona de alcance } r:\\ (x-h)^2+(y-k)^2\\le r^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Casa $(2,1)$, colegio $(5,5)$, cuadrícula de $1$ km.",
+     "resolucion": "$\\ro{5}$ km."
+    },
+    {
+     "enunciado": "Antena en $(0,0)$ con alcance $10$; casa en $(6,7)$.",
+     "resolucion": "\\ro{Sí} recibe."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Ubica los datos en el plano, decide si necesitas distancia, punto medio, área o ecuación de la circunferencia, y responde con unidades.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un mapa con cuadrícula de $1$ km, la casa está en $(2,1)$ y el colegio en $(5,5)$. ¿A qué distancia en línea recta están?",
+      "solucion": "\\ro{5} km"
+     },
+     {
+      "enunciado": "Dos amigos están en $(1,3)$ y $(7,9)$ y quieren juntarse a mitad de camino. ¿Dónde se encuentran?",
+      "solucion": "$\\ro{(4,6)}$"
+     },
+     {
+      "enunciado": "Una antena en $(0,0)$ alcanza $10$ km. ¿Recibe señal una casa en $(6,7)$?",
+      "solucion": "$\\sqrt{85}\\approx9{,}2<10$: \\ro{sí}."
+     },
+     {
+      "enunciado": "Un terreno rectangular tiene vértices $(0,0)$, $(40,0)$, $(40,25)$ y $(0,25)$ en metros. ¿Cuántos metros de cerca necesita?",
+      "solucion": "\\ro{130} m"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
