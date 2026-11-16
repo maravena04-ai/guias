@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (P) at (0,0);
+  \node[below, inner sep=2pt] at (P) {$P$};
+  \coordinate (Q) at (4,0);
+  \node[below, inner sep=2pt] at (Q) {$Q$};
+  \coordinate (M) at (2,0);
+  \node[below right, inner sep=2pt] at (M) {$M$};
+  \coordinate (S1) at (2,-1);
+  \coordinate (S2) at (2,1.6);
+  \coordinate (X) at (2,1.2);
+  \node[right, inner sep=2pt] at (X) {$X$};
+  \draw (P) -- (Q); \draw (S1) -- (S2); \draw[l1] (P) -- (M); \draw[l1] (M) -- (Q); \draw[aux] (P) -- (X) -- (Q);
+  \recto{Q}{M}{S2}
+\end{tikzpicture}\end{center}

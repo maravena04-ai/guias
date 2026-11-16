@@ -1,0 +1,463 @@
+{
+ "contenido": "7B-GEO-SEC",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Elementos secundarios del triángulo",
+  "oa": {
+   "numero": "10",
+   "texto": "Descubrir relaciones que involucran ángulos exteriores o interiores de diferentes polígonos."
+  },
+  "objetivo": "Trazar y reconocer los elementos secundarios del triángulo y sus puntos notables, y usar sus propiedades para calcular ángulos y segmentos.",
+  "indicadores": [
+   "Usan las definiciones de punto medio, simetral, bisectriz y distancia a una recta.",
+   "Construyen simetrales y bisectrices con regla y compás.",
+   "Trazan alturas, simetrales, bisectrices, transversales de gravedad y medianas.",
+   "Reconocen el ortocentro, el circuncentro, el incentro y el baricentro y sus propiedades.",
+   "Resuelven problemas eligiendo el elemento secundario adecuado."
+  ],
+  "definicion": "Los \\textbf{elementos secundarios} del triángulo son las alturas, simetrales, bisectrices, transversales de gravedad y medianas; las tres de cada tipo se cortan en un \\textbf{punto notable}.",
+  "ejemplo": "El circuncentro equidista de los tres vértices.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-GEO-SEC-01",
+   "titulo": "Punto medio, simetral, bisectriz y distancia a una recta",
+   "explicacion": "El \\textbf{punto medio} divide a un segmento en dos partes iguales. La \\textbf{distancia} de un punto a una recta se mide por la perpendicular. La \\textbf{simetral} de $\\overline{PQ}$ es la perpendicular por su punto medio: sus puntos equidistan de $P$ y de $Q$. La \\textbf{bisectriz} divide un ángulo en dos iguales: sus puntos equidistan de los lados. Un \\textbf{lugar geométrico} es el conjunto de todos los puntos que cumplen una propiedad.",
+   "definicion": "\\overline{PM}=\\overline{MQ}=\\dfrac{\\overline{PQ}}{2}\\qquad X\\in\\text{simetral}\\Leftrightarrow\\overline{XP}=\\overline{XQ}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$M$ es el punto medio de $\\overline{AB}$, $\\overline{AM}=2x+3$ y $\\overline{MB}=5x-9$.",
+     "resolucion": "$x=4$ y $\\overline{AB}=\\ro{22}$."
+    },
+    {
+     "enunciado": "$P$ está en la simetral de $\\overline{AB}$ y $\\overline{PA}=6$.",
+     "resolucion": "$\\overline{PB}=\\ro{6}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F006]]",
+   "ejercicios": {
+    "instruccion": "Responde usando las definiciones de punto medio, simetral, bisectriz y lugar geométrico.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$M$ es el punto medio de $\\overline{PQ}$ y $\\overline{PQ}=14$ cm. ¿Cuánto mide $\\overline{PM}$?",
+      "solucion": "$\\overline{PM}=\\ro{7}$ cm"
+     },
+     {
+      "enunciado": "$M$ es el punto medio de $\\overline{PQ}$ y $\\overline{PM}=4{,}5$ cm. ¿Cuánto mide $\\overline{PQ}$?",
+      "solucion": "$\\overline{PQ}=\\ro{9}$ cm"
+     },
+     {
+      "enunciado": "El punto $P$ está en la simetral de $\\overline{AB}$ y $\\overline{PA}=6$ cm. ¿Cuánto mide $\\overline{PB}$?",
+      "solucion": "$\\overline{PB}=\\ro{6}$ cm: la simetral equidista de $A$ y $B$."
+     },
+     {
+      "enunciado": "Un punto de la bisectriz de un ángulo está a $3$ cm de uno de los lados. ¿A qué distancia está del otro lado?",
+      "solucion": "\\ro{$3$ cm}: la bisectriz equidista de los lados."
+     },
+     {
+      "enunciado": "¿Cómo se mide la distancia de un punto $P$ a una recta $L$?",
+      "solucion": "Con el segmento \\ro{perpendicular} desde $P$ hasta $L$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-02",
+   "titulo": "Construcciones con regla y compás",
+   "explicacion": "\\textbf{Simetral de $\\overline{PQ}$:} con centro en $P$ y abertura mayor que la mitad de $\\overline{PQ}$ se trazan dos arcos; se repite con centro en $Q$; la recta que une los cortes es la simetral. \\textbf{Bisectriz de $\\angle AOB$:} con centro en $O$ se cortan los lados en $R$ y $S$; con centro en $R$ y en $S$ se trazan arcos que se cortan en $T$; el rayo $\\overrightarrow{OT}$ es la bisectriz.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Con simetrales y bisectrices se construyen:",
+    "contenido": "90^\\circ\\to45^\\circ\\to22^\\circ 30'\\qquad 60^\\circ\\to30^\\circ\\to15^\\circ"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Construir un ángulo de $45^\\circ$.",
+     "resolucion": "Se traza una perpendicular y su \\ro{bisectriz}."
+    },
+    {
+     "enunciado": "Construir un ángulo de $30^\\circ$.",
+     "resolucion": "Se construye un triángulo equilátero y la \\ro{bisectriz} de uno de sus ángulos."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Responde o describe los pasos de la construcción. Luego hazla en tu cuaderno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué instrumentos se usan para trazar la simetral de un segmento?",
+      "solucion": "La \\ro{regla y el compás}."
+     },
+     {
+      "enunciado": "Al trazar la simetral de $\\overline{PQ}$, ¿la abertura del compás debe ser mayor o menor que la mitad de $\\overline{PQ}$?",
+      "solucion": "\\ro{Mayor}: si no, los arcos no se cortan."
+     },
+     {
+      "enunciado": "En la construcción de la bisectriz de $\\angle AOB$, ¿qué se traza primero?",
+      "solucion": "Un \\ro{arco con centro en $O$} que corte a ambos lados."
+     },
+     {
+      "enunciado": "¿Cómo se traza con escuadra la perpendicular desde un punto $P$ a una recta $L$?",
+      "solucion": "Se apoya un \\ro{cateto de la escuadra sobre $L$} y se desliza hasta que el otro pase por $P$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-03",
+   "titulo": "Alturas y ortocentro",
+   "explicacion": "Una \\textbf{altura} es el segmento perpendicular trazado desde un vértice hasta la recta del lado opuesto ($h_a$, $h_b$, $h_c$). Las tres alturas se cortan en el \\textbf{ortocentro} $H$: interior en el acutángulo, en el vértice recto en el rectángulo y exterior en el obtusángulo.",
+   "definicion": "A=\\dfrac{a\\cdot h_a}{2}=\\dfrac{b\\cdot h_b}{2}=\\dfrac{c\\cdot h_c}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Al lado menor le corresponde la altura mayor."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$a=10$ cm y $h_a=6$ cm.",
+     "resolucion": "$A=\\ro{30}$ cm$^2$."
+    },
+    {
+     "enunciado": "Con el mismo triángulo, $b=8$ cm.",
+     "resolucion": "$\\dfrac{8\\cdot h_b}{2}=30$: $h_b=\\ro{7{,}5}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F007]]",
+   "ejercicios": {
+    "instruccion": "Usa que el área se puede calcular con cualquier lado y su altura: $A=\\dfrac{a\\cdot h_a}{2}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué elemento secundario está trazado desde $C$?\\\\[[fig:7B-GEO-SEC-F001]]",
+      "solucion": "La \\ro{altura $h_c$}: es perpendicular a $\\overline{AB}$."
+     },
+     {
+      "enunciado": "Un triángulo tiene $a=10$ cm y $h_a=6$ cm. Calcula su área.",
+      "solucion": "$\\dfrac{10\\cdot6}{2}=\\ro{30}$ cm$^2$"
+     },
+     {
+      "enunciado": "¿Dónde está el ortocentro de un triángulo rectángulo?",
+      "solucion": "En el \\ro{vértice del ángulo recto}."
+     },
+     {
+      "enunciado": "¿Dónde está el ortocentro de un triángulo acutángulo?",
+      "solucion": "En el \\ro{interior} del triángulo."
+     },
+     {
+      "enunciado": "¿Dónde está el ortocentro de un triángulo obtusángulo?",
+      "solucion": "En el \\ro{exterior} del triángulo."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-04",
+   "titulo": "Simetrales y circuncentro",
+   "explicacion": "Las \\textbf{simetrales} de los tres lados se cortan en el \\textbf{circuncentro} $O$, que equidista de los tres vértices: es el centro de la \\textbf{circunferencia circunscrita}. Está en el interior (acutángulo), en el punto medio de la hipotenusa (rectángulo) o en el exterior (obtusángulo).",
+   "definicion": "R=\\overline{OA}=\\overline{OB}=\\overline{OC}\\qquad\\text{rectángulo: }R=\\dfrac{c}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una antena debe estar a igual distancia de tres pueblos.",
+     "resolucion": "Se ubica en el \\ro{circuncentro}."
+    },
+    {
+     "enunciado": "La hipotenusa mide $13$ cm.",
+     "resolucion": "$R=\\ro{6{,}5}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F008]]",
+   "ejercicios": {
+    "instruccion": "Recuerda: el circuncentro equidista de los tres vértices y es el centro de la circunferencia circunscrita.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué elemento secundario está trazado sobre $\\overline{AB}$?\\\\[[fig:7B-GEO-SEC-F002]]",
+      "solucion": "La \\ro{simetral} de $\\overline{AB}$: pasa por su punto medio y es perpendicular."
+     },
+     {
+      "enunciado": "¿De qué equidista el circuncentro?",
+      "solucion": "De los \\ro{tres vértices}."
+     },
+     {
+      "enunciado": "$O$ es el circuncentro del $\\triangle ABC$ y $\\overline{OA}=5$ cm. ¿Cuánto miden $\\overline{OB}$ y $\\overline{OC}$?",
+      "solucion": "\\ro{$5$ cm} cada uno."
+     },
+     {
+      "enunciado": "La hipotenusa de un triángulo rectángulo mide $13$ cm. ¿Cuánto mide el radio de la circunferencia circunscrita?",
+      "solucion": "$R=\\dfrac{13}{2}=\\ro{6{,}5}$ cm"
+     },
+     {
+      "enunciado": "¿Dónde está el circuncentro de un triángulo obtusángulo?",
+      "solucion": "En el \\ro{exterior} del triángulo."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-05",
+   "titulo": "Bisectrices e incentro",
+   "explicacion": "Las \\textbf{bisectrices} de los tres ángulos se cortan en el \\textbf{incentro} $I$, que equidista de los tres lados y siempre está en el interior: es el centro de la \\textbf{circunferencia inscrita}. La bisectriz divide al lado opuesto en la razón de los lados que forman el ángulo.",
+   "definicion": "\\angle AIB=90^\\circ+\\dfrac{\\gamma}{2}\\qquad r=\\dfrac{A}{s}\\qquad\\dfrac{\\overline{AF}}{\\overline{FB}}=\\dfrac{b}{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\alpha=70^\\circ$ y $\\beta=50^\\circ$.",
+     "resolucion": "$\\gamma=60^\\circ$ y $\\angle AIB=\\ro{120^\\circ}$."
+    },
+    {
+     "enunciado": "Lados $13$, $14$ y $15$, área $84$.",
+     "resolucion": "$s=21$ y $r=\\ro{4}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F009]]",
+   "ejercicios": {
+    "instruccion": "Usa que el incentro equidista de los lados, $\\angle AIB=90^\\circ+\\dfrac{\\gamma}{2}$ y $r=\\dfrac{A}{s}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué elemento secundario está trazado desde $C$?\\\\[[fig:7B-GEO-SEC-F003]]",
+      "solucion": "La \\ro{bisectriz} de $\\gamma$: los dos ángulos marcados son iguales."
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\gamma=80^\\circ$ e $I$ es el incentro. Calcula $\\angle AIB$.",
+      "solucion": "$90^\\circ+\\dfrac{80^\\circ}{2}=\\ro{130^\\circ}$"
+     },
+     {
+      "enunciado": "¿De qué equidista el incentro?",
+      "solucion": "De los \\ro{tres lados}."
+     },
+     {
+      "enunciado": "¿Puede el incentro estar fuera del triángulo?",
+      "solucion": "\\ro{No}: siempre está en el interior."
+     },
+     {
+      "enunciado": "Un triángulo tiene área $60$ cm$^2$ y semiperímetro $15$ cm. Calcula el radio inscrito.",
+      "solucion": "$r=\\dfrac{60}{15}=\\ro{4}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-06",
+   "titulo": "Transversales de gravedad y baricentro",
+   "explicacion": "Una \\textbf{transversal de gravedad} une un vértice con el punto medio del lado opuesto. Las tres se cortan en el \\textbf{baricentro} $G$, punto de equilibrio del triángulo, que divide cada transversal en la razón $2:1$ desde el vértice. Cada transversal divide al triángulo en dos de igual área.",
+   "definicion": "\\overline{AG}=\\dfrac23t_a\\qquad\\overline{GM_a}=\\dfrac13t_a\\qquad G=\\left(\\dfrac{x_1+x_2+x_3}{3},\\dfrac{y_1+y_2+y_3}{3}\\right)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\overline{GM_b}=5$ cm.",
+     "resolucion": "$\\overline{BG}=\\ro{10}$ cm y $t_b=\\ro{15}$ cm."
+    },
+    {
+     "enunciado": "$A(0,0)$, $B(6,0)$ y $C(3,6)$.",
+     "resolucion": "$G=\\ro{(3,2)}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F010]]",
+   "ejercicios": {
+    "instruccion": "Recuerda: el baricentro divide cada transversal en la razón $2:1$ desde el vértice.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué elemento secundario está trazado desde $C$?\\\\[[fig:7B-GEO-SEC-F004]]",
+      "solucion": "La \\ro{transversal de gravedad $t_c$}: une $C$ con el punto medio de $\\overline{AB}$."
+     },
+     {
+      "enunciado": "$t_b=27$ cm. Calcula $\\overline{BG}$.",
+      "solucion": "$\\overline{BG}=\\dfrac23\\cdot27=\\ro{18}$ cm"
+     },
+     {
+      "enunciado": "$\\overline{AG}=10$ cm. Calcula $t_a$.",
+      "solucion": "$\\overline{GM_a}=5$ y $t_a=\\ro{15}$ cm"
+     },
+     {
+      "enunciado": "$\\overline{GM_c}=4$ cm. Calcula $t_c$.",
+      "solucion": "$\\overline{CG}=8$ y $t_c=\\ro{12}$ cm"
+     },
+     {
+      "enunciado": "$t_a=18$ cm. Calcula $\\overline{AG}$ y $\\overline{GM_a}$.",
+      "solucion": "$\\overline{AG}=\\ro{12}$ cm y $\\overline{GM_a}=\\ro{6}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-07",
+   "titulo": "Medianas del triángulo",
+   "explicacion": "Una \\textbf{mediana} (segmento medio) une los puntos medios de dos lados. Es paralela al tercer lado y mide la mitad de él. Las tres medianas forman el \\textbf{triángulo medial}, que divide al triángulo en cuatro triángulos congruentes.",
+   "definicion": "\\overline{M_aM_b}\\parallel\\overline{AB}\\qquad\\overline{M_aM_b}=\\dfrac{c}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "No confundas la mediana (une dos puntos medios) con la transversal de gravedad (une un vértice con el punto medio opuesto)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Lados $8$, $12$ y $14$ cm.",
+     "resolucion": "El triángulo medial tiene lados $4$, $6$ y $7$ cm y perímetro $\\ro{17}$ cm."
+    },
+    {
+     "enunciado": "Área $48$ cm$^2$.",
+     "resolucion": "El triángulo medial tiene área $\\ro{12}$ cm$^2$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-SEC-F011]]",
+   "ejercicios": {
+    "instruccion": "Usa el teorema de la mediana: es paralela al tercer lado y mide la mitad de él.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$D$ y $E$ son los puntos medios de $\\overline{AC}$ y $\\overline{BC}$, y $\\overline{AB}=18$ cm. ¿Cuánto mide $\\overline{DE}$?\\\\[[fig:7B-GEO-SEC-F005]]",
+      "solucion": "$\\overline{DE}=\\dfrac{18}{2}=\\ro{9}$ cm y es paralela a $\\overline{AB}$."
+     },
+     {
+      "enunciado": "En el $\\triangle ABC$, $c=15$ cm. ¿Cuánto mide $\\overline{M_aM_b}$?",
+      "solucion": "$\\dfrac{15}{2}=\\ro{7{,}5}$ cm"
+     },
+     {
+      "enunciado": "Los lados de un triángulo miden $8$, $12$ y $14$ cm. ¿Cuánto miden los lados del triángulo medial?",
+      "solucion": "\\ro{$4$, $6$ y $7$ cm}"
+     },
+     {
+      "enunciado": "Un triángulo tiene perímetro $34$ cm. ¿Cuál es el perímetro de su triángulo medial?",
+      "solucion": "$\\ro{17}$ cm"
+     },
+     {
+      "enunciado": "Una mediana de un triángulo mide $6$ cm. ¿Cuánto mide el lado al que es paralela?",
+      "solucion": "$\\ro{12}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-08",
+   "titulo": "Casos especiales y recta de Euler",
+   "explicacion": "En un triángulo isósceles, la altura, la bisectriz, la simetral y la transversal de la base coinciden. En el equilátero coinciden los cuatro puntos notables. En todo triángulo no equilátero, el ortocentro $H$, el baricentro $G$ y el circuncentro $O$ están en una recta, la \\textbf{recta de Euler}.",
+   "definicion": "\\overline{HG}=2\\cdot\\overline{GO}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\overline{GO}=3$ cm.",
+     "resolucion": "$\\overline{HG}=\\ro{6}$ cm y $\\overline{HO}=\\ro{9}$ cm."
+    },
+    {
+     "enunciado": "Isósceles con ángulo del vértice de $50^\\circ$.",
+     "resolucion": "La altura lo divide en $\\ro{25^\\circ}$ y $\\ro{25^\\circ}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Recuerda: en el isósceles los elementos de la base coinciden, y en la recta de Euler $\\overline{HG}=2\\cdot\\overline{GO}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un triángulo equilátero, ¿qué pasa con los cuatro puntos notables?",
+      "solucion": "\\ro{Coinciden} en un mismo punto."
+     },
+     {
+      "enunciado": "En un triángulo isósceles de base $\\overline{AB}$, ¿qué elementos trazados hacia la base coinciden?",
+      "solucion": "La \\ro{altura, la bisectriz, la simetral y la transversal de gravedad}."
+     },
+     {
+      "enunciado": "¿Qué puntos notables están siempre en el interior del triángulo?",
+      "solucion": "El \\ro{incentro y el baricentro}."
+     },
+     {
+      "enunciado": "¿Qué puntos notables pueden quedar fuera del triángulo?",
+      "solucion": "El \\ro{ortocentro y el circuncentro} (en un obtusángulo)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-SEC-09",
+   "titulo": "Problemas",
+   "explicacion": "Para elegir el elemento: un punto a igual distancia de tres puntos se busca con las simetrales; a igual distancia de tres rectas, con las bisectrices; el punto de equilibrio, con las transversales; un área o una distancia perpendicular, con las alturas.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "¿Qué elemento uso?",
+    "contenido": "\\text{tres puntos: circuncentro}\\qquad\\text{tres rectas: incentro}\\qquad\\text{equilibrio: baricentro}"
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un pozo a igual distancia de tres casas.",
+     "resolucion": "En el \\ro{circuncentro}."
+    },
+    {
+     "enunciado": "La fuente más grande dentro de un parque triangular.",
+     "resolucion": "Con centro en el \\ro{incentro}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Decide qué elemento secundario o punto notable resuelve el problema y justifica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si un problema pide un punto a igual distancia de tres puntos, ¿qué elementos se trazan?",
+      "solucion": "Las \\ro{simetrales} (circuncentro)."
+     },
+     {
+      "enunciado": "Si un problema pide un punto a igual distancia de tres rectas, ¿qué elementos se trazan?",
+      "solucion": "Las \\ro{bisectrices} (incentro)."
+     },
+     {
+      "enunciado": "¿Qué punto notable es el punto de equilibrio de una placa triangular?",
+      "solucion": "El \\ro{baricentro}."
+     },
+     {
+      "enunciado": "Para calcular el área de un triángulo, ¿qué elemento secundario se necesita?",
+      "solucion": "Una \\ro{altura}."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

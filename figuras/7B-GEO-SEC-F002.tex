@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4.6,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (3.1,2.5);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \coordinate (M) at (2.3,0);
+  \node[below right, inner sep=2pt] at (M) {$M$};
+  \coordinate (S1) at (2.3,-0.6);
+  \coordinate (S2) at (2.3,2.9);
+  \draw (S1) -- (S2); \draw[l1] (A) -- (M); \draw[l1] (M) -- (B);
+  \recto{B}{M}{S2}
+\end{tikzpicture}\end{center}
