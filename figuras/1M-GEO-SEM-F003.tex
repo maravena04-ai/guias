@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (A) at (1,3);
+  \node[above left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (3,3);
+  \node[above right, inner sep=2pt] at (B) {$B$};
+  \coordinate (P) at (2,1.75);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \coordinate (C) at (5,-2);
+  \node[below right, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (-1,-2);
+  \node[below left, inner sep=2pt] at (D) {$D$};
+  \draw[fig] (A) -- (B) -- (P) -- cycle; \draw[fig] (P) -- (C) -- (D) -- cycle;
+\end{tikzpicture}\end{center}

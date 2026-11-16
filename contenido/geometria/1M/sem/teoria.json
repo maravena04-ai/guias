@@ -1,0 +1,343 @@
+{
+ "contenido": "1M-GEO-SEM",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Semejanza y Teorema de Tales",
+  "oa": {
+   "numero": "8",
+   "texto": "Desarrollar el teorema de Tales mediante las propiedades de la homotecia, para aplicarlo en la resolución de problemas, y aplicar propiedades de la semejanza y de la proporcionalidad a modelos a escala y otras situaciones de la vida diaria y otras asignaturas."
+  },
+  "objetivo": "Reconocer figuras semejantes, aplicar los criterios de semejanza de triángulos y los teoremas de Tales y Euclides, y resolver problemas de medición indirecta.",
+  "indicadores": [
+   "Reconocen figuras semejantes y su razón.",
+   "Relacionan la razón de semejanza con perímetros, áreas y volúmenes.",
+   "Aplican los criterios AA, LAL y LLL.",
+   "Usan los corolarios del criterio AA.",
+   "Aplican el teorema de Tales.",
+   "Aplican el teorema de Euclides.",
+   "Resuelven problemas de sombras, espejos y escalas."
+  ],
+  "definicion": "Dos figuras son \\textbf{semejantes} si sus ángulos homólogos son iguales y sus lados homólogos son proporcionales.",
+  "ejemplo": "Los triángulos de lados $6$, $8$, $12$ y $9$, $12$, $18$ son semejantes por LLL, con razón $1{,}5$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-GEO-SEM-01",
+   "titulo": "Figuras semejantes y razón de semejanza",
+   "explicacion": "Dos polígonos son \\textbf{semejantes} ($\\sim$) si sus ángulos correspondientes son iguales y sus lados homólogos son proporcionales. La constante $k$ es la \\textbf{razón de semejanza}. El orden de las letras indica la correspondencia: en $\\triangle ABC\\sim\\triangle DEF$, $A$ corresponde a $D$, $B$ a $E$ y $C$ a $F$.",
+   "definicion": "\\triangle ABC\\sim\\triangle DEF\\ \\Leftrightarrow\\ \\dfrac{\\overline{DE}}{\\overline{AB}}=\\dfrac{\\overline{EF}}{\\overline{BC}}=\\dfrac{\\overline{DF}}{\\overline{AC}}=k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Rectángulos de $4\\times6$ y $6\\times9$.",
+     "resolucion": "Razón $1{,}5$: \\ro{semejantes}."
+    },
+    {
+     "enunciado": "$\\overline{AB}=6$, $\\overline{DE}=9$, $\\overline{BC}=8$.",
+     "resolucion": "$\\overline{EF}=\\ro{12}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-SEM-F008]]",
+   "ejercicios": {
+    "instruccion": "Dos figuras son semejantes si sus ángulos homólogos son iguales y sus lados homólogos son proporcionales.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\triangle ABC\\sim\\triangle DEF$. ¿Qué vértice corresponde a $B$? ¿Qué lado es homólogo de $\\overline{AC}$?\\\\[[fig:1M-GEO-SEM-F001]]",
+      "solucion": "$\\ro{E}$ y $\\ro{\\overline{DF}}$"
+     },
+     {
+      "enunciado": "¿Son semejantes dos cuadrados cualesquiera?",
+      "solucion": "\\ro{Sí}: ángulos rectos y lados proporcionales."
+     },
+     {
+      "enunciado": "¿Son semejantes un rectángulo de $4\\times6$ cm y otro de $6\\times9$ cm?",
+      "solucion": "$\\dfrac64=\\dfrac96=1{,}5$: \\ro{sí}."
+     },
+     {
+      "enunciado": "¿Son semejantes un rectángulo de $4\\times6$ cm y otro de $5\\times7$ cm?",
+      "solucion": "$\\dfrac54\\neq\\dfrac76$: \\ro{no}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-02",
+   "titulo": "Razón entre perímetros, áreas y volúmenes",
+   "explicacion": "Si dos figuras son semejantes con razón $k$, todos sus elementos lineales (lados, perímetros, alturas, radios, diagonales) están en razón $k$; sus áreas, en razón $k^2$, y si son cuerpos, sus volúmenes en razón $k^3$.",
+   "definicion": "\\dfrac{P'}{P}=k\\qquad\\dfrac{A'}{A}=k^2\\qquad\\dfrac{V'}{V}=k^3",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Razón $\\dfrac25$, perímetro mayor $60$.",
+     "resolucion": "Menor: $\\ro{24}$."
+    },
+    {
+     "enunciado": "Botellas de $20$ y $30$ cm de alto; la menor, $400$ mL.",
+     "resolucion": "$\\ro{1{.}350}$ mL."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Si la razón de semejanza es $k$: perímetros y longitudes en razón $k$, áreas en razón $k^2$ y volúmenes en razón $k^3$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Dos triángulos semejantes tienen razón $\\dfrac25$. Si el perímetro del mayor es $60$ cm, ¿cuál es el del menor?",
+      "solucion": "\\ro{24} cm"
+     },
+     {
+      "enunciado": "Dos figuras semejantes tienen razón $3$. ¿Cuál es la razón de sus áreas?",
+      "solucion": "\\ro{9}"
+     },
+     {
+      "enunciado": "Dos cubos semejantes tienen razón $2$. ¿Cuál es la razón de sus volúmenes?",
+      "solucion": "\\ro{8}"
+     },
+     {
+      "enunciado": "Si la razón de semejanza es $3$, ¿es la razón de las áreas $6$?",
+      "solucion": "\\ro{No}: es $9$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-03",
+   "titulo": "Criterios de semejanza de triángulos",
+   "explicacion": "Para probar que dos triángulos son semejantes no hace falta verificar todo: basta uno de estos criterios. \\textbf{AA}: dos pares de ángulos iguales. \\textbf{LAL}: dos pares de lados proporcionales y el ángulo comprendido igual. \\textbf{LLL}: tres pares de lados proporcionales.",
+   "definicion": "\\text{AA}\\qquad\\text{LAL}\\qquad\\text{LLL}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Lados $6$, $8$, $12$ y $9$, $12$, $18$.",
+     "resolucion": "Razón $1{,}5$: \\ro{LLL}."
+    },
+    {
+     "enunciado": "Ángulos $40^\\circ$, $75^\\circ$ y $65^\\circ$, $40^\\circ$.",
+     "resolucion": "\\ro{AA}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa AA (dos ángulos), LAL (dos lados proporcionales y el ángulo comprendido) o LLL (tres lados proporcionales).",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Son semejantes los triángulos de lados $4$, $6$, $8$ y $6$, $9$, $12$? Indica el criterio.",
+      "solucion": "\\ro{LLL, razón $1{,}5$}."
+     },
+     {
+      "enunciado": "¿Son semejantes los triángulos de lados $6$, $8$, $12$ y $9$, $12$, $18$? Indica el criterio.",
+      "solucion": "\\ro{LLL, razón $1{,}5$}."
+     },
+     {
+      "enunciado": "Un triángulo tiene ángulos de $40^\\circ$ y $75^\\circ$, y otro de $65^\\circ$ y $40^\\circ$. ¿Son semejantes?",
+      "solucion": "El tercero del primero es $65^\\circ$: \\ro{sí, por AA}."
+     },
+     {
+      "enunciado": "Un triángulo tiene lados $3$ y $5$ con ángulo comprendido de $50^\\circ$; otro, $9$ y $15$ con $50^\\circ$. ¿Son semejantes?",
+      "solucion": "\\ro{Sí, por LAL} (razón $3$)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-04",
+   "titulo": "Corolarios del criterio AA",
+   "explicacion": "Son semejantes: dos triángulos equiláteros; dos triángulos rectángulos con un ángulo agudo igual; dos isósceles con igual ángulo del vértice. Una paralela a un lado de un triángulo determina un triángulo semejante al original, y dos segmentos que se cortan entre paralelas forman un «reloj de arena» de triángulos semejantes.",
+   "definicion": "\\overline{DE}\\parallel\\overline{BC}\\ \\Rightarrow\\ \\dfrac{\\overline{AD}}{\\overline{AB}}=\\dfrac{\\overline{AE}}{\\overline{AC}}=\\dfrac{\\overline{DE}}{\\overline{BC}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\overline{AD}=4$, $\\overline{DB}=6$, $\\overline{BC}=15$.",
+     "resolucion": "$\\overline{DE}=\\ro{6}$."
+    },
+    {
+     "enunciado": "Reloj de arena: $\\overline{PA}=4$, $\\overline{PC}=10$, $\\overline{AB}=6$.",
+     "resolucion": "$\\overline{DC}=\\ro{15}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-SEM-F009]]",
+   "ejercicios": {
+    "instruccion": "Busca dos pares de ángulos iguales: ángulos rectos, comunes, opuestos por el vértice o formados por paralelas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el $\\triangle ABC$, $\\overline{DE}\\parallel\\overline{BC}$, $\\overline{AD}=4$, $\\overline{DB}=6$ y $\\overline{BC}=15$. Calcula $x=\\overline{DE}$.\\\\[[fig:1M-GEO-SEM-F002]]",
+      "solucion": "$\\dfrac{4}{10}=\\dfrac{x}{15}$: $x=\\ro{6}$"
+     },
+     {
+      "enunciado": "En el mismo triángulo, $\\overline{AD}=3$, $\\overline{AB}=9$ y $\\overline{BC}=12$. Calcula $\\overline{DE}$.",
+      "solucion": "\\ro{4}"
+     },
+     {
+      "enunciado": "¿Son semejantes dos triángulos equiláteros cualesquiera?",
+      "solucion": "\\ro{Sí}: todos sus ángulos miden $60^\\circ$."
+     },
+     {
+      "enunciado": "Dos triángulos rectángulos tienen un ángulo agudo de $35^\\circ$. ¿Son semejantes?",
+      "solucion": "\\ro{Sí}, por AA (el recto y el de $35^\\circ$)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-05",
+   "titulo": "Teorema de Tales y división de segmentos",
+   "explicacion": "Si tres o más paralelas son cortadas por dos transversales, los segmentos que determinan en una son proporcionales a los correspondientes en la otra. Recíprocamente, si los segmentos son proporcionales, las rectas son paralelas. Con Tales se divide un segmento en partes iguales o en una razón dada.",
+   "definicion": "L_1\\parallel L_2\\parallel L_3\\ \\Rightarrow\\ \\dfrac{a}{b}=\\dfrac{c}{d}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$a=3$, $b=5$, $c=4{,}5$.",
+     "resolucion": "$d=\\ro{7{,}5}$."
+    },
+    {
+     "enunciado": "$12$ cm en razón $1:2$.",
+     "resolucion": "$\\ro{4}$ y $\\ro{8}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-SEM-F010]]",
+   "ejercicios": {
+    "instruccion": "Si $L_1\\parallel L_2\\parallel L_3$, entonces $\\dfrac{a}{b}=\\dfrac{c}{d}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$L_1\\parallel L_2\\parallel L_3$. Si $a=3$, $b=5$ y $c=4{,}5$, calcula $d$.\\\\[[fig:1M-GEO-SEM-F004]]",
+      "solucion": "$\\dfrac35=\\dfrac{4{,}5}{d}$: $d=\\ro{7{,}5}$"
+     },
+     {
+      "enunciado": "En la misma figura, $a=4$, $b=6$ y $d=9$. Calcula $c$.",
+      "solucion": "\\ro{6}"
+     },
+     {
+      "enunciado": "En la misma figura, $a=2$, $c=3$ y $d=6$. Calcula $b$.",
+      "solucion": "\\ro{4}"
+     },
+     {
+      "enunciado": "¿Qué dice el teorema de Tales?",
+      "solucion": "Las paralelas cortan a las transversales en segmentos \\ro{proporcionales}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-06",
+   "titulo": "Teorema de Euclides",
+   "explicacion": "En un triángulo rectángulo, la altura $h$ sobre la hipotenusa la divide en las proyecciones $p$ y $q$ de los catetos $a$ y $b$, y forma dos triángulos semejantes entre sí y al original (por AA).",
+   "definicion": "h^2=p\\cdot q\\qquad a^2=c\\cdot p\\qquad b^2=c\\cdot q\\qquad h=\\dfrac{a\\cdot b}{c}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Este teorema es ampliación de 1° medio: su inclusión queda sujeta a la decisión del docente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$p=16$ y $q=9$.",
+     "resolucion": "$h=\\ro{12}$, $a=\\ro{20}$, $b=\\ro{15}$."
+    },
+    {
+     "enunciado": "$c=10$, $a=8$, $b=6$.",
+     "resolucion": "$h=\\ro{4{,}8}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-SEM-F011]]",
+   "ejercicios": {
+    "instruccion": "La altura sobre la hipotenusa forma triángulos semejantes: $h^2=p\\cdot q$, $a^2=c\\cdot p$ y $b^2=c\\cdot q$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En la figura, $p=16$ y $q=9$. Calcula la altura $h$.\\\\[[fig:1M-GEO-SEM-F005]]",
+      "solucion": "$h^2=144$: $h=\\ro{12}$"
+     },
+     {
+      "enunciado": "En la misma figura, $p=4$ y $q=9$. Calcula $h$.",
+      "solucion": "\\ro{6}"
+     },
+     {
+      "enunciado": "Si $c=10$ y $p=6{,}4$, calcula el cateto $a$.",
+      "solucion": "$a^2=64$: $a=\\ro{8}$"
+     },
+     {
+      "enunciado": "Escribe las tres relaciones de Euclides con $h$, $p$, $q$, $a$, $b$ y $c$.",
+      "solucion": "$\\ro{h^2=pq,\\ a^2=cp,\\ b^2=cq}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-GEO-SEM-07",
+   "titulo": "Problemas: sombras, espejos y escalas",
+   "explicacion": "Los rayos del sol son paralelos, así que un objeto y su sombra forman triángulos semejantes a los de otro objeto a la misma hora. En un espejo, el ángulo de incidencia es igual al de reflexión, y también se forman triángulos semejantes.",
+   "definicion": "\\dfrac{\\text{altura}_1}{\\text{sombra}_1}=\\dfrac{\\text{altura}_2}{\\text{sombra}_2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Persona de $1{,}6$ m con sombra de $2$ m; árbol con sombra de $15$ m.",
+     "resolucion": "$\\ro{12}$ m."
+    },
+    {
+     "enunciado": "Espejo a $6$ m del árbol, persona a $1{,}5$ m, ojos a $1{,}6$ m.",
+     "resolucion": "$\\ro{6{,}4}$ m."
+    }
+   ],
+   "ilustracion": "[[fig:1M-GEO-SEM-F012]]",
+   "ejercicios": {
+    "instruccion": "Identifica los dos triángulos semejantes, justifica con AA y plantea una proporción entre lados homólogos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una persona de $p=1{,}6$ m proyecta una sombra de $s=2$ m y, a la misma hora, un árbol proyecta $S=15$ m. ¿Cuánto mide el árbol?\\\\[[fig:1M-GEO-SEM-F006]]",
+      "solucion": "$\\dfrac{x}{15}=\\dfrac{1{,}6}{2}$: $x=\\ro{12}$ m"
+     },
+     {
+      "enunciado": "Un poste de $3$ m proyecta una sombra de $4{,}5$ m; un edificio, una de $27$ m. ¿Cuál es la altura del edificio?",
+      "solucion": "\\ro{18} m"
+     },
+     {
+      "enunciado": "En un mapa $1:25{.}000$, un camino mide $6$ cm. ¿Cuánto mide en la realidad?",
+      "solucion": "\\ro{1{,}5} km"
+     },
+     {
+      "enunciado": "Una foto de $4\\times6$ cm se amplía de modo que el lado menor mide $10$ cm. ¿Cuánto mide el mayor?",
+      "solucion": "\\ro{15} cm"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

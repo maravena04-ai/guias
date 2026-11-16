@@ -1,0 +1,27 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.7]
+  \coordinate (A) at (1.6,3.2);
+  \node[above, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (0,0);
+  \node[below left, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (4.2,0);
+  \node[below right, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (0.8,1.6);
+  \node[left, inner sep=2pt] at (D) {$D$};
+  \coordinate (E) at (2.9,1.6);
+  \node[right, inner sep=2pt] at (E) {$E$};
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[line width=0.8pt] (D) -- (E);
+  \path (D) -- node[above, font=\small] {$x$} (E);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (A) at (1,3);
+  \node[above left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (3,3);
+  \node[above right, inner sep=2pt] at (B) {$B$};
+  \coordinate (P) at (2,1.75);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \coordinate (C) at (5,-2);
+  \node[below right, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (-1,-2);
+  \node[below left, inner sep=2pt] at (D) {$D$};
+  \draw[fig] (A) -- (B) -- (P) -- cycle; \draw[fig] (P) -- (C) -- (D) -- cycle;
+\end{tikzpicture}\end{center}

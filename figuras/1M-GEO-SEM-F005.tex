@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (5,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.8,2.4);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (1.8,0);
+  \node[below, inner sep=2pt] at (D) {$D$};
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[aux] (C) -- (D) node[midway, right] {$h$};
+  \med{A}{D}{$q$} \med{D}{B}{$p$} \med{B}{C}{$a$} \med{C}{A}{$b$}
+  \recto{A}{C}{B}
+  \recto{B}{D}{C}
+\end{tikzpicture}\end{center}
