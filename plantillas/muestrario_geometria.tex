@@ -11,7 +11,7 @@
   \end{minipage}}
 \begin{document}
 \begin{center}{\Large\bfseries Muestrario de figuras · Geometría}\\[3pt]
-{\small Una figura modelo por contenido. Todas usan los estilos de \texttt{modopaes.sty}.}\end{center}
+{\small Una figura modelo por contenido. Cada medida va junto al punto medio de su lado y por fuera; las partes de un lado van con línea de cota; cada ángulo, con su valor dentro del arco.}\end{center}
 \vspace{6pt}
 
 \celda{7B-GEO-ANG}{Ángulos entre paralelas}{%
@@ -22,8 +22,8 @@
   \draw (0.3,-0.9) -- (T) node[above] {$T$};
   \coordinate (P) at (1.058,0); \coordinate (Q) at (2.742,2);
   \coordinate (Lf) at (-0.5,0); \coordinate (R2) at (4.6,2);
-  \pic[angx, "$130^\circ$", angle eccentricity=2.1] {angle=Q--P--Lf};
-  \pic[angx, "$x$", angle eccentricity=1.7] {angle=P--Q--R2};
+  \pic[angx, "$130^\circ$"] {angle=Q--P--Lf};
+  \pic[angx, "$x$"] {angle=P--Q--R2};
 \end{tikzpicture}}\hfill
 \celda{7B-GEO-TRI}{Ángulo exterior de un triángulo}{%
 \begin{tikzpicture}[geo, scale=0.8]
@@ -31,14 +31,14 @@
   \draw (A) -- (B) -- (C) -- cycle; \draw[oculta] (B) -- (D);
   \pic[angx, "$52^\circ$"] {angle=B--A--C};
   \pic[angx, "$x$"] {angle=A--C--B};
-  \pic[angx, "$115^\circ$", angle eccentricity=1.7] {angle=D--B--C};
+  \pic[angx, "$115^\circ$"] {angle=D--B--C};
   \node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$};
 \end{tikzpicture}}\hfill
 \celda{7B-GEO-SEC}{Altura de un triángulo}{%
 \begin{tikzpicture}[geo, scale=0.8]
   \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1.4,2.6); \coordinate (H) at (1.4,0);
   \draw (A) -- (B) -- (C) -- cycle;
-  \draw (C) -- (H) node[pos=0.55, left, font=\scriptsize] {$h_c$}; \recto{A}{H}{C}
+  \draw (C) -- (H); \med{C}{H}{$h_c$} \recto{A}{H}{C}
   \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
 \end{tikzpicture}}
 
@@ -46,8 +46,7 @@
 \celda{7B-GEO-AREA}{Figura compuesta}{%
 \begin{tikzpicture}[geo, scale=0.42]
   \draw[fig] (0,0) -- (8,0) -- (8,3) -- (5,3) -- (5,6) -- (0,6) -- cycle;
-  \node[below] at (4,0) {$8$ cm}; \node[left] at (0,3) {$6$ cm};
-  \node[above] at (2.5,6) {$5$ cm}; \node[right] at (8,1.5) {$3$ cm};
+  \med{0,0}{8,0}{$8$ cm} \med{8,0}{8,3}{$3$ cm} \med{5,6}{0,6}{$5$ cm} \med{0,6}{0,0}{$6$ cm}
 \end{tikzpicture}}\hfill
 \celda{7B-GEO-CIRC}{Sector circular}{%
 \begin{tikzpicture}[geo, scale=0.75]
@@ -55,8 +54,8 @@
   \draw[thin, gray] (O) circle (2);
   \fill[somb] (O) -- (A) arc (0:100:2) -- cycle;
   \draw (A) -- (O) -- (B); \draw[line width=1.2pt] (A) arc (0:100:2);
-  \pic[angx, "$100^\circ$", angle radius=6mm, angle eccentricity=1.8] {angle=A--O--B};
-  \node[below] at (1,0) {$6$ cm}; \node[pto] at (O) {}; \node[below left] at (O) {$O$};
+  \pic[angx, "$100^\circ$"] {angle=A--O--B};
+  \med{O}{A}{$6$ cm} \node[pto] at (O) {}; \node[below left] at (O) {$O$};
 \end{tikzpicture}}\hfill
 \celda{7B-GEO-CART}{Puntos en el plano}{%
 \begin{tikzpicture}[geo, scale=0.5]
@@ -70,7 +69,7 @@
 \begin{tikzpicture}[geo, scale=0.6]
   \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (0,3);
   \draw (A) -- (B) -- (C) -- cycle; \recto{B}{A}{C}
-  \node[below] at (2,0) {$8$ cm}; \node[left] at (0,1.5) {$6$ cm}; \node[above right] at (2,1.5) {$x$};
+  \med{A}{B}{$8$ cm} \med{B}{C}{$x$} \med{C}{A}{$6$ cm}
 \end{tikzpicture}}\hfill
 \celda{8B-GEO-PRIS}{Prisma recto}{%
 \begin{tikzpicture}[geo, scale=0.6]
@@ -78,7 +77,7 @@
   \draw[oculta] (A) ++(1.2,1.1) -- (D) -- ++(0,2.6); \draw[oculta] (D) -- (C);
   \draw (A) -- (B) -- (C) -- ++(0,2.6) -- ++(-4,0) -- ++(-1.2,-1.1) -- (A);
   \draw (A) ++(0,2.6) -- ++(4,0) -- (B); \draw (4,2.6) -- (5.2,3.7);
-  \node[below] at (2,0) {$5$ cm}; \node[below right] at (4.6,0.5) {$3$ cm}; \node[right] at (5.2,2.4) {$4$ cm};
+  \med{A}{B}{$5$ cm} \med{B}{C}{$3$ cm} \med{5.2,1.1}{5.2,3.7}{$4$ cm}
 \end{tikzpicture}}\hfill
 \celda{8B-GEO-ISO}{Reflexión respecto de un eje}{%
 \begin{tikzpicture}[geo, scale=0.5]
@@ -93,25 +92,24 @@
   \coordinate (A) at (2,3.2); \coordinate (B) at (0,0); \coordinate (C) at (4.4,0);
   \coordinate (D) at ($(A)!0.45!(B)$); \coordinate (E) at ($(A)!0.45!(C)$);
   \draw (A) -- (B) -- (C) -- cycle; \draw[paralela=0.6] (D) -- (E); \draw[paralela=0.6] (B) -- (C);
-  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
-  \node[left] at (D) {$D$}; \node[right] at (E) {$E$};
-  \node[left, font=\scriptsize] at ($(A)!0.5!(D)$) {$4$}; \node[left, font=\scriptsize] at ($(D)!0.5!(B)$) {$6$};
-  \node[right, font=\scriptsize] at ($(A)!0.5!(E)$) {$x$}; \node[right, font=\scriptsize] at ($(E)!0.5!(C)$) {$9$};
+  \node[above=5pt] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+  \node[below right] at (D) {$D$}; \node[below left] at (E) {$E$};
+  \cota{A}{D}{$4$} \cota{D}{B}{$6$} \cota{C}{E}{$9$} \cota{E}{A}{$x$}
 \end{tikzpicture}}\hfill
 \celda{1M-GEO-CONO}{Cono recto}{%
 \begin{tikzpicture}[geo, scale=0.65]
   \draw (-1.6,0) arc (180:360:1.6 and 0.45); \draw[oculta] (1.6,0) arc (0:180:1.6 and 0.45);
   \draw (-1.6,0) -- (0,3.4) -- (1.6,0);
-  \draw[oculta] (0,0) -- (0,3.4); \draw[oculta] (0,0) -- (1.6,0) node[midway, above, font=\scriptsize] {$r$}; \recto{1.6,0}{0,0}{0,3.4}
-  \node[left, font=\scriptsize] at (0,1.6) {$h$};
-  \node[right, font=\scriptsize] at (0.85,1.8) {$g$};
+  \coordinate (O) at (0,0); \coordinate (V) at (0,3.4); \coordinate (R) at (1.6,0);
+  \draw[oculta] (O) -- (V); \draw[oculta] (O) -- (R); \recto{R}{O}{V}
+  \cota[0.6cm]{O}{R}{$r$} \med{V}{O}{$h$} \med{R}{V}{$g$}
 \end{tikzpicture}}\hfill
 \celda{2M-GEO-TRIG}{Razones trigonométricas}{%
 \begin{tikzpicture}[geo, scale=0.7]
   \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,1.67);
   \draw (A) -- (B) -- (C) -- cycle; \recto{A}{B}{C}
   \pic[angx, "$\alpha$", angle radius=8mm] {angle=B--A--C};
-  \node[below] at (2,0) {$12$}; \node[right] at (4,0.83) {$5$}; \node[above left] at (2,0.83) {$13$};
+  \med{A}{B}{$12$} \med{B}{C}{$5$} \med{C}{A}{$13$}
 \end{tikzpicture}}
 
 \vspace{10pt}
@@ -119,15 +117,15 @@
 \begin{tikzpicture}[geo, scale=0.75]
   \coordinate (O) at (0,0); \coordinate (A) at (-35:2); \coordinate (B) at (75:2); \coordinate (P) at (200:2);
   \draw (O) circle (2); \draw (A) -- (P) -- (B); \draw (A) -- (O) -- (B);
-  \pic[angx, "$x$", angle radius=6mm, angle eccentricity=1.6] {angle=A--P--B};
-  \pic[angx, "$110^\circ$", angle radius=4mm, angle eccentricity=2.3] {angle=A--O--B};
-  \node[pto] at (O) {}; \node[below=2pt, font=\scriptsize] at (O) {$O$};
+  \pic[angx, "$x$"] {angle=A--P--B};
+  \pic[angx, "$110^\circ$"] {angle=A--O--B};
+  \node[pto] at (O) {}; \node[left=1pt, font=\scriptsize] at (O) {$O$};
   \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \node[left] at (P) {$P$};
 \end{tikzpicture}}\hfill
 \celda{2M-GEO-ESF}{Esfera}{%
 \begin{tikzpicture}[geo, scale=0.75]
   \draw (0,0) circle (1.8); \draw (-1.8,0) arc (180:360:1.8 and 0.45); \draw[oculta] (1.8,0) arc (0:180:1.8 and 0.45);
-  \draw (0,0) -- (40:1.8) node[midway, above left, font=\scriptsize] {$3$ cm}; \node[pto] at (0,0) {};
+  \coordinate (O) at (0,0); \coordinate (P) at (40:1.8); \draw (O) -- (P); \med{P}{O}{$3$ cm} \node[pto] at (O) {};
 \end{tikzpicture}}\hfill
 \celda{4M-GEO-ANAL}{Distancia entre dos puntos}{%
 \begin{tikzpicture}[geo, scale=0.5]

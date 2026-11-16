@@ -133,7 +133,7 @@
   vec/.style={-{Latex[length=2.5mm]}, line width=0.8pt, azul},
   ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
   angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
-  angx/.style={draw=black, thin, angle radius=#1, angle eccentricity=1.55}, angx/.default=5mm,
+  angx/.style={draw=black, thin, angle radius=#1, angle eccentricity=1.6, font=\small}, angx/.default=6mm,
   paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
   paralela/.default=0.55,
   l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
@@ -150,6 +150,15 @@
   \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
   \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
 }
+% Medidas (regla de ubicación, ver docs/GEOMETRIA.md):
+% \med{P}{Q}{texto}: medida de un lado, junto al punto medio de PQ y por fuera de la figura
+%   (lado derecho del recorrido P->Q; los polígonos se recorren en sentido antihorario).
+\newcommand{\med}[3]{\path (#1) -- node[midway, auto=right, inner sep=2.5pt, font=\small] {#3} (#2);}
+% \cota{P}{Q}{texto}: línea de cota paralela a PQ, por fuera, con topes en P y Q. Se usa cuando
+%   un lado está dividido en partes (Tales, segmentos colineales) o cuando la medida no es un lado.
+\newcommand{\cota}[4][0.38cm]{%
+  \draw[thin, {Bar[width=5pt]Latex[length=1.6mm]}-{Latex[length=1.6mm]Bar[width=5pt]}]
+    ($(#2)!#1!-90:(#3)$) -- node[midway, auto=right, inner sep=2pt, font=\small] {#4} ($(#3)!#1!90:(#2)$);}
 \newcommand{\noescala}{\par\smallskip{\scriptsize\itshape La figura no está a escala.}}
 
 \endinput
