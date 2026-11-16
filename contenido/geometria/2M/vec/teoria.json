@@ -1,0 +1,387 @@
+{
+ "contenido": "2M-GEO-VEC",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Vectores",
+  "oa": {
+   "numero": "8",
+   "texto": "Representar vectores en el plano cartesiano, operar con ellos (adición, sustracción, producto por un escalar) y aplicarlos a desplazamientos, velocidades y fuerzas."
+  },
+  "objetivo": "Representar vectores en el plano, calcular componentes y módulos, operar con vectores y resolver problemas de desplazamientos y fuerzas.",
+  "indicadores": [
+   "Distinguen magnitudes escalares y vectoriales.",
+   "Calculan componentes y módulos.",
+   "Suman vectores.",
+   "Restan vectores.",
+   "Multiplican por un escalar y reconocen vectores paralelos.",
+   "Calculan vectores unitarios.",
+   "Escriben combinaciones lineales.",
+   "Resuelven problemas con vectores."
+  ],
+  "definicion": "Un \\textbf{vector} es un segmento dirigido con módulo, dirección y sentido; en el plano se escribe con sus componentes $(a,b)$.",
+  "ejemplo": "Si $A(1,2)$ y $B(4,6)$, $\\overrightarrow{AB}=(3,4)$ y $|\\overrightarrow{AB}|=5$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-GEO-VEC-01",
+   "titulo": "Magnitudes escalares y vectoriales",
+   "explicacion": "Una magnitud \\textbf{escalar} queda determinada por un número y su unidad (temperatura, masa, tiempo, área). Una magnitud \\textbf{vectorial} necesita además una \\textbf{dirección} y un \\textbf{sentido} (desplazamiento, velocidad, fuerza), y se representa con un \\textbf{vector}.",
+   "definicion": "\\text{escalar: número y unidad}\\qquad\\text{vector: módulo, dirección y sentido}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "«Camina $3$ cuadras».",
+     "resolucion": "\\ro{Escalar}: falta hacia dónde."
+    },
+    {
+     "enunciado": "«Camina $3$ cuadras hacia el norte».",
+     "resolucion": "\\ro{Vector}."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F008]]",
+   "ejercicios": {
+    "instruccion": "Una magnitud escalar se da con un número y su unidad; una vectorial necesita además dirección y sentido.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Es escalar o vectorial la temperatura de una sala?",
+      "solucion": "\\ro{escalar}."
+     },
+     {
+      "enunciado": "¿Es escalar o vectorial la velocidad de un avión hacia el sur?",
+      "solucion": "\\ro{vectorial}."
+     },
+     {
+      "enunciado": "¿Es escalar o vectorial la masa de una mochila?",
+      "solucion": "\\ro{escalar}."
+     },
+     {
+      "enunciado": "¿Es escalar o vectorial la fuerza con que se empuja una puerta?",
+      "solucion": "\\ro{vectorial}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-02",
+   "titulo": "Vector, componentes y módulo",
+   "explicacion": "Un vector $\\overrightarrow{AB}$ es un segmento dirigido de origen $A$ y extremo $B$. Tiene \\textbf{módulo} (su longitud), \\textbf{dirección} (la recta que lo contiene) y \\textbf{sentido} (de $A$ hacia $B$). Sus componentes son «extremo menos origen», y el módulo se calcula con Pitágoras. Dos vectores son iguales si tienen las mismas componentes; el opuesto de $(a,b)$ es $(-a,-b)$.",
+   "definicion": "\\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A)\\qquad |(a,b)|=\\sqrt{a^2+b^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,2)$ y $B(4,6)$.",
+     "resolucion": "$\\overrightarrow{AB}=\\ro{(3,4)}$ y módulo $\\ro{5}$."
+    },
+    {
+     "enunciado": "$\\vec v=(-6,8)$.",
+     "resolucion": "$|\\vec v|=\\ro{10}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F009]]",
+   "ejercicios": {
+    "instruccion": "Las componentes de $\\overrightarrow{AB}$ son «extremo menos origen» y el módulo de $(a,b)$ es $\\sqrt{a^2+b^2}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes de $\\vec a$ y de $\\vec b$.\\\\[[fig:2M-GEO-VEC-F002]]",
+      "solucion": "$\\vec a=\\ro{(3,4)}$ y $\\vec b=\\ro{(4,0)}$"
+     },
+     {
+      "enunciado": "Escribe las componentes de $\\vec c$ y de $\\vec d$ de la figura del ejercicio anterior.",
+      "solucion": "$\\vec c=\\ro{(-2,-2)}$ y $\\vec d=\\ro{(2,4)}$"
+     },
+     {
+      "enunciado": "Calcula el módulo de $\\vec v=(3,4)$.",
+      "solucion": "$\\ro{5}$"
+     },
+     {
+      "enunciado": "Calcula el módulo de $\\vec v=(-6,8)$.",
+      "solucion": "$\\ro{10}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-03",
+   "titulo": "Adición de vectores",
+   "explicacion": "Para sumar dos vectores se suman sus componentes. Gráficamente, con la \\textbf{regla del triángulo} se pone el origen del segundo en el extremo del primero; con la del \\textbf{paralelogramo}, la suma es la diagonal. La adición es conmutativa y asociativa, y $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$.",
+   "definicion": "(a,b)+(c,d)=(a+c,\\ b+d)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(2,3)+(4,-1)$.",
+     "resolucion": "$\\ro{(6,2)}$."
+    },
+    {
+     "enunciado": "$\\overrightarrow{AB}=(2,5)$ y $\\overrightarrow{BC}=(4,-1)$.",
+     "resolucion": "$\\overrightarrow{AC}=\\ro{(6,4)}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F010]]",
+   "ejercicios": {
+    "instruccion": "Suma componente a componente: $(a,b)+(c,d)=(a+c,\\ b+d)$; gráficamente, usa la regla del triángulo o del paralelogramo.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes de $\\vec u$, $\\vec v$ y $\\vec u+\\vec v$. Comprueba que se suman componente a componente.\\\\[[fig:2M-GEO-VEC-F003]]",
+      "solucion": "$\\ro{(2,3)+(4,-1)=(6,2)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u+\\vec v$ con $\\vec u=(2,3)$ y $\\vec v=(4,-1)$.",
+      "solucion": "$\\ro{(6,2)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u+\\vec v$ con $\\vec u=(-5,2)$ y $\\vec v=(3,6)$.",
+      "solucion": "$\\ro{(-2,8)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u+\\vec v$ con $\\vec u=(0,-4)$ y $\\vec v=(-7,1)$.",
+      "solucion": "$\\ro{(-7,-3)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-04",
+   "titulo": "Sustracción de vectores",
+   "explicacion": "Restar un vector es sumar su opuesto. Con vectores posición, $\\overrightarrow{AB}=\\vec b-\\vec a$, y la distancia entre $A$ y $B$ es $|\\vec b-\\vec a|$. En un paralelogramo de lados $\\vec u$ y $\\vec v$, las diagonales son $\\vec u+\\vec v$ y $\\vec u-\\vec v$.",
+   "definicion": "(a,b)-(c,d)=(a-c,\\ b-d)\\qquad\\overrightarrow{AB}=\\vec b-\\vec a",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(7,3)-(2,5)$.",
+     "resolucion": "$\\ro{(5,-2)}$."
+    },
+    {
+     "enunciado": "$A(1,5)$ y $B(4,1)$.",
+     "resolucion": "$|\\vec b-\\vec a|=\\ro{5}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F011]]",
+   "ejercicios": {
+    "instruccion": "Restar es sumar el opuesto: $\\vec u-\\vec v=\\vec u+(-\\vec v)=(a-c,\\ b-d)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes de $\\vec u$, $\\vec v$ y $\\vec u-\\vec v$.\\\\[[fig:2M-GEO-VEC-F004]]",
+      "solucion": "$\\ro{(2,4)-(5,1)=(-3,3)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u-\\vec v$ con $\\vec u=(7,3)$ y $\\vec v=(2,5)$.",
+      "solucion": "$\\ro{(5,-2)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u-\\vec v$ con $\\vec u=(-1,4)$ y $\\vec v=(3,-2)$.",
+      "solucion": "$\\ro{(-4,6)}$"
+     },
+     {
+      "enunciado": "Calcula $\\vec u-\\vec v$ con $\\vec u=(0,0)$ y $\\vec v=(6,-1)$.",
+      "solucion": "$\\ro{(-6,1)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-05",
+   "titulo": "Producto por un escalar y paralelismo",
+   "explicacion": "Al multiplicar $\\vec v$ por $k$, el módulo se multiplica por $|k|$, la dirección se mantiene y el sentido se invierte si $k<0$. Dos vectores no nulos son \\textbf{paralelos} si uno es múltiplo del otro. Tres puntos están alineados si dos de los vectores que forman son paralelos.",
+   "definicion": "k(a,b)=(ka,\\ kb)\\qquad |k\\vec v|=|k|\\,|\\vec v|\\qquad (a,b)\\parallel(c,d)\\Leftrightarrow ad=bc",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\vec v=(-3,4)$.",
+     "resolucion": "$3\\vec v=\\ro{(-9,12)}$ y $-2\\vec v=\\ro{(6,-8)}$."
+    },
+    {
+     "enunciado": "$(m,4)\\parallel(3,6)$.",
+     "resolucion": "$m=\\ro{2}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F012]]",
+   "ejercicios": {
+    "instruccion": "Si $\\vec v=(a,b)$, entonces $k\\vec v=(ka,\\ kb)$; dos vectores son paralelos si uno es múltiplo del otro: $(a,b)\\parallel(c,d)$ si $ad=bc$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes de $\\vec v$, $3\\vec v$ y $-2\\vec v$ de la figura.\\\\[[fig:2M-GEO-VEC-F005]]",
+      "solucion": "$\\ro{(2,1)}$, $\\ro{(6,3)}$ y $\\ro{(-4,-2)}$"
+     },
+     {
+      "enunciado": "Calcula $3\\vec v$ con $\\vec v=(-3,4)$.",
+      "solucion": "$\\ro{(-9,12)}$"
+     },
+     {
+      "enunciado": "Calcula $-2\\vec v$ con $\\vec v=(-3,4)$.",
+      "solucion": "$\\ro{(6,-8)}$"
+     },
+     {
+      "enunciado": "Calcula $\\dfrac12\\vec v$ con $\\vec v=(8,-6)$.",
+      "solucion": "$\\ro{(4,-3)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-06",
+   "titulo": "Vector unitario",
+   "explicacion": "Dividir un vector por $k\\neq0$ es multiplicarlo por $\\dfrac1k$. Al dividir un vector no nulo por su módulo se obtiene el \\textbf{vector unitario} en su dirección y sentido. Los vectores unitarios canónicos son $\\vec e_1=(1,0)$ y $\\vec e_2=(0,1)$. Para obtener un vector de módulo $L$ en la dirección de $\\vec v$, se multiplica su unitario por $L$.",
+   "definicion": "\\vec e=\\dfrac{\\vec v}{|\\vec v|}\\qquad |\\vec e|=1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\vec v=(6,8)$.",
+     "resolucion": "$\\vec e=\\ro{(0{,}6;\\ 0{,}8)}$."
+    },
+    {
+     "enunciado": "Módulo $15$ en la dirección de $(3,4)$.",
+     "resolucion": "$\\ro{(9,12)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Dividir por $k$ es multiplicar por $\\dfrac1k$; el vector unitario de $\\vec v$ es $\\dfrac{\\vec v}{|\\vec v|}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula $\\dfrac{\\vec v}{2}$ con $\\vec v=(6,8)$.",
+      "solucion": "$\\ro{(3,4)}$"
+     },
+     {
+      "enunciado": "Calcula $\\dfrac{\\vec v}{3}$ con $\\vec v=(-9,12)$.",
+      "solucion": "$\\ro{(-3,4)}$"
+     },
+     {
+      "enunciado": "Calcula $\\dfrac{\\vec v}{5}$ con $\\vec v=(10,-5)$.",
+      "solucion": "$\\ro{(2,-1)}$"
+     },
+     {
+      "enunciado": "¿Es unitario el vector $(0{,}6;\\ 0{,}8)$?",
+      "solucion": "$0{,}36+0{,}64=1$: \\ro{sí}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-07",
+   "titulo": "Combinación lineal",
+   "explicacion": "Un vector $\\vec w$ es \\textbf{combinación lineal} de $\\vec u$ y $\\vec v$ si existen escalares $k$ y $m$ con $\\vec w=k\\vec u+m\\vec v$. Todo vector del plano es combinación lineal de $\\vec e_1$ y $\\vec e_2$, y también de dos vectores cualesquiera que no sean paralelos. El punto medio de $\\overline{AB}$ tiene vector posición $\\dfrac{\\vec a+\\vec b}{2}$.",
+   "definicion": "\\vec w=k\\vec u+m\\vec v\\qquad (a,b)=a\\vec e_1+b\\vec e_2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$2(2,-1)-3(-3,4)$.",
+     "resolucion": "$\\ro{(13,-14)}$."
+    },
+    {
+     "enunciado": "$(5,4)$ con $(1,2)$ y $(2,1)$.",
+     "resolucion": "$\\ro{1}\\cdot(1,2)+\\ro{2}\\cdot(2,1)$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F013]]",
+   "ejercicios": {
+    "instruccion": "Plantea $\\vec w=k\\vec u+m\\vec v$, iguala componentes y resuelve el sistema para $k$ y $m$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Con $\\vec u=(2,-1)$ y $\\vec v=(-3,4)$, calcula $2\\vec u-3\\vec v$.",
+      "solucion": "$\\ro{(13,-14)}$"
+     },
+     {
+      "enunciado": "Con $\\vec u=(1,3)$ y $\\vec v=(2,0)$, calcula $\\vec u+2\\vec v$.",
+      "solucion": "$\\ro{(5,3)}$"
+     },
+     {
+      "enunciado": "Escribe $(5,-2)$ como combinación lineal de $\\vec e_1$ y $\\vec e_2$.",
+      "solucion": "$\\ro{5\\vec e_1-2\\vec e_2}$"
+     },
+     {
+      "enunciado": "Resuelve $2\\vec x+(1,5)=(7,-3)$.",
+      "solucion": "$2\\vec x=(6,-8)$: $\\vec x=\\ro{(3,-4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-VEC-08",
+   "titulo": "Problemas",
+   "explicacion": "Desplazamientos, velocidades y fuerzas se suman como vectores. La \\textbf{resultante} es la suma de todos; un cuerpo está en \\textbf{equilibrio} si la resultante es el vector nulo. Una velocidad constante $\\vec v$ durante un tiempo $t$ produce el desplazamiento $t\\vec v$.",
+   "definicion": "\\vec F_R=\\vec F_1+\\vec F_2+\\cdots\\qquad\\text{equilibrio: }\\vec F_R=\\vec 0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\vec F_1=(5,2)$ y $\\vec F_2=(-1,4)$.",
+     "resolucion": "$\\vec F_R=\\ro{(4,6)}$; equilibrio con $\\ro{(-4,-6)}$."
+    },
+    {
+     "enunciado": "Nadador $(0,3)$ y corriente $(4,0)$.",
+     "resolucion": "Rapidez $\\ro{5}$ m/s."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-VEC-F014]]",
+   "ejercicios": {
+    "instruccion": "Representa cada desplazamiento, velocidad o fuerza como un vector, súmalos componente a componente y calcula el módulo si se pide la magnitud.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sobre un objeto actúan $\\vec F_1=(5,2)$ N y $\\vec F_2=(-1,4)$ N. Calcula la fuerza resultante.\\\\[[fig:2M-GEO-VEC-F007]]",
+      "solucion": "$\\ro{(4,6)}$ N"
+     },
+     {
+      "enunciado": "Un robot se mueve $(3,2)$, luego $(-1,4)$ y luego $(2,-3)$. ¿Cuál es su desplazamiento total?",
+      "solucion": "$\\ro{(4,3)}$"
+     },
+     {
+      "enunciado": "En el problema anterior, ¿a qué distancia del inicio quedó el robot?",
+      "solucion": "\\ro{5} unidades"
+     },
+     {
+      "enunciado": "Un avión vuela con velocidad $(300,0)$ km/h y el viento sopla con $(0,-40)$ km/h. ¿Cuál es la velocidad resultante?",
+      "solucion": "$\\ro{(300,-40)}$ km/h"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
