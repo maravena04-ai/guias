@@ -1,0 +1,42 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.7]
+\fill[azul!12] (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+\fill[azul!12] (2,0) -- (2.84,0.64) -- (2.84,2.64) -- (2,2) -- cycle;
+\fill[azul!5] (0,2) -- (2,2) -- (2.84,2.64) -- (0.84,2.64) -- cycle;
+\draw (0,0) -- (2,0);
+\draw (0,2) -- (2,2);
+\draw (0,0) -- (0,2);
+\draw (2,0) -- (2.84,0.64);
+\draw (2,2) -- (2.84,2.64);
+\draw (2,0) -- (2,2);
+\draw[oculta] (2.84,0.64) -- (0.84,0.64);
+\draw (2.84,2.64) -- (0.84,2.64);
+\draw (2.84,0.64) -- (2.84,2.64);
+\draw[oculta] (0.84,0.64) -- (0,0);
+\draw (0.84,2.64) -- (0,2);
+\draw[oculta] (0.84,0.64) -- (0.84,2.64);
+\node[font=\small] at (0.745,-0.194) {$a$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.7]
+\fill[azul!12] (-1.291,-0.192) -- (0.787,-0.192) -- (0.787,2.208) -- (-1.291,2.208) -- cycle;
+\fill[azul!5] (0.787,2.208) -- (0.504,2.784) -- (-1.291,2.208) -- cycle;
+\draw[oculta] (0.787,-0.192) -- (0.504,0.384);
+\draw (0.787,2.208) -- (0.504,2.784);
+\draw (0.787,-0.192) -- (0.787,2.208);
+\draw[oculta] (0.504,0.384) -- (-1.291,-0.192);
+\draw (0.504,2.784) -- (-1.291,2.208);
+\draw[oculta] (0.504,0.384) -- (0.504,2.784);
+\draw (-1.291,-0.192) -- (0.787,-0.192);
+\draw (-1.291,2.208) -- (0.787,2.208);
+\draw (-1.291,-0.192) -- (-1.291,2.208);
+\node[font=\small] at (0.962,0.143) {$a$};
+\node[font=\small, right] at (0.504,1.584) {$h$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.7]
+\fill[azul!12] (-1,0) -- (-1,2.2) arc (180:360:1 and 0.35) -- (1,0) arc (0:-180:1 and 0.35) -- cycle;
+\filldraw[fill=azul!5] (0,2.2) ellipse (1 and 0.35);
+\draw (-1,0) -- (-1,2.2) (1,0) -- (1,2.2);
+\draw (-1,0) arc (180:360:1 and 0.35); \draw[oculta] (1,0) arc (0:180:1 and 0.35);
+\fill (0,2.2) circle (1.1pt);
+\draw[thin] (0,2.2) -- node[above, font=\small, inner sep=1.5pt] {$r$} (1,2.2);
+\node[font=\small, right] at (1,1.1) {$h$};
+\end{tikzpicture}\end{center}
