@@ -1,0 +1,297 @@
+{
+ "contenido": "7B-GEO-CART",
+ "ficha": {
+  "numero": 6,
+  "titulo": "Plano cartesiano",
+  "oa": {
+   "numero": "13",
+   "texto": "Identificar puntos en el plano cartesiano usando pares ordenados y vectores de forma concreta y pictórica."
+  },
+  "objetivo": "Ubicar puntos en el plano cartesiano, reconocer cuadrantes y simetrías, usar las componentes de un vector y calcular medidas de figuras en el plano.",
+  "indicadores": [
+   "Reconocen pares ordenados y sus componentes.",
+   "Ubican puntos e identifican su cuadrante.",
+   "Determinan simétricos de un punto respecto de los ejes y del origen.",
+   "Calculan las componentes de un vector y trasladan puntos.",
+   "Calculan perímetros y áreas de figuras en el plano.",
+   "Modelan situaciones con coordenadas."
+  ],
+  "definicion": "El \\textbf{plano cartesiano} está formado por dos ejes perpendiculares; cada punto queda determinado por un \\textbf{par ordenado} $(x,y)$.",
+  "ejemplo": "El punto $(-3,2)$ está $3$ unidades a la izquierda y $2$ hacia arriba del origen, en el cuadrante II.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-GEO-CART-01",
+   "titulo": "Pares ordenados",
+   "explicacion": "Un \\textbf{par ordenado} $(a,b)$ es una pareja de números en la que importa el orden: $a$ es la primera componente y $b$ la segunda. Por eso, en general, $(a,b)\\neq(b,a)$.",
+   "definicion": "(a,b)=(c,d)\\ \\Leftrightarrow\\ a=c\\ \\text{y}\\ b=d",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(2x-1,\\ 5)=(7,\\ y+3)$.",
+     "resolucion": "$x=\\ro{4}$ e $y=\\ro{2}$."
+    },
+    {
+     "enunciado": "¿$(2,5)=(5,2)$?",
+     "resolucion": "\\ro{No}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Recuerda que en un par ordenado importa el orden: $(a,b)=(c,d)$ solo si $a=c$ y $b=d$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Cuál es la primera componente del par $(4,-7)$? ¿Y la segunda?",
+      "solucion": "Primera \\ro{$4$} y segunda \\ro{$-7$}."
+     },
+     {
+      "enunciado": "¿Son iguales los pares $(2,5)$ y $(5,2)$?",
+      "solucion": "\\ro{No}: en un par ordenado importa el orden."
+     },
+     {
+      "enunciado": "Escribe el par ordenado cuya abscisa es $-3$ y cuya ordenada es $6$.",
+      "solucion": "$\\ro{(-3,6)}$"
+     },
+     {
+      "enunciado": "¿Cuál es la abscisa y cuál la ordenada de $(0,-5)$?",
+      "solucion": "Abscisa \\ro{$0$} y ordenada \\ro{$-5$}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CART-02",
+   "titulo": "Puntos en el plano: cuadrantes y ejes",
+   "explicacion": "El plano cartesiano está formado por dos rectas numéricas perpendiculares: el \\textbf{eje $X$} (abscisas, horizontal) y el \\textbf{eje $Y$} (ordenadas, vertical), que se cortan en el \\textbf{origen} $O(0,0)$. Cada punto tiene coordenadas $(x,y)$. Los ejes dividen el plano en cuatro \\textbf{cuadrantes}, numerados en sentido antihorario desde el superior derecho. Los puntos sobre los ejes no pertenecen a ningún cuadrante.",
+   "definicion": "\\text{I}:(+,+)\\quad\\text{II}:(-,+)\\quad\\text{III}:(-,-)\\quad\\text{IV}:(+,-)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Primero el eje horizontal ($x$) y después el vertical ($y$): $(-3,2)$ y $(2,-3)$ son puntos distintos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$P(-3,2)$.",
+     "resolucion": "$3$ a la izquierda y $2$ arriba: cuadrante \\ro{II}."
+    },
+    {
+     "enunciado": "$R(0,-6)$.",
+     "resolucion": "Sobre el \\ro{eje $Y$}."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CART-F008]]",
+   "ejercicios": {
+    "instruccion": "Ubica cada punto: primero la abscisa (horizontal) y después la ordenada (vertical).",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las coordenadas de los puntos $A$, $B$, $C$ y $D$.\\\\[[fig:7B-GEO-CART-F001]]",
+      "solucion": "$\\ro{A(3,2),\\ B(-4,1),\\ C(-2,-3),\\ D(4,-2)}$"
+     },
+     {
+      "enunciado": "En la figura del ejercicio anterior, ¿en qué cuadrante está cada uno de los puntos $A$, $B$, $C$ y $D$?",
+      "solucion": "\\ro{I, II, III y IV}, respectivamente."
+     },
+     {
+      "enunciado": "En la misma figura, ¿dónde están $E$ y $F$? Escribe sus coordenadas.",
+      "solucion": "$E\\ro{(0,3)}$ sobre el eje $Y$ y $F\\ro{(-3,0)}$ sobre el eje $X$."
+     },
+     {
+      "enunciado": "¿Dónde está el punto $(-7,2)$?",
+      "solucion": "\\ro{el cuadrante II}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CART-03",
+   "titulo": "Simetrías de un punto",
+   "explicacion": "Al reflejar un punto respecto de un eje, se cambia el signo de la coordenada perpendicular a ese eje. Respecto del origen se cambian ambos signos.",
+   "definicion": "\\text{eje }X:\\ (x,-y)\\qquad\\text{eje }Y:\\ (-x,y)\\qquad\\text{origen}:\\ (-x,-y)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Simétricos de $P(3,2)$.",
+     "resolucion": "$\\ro{(3,-2)}$, $\\ro{(-3,2)}$ y $\\ro{(-3,-2)}$."
+    },
+    {
+     "enunciado": "Simétrico de $(-4,1)$ respecto del origen.",
+     "resolucion": "$\\ro{(4,-1)}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Respecto del eje $X$ cambia el signo de $y$; respecto del eje $Y$, el de $x$; respecto del origen, ambos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe los simétricos de $P(3,2)$ respecto del eje $X$, del eje $Y$ y del origen.",
+      "solucion": "$\\ro{(3,-2),\\ (-3,2),\\ (-3,-2)}$"
+     },
+     {
+      "enunciado": "Escribe los simétricos de $P(-4,1)$ respecto del eje $X$, del eje $Y$ y del origen.",
+      "solucion": "$\\ro{(-4,-1),\\ (4,1),\\ (4,-1)}$"
+     },
+     {
+      "enunciado": "Ubica $P$ y dibuja su simétrico respecto del eje $Y$. ¿Cuáles son sus coordenadas?\\\\[[fig:7B-GEO-CART-F002]]",
+      "solucion": "$P'\\ro{(-3,2)}$"
+     },
+     {
+      "enunciado": "¿Qué coordenada cambia de signo en la simetría respecto del eje $X$?",
+      "solucion": "La \\ro{ordenada} ($y$)."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CART-04",
+   "titulo": "Vectores en el plano: componentes",
+   "explicacion": "Un \\textbf{vector} $\\overrightarrow{AB}$ indica un desplazamiento desde $A$ hasta $B$. Sus \\textbf{componentes} dicen cuánto se avanza en horizontal y en vertical. Trasladar un punto según un vector es sumarle sus componentes.",
+   "definicion": "\\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A)\\qquad P(x,y)\\to P'(x+a,\\ y+b)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(1,1)$ y $B(5,4)$.",
+     "resolucion": "$\\overrightarrow{AB}=\\ro{(4,3)}$."
+    },
+    {
+     "enunciado": "$P(3,-1)$ trasladado según $(-4,2)$.",
+     "resolucion": "$P'\\ro{(-1,1)}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-GEO-CART-F009]]",
+   "ejercicios": {
+    "instruccion": "Las componentes de $\\overrightarrow{AB}$ son $(x_B-x_A,\\ y_B-y_A)$; trasladar un punto es sumarle las componentes del vector.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe las componentes del vector $\\vec v=\\overrightarrow{AB}$.\\\\[[fig:7B-GEO-CART-F003]]",
+      "solucion": "$\\vec v=\\ro{(4,3)}$: $4$ a la derecha y $3$ hacia arriba."
+     },
+     {
+      "enunciado": "Calcula las componentes de $\\overrightarrow{AB}$ con $A(2,1)$ y $B(6,4)$.",
+      "solucion": "$(6-2,\\ 4-1)=\\ro{(4,3)}$"
+     },
+     {
+      "enunciado": "Calcula las componentes de $\\overrightarrow{AB}$ con $A(-1,3)$ y $B(2,-2)$.",
+      "solucion": "$\\ro{(3,-5)}$"
+     },
+     {
+      "enunciado": "¿Qué movimiento indica el vector $(-2,5)$?",
+      "solucion": "\\ro{$2$ a la izquierda y $5$ hacia arriba}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CART-05",
+   "titulo": "Figuras en el plano cartesiano",
+   "explicacion": "Si dos puntos tienen la misma ordenada, su distancia es la diferencia de las abscisas; si tienen la misma abscisa, es la diferencia de las ordenadas. Con eso se calculan lados, perímetros y áreas de figuras en el plano.",
+   "definicion": "d=|x_2-x_1|\\ \\text{(horizontal)}\\qquad d=|y_2-y_1|\\ \\text{(vertical)}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$A(-2,4)$ y $B(5,4)$.",
+     "resolucion": "$d=\\ro{7}$."
+    },
+    {
+     "enunciado": "Triángulo $(1,1)$, $(7,1)$, $(4,5)$.",
+     "resolucion": "$A=\\ro{12}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa la cuadrícula: en segmentos horizontales resta las abscisas y en los verticales, las ordenadas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el perímetro y el área del rectángulo.\\\\[[fig:7B-GEO-CART-F004]]",
+      "solucion": "Lados $5$ y $3$: $P=\\ro{16}$ y $A=\\ro{15}$ unidades cuadradas."
+     },
+     {
+      "enunciado": "Calcula la distancia entre $A(-2,4)$ y $B(5,4)$.",
+      "solucion": "Igual ordenada: $|5-(-2)|=\\ro{7}$"
+     },
+     {
+      "enunciado": "Calcula la distancia entre $C(3,-1)$ y $D(3,6)$.",
+      "solucion": "Igual abscisa: $|6-(-1)|=\\ro{7}$"
+     },
+     {
+      "enunciado": "Un cuadrado tiene vértices $(0,0)$, $(4,0)$ y $(4,4)$. ¿Cuál es el cuarto vértice?",
+      "solucion": "$\\ro{(0,4)}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-GEO-CART-06",
+   "titulo": "Problemas",
+   "explicacion": "En los problemas con mapas, robots o batalla naval, cada lugar es un punto con coordenadas y cada movimiento es un vector.",
+   "definicion": "\\text{lugar}\\to(x,y)\\qquad\\text{movimiento}\\to(a,b)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Robot en $(1,2)$ con órdenes $(3,0)$, $(0,-4)$, $(-2,1)$.",
+     "resolucion": "Termina en $\\ro{(2,-1)}$."
+    },
+    {
+     "enunciado": "Terreno con esquinas $(-3,-1)$ y $(5,4)$.",
+     "resolucion": "$\\ro{40}$ m$^2$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Modela la situación con coordenadas y resuelve.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el mapa, cada unidad es una cuadra. $C$ es el colegio, $P$ la plaza, $E$ el estadio y $H$ el hospital. Escribe sus coordenadas.\\\\[[fig:7B-GEO-CART-F007]]",
+      "solucion": "$\\ro{C(2,3),\\ P(-3,2),\\ E(-2,-2),\\ H(4,-1)}$"
+     },
+     {
+      "enunciado": "En el mapa anterior, ¿qué lugar está en el cuadrante III?",
+      "solucion": "El \\ro{estadio}."
+     },
+     {
+      "enunciado": "Un barco está en $(4,-3)$ en batalla naval. ¿Qué disparo lo acierta: $(-3,4)$ o $(4,-3)$?",
+      "solucion": "$\\ro{(4,-3)}$"
+     },
+     {
+      "enunciado": "Una hormiga parte del origen, camina $3$ a la izquierda y $5$ hacia arriba. ¿Dónde queda?",
+      "solucion": "$\\ro{(-3,5)}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
