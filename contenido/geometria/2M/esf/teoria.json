@@ -1,0 +1,249 @@
+{
+ "contenido": "2M-GEO-ESF",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Esfera",
+  "oa": {
+   "numero": "6",
+   "texto": "Desarrollar las fórmulas para encontrar el área de la superficie y el volumen de la esfera: conjeturando la fórmula; representando de manera concreta y simbólica, de manera manual y/o con software educativo; resolviendo problemas de la vida diaria y de geometría."
+  },
+  "objetivo": "Reconocer los elementos de la esfera, calcular su área y su volumen, aplicar el teorema de Arquímedes y la semejanza de cuerpos, y resolver problemas con cuerpos compuestos.",
+  "indicadores": [
+   "Reconocen los elementos de la esfera y sus secciones planas.",
+   "Calculan el área de esferas y semiesferas.",
+   "Calculan el volumen de la esfera y aplican el teorema de Arquímedes.",
+   "Relacionan la razón de semejanza con áreas y volúmenes de cuerpos.",
+   "Resuelven problemas con cuerpos compuestos."
+  ],
+  "definicion": "La \\textbf{esfera} de radio $r$ tiene área $4\\pi r^2$ y volumen $\\dfrac43\\pi r^3$.",
+  "ejemplo": "Una esfera de radio $3$ cm tiene $A=36\\pi$ cm$^2$ y $V=36\\pi$ cm$^3$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-GEO-ESF-01",
+   "titulo": "Esfera: elementos",
+   "explicacion": "La \\textbf{superficie esférica} de centro $O$ y radio $r$ es el conjunto de los puntos del espacio que están a distancia $r$ de $O$; la \\textbf{esfera} es el cuerpo que limita. Se genera al girar un semicírculo en torno a su diámetro $d=2r$. Todo plano que pasa por el centro la corta en un \\textbf{círculo máximo}; un plano a distancia $a$ del centro la corta en un círculo de radio $\\sqrt{r^2-a^2}$.",
+   "definicion": "d=2r\\qquad s=\\sqrt{r^2-a^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Diámetro $14$ cm.",
+     "resolucion": "$r=\\ro{7}$ cm."
+    },
+    {
+     "enunciado": "Radio $10$, plano a $6$ del centro.",
+     "resolucion": "Círculo de radio $\\ro{8}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-ESF-F008]]",
+   "ejercicios": {
+    "instruccion": "La esfera queda determinada por su centro $O$ y su radio $r$; un plano a distancia $a$ del centro la corta en un círculo de radio $\\sqrt{r^2-a^2}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una esfera tiene diámetro $d=14$ cm. ¿Cuánto mide su radio?\\\\[[fig:2M-GEO-ESF-F001]]",
+      "solucion": "\\ro{7} cm"
+     },
+     {
+      "enunciado": "¿Qué figura plana se hace girar para generar una esfera? ¿En torno a qué eje?",
+      "solucion": "Un \\ro{semicírculo} en torno a su \\ro{diámetro}."
+     },
+     {
+      "enunciado": "¿Qué es un círculo máximo de una esfera?",
+      "solucion": "La sección por un plano que \\ro{pasa por el centro}: tiene radio $r$."
+     },
+     {
+      "enunciado": "¿Cuántas caras planas, aristas y vértices tiene una esfera?",
+      "solucion": "\\ro{Ninguno}: solo una superficie curva."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-ESF-02",
+   "titulo": "Área de la esfera",
+   "explicacion": "El área de la esfera es igual a la de cuatro de sus círculos máximos, y también al área lateral del cilindro que la contiene. La esfera no tiene red. Una semiesfera tiene casquete de área $2\\pi r^2$ y, si es maciza, área total $3\\pi r^2$.",
+   "definicion": "A=4\\pi r^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$r=3$ cm.",
+     "resolucion": "$A=\\ro{36\\pi}$ cm$^2$."
+    },
+    {
+     "enunciado": "$A=100\\pi$ cm$^2$.",
+     "resolucion": "$r=\\ro{5}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-ESF-F009]]",
+   "ejercicios": {
+    "instruccion": "Usa $A=4\\pi r^2$; para una semiesfera, la parte curva es $2\\pi r^2$ y, si es maciza, se suma la base $\\pi r^2$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el área de una esfera de radio $r=3$ cm.\\\\[[fig:2M-GEO-ESF-F002]]",
+      "solucion": "$4\\pi\\cdot9=\\ro{36\\pi\\approx113{,}04}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de una esfera de radio $5$ cm.",
+      "solucion": "$\\ro{100\\pi\\approx314}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de una esfera de diámetro $12$ cm.",
+      "solucion": "$r=6$: $\\ro{144\\pi\\approx452{,}16}$ cm$^2$"
+     },
+     {
+      "enunciado": "Calcula el área de una esfera de radio $10$ m.",
+      "solucion": "$\\ro{400\\pi\\approx1{.}256}$ m$^2$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-ESF-03",
+   "titulo": "Volumen de la esfera y teorema de Arquímedes",
+   "explicacion": "Si una esfera de radio $r$ se inscribe en un cilindro de radio $r$ y altura $2r$, y en ese cilindro se inscribe un cono, sus volúmenes están en la razón $1:2:3$ (cono, esfera, cilindro). Así, la esfera ocupa $\\dfrac23$ del cilindro: $\\dfrac23\\cdot2\\pi r^3=\\dfrac43\\pi r^3$.",
+   "definicion": "V=\\dfrac43\\pi r^3\\qquad V_{\\text{cono}}:V_{\\text{esfera}}:V_{\\text{cilindro}}=1:2:3",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$r=3$ cm.",
+     "resolucion": "$V=\\ro{36\\pi}$ cm$^3$."
+    },
+    {
+     "enunciado": "Cilindro de $90\\pi$ cm$^3$.",
+     "resolucion": "Esfera inscrita: $\\ro{60\\pi}$ cm$^3$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-ESF-F010]]",
+   "ejercicios": {
+    "instruccion": "Usa $V=\\dfrac43\\pi r^3$; la esfera ocupa $\\dfrac23$ del cilindro circunscrito.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el volumen de una esfera de radio $3$ cm.",
+      "solucion": "$\\dfrac43\\pi\\cdot27=\\ro{36\\pi\\approx113{,}04}$ cm$^3$"
+     },
+     {
+      "enunciado": "Calcula el volumen de una esfera de radio $6$ cm.",
+      "solucion": "$\\ro{288\\pi\\approx904{,}32}$ cm$^3$"
+     },
+     {
+      "enunciado": "Calcula el volumen de una esfera de diámetro $6$ m.",
+      "solucion": "$r=3$: $\\ro{36\\pi\\approx113{,}04}$ m$^3$"
+     },
+     {
+      "enunciado": "Calcula el volumen de una semiesfera de radio $3$ cm.",
+      "solucion": "$\\ro{18\\pi\\approx56{,}52}$ cm$^3$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-ESF-04",
+   "titulo": "Cuerpos semejantes",
+   "explicacion": "Dos cuerpos son semejantes si uno es una ampliación o reducción del otro. Todas las esferas son semejantes entre sí, y también todos los cubos. Si la razón de semejanza es $k$, las longitudes están en razón $k$, las áreas en razón $k^2$ y los volúmenes en razón $k^3$.",
+   "definicion": "\\dfrac{A_2}{A_1}=k^2\\qquad\\dfrac{V_2}{V_1}=k^3",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Radios $2$ y $6$ cm.",
+     "resolucion": "$k=3$: áreas $\\ro{9}$ veces, volúmenes $\\ro{27}$ veces."
+    },
+    {
+     "enunciado": "Conos de alturas $4$ y $12$; el menor, $12\\pi$.",
+     "resolucion": "Mayor: $\\ro{324\\pi}$."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-ESF-F011]]",
+   "ejercicios": {
+    "instruccion": "Si dos cuerpos son semejantes con razón $k$: longitudes en razón $k$, áreas en razón $k^2$ y volúmenes en razón $k^3$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Dos esferas tienen radios $r_1=2$ cm y $r_2=6$ cm. ¿Cuál es la razón de semejanza?\\\\[[fig:2M-GEO-ESF-F005]]",
+      "solucion": "\\ro{3}"
+     },
+     {
+      "enunciado": "¿Son semejantes dos esferas cualesquiera?",
+      "solucion": "\\ro{Sí}: solo dependen del radio."
+     },
+     {
+      "enunciado": "¿Son semejantes dos cubos cualesquiera?",
+      "solucion": "\\ro{Sí}."
+     },
+     {
+      "enunciado": "Dos cilindros tienen radios $2$ y $4$ cm y alturas $5$ y $10$ cm. ¿Son semejantes?",
+      "solucion": "\\ro{Sí}, razón $2$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-GEO-ESF-05",
+   "titulo": "Cuerpos compuestos y problemas",
+   "explicacion": "Cápsulas, silos, tanques de gas y conos de helado combinan esferas o semiesferas con cilindros y conos. Dos semiesferas iguales forman una esfera. Si un cuerpo se funde o se sumerge, su volumen se conserva.",
+   "definicion": "V=V_1+V_2\\qquad V_{\\text{antes}}=V_{\\text{después}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cápsula: $L=1$, $r=0{,}3$.",
+     "resolucion": "$\\ro{0{,}126\\pi}$ cm$^3$."
+    },
+    {
+     "enunciado": "Esfera de radio $6$ fundida en cilindro de radio $6$.",
+     "resolucion": "$h=\\ro{8}$ cm."
+    }
+   ],
+   "ilustracion": "[[fig:2M-GEO-ESF-F012]]",
+   "ejercicios": {
+    "instruccion": "Descompón el cuerpo en esferas, semiesferas, cilindros y conos; suma o resta volúmenes y cuenta solo las superficies a la vista.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una cápsula es un cilindro de largo $L=1$ cm y radio $r=0{,}3$ cm con dos semiesferas en los extremos. Calcula su volumen.\\\\[[fig:2M-GEO-ESF-F006]]",
+      "solucion": "$0{,}09\\pi+0{,}036\\pi=\\ro{0{,}126\\pi\\approx0{,}4}$ cm$^3$"
+     },
+     {
+      "enunciado": "Un bol semiesférico tiene radio $9$ cm. ¿Cuántos cm$^3$ de sopa caben?",
+      "solucion": "$\\ro{486\\pi\\approx1{.}526{,}04}$ cm$^3$"
+     },
+     {
+      "enunciado": "Tres pelotas de radio $3$ cm se guardan en un tubo cilíndrico justo. ¿Qué altura tiene el tubo?",
+      "solucion": "\\ro{18} cm"
+     },
+     {
+      "enunciado": "Una naranja de radio $4$ cm se corta por la mitad. ¿Qué área tiene cada cara plana?",
+      "solucion": "$\\ro{16\\pi\\approx50{,}24}$ cm$^2$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

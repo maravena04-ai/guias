@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\filldraw[fill=azul!12] (0,0.8) -- (2.4,0.8) arc (90:-90:0.8) -- (0,-0.8) arc (270:90:0.8);
+\draw (0,-0.8) arc (-90:90:0.28 and 0.8); \draw[oculta] (0,0.8) arc (90:270:0.28 and 0.8);
+\draw (2.4,-0.8) arc (-90:90:0.28 and 0.8); \draw[oculta] (2.4,0.8) arc (90:270:0.28 and 0.8);
+\draw[|<->|, thin] (0,-1.1) -- node[below, font=\small] {$L$} (2.4,-1.1);
+\draw[thin] (2.4,0) -- node[above, font=\small, inner sep=1pt] {$r$} (3.2,0); \fill (2.4,0) circle (1.1pt);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.7]
+\fill[azul!12] (-1.2,0) -- (0,2.6) -- (1.2,0) arc (0:-180:1.2 and 0.42) -- cycle;
+\draw (-1.2,0) -- (0,2.6) -- (1.2,0);
+\draw (-1.2,0) arc (180:360:1.2 and 0.42); \draw[oculta] (1.2,0) arc (0:180:1.2 and 0.42);
+\fill (0,0) circle (1.1pt);
+\draw[aux] (0,0) -- node[left, font=\small] {$h$} (0,2.6);
+\draw[thin] (0.18,0) -- (0.18,0.18) -- (0,0.18);
+\draw[thin] (0,0) -- node[below, font=\small, inner sep=1.5pt] {$r$} (1.2,0);
+\end{tikzpicture}\end{center}
