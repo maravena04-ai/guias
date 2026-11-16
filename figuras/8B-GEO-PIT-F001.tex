@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.45]
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (4,0);
+  \coordinate (B) at (0,3);
+  \draw[fig, fill=azul!25] (C) -- (A) -- (B) -- cycle;
+  \draw[fill=naranjo!25] (C) -- (A) -- (4,-4) -- (0,-4) -- cycle;
+  \draw[fill=verde!25] (C) -- (B) -- (-3,3) -- (-3,0) -- cycle;
+  \draw[fill=morado!20] (A) -- (B) -- (3,7) -- (7,4) -- cycle;
+  \node at (2,-2) {$a^2$}; \node at (-1.5,1.5) {$b^2$}; \node at (3.5,3.5) {$c^2$};
+  \recto{A}{C}{B}
+\end{tikzpicture}\end{center}

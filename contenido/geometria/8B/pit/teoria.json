@@ -1,0 +1,340 @@
+{
+ "contenido": "8B-GEO-PIT",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Teorema de Pitágoras",
+  "oa": {
+   "numero": "12",
+   "texto": "Explicar, de manera concreta, pictórica y simbólica, la validez del teorema de Pitágoras y aplicar a la resolución de problemas geométricos y de la vida cotidiana, de manera manual y/o con software educativo."
+  },
+  "objetivo": "Validar el teorema de Pitágoras y su recíproco, y aplicarlo para calcular longitudes en figuras, cuerpos y situaciones de la vida diaria.",
+  "indicadores": [
+   "Explican el teorema con áreas de cuadrados.",
+   "Calculan la hipotenusa conocidos los catetos.",
+   "Calculan un cateto conocidos la hipotenusa y el otro cateto.",
+   "Usan el recíproco para clasificar triángulos y reconocen tríos pitagóricos.",
+   "Calculan diagonales y alturas de figuras notables.",
+   "Resuelven problemas en contexto."
+  ],
+  "definicion": "En todo triángulo rectángulo, $a^2+b^2=c^2$, donde $c$ es la hipotenusa.",
+  "ejemplo": "Un triángulo de catetos $6$ y $8$ cm tiene hipotenusa $\\sqrt{100}=10$ cm.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-GEO-PIT-01",
+   "titulo": "El teorema y su validación",
+   "explicacion": "En todo triángulo rectángulo, el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los catetos. Visto con áreas: el cuadrado construido sobre la hipotenusa tiene la misma área que los dos cuadrados construidos sobre los catetos. Se demuestra igualando áreas en un cuadrado de lado $a+b$.",
+   "definicion": "a^2+b^2=c^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Catetos $3$ y $4$.",
+     "resolucion": "$9+16=25=\\ro{5^2}$."
+    },
+    {
+     "enunciado": "Cuadrados de $36$ y $64$ sobre los catetos.",
+     "resolucion": "Hipotenusa: $\\ro{100}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-PIT-F015]]",
+   "ejercicios": {
+    "instruccion": "Relaciona las áreas de los cuadrados construidos sobre los lados de un triángulo rectángulo.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un triángulo rectángulo de catetos $a$ y $b$ e hipotenusa $c$, ¿qué relación da el teorema de Pitágoras?",
+      "solucion": "$\\ro{a^2+b^2=c^2}$"
+     },
+     {
+      "enunciado": "Sobre los lados de un triángulo rectángulo de catetos $3$ y $4$ cm se construyen cuadrados. Calcula sus áreas y compáralas.\\\\[[fig:8B-GEO-PIT-F001]]",
+      "solucion": "$9+16=\\ro{25}$: el cuadrado de la hipotenusa tiene la suma de las áreas."
+     },
+     {
+      "enunciado": "En un triángulo rectángulo, ¿cuál es el lado mayor?",
+      "solucion": "La \\ro{hipotenusa}, opuesta al ángulo recto."
+     },
+     {
+      "enunciado": "Los cuadrados construidos sobre los catetos tienen áreas $36$ y $64$ cm$^2$. ¿Qué área tiene el de la hipotenusa?",
+      "solucion": "\\ro{100} cm$^2$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-02",
+   "titulo": "Cálculo de la hipotenusa",
+   "explicacion": "Si se conocen los dos catetos, la hipotenusa es la raíz cuadrada de la suma de sus cuadrados. Si la raíz no es exacta, se deja expresada o se aproxima.",
+   "definicion": "c=\\sqrt{a^2+b^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Catetos $6$ y $8$.",
+     "resolucion": "$c=\\sqrt{100}=\\ro{10}$."
+    },
+    {
+     "enunciado": "Catetos $1$ y $2$.",
+     "resolucion": "$c=\\ro{\\sqrt5}\\approx2{,}24$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-PIT-F016]]",
+   "ejercicios": {
+    "instruccion": "Usa $c=\\sqrt{a^2+b^2}$. Si la raíz no es exacta, déjala expresada y aproxímala.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la hipotenusa $c$ si $a=6$ cm y $b=8$ cm.\\\\[[fig:8B-GEO-PIT-F004]]",
+      "solucion": "$c=\\sqrt{36+64}=\\sqrt{100}=\\ro{10}$ cm"
+     },
+     {
+      "enunciado": "Calcula la hipotenusa $c$ si $a=5$ cm y $b=12$ cm.",
+      "solucion": "$c=\\sqrt{25+144}=\\sqrt{169}=\\ro{13}$ cm"
+     },
+     {
+      "enunciado": "Calcula la hipotenusa $c$ si $a=9$ cm y $b=12$ cm.\\\\[[fig:8B-GEO-PIT-F004]]",
+      "solucion": "$c=\\sqrt{81+144}=\\sqrt{225}=\\ro{15}$ cm"
+     },
+     {
+      "enunciado": "Calcula la hipotenusa $c$ si $a=8$ cm y $b=15$ cm.",
+      "solucion": "$c=\\sqrt{64+225}=\\sqrt{289}=\\ro{17}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-03",
+   "titulo": "Cálculo de un cateto",
+   "explicacion": "Si se conocen la hipotenusa y un cateto, el otro cateto es la raíz de la diferencia de sus cuadrados. El resultado debe ser menor que la hipotenusa.",
+   "definicion": "b=\\sqrt{c^2-a^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Hipotenusa $13$ y cateto $5$.",
+     "resolucion": "$b=\\sqrt{144}=\\ro{12}$."
+    },
+    {
+     "enunciado": "Hipotenusa $10$ y cateto $6$.",
+     "resolucion": "$b=\\ro{8}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $b=\\sqrt{c^2-a^2}$: a la hipotenusa al cuadrado se le resta el cateto conocido al cuadrado.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el cateto $x$ si la hipotenusa mide $13$ cm y el otro cateto $5$ cm.\\\\[[fig:8B-GEO-PIT-F006]]",
+      "solucion": "$x=\\sqrt{169-25}=\\sqrt{144}=\\ro{12}$ cm"
+     },
+     {
+      "enunciado": "Calcula el cateto $x$ si la hipotenusa mide $10$ cm y el otro cateto $6$ cm.",
+      "solucion": "$x=\\sqrt{100-36}=\\sqrt{64}=\\ro{8}$ cm"
+     },
+     {
+      "enunciado": "Calcula el cateto $x$ si la hipotenusa mide $17$ cm y el otro cateto $8$ cm.\\\\[[fig:8B-GEO-PIT-F007]]",
+      "solucion": "$x=\\sqrt{289-64}=\\sqrt{225}=\\ro{15}$ cm"
+     },
+     {
+      "enunciado": "Calcula el cateto $x$ si la hipotenusa mide $25$ cm y el otro cateto $7$ cm.",
+      "solucion": "$x=\\sqrt{625-49}=\\sqrt{576}=\\ro{24}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-04",
+   "titulo": "Recíproco y tríos pitagóricos",
+   "explicacion": "Si en un triángulo de lados $a$, $b$ y $c$ (con $c$ el mayor) se cumple $a^2+b^2=c^2$, el triángulo es rectángulo. Si $a^2+b^2>c^2$ es acutángulo y si $a^2+b^2<c^2$, obtusángulo. Un \\textbf{trío pitagórico} son tres naturales que cumplen el teorema; sus múltiplos también lo son.",
+   "definicion": "(3,4,5)\\quad(5,12,13)\\quad(8,15,17)\\quad(7,24,25)\\quad(9,40,41)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Lados $9$, $40$ y $41$.",
+     "resolucion": "$81+1{.}600=1{.}681=41^2$: \\ro{rectángulo}."
+    },
+    {
+     "enunciado": "Lados $7$, $8$ y $12$.",
+     "resolucion": "$113<144$: \\ro{obtusángulo}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Compara $a^2+b^2$ con $c^2$, siendo $c$ el lado mayor: igual, rectángulo; mayor, acutángulo; menor, obtusángulo.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de lados $3$, $4$ y $5$.",
+      "solucion": "$9+16=25=25$: \\ro{rectángulo}."
+     },
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de lados $5$, $12$ y $13$.",
+      "solucion": "$25+144=169=169$: \\ro{rectángulo}."
+     },
+     {
+      "enunciado": "Clasifica según sus ángulos el triángulo de lados $4$, $5$ y $6$.",
+      "solucion": "$16+25=41>36$: \\ro{acutángulo}."
+     },
+     {
+      "enunciado": "¿Es $(8,15,17)$ un trío pitagórico?",
+      "solucion": "$64+225=289=17^2$: \\ro{sí}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-05",
+   "titulo": "Triángulos notables",
+   "explicacion": "La diagonal de un cuadrado lo divide en dos triángulos rectángulos isósceles. La altura de un triángulo equilátero cae en el punto medio de la base y lo divide en dos triángulos rectángulos de ángulos $30^\\circ$, $60^\\circ$ y $90^\\circ$.",
+   "definicion": "d=a\\sqrt2\\qquad h=\\dfrac{a\\sqrt3}{2}\\qquad A_{\\triangle}=\\dfrac{a^2\\sqrt3}{4}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Equilátero de lado $6$.",
+     "resolucion": "$h=\\ro{3\\sqrt3}\\approx5{,}2$."
+    },
+    {
+     "enunciado": "Cuadrado de lado $5$.",
+     "resolucion": "$d=\\ro{5\\sqrt2}\\approx7{,}07$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-PIT-F017]]",
+   "ejercicios": {
+    "instruccion": "Usa $d=a\\sqrt2$ en el cuadrado y $h=\\dfrac{a\\sqrt3}{2}$ en el triángulo equilátero.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la altura del triángulo equilátero si $a=6$ cm.\\\\[[fig:8B-GEO-PIT-F008]]",
+      "solucion": "$h=\\sqrt{36-9}=\\ro{3\\sqrt3\\approx5{,}2}$ cm"
+     },
+     {
+      "enunciado": "Calcula la diagonal del cuadrado si $a=5$ cm.\\\\[[fig:8B-GEO-PIT-F009]]",
+      "solucion": "$d=\\ro{5\\sqrt2\\approx7{,}07}$ cm"
+     },
+     {
+      "enunciado": "Calcula la diagonal de un cuadrado de lado $3$ cm.",
+      "solucion": "$\\ro{3\\sqrt2\\approx4{,}24}$ cm"
+     },
+     {
+      "enunciado": "Calcula la altura de un triángulo equilátero de lado $10$ cm.",
+      "solucion": "$\\ro{5\\sqrt3\\approx8{,}66}$ cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-06",
+   "titulo": "Pitágoras en figuras planas y cuerpos",
+   "explicacion": "Muchas figuras esconden triángulos rectángulos: la diagonal de un rectángulo, las semidiagonales y el lado de un rombo, la altura de un trapecio isósceles, la diagonal de una caja. En un paralelepípedo de aristas $a$, $b$ y $c$, se aplica dos veces.",
+   "definicion": "d_{\\text{rectángulo}}=\\sqrt{a^2+b^2}\\qquad D_{\\text{caja}}=\\sqrt{a^2+b^2+c^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Rombo de diagonales $12$ y $16$.",
+     "resolucion": "Lado $\\ro{10}$."
+    },
+    {
+     "enunciado": "Trapecio isósceles de bases $16$ y $10$, lados $5$.",
+     "resolucion": "$h=\\ro{4}$."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-PIT-F018]]",
+   "ejercicios": {
+    "instruccion": "Busca un triángulo rectángulo dentro de la figura o del cuerpo y aplica el teorema.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la diagonal $d$ del rectángulo si $a=12$ cm y $b=9$ cm.\\\\[[fig:8B-GEO-PIT-F010]]",
+      "solucion": "$\\sqrt{144+81}=\\ro{15}$ cm"
+     },
+     {
+      "enunciado": "Las diagonales de un rombo miden $12$ y $16$ cm. Calcula su lado $l$.\\\\[[fig:8B-GEO-PIT-F012]]",
+      "solucion": "Semidiagonales $6$ y $8$: $l=\\ro{10}$ cm"
+     },
+     {
+      "enunciado": "Calcula la diagonal de un rectángulo de $8\\times6$ cm.",
+      "solucion": "\\ro{10} cm"
+     },
+     {
+      "enunciado": "Un rectángulo tiene diagonal $13$ cm y un lado $5$ cm. ¿Cuánto mide el otro lado?",
+      "solucion": "\\ro{12} cm"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-GEO-PIT-07",
+   "titulo": "Problemas en contexto",
+   "explicacion": "Para resolver un problema con Pitágoras: dibuja la situación, marca el ángulo recto, identifica la hipotenusa (opuesta al ángulo recto) y decide si buscas la hipotenusa o un cateto.",
+   "definicion": "\\text{hipotenusa}=\\sqrt{\\text{cateto}^2+\\text{cateto}^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Escalera de $6{,}5$ m con pie a $2{,}5$ m.",
+     "resolucion": "Altura $\\ro{6}$ m."
+    },
+    {
+     "enunciado": "$3$ km al norte y $4$ km al este.",
+     "resolucion": "$\\ro{5}$ km."
+    }
+   ],
+   "ilustracion": "[[fig:8B-GEO-PIT-F019]]",
+   "ejercicios": {
+    "instruccion": "Dibuja la situación, identifica el triángulo rectángulo y su hipotenusa, y aplica el teorema.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una escalera de $e=6{,}5$ m se apoya en una pared y su pie está a $d=2{,}5$ m. ¿A qué altura $x$ llega?\\\\[[fig:8B-GEO-PIT-F014]]",
+      "solucion": "$\\sqrt{42{,}25-6{,}25}=\\ro{6}$ m"
+     },
+     {
+      "enunciado": "Una persona camina $3$ km al norte y $4$ km al este. ¿A qué distancia en línea recta está del punto de partida?",
+      "solucion": "\\ro{5} km"
+     },
+     {
+      "enunciado": "Un poste de $8$ m se sujeta con un cable desde su punta hasta un punto del suelo a $6$ m de su base. ¿Cuánto mide el cable?",
+      "solucion": "\\ro{10} m"
+     },
+     {
+      "enunciado": "Una cancha mide $40\\times30$ m. ¿Cuánto mide su diagonal?",
+      "solucion": "\\ro{50} m"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
