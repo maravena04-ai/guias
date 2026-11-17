@@ -89,12 +89,35 @@
   \lhead{\small Matemática #1}\rhead{\small #2}\cfoot{\small\thepage}\lfoot{\scriptsize\textcolor{gray}{\marca}}}
 \newcommand{\titulobanco}[3]{% {tema}{subtítulo}{línea de datos}
   \begin{center}{\LARGE\bfseries Banco de ejercicios: #1}\\[4pt]{\large #2}\\[2pt]{\small #3}\end{center}
-  \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
+  \lineaestudiante}
 % \tituloguia: igual a \titulobanco pero con el título libre (guías armadas a pedido con armar_guia.py)
 \newcommand{\tituloguia}[3]{%
   \begin{center}{\LARGE\bfseries #1}\\[4pt]\if\relax\detokenize{#2}\relax\else{\large #2}\\[2pt]\fi{\small #3}\end{center}
-  \vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
+  \lineaestudiante}
 \newcommand{\seccion}[2]{\needspace{8\baselineskip}\section*{#1}\if\relax\detokenize{#2}\relax\else\textit{#2}\par\smallskip\fi}
+
+% ---------- Paginación: sin títulos sueltos ni ejercicios cortados ----------
+% Un título o una instrucción nunca queda al pie de la página: la lista que viene después no se separa de ellos
+% (beginpenalty) y cada ejercicio va en un \bloque, que no se corta entre páginas (enunciado, figura y alternativas
+% juntos). Tampoco quedan líneas viudas ni huérfanas.
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\setlist{beginpenalty=10000}
+\newcommand{\bloque}[1]{\begin{minipage}[t]{\linewidth}#1\end{minipage}}
+
+% ---------- Hoja de la plataforma (guías a pedido) ----------
+% Línea de datos del estudiante bajo el título. \datoshoja{establecimiento}{docente}{logo} la cambia por el recuadro
+% Nombre, RUT, Curso y Fecha, y cambia el encabezado de \estilobanco por el del establecimiento: logo a la izquierda,
+% establecimiento, docente, nivel y tema a la derecha. Lo escribe el preámbulo de cada guía de la plataforma.
+\newcommand{\lineaestudiante}{\vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
+\newcommand{\logohoja}[1]{\IfFileExists{#1}{\includegraphics[height=1.3cm,width=3.4cm,keepaspectratio]{#1}}{}}
+\newcommand{\datoshoja}[3]{%
+  \renewcommand{\estilobanco}[2]{%
+    \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
+    \lhead{\logohoja{#3}}
+    \rhead{\begin{tabular}[b]{@{}r@{}}\textsf{\textbf{#1}}\\\small Prof.\ #2\\\small\textcolor{gray}{Matemática ##1 \textbullet\ ##2}\end{tabular}}
+    \cfoot{\small\thepage}}%
+  \renewcommand{\lineaestudiante}{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\rule[-1ex]{0pt}{3.4ex}%
+    \textbf{Nombre:}\hfill\textbf{RUT:}\hspace{2.8cm}\textbf{Curso:}\hspace{1.5cm}\textbf{Fecha:}\hspace{1.9cm}}}\par\vspace{8pt}}}
 % \oa{número}{texto oficial del OA}{nivel}
 \newcommand{\oa}[3]{%
   \begin{center}\fcolorbox{mpazul}{mpazul!5}{\begin{minipage}{0.95\linewidth}

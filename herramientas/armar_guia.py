@@ -315,7 +315,7 @@ def tex_receta(r, docente):
         sub = f"{{\\small {L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']} \\textbullet\\ {partes}}}"
         if cab["subtitulo"]:
             sub = f"{{\\large {cab['subtitulo']}}}\\\\[2pt]" + sub
-        tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub)
+        tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub, hoja=r.get("hoja"))
         if sel["ej"]:  # prueba con preguntas de desarrollo: se agregan como parte final
             tex = _agregar_desarrollo(tex, sel, nom, docente, len(lista) > 0)
         return tex
@@ -330,9 +330,9 @@ def tex_receta(r, docente):
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
     if tipo == "taller":
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else "") + dur,
-                      titulo_libre=True)
+                      titulo_libre=True, hoja=r.get("hoja"))
     else:
-        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur)
+        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur, r.get("hoja"))
     if not docente:
         tex = _sin_solucionario(tex)
     return tex
@@ -343,25 +343,26 @@ def _sin_solucionario(tex):
     return tex if i < 0 else tex[:i] + "\\end{document}"
 
 
-def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur=""):
-    """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
+def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=None):
+    """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco.
+    hoja: papel y datos del establecimiento (guías de la plataforma; ver latex.clase)."""
     previo, desde = None, 1
     for s in secs:
         s["_previo"], s["_desde"] = previo, (desde if previo == s["subtema"] else 1)
         desde = s["_desde"] + len(s["ejercicios"])
         previo = s["subtema"]
-    t = [L.PREAMBULO_BANCO, f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
+    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}",
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
         if b["subtema"] != s.get("_previo"):
             t += L.bloque_ficha(b, con_ejercicios=False)
-            t.append(r"\textbf{Ejercicios:}")
+            t.append(r"\needspace{6\baselineskip}\textbf{Ejercicios:}")
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
         t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
-        t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
+        t += [f"  \\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])}}}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
         ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
         if con_ficha and ult and b["ejercicios"]["lista"]:  # ejercicios de la ficha del mismo subtema
@@ -403,7 +404,7 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
         if instr:
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
-        parte += [f"\\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}\\par\\vspace{{2.5cm}}"
+        parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}\\par\\vspace{{2.5cm}}"
                   for e in grupo]
         parte.append(r"\end{enumerate}")
         n += len(grupo)

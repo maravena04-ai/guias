@@ -34,11 +34,27 @@ def tx(s):
 
 
 # =============================================================================== banco de ejercicios (doc.py)
-PREAMBULO_BANCO = r"""\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=2cm]{geometry}
-\usepackage{modopaes}
-\setlist[enumerate]{label=\textbf{\arabic*.},itemsep=6pt}
-"""
+PAPEL = {"carta": "letterpaper", "oficio": "paperwidth=21.6cm,paperheight=33cm"}  # oficio chileno: 21,6 x 33 cm
+
+
+def _esc(t):
+    return "".join("\\" + c if c in "&%#_$" else c for c in t)
+
+
+def clase(hoja=None, pt=11):
+    """\\documentclass, márgenes y modopaes. Sin hoja: carta con margen de 2 cm (documentos del repositorio).
+    hoja (guía de la plataforma): {papel: carta|oficio, establecimiento, docente, logo (ruta)}; agrega \\datoshoja,
+    que pone el logo y los datos del establecimiento en el encabezado."""
+    if hoja is None:
+        return f"\\documentclass[{pt}pt,letterpaper]{{article}}\n\\usepackage[margin=2cm]{{geometry}}\n\\usepackage{{modopaes}}\n"
+    return (f"\\documentclass[{pt}pt]{{article}}\n"
+            f"\\usepackage[{PAPEL[hoja.get('papel', 'carta')]},left=1.8cm,right=1.8cm,top=3cm,bottom=1.8cm,"
+            "headheight=1.7cm,headsep=0.4cm]{geometry}\n\\usepackage{modopaes}\n"
+            f"\\datoshoja{{{_esc(hoja.get('establecimiento', ''))}}}{{{_esc(hoja.get('docente', ''))}}}{{{hoja.get('logo', '')}}}\n")
+
+
+def preambulo_banco(hoja=None):
+    return clase(hoja) + "\\setlist[enumerate]{label=\\textbf{\\arabic*.},itemsep=6pt}\n"
 
 
 ESPACIO_CM = {"linea": 0.8, "corto": 2, "medio": 3.8, "largo": 8}
@@ -63,7 +79,7 @@ def _lista(items, start, cols, sol=False):
     opt = f"start={start}" + (",itemsep=1pt" if sol else "")
     out.append(f"\\begin{{enumerate}}[{opt}]")
     for e in items:
-        out.append("\\item " + (tx(e["solucion"]) if sol else f"\\dif{{{e['dificultad']}}} " + tx(e["enunciado"])
+        out.append("\\item " + (tx(e["solucion"]) if sol else f"\\dif{{{e['dificultad']}}} \\bloque{{{tx(e['enunciado'])}}}"
                                  + e.get("_espacio_tex", "")))
     out.append("\\end{enumerate}")
     if cols > 1:
@@ -71,10 +87,11 @@ def _lista(items, start, cols, sol=False):
     return "\n".join(out)
 
 
-def banco(nivel, cab, secciones, linea_extra=None, titulo_libre=False):
-    """cab: titulo, tema_corto, subtitulo, oa. secciones: [{titulo, instruccion, columnas, columnas_solucion, nota, ejercicios}]."""
+def banco(nivel, cab, secciones, linea_extra=None, titulo_libre=False, hoja=None):
+    """cab: titulo, tema_corto, subtitulo, oa. secciones: [{titulo, instruccion, columnas, columnas_solucion, nota, ejercicios}].
+    hoja: papel y datos del establecimiento (guías de la plataforma; ver clase)."""
     total = sum(len(s["ejercicios"]) for s in secciones)
-    t = [PREAMBULO_BANCO,
+    t = [preambulo_banco(hoja),
          f"\\estilobanco{{{NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}",
          "\\begin{document}",
          f"\\{'tituloguia' if titulo_libre else 'titulobanco'}{{{cab['titulo']}}}{{{cab['subtitulo']}}}"
@@ -204,10 +221,7 @@ def ficha(teo, docente="Marcelo Aravena Sagardía", ciudad="Temuco", bloques=Non
 
 
 # =============================================================================== banco de ítems (items.py)
-PREAMBULO_ITEMS = r"""\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=2cm]{geometry}
-\usepackage{modopaes}
-\usepackage{longtable}
+ITEMS_EXTRA = r"""\usepackage{longtable}
 \newif\ifdocente
 \docente%s
 %% Etiqueta de contenido y dificultad: visible solo en la versión docente.
@@ -223,8 +237,9 @@ def _alternativas(alts):
             + "\n".join(f"\\item {tx(a)}" for a in alts) + "\n\\end{enumerate}")
 
 
-def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None, partes=("SM", "VF", "TP")):
-    """lista: registros de items.json. nombres: código de subtema -> nombre (para la etiqueta docente)."""
+def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None, partes=("SM", "VF", "TP"), hoja=None):
+    """lista: registros de items.json. nombres: código de subtema -> nombre (para la etiqueta docente).
+    hoja: papel y datos del establecimiento (guías de la plataforma; ver clase)."""
     sm = [i for i in lista if i["tipo"] == "seleccion_multiple"]
     vf = [i for i in lista if i["tipo"] == "verdadero_falso"]
     tp = [i for i in lista if i["tipo"] == "terminos_pareados"]
@@ -235,11 +250,11 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         subtitulo = (f"{{\\large Selección múltiple, verdadero o falso y términos pareados}}\\\\[2pt]"
                      f"{{\\small {niv} \\textbullet\\ {cab['oa']} \\textbullet\\ {len(sm)} de selección múltiple, "
                      f"{len(vf)} de verdadero o falso y {len(tp)} de términos pareados ({n_tp} pares)}}")
-    t = [PREAMBULO_ITEMS % ("true" if docente else "false"),
+    t = [clase(hoja) + ITEMS_EXTRA % ("true" if docente else "false"),
          f"\\estilobanco{{{niv}}}{{{cab['tema_corto']}}}",
          "\\begin{document}",
          f"\\begin{{center}}{{\\LARGE\\bfseries {titulo}}}\\\\[4pt]{subtitulo}\\end{{center}}",
-         r"\vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}"]
+         r"\lineaestudiante"]
     rom = iter(["I", "II", "III"])
     if "SM" in partes and sm:
         t.append(f"\\parte{{{next(rom)}. Selección múltiple}}{{Marca la alternativa correcta. Solo una es correcta.}}")
@@ -247,9 +262,9 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         for it in sm:
             c, d = nombres[it["subtema"]], it["dificultad"]
             comp = it.get("complemento")
-            t.append(f"\\needspace{{{12 if comp else 9}\\baselineskip}}\\item \\dif{{{d}}} \\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
+            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
                      + (f"\\par\\smallskip{{\\centering {tx(comp)}\\par}}" if comp else "")
-                     + _alternativas(it["alternativas"]))
+                     + _alternativas(it["alternativas"]) + "}")
         t.append(r"\end{enumerate}")
     if "VF" in partes and vf:
         t.append(f"\\parte{{{next(rom)}. Verdadero o falso}}{{Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.}}")
