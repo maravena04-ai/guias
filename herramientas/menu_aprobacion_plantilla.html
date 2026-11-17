@@ -118,6 +118,7 @@ button:disabled { opacity: .45; cursor: not-allowed }
 <main class="wrap" id="lista"></main>
 
 <script type="application/json" id="datos">__DATOS__</script>
+<script type="application/json" id="figuras">__FIGURAS__</script>
 <script>
 window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros: { ro: ["{\\color[RGB]{194,65,12}{#1}}", 1] } },
                    svg: { fontCache: "global" }, startup: { typeset: false } };
@@ -136,8 +137,27 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
   const estadoDe = id => (dec[id] && dec[id].estado) || "pendiente";
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
+  // Figuras empaquetadas (gzip en base64, ver EMPAQUE en menu_aprobacion_algebra.py): se descomprimen al mostrarse.
+  let FIGS = {};
+  try { FIGS = JSON.parse(document.getElementById("figuras").textContent); } catch (e) { FIGS = {}; }
+  const urlFig = {};
+  function figura(cod) {
+    if (!urlFig[cod]) {
+      const bin = Uint8Array.from(atob(FIGS[cod]), c => c.charCodeAt(0));
+      urlFig[cod] = new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).blob()
+        .then(b => URL.createObjectURL(new Blob([b], { type: "image/svg+xml" })));
+    }
+    return urlFig[cod];
+  }
+  function figuras(el) {
+    el.querySelectorAll("img[data-fig]:not([src])").forEach(img => {
+      if (FIGS[img.dataset.fig]) figura(img.dataset.fig).then(u => { img.src = u; });
+    });
+  }
+
   const cola = new Set(); let tmr = null;
   function typeset(el) {
+    figuras(el);
     cola.add(el); clearTimeout(tmr);
     tmr = setTimeout(() => {
       if (!(window.MathJax && MathJax.typesetPromise)) { tmr = null; setTimeout(() => cola.forEach(typeset), 400); return; }

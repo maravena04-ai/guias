@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (1.3,0);
+  \coordinate (B) at (0,3.4);
+  \draw (-0.6,0) -- (2.2,0); \draw[line width=1.2pt] (0,-0.1) -- (0,3.8); \draw[line width=1.4pt, naranjo] (C) -- (B);
+  \med{B}{C}{$\ell$} \path (A) -- node[left, font=\small] {$x$} (B);
+  \pic[angx=7mm, "$\alpha$"] {angle=B--C--A};
+\end{tikzpicture}\end{center}

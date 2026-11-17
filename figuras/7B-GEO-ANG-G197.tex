@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (R0) at (2.125,-0.569);
+  \coordinate (R1) at (-1.198,1.845);
+  \coordinate (R2) at (-2.125,0.569);
+  \coordinate (R3) at (1.198,-1.845);
+  \draw (O) -- (R0);
+  \draw (O) -- (R1);
+  \draw (O) -- (R2);
+  \draw (O) -- (R3);
+  \fill (O) circle (1.3pt); \node[below, inner sep=3pt] at (O) {$O$};
+  \pic[angx=6mm, "$\alpha$"] {angle=R0--O--R1};
+  \pic[angx=7.5mm, "$\beta$"] {angle=R1--O--R2};
+  \pic[angx=6mm, "$\gamma$"] {angle=R2--O--R3};
+  \pic[angx=7.5mm, "$\delta$"] {angle=R3--O--R0};
+\end{tikzpicture}\end{center}

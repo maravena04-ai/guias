@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.55]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (1.2,2.4);
+  \coordinate (D) at (5.8,0);
+  \coordinate (E) at (10.66,0);
+  \coordinate (F) at (7.42,3.24);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[fig] (D) -- (E) -- (F) -- cycle;
+  \pic[angx=4.5mm, "$\alpha$"] {angle=B--A--C};
+  \pic[angx=4.5mm, "$\beta$"] {angle=C--B--A};
+  \pic[angx=4.5mm, "$\alpha$"] {angle=E--D--F};
+  \pic[angx=4.5mm, "$\beta$"] {angle=F--E--D};
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \node[below left, inner sep=2pt] at (D) {$D$};
+  \node[below right, inner sep=2pt] at (E) {$E$};
+  \node[above, inner sep=2pt] at (F) {$F$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.65]
+  \coordinate (A) at (0,0);
+  \node[left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (2.061,2.467);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \coordinate (H) at (2.061,0);
+  \draw[thin] (C) -- (H) node[midway, right, font=\small] {$h$};
+  \recto{C}{H}{A}
+\end{tikzpicture}\end{center}

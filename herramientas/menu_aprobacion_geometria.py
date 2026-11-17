@@ -5,7 +5,8 @@ Una sola página por contenido migrado de curriculo/geometria.json, con cuatro t
   - teoría: una tarjeta por subtema, con la explicación, la figura, el recuadro y los ejemplos;
   - banco: una tarjeta por sección, con la instrucción editable y los ejercicios con su figura y su solución;
   - ítems: una tarjeta por subtema.
-Las figuras se muestran desde figuras/<código>.svg. Las decisiones quedan en la colección "decisiones" del artifact.
+Las figuras se muestran desde figuras/<código>.svg (comprimidas dentro de la página). Las secciones de la
+ampliación salen como «Nuevas». Las decisiones quedan en la colección "decisiones" del artifact.
 
 Uso (desde la raíz):  python3 herramientas/menu_aprobacion_geometria.py [7B-GEO-ANG ...]  -> salida/menu_aprobacion_geometria.html"""
 import collections
@@ -14,6 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import menu_aprobacion_algebra  # noqa: E402
 from menu_aprobacion_algebra import web, ACT  # noqa: E402
 from menu_items_algebra import item_html  # noqa: E402
 from menu_teoria_algebra import lineas  # noqa: E402
@@ -21,12 +23,14 @@ from menu_teoria_algebra import lineas  # noqa: E402
 LEAD = ("Geometría pasada al mismo modelo de Números y Álgebra. Para cada contenido hay una tarjeta del OA, una por "
         "cada bloque de teoría, una por cada sección del banco de ejercicios y una por cada grupo de ítems. Las medidas "
         "van en el enunciado y la figura lleva solo nombres, marcas y la incógnita $x$. Marca solo lo que quieres cambiar, "
-        "con un comentario, y aprueba el resto con el botón «Aprobar las pendientes que se ven».")
+        "con un comentario, y aprueba el resto con el botón «Aprobar las pendientes que se ven». Las secciones «Nuevas» son las de la "
+        "ampliación: el filtro de arriba las separa.")
 
 
 def main():
     cat = json.load(open("curriculo/geometria.json", encoding="utf-8"))
     pedir = set(sys.argv[1:])
+    menu_aprobacion_algebra.EMPAQUE = {}  # miles de figuras: van comprimidas y se citan con data-fig
     G = []
     for c in cat["contenidos"]:
         if c.get("estado") != "migrado" or (pedir and c["id"] not in pedir):
@@ -61,7 +65,7 @@ def main():
             if not es:
                 continue
             G.append(dict(base, id=f"{c['id']}-S{s['n']:02d}", tipo="seccion", seccion=s["n"], titulo=web(s["titulo"]),
-                          origen="ficha", actividad=ACT[s["actividad"]], subtemas=sorted({nom[e["subtema"]] for e in es}),
+                          origen="nueva" if s.get("origen") == "ampliacion" else "ficha", actividad=ACT[s["actividad"]], subtemas=sorted({nom[e["subtema"]] for e in es}),
                           borrador=s["instruccion"], dif={k: sum(e["dificultad"] == k for e in es) for k in "BMA"},
                           ejercicios=[[e["dificultad"], web(e["enunciado"]), web(e["solucion"])] for e in es],
                           ids=[e["id"] for e in es]))
@@ -78,7 +82,7 @@ def main():
     datos = json.dumps(G, ensure_ascii=False).replace("</", "<\\/")
     pagina = (plantilla.replace("__NOMBRE__", "Aprobación de Geometría").replace("__TITULO__", "Aprobación de Geometría")
               .replace("__LEAD__", LEAD).replace("__DATOS__", datos)
-              .replace('<div class="chips" id="fOrigen"', '<div class="chips" id="fOrigen" hidden'))
+              .replace("__FIGURAS__", json.dumps(menu_aprobacion_algebra.EMPAQUE)))
     os.makedirs("salida", exist_ok=True)
     ruta = "salida/menu_aprobacion_geometria.html"
     open(ruta, "w", encoding="utf-8").write(pagina)

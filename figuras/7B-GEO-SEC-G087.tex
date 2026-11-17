@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.65]
+  \coordinate (A) at (0,0);
+  \node[left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (4.453,2.571);
+  \node[above right, inner sep=2pt] at (C) {$C$};
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \coordinate (I) at (3.266,0.875);
+  \node[above, inner sep=2pt] at (I) {$I$};
+  \draw[thin] (A) -- (I) -- (B); \fill (I) circle (1.2pt);
+  \pic[angx=6mm] {angle=B--A--I};
+  \pic[angx=6mm] {angle=I--A--C};
+  \pic[angx=5mm] {angle=I--B--A};
+  \pic[angx=5mm] {angle=C--B--I};
+\end{tikzpicture}\end{center}

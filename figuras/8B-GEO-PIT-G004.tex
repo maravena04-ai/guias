@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (3.8,2.2);
+  \coordinate (D) at (1.2,2.2);
+  \coordinate (H) at (1.2,0);
+  \draw[fig] (A) -- (B) -- (C) -- (D) -- cycle; \draw[aux] (D) -- (H) node[midway, right] {$h$};
+  \med{A}{B}{$a$} \med{C}{D}{$c$} \med{D}{A}{$l$}
+  \recto{B}{H}{D}
+\end{tikzpicture}\end{center}

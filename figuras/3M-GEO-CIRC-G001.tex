@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[below left, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (P) at (3.6,0);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \fill (P) circle (1.1pt);
+  \coordinate (T) at (0.711,1.433);
+  \node[font=\small] at (0.844,1.702) {$T_1$};
+  \fill (T) circle (1.1pt);
+  \coordinate (U) at (0.711,-1.433);
+  \node[font=\small] at (0.844,-1.702) {$T_2$};
+  \fill (U) circle (1.1pt);
+  \draw[] (P) -- (T);
+  \draw[] (P) -- (U);
+  \draw[] (T) -- (O) -- (U);
+  \recto{O}{T}{P}
+  \recto{P}{U}{O}
+\end{tikzpicture}\end{center}

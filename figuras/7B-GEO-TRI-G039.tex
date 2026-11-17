@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.7]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (3.325,2.078);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \pic[angx=9mm, "$\alpha$"] {angle=B--A--C};
+  \pic[angx=6mm, "$\beta$"] {angle=C--B--A};
+  \pic[angx=6mm, "$x$"] {angle=A--C--B};
+\end{tikzpicture}\end{center}

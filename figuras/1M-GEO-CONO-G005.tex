@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.55]
+  \fill[azul!12] (-1,0) -- (-1,1.8) arc (180:360:1 and 0.35) -- (1,0) arc (0:-180:1 and 0.35) -- cycle;
+\filldraw[fill=azul!5] (0,1.8) ellipse (1 and 0.35);
+\draw (-1,0) -- (-1,1.8) (1,0) -- (1,1.8);
+\draw (-1,0) arc (180:360:1 and 0.35); \draw[oculta] (1,0) arc (0:180:1 and 0.35);
+\fill (0,1.8) circle (1.1pt);
+\draw[thin] (0,1.8) -- node[above, font=\small, inner sep=1.5pt] {$r$} (1,1.8);
+\node[font=\small, right] at (1,0.9) {$h_1$};
+  \fill[azul!12] (-1,1.8) -- (0,3.2) -- (1,1.8) arc (0:-180:1 and 0.35) -- cycle;
+\draw (-1,1.8) -- (0,3.2) -- (1,1.8);
+\draw (-1,1.8) arc (180:360:1 and 0.35); \draw[oculta] (1,1.8) arc (0:180:1 and 0.35);
+\fill (0,1.8) circle (1.1pt);
+\draw[aux] (0,1.8) -- node[left, font=\small] {$h_2$} (0,3.2);
+\draw[thin] (0.18,1.8) -- (0.18,1.98) -- (0,1.98);
+\end{tikzpicture}\end{center}

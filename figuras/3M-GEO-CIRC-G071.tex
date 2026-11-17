@@ -1,0 +1,18 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \fill (O) circle (1.3pt); \node[above right=1pt, inner sep=1.5pt, font=\small] at (O) {$O$};
+  \coordinate (A) at (0.848,-1.357);
+  \node[font=\small] at (1.007,-1.611) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.576,0.278);
+  \node[font=\small] at (1.871,0.33) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (P) at (-1.367,0.831);
+  \node[font=\small] at (-1.624,0.986) {$P$};
+  \fill (P) circle (1.1pt);
+  \draw[] (A) -- (P) -- (B);
+  \draw[] (A) -- (O) -- (B);
+  \pic[angx=5mm, "$\alpha$"] {angle=A--O--B};
+  \pic[angx=6mm, "$\beta$"] {angle=A--P--B};
+\end{tikzpicture}\end{center}

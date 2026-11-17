@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (C) at (3.6,0);
+  \node[below right, inner sep=2pt] at (C) {$C$};
+  \coordinate (B) at (3.6,2.4);
+  \node[above right, inner sep=2pt] at (B) {$B$};
+  \draw[fig] (A) -- (C) -- (B) -- cycle;
+  \med{A}{C}{$b$}
+  \med{C}{B}{$a$}
+  \med{B}{A}{$c$}
+  \recto{B}{C}{A}
+  \pic[angx=8mm, "$\alpha$"] {angle=C--A--B};
+\end{tikzpicture}\end{center}

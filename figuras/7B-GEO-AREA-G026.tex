@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (V0) at (0.8,-1.386);
+  \coordinate (V1) at (1.6,0);
+  \coordinate (V2) at (0.8,1.386);
+  \coordinate (V3) at (-0.8,1.386);
+  \coordinate (V4) at (-1.6,0);
+  \coordinate (V5) at (-0.8,-1.386);
+  \draw[fig] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+  \med{V0}{V1}{$a$}
+  \fill (0,0) circle (1.2pt); \draw[aux] (0,0) -- (0,-1.386) node[midway, right] {$ap$};
+\end{tikzpicture}\end{center}

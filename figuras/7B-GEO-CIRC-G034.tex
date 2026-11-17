@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\draw[thin] (0,0) circle (1.6);
+\coordinate (O) at (0,0); \coordinate (A) at (22.5:1.6); \coordinate (B) at (157.5:1.6);
+\filldraw[fig] (O) -- (A) arc (22.5:157.5:1.6) -- cycle; \fill (O) circle (1.3pt);
+\pic[angx=5mm, "$\alpha$"] {angle=A--O--B};
+\path (O) -- node[midway, auto=right, font=\small] {$r$} (A);
+\end{tikzpicture}\end{center}

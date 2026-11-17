@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (V0) at (0,0);
+  \node[below left, inner sep=2pt] at (V0) {$E$};
+  \coordinate (V1) at (2.158,3.2);
+  \node[above, inner sep=2pt] at (V1) {$P$};
+  \coordinate (V2) at (2.158,0);
+  \node[below right, inner sep=2pt] at (V2) {$B$};
+  \draw[fig] (V0) -- (V1) -- (V2) -- cycle;
+  \recto{V0}{V2}{V1}
+  \pic[angx=6mm, "$\alpha$"] {angle=V2--V0--V1};
+  \pic[angx=9mm, "$\beta$"] {angle=V0--V1--V2};
+\end{tikzpicture}\end{center}

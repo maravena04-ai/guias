@@ -1,0 +1,22 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \coordinate (P) at (3.8,0);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \fill (P) circle (1.1pt);
+  \coordinate (A) at (1.45,0.676);
+  \node[font=\small] at (1.722,0.803) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (-1.226,1.028);
+  \node[font=\small] at (-1.455,1.221) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (C) at (1.504,-0.547);
+  \node[font=\small] at (1.785,-0.65) {$C$};
+  \fill (C) circle (1.1pt);
+  \coordinate (D) at (-1.386,-0.8);
+  \node[font=\small] at (-1.645,-0.95) {$D$};
+  \fill (D) circle (1.1pt);
+  \draw[] (P) -- (B);
+  \draw[] (P) -- (D);
+  \path (P) -- node[above, font=\small] {$a$} (A); \path (A) -- node[above, font=\small] {$b$} (B); \path (P) -- node[below, font=\small] {$c$} (C); \path (C) -- node[below, font=\small] {$d$} (D);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.55]
+  \coordinate (V0) at (0,0);
+  \coordinate (V1) at (4,0);
+  \coordinate (V2) at (3.444,3.151);
+  \coordinate (V3) at (0.574,2.951);
+  \draw (V0) -- (V1) -- (V2) -- (V3) -- cycle;
+  \pic[angx=6mm, "$\alpha$"] {angle=V1--V0--V3};
+  \pic[angx=6mm, "$\beta$"] {angle=V2--V1--V0};
+  \pic[angx=6mm, "$\gamma$"] {angle=V3--V2--V1};
+  \pic[angx=6mm, "$x$"] {angle=V0--V3--V2};
+\end{tikzpicture}\end{center}

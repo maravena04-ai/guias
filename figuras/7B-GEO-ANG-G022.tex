@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \draw[paralela=0.93] (-0.3,2) -- (5.5,2) node[right] {$L_1$};
+  \draw[paralela=0.93] (-0.3,0) -- (5.5,0) node[right] {$L_2$};
+  \coordinate (Q) at (4.035,2);
+  \coordinate (P) at (1.165,0);
+  \coordinate (T1) at (5.255,2.85);
+  \coordinate (T0) at (-0.055,-0.85);
+  \draw (T0) -- (T1) node[above] {$T$};
+  \coordinate (Qr) at (5.035,2);
+  \coordinate (Ql) at (3.035,2);
+  \coordinate (Qu) at (4.856,2.572);
+  \coordinate (Qd) at (3.215,1.428);
+  \pic[angx=9mm, "$\alpha$"] {angle=Qr--Q--Qu};
+  \coordinate (Pr) at (2.165,0);
+  \coordinate (Pl) at (0.165,0);
+  \coordinate (Pu) at (1.985,0.572);
+  \coordinate (Pd) at (0.344,-0.572);
+  \pic[angx=9mm, "$x$"] {angle=Pl--P--Pd};
+\end{tikzpicture}\end{center}

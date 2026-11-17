@@ -1,0 +1,21 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \coordinate (A) at (-0.94,-1.294);
+  \node[font=\small] at (-1.117,-1.537) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (1.504,0.547);
+  \node[font=\small] at (1.785,0.65) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (C) at (-0.333,1.565);
+  \node[font=\small] at (-0.395,1.858) {$C$};
+  \fill (C) circle (1.1pt);
+  \coordinate (D) at (-1.226,1.028);
+  \node[font=\small] at (-1.455,1.221) {$D$};
+  \fill (D) circle (1.1pt);
+  \draw[fig, fill opacity=0.6] (A) -- (B) -- (C) -- (D) -- cycle;
+  \pic[angx=6mm, "$\alpha$"] {angle=B--A--D};
+  \pic[angx=6mm, "$\beta$"] {angle=C--B--A};
+  \pic[angx=5mm, "$\gamma$"] {angle=D--C--B};
+  \pic[angx=5mm, "$\delta$"] {angle=A--D--C};
+\end{tikzpicture}\end{center}

@@ -6,6 +6,7 @@ Las decisiones quedan en la base de datos del artifact (colección "decisiones")
 
 Uso (desde la raíz):  python3 herramientas/menu_aprobacion_algebra.py  -> salida/menu_aprobacion_algebra.html"""
 import base64
+import gzip
 import html
 import json
 import os
@@ -20,11 +21,20 @@ TEXTO = {"\\ro": ('<span class="r">', "</span>"), "\\textbf": ("<b>", "</b>"), "
          "\\emph": ("<i>", "</i>"), "\\underline": ("<u>", "</u>")}
 
 
+# Si es un dict, figura_img guarda ahí cada SVG comprimido con gzip (en base64) y la imagen solo lo cita con data-fig:
+# la página lo descomprime al mostrar la tarjeta. Sirve cuando hay miles de figuras (Geometría) y la página no cabe.
+EMPAQUE = None
+
+
 def figura_img(cod):
     """Figura del repositorio (figuras/<código>.svg) como imagen incrustada; si falta el SVG, se nombra."""
     ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figuras", cod + ".svg")
     if not os.path.exists(ruta):
         return f"<em>(figura {html.escape(cod)})</em>"
+    if EMPAQUE is not None:
+        if cod not in EMPAQUE:
+            EMPAQUE[cod] = base64.b64encode(gzip.compress(open(ruta, "rb").read(), 9, mtime=0)).decode()
+        return f'<img class="fig" alt="Figura {html.escape(cod)}" data-fig="{html.escape(cod)}">'
     datos = base64.b64encode(open(ruta, "rb").read()).decode()
     return f'<img class="fig" alt="Figura {html.escape(cod)}" src="data:image/svg+xml;base64,{datos}">'
 
@@ -48,6 +58,10 @@ def web(t):
             j = t.index("]]", i)
             out.append(figura_img(t[i + 6:j]))
             i = j + 2
+            continue
+        if not mat and t.startswith("\\\\", i):  # salto de línea de LaTeX
+            out.append("<br>")
+            i += 2
             continue
         if not mat and t.startswith("\\checkmark", i):
             out.append("✓")

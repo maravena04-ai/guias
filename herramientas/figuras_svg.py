@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = r"""\documentclass[varwidth=15cm,border=3pt]{standalone}
@@ -42,10 +43,11 @@ def main():
     todas = "--todas" in sys.argv
     pend = [t for t in sorted(glob.glob(os.path.join(RAIZ, "figuras", "*.tex")))
             if todas or not os.path.exists(t[:-4] + ".svg") or os.path.getmtime(t[:-4] + ".svg") < os.path.getmtime(t)]
-    ok = 0
-    with tempfile.TemporaryDirectory() as tmp:
-        for t in pend:
-            ok += convertir(t, tmp)
+    def una(t):
+        with tempfile.TemporaryDirectory() as tmp:
+            return convertir(t, tmp)
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+        ok = sum(ex.map(una, pend))
     print(f"{ok} de {len(pend)} figuras convertidas a SVG")
 
 

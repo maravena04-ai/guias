@@ -1,0 +1,21 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (O) at (0,0);
+  \draw[line width=0.8pt] (O) circle (1.6);
+  \coordinate (A) at (-0.387,1.552);
+  \node[font=\small] at (-0.46,1.844) {$A$};
+  \fill (A) circle (1.1pt);
+  \coordinate (B) at (-1.504,-0.547);
+  \node[font=\small] at (-1.785,-0.65) {$B$};
+  \fill (B) circle (1.1pt);
+  \coordinate (C) at (0.824,-1.371);
+  \node[font=\small] at (0.979,-1.629) {$C$};
+  \fill (C) circle (1.1pt);
+  \coordinate (D) at (1.559,-0.36);
+  \node[font=\small] at (1.851,-0.427) {$D$};
+  \fill (D) circle (1.1pt);
+  \draw[] (A) -- (C);
+  \draw[] (B) -- (D);
+  \coordinate (P) at (0.434,-0.429);
+  \fill (P) circle (1.1pt);
+  \pic[angx=5mm, "$x$"] {angle=A--P--B};
+\end{tikzpicture}\end{center}

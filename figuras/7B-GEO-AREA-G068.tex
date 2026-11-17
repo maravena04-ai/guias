@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (V0) at (0,0);
+  \node[left, inner sep=2pt] at (V0) {$A$};
+  \coordinate (V1) at (4,0);
+  \node[below right, inner sep=2pt] at (V1) {$B$};
+  \coordinate (V2) at (5.583,1.528);
+  \node[right, inner sep=2pt] at (V2) {$C$};
+  \coordinate (V3) at (1.583,1.528);
+  \node[above left, inner sep=2pt] at (V3) {$D$};
+  \draw[fig] (V0) -- (V1) -- (V2) -- (V3) -- cycle;
+  \pic[angx=7.5mm, "$\alpha$"] {angle=V1--V0--V3};
+  \pic[angx=6mm, "$\beta$"] {angle=V2--V1--V0};
+  \pic[angx=7.5mm, "$\gamma$"] {angle=V3--V2--V1};
+  \pic[angx=6mm, "$\delta$"] {angle=V0--V3--V2};
+\end{tikzpicture}\end{center}
