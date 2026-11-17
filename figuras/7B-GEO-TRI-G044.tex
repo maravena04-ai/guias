@@ -1,4 +1,4 @@
-\begin{center}\begin{tikzpicture}[geo, scale=0.7]
+\begin{center}\begin{tikzpicture}[geo, scale=0.878]
   \coordinate (A) at (0,0);
   \node[below left, inner sep=2pt] at (A) {$A$};
   \coordinate (B) at (4,0);
@@ -6,7 +6,7 @@
   \coordinate (C) at (2.305,1.278);
   \node[above, inner sep=2pt] at (C) {$C$};
   \draw (A) -- (B) -- (C) -- cycle;
-  \pic[angx=9mm, "$\alpha$"] {angle=B--A--C};
-  \pic[angx=7.5mm, "$\beta$"] {angle=C--B--A};
-  \pic[angx=6mm, "$x$"] {angle=A--C--B};
+  \pic[angx=9.0mm, angle eccentricity=1.60, "$\alpha$"] {angle=B--A--C};
+  \pic[angx=7.5mm, angle eccentricity=1.60, "$\beta$"] {angle=C--B--A};
+  \pic[angx=4.2mm, angle eccentricity=1.60, "$x$"] {angle=A--C--B};
 \end{tikzpicture}\end{center}

@@ -6,8 +6,8 @@
   \coordinate (C) at (1.767,1.238);
   \node[above left, inner sep=2pt] at (C) {$C$};
   \draw (A) -- (B) -- (C) -- cycle;
-  \pic[angx=7.5mm, "$\alpha$"] {angle=B--A--C};
-  \pic[angx=9mm, "$\beta$"] {angle=C--B--A};
+  \pic[angx=6.5mm, angle eccentricity=1.60, "$\alpha$"] {angle=B--A--C};
+  \pic[angx=7.8mm, angle eccentricity=1.60, "$\beta$"] {angle=C--B--A};
   \coordinate (D) at (2.75,1.926);
   \draw (C) -- (D);
   \pic[angx=6mm, "$x$"] {angle=B--C--D};

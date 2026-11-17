@@ -3,7 +3,7 @@
   \draw[fill=azul!12] (5,0) rectangle (6,3.6);
   \coordinate (O) at (0,0); \coordinate (T) at (5,3.6); \coordinate (Bs) at (5,0);
   \draw[thin] (O) -- (T);
-  \pic[angx=10mm, "$\alpha$"] {angle=Bs--O--T};
+  \pic[angx=10.0mm, angle eccentricity=1.84, "$\alpha$"] {angle=Bs--O--T};
   \fill (O) circle (1.6pt) node[below] {$P$};
   \path (O) -- node[below, font=\small] {$d$} (Bs);
   \node[right, font=\small] at (6,1.8) {$x$};

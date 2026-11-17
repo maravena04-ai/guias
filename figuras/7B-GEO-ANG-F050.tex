@@ -11,7 +11,7 @@
   \node[left, inner sep=2pt] at (E) {$E$};
   \coordinate (X) at (5.3,0);
   \draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle; \draw (B) -- (X);
-  \pic[angx=6mm, "$i$"] {angle=C--B--A};
+  \pic[angx=6.0mm, angle eccentricity=2.27, "$i$"] {angle=C--B--A};
   \pic[angx=6mm, "$e$"] {angle=X--B--C};
 \end{tikzpicture}\qquad
 \begin{tikzpicture}[geo, scale=0.8]
