@@ -31,9 +31,9 @@ def dz(v):
     return N(v, 4)
 
 
-CTX_B = [("un tirador acierta al blanco", "aciertos", "disparos"), ("un arquero ataja un penal", "atajadas", "penales"),
-         ("una semilla germina", "semillas que germinan", "semillas sembradas"), ("un artículo sale defectuoso", "artículos defectuosos", "artículos revisados"),
-         ("un cliente compra después de ver la publicidad", "clientes que compran", "clientes"), ("un estudiante responde bien al azar", "respuestas correctas", "preguntas")]
+CTX_B = [("un tirador acierte al blanco", "aciertos", "disparos"), ("un arquero ataje un penal", "atajadas", "penales"),
+         ("una semilla germine", "semillas que germinan", "semillas sembradas"), ("un artículo salga defectuoso", "artículos defectuosos", "artículos revisados"),
+         ("un cliente compre después de ver la publicidad", "clientes que compran", "clientes"), ("un estudiante responda bien al azar", "respuestas correctas", "preguntas")]
 PS = [Q(1, 2), Q(1, 4), Q(1, 5), Q(3, 10), Q(3, 5), Q(7, 10), Q(4, 5), Q(1, 10), Q(9, 10), Q(2, 5)]
 
 
@@ -105,7 +105,7 @@ def gens_bin(F):
             return f"Si $X\\sim B({n};\\,{N(p)})$, calcula $E(X)$.", f"$np={n}\\cdot{N(p)}={R(N(n * p))}$"
         if d == "M":
             return (f"Si $X\\sim B({n};\\,{N(p)})$, calcula la varianza y la desviación estándar.", f"$npq={R(N(n * p * (1 - p)))}$; $\\sigma\\approx{R(N(math.sqrt(n * p * (1 - p))))}$")
-        return (f"La probabilidad de que {ctx[0]} es ${N(p)}$. En ${n}$ {ctx[2]}, ¿cuántos {ctx[1]} se esperan? ¿Sería sorprendente obtener ${round(float(n * p + 3 * math.sqrt(n * p * (1 - p)))) + 1}$?",
+        return (f"La probabilidad de que {ctx[0]} es ${N(p)}$. En ${n}$ {ctx[2]}, ¿cuál es el número esperado de {ctx[1]}? ¿Sería sorprendente obtener ${round(float(n * p + 3 * math.sqrt(n * p * (1 - p)))) + 1}$?",
                 f"$E={N(n * p)}$, $\\sigma\\approx{N(math.sqrt(n * p * (1 - p)))}$: " + R("sí") + ", está a más de $3$ desviaciones de la media.")
 
     def grafico(d, r):

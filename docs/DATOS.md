@@ -37,7 +37,7 @@ Fuentes: las 16 fichas del docente (en `/mnt/project-files/datos_azar/fuentes/`)
 4. Ejes con rejilla gris, marcas «redondas» (1, 2, 5, 10…) y título en cada eje.
 
 ## Volumen
-Base: unas 90 preguntas por contenido. La ampliación (`datos_ampliacion.py`) las lleva a 3.408 ejercicios en total, y `datos_items.py` agrega 606 ítems de alternativas y verdadero o falso (824 ítems en total). Cinco contenidos quedan bajo el triple (8B-EST-COMB, 2M-EST-COMB, 2M-EST-VAD, 4M-EST-BIN, 4M-EST-NORM) porque las plantillas no dan más variantes sin repetir: se prefirió no meter clones.
+Base: unas 90 preguntas por contenido. La ampliación (`datos_ampliacion.py`, con las plantillas de cada fábrica y las de `est_extra.py`) lleva cada contenido al triple: 3.699 ejercicios en total. `datos_items.py` agrega 606 ítems de alternativas y verdadero o falso (824 ítems en total).
 
 ## Regenerar
 ```

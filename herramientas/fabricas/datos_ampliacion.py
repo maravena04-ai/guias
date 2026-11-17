@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from algebra_ampliacion import ORIGEN, ampliar  # noqa: E402
 from amp_geo_util import REGS, RAIZ, lim  # noqa: E402
+from est_extra import EXTRA  # noqa: E402
 
 FACTOR = 3
 TOPE = 10  # ejercicios por plantilla y dificultad
@@ -37,7 +38,7 @@ def main():
         carpeta = cat[cod]["carpeta"]
         doc = json.load(open(os.path.join(RAIZ, carpeta, "ejercicios.json"), encoding="utf-8"))
         base = sum(e.get("origen") != ORIGEN for e in doc["ejercicios"])
-        specs = todo[cod]()
+        specs = todo[cod]() + (EXTRA[cod]() if cod in EXTRA else [])
         for sp_ in specs:
             if not getattr(sp_.gen, "limitado", False):
                 sp_.gen = lim(sp_.gen, TOPE)
