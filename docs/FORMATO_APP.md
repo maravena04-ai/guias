@@ -6,7 +6,7 @@ nada de esto cambia los archivos de contenido.
 ## Cómo se genera
 
 ```
-python3 herramientas/web/exportar_app.py            # escribe salida/app/{algebra,numeros}.json, formulas.json, resumen.json
+python3 herramientas/web/exportar_app.py            # escribe salida/app/{algebra,numeros,geometria}.json, formulas.json, resumen.json
 node herramientas/web/revisar_katex.js salida/app/formulas.json <node_modules con katex>   # debe dar 0 errores
 ```
 
@@ -14,7 +14,7 @@ node herramientas/web/revisar_katex.js salida/app/formulas.json <node_modules co
 
 | Campo | Contenido |
 |---|---|
-| `instruccion`, `enunciado`, `solucion` | HTML; fórmulas entre `\( \)` y `\[ \]` para KaTeX, con las macros de `herramientas/web/macros_katex.json`. Un `$` en el texto es un peso. Las figuras van como `<figure data-fig="CÓDIGO">` (el SVG está en `figuras/CÓDIGO.svg`). |
+| `instruccion`, `enunciado`, `solucion` | HTML; fórmulas entre `\( \)` y `\[ \]` para KaTeX, con las macros de `herramientas/web/macros_katex.json`. Un `$` en el texto es un peso. Las figuras van como `<figure data-fig="CÓDIGO">` (el SVG está en `figuras/CÓDIGO.svg`; en la entrega, `app/figuras/CÓDIGO.svg`). En Geometría la figura muestra solo nombres (vértices, lados, ángulos); las medidas van en el enunciado, salvo en cuadrículas y en el plano cartesiano, donde la figura es el dato. |
 | `correccion` | `automatica` o `con_pauta`. |
 | `respuesta` | Solo si es automática: `partes` (una o más), `unidad` opcional y `forma_exigida` cuando el enunciado pide una forma (simplifica, amplifica, notación científica, forma binomial…): la app debe revisar la forma escrita y no solo el valor. |
 | `motivo_pauta` | Solo si es con pauta: por qué no se corrige sola. |

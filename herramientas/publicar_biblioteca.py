@@ -3,7 +3,7 @@
 vigente/
   algebra/, numeros/, geometria/<nivel>/  ficha, banco e ítems (docente y estudiante) de cada contenido
   guias_tp/                               guías TP (docente y estudiante)
-  app/                                    exportación para la aplicación (algebra.json, numeros.json, errores.json)
+  app/                                    exportación para la aplicación (algebra, numeros y geometria .json, errores.json, figuras/)
   latex/                                  fuentes .tex de fichas, bancos e ítems, con modopaes.sty
   ENTREGA.md                              qué hay, fecha y estado de aprobación
 y entregas/modopaesmate_entrega_<fecha>.zip con todo vigente/.
@@ -70,17 +70,21 @@ def main():
         shutil.copy2(f, os.path.join(tmp, "guias_tp"))
         n += 1
     os.makedirs(os.path.join(tmp, "app"), exist_ok=True)
-    for k in ("algebra.json", "numeros.json", "errores.json", "resumen.json"):
+    for k in ("algebra.json", "numeros.json", "geometria.json", "errores.json", "resumen.json"):
         f = os.path.join(SAL, "app", k)
         if os.path.exists(f):
             shutil.copy2(f, os.path.join(tmp, "app"))
     shutil.copy2(os.path.join(RAIZ, "docs", "FORMATO_APP.md"), os.path.join(tmp, "app"))
+    os.makedirs(os.path.join(tmp, "app", "figuras"), exist_ok=True)
+    for f in glob.glob(os.path.join(RAIZ, "figuras", "*.svg")):  # <figure data-fig="ID"> de la app -> app/figuras/ID.svg
+        shutil.copy2(f, os.path.join(tmp, "app", "figuras"))
     shutil.copy2(os.path.join(RAIZ, "plantillas", "modopaes.sty"), os.path.join(tmp, "latex"))
     md += ["## Carpetas", "",
            "- `algebra/<nivel>/`, `numeros/<nivel>/` y `geometria/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
            "claves) e `items_..._estudiante`.",
            "- `guias_tp/`: guías de trabajo práctico, versión docente y estudiante.",
-           "- `app/`: exportación para la página web, con su formato descrito en `app/FORMATO_APP.md`.",
+           "- `app/`: exportación para la página web, con su formato descrito en `app/FORMATO_APP.md`; las figuras de "
+           "`<figure data-fig=\"ID\">` están en `app/figuras/ID.svg`.",
            "- `latex/`: fuentes `.tex`; compilan con `pdflatex` junto a `modopaes.sty`.", ""]
     open(os.path.join(tmp, "ENTREGA.md"), "w", encoding="utf-8").write("\n".join(md))
     # publicar: vigente/ se reemplaza completa

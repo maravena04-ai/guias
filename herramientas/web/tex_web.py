@@ -85,7 +85,7 @@ def texto_web(t):
             out.append(f'<figure data-fig="{t[i + 6:j]}"></figure>')
             i = j + 2
         elif c == "\\":
-            m = re.match(r"\\\\(\[[^\]]*\])?|\\[a-zA-Z]+\*?|\\.", t[i:])
+            m = re.match(r"\\\\(\[(?!\[)[^\]]*\])?|\\[a-zA-Z]+\*?|\\.", t[i:])
             cmd = m.group(0)
             if cmd.startswith("\\\\"):
                 out.append("<br>")
