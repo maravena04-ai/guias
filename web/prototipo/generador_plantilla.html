@@ -1,0 +1,327 @@
+<title>Generador ModoPAESMate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: formulario por pasos a la izquierda, hoja en vivo y resultado a la derecha (columna fija en escritorio). */
+:root{
+  --bg:#F3F6FA; --panel:#FFFFFF; --ink:#16233A; --muted:#5B6B82; --line:#D8E1EC;
+  --azul:#1F5FA8; --azulC:#E3EDF9; --naranjo:#D35400; --naranjoC:#FDEEDC; --verde:#1E8449; --verdeC:#E2F4E8; --rojo:#B23A2B;
+  --papel:#FFFFFF; --sombra:0 1px 2px rgba(22,35,58,.06),0 6px 18px rgba(22,35,58,.06);
+  --f-tit:"Lexend",system-ui,sans-serif; --f-txt:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1724; --panel:#172234; --ink:#E6EDF7; --muted:#9AAAC0; --line:#2A3A52;
+  --azul:#6EA8F0; --azulC:#1C3352; --naranjo:#F0A060; --naranjoC:#3A2716; --verde:#5CC48A; --verdeC:#173325; --rojo:#F08A7C;
+  --papel:#F7F9FC; --sombra:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1724; --panel:#172234; --ink:#E6EDF7; --muted:#9AAAC0; --line:#2A3A52;
+  --azul:#6EA8F0; --azulC:#1C3352; --naranjo:#F0A060; --naranjoC:#3A2716; --verde:#5CC48A; --verdeC:#173325; --rojo:#F08A7C;
+  --papel:#F7F9FC; --sombra:none; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-txt);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+header.top h1{font-family:var(--f-tit);font-size:1.55rem;margin:0;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.paso{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--sombra)}
+.paso h2{font-family:var(--f-tit);font-size:1.02rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--azul);color:var(--panel);font-size:.8rem;font-weight:600;flex:none}
+.ayuda{color:var(--muted);font-size:.86rem;margin:-4px 0 10px}
+label.campo{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,.op:focus-within{outline:2px solid var(--azul);outline-offset:2px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.87rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:var(--panel);font-weight:600}
+.contenidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.cont{text-align:left;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 11px;cursor:pointer}
+.cont small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.cont[aria-pressed=true]{border-color:var(--azul);background:var(--azulC);box-shadow:inset 3px 0 0 var(--azul)}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tipo{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:11px 12px;cursor:pointer}
+.tipo b{display:block;font-family:var(--f-tit);font-weight:600;font-size:.95rem}
+.tipo span{color:var(--muted);font-size:.8rem}
+.tipo[aria-pressed=true]{border-color:var(--azul);background:var(--azulC)}
+.sub{display:grid;gap:6px;margin-top:10px}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.op input{margin-top:3px;accent-color:var(--azul)}
+.op .t{flex:1;min-width:0}
+.op .c{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.op .ext{font-size:.72rem;color:var(--naranjo);font-weight:600;margin-left:6px}
+.evalg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px;padding:10px;border-radius:8px;background:var(--naranjoC)}
+.evalg .op{background:var(--panel)}
+.evalg input[type=number]{width:64px;padding:4px 6px}
+.mas{margin-top:10px}
+button.lnk{font:inherit;font-size:.87rem;background:none;border:none;color:var(--azul);cursor:pointer;padding:4px 0;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.87rem;background:var(--bg);color:var(--ink);border:none;border-right:1px solid var(--line);padding:8px 13px;cursor:pointer}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed=true]{background:var(--azul);color:var(--panel);font-weight:600}
+.dias{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.dias input{width:80px}
+.generar{width:100%;font-family:var(--f-tit);font-size:1.05rem;font-weight:600;padding:13px;border:none;border-radius:9px;background:var(--azul);color:var(--panel);cursor:pointer}
+.generar:disabled{opacity:.45;cursor:not-allowed}
+.aviso{font-size:.84rem;color:var(--rojo);margin-top:8px}
+aside{position:sticky;top:max(12px,env(safe-area-inset-top,0px));display:grid;gap:14px}
+@media (max-width:900px){aside{position:static}}
+.hojaprev{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--sombra)}
+.hojaprev h3,.res h3{font-family:var(--f-tit);font-size:.92rem;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.papel{background:var(--papel);border:1px solid #CBD5E1;margin:0 auto;width:72%;padding:6% 7%;color:#16233A;font-size:7px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:aspect-ratio .3s}
+.papel.carta{aspect-ratio:21.6/27.9}.papel.oficio{aspect-ratio:21.6/33}
+.p-enc{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.2px solid #1F5FA8;padding-bottom:4px;gap:6px}
+.p-logo{width:30px;height:30px;border-radius:50%;border:1px dashed #9AAAC0;display:grid;place-items:center;font-size:5.5px;color:#5B6B82;overflow:hidden;flex:none}
+.p-logo img{width:100%;height:100%;object-fit:contain}
+.p-der{text-align:right;min-width:0}.p-der b{font-size:8px}
+.p-tit{background:#1F5FA8;color:#fff;text-align:center;border-radius:3px;padding:5px;margin:6px 0 4px;font-weight:700;font-size:9px}
+.p-datos{border:1px solid #1F5FA8;background:#EEF4FC;border-radius:2px;padding:3px 4px;font-size:6px}
+.p-obj{border-left:2px solid #1E8449;background:#E2F4E8;padding:3px 4px;margin-top:3px;font-size:6px}
+.p-lin{height:4px;background:#E3E8EF;border-radius:2px;margin-top:5px}
+.p-cuad{height:22px;margin-top:5px;border:1px solid #C9DDF4;background-image:linear-gradient(#E3EDF9 1px,transparent 1px),linear-gradient(90deg,#E3EDF9 1px,transparent 1px);background-size:5px 5px}
+.p-pie{text-align:right;color:#1F5FA8;font-size:6px;margin-top:6px}
+.tam{text-align:center;color:var(--muted);font-size:.78rem;margin-top:8px}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--sombra)}
+.res table{width:100%;border-collapse:collapse;font-size:.82rem}
+.res th,.res td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.res th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+.tb{overflow-x:auto}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.tp{background:var(--azulC);color:var(--azul)}.pill.al{background:var(--verdeC);color:var(--verde)}
+.pill.ti{background:var(--naranjoC);color:var(--naranjo)}.pill.ev{background:var(--rojo);color:var(--panel)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85rem;margin-bottom:10px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0}
+.norep{background:var(--verdeC);color:var(--ink);border-radius:8px;padding:9px 11px;font-size:.84rem;margin:10px 0}
+details{margin-top:10px}summary{cursor:pointer;color:var(--azul);font-weight:600;font-size:.86rem}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px;font-size:.74rem;overflow-x:auto;max-height:260px}
+.vacio{color:var(--muted);font-size:.88rem}
+.marca{font-size:.75rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Generador de guías</h1>
+  <p>Prototipo · elige, ajusta y genera. El PDF se arma con la plantilla LaTeX de ModoPAESMate.</p>
+</header>
+
+<div class="grid">
+<main>
+  <section class="paso">
+    <h2><span class="num">1</span>Tu establecimiento</h2>
+    <p class="ayuda">Se guarda en tu cuenta y aparece en el encabezado de cada guía.</p>
+    <div class="fila">
+      <label class="campo">Establecimiento<input id="est" type="text" value="Liceo Bicentenario de Ejemplo"></label>
+      <label class="campo">Docente<input id="doc" type="text" value="Nombre del docente"></label>
+      <label class="campo">Logo (PNG o JPG)<input id="logo" type="file" accept="image/png,image/jpeg"></label>
+    </div>
+    <div style="margin-top:12px" class="seg" role="group" aria-label="Tamaño de hoja">
+      <button id="pCarta" aria-pressed="true">Carta</button><button id="pOficio" aria-pressed="false">Oficio</button>
+    </div>
+  </section>
+
+  <section class="paso">
+    <h2><span class="num">2</span>Curso y contenido</h2>
+    <div class="chips" id="cursos" role="group" aria-label="Curso"></div>
+    <div class="chips" id="ejes" role="group" aria-label="Eje" style="margin-top:10px"></div>
+    <div class="contenidos" id="conts"></div>
+  </section>
+
+  <section class="paso">
+    <h2><span class="num">3</span>Tipo de guía</h2>
+    <div class="tipos" id="tipos"></div>
+    <div id="evalOps" class="evalg" hidden></div>
+  </section>
+
+  <section class="paso">
+    <h2><span class="num">4</span>Temáticas</h2>
+    <p class="ayuda" id="temAyuda">Marca los subtemas que quieres incluir.</p>
+    <div class="sub" id="subs"></div>
+    <div class="mas">
+      <button class="lnk" id="btnMas">+ Agregar temáticas de otro contenido del mismo curso</button>
+      <div id="masBox" hidden style="margin-top:8px">
+        <select id="masSel" aria-label="Otro contenido"></select>
+        <div class="sub" id="masSubs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paso">
+    <h2><span class="num">5</span>Una guía o una planificación</h2>
+    <div class="seg" role="group" aria-label="Modalidad">
+      <button id="mUna" aria-pressed="true">Una guía</button><button id="mPlan" aria-pressed="false">Planificación por días</button>
+    </div>
+    <div class="dias" id="diasBox" hidden>
+      <label class="campo">Clases<input id="dias" type="number" min="2" max="20" value="5"></label>
+      <label class="campo">Minutos por clase<select id="minutos"><option>45</option><option selected>90</option></select></label>
+      <span class="ayuda" style="margin:0">La plataforma reparte los subtemas clase a clase y cierra con evaluación.</span>
+    </div>
+  </section>
+
+  <section class="paso">
+    <h2><span class="num">6</span>Dificultad</h2>
+    <div class="seg" id="difs" role="group" aria-label="Dificultad"></div>
+    <p class="ayuda" style="margin:8px 0 0" id="difAyuda"></p>
+  </section>
+
+  <button class="generar" id="gen">Generar</button>
+  <p class="aviso" id="aviso" hidden></p>
+</main>
+
+<aside>
+  <div class="hojaprev">
+    <h3>Así se verá la hoja</h3>
+    <div class="papel carta" id="papel">
+      <div class="p-enc"><div class="p-logo" id="pLogo">LOGO</div>
+        <div class="p-der"><b id="pEst"></b><br><span id="pDoc"></span><br><span id="pCur" style="color:#5B6B82"></span></div></div>
+      <div class="p-tit" id="pTit"></div>
+      <div class="p-datos"><b>Nombre:</b> ………………………… <b>RUT:</b> ……… <b>Curso:</b> …… <b>Fecha:</b> ……</div>
+      <div class="p-obj" id="pObj"></div>
+      <div class="p-lin" style="width:90%"></div><div class="p-lin" style="width:75%"></div>
+      <div class="p-cuad"></div><div class="p-lin" style="width:82%"></div><div class="p-cuad"></div>
+      <div class="p-pie">1 / 3</div>
+    </div>
+    <p class="tam" id="tam"></p>
+  </div>
+  <div class="res" id="res"><h3>Resultado</h3><p class="vacio">Completa los pasos y presiona Generar. Aquí aparece el resumen, la planificación clase a clase y los ejercicios que quedan sin repetir en tu cuenta.</p></div>
+  <p class="marca">@modopaesmate · prototipo de diseño</p>
+</aside>
+</div>
+</div>
+
+<script>
+const CAT = __CATALOGO__;
+const NIVELES=[["7B","7° básico"],["8B","8° básico"],["1M","1° medio"],["2M","2° medio"],["3M","3° medio"],["4M","4° medio"]];
+const EJES=["Números","Álgebra y funciones","Geometría","Probabilidad y estadística"];
+const TIPOS=[
+ {k:"tp",n:"Teórico-práctica",d:"Teoría, ejemplos resueltos y ejercicios"},
+ {k:"al",n:"Alternativas",d:"Selección múltiple con hoja de respuestas"},
+ {k:"ti",n:"Ticket de salida",d:"3 a 4 preguntas para cerrar la clase"},
+ {k:"ev",n:"Evaluación",d:"Elige las secciones de la prueba"}];
+const EVAL=[{k:"sm",n:"Alternativas",v:10},{k:"vf",n:"Verdadero o falso",v:5},{k:"tp",n:"Términos pareados",v:1},{k:"ab",n:"Preguntas abiertas",v:3}];
+const DIFS=[["B","Básica","Aplicación directa y procedimientos fundamentales."],["M","Media","Integra procedimientos y elige estrategias."],["A","Avanzada","Razonamiento no inmediato, transferencia y modelación."],["P","Progresiva","Parte en básica y sube a avanzada a lo largo de la guía o de las clases."]];
+const $=id=>document.getElementById(id);
+const st={papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),extra:new Set(),modo:"una",dif:"P",logo:null};
+function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let usados=lee("mpm_usados",{});
+const hoja=lee("mpm_hoja",null); if(hoja){$("est").value=hoja.est||$("est").value;$("doc").value=hoja.doc||$("doc").value;st.papel=hoja.papel||"carta"}
+const subIdx={}; CAT.forEach(c=>c.s.forEach(s=>subIdx[s.id]=Object.assign({c},s)));
+
+function btn(el,attrs,txt){const b=document.createElement("button");b.type="button";Object.assign(b,attrs);if(txt!=null)b.innerHTML=txt;el.appendChild(b);return b}
+function render(){
+  // cursos y ejes
+  const cu=$("cursos");cu.innerHTML="";NIVELES.forEach(([k,n])=>{const b=btn(cu,{className:"chip"},n);b.setAttribute("aria-pressed",st.nivel===k);b.onclick=()=>{st.nivel=k;st.cont=null;st.subs.clear();st.extra.clear();render()}});
+  const ej=$("ejes");ej.innerHTML="";EJES.forEach(e=>{const b=btn(ej,{className:"chip"},e);b.setAttribute("aria-pressed",st.eje===e);b.onclick=()=>{st.eje=e;render()}});
+  const cs=$("conts");cs.innerHTML="";const lista=CAT.filter(c=>c.nivel===st.nivel&&c.eje===st.eje);
+  if(!lista.length)cs.innerHTML='<p class="vacio">No hay contenidos de este eje en el curso elegido.</p>';
+  lista.forEach(c=>{const tot=c.s.reduce((a,s)=>a+s.B+s.M+s.A,0),it=c.s.reduce((a,s)=>a+s.sm+s.vf+s.tp,0);
+    const b=btn(cs,{className:"cont"},`${c.t}<small>${c.oa} · ${c.s.length} subtemas · ${tot} ejercicios · ${it} ítems</small>`);
+    b.setAttribute("aria-pressed",st.cont&&st.cont.id===c.id);b.onclick=()=>{st.cont=c;st.subs=new Set(c.s.map(s=>s.id));st.extra.clear();render()}});
+  // tipos
+  const tp=$("tipos");tp.innerHTML="";TIPOS.forEach(t=>{const b=btn(tp,{className:"tipo"},`<b>${t.n}</b><span>${t.d}</span>`);b.setAttribute("aria-pressed",st.tipo===t.k);b.onclick=()=>{st.tipo=t.k;render()}});
+  const eo=$("evalOps");eo.hidden=st.tipo!=="ev";eo.innerHTML="";
+  EVAL.forEach(o=>{const d=document.createElement("label");d.className="op";
+    d.innerHTML=`<input type="checkbox" id="ev_${o.k}" ${st.ev[o.k]?"checked":""}><span class="t">${o.n}</span><input type="number" id="evn_${o.k}" min="1" max="30" value="${st.evn[o.k]}" aria-label="Cantidad de ${o.n}">`;
+    eo.appendChild(d);d.querySelector("input[type=checkbox]").onchange=e=>{st.ev[o.k]=e.target.checked;resumen()};
+    d.querySelector("input[type=number]").oninput=e=>{st.evn[o.k]=Math.max(1,+e.target.value||1);resumen()}});
+  // subtemas
+  const sb=$("subs");sb.innerHTML="";
+  if(!st.cont){sb.innerHTML='<p class="vacio">Elige un contenido en el paso 2.</p>'}
+  else st.cont.s.forEach(s=>sb.appendChild(opSub(s,st.subs)));
+  const ms=$("masSel");ms.innerHTML='<option value="">Elige otro contenido…</option>';
+  CAT.filter(c=>c.nivel===st.nivel&&(!st.cont||c.id!==st.cont.id)).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=`${c.eje} · ${c.t}`;ms.appendChild(o)});
+  $("masSubs").innerHTML="";
+  // modo y dificultad
+  $("mUna").setAttribute("aria-pressed",st.modo==="una");$("mPlan").setAttribute("aria-pressed",st.modo==="plan");$("diasBox").hidden=st.modo!=="plan";
+  const df=$("difs");df.innerHTML="";DIFS.forEach(([k,n,d])=>{const b=btn(df,{},n);b.setAttribute("aria-pressed",st.dif===k);b.onclick=()=>{st.dif=k;render()}});
+  $("difAyuda").textContent=DIFS.find(d=>d[0]===st.dif)[2];
+  $("pCarta").setAttribute("aria-pressed",st.papel==="carta");$("pOficio").setAttribute("aria-pressed",st.papel==="oficio");
+  resumen();
+}
+function libres(s){const u=usados[s.id]||{};return{B:s.B-(u.B||0),M:s.M-(u.M||0),A:s.A-(u.A||0),sm:s.sm-(u.sm||0),vf:s.vf-(u.vf||0),tp:s.tp-(u.tp||0)}}
+function opSub(s,set,ext){const l=libres(s),d=document.createElement("label");d.className="op";
+  d.innerHTML=`<input type="checkbox" ${set.has(s.id)?"checked":""}><span class="t">${s.n}${ext?`<span class="ext">${ext}</span>`:""}<br><span class="c">Ejercicios sin usar: B ${l.B} · M ${l.M} · A ${l.A} &nbsp;|&nbsp; Ítems: ${l.sm} alt. · ${l.vf} V/F · ${l.tp} pareados</span></span>`;
+  d.querySelector("input").onchange=e=>{e.target.checked?set.add(s.id):set.delete(s.id);resumen()};return d}
+$("masSel").onchange=e=>{const c=CAT.find(x=>x.id===e.target.value),box=$("masSubs");box.innerHTML="";if(c)c.s.forEach(s=>box.appendChild(opSub(s,st.extra,c.t)))};
+$("btnMas").onclick=()=>{$("masBox").hidden=!$("masBox").hidden};
+$("mUna").onclick=()=>{st.modo="una";render()};$("mPlan").onclick=()=>{st.modo="plan";render()};
+$("pCarta").onclick=()=>{st.papel="carta";render()};$("pOficio").onclick=()=>{st.papel="oficio";render()};
+["est","doc"].forEach(i=>$(i).oninput=resumen);
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
+
+function seleccion(){return[...st.subs,...st.extra].map(id=>subIdx[id]).filter(Boolean)}
+function nombreTipo(k){return TIPOS.find(t=>t.k===k).n}
+function resumen(){
+  const c=st.cont,sel=seleccion();
+  $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
+  $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
+  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+c.t.toLowerCase():"");
+  $("pObj").innerHTML=c?`<b style="color:#1E8449">Objetivo:</b> <b>${c.oa}:</b> ${c.oat}`:"<b style='color:#1E8449'>Objetivo:</b> se completa con el OA del contenido.";
+  $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";
+  $("papel").className="papel "+st.papel;$("tam").textContent=st.papel==="carta"?"Carta · 21,6 × 27,9 cm":"Oficio · 21,6 × 33 cm";
+  guarda("mpm_hoja",{est:$("est").value,doc:$("doc").value,papel:st.papel});
+  let msg="";if(!c)msg="Elige un contenido.";else if(!sel.length)msg="Marca al menos un subtema.";
+  else if(st.tipo==="ev"&&!Object.values(st.ev).some(Boolean))msg="Elige al menos una sección para la evaluación.";
+  $("gen").disabled=!!msg;$("aviso").hidden=!msg;$("aviso").textContent=msg;
+}
+// --- Planificación clase a clase ---
+function difDe(i,n){if(st.dif!=="P")return[st.dif];if(n<=1)return["B","M","A"];const r=i/(n-1);return r<.34?["B","M"]:r<.67?["M"]:["M","A"]}
+function planificar(sel,n,min){
+  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length,porEj=min>=90?8:5;
+  // cada subtema recibe al menos una clase; los días extra se asignan como práctica al subtema con más ejercicios
+  const reparto=sel.map(()=>1);if(mm<k){/* varios subtemas por clase */}
+  else{const tot=s=>s.B+s.M+s.A;let extra=mm-k;const orden=sel.map((s,i)=>[tot(s),i]).sort((a,b)=>b[0]-a[0]);let j=0;while(extra-->0){reparto[orden[j%k][1]]++;j++}}
+  if(mm<k){const grupos=Array.from({length:mm},()=>[]);sel.forEach((s,i)=>grupos[Math.floor(i*mm/k)].push(s));
+    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:porEj}))}
+  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?porEj:12})});
+  clases.forEach((cl,i)=>{if(!cl.dif)cl.dif=difDe(i,n)});
+  if(conEval)clases.push({foco:sel,tipo:"ev",cierre:null,dif:difDe(n-1,n),ej:0});
+  return clases}
+function cuenta(foco,dif,n){// toma ejercicios sin repetir, reparte entre subtemas y dificultades
+  const pick={};let falta=0;foco.forEach((s,i)=>{const q=Math.round(n/foco.length)+(i<n%foco.length?0:0);let r=q;const l=libres(s);
+    for(const d of dif){const t=Math.min(l[d]-((pick[s.id]||{})[d]||0),Math.ceil(r/dif.length));if(t>0){pick[s.id]=pick[s.id]||{};pick[s.id][d]=(pick[s.id][d]||0)+t;r-=t}}
+    falta+=Math.max(0,r)});return{pick,falta}}
+function receta(cl,idx){
+  const c=st.cont,h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
+  const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:c.t).toLowerCase();
+  const base={tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
+  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
+  if(cl.tipo==="al")Object.assign(base,{cantidad:12,dificultad:cl.dif});
+  if(cl.tipo==="ti")Object.assign(base,{cantidad:4,dificultad:cl.dif});
+  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.dificultad=cl.dif}
+  return base}
+function usar(cl){// registra lo usado para que no se repita en la cuenta
+  cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
+    if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
+    if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?12:3)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
+    if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab)u.A=(u.A||0)+Math.min(l.A,Math.ceil(st.evn.ab/f))}})}
+const PILL={tp:"tp",al:"al",ti:"ti",ev:"ev"};
+$("gen").onclick=()=>{
+  const sel=seleccion(),c=st.cont,res=$("res");if(!c||!sel.length)return;
+  const antes=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
+  let clases,recetas=[];
+  if(st.modo==="plan"){const n=Math.max(2,Math.min(20,+$("dias").value||5)),min=+$("minutos").value;clases=planificar(sel,n,min)}
+  else clases=[{foco:sel,tipo:st.tipo,cierre:null,dif:st.dif==="P"?["B","M","A"]:[st.dif],ej:6*sel.length}];
+  clases.forEach((cl,i)=>{recetas.push(receta(cl,st.modo==="plan"?i:null));usar(cl);if(cl.cierre){const t={foco:cl.foco,tipo:"ti",dif:cl.dif};recetas.push(receta(t,st.modo==="plan"?i:null));usar(t)}});
+  guarda("mpm_usados",usados);
+  const despues=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
+  const difTxt=d=>d.map(x=>({B:"básica",M:"media",A:"avanzada"}[x])).join(" + ");
+  let h=`<h3>Resultado</h3><dl class="kv"><dt>Curso</dt><dd>${c.nt} · ${c.t}</dd><dt>Subtemas</dt><dd>${sel.map(s=>s.n).join("; ")}</dd><dt>Hoja</dt><dd>${st.papel==="carta"?"Carta":"Oficio"}</dd><dt>PDF</dt><dd>${recetas.length} archivo${recetas.length>1?"s":""} (versión estudiante y docente con solucionario)</dd></dl>`;
+  if(st.modo==="plan"){h+=`<div class="tb"><table><thead><tr><th>Clase</th><th>Foco</th><th>Material</th><th>Nivel</th></tr></thead><tbody>`+
+    clases.map((cl,i)=>`<tr><td>${i+1}</td><td>${cl.tipo==="ev"?"Todos los subtemas":cl.foco.map(s=>s.n).join("; ")}</td><td><span class="pill ${PILL[cl.tipo]}">${nombreTipo(cl.tipo)}</span>${cl.cierre?` <span class="pill ti">Ticket</span>`:""}</td><td>${difTxt(cl.dif)}</td></tr>`).join("")+`</tbody></table></div>`}
+  else h+=`<p><span class="pill ${PILL[st.tipo]}">${nombreTipo(st.tipo)}</span> &nbsp;Nivel: ${st.dif==="P"?"progresiva":difTxt([st.dif])}</p>`;
+  h+=`<div class="norep"><b>Sin repetir:</b> esta generación usó ${antes-despues} ejercicios e ítems nuevos de tu cuenta. Quedan ${despues} sin usar en estos subtemas.</div>`;
+  h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
+  h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
+  res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{planificacion:recetas},null,1);
+  $("copiar").onclick=()=>{const t=$("json").textContent;navigator.clipboard.writeText(t).then(()=>{$("copiar").textContent="Copiada"},()=>{const r=document.createRange();r.selectNodeContents($("json"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
+  $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
+  render();
+};
+// estado inicial: ejemplo cargado
+st.cont=CAT.find(c=>c.id==="7B-GEO-TRI")||CAT[0];st.nivel=st.cont.nivel;st.eje=st.cont.eje;st.subs=new Set(st.cont.s.slice(1,4).map(s=>s.id));
+render();
+</script>
