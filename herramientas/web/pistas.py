@@ -57,7 +57,7 @@ def pista_ejemplo(b):
 def generar(rehacer=False):
     previas = {} if rehacer or not os.path.exists(RUTA) else json.load(open(RUTA, encoding="utf-8"))
     out, nuevas = dict(previas), 0
-    for eje in ("algebra", "numeros", "geometria"):
+    for eje in ("algebra", "numeros", "geometria", "datos"):
         cat = json.load(open(os.path.join(RAIZ, "curriculo", f"{eje}.json"), encoding="utf-8"))
         for c in cat["contenidos"]:
             teo = json.load(open(os.path.join(RAIZ, c["carpeta"], "teoria.json"), encoding="utf-8"))

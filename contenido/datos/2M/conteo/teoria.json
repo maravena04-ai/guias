@@ -1,0 +1,403 @@
+{
+ "contenido": "2M-EST-COMB",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Permutaciones y combinatoria",
+  "oa": {
+   "numero": "11",
+   "texto": "Utilizar permutaciones y la combinatoria sencilla para calcular probabilidades de eventos y resolver problemas."
+  },
+  "objetivo": "Calcular permutaciones, variaciones y combinaciones, elegir la técnica adecuada y usarlas para calcular probabilidades.",
+  "indicadores": [
+   "Calculan y simplifican factoriales.",
+   "Calculan permutaciones simples y circulares.",
+   "Calculan permutaciones con elementos repetidos.",
+   "Calculan variaciones con y sin repetición.",
+   "Calculan combinaciones.",
+   "Eligen la técnica de conteo adecuada.",
+   "Calculan probabilidades con técnicas de conteo."
+  ],
+  "definicion": "$P_n=n!$, $V^n_k=\\dfrac{n!}{(n-k)!}$ y $C^n_k=\\dbinom{n}{k}=\\dfrac{n!}{k!(n-k)!}$.",
+  "ejemplo": "Una comisión de $3$ entre $10$: $\\dbinom{10}{3}=120$; un podio entre $10$: $10\\cdot9\\cdot8=720$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "2M-EST-COMB-01",
+   "titulo": "Factorial de un número",
+   "explicacion": "El \\textbf{factorial} de un número natural $n$ es el producto de todos los naturales desde $n$ hasta $1$. Se define además $0!=1$.",
+   "definicion": "n!=n\\cdot(n-1)\\cdot(n-2)\\cdots2\\cdot1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$n!=n\\cdot(n-1)!$: para simplificar cocientes se «corta» el factorial mayor."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$5!$",
+     "resolucion": "$5\\cdot4\\cdot3\\cdot2\\cdot1=\\ro{120}$."
+    },
+    {
+     "enunciado": "$\\dfrac{8!}{6!}$",
+     "resolucion": "$8\\cdot7=\\ro{56}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica todos los naturales desde $n$ hasta $1$; simplifica antes de calcular.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula $4!$.",
+      "solucion": "$4\\cdot3\\cdot2\\cdot1=\\ro{24}$"
+     },
+     {
+      "enunciado": "Calcula $6!$.",
+      "solucion": "$6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=\\ro{720}$"
+     },
+     {
+      "enunciado": "Calcula $5!$.",
+      "solucion": "$5\\cdot4\\cdot3\\cdot2\\cdot1=\\ro{120}$"
+     },
+     {
+      "enunciado": "Calcula $7!$.",
+      "solucion": "$7\\cdot6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=\\ro{5{.}040}$"
+     },
+     {
+      "enunciado": "Calcula $3!$.",
+      "solucion": "$3\\cdot2\\cdot1=\\ro{6}$"
+     },
+     {
+      "enunciado": "Calcula $\\dfrac{6!}{3!}$ sin calcular cada factorial.",
+      "solucion": "$6\\cdot5\\cdot4=\\ro{120}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-02",
+   "titulo": "Permutaciones",
+   "explicacion": "Una \\textbf{permutación} es una forma de ordenar \\textbf{todos} los elementos de un conjunto. Si los $n$ elementos son distintos, hay $n!$ ordenamientos.",
+   "definicion": "P_n=n!",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "En una mesa redonda se fija una persona y se ordenan las demás: $(n-1)!$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Ordenar $5$ libros.",
+     "resolucion": "$5!=\\ro{120}$."
+    },
+    {
+     "enunciado": "$5$ personas en fila, dos juntas.",
+     "resolucion": "$2\\cdot4!=\\ro{48}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Para ordenar $n$ elementos distintos hay $n!$ formas.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $5$ personas en una fila?",
+      "solucion": "$P_{5}=5!=\\ro{120}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $4$ corredores en la línea de llegada?",
+      "solucion": "$P_{4}=4!=\\ro{24}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $7$ personas en una fila?",
+      "solucion": "$P_{7}=7!=\\ro{5{.}040}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $4$ autos en un estacionamiento de una fila?",
+      "solucion": "$P_{4}=4!=\\ro{24}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $4$ personas en una fila?",
+      "solucion": "$P_{4}=4!=\\ro{24}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $6$ libros en una fila si dos de ellos deben quedar juntos?",
+      "solucion": "Se unen en un bloque: $2\\cdot5!=\\ro{240}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-03",
+   "titulo": "Permutaciones con elementos repetidos",
+   "explicacion": "Si entre los $n$ elementos hay uno que se repite $a$ veces, otro $b$ veces, etc., los ordenamientos distintos se obtienen dividiendo $n!$ por los factoriales de las repeticiones.",
+   "definicion": "P_n^{a,b,\\ldots}=\\dfrac{n!}{a!\\cdot b!\\cdots}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Anagramas de CASA.",
+     "resolucion": "$\\dfrac{4!}{2!}=\\ro{12}$."
+    },
+    {
+     "enunciado": "Caminos $3$ derecha y $2$ arriba.",
+     "resolucion": "$\\dfrac{5!}{3!\\,2!}=\\ro{10}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Divide $n!$ por el factorial de las repeticiones de cada elemento.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de ANANA?",
+      "solucion": "$\\dfrac{5!}{3!\\cdot2!}=\\ro{10}$"
+     },
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de PAPA?",
+      "solucion": "$\\dfrac{4!}{2!\\cdot2!}=\\ro{6}$"
+     },
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de CASA?",
+      "solucion": "$\\dfrac{4!}{2!}=\\ro{12}$"
+     },
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de ARROZ?",
+      "solucion": "$\\dfrac{5!}{2!}=\\ro{60}$"
+     },
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de COCO?",
+      "solucion": "$\\dfrac{4!}{2!\\cdot2!}=\\ro{6}$"
+     },
+     {
+      "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de TOMATE?",
+      "solucion": "$\\dfrac{6!}{2!}=\\ro{360}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-04",
+   "titulo": "Variaciones",
+   "explicacion": "Una \\textbf{variación} de $n$ elementos tomados de $k$ en $k$ es una selección \\textbf{ordenada} de $k$ elementos distintos. Si los elementos se pueden repetir, son $n^k$.",
+   "definicion": "V^n_k=\\dfrac{n!}{(n-k)!}=n(n-1)\\cdots(n-k+1)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Podio entre $8$ atletas.",
+     "resolucion": "$8\\cdot7\\cdot6=\\ro{336}$."
+    },
+    {
+     "enunciado": "Claves de $3$ dígitos con repetición.",
+     "resolucion": "$10^3=\\ro{1.000}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Se eligen $k$ de $n$ y el orden importa.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En una carrera participan $11$ atletas. ¿De cuántas formas se pueden repartir el primer, segundo y tercer lugar?",
+      "solucion": "$V^{11}_{3}=11\\cdot10\\cdot9=\\ro{990}$"
+     },
+     {
+      "enunciado": "En una carrera participan $8$ atletas. ¿De cuántas formas se pueden repartir el primer, segundo y tercer lugar?",
+      "solucion": "$V^{8}_{3}=8\\cdot7\\cdot6=\\ro{336}$"
+     },
+     {
+      "enunciado": "En una carrera participan $6$ atletas. ¿De cuántas formas se pueden repartir el primer, segundo y tercer lugar?",
+      "solucion": "$V^{6}_{3}=6\\cdot5\\cdot4=\\ro{120}$"
+     },
+     {
+      "enunciado": "En una carrera participan $9$ atletas. ¿De cuántas formas se pueden repartir el primer, segundo y tercer lugar?",
+      "solucion": "$V^{9}_{3}=9\\cdot8\\cdot7=\\ro{504}$"
+     },
+     {
+      "enunciado": "En una carrera participan $12$ atletas. ¿De cuántas formas se pueden repartir el primer, segundo y tercer lugar?",
+      "solucion": "$V^{12}_{3}=12\\cdot11\\cdot10=\\ro{1{.}320}$"
+     },
+     {
+      "enunciado": "De un curso de $26$ estudiantes se elige un presidente y secretario. ¿De cuántas formas se puede hacer?",
+      "solucion": "$V^{26}_{2}=\\ro{650}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-05",
+   "titulo": "Combinaciones",
+   "explicacion": "Una \\textbf{combinación} de $n$ elementos tomados de $k$ en $k$ es una selección de $k$ elementos en la que \\textbf{no importa el orden}. Cada grupo se cuenta una vez, por eso se divide la variación por $k!$.",
+   "definicion": "C^n_k=\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "«Al menos uno» se calcula como el total menos los casos en que no hay ninguno."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Comisión de $3$ entre $10$.",
+     "resolucion": "$\\dbinom{10}{3}=\\ro{120}$."
+    },
+    {
+     "enunciado": "$2$ hombres de $5$ y $1$ mujer de $4$.",
+     "resolucion": "$10\\cdot4=\\ro{40}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Se eligen $k$ de $n$ y el orden no importa.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "De $12$ estudiantes se elige una comisión de $2$. ¿De cuántas formas se puede hacer?",
+      "solucion": "$C^{12}_{2}=\\dbinom{12}{2}=\\ro{66}$"
+     },
+     {
+      "enunciado": "De $10$ sabores de helado se eligen $4$ para una copa. ¿De cuántas formas se puede hacer?",
+      "solucion": "$C^{10}_{4}=\\dbinom{10}{4}=\\ro{210}$"
+     },
+     {
+      "enunciado": "De $6$ estudiantes se elige una comisión de $3$. ¿De cuántas formas se puede hacer?",
+      "solucion": "$C^{6}_{3}=\\dbinom{6}{3}=\\ro{20}$"
+     },
+     {
+      "enunciado": "De $7$ estudiantes se elige una comisión de $4$. ¿De cuántas formas se puede hacer?",
+      "solucion": "$C^{7}_{4}=\\dbinom{7}{4}=\\ro{35}$"
+     },
+     {
+      "enunciado": "De $15$ libros se eligen $4$ para leer en vacaciones. ¿De cuántas formas se puede hacer?",
+      "solucion": "$C^{15}_{4}=\\dbinom{15}{4}=\\ro{1{.}365}$"
+     },
+     {
+      "enunciado": "Un curso tiene $8$ hombres y $6$ mujeres. ¿De cuántas formas se puede formar una comisión de $2$ hombres y $3$ mujeres?",
+      "solucion": "$\\dbinom{8}{2}\\cdot\\dbinom{6}{3}=28\\cdot20=\\ro{560}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-06",
+   "titulo": "Elegir la técnica de conteo",
+   "explicacion": "Para decidir: si se usan \\textbf{todos} los elementos y se ordenan, es permutación (con repetidos, se divide); si se eligen \\textbf{algunos} e \\textbf{importa el orden}, es variación; si \\textbf{no importa}, es combinación.",
+   "definicion": "\\text{todos: }P_n\\qquad\\text{algunos con orden: }V^n_k\\qquad\\text{algunos sin orden: }C^n_k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Elegir $3$ delegados de $30$.",
+     "resolucion": "\\ro{Combinación}: los delegados no tienen cargo."
+    },
+    {
+     "enunciado": "Presidente y secretario de $30$.",
+     "resolucion": "\\ro{Variación}: los cargos son distintos."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Pregúntate: ¿se usan todos?, ¿importa el orden?, ¿hay repetidos?",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué técnica de conteo corresponde a asignar $2$ cargos distintos entre $10$ personas? Justifica.",
+      "solucion": "\\ro{Variación (importa el orden)}."
+     },
+     {
+      "enunciado": "¿Qué técnica de conteo corresponde a escoger $3$ cartas de un mazo de $6$? Justifica.",
+      "solucion": "\\ro{Combinación (no importa el orden)}."
+     },
+     {
+      "enunciado": "¿Qué técnica de conteo corresponde a repartir oro, plata y bronce entre $9$ competidores? Justifica.",
+      "solucion": "\\ro{Variación (importa el orden)}."
+     },
+     {
+      "enunciado": "¿Qué técnica de conteo corresponde a asignar $2$ cargos distintos entre $8$ personas? Justifica.",
+      "solucion": "\\ro{Variación (importa el orden)}."
+     },
+     {
+      "enunciado": "Identifica la técnica de conteo y calcula de cuántas formas se puede escoger $4$ cartas de un mazo de $10$.",
+      "solucion": "Combinación (no importa el orden): $\\ro{210}$"
+     },
+     {
+      "enunciado": "Identifica la técnica de conteo y calcula de cuántas formas se puede formar claves de $4$ letras distintas con $6$ letras.",
+      "solucion": "Variación (importa el orden): $\\ro{360}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "2M-EST-COMB-07",
+   "titulo": "Probabilidad con técnicas de conteo",
+   "explicacion": "Cuando los casos son equiprobables, la probabilidad es la razón entre casos favorables y casos posibles; ambos se cuentan con las técnicas de combinatoria.",
+   "definicion": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "De $5$ hombres y $4$ mujeres se eligen $2$: ambas mujeres.",
+     "resolucion": "$\\dfrac{\\binom42}{\\binom92}=\\dfrac{6}{36}=\\ro{\\dfrac16}$."
+    },
+    {
+     "enunciado": "$6$ personas en fila: Ana primera.",
+     "resolucion": "$\\dfrac{5!}{6!}=\\ro{\\dfrac16}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Cuenta los casos favorables y los posibles con la técnica adecuada.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se ordenan al azar $7$ personas en una fila. ¿Cuál es la probabilidad de que Ana quede primera?",
+      "solucion": "$\\dfrac{6!}{7!}=\\ro{\\dfrac{1}{7}}$"
+     },
+     {
+      "enunciado": "Se ordenan al azar $6$ personas en una fila. ¿Cuál es la probabilidad de que Ana quede primera?",
+      "solucion": "$\\dfrac{5!}{6!}=\\ro{\\dfrac{1}{6}}$"
+     },
+     {
+      "enunciado": "Se ordenan al azar $5$ personas en una fila. ¿Cuál es la probabilidad de que Ana quede primera?",
+      "solucion": "$\\dfrac{4!}{5!}=\\ro{\\dfrac{1}{5}}$"
+     },
+     {
+      "enunciado": "De un grupo de $4$ hombres y $4$ mujeres se eligen $3$ personas al azar. ¿Cuál es la probabilidad de que todas sean mujeres?",
+      "solucion": "$\\dfrac{\\binom{4}{3}}{\\binom{8}{3}}=\\dfrac{4}{56}=\\ro{\\dfrac{1}{14}}$"
+     },
+     {
+      "enunciado": "De un grupo de $8$ hombres y $6$ mujeres se eligen $3$ personas al azar. ¿Cuál es la probabilidad de que todas sean mujeres?",
+      "solucion": "$\\dfrac{\\binom{6}{3}}{\\binom{14}{3}}=\\dfrac{20}{364}=\\ro{\\dfrac{5}{91}}$"
+     },
+     {
+      "enunciado": "De un grupo de $6$ hombres y $7$ mujeres se eligen $2$ personas al azar. ¿Cuál es la probabilidad de que todas sean mujeres?",
+      "solucion": "$\\dfrac{\\binom{7}{2}}{\\binom{13}{2}}=\\dfrac{21}{78}=\\ro{\\dfrac{7}{26}}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

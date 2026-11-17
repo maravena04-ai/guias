@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (3,1.1) {$B$};
+  \draw (r) -- (n0_0_0) node[midway, above, sloped, inner sep=1pt, font=\scriptsize] {$\frac{5}{10}$};
+  \node[inner sep=2pt] (n0_0_1) at (3,-1.1) {$N$};
+  \draw (r) -- (n0_0_1) node[midway, below, sloped, inner sep=1pt, font=\scriptsize] {$\frac{5}{10}$};
+  \node[inner sep=2pt] (n1_0_0) at (6,1.65) {$B$};
+  \draw (n0_0_0) -- (n1_0_0) node[midway, above, sloped, inner sep=1pt, font=\scriptsize] {$\frac{4}{9}$};
+  \node[inner sep=2pt] (n1_0_1) at (6,0.55) {$N$};
+  \draw (n0_0_0) -- (n1_0_1) node[midway, below, sloped, inner sep=1pt, font=\scriptsize] {$\frac{5}{9}$};
+  \node[inner sep=2pt] (n1_1_0) at (6,-0.55) {$B$};
+  \draw (n0_0_1) -- (n1_1_0) node[midway, above, sloped, inner sep=1pt, font=\scriptsize] {$\frac{5}{9}$};
+  \node[inner sep=2pt] (n1_1_1) at (6,-1.65) {$N$};
+  \draw (n0_0_1) -- (n1_1_1) node[midway, below, sloped, inner sep=1pt, font=\scriptsize] {$\frac{4}{9}$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_0.east) {$BB$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_1.east) {$BN$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_0.east) {$NB$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_1.east) {$NN$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,401 @@
+{
+ "contenido": "1M-EST-PROB",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Reglas de la probabilidad y azar",
+  "oa": {
+   "numero": "14 y 15",
+   "texto": "Desarrollar las reglas de las probabilidades, la regla aditiva, la regla multiplicativa y la combinación de ambas, de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo, en el contexto de la resolución de problemas. Mostrar que comprenden el concepto de azar: experimentando con la tabla de Galton y con paseos aleatorios sencillos de manera manual y/o con software educativo; realizando análisis estadísticos, empezando por frecuencias relativas; utilizando probabilidades para describir el comportamiento azaroso; resolviendo problemas de la vida diaria y de otras asignaturas."
+  },
+  "objetivo": "Aplicar las reglas aditiva y multiplicativa, y su combinación en diagramas de árbol, para resolver problemas, y describir el azar con la tabla de Galton y los paseos aleatorios.",
+  "indicadores": [
+   "Operan eventos con unión, intersección y complemento.",
+   "Aplican la regla aditiva.",
+   "Aplican la regla multiplicativa en eventos independientes.",
+   "Calculan probabilidades de eventos dependientes.",
+   "Combinan ambas reglas en diagramas de árbol.",
+   "Calculan probabilidades en la tabla de Galton y en paseos aleatorios.",
+   "Resuelven problemas de la vida diaria."
+  ],
+  "definicion": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ y, si $A$ y $B$ son independientes, $P(A\\cap B)=P(A)\\cdot P(B)$.",
+  "ejemplo": "Moneda y dado: $P(\\text{cara y }6)=\\dfrac12\\cdot\\dfrac16=\\dfrac{1}{12}$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-EST-PROB-01",
+   "titulo": "Unión, intersección y complemento",
+   "explicacion": "Los eventos son conjuntos de resultados. La \\textbf{unión} $A\\cup B$ ocurre si ocurre $A$ o $B$ (o ambos); la \\textbf{intersección} $A\\cap B$, si ocurren ambos; el \\textbf{complemento} $A^c$, si no ocurre $A$. Dos eventos son \\textbf{mutuamente excluyentes} si no pueden ocurrir a la vez ($A\\cap B=\\varnothing$).",
+   "definicion": "P(A^c)=1-P(A)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Dado: $A$ par, $B$ mayor que $3$.",
+     "resolucion": "$A\\cup B=\\ro{\\{2,4,5,6\\}}$, $A\\cap B=\\ro{\\{4,6\\}}$."
+    },
+    {
+     "enunciado": "$A$ par.",
+     "resolucion": "$A^c=\\ro{\\{1,3,5\\}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe los eventos como conjuntos y opera con ellos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $15$. Sean $A$: «es divisor de $12$» y $B$: «es par». Escribe $A\\cup B$ y $A\\cap B$.",
+      "solucion": "$A\\cup B=\\ro{\\{1,2,3,4,6,8,10,12,14\\}}$; $A\\cap B=\\ro{\\{2,4,6,12\\}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $15$. Sean $A$: «es múltiplo de $3$» y $B$: «es múltiplo de $4$». Escribe $A\\cup B$ y $A\\cap B$.",
+      "solucion": "$A\\cup B=\\ro{\\{3,4,6,8,9,12,15\\}}$; $A\\cap B=\\ro{\\{12\\}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $15$. Sean $A$: «es impar» y $B$: «es múltiplo de $4$». Escribe $A\\cup B$ y $A\\cap B$.",
+      "solucion": "$A\\cup B=\\ro{\\{1,3,4,5,7,8,9,11,12,13,15\\}}$; $A\\cap B=\\ro{\\varnothing}$"
+     },
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $10$. Sean $A$: «es cuadrado perfecto» y $B$: «es múltiplo de $4$». Escribe $A\\cup B$ y $A\\cap B$.",
+      "solucion": "$A\\cup B=\\ro{\\{1,4,8,9\\}}$; $A\\cap B=\\ro{\\{4\\}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $10$. Sean $A$: «es divisor de $12$» y $B$: «es primo». Escribe $A\\cup B$ y $A\\cap B$.",
+      "solucion": "$A\\cup B=\\ro{\\{1,2,3,4,5,6,7\\}}$; $A\\cap B=\\ro{\\{2,3\\}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un número del $1$ al $20$. Sean $A$: «es múltiplo de $3$» y $B$: «es primo». Escribe $A^c$ y calcula $P(A^c)$.",
+      "solucion": "$A^c=\\{1,2,4,5,7,8,10,11,13,14,16,17,19,20\\}$: $P(A^c)=\\ro{\\dfrac{7}{10}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-02",
+   "titulo": "Regla aditiva",
+   "explicacion": "La probabilidad de que ocurra $A$ o $B$ es la suma de sus probabilidades menos la de que ocurran ambos (que se contó dos veces). Si son excluyentes, basta sumar.",
+   "definicion": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Si los eventos no son excluyentes y no se resta la intersección, se cuentan dos veces los casos comunes."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Carta: corazón o figura.",
+     "resolucion": "$\\dfrac{13}{52}+\\dfrac{12}{52}-\\dfrac{3}{52}=\\ro{\\dfrac{11}{26}}$."
+    },
+    {
+     "enunciado": "Urna $3R$, $4A$, $5V$: roja o azul.",
+     "resolucion": "$\\ro{\\dfrac{7}{12}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$; si son excluyentes, la intersección es $0$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una urna tiene $2$ bolitas rojas, $6$ azules y $7$ verdes. ¿Cuál es la probabilidad de sacar una roja o una azul?",
+      "solucion": "Son excluyentes: $\\dfrac{2}{15}+\\dfrac{6}{15}=\\ro{\\dfrac{8}{15}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $3$ bolitas rojas, $4$ azules y $7$ verdes. ¿Cuál es la probabilidad de sacar una roja o una azul?",
+      "solucion": "Son excluyentes: $\\dfrac{3}{14}+\\dfrac{4}{14}=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $6$ bolitas rojas, $6$ azules y $4$ verdes. ¿Cuál es la probabilidad de sacar una roja o una azul?",
+      "solucion": "Son excluyentes: $\\dfrac{6}{16}+\\dfrac{6}{16}=\\ro{\\dfrac{3}{4}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas rojas, $7$ azules y $7$ verdes. ¿Cuál es la probabilidad de sacar una roja o una azul?",
+      "solucion": "Son excluyentes: $\\dfrac{4}{18}+\\dfrac{7}{18}=\\ro{\\dfrac{11}{18}}$"
+     },
+     {
+      "enunciado": "Si $P(A)=0{,}4$, $P(B)=0{,}2$ y $P(A\\cap B)=0{,}2$, calcula $P(A\\cup B)$.",
+      "solucion": "$0{,}4+0{,}2-0{,}2=\\ro{0{,}4}$"
+     },
+     {
+      "enunciado": "Si $P(A)=0{,}6$, $P(B)=0{,}3$ y $P(A\\cap B)=0{,}2$, calcula $P(A\\cup B)$.",
+      "solucion": "$0{,}6+0{,}3-0{,}2=\\ro{0{,}7}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-03",
+   "titulo": "Eventos independientes: regla multiplicativa",
+   "explicacion": "Dos eventos son \\textbf{independientes} si que ocurra uno no cambia la probabilidad del otro (lanzar una moneda y un dado, extraer con reposición). Entonces la probabilidad de que ocurran ambos es el producto.",
+   "definicion": "P(A\\cap B)=P(A)\\cdot P(B)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Moneda y dado: cara y $5$.",
+     "resolucion": "$\\dfrac12\\cdot\\dfrac16=\\ro{\\dfrac{1}{12}}$."
+    },
+    {
+     "enunciado": "Acierta con $0{,}8$; dos disparos fallados.",
+     "resolucion": "$0{,}2^2=\\ro{0{,}04}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Si los eventos son independientes, multiplica sus probabilidades.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se lanzan una moneda y un dado. Usa la regla multiplicativa para calcular la probabilidad de obtener cara y un número mayor que $4$.",
+      "solucion": "$P=\\dfrac{1}{2}\\cdot\\dfrac{1}{3}=\\ro{\\dfrac{1}{6}}$"
+     },
+     {
+      "enunciado": "Se lanzan una moneda y un dado. Usa la regla multiplicativa para calcular la probabilidad de obtener cara y un $5$.",
+      "solucion": "$P=\\dfrac{1}{2}\\cdot\\dfrac{1}{6}=\\ro{\\dfrac{1}{12}}$"
+     },
+     {
+      "enunciado": "Se lanzan una moneda y un dado. Usa la regla multiplicativa para calcular la probabilidad de obtener sello y un número par.",
+      "solucion": "$P=\\dfrac{1}{2}\\cdot\\dfrac{1}{2}=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $6$ bolitas blancas y $5$ negras. Se saca una, se devuelve y se repite hasta completar $3$ extracciones. ¿Cuál es la probabilidad de que todas sean blancas?",
+      "solucion": "Con reposición son independientes: $\\left(\\dfrac{6}{11}\\right)^3=\\ro{\\dfrac{216}{1331}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas blancas y $4$ negras. Se saca una, se devuelve y se repite hasta completar $3$ extracciones. ¿Cuál es la probabilidad de que todas sean blancas?",
+      "solucion": "Con reposición son independientes: $\\left(\\dfrac{1}{2}\\right)^3=\\ro{\\dfrac{1}{8}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $6$ bolitas blancas y $4$ negras. Se saca una, se devuelve y se repite hasta completar $2$ extracciones. ¿Cuál es la probabilidad de que todas sean blancas?",
+      "solucion": "Con reposición son independientes: $\\left(\\dfrac{3}{5}\\right)^2=\\ro{\\dfrac{9}{25}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-04",
+   "titulo": "Eventos dependientes",
+   "explicacion": "Si se extrae \\textbf{sin reposición}, lo que sale primero cambia la composición: la segunda probabilidad se calcula con lo que queda.",
+   "definicion": "P(A\\cap B)=P(A)\\cdot P(B\\text{ dado que ocurrió }A)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Con reposición la urna vuelve a ser la misma y los eventos son independientes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$4$ rojas y $6$ azules; dos rojas sin reposición.",
+     "resolucion": "$\\dfrac{4}{10}\\cdot\\dfrac39=\\ro{\\dfrac{2}{15}}$."
+    },
+    {
+     "enunciado": "Roja y luego azul.",
+     "resolucion": "$\\dfrac{4}{10}\\cdot\\dfrac69=\\ro{\\dfrac{4}{15}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Sin reposición, la segunda probabilidad cambia: descuenta lo que ya salió.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una caja tiene $6$ fichas rojas y $7$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "solucion": "$\\dfrac{6}{13}\\cdot\\dfrac{5}{12}=\\ro{\\dfrac{5}{26}}$"
+     },
+     {
+      "enunciado": "Una caja tiene $6$ fichas rojas y $6$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "solucion": "$\\dfrac{6}{12}\\cdot\\dfrac{5}{11}=\\ro{\\dfrac{5}{22}}$"
+     },
+     {
+      "enunciado": "Una caja tiene $3$ fichas rojas y $8$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "solucion": "$\\dfrac{3}{11}\\cdot\\dfrac{2}{10}=\\ro{\\dfrac{3}{55}}$"
+     },
+     {
+      "enunciado": "Una caja tiene $7$ fichas rojas y $8$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "solucion": "$\\dfrac{7}{15}\\cdot\\dfrac{6}{14}=\\ro{\\dfrac{1}{5}}$"
+     },
+     {
+      "enunciado": "Una caja tiene $8$ fichas rojas y $6$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "solucion": "$\\dfrac{8}{14}\\cdot\\dfrac{7}{13}=\\ro{\\dfrac{4}{13}}$"
+     },
+     {
+      "enunciado": "Una caja tiene $8$ fichas rojas y $8$ azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que la primera sea roja y la segunda azul?",
+      "solucion": "$\\dfrac{8}{16}\\cdot\\dfrac{8}{15}=\\ro{\\dfrac{4}{15}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-05",
+   "titulo": "Combinación de reglas con árboles",
+   "explicacion": "En un diagrama de árbol con probabilidades, se \\textbf{multiplica} a lo largo de cada camino (regla multiplicativa) y se \\textbf{suman} los caminos que cumplen el evento (regla aditiva, porque los caminos son excluyentes).",
+   "definicion": "P(\\text{evento})=\\sum\\left(\\text{producto de cada camino favorable}\\right)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3R$ y $2A$, con reposición: una de cada color.",
+     "resolucion": "$2\\cdot\\dfrac35\\cdot\\dfrac25=\\ro{\\dfrac{12}{25}}$."
+    },
+    {
+     "enunciado": "Sin reposición.",
+     "resolucion": "$\\dfrac35\\cdot\\dfrac24+\\dfrac25\\cdot\\dfrac34=\\ro{\\dfrac35}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-EST-PROB-F017]]",
+   "ejercicios": {
+    "instruccion": "Multiplica a lo largo de cada rama y suma las ramas que cumplen el evento.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una urna tiene $4$ bolitas rojas ($R$) y $5$ azules ($A$). Se sacan dos con reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F001]]",
+      "solucion": "$P=2\\cdot\\dfrac{4}{9}\\cdot\\dfrac{5}{9}=\\ro{\\dfrac{40}{81}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $5$ bolitas rojas ($R$) y $3$ azules ($A$). Se sacan dos con reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F002]]",
+      "solucion": "$P=2\\cdot\\dfrac{5}{8}\\cdot\\dfrac{3}{8}=\\ro{\\dfrac{15}{32}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas rojas ($R$) y $2$ azules ($A$). Se sacan dos con reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F003]]",
+      "solucion": "$P=2\\cdot\\dfrac{2}{3}\\cdot\\dfrac{1}{3}=\\ro{\\dfrac{4}{9}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas rojas ($R$) y $4$ azules ($A$). Se sacan dos con reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F004]]",
+      "solucion": "$P=2\\cdot\\dfrac{1}{2}\\cdot\\dfrac{1}{2}=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $5$ bolitas rojas ($R$) y $5$ azules ($A$). Se sacan dos sin reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F005]]",
+      "solucion": "$P=\\dfrac{1}{2}\\cdot\\dfrac{5}{9}+\\dfrac{1}{2}\\cdot\\dfrac{5}{9}=\\ro{\\dfrac{5}{9}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $3$ bolitas rojas ($R$) y $2$ azules ($A$). Se sacan dos sin reposición. Con el árbol, calcula la probabilidad de obtener una de cada color.\\\\[[fig:1M-EST-PROB-F006]]",
+      "solucion": "$P=\\dfrac{3}{5}\\cdot\\dfrac{1}{2}+\\dfrac{2}{5}\\cdot\\dfrac{3}{4}=\\ro{\\dfrac{3}{5}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-06",
+   "titulo": "Tabla de Galton y paseos aleatorios",
+   "explicacion": "En la \\textbf{tabla de Galton}, cada bolita choca con $n$ filas de clavos y en cada uno va a la izquierda o a la derecha con probabilidad $\\frac12$. Llega al casillero $k$ si va $k$ veces a la derecha; los casilleros centrales reciben más bolitas porque hay más caminos. Un \\textbf{paseo aleatorio} funciona igual: en cada paso se avanza $+1$ o $-1$ al azar.",
+   "definicion": "P(\\text{casillero }k)=\\dfrac{\\text{caminos con }k\\text{ pasos a la derecha}}{2^n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4$ filas, casillero $2$.",
+     "resolucion": "$6$ caminos de $16$: $\\ro{\\dfrac38}$."
+    },
+    {
+     "enunciado": "Paseo de $2$ pasos: terminar en $0$.",
+     "resolucion": "$ID$ o $DI$: $\\ro{\\dfrac12}$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-EST-PROB-F018]]",
+   "ejercicios": {
+    "instruccion": "Cuenta los caminos que llegan al resultado y divide por el total de caminos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En la tabla de Galton de $3$ filas, en cada clavo la bolita va a la izquierda (I) o a la derecha (D) con igual probabilidad. ¿En qué casillero cae la bolita del camino III y cuántos caminos posibles hay en total?\\\\[[fig:1M-EST-PROB-F013]]",
+      "solucion": "Casillero $\\ro{0}$ (cantidad de D); caminos: $2^3=\\ro{8}$"
+     },
+     {
+      "enunciado": "En la tabla de Galton de $3$ filas, en cada clavo la bolita va a la izquierda (I) o a la derecha (D) con igual probabilidad. ¿En qué casillero cae la bolita del camino DII y cuántos caminos posibles hay en total?\\\\[[fig:1M-EST-PROB-F014]]",
+      "solucion": "Casillero $\\ro{1}$ (cantidad de D); caminos: $2^3=\\ro{8}$"
+     },
+     {
+      "enunciado": "En la tabla de Galton de $3$ filas, en cada clavo la bolita va a la izquierda (I) o a la derecha (D) con igual probabilidad. ¿En qué casillero cae la bolita del camino IDI y cuántos caminos posibles hay en total?\\\\[[fig:1M-EST-PROB-F015]]",
+      "solucion": "Casillero $\\ro{1}$ (cantidad de D); caminos: $2^3=\\ro{8}$"
+     },
+     {
+      "enunciado": "Una ficha parte en $0$ y en cada paso avanza $1$ a la derecha o $1$ a la izquierda, con igual probabilidad, según una moneda. Después de $2$ pasos, ¿en qué posiciones puede estar y con qué probabilidad?",
+      "solucion": "$-2$: $\\dfrac14$; $0$: $\\dfrac12$; $2$: $\\dfrac14$ (\\ro{caminos $II$, $ID$, $DI$, $DD$})"
+     },
+     {
+      "enunciado": "En una tabla de Galton de $4$ filas, ¿cuál es la probabilidad de que una bolita caiga en el casillero $4$ (es decir, que vaya $4$ veces a la derecha)?\\\\[[fig:1M-EST-PROB-F016]]",
+      "solucion": "Caminos con $4$ D: $1$ de $2^4=16$: $P=\\ro{\\dfrac{1}{16}}$"
+     },
+     {
+      "enunciado": "En una tabla de Galton de $4$ filas, ¿cuál es la probabilidad de que una bolita caiga en el casillero $1$ (es decir, que vaya $1$ veces a la derecha)?\\\\[[fig:1M-EST-PROB-F016]]",
+      "solucion": "Caminos con $1$ D: $4$ de $2^4=16$: $P=\\ro{\\dfrac{1}{4}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-PROB-07",
+   "titulo": "Problemas",
+   "explicacion": "Para resolver un problema de probabilidad: define los eventos, decide si se pide «y» (multiplicar) u «o» (sumar, restando la intersección), revisa si hay independencia y, si piden «al menos uno», usa el complemento.",
+   "definicion": "P(\\text{al menos uno})=1-P(\\text{ninguno})",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Tres preguntas V o F al azar: al menos un acierto.",
+     "resolucion": "$1-\\dfrac18=\\ro{\\dfrac78}$."
+    },
+    {
+     "enunciado": "Alarmas con $0{,}9$ y $0{,}8$: al menos una.",
+     "resolucion": "$1-0{,}02=\\ro{0{,}98}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Decide qué regla usar: aditiva para «o», multiplicativa para «y».",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "De una población, $\\dfrac{1}{3}$ trabaja en la agricultura y el resto en la construcción. Se eligen dos personas al azar, de forma independiente. ¿Cuál es la probabilidad de que ambas trabajen en la construcción?",
+      "solucion": "$\\left(\\dfrac{2}{3}\\right)^2=\\ro{\\dfrac{4}{9}}$"
+     },
+     {
+      "enunciado": "De una población, $\\dfrac{2}{3}$ trabaja en la agricultura y el resto en la construcción. Se eligen dos personas al azar, de forma independiente. ¿Cuál es la probabilidad de que ambas trabajen en la construcción?",
+      "solucion": "$\\left(\\dfrac{1}{3}\\right)^2=\\ro{\\dfrac{1}{9}}$"
+     },
+     {
+      "enunciado": "¿Cuál es la probabilidad de obtener dos caras al lanzar dos monedas?",
+      "solucion": "$\\dfrac12\\cdot\\dfrac12=\\ro{\\dfrac14}$"
+     },
+     {
+      "enunciado": "La probabilidad de que llueva el sábado es $0{,}3$ y la de que el equipo gane, si no llueve, es $0{,}9$ (si llueve, se suspende). ¿Cuál es la probabilidad de que el equipo gane el sábado?",
+      "solucion": "$(1-0{,}3)\\cdot0{,}9=\\ro{0{,}63}$"
+     },
+     {
+      "enunciado": "La probabilidad de que llueva el sábado es $0{,}6$ y la de que el equipo gane, si no llueve, es $0{,}8$ (si llueve, se suspende). ¿Cuál es la probabilidad de que el equipo gane el sábado?",
+      "solucion": "$(1-0{,}6)\\cdot0{,}8=\\ro{0{,}32}$"
+     },
+     {
+      "enunciado": "La probabilidad de que llueva el sábado es $0{,}6$ y la de que el equipo gane, si no llueve, es $0{,}5$ (si llueve, se suspende). ¿Cuál es la probabilidad de que el equipo gane el sábado?",
+      "solucion": "$(1-0{,}6)\\cdot0{,}5=\\ro{0{,}2}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

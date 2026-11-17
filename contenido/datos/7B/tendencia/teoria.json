@@ -1,0 +1,407 @@
+{
+ "contenido": "7B-EST-MTC",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Medidas de tendencia central y rango",
+  "oa": {
+   "numero": "16",
+   "texto": "Mostrar que comprenden las medidas de tendencia central y el rango: determinando las medidas de tendencia central para realizar inferencias sobre la población; determinando la medida de tendencia central adecuada para responder un problema planteado; utilizándolos para comparar dos poblaciones; determinando el efecto de un dato que es muy diferente a los otros."
+  },
+  "objetivo": "Calcular e interpretar la media, la mediana, la moda y el rango, eligiendo la medida adecuada para describir y comparar conjuntos de datos.",
+  "indicadores": [
+   "Calculan la media, la mediana y la moda de datos no agrupados.",
+   "Calculan el rango.",
+   "Calculan las medidas desde tablas de frecuencia.",
+   "Explican el efecto de un dato atípico.",
+   "Eligen la medida adecuada a la situación.",
+   "Comparan poblaciones y resuelven problemas."
+  ],
+  "definicion": "Las medidas de tendencia central (media, mediana y moda) resumen un conjunto de datos en un valor representativo.",
+  "ejemplo": "En $4$, $7$, $5$, $8$, $7$: media $6{,}2$, mediana $7$, moda $7$ y rango $4$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-EST-MTC-01",
+   "titulo": "Media aritmética",
+   "explicacion": "La \\textbf{media aritmética} o promedio es la suma de todos los datos dividida por la cantidad de datos. Es el valor que tendría cada dato si todos fueran iguales («repartir en partes iguales»).",
+   "definicion": "\\bar x=\\dfrac{x_1+x_2+\\cdots+x_n}{n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "La media se ve muy afectada por los datos extremos (atípicos)."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Datos $4$, $7$, $5$, $8$.",
+     "resolucion": "$\\bar x=\\dfrac{24}{4}=\\ro{6}$."
+    },
+    {
+     "enunciado": "Notas $5{,}5$, $6{,}0$ y $4{,}8$.",
+     "resolucion": "$\\bar x=\\dfrac{16{,}3}{3}\\approx\\ro{5{,}43}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Suma todos los datos y divide por la cantidad de datos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a goles anotados por un equipo en sus partidos: $16$; $4$; $13$; $5$; $2$.",
+      "solucion": "$\\bar x=\\dfrac{40}{5}=\\ro{8}$"
+     },
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a goles anotados por un equipo en sus partidos: $4$; $18$; $8$; $5$; $5$.",
+      "solucion": "$\\bar x=\\dfrac{40}{5}=\\ro{8}$"
+     },
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a goles anotados por un equipo en sus partidos: $7$; $7$; $14$; $19$; $18$.",
+      "solucion": "$\\bar x=\\dfrac{65}{5}=\\ro{13}$"
+     },
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a goles anotados por un equipo en sus partidos: $2$; $6$; $12$; $5$; $7$.",
+      "solucion": "$\\bar x=\\dfrac{32}{5}=\\ro{6{,}4}$"
+     },
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a goles anotados por un equipo en sus partidos: $13$; $1$; $3$; $17$; $15$.",
+      "solucion": "$\\bar x=\\dfrac{49}{5}=\\ro{9{,}8}$"
+     },
+     {
+      "enunciado": "Calcula la media aritmética de los datos, que corresponden a minutos que tardan unos estudiantes en llegar al colegio: $40$; $51$; $51$; $30$; $23$; $57$; $16$; $60$; $59$.",
+      "solucion": "$\\bar x=\\dfrac{387}{9}=\\ro{43}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-02",
+   "titulo": "Mediana",
+   "explicacion": "La \\textbf{mediana} es el valor central de los datos ordenados: deja la mitad de los datos a cada lado. Si la cantidad de datos es par, es el promedio de los dos centrales.",
+   "definicion": "n\\text{ impar: } Me=x_{\\frac{n+1}{2}}\\qquad n\\text{ par: } Me=\\dfrac{x_{\\frac{n}{2}}+x_{\\frac{n}{2}+1}}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Antes de buscar la mediana hay que \\textbf{ordenar} los datos."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3$, $9$, $4$, $7$, $5$.",
+     "resolucion": "Ordenados $3,4,5,7,9$: $Me=\\ro{5}$."
+    },
+    {
+     "enunciado": "$12$, $8$, $15$, $10$.",
+     "resolucion": "Ordenados $8,10,12,15$: $Me=\\dfrac{10+12}{2}=\\ro{11}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Ordena los datos de menor a mayor y busca el valor central.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula la mediana de los datos $10$; $8$; $16$; $1$; $2$.",
+      "solucion": "Ordenados: $1$; $2$; $8$; $10$; $16$; la mediana es el dato central (posición $3$): $Me=\\ro{8}$"
+     },
+     {
+      "enunciado": "Calcula la mediana de los datos $11$; $2$; $17$; $16$; $12$.",
+      "solucion": "Ordenados: $2$; $11$; $12$; $16$; $17$; la mediana es el dato central (posición $3$): $Me=\\ro{12}$"
+     },
+     {
+      "enunciado": "Calcula la mediana de los datos $5$; $17$; $1$; $16$; $7$; $10$; $7$; $15$; $3$.",
+      "solucion": "Ordenados: $1$; $3$; $5$; $7$; $7$; $10$; $15$; $16$; $17$; la mediana es el dato central (posición $5$): $Me=\\ro{7}$"
+     },
+     {
+      "enunciado": "Calcula la mediana de los datos $17$; $4$; $6$; $15$; $1$; $14$; $2$.",
+      "solucion": "Ordenados: $1$; $2$; $4$; $6$; $14$; $15$; $17$; la mediana es el dato central (posición $4$): $Me=\\ro{6}$"
+     },
+     {
+      "enunciado": "Calcula la mediana de los datos $24$; $20$; $39$; $29$; $56$; $41$; $20$; $44$; $57$; $29$.",
+      "solucion": "Ordenados: $20$; $20$; $24$; $29$; $29$; $39$; $41$; $44$; $56$; $57$; la mediana es el promedio de $29$ y $39$: $Me=\\ro{34}$"
+     },
+     {
+      "enunciado": "Calcula la mediana de los datos $15$; $59$; $12$; $47$; $28$; $24$; $28$; $31$; $15$; $25$.",
+      "solucion": "Ordenados: $12$; $15$; $15$; $24$; $25$; $28$; $28$; $31$; $47$; $59$; la mediana es el promedio de $25$ y $28$: $Me=\\ro{26{,}5}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-03",
+   "titulo": "Moda",
+   "explicacion": "La \\textbf{moda} es el dato que más se repite. Un conjunto puede tener una moda, dos (bimodal), varias o ninguna (si todos se repiten igual). Es la única medida de tendencia central que sirve para variables cualitativas.",
+   "definicion": "Mo=\\text{dato de mayor frecuencia}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Si todos los datos aparecen la misma cantidad de veces, no hay moda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$2$, $5$, $5$, $7$, $5$, $2$.",
+     "resolucion": "$Mo=\\ro{5}$."
+    },
+    {
+     "enunciado": "$1$, $1$, $3$, $3$, $6$.",
+     "resolucion": "Bimodal: $\\ro{1}$ y $\\ro{3}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Busca el valor que más se repite; puede haber más de una moda o ninguna.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Encuentra la moda de los datos $4$; $2$; $6$; $2$; $6$; $4$; $5$; $6$; $1$.",
+      "solucion": "$Mo=\\ro{6}$ (aparece $3$ veces)"
+     },
+     {
+      "enunciado": "Encuentra la moda de los datos $5$; $7$; $7$; $3$; $2$; $1$; $6$; $2$; $2$.",
+      "solucion": "$Mo=\\ro{2}$ (aparece $3$ veces)"
+     },
+     {
+      "enunciado": "Encuentra la moda de los datos $4$; $7$; $8$; $8$; $6$; $8$; $5$; $8$.",
+      "solucion": "$Mo=\\ro{8}$ (aparece $4$ veces)"
+     },
+     {
+      "enunciado": "Encuentra la moda de los datos $1$; $8$; $7$; $7$; $6$; $2$; $4$.",
+      "solucion": "$Mo=\\ro{7}$ (aparece $2$ veces)"
+     },
+     {
+      "enunciado": "Encuentra la moda de los datos $8$; $6$; $3$; $8$; $8$; $1$; $2$.",
+      "solucion": "$Mo=\\ro{8}$ (aparece $3$ veces)"
+     },
+     {
+      "enunciado": "Encuentra la moda de los datos $6$; $3$; $2$; $3$; $6$; $5$; $3$; $6$; $7$.",
+      "solucion": "\\ro{Bimodal}: $Mo=\\ro{3}$ y $\\ro{6}$ (aparecen $3$ veces)"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-04",
+   "titulo": "Rango",
+   "explicacion": "El \\textbf{rango} es la diferencia entre el dato mayor y el menor. No es una medida de tendencia central: indica cuán \\textbf{dispersos} están los datos. Un rango pequeño indica datos parecidos entre sí.",
+   "definicion": "R=x_{\\text{máx}}-x_{\\text{mín}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$12$, $5$, $20$, $9$.",
+     "resolucion": "$R=20-5=\\ro{15}$."
+    },
+    {
+     "enunciado": "Temperaturas $-3^\\circ$ y $14^\\circ$.",
+     "resolucion": "$R=14-(-3)=\\ro{17^\\circ}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resta el menor dato al mayor dato.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el rango de los datos $27$; $6$; $19$; $6$; $29$; $28$; $9$; $32$.",
+      "solucion": "$R=32-6=\\ro{26}$"
+     },
+     {
+      "enunciado": "Calcula el rango de los datos $26$; $11$; $37$; $14$; $11$; $22$; $27$.",
+      "solucion": "$R=37-11=\\ro{26}$"
+     },
+     {
+      "enunciado": "Calcula el rango de los datos $5$; $14$; $38$; $10$; $8$; $28$; $21$; $40$.",
+      "solucion": "$R=40-5=\\ro{35}$"
+     },
+     {
+      "enunciado": "Calcula el rango de los datos $8$; $29$; $15$; $24$; $23$; $29$; $25$; $18$.",
+      "solucion": "$R=29-8=\\ro{21}$"
+     },
+     {
+      "enunciado": "Las temperaturas mínimas de una semana en Punta Arenas fueron, en $^\\circ$C, $-2$; $6$; $9$; $-3$; $11$; $-4$; $10$. Calcula el rango.",
+      "solucion": "$R=11-(-4)=\\ro{15}^\\circ\\text{C}$"
+     },
+     {
+      "enunciado": "Las temperaturas mínimas de una semana en Padre Las Casas fueron, en $^\\circ$C, $9$; $5$; $-1$; $-1$; $13$; $18$; $-5$. Calcula el rango.",
+      "solucion": "$R=18-(-5)=\\ro{23}^\\circ\\text{C}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-05",
+   "titulo": "Medidas en tablas de frecuencia",
+   "explicacion": "Si los datos están en una tabla, la media se calcula multiplicando cada valor por su frecuencia; la moda es el valor de mayor frecuencia y la mediana se ubica con la frecuencia acumulada.",
+   "definicion": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x$: $0,1,2,3$ con $f$: $4,7,6,3$.",
+     "resolucion": "$\\bar x=\\dfrac{0+7+12+9}{20}=\\ro{1{,}4}$; $Mo=\\ro{1}$."
+    },
+    {
+     "enunciado": "Mediana con $n=20$.",
+     "resolucion": "Posiciones $10$ y $11$; $F$: $4, 11$: $Me=\\ro{1}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-MTC-F004]]",
+   "ejercicios": {
+    "instruccion": "Usa las frecuencias: multiplica cada valor por su frecuencia para la media y usa la acumulada para la mediana.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra las horas de deporte a la semana de $30$ estudiantes. Encuentra la moda.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 1 & 5\\\\2 & 6\\\\3 & 13\\\\4 & 1\\\\5 & 3\\\\6 & 2\\\\\\hline \\text{Total} & 30\\\\\\hline \\end{array}$",
+      "solucion": "$Mo=\\ro{3}$ (mayor frecuencia)"
+     },
+     {
+      "enunciado": "La tabla muestra el número de mascotas de $30$ estudiantes. Encuentra la moda.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 7\\\\2 & 5\\\\3 & 5\\\\4 & 11\\\\\\hline \\text{Total} & 30\\\\\\hline \\end{array}$",
+      "solucion": "$Mo=\\ro{4}$ (mayor frecuencia)"
+     },
+     {
+      "enunciado": "La tabla muestra el número de calzado de $30$ estudiantes. Encuentra la moda.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 35 & 12\\\\36 & 7\\\\37 & 2\\\\38 & 2\\\\39 & 3\\\\40 & 4\\\\\\hline \\text{Total} & 30\\\\\\hline \\end{array}$",
+      "solucion": "$Mo=\\ro{35}$ (mayor frecuencia)"
+     },
+     {
+      "enunciado": "El diagrama de puntos muestra el número de mascotas de un grupo de familias. Encuentra la moda y el rango.\\\\[[fig:7B-EST-MTC-F001]]",
+      "solucion": "$Mo=\\ro{3}$; $R=4-2=\\ro{2}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hermanos de $30$ estudiantes. Calcula la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 1\\\\1 & 3\\\\2 & 13\\\\3 & 7\\\\4 & 6\\\\\\hline \\text{Total} & 30\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{0\\cdot1+1\\cdot3+2\\cdot13+3\\cdot7+4\\cdot6}{30}=\\dfrac{74}{30}\\approx\\ro{2{,}47}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de goles por partido de $30$ estudiantes. Calcula la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 1\\\\1 & 10\\\\2 & 5\\\\3 & 6\\\\4 & 2\\\\5 & 6\\\\\\hline \\text{Total} & 30\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{0\\cdot1+1\\cdot10+2\\cdot5+3\\cdot6+4\\cdot2+5\\cdot6}{30}=\\dfrac{76}{30}\\approx\\ro{2{,}53}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-06",
+   "titulo": "Datos atípicos y elección de la medida",
+   "explicacion": "Un \\textbf{dato atípico} es muy distinto de los demás. Cambia mucho la media y poco la mediana. Por eso, con datos atípicos (sueldos, precios de casas) se prefiere la mediana; para variables cualitativas o «lo más vendido», la moda.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos",
+    "contenido": "\\text{media: sensible a atípicos}\\\\\\text{mediana: resistente a atípicos}\\\\\\text{moda: única para cualitativas}"
+   },
+   "importante": [
+    "El promedio de dos cursos de distinto tamaño no es el promedio de sus promedios: hay que ponderar por la cantidad de estudiantes."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$10$, $12$, $11$, $13$ y se agrega $60$.",
+     "resolucion": "Media $11{,}5\\to\\ro{21{,}2}$; mediana $11{,}5\\to\\ro{12}$."
+    },
+    {
+     "enunciado": "Talla de zapatilla más vendida.",
+     "resolucion": "La \\ro{moda}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula las medidas y decide cuál representa mejor a los datos, justificando.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "A los datos $19$; $11$; $19$; $20$; $20$; $18$; $10$ se agrega el dato $90$. ¿Cuánto cambia la media?",
+      "solucion": "De $16{,}71$ a $25{,}88$: aumenta en $\\approx\\ro{9{,}16}$"
+     },
+     {
+      "enunciado": "A los datos $18$; $11$; $20$; $17$; $19$; $14$ se agrega el dato $120$. ¿Cuánto cambia la media?",
+      "solucion": "De $16{,}5$ a $31{,}29$: aumenta en $\\approx\\ro{14{,}79}$"
+     },
+     {
+      "enunciado": "A los datos $16$; $17$; $12$; $10$; $11$; $16$; $11$ se agrega el dato $90$. Calcula la media y la mediana antes y después. ¿Cuál cambia más?",
+      "solucion": "Media: $13{,}29\\to22{,}88$; mediana: $12\\to14$. Cambia más la \\ro{media}."
+     },
+     {
+      "enunciado": "A los datos $20$; $16$; $19$; $19$; $15$; $20$ se agrega el dato $60$. Calcula la media y la mediana antes y después. ¿Cuál cambia más?",
+      "solucion": "Media: $18{,}17\\to24{,}14$; mediana: $19\\to19$. Cambia más la \\ro{media}."
+     },
+     {
+      "enunciado": "A los datos $19$; $13$; $18$; $16$; $11$; $10$; $10$ se agrega el dato $90$. Calcula la media y la mediana antes y después. ¿Cuál cambia más?",
+      "solucion": "Media: $13{,}86\\to23{,}38$; mediana: $13\\to14{,}5$. Cambia más la \\ro{media}."
+     },
+     {
+      "enunciado": "A los datos $19$; $13$; $10$; $15$; $15$ se agrega el dato $75$. Calcula la media y la mediana antes y después. ¿Cuál cambia más?",
+      "solucion": "Media: $14{,}4\\to24{,}5$; mediana: $15\\to15$. Cambia más la \\ro{media}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-MTC-07",
+   "titulo": "Comparar poblaciones y problemas",
+   "explicacion": "Para comparar dos grupos se usan sus medidas de tendencia central (cuál es mayor) y su rango (cuál es más regular). Si se conoce la media y la cantidad de datos, se conoce la suma: así se resuelven problemas de «nota que falta».",
+   "definicion": "\\text{suma}=\\bar x\\cdot n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Notas $5{,}0$, $4{,}5$ y $6{,}0$; ¿qué nota da promedio $5{,}5$?",
+     "resolucion": "$5{,}5\\cdot4-15{,}5=\\ro{6{,}5}$."
+    },
+    {
+     "enunciado": "Media $12$ en $5$ datos.",
+     "resolucion": "La suma es $\\ro{60}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea qué medida necesitas y calcúlala con los datos del problema.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un estudiante tiene las notas $5{,}1$; $4{,}9$; $6$; $5{,}5$. ¿Qué nota necesita en la próxima prueba para terminar con promedio $4{,}5$?",
+      "solucion": "$x=4{,}5\\cdot5-21{,}5=\\ro{1}$"
+     },
+     {
+      "enunciado": "Un estudiante tiene las notas $6{,}3$; $6{,}1$; $3{,}9$. ¿Qué nota necesita en la próxima prueba para terminar con promedio $5$?",
+      "solucion": "$x=5\\cdot4-16{,}3=\\ro{3{,}7}$"
+     },
+     {
+      "enunciado": "Un estudiante tiene las notas $4{,}8$; $4{,}1$; $5{,}2$; $5{,}9$. ¿Qué nota necesita en la próxima prueba para terminar con promedio $5$?",
+      "solucion": "$x=5\\cdot5-20=\\ro{5}$"
+     },
+     {
+      "enunciado": "Un estudiante tiene las notas $5$; $4{,}7$; $4$. ¿Qué nota necesita en la próxima prueba para terminar con promedio $4{,}5$?",
+      "solucion": "$x=4{,}5\\cdot4-13{,}7=\\ro{4{,}3}$"
+     },
+     {
+      "enunciado": "Dos equipos de básquetbol anotaron estos puntos en siete partidos: Equipo A $46$; $48$; $52$; $40$; $46$; $47$; $52$; Equipo B $63$; $58$; $40$; $60$; $65$; $48$; $61$. ¿Qué equipo tiene mayor promedio?",
+      "solucion": "A: $47{,}29$; B: $56{,}43$. Mayor promedio: \\ro{B}."
+     },
+     {
+      "enunciado": "Dos equipos de básquetbol anotaron estos puntos en siete partidos: Equipo A $51$; $62$; $45$; $70$; $66$; $40$; $49$; Equipo B $61$; $68$; $67$; $42$; $51$; $40$; $43$. ¿Qué equipo tiene mayor promedio?",
+      "solucion": "A: $54{,}71$; B: $53{,}14$. Mayor promedio: \\ro{A}."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

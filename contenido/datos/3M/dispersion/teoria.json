@@ -1,0 +1,401 @@
+{
+ "contenido": "3M-EST-DISP",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Medidas de dispersión",
+  "oa": {
+   "numero": "2",
+   "texto": "Tomar decisiones en situaciones de incerteza que involucren el análisis de datos estadísticos con medidas de dispersión y probabilidades condicionales."
+  },
+  "objetivo": "Calcular e interpretar el rango, el rango intercuartílico, la desviación media, la varianza, la desviación estándar y el coeficiente de variación para comparar grupos y tomar decisiones.",
+  "indicadores": [
+   "Calculan el rango y el rango intercuartílico.",
+   "Calculan la desviación media.",
+   "Calculan la varianza de datos no agrupados.",
+   "Calculan e interpretan la desviación estándar.",
+   "Calculan la dispersión desde tablas de frecuencia.",
+   "Comparan dispersiones con el coeficiente de variación.",
+   "Toman decisiones considerando la media y la dispersión."
+  ],
+  "definicion": "$\\sigma^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}$, $\\sigma=\\sqrt{\\sigma^2}$ y $CV=\\dfrac{\\sigma}{\\bar x}\\cdot100\\%$.",
+  "ejemplo": "Los datos $4$, $6$, $7$, $9$, $9$ tienen $\\bar x=7$, $\\sigma^2=3{,}6$ y $\\sigma\\approx1{,}9$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "3M-EST-DISP-01",
+   "titulo": "Rango y rango intercuartílico",
+   "explicacion": "Las \\textbf{medidas de dispersión} indican cuán separados están los datos. El \\textbf{rango} es la diferencia entre el mayor y el menor dato; depende solo de los extremos. El \\textbf{rango intercuartílico} mide la amplitud del $50\\%$ central de los datos y no se ve afectado por datos atípicos.",
+   "definicion": "\\text{Rango}=x_{\\max}-x_{\\min}\\qquad RIC=Q_3-Q_1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Datos $4$, $6$, $7$, $9$, $9$.",
+     "resolucion": "Rango $9-4=\\ro{5}$."
+    },
+    {
+     "enunciado": "Con $Q_1=5$ y $Q_3=9$.",
+     "resolucion": "$RIC=\\ro{4}$."
+    }
+   ],
+   "ilustracion": "[[fig:3M-EST-DISP-F004]]",
+   "ejercicios": {
+    "instruccion": "El rango es el mayor menos el menor; el RIC es $Q_3-Q_1$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el rango de las ventas diarias (miles de \\$) de un almacén: $34$; $30$; $44$; $56$; $38$; $55$; $37$; $44$.",
+      "solucion": "$56-30=\\ro{26}$"
+     },
+     {
+      "enunciado": "Calcula el rango de las notas de un estudiante: $3$; $6$; $4$; $4$; $5$; $4$; $5$.",
+      "solucion": "$6-3=\\ro{3}$"
+     },
+     {
+      "enunciado": "Calcula el rango de las notas de un estudiante: $7$; $3$; $6$; $5$; $4$; $3$.",
+      "solucion": "$7-3=\\ro{4}$"
+     },
+     {
+      "enunciado": "Calcula el rango de los puntajes de un jugador de básquetbol: $12$; $25$; $29$; $8$; $11$; $11$; $12$; $30$; $13$.",
+      "solucion": "$30-8=\\ro{22}$"
+     },
+     {
+      "enunciado": "Calcula el rango de las notas de un estudiante: $5$; $4$; $7$; $3$; $7$; $7$; $4$; $6$.",
+      "solucion": "$7-3=\\ro{4}$"
+     },
+     {
+      "enunciado": "Calcula el rango intercuartílico de las notas de un estudiante: $6$; $4$; $3$; $3$; $6$; $3$; $6$; $6$; $4$; $3$; $3$.",
+      "solucion": "Ordenados: $3$; $3$; $3$; $3$; $3$; $4$; $4$; $6$; $6$; $6$; $6$. $Q_1=3$, $Q_3=6$: $RIC=\\ro{3}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-02",
+   "titulo": "Desviación media",
+   "explicacion": "La \\textbf{desviación} de un dato es su distancia a la media. La \\textbf{desviación media} es el promedio de los valores absolutos de las desviaciones.",
+   "definicion": "DM=\\dfrac{\\sum|x_i-\\bar x|}{n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Sin el valor absoluto, las desviaciones siempre suman $0$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4$, $6$, $7$, $9$, $9$ con $\\bar x=7$.",
+     "resolucion": "$DM=\\dfrac{3+1+0+2+2}{5}=\\ro{1{,}6}$."
+    },
+    {
+     "enunciado": "Datos iguales $5$, $5$, $5$.",
+     "resolucion": "$DM=\\ro{0}$: no hay dispersión."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Promedia las distancias de cada dato a la media.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Los datos $18$; $13$; $1$; $0$ tienen media $8$. Calcula la desviación media.",
+      "solucion": "$DM=\\dfrac{10+5+7+8}{4}=\\ro{7{,}5}$"
+     },
+     {
+      "enunciado": "Los datos $6$; $7$; $16$; $19$ tienen media $12$. Calcula la desviación media.",
+      "solucion": "$DM=\\dfrac{6+5+4+7}{4}=\\ro{5{,}5}$"
+     },
+     {
+      "enunciado": "Los datos $7$; $4$; $7$; $6$ tienen media $6$. Calcula la desviación media.",
+      "solucion": "$DM=\\dfrac{1+2+1+0}{4}=\\ro{1}$"
+     },
+     {
+      "enunciado": "Los datos $4$; $2$; $6$; $0$ tienen media $3$. Calcula la desviación media.",
+      "solucion": "$DM=\\dfrac{1+1+3+3}{4}=\\ro{2}$"
+     },
+     {
+      "enunciado": "Los datos $13$; $15$; $12$; $16$ tienen media $14$. Calcula la desviación media.",
+      "solucion": "$DM=\\dfrac{1+1+2+2}{4}=\\ro{1{,}5}$"
+     },
+     {
+      "enunciado": "Calcula la media y la desviación media de los minutos de atraso de un bus: $20$; $14$; $4$; $8$; $4$.",
+      "solucion": "$\\bar x=10$; $DM=\\dfrac{28}{5}=\\ro{5{,}6}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-03",
+   "titulo": "Varianza",
+   "explicacion": "La \\textbf{varianza} es el promedio de los cuadrados de las desviaciones. Elevar al cuadrado evita que se cancelen y da más peso a los datos lejanos. Su unidad es el cuadrado de la unidad de los datos.",
+   "definicion": "\\sigma^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}=\\dfrac{\\sum x_i^2}{n}-\\bar x^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Si cada dato se multiplica por $k$, la varianza se multiplica por $k^2$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$4$, $6$, $7$, $9$, $9$.",
+     "resolucion": "$\\sigma^2=\\dfrac{9+1+0+4+4}{5}=\\ro{3{,}6}$."
+    },
+    {
+     "enunciado": "Si se suma $10$ a cada dato.",
+     "resolucion": "La varianza \\ro{no cambia}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Promedia los cuadrados de las desviaciones respecto de la media.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Los datos $5$; $4$; $6$; $5$ tienen media $5$. Calcula la varianza.",
+      "solucion": "$\\sigma^2=\\dfrac{0+1+1+0}{4}=\\ro{0{,}5}$"
+     },
+     {
+      "enunciado": "Los datos $11$; $19$; $17$; $13$ tienen media $15$. Calcula la varianza.",
+      "solucion": "$\\sigma^2=\\dfrac{16+16+4+4}{4}=\\ro{10}$"
+     },
+     {
+      "enunciado": "Los datos $23$; $57$; $37$; $43$ tienen media $40$. Calcula la varianza.",
+      "solucion": "$\\sigma^2=\\dfrac{289+289+9+9}{4}=\\ro{149}$"
+     },
+     {
+      "enunciado": "Los datos $27$; $23$; $25$; $13$ tienen media $22$. Calcula la varianza.",
+      "solucion": "$\\sigma^2=\\dfrac{25+1+9+81}{4}=\\ro{29}$"
+     },
+     {
+      "enunciado": "Los datos $16$; $12$; $15$; $13$ tienen media $14$. Calcula la varianza.",
+      "solucion": "$\\sigma^2=\\dfrac{4+4+1+1}{4}=\\ro{2{,}5}$"
+     },
+     {
+      "enunciado": "Calcula la varianza de los minutos de atraso de un bus: $0$; $10$; $3$; $17$; $15$. Organiza el cálculo en una tabla.",
+      "solucion": "$\\bar x=9$\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & x_i-\\bar x & (x_i-\\bar x)^2\\\\\\hline 0 & -9 & 81\\\\10 & 1 & 1\\\\3 & -6 & 36\\\\17 & 8 & 64\\\\15 & 6 & 36\\\\\\hline \\end{array}$\\\\ $\\sigma^2=\\dfrac{218}{5}=\\ro{43{,}6}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-04",
+   "titulo": "Desviación estándar",
+   "explicacion": "La \\textbf{desviación estándar} es la raíz cuadrada de la varianza; tiene la misma unidad que los datos y se interpreta como una distancia típica a la media. En muchas distribuciones, la mayoría de los datos está entre $\\bar x-\\sigma$ y $\\bar x+\\sigma$.",
+   "definicion": "\\sigma=\\sqrt{\\sigma^2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\sigma^2=3{,}6$.",
+     "resolucion": "$\\sigma\\approx\\ro{1{,}90}$."
+    },
+    {
+     "enunciado": "$\\bar x=7$, $\\sigma\\approx1{,}9$.",
+     "resolucion": "Intervalo $\\ro{[5{,}1;\\ 8{,}9]}$."
+    }
+   ],
+   "ilustracion": "[[fig:3M-EST-DISP-F005]]",
+   "ejercicios": {
+    "instruccion": "Es la raíz cuadrada de la varianza.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La varianza de un conjunto de datos es $9$. ¿Cuál es su desviación estándar?",
+      "solucion": "$\\sigma=\\sqrt{9}=\\ro{3}$"
+     },
+     {
+      "enunciado": "La varianza de un conjunto de datos es $2{,}25$. ¿Cuál es su desviación estándar?",
+      "solucion": "$\\sigma=\\sqrt{2{,}25}=\\ro{1{,}5}$"
+     },
+     {
+      "enunciado": "La varianza de un conjunto de datos es $36$. ¿Cuál es su desviación estándar?",
+      "solucion": "$\\sigma=\\sqrt{36}=\\ro{6}$"
+     },
+     {
+      "enunciado": "La varianza de un conjunto de datos es $25$. ¿Cuál es su desviación estándar?",
+      "solucion": "$\\sigma=\\sqrt{25}=\\ro{5}$"
+     },
+     {
+      "enunciado": "La varianza de un conjunto de datos es $4$. ¿Cuál es su desviación estándar?",
+      "solucion": "$\\sigma=\\sqrt{4}=\\ro{2}$"
+     },
+     {
+      "enunciado": "Calcula la desviación estándar de los minutos de atraso de un bus: $10$; $11$; $15$; $20$; $14$. Aproxima a la centésima.",
+      "solucion": "$\\bar x=14$, $\\sigma^2=12{,}4$, $\\sigma\\approx\\ro{3{,}52}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-05",
+   "titulo": "Dispersión en tablas de frecuencia",
+   "explicacion": "Si los datos están en una tabla de frecuencias, cada desviación se cuenta tantas veces como su frecuencia.",
+   "definicion": "\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}=\\dfrac{\\sum f_ix_i^2}{n}-\\bar x^2",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Hermanos: $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 5\\\\2 & 3\\\\\\hline \\text{Total} & 10\\\\\\hline \\end{array}$",
+     "resolucion": "$\\bar x=\\dfrac{11}{10}=1{,}1$; $\\sigma^2=\\dfrac{17}{10}-1{,}21=\\ro{0{,}49}$."
+    },
+    {
+     "enunciado": "Desviación estándar.",
+     "resolucion": "$\\sigma=\\ro{0{,}7}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica cada desviación al cuadrado por su frecuencia.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra el número de libros leídos en el año de un grupo. Calcula el rango y la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 1 & 1\\\\3 & 2\\\\5 & 8\\\\7 & 1\\\\8 & 2\\\\\\hline \\text{Total} & 14\\\\\\hline \\end{array}$",
+      "solucion": "Rango $\\ro{7}$; $\\bar x=\\dfrac{70}{14}\\approx\\ro{5}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hermanos de un grupo. Calcula el rango y la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 4\\\\1 & 7\\\\2 & 2\\\\6 & 7\\\\7 & 3\\\\\\hline \\text{Total} & 23\\\\\\hline \\end{array}$",
+      "solucion": "Rango $\\ro{7}$; $\\bar x=\\dfrac{74}{23}\\approx\\ro{3{,}22}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hermanos de un grupo. Calcula el rango y la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 2 & 6\\\\4 & 2\\\\5 & 7\\\\8 & 2\\\\\\hline \\text{Total} & 17\\\\\\hline \\end{array}$",
+      "solucion": "Rango $\\ro{6}$; $\\bar x=\\dfrac{71}{17}\\approx\\ro{4{,}18}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de mascotas de un grupo. Calcula el rango y la media.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 3 & 1\\\\5 & 8\\\\6 & 6\\\\7 & 4\\\\8 & 6\\\\\\hline \\text{Total} & 25\\\\\\hline \\end{array}$",
+      "solucion": "Rango $\\ro{5}$; $\\bar x=\\dfrac{155}{25}\\approx\\ro{6{,}2}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de goles por partido de un grupo. Calcula la varianza con $\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}$.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 3 & 5\\\\5 & 4\\\\6 & 7\\\\7 & 7\\\\\\hline \\text{Total} & 23\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x\\approx5{,}48$; $\\sigma^2\\approx\\ro{2{,}16}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de mascotas de un grupo. Calcula la varianza con $\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}$.\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 1\\\\1 & 5\\\\3 & 6\\\\4 & 5\\\\8 & 3\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x\\approx3{,}35$; $\\sigma^2\\approx\\ro{5{,}33}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-06",
+   "titulo": "Coeficiente de variación y comparación",
+   "explicacion": "Para comparar la dispersión de variables con distinta unidad o con medias muy diferentes, se usa el \\textbf{coeficiente de variación}: la desviación estándar como porcentaje de la media. A menor $CV$, más homogéneos son los datos.",
+   "definicion": "CV=\\dfrac{\\sigma}{\\bar x}\\cdot100\\%",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Media $50$ y $\\sigma=5$.",
+     "resolucion": "$CV=\\ro{10\\%}$."
+    },
+    {
+     "enunciado": "Estatura: $CV=5\\%$; masa: $CV=15\\%$.",
+     "resolucion": "La masa es \\ro{relativamente más dispersa}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Divide la desviación estándar por la media y expresa en porcentaje.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un conjunto de datos tiene media $50$ y desviación estándar $5$. Calcula el coeficiente de variación.",
+      "solucion": "$CV=\\dfrac{5}{50}\\cdot100=\\ro{10\\%}$"
+     },
+     {
+      "enunciado": "Un conjunto de datos tiene media $25$ y desviación estándar $5$. Calcula el coeficiente de variación.",
+      "solucion": "$CV=\\dfrac{5}{25}\\cdot100=\\ro{20\\%}$"
+     },
+     {
+      "enunciado": "Un conjunto de datos tiene media $80$ y desviación estándar $12$. Calcula el coeficiente de variación.",
+      "solucion": "$CV=\\dfrac{12}{80}\\cdot100=\\ro{15\\%}$"
+     },
+     {
+      "enunciado": "Un conjunto de datos tiene media $40$ y desviación estándar $8$. Calcula el coeficiente de variación.",
+      "solucion": "$CV=\\dfrac{8}{40}\\cdot100=\\ro{20\\%}$"
+     },
+     {
+      "enunciado": "Un conjunto de datos tiene media $60$ y desviación estándar $3$. Calcula el coeficiente de variación.",
+      "solucion": "$CV=\\dfrac{3}{60}\\cdot100=\\ro{5\\%}$"
+     },
+     {
+      "enunciado": "En un grupo, el sueldo (miles de \\$) tiene media $800$ y desviación $200$, y la nota tiene media $5$ y desviación $0{,}8$. ¿Qué variable es relativamente más dispersa?",
+      "solucion": "$CV_1=25\\%$, $CV_2=16\\%$: más dispersa \\ro{el sueldo (miles de \\$)}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-DISP-07",
+   "titulo": "Decisiones con media y dispersión",
+   "explicacion": "Para decidir entre opciones con la misma media, se prefiere la de \\textbf{menor dispersión} cuando se busca regularidad o poco riesgo. Los diagramas de cajón permiten comparar a la vez la mediana y la dispersión de dos grupos.",
+   "definicion": "\\text{misma media: menor }\\sigma\\Rightarrow\\text{más regularidad}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Dos máquinas con media $500$ g y $\\sigma$ de $2$ g y $9$ g.",
+     "resolucion": "Es más confiable la de \\ro{$2$ g}."
+    },
+    {
+     "enunciado": "Dos fondos con igual rentabilidad media.",
+     "resolucion": "El más disperso tiene \\ro{más riesgo}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "La media dice dónde se centran los datos; la dispersión, cuánto se puede confiar en ella.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Dos máquinas llenan bolsas de $51$ g en promedio; la máquina A tiene desviación estándar $2$ g y la B, $8$ g. ¿Cuál es más confiable?",
+      "solucion": "La \\ro{máquina A}: su llenado varía menos."
+     },
+     {
+      "enunciado": "Dos máquinas llenan bolsas de $57$ g en promedio; la máquina A tiene desviación estándar $8$ g y la B, $10$ g. ¿Cuál es más confiable?",
+      "solucion": "La \\ro{máquina A}: su llenado varía menos."
+     },
+     {
+      "enunciado": "Dos máquinas llenan bolsas de $50$ g en promedio; la máquina A tiene desviación estándar $5$ g y la B, $10$ g. ¿Cuál es más confiable?",
+      "solucion": "La \\ro{máquina A}: su llenado varía menos."
+     },
+     {
+      "enunciado": "Dos máquinas llenan bolsas de $52$ g en promedio; la máquina A tiene desviación estándar $8$ g y la B, $10$ g. ¿Cuál es más confiable?",
+      "solucion": "La \\ro{máquina A}: su llenado varía menos."
+     },
+     {
+      "enunciado": "Dos postulantes rindieron $5$ pruebas. A: $7$; $5$; $6$; $4$; $3$. B: $5$; $3$; $5$; $5$; $7$. Ambos tienen la misma media. ¿A quién elegirías si buscas un rendimiento estable? Justifica con la desviación estándar.",
+      "solucion": "$\\sigma_A\\approx1{,}41$, $\\sigma_B\\approx1{,}26$: elegiría a \\ro{B}, que es más regular."
+     },
+     {
+      "enunciado": "Dos postulantes rindieron $5$ pruebas. A: $3$; $4$; $4$; $4$; $5$. B: $1$; $3$; $4$; $5$; $7$. Ambos tienen la misma media. ¿A quién elegirías si buscas un rendimiento estable? Justifica con la desviación estándar.",
+      "solucion": "$\\sigma_A\\approx0{,}63$, $\\sigma_B\\approx2$: elegiría a \\ro{A}, que es más regular."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

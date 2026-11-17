@@ -31,7 +31,7 @@ def _json_o_vacio(nombre):
 
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EJES = ("algebra", "numeros", "geometria")
+EJES = ("algebra", "numeros", "geometria", "datos")
 VERSION = 3
 PISTAS, ASIGNACION = {}, {}
 

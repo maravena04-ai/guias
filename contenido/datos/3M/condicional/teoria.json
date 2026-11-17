@@ -1,0 +1,399 @@
+{
+ "contenido": "3M-EST-COND",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Probabilidad condicional",
+  "oa": {
+   "numero": "2",
+   "texto": "Tomar decisiones en situaciones de incerteza que involucren el análisis de datos estadísticos con medidas de dispersión y probabilidades condicionales."
+  },
+  "objetivo": "Calcular probabilidades condicionales con tablas, fórmulas y árboles, aplicar la probabilidad total y el teorema de Bayes, y usarlas para tomar decisiones.",
+  "indicadores": [
+   "Calculan probabilidades condicionales en tablas de doble entrada.",
+   "Aplican la fórmula de la probabilidad condicional.",
+   "Usan árboles y la regla multiplicativa.",
+   "Determinan si dos eventos son independientes.",
+   "Aplican la probabilidad total.",
+   "Aplican el teorema de Bayes.",
+   "Toman decisiones distinguiendo $P(A\\mid B)$ de $P(B\\mid A)$."
+  ],
+  "definicion": "$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$ y $P(A_i\\mid B)=\\dfrac{P(A_i)P(B\\mid A_i)}{P(B)}$.",
+  "ejemplo": "Si de $20$ mujeres $6$ usan lentes, $P(\\text{lentes}\\mid\\text{mujer})=0{,}3$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "3M-EST-COND-01",
+   "titulo": "Probabilidad condicional en tablas",
+   "explicacion": "La \\textbf{probabilidad condicional} $P(A\\mid B)$ es la probabilidad de $A$ sabiendo que ocurrió $B$. En una tabla de doble entrada, la condición reduce el espacio muestral: se divide por el total de la fila o columna de $B$.",
+   "definicion": "P(A\\mid B)=\\dfrac{\\text{casos de }A\\text{ y }B}{\\text{casos de }B}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$P(A\\mid B)$ y $P(B\\mid A)$ en general son distintas."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Lentes según sexo: $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Usa lentes} & \\text{No usa} & \\text{Total}\\\\\\hline \\text{Hombre} & 8 & 12 & 20\\\\\\text{Mujer} & 6 & 14 & 20\\\\\\hline \\text{Total} & 14 & 26 & 40\\\\\\hline \\end{array}$",
+     "resolucion": "$P(\\text{lentes}\\mid\\text{mujer})=\\dfrac{6}{20}=\\ro{0{,}3}$."
+    },
+    {
+     "enunciado": "$P(\\text{mujer}\\mid\\text{lentes})$.",
+     "resolucion": "$\\dfrac{6}{14}=\\ro{\\dfrac37}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Restringe el total a la fila o columna de la condición.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se elige al azar un paciente. Si se sabe que es del grupo «Fuma», ¿cuál es la probabilidad de que sea «Sano»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Enfermo} & \\text{Sano} & \\text{Total}\\\\\\hline \\text{Fuma} & 37 & 40 & 77\\\\\\text{No fuma} & 15 & 20 & 35\\\\\\hline \\text{Total} & 52 & 60 & 112\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{40}{77}=\\ro{\\dfrac{40}{77}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un trabajador. Si se sabe que es del grupo «No vacunado», ¿cuál es la probabilidad de que sea «No se enfermó»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Se enfermó} & \\text{No se enfermó} & \\text{Total}\\\\\\hline \\text{Vacunado} & 40 & 34 & 74\\\\\\text{No vacunado} & 40 & 38 & 78\\\\\\hline \\text{Total} & 80 & 72 & 152\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{38}{78}=\\ro{\\dfrac{19}{39}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un trabajador. Si se sabe que es del grupo «Vacunado», ¿cuál es la probabilidad de que sea «No se enfermó»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Se enfermó} & \\text{No se enfermó} & \\text{Total}\\\\\\hline \\text{Vacunado} & 22 & 30 & 52\\\\\\text{No vacunado} & 5 & 12 & 17\\\\\\hline \\text{Total} & 27 & 42 & 69\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{30}{52}=\\ro{\\dfrac{15}{26}}$"
+     },
+     {
+      "enunciado": "Se elige al azar una persona. Si se sabe que es del grupo «Mujer», ¿cuál es la probabilidad de que sea «No usa lentes»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Usa lentes} & \\text{No usa lentes} & \\text{Total}\\\\\\hline \\text{Hombre} & 35 & 16 & 51\\\\\\text{Mujer} & 27 & 24 & 51\\\\\\hline \\text{Total} & 62 & 40 & 102\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{24}{51}=\\ro{\\dfrac{8}{17}}$"
+     },
+     {
+      "enunciado": "Se elige al azar un paciente. Si se sabe que es del grupo «Fuma», ¿cuál es la probabilidad de que sea «Enfermo»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Enfermo} & \\text{Sano} & \\text{Total}\\\\\\hline \\text{Fuma} & 6 & 33 & 39\\\\\\text{No fuma} & 15 & 35 & 50\\\\\\hline \\text{Total} & 21 & 68 & 89\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{6}{39}=\\ro{\\dfrac{2}{13}}$"
+     },
+     {
+      "enunciado": "Se elige al azar una persona. Si se sabe que es «No usa lentes», ¿cuál es la probabilidad de que sea del grupo «Hombre»?\\\\ $\\begin{array}{|c|c|c|c|}\\hline  & \\text{Usa lentes} & \\text{No usa lentes} & \\text{Total}\\\\\\hline \\text{Hombre} & 11 & 16 & 27\\\\\\text{Mujer} & 40 & 34 & 74\\\\\\hline \\text{Total} & 51 & 50 & 101\\\\\\hline \\end{array}$",
+      "solucion": "$P=\\dfrac{16}{50}=\\ro{\\dfrac{8}{25}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-02",
+   "titulo": "Fórmula de la probabilidad condicional",
+   "explicacion": "Si $P(B)>0$, la probabilidad de $A$ dado $B$ es la razón entre la probabilidad de que ocurran ambos y la probabilidad de $B$.",
+   "definicion": "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(B)=0{,}5$, $P(A\\cap B)=0{,}2$.",
+     "resolucion": "$P(A\\mid B)=\\ro{0{,}4}$."
+    },
+    {
+     "enunciado": "Dos dados: suma $7$ si el primero es $3$.",
+     "resolucion": "$\\dfrac{1/36}{6/36}=\\ro{\\dfrac16}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $P(B)=0{,}5$ y $P(A\\cap B)=0{,}1$, calcula $P(A\\mid B)$.",
+      "solucion": "$\\dfrac{0{,}1}{0{,}5}=\\ro{\\dfrac{1}{5}}$"
+     },
+     {
+      "enunciado": "Si $P(B)=0{,}8$ y $P(A\\cap B)=0{,}5$, calcula $P(A\\mid B)$.",
+      "solucion": "$\\dfrac{0{,}5}{0{,}8}=\\ro{\\dfrac{5}{8}}$"
+     },
+     {
+      "enunciado": "Si $P(B)=0{,}6$ y $P(A\\cap B)=0{,}3$, calcula $P(A\\mid B)$.",
+      "solucion": "$\\dfrac{0{,}3}{0{,}6}=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "Si $P(B)=0{,}6$ y $P(A\\cap B)=0{,}1$, calcula $P(A\\mid B)$.",
+      "solucion": "$\\dfrac{0{,}1}{0{,}6}=\\ro{\\dfrac{1}{6}}$"
+     },
+     {
+      "enunciado": "Si $P(B)=0{,}4$ y $P(A\\cap B)=0{,}1$, calcula $P(A\\mid B)$.",
+      "solucion": "$\\dfrac{0{,}1}{0{,}4}=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Si $P(B)=0{,}6$ y $P(A\\mid B)=\\dfrac{1}{3}$, calcula $P(A\\cap B)$.",
+      "solucion": "$0{,}6\\cdot\\dfrac{1}{3}=\\ro{0{,}2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-03",
+   "titulo": "Árboles y regla multiplicativa",
+   "explicacion": "Despejando la fórmula se obtiene la \\textbf{regla multiplicativa}. En un diagrama de árbol, las probabilidades del segundo nivel son condicionales a la rama anterior y se multiplican a lo largo del camino.",
+   "definicion": "P(A\\cap B)=P(A)\\cdot P(B\\mid A)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4$ blancas y $6$ negras sin reposición: blanca y luego negra.",
+     "resolucion": "$\\dfrac{4}{10}\\cdot\\dfrac69=\\ro{\\dfrac{4}{15}}$."
+    },
+    {
+     "enunciado": "Segunda negra si la primera fue blanca.",
+     "resolucion": "$P(N_2\\mid B_1)=\\ro{\\dfrac69}$."
+    }
+   ],
+   "ilustracion": "[[fig:3M-EST-COND-F014]]",
+   "ejercicios": {
+    "instruccion": "En cada rama la probabilidad es condicional a la rama anterior.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una urna tiene $7$ bolitas blancas y $4$ negras. Se sacan dos sin reposición. ¿Cuál es la probabilidad de que la segunda sea negra, si la primera fue blanca?",
+      "solucion": "$P(N_2\\mid B_1)=\\ro{\\dfrac{2}{5}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $6$ bolitas blancas y $7$ negras. Se sacan dos sin reposición. ¿Cuál es la probabilidad de que la segunda sea negra, si la primera fue blanca?",
+      "solucion": "$P(N_2\\mid B_1)=\\ro{\\dfrac{7}{12}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $5$ bolitas blancas y $6$ negras. Se sacan dos sin reposición. ¿Cuál es la probabilidad de que la segunda sea negra, si la primera fue blanca?",
+      "solucion": "$P(N_2\\mid B_1)=\\ro{\\dfrac{3}{5}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $3$ bolitas blancas y $3$ negras. Se sacan dos sin reposición. ¿Cuál es la probabilidad de que la segunda sea negra, si la primera fue blanca?",
+      "solucion": "$P(N_2\\mid B_1)=\\ro{\\dfrac{3}{5}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas blancas ($B$) y $5$ negras ($N$). Se sacan dos sin reposición. Con el árbol, calcula $P(B\\cap N)$: primera blanca y segunda negra.\\\\[[fig:3M-EST-COND-F001]]",
+      "solucion": "$\\dfrac{4}{9}\\cdot\\dfrac{5}{8}=\\ro{\\dfrac{5}{18}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $3$ bolitas blancas ($B$) y $4$ negras ($N$). Se sacan dos sin reposición. Con el árbol, calcula $P(B\\cap N)$: primera blanca y segunda negra.\\\\[[fig:3M-EST-COND-F002]]",
+      "solucion": "$\\dfrac{3}{7}\\cdot\\dfrac{4}{6}=\\ro{\\dfrac{2}{7}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-04",
+   "titulo": "Eventos independientes",
+   "explicacion": "$A$ y $B$ son \\textbf{independientes} si saber que ocurrió $B$ no cambia la probabilidad de $A$. Se comprueba con cualquiera de las dos condiciones equivalentes.",
+   "definicion": "P(A\\mid B)=P(A)\\quad\\text{o bien}\\quad P(A\\cap B)=P(A)\\cdot P(B)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(A)=0{,}5$, $P(B)=0{,}4$, $P(A\\cap B)=0{,}2$.",
+     "resolucion": "$0{,}5\\cdot0{,}4=0{,}2$: \\ro{independientes}."
+    },
+    {
+     "enunciado": "En la tabla de lentes: $P(\\text{lentes}\\mid\\text{hombre})=0{,}4$ y $P(\\text{lentes})=0{,}35$.",
+     "resolucion": "\\ro{No son independientes}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Son independientes si $P(A\\cap B)=P(A)\\cdot P(B)$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $A$ y $B$ son independientes, con $P(A)=0{,}3$ y $P(B)=0{,}8$, calcula $P(A\\cap B)$ y $P(A\\mid B)$.",
+      "solucion": "$P(A\\cap B)=\\ro{0{,}24}$; $P(A\\mid B)=P(A)=\\ro{0{,}3}$"
+     },
+     {
+      "enunciado": "Si $A$ y $B$ son independientes, con $P(A)=0{,}9$ y $P(B)=0{,}5$, calcula $P(A\\cap B)$ y $P(A\\mid B)$.",
+      "solucion": "$P(A\\cap B)=\\ro{0{,}45}$; $P(A\\mid B)=P(A)=\\ro{0{,}9}$"
+     },
+     {
+      "enunciado": "Si $A$ y $B$ son independientes, con $P(A)=0{,}8$ y $P(B)=0{,}8$, calcula $P(A\\cap B)$ y $P(A\\mid B)$.",
+      "solucion": "$P(A\\cap B)=\\ro{0{,}64}$; $P(A\\mid B)=P(A)=\\ro{0{,}8}$"
+     },
+     {
+      "enunciado": "Si $A$ y $B$ son independientes, con $P(A)=0{,}7$ y $P(B)=0{,}4$, calcula $P(A\\cap B)$ y $P(A\\mid B)$.",
+      "solucion": "$P(A\\cap B)=\\ro{0{,}28}$; $P(A\\mid B)=P(A)=\\ro{0{,}7}$"
+     },
+     {
+      "enunciado": "Si $A$ y $B$ son independientes, con $P(A)=0{,}8$ y $P(B)=0{,}6$, calcula $P(A\\cap B)$ y $P(A\\mid B)$.",
+      "solucion": "$P(A\\cap B)=\\ro{0{,}48}$; $P(A\\mid B)=P(A)=\\ro{0{,}8}$"
+     },
+     {
+      "enunciado": "Si $P(A)=0{,}6$, $P(B)=0{,}7$ y $P(A\\cap B)=0{,}42$, ¿son $A$ y $B$ independientes?",
+      "solucion": "$P(A)\\cdot P(B)=0{,}42$$=P(A\\cap B)$: \\ro{sí son independientes}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-05",
+   "titulo": "Probabilidad total",
+   "explicacion": "Si los eventos $A_1, A_2,\\ldots$ no se superponen y cubren todo el espacio muestral, la probabilidad de $B$ es la suma de las probabilidades de todos los caminos que llegan a $B$.",
+   "definicion": "P(B)=P(A_1)\\,P(B\\mid A_1)+P(A_2)\\,P(B\\mid A_2)+\\cdots",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Máquina A: $60\\%$ con $2\\%$ defectuosos; B: $40\\%$ con $5\\%$.",
+     "resolucion": "$P(D)=0{,}012+0{,}02=\\ro{0{,}032}$."
+    },
+    {
+     "enunciado": "¿Qué representa cada sumando?",
+     "resolucion": "Un \\ro{camino del árbol}."
+    }
+   ],
+   "ilustracion": "[[fig:3M-EST-COND-F015]]",
+   "ejercicios": {
+    "instruccion": "Suma las probabilidades de todos los caminos que llevan al evento.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $60\\%$ con un $2\\%$ de defectuosos, la máquina B produce el $40\\%$ con un $6\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?",
+      "solucion": "$P(D)=0{,}6\\cdot0{,}02+0{,}4\\cdot0{,}06=\\ro{0{,}036}$"
+     },
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $55\\%$ con un $6\\%$ de defectuosos, la máquina B produce el $45\\%$ con un $2\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?",
+      "solucion": "$P(D)=0{,}55\\cdot0{,}06+0{,}45\\cdot0{,}02=\\ro{0{,}042}$"
+     },
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $55\\%$ con un $3\\%$ de defectuosos, la máquina B produce el $45\\%$ con un $6\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?",
+      "solucion": "$P(D)=0{,}55\\cdot0{,}03+0{,}45\\cdot0{,}06=\\ro{0{,}0435}$"
+     },
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $35\\%$ con un $4\\%$ de defectuosos, la máquina B produce el $65\\%$ con un $4\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?",
+      "solucion": "$P(D)=0{,}35\\cdot0{,}04+0{,}65\\cdot0{,}04=\\ro{0{,}04}$"
+     },
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $35\\%$ con un $6\\%$ de defectuosos, la máquina B produce el $65\\%$ con un $4\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?",
+      "solucion": "$P(D)=0{,}35\\cdot0{,}06+0{,}65\\cdot0{,}04=\\ro{0{,}047}$"
+     },
+     {
+      "enunciado": "En una fábrica, la máquina A produce el $60\\%$ con un $3\\%$ de defectuosos, la máquina B produce el $40\\%$ con un $1\\%$ de defectuosos. ¿Cuál es la probabilidad de que un artículo elegido al azar sea defectuoso?\\\\[[fig:3M-EST-COND-F009]]",
+      "solucion": "$P(D)=0{,}6\\cdot0{,}03+0{,}4\\cdot0{,}01=\\ro{0{,}022}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-06",
+   "titulo": "Teorema de Bayes",
+   "explicacion": "El \\textbf{teorema de Bayes} permite «invertir» la condición: conociendo $P(B\\mid A_i)$, calcula $P(A_i\\mid B)$, la probabilidad de la causa dado el efecto observado.",
+   "definicion": "P(A_i\\mid B)=\\dfrac{P(A_i)\\,P(B\\mid A_i)}{P(B)}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Defectuoso: ¿de la máquina A?",
+     "resolucion": "$\\dfrac{0{,}012}{0{,}032}=\\ro{0{,}375}$."
+    },
+    {
+     "enunciado": "Test positivo, prevalencia $1\\%$.",
+     "resolucion": "Puede ser \\ro{baja} aunque el test sea bueno."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Divide el camino favorable por la probabilidad total.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $P(D)=0{,}056$ y $P(A\\cap D)=0{,}024$, calcula $P(A\\mid D)$.",
+      "solucion": "$\\dfrac{0{,}024}{0{,}056}\\approx\\ro{0{,}429}$"
+     },
+     {
+      "enunciado": "Si $P(D)=0{,}055$ y $P(A\\cap D)=0{,}025$, calcula $P(A\\mid D)$.",
+      "solucion": "$\\dfrac{0{,}025}{0{,}055}\\approx\\ro{0{,}455}$"
+     },
+     {
+      "enunciado": "Si $P(D)=0{,}022$ y $P(A\\cap D)=0{,}007$, calcula $P(A\\mid D)$.",
+      "solucion": "$\\dfrac{0{,}007}{0{,}022}\\approx\\ro{0{,}318}$"
+     },
+     {
+      "enunciado": "Si $P(D)=0{,}05$ y $P(A\\cap D)=0{,}018$, calcula $P(A\\mid D)$.",
+      "solucion": "$\\dfrac{0{,}018}{0{,}05}\\approx\\ro{0{,}36}$"
+     },
+     {
+      "enunciado": "La máquina A produce el $50\\%$ de los artículos con $5\\%$ de defectuosos y la B el $50\\%$ con $4\\%$. Si un artículo resultó defectuoso, ¿cuál es la probabilidad de que venga de la máquina A?",
+      "solucion": "$P(A\\mid D)=\\dfrac{0{,}5\\cdot0{,}05}{0{,}045}\\approx\\ro{0{,}556}$"
+     },
+     {
+      "enunciado": "La máquina A produce el $60\\%$ de los artículos con $5\\%$ de defectuosos y la B el $40\\%$ con $4\\%$. Si un artículo resultó defectuoso, ¿cuál es la probabilidad de que venga de la máquina A?",
+      "solucion": "$P(A\\mid D)=\\dfrac{0{,}6\\cdot0{,}05}{0{,}046}\\approx\\ro{0{,}652}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "3M-EST-COND-07",
+   "titulo": "Decisiones en situaciones de incerteza",
+   "explicacion": "Para decidir con información probabilística hay que identificar qué condicional se informa y cuál se necesita. Confundir $P(A\\mid B)$ con $P(B\\mid A)$ es un error frecuente en noticias y diagnósticos.",
+   "definicion": "P(A\\mid B)\\ne P(B\\mid A)\\ \\text{en general}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "«El $80\\%$ de los accidentados no usaba casco».",
+     "resolucion": "Es $\\ro{P(\\text{sin casco}\\mid\\text{accidente})}$."
+    },
+    {
+     "enunciado": "Test con $99\\%$ de acierto y enfermedad rara.",
+     "resolucion": "Conviene \\ro{confirmar} los positivos."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica qué condicional se informa y cuál se necesita para decidir.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El $61\\%$ de quienes estudian aprueba y el $41\\%$ de quienes no estudian aprueba. Escribe ambas probabilidades condicionales. ¿Conviene estudiar?",
+      "solucion": "$P(Ap\\mid E)=0{,}61$, $P(Ap\\mid \\bar E)=0{,}41$: \\ro{sí conviene}."
+     },
+     {
+      "enunciado": "El $78\\%$ de quienes estudian aprueba y el $49\\%$ de quienes no estudian aprueba. Escribe ambas probabilidades condicionales. ¿Conviene estudiar?",
+      "solucion": "$P(Ap\\mid E)=0{,}78$, $P(Ap\\mid \\bar E)=0{,}49$: \\ro{sí conviene}."
+     },
+     {
+      "enunciado": "El $60\\%$ de quienes estudian aprueba y el $37\\%$ de quienes no estudian aprueba. Escribe ambas probabilidades condicionales. ¿Conviene estudiar?",
+      "solucion": "$P(Ap\\mid E)=0{,}6$, $P(Ap\\mid \\bar E)=0{,}37$: \\ro{sí conviene}."
+     },
+     {
+      "enunciado": "El $76\\%$ de quienes estudian aprueba y el $40\\%$ de quienes no estudian aprueba. Escribe ambas probabilidades condicionales. ¿Conviene estudiar?",
+      "solucion": "$P(Ap\\mid E)=0{,}76$, $P(Ap\\mid \\bar E)=0{,}4$: \\ro{sí conviene}."
+     },
+     {
+      "enunciado": "El tratamiento A cura al $85\\%$ de los pacientes y el B al $79\\%$, en pacientes con la misma condición. ¿Cuál elegirías y qué información adicional pedirías?",
+      "solucion": "El \\ro{A}, con mayor $P(\\text{cura}\\mid\\text{tratamiento})$; pediría efectos adversos, costo y tamaño de las muestras."
+     },
+     {
+      "enunciado": "El tratamiento A cura al $83\\%$ de los pacientes y el B al $90\\%$, en pacientes con la misma condición. ¿Cuál elegirías y qué información adicional pedirías?",
+      "solucion": "El \\ro{B}, con mayor $P(\\text{cura}\\mid\\text{tratamiento})$; pediría efectos adversos, costo y tamaño de las muestras."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "contenido": "4M-EST-BIN",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Distribución binomial",
+  "oa": {
+   "numero": "2",
+   "texto": "Fundamentar decisiones en situaciones de incerteza a partir del análisis crítico de datos estadísticos y con base en los modelos binomial y normal."
+  },
+  "objetivo": "Reconocer y aplicar el modelo binomial: calcular probabilidades puntuales y acumuladas, su valor esperado y varianza, e interpretar su gráfico para tomar decisiones.",
+  "indicadores": [
+   "Identifican experimentos de Bernoulli y variables binomiales.",
+   "Calculan coeficientes binomiales y usan el triángulo de Pascal.",
+   "Calculan $P(X=k)$ en una binomial.",
+   "Calculan probabilidades acumuladas.",
+   "Calculan $E(X)=np$ y $V(X)=npq$.",
+   "Interpretan el gráfico de la binomial y fundamentan decisiones."
+  ],
+  "definicion": "$X\\sim B(n;p)$: $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$, $E(X)=np$, $V(X)=np(1-p)$.",
+  "ejemplo": "Al lanzar $4$ monedas, $P(\\text{exactamente }2\\text{ caras})=6\\cdot\\frac{1}{16}=\\frac38$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-EST-BIN-01",
+   "titulo": "Experimento de Bernoulli",
+   "explicacion": "Un \\textbf{experimento de Bernoulli} tiene solo dos resultados: \\textbf{éxito}, con probabilidad $p$, y \\textbf{fracaso}, con probabilidad $q=1-p$. La variable $X$ vale $1$ si hay éxito y $0$ si no.",
+   "definicion": "P(X=1)=p\\qquad P(X=0)=q=1-p\\qquad E(X)=p\\qquad V(X)=pq",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Lanzar un dado; éxito: sale $6$.",
+     "resolucion": "$p=\\ro{\\dfrac16}$, $q=\\ro{\\dfrac56}$."
+    },
+    {
+     "enunciado": "$V(X)$ con $p=0{,}2$.",
+     "resolucion": "$0{,}2\\cdot0{,}8=\\ro{0{,}16}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica el éxito, su probabilidad $p$ y el fracaso $q=1-p$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el experimento «sacar una bolita de una urna con $3$ rojas y $7$ azules», el éxito es «es roja». Calcula $p$ y $q$.",
+      "solucion": "$p=\\ro{\\dfrac{3}{10}}$, $q=\\ro{\\dfrac{7}{10}}$"
+     },
+     {
+      "enunciado": "En el experimento «lanzar una moneda», el éxito es «sale cara». Calcula $p$ y $q$.",
+      "solucion": "$p=\\ro{\\dfrac{1}{2}}$, $q=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "En el experimento «responder al azar una pregunta de $5$ alternativas», el éxito es «acierta». Calcula $p$ y $q$.",
+      "solucion": "$p=\\ro{\\dfrac{1}{5}}$, $q=\\ro{\\dfrac{4}{5}}$"
+     },
+     {
+      "enunciado": "En el experimento «sacar una carta de un naipe inglés», el éxito es «es de corazón». Calcula $p$ y $q$.",
+      "solucion": "$p=\\ro{\\dfrac{1}{4}}$, $q=\\ro{\\dfrac{3}{4}}$"
+     },
+     {
+      "enunciado": "En el experimento «lanzar un dado», el éxito es «sale un número mayor que $4$». Calcula $p$ y $q$.",
+      "solucion": "$p=\\ro{\\dfrac{1}{3}}$, $q=\\ro{\\dfrac{2}{3}}$"
+     },
+     {
+      "enunciado": "Una variable de Bernoulli tiene $p=\\dfrac{1}{2}$. Calcula $E(X)$ y $V(X)$.",
+      "solucion": "$E(X)=p=\\ro{\\dfrac{1}{2}}$; $V(X)=pq=\\ro{\\dfrac{1}{4}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-BIN-02",
+   "titulo": "Coeficiente binomial y triángulo de Pascal",
+   "explicacion": "El \\textbf{coeficiente binomial} $\\binom{n}{k}$ cuenta las formas de ubicar $k$ éxitos en $n$ ensayos. Sus valores forman el \\textbf{triángulo de Pascal}: cada número es la suma de los dos que están sobre él.",
+   "definicion": "\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}\\qquad\\dbinom{n}{k}=\\dbinom{n-1}{k-1}+\\dbinom{n-1}{k}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dbinom52$",
+     "resolucion": "$\\ro{10}$."
+    },
+    {
+     "enunciado": "Fila $4$ de Pascal.",
+     "resolucion": "$\\ro{1,\\ 4,\\ 6,\\ 4,\\ 1}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $\\binom{n}{k}=\\dfrac{n!}{k!(n-k)!}$ o el triángulo de Pascal.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula $\\dbinom{8}{1}$.",
+      "solucion": "$\\dfrac{8!}{1!\\,7!}=\\ro{8}$"
+     },
+     {
+      "enunciado": "Calcula $\\dbinom{4}{1}$.",
+      "solucion": "$\\dfrac{4!}{1!\\,3!}=\\ro{4}$"
+     },
+     {
+      "enunciado": "Calcula $\\dbinom{7}{2}$.",
+      "solucion": "$\\dfrac{7!}{2!\\,5!}=\\ro{21}$"
+     },
+     {
+      "enunciado": "Calcula $\\dbinom{6}{1}$.",
+      "solucion": "$\\dfrac{6!}{1!\\,5!}=\\ro{6}$"
+     },
+     {
+      "enunciado": "Calcula $\\dbinom{5}{1}$.",
+      "solucion": "$\\dfrac{5!}{1!\\,4!}=\\ro{5}$"
+     },
+     {
+      "enunciado": "Escribe la fila $6$ del triángulo de Pascal y úsala para obtener $\\dbinom{6}{k}$ para $k=0,\\ldots,6$.",
+      "solucion": "$\\ro{1,\\ 6,\\ 15,\\ 20,\\ 15,\\ 6,\\ 1}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-BIN-03",
+   "titulo": "Función de probabilidad binomial",
+   "explicacion": "Si se repite $n$ veces, de forma independiente, un experimento de Bernoulli con probabilidad de éxito $p$, el número de éxitos $X$ tiene \\textbf{distribución binomial} $B(n;p)$.",
+   "definicion": "P(X=k)=\\dbinom{n}{k}\\,p^k\\,q^{\\,n-k},\\quad k=0,1,\\ldots,n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Requisitos: $n$ fijo, ensayos independientes, dos resultados y $p$ constante."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$4$ monedas: exactamente $2$ caras.",
+     "resolucion": "$6\\cdot\\left(\\dfrac12\\right)^4=\\ro{\\dfrac38}$."
+    },
+    {
+     "enunciado": "$B(5;\\,0{,}2)$: $P(X=1)$.",
+     "resolucion": "$5\\cdot0{,}2\\cdot0{,}8^4\\approx\\ro{0{,}4096}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $P(X=k)=\\binom{n}{k}p^kq^{n-k}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $X\\sim B(4;\\,\\dfrac{3}{5})$, calcula $P(X=2)$.",
+      "solucion": "$\\dbinom{4}{2}\\left(\\dfrac{3}{5}\\right)^{2}\\left(\\dfrac{2}{5}\\right)^{2}=\\ro{\\dfrac{216}{625}}$$\\approx0{,}3456$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(3;\\,\\dfrac{1}{4})$, calcula $P(X=1)$.",
+      "solucion": "$\\dbinom{3}{1}\\left(\\dfrac{1}{4}\\right)^{1}\\left(\\dfrac{3}{4}\\right)^{2}=\\ro{\\dfrac{27}{64}}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(3;\\,\\dfrac{1}{2})$, calcula $P(X=1)$.",
+      "solucion": "$\\dbinom{3}{1}\\left(\\dfrac{1}{2}\\right)^{1}\\left(\\dfrac{1}{2}\\right)^{2}=\\ro{\\dfrac{3}{8}}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(3;\\,\\dfrac{3}{5})$, calcula $P(X=1)$.",
+      "solucion": "$\\dbinom{3}{1}\\left(\\dfrac{3}{5}\\right)^{1}\\left(\\dfrac{2}{5}\\right)^{2}=\\ro{\\dfrac{36}{125}}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(3;\\,\\dfrac{9}{10})$, calcula $P(X=2)$.",
+      "solucion": "$\\dbinom{3}{2}\\left(\\dfrac{9}{10}\\right)^{2}\\left(\\dfrac{1}{10}\\right)^{1}=\\ro{\\dfrac{243}{1000}}$$\\approx0{,}243$"
+     },
+     {
+      "enunciado": "La probabilidad de que un tirador acierte al blanco es $0{,}25$. Si se observan $8$ disparos independientes, ¿cuál es la probabilidad de obtener exactamente $2$ aciertos?",
+      "solucion": "$\\dbinom{8}{2}\\cdot0{,}25^{2}\\cdot0{,}75^{6}\\approx\\ro{0{,}3115}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-BIN-04",
+   "titulo": "Probabilidades acumuladas",
+   "explicacion": "Para «a lo más $k$» se suman las probabilidades de $0$ a $k$; para «al menos $k$» conviene usar el complemento.",
+   "definicion": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)\\qquad P(X\\ge1)=1-q^n",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$B(4;\\,0{,}5)$: $P(X\\le1)$.",
+     "resolucion": "$\\dfrac{1}{16}+\\dfrac{4}{16}=\\ro{\\dfrac{5}{16}}$."
+    },
+    {
+     "enunciado": "$B(3;\\,0{,}1)$: al menos un éxito.",
+     "resolucion": "$1-0{,}9^3=\\ro{0{,}271}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Suma probabilidades o usa el complemento.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $X\\sim B(4;\\,\\dfrac{4}{5})$, calcula $P(X\\ge1)$ usando el complemento.",
+      "solucion": "$1-\\left(\\dfrac{1}{5}\\right)^{4}=\\ro{\\dfrac{624}{625}}$$\\approx0{,}9984$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(5;\\,\\dfrac{3}{5})$, calcula $P(X\\ge1)$ usando el complemento.",
+      "solucion": "$1-\\left(\\dfrac{2}{5}\\right)^{5}=\\ro{\\dfrac{3093}{3125}}$$\\approx0{,}9898$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(5;\\,\\dfrac{1}{4})$, calcula $P(X\\ge1)$ usando el complemento.",
+      "solucion": "$1-\\left(\\dfrac{3}{4}\\right)^{5}=\\ro{\\dfrac{781}{1024}}$$\\approx0{,}7627$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(4;\\,\\dfrac{1}{4})$, calcula $P(X\\ge1)$ usando el complemento.",
+      "solucion": "$1-\\left(\\dfrac{3}{4}\\right)^{4}=\\ro{\\dfrac{175}{256}}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(5;\\,\\dfrac{1}{5})$, calcula $P(X\\ge1)$ usando el complemento.",
+      "solucion": "$1-\\left(\\dfrac{4}{5}\\right)^{5}=\\ro{\\dfrac{2101}{3125}}$$\\approx0{,}6723$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(4;\\,0{,}6)$, calcula $P(X\\le1)$.",
+      "solucion": "$\\sum_{j=0}^{1}P(X=j)\\approx\\ro{0{,}1792}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-BIN-05",
+   "titulo": "Valor esperado y varianza",
+   "explicacion": "En una binomial, el número esperado de éxitos es $np$ y la varianza es $npq$.",
+   "definicion": "E(X)=np\\qquad V(X)=npq\\qquad\\sigma=\\sqrt{npq}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$B(100;\\,0{,}3)$.",
+     "resolucion": "$E=\\ro{30}$, $V=\\ro{21}$."
+    },
+    {
+     "enunciado": "$\\sigma$.",
+     "resolucion": "$\\sqrt{21}\\approx\\ro{4{,}58}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "$E(X)=np$, $V(X)=npq$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $X\\sim B(40;\\,0{,}6)$, calcula $E(X)$.",
+      "solucion": "$np=40\\cdot0{,}6=\\ro{24}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(50;\\,0{,}3)$, calcula $E(X)$.",
+      "solucion": "$np=50\\cdot0{,}3=\\ro{15}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(40;\\,0{,}9)$, calcula $E(X)$.",
+      "solucion": "$np=40\\cdot0{,}9=\\ro{36}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(50;\\,0{,}7)$, calcula $E(X)$.",
+      "solucion": "$np=50\\cdot0{,}7=\\ro{35}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(40;\\,0{,}3)$, calcula $E(X)$.",
+      "solucion": "$np=40\\cdot0{,}3=\\ro{12}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(50;\\,0{,}1)$, calcula la varianza y la desviación estándar.",
+      "solucion": "$npq=\\ro{4{,}5}$; $\\sigma\\approx\\ro{2{,}12}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-BIN-06",
+   "titulo": "Gráfico de la binomial y decisiones",
+   "explicacion": "El gráfico de bastones de $B(n;p)$ es simétrico si $p=0{,}5$, tiene cola a la derecha si $p<0{,}5$ y a la izquierda si $p>0{,}5$. Un resultado alejado más de $2$ o $3$ desviaciones de $np$ es poco probable y hace dudar del modelo.",
+   "definicion": "\\text{resultado sorprendente: }|x-np|>2\\sigma",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$B(4;\\,0{,}5)$.",
+     "resolucion": "Simétrica, máximo en $\\ro{X=2}$."
+    },
+    {
+     "enunciado": "$9$ aciertos de $10$ al azar.",
+     "resolucion": "$P\\approx\\ro{0{,}0107}$: poco probable."
+    }
+   ],
+   "ilustracion": "[[fig:4M-EST-BIN-F010]]",
+   "ejercicios": {
+    "instruccion": "Usa el gráfico, la media y la desviación para decidir si un resultado es sorprendente.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El gráfico muestra la distribución $B(4;\\,0{,}75)$. ¿Qué valor de $X$ es el más probable?\\\\[[fig:4M-EST-BIN-F001]]",
+      "solucion": "$X=\\ro{3}$"
+     },
+     {
+      "enunciado": "El gráfico muestra la distribución $B(5;\\,0{,}25)$. ¿Qué valor de $X$ es el más probable?\\\\[[fig:4M-EST-BIN-F002]]",
+      "solucion": "$X=\\ro{1}$"
+     },
+     {
+      "enunciado": "El gráfico muestra la distribución $B(5;\\,0{,}75)$. ¿Qué valor de $X$ es el más probable?\\\\[[fig:4M-EST-BIN-F003]]",
+      "solucion": "$X=\\ro{4}$"
+     },
+     {
+      "enunciado": "El gráfico muestra la distribución $B(5;\\,0{,}8)$. ¿Qué valor de $X$ es el más probable?\\\\[[fig:4M-EST-BIN-F004]]",
+      "solucion": "$X=\\ro{4}$"
+     },
+     {
+      "enunciado": "Describe la forma del gráfico de $B(4;\\,0{,}2)$ y relaciónala con el valor de $p$.\\\\[[fig:4M-EST-BIN-F005]]",
+      "solucion": "\\ro{Asimétrica a la derecha (cola a la derecha)}: con $p<0{,}5$."
+     },
+     {
+      "enunciado": "Describe la forma del gráfico de $B(6;\\,0{,}25)$ y relaciónala con el valor de $p$.\\\\[[fig:4M-EST-BIN-F006]]",
+      "solucion": "\\ro{Asimétrica a la derecha (cola a la derecha)}: con $p<0{,}5$."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

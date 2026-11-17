@@ -1,0 +1,347 @@
+{
+ "contenido": "8B-EST-COMB",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Principio multiplicativo",
+  "oa": {
+   "numero": "17",
+   "texto": "Explicar el principio combinatorio multiplicativo: a partir de situaciones concretas; representándolo con tablas y árboles regulares, de manera manual y/o con software educativo; utilizándolo para calcular la probabilidad de un evento compuesto."
+  },
+  "objetivo": "Contar posibilidades con listas, tablas, árboles y los principios multiplicativo y aditivo, y usarlas para calcular probabilidades de eventos compuestos.",
+  "indicadores": [
+   "Cuentan posibilidades con listas y tablas.",
+   "Representan experimentos por etapas con diagramas de árbol.",
+   "Aplican el principio multiplicativo.",
+   "Distinguen el principio aditivo del multiplicativo.",
+   "Calculan probabilidades de eventos compuestos.",
+   "Resuelven problemas de conteo con restricciones."
+  ],
+  "definicion": "Si una tarea tiene etapas con $n_1, n_2, \\ldots, n_k$ opciones, hay $n_1\\cdot n_2\\cdot\\ldots\\cdot n_k$ formas de hacerla.",
+  "ejemplo": "Con $3$ poleras, $2$ pantalones y $2$ pares de zapatillas hay $3\\cdot2\\cdot2=12$ tenidas.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-EST-COMB-01",
+   "titulo": "Conteo con listas y tablas",
+   "explicacion": "Para contar las formas en que puede ocurrir algo, se pueden escribir todas las posibilidades de manera \\textbf{ordenada}. Una tabla de doble entrada sirve cuando hay dos etapas: filas para una y columnas para la otra.",
+   "definicion": "\\text{tabla de }m\\times n\\Rightarrow m\\cdot n\\text{ casillas}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$3$ poleras y $2$ pantalones.",
+     "resolucion": "Tabla de $3\\times2$: \\ro{$6$ tenidas}."
+    },
+    {
+     "enunciado": "Cifras $1$, $2$, $3$ sin repetir, dos cifras.",
+     "resolucion": "$12,13,21,23,31,32$: \\ro{$6$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe todas las posibilidades de forma ordenada, sin repetir ni olvidar ninguna.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Sofía tiene $3$ blusas y $2$ faldas. ¿Cuántas tenidas distintas puede formar con una prenda de cada tipo? Haz una tabla.",
+      "solucion": "Tabla de $3\\times2$: $\\ro{6}$ tenidas"
+     },
+     {
+      "enunciado": "Sofía tiene $3$ chaquetas y $3$ bufandas. ¿Cuántas tenidas distintas puede formar con una prenda de cada tipo? Haz una tabla.",
+      "solucion": "Tabla de $3\\times3$: $\\ro{9}$ tenidas"
+     },
+     {
+      "enunciado": "Sofía tiene $4$ polerones y $2$ jeans. ¿Cuántas tenidas distintas puede formar con una prenda de cada tipo? Haz una tabla.",
+      "solucion": "Tabla de $4\\times2$: $\\ro{8}$ tenidas"
+     },
+     {
+      "enunciado": "Sofía tiene $3$ poleras y $3$ pantalones. ¿Cuántas tenidas distintas puede formar con una prenda de cada tipo? Haz una tabla.",
+      "solucion": "Tabla de $3\\times3$: $\\ro{9}$ tenidas"
+     },
+     {
+      "enunciado": "Sofía tiene $2$ poleras y $3$ pantalones. ¿Cuántas tenidas distintas puede formar con una prenda de cada tipo? Haz una tabla.",
+      "solucion": "Tabla de $2\\times3$: $\\ro{6}$ tenidas"
+     },
+     {
+      "enunciado": "Con las cifras $2$, $6$, $9$, sin repetir, escribe todos los números de dos cifras que se pueden formar.",
+      "solucion": "$26$, $29$, $62$, $69$, $92$, $96$: $\\ro{6}$ números"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-COMB-02",
+   "titulo": "Diagramas de árbol",
+   "explicacion": "Un \\textbf{diagrama de árbol} representa un experimento por etapas: de cada opción salen ramas con las opciones de la etapa siguiente. Cada camino de la raíz a un extremo es un resultado.",
+   "definicion": "\\text{resultados}=\\text{cantidad de extremos del árbol}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Tres lanzamientos de una moneda.",
+     "resolucion": "$2\\cdot2\\cdot2=\\ro{8}$ resultados."
+    },
+    {
+     "enunciado": "$2$ entradas, $3$ fondos.",
+     "resolucion": "\\ro{$6$} caminos."
+    }
+   ],
+   "ilustracion": "[[fig:8B-EST-COMB-F007]]",
+   "ejercicios": {
+    "instruccion": "Dibuja una rama por cada opción en cada etapa y cuenta los extremos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Con $2$ blusas y $2$ faldas, el diagrama de árbol muestra todas las tenidas. ¿Cuántas son?\\\\[[fig:8B-EST-COMB-F001]]",
+      "solucion": "$2\\cdot2=\\ro{4}$ tenidas"
+     },
+     {
+      "enunciado": "Con $3$ chaquetas y $3$ bufandas, el diagrama de árbol muestra todas las tenidas. ¿Cuántas son?\\\\[[fig:8B-EST-COMB-F002]]",
+      "solucion": "$3\\cdot3=\\ro{9}$ tenidas"
+     },
+     {
+      "enunciado": "Con $2$ blusas y $3$ faldas, el diagrama de árbol muestra todas las tenidas. ¿Cuántas son?\\\\[[fig:8B-EST-COMB-F003]]",
+      "solucion": "$2\\cdot3=\\ro{6}$ tenidas"
+     },
+     {
+      "enunciado": "Con $2$ polerones y $2$ jeans, el diagrama de árbol muestra todas las tenidas. ¿Cuántas son?\\\\[[fig:8B-EST-COMB-F004]]",
+      "solucion": "$2\\cdot2=\\ro{4}$ tenidas"
+     },
+     {
+      "enunciado": "Con $3$ chaquetas y $2$ bufandas, el diagrama de árbol muestra todas las tenidas. ¿Cuántas son?\\\\[[fig:8B-EST-COMB-F005]]",
+      "solucion": "$3\\cdot2=\\ro{6}$ tenidas"
+     },
+     {
+      "enunciado": "Un menú ofrece $2$ sabores de helado, $2$ tipos de cono y $2$ salsas. Dibuja el diagrama de árbol y cuenta los menús distintos con uno de cada tipo.",
+      "solucion": "El árbol tiene tres niveles: $2\\cdot2\\cdot2=\\ro{8}$ menús"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-COMB-03",
+   "titulo": "Principio multiplicativo",
+   "explicacion": "Si una tarea se hace en etapas, con $n_1$ opciones en la primera, $n_2$ en la segunda, etc., y las opciones de una etapa no dependen de las otras en cantidad, el total de formas es el producto.",
+   "definicion": "\\text{total}=n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Si no se pueden repetir elementos, cada etapa tiene una opción menos que la anterior."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Clave de $4$ dígitos.",
+     "resolucion": "$10^4=\\ro{10{.}000}$."
+    },
+    {
+     "enunciado": "Presidente y secretario entre $30$.",
+     "resolucion": "$30\\cdot29=\\ro{870}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica la cantidad de opciones de cada etapa.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se lanzan $3$ dados. ¿Cuántos resultados posibles hay?",
+      "solucion": "$6^3=\\ro{216}$"
+     },
+     {
+      "enunciado": "Se lanzan $4$ monedas. ¿Cuántos resultados posibles hay?",
+      "solucion": "$2^4=\\ro{16}$"
+     },
+     {
+      "enunciado": "Una clave de bicicleta tiene $3$ ruedas con los dígitos del $0$ al $9$. ¿Cuántas claves distintas hay?",
+      "solucion": "$10^3=\\ro{1{.}000}$"
+     },
+     {
+      "enunciado": "Se lanzan $2$ dados. ¿Cuántos resultados posibles hay?",
+      "solucion": "$6^2=\\ro{36}$"
+     },
+     {
+      "enunciado": "Se lanzan $5$ monedas. ¿Cuántos resultados posibles hay?",
+      "solucion": "$2^5=\\ro{32}$"
+     },
+     {
+      "enunciado": "Un código tiene $2$ vocales (pueden repetirse) seguidas de $3$ dígitos. ¿Cuántos códigos distintos hay?",
+      "solucion": "$5^2\\cdot10^3=\\ro{25{.}000}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-COMB-04",
+   "titulo": "Principio aditivo",
+   "explicacion": "Si una tarea se puede hacer de una forma \\textbf{o} de otra, y no se pueden hacer ambas a la vez, el total de formas es la suma.",
+   "definicion": "\\text{«o»}\\Rightarrow+\\qquad\\text{«y»}\\Rightarrow\\cdot",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$5$ buses o $3$ vuelos.",
+     "resolucion": "$5+3=\\ro{8}$ opciones."
+    },
+    {
+     "enunciado": "$2$ caminos directos o $3\\cdot2$ pasando por la plaza.",
+     "resolucion": "$2+6=\\ro{8}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Si se elige una opción «u» otra, se suman; si se eligen ambas, se multiplican.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Para ir de Temuco a Santiago se puede viajar en $6$ buses distintos o en $3$ vuelos. ¿Cuántas opciones hay en total?",
+      "solucion": "Se usa uno u otro: $6+3=\\ro{9}$"
+     },
+     {
+      "enunciado": "Para ir de Temuco a Santiago se puede viajar en $8$ buses distintos o en $7$ vuelos. ¿Cuántas opciones hay en total?",
+      "solucion": "Se usa uno u otro: $8+7=\\ro{15}$"
+     },
+     {
+      "enunciado": "Para ir de Temuco a Santiago se puede viajar en $6$ buses distintos o en $7$ vuelos. ¿Cuántas opciones hay en total?",
+      "solucion": "Se usa uno u otro: $6+7=\\ro{13}$"
+     },
+     {
+      "enunciado": "Para ir de Temuco a Santiago se puede viajar en $8$ buses distintos o en $3$ vuelos. ¿Cuántas opciones hay en total?",
+      "solucion": "Se usa uno u otro: $8+3=\\ro{11}$"
+     },
+     {
+      "enunciado": "Para ir de Temuco a Santiago se puede viajar en $4$ buses distintos o en $5$ vuelos. ¿Cuántas opciones hay en total?",
+      "solucion": "Se usa uno u otro: $4+5=\\ro{9}$"
+     },
+     {
+      "enunciado": "Una librería tiene $3$ novelas, $3$ cómics y $2$ libros de poesía. Se regala uno. ¿De cuántas formas? ¿Y si se regalan una novela y un cómic?",
+      "solucion": "Uno: $3+3+2=\\ro{8}$; novela y cómic: $3\\cdot3=\\ro{9}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-COMB-05",
+   "titulo": "Probabilidad de eventos compuestos",
+   "explicacion": "Con el principio multiplicativo se cuentan los casos posibles de un experimento compuesto (moneda y dado, varios dígitos) y luego se aplica la regla de Laplace.",
+   "definicion": "P(A)=\\dfrac{\\text{casos favorables}}{n_1\\cdot n_2\\cdot\\ldots}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Moneda y dado: cara y par.",
+     "resolucion": "$\\dfrac{3}{12}=\\ro{\\dfrac14}$."
+    },
+    {
+     "enunciado": "Clave de $3$ dígitos, todos pares.",
+     "resolucion": "$\\dfrac{125}{1000}=\\ro{\\dfrac18}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Cuenta los casos posibles con el principio multiplicativo y aplica la regla de Laplace.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se lanzan una moneda y un dado. ¿Cuál es la probabilidad de obtener cara y un número par?",
+      "solucion": "Casos posibles $2\\cdot6=12$; favorables $3$: $P=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Se lanzan una moneda y un dado. ¿Cuál es la probabilidad de obtener sello y un número mayor que $4$?",
+      "solucion": "Casos posibles $2\\cdot6=12$; favorables $2$: $P=\\ro{\\dfrac{1}{6}}$"
+     },
+     {
+      "enunciado": "Se lanzan una moneda y un dado. ¿Cuál es la probabilidad de obtener cara y un $6$?",
+      "solucion": "Casos posibles $2\\cdot6=12$; favorables $1$: $P=\\ro{\\dfrac{1}{12}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos dados. Usa el principio multiplicativo para contar los casos y calcula la probabilidad de que la suma sea $4$.",
+      "solucion": "$6\\cdot6=36$ casos; favorables $3$: $P=\\ro{\\dfrac{1}{12}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos dados. Usa el principio multiplicativo para contar los casos y calcula la probabilidad de que ambos sean $6$.",
+      "solucion": "$6\\cdot6=36$ casos; favorables $1$: $P=\\ro{\\dfrac{1}{36}}$"
+     },
+     {
+      "enunciado": "Una clave de $3$ dígitos (del $0$ al $9$) se elige al azar. ¿Cuál es la probabilidad de que todos sus dígitos sean pares?",
+      "solucion": "$\\dfrac{5^3}{10^3}=\\ro{\\dfrac{1}{8}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-COMB-06",
+   "titulo": "Problemas de conteo",
+   "explicacion": "Para resolver un problema de conteo: identifica las etapas, decide si las opciones se suman (una u otra) o se multiplican (una y otra), y revisa si se pueden repetir elementos o si hay restricciones (como que un número no empiece con $0$).",
+   "definicion": "\\text{etapas}\\to\\text{opciones por etapa}\\to\\text{producto}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Conviene empezar por la etapa con más restricciones (la primera cifra, la última si debe ser par)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Podio con $6$ atletas.",
+     "resolucion": "$6\\cdot5\\cdot4=\\ro{120}$."
+    },
+    {
+     "enunciado": "Números de $3$ cifras distintas.",
+     "resolucion": "$9\\cdot9\\cdot8=\\ro{648}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica las etapas y cuántas opciones tiene cada una.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $3$ libros distintos en una repisa?",
+      "solucion": "$3\\cdot2\\cdot1=\\ro{6}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $4$ libros distintos en una repisa?",
+      "solucion": "$4\\cdot3\\cdot2\\cdot1=\\ro{24}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden ordenar $5$ libros distintos en una repisa?",
+      "solucion": "$5\\cdot4\\cdot3\\cdot2\\cdot1=\\ro{120}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden sentar $3$ amigos en una fila de $3$ asientos?",
+      "solucion": "$3\\cdot2\\cdot1=\\ro{6}$"
+     },
+     {
+      "enunciado": "¿De cuántas formas se pueden sentar $4$ amigos en una fila de $4$ asientos?",
+      "solucion": "$4\\cdot3\\cdot2\\cdot1=\\ro{24}$"
+     },
+     {
+      "enunciado": "En una carrera participan $4$ atletas. ¿De cuántas formas pueden quedar el primer, segundo y tercer lugar?",
+      "solucion": "$4\\cdot3\\cdot2=\\ro{24}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

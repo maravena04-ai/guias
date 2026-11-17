@@ -1,0 +1,401 @@
+{
+ "contenido": "7B-EST-PROB",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Probabilidad experimental y teórica",
+  "oa": {
+   "numero": "17 y 18",
+   "texto": "Explicar las probabilidades de eventos obtenidos por medio de experimentos de manera manual y/o con software educativo: estimándolas de manera intuitiva; utilizando frecuencias relativas; relacionándolas con razones, fracciones o porcentaje. Comparar las frecuencias relativas de un evento obtenidas al repetir un experimento de forma manual y/o con software educativo, con la probabilidad obtenida de manera teórica, usando diagramas de árbol, tablas o gráficos."
+  },
+  "objetivo": "Estimar probabilidades con frecuencias relativas, calcularlas con la regla de Laplace y comparar ambas al aumentar las repeticiones.",
+  "indicadores": [
+   "Describen el espacio muestral y los eventos de un experimento.",
+   "Estiman probabilidades con frecuencias relativas.",
+   "Calculan probabilidades con la regla de Laplace.",
+   "Expresan probabilidades como fracción, decimal y porcentaje.",
+   "Usan árboles y tablas para contar casos.",
+   "Comparan la frecuencia relativa con la probabilidad teórica.",
+   "Resuelven problemas y juegos de azar."
+  ],
+  "definicion": "La probabilidad de un evento mide qué tan posible es que ocurra: es un número entre $0$ y $1$.",
+  "ejemplo": "Al lanzar un dado, $P(\\text{par})=\\dfrac36=\\dfrac12=50\\%$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-EST-PROB-01",
+   "titulo": "Experimentos aleatorios, espacio muestral y eventos",
+   "explicacion": "Un \\textbf{experimento aleatorio} es aquel cuyo resultado no se puede predecir, aunque se conocen todos los resultados posibles. El \\textbf{espacio muestral} $\\Omega$ es el conjunto de todos los resultados, y un \\textbf{evento} es una parte de él. Un evento es \\textbf{seguro} si siempre ocurre e \\textbf{imposible} si nunca ocurre.",
+   "definicion": "\\Omega_{\\text{dado}}=\\{1,2,3,4,5,6\\}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Evento «obtener par» al lanzar un dado.",
+     "resolucion": "$A=\\ro{\\{2,4,6\\}}$."
+    },
+    {
+     "enunciado": "«Obtener $7$» con un dado.",
+     "resolucion": "Evento \\ro{imposible}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe todos los resultados posibles del experimento y los que cumplen el evento.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe el espacio muestral del experimento: lanzar dos monedas.",
+      "solucion": "$\\Omega=\\ro{\\{CC,CS,SC,SS\\}}$, con $4$ resultados"
+     },
+     {
+      "enunciado": "Escribe el espacio muestral del experimento: girar una ruleta con los números del $1$ al $8$.",
+      "solucion": "$\\Omega=\\ro{\\{1,2,\\ldots,8\\}}$, con $8$ resultados"
+     },
+     {
+      "enunciado": "Escribe el espacio muestral del experimento: lanzar una moneda.",
+      "solucion": "$\\Omega=\\ro{\\{\\text{cara},\\text{sello}\\}}$, con $2$ resultados"
+     },
+     {
+      "enunciado": "Escribe el espacio muestral del experimento: sacar una bolita de una urna con bolitas roja, azul y verde.",
+      "solucion": "$\\Omega=\\ro{\\{R,A,V\\}}$, con $3$ resultados"
+     },
+     {
+      "enunciado": "Escribe el espacio muestral del experimento: lanzar un dado común.",
+      "solucion": "$\\Omega=\\ro{\\{1,2,3,4,5,6\\}}$, con $6$ resultados"
+     },
+     {
+      "enunciado": "¿Cuál de estos experimentos es aleatorio: soltar una piedra para ver si cae, o lanzar un dado para ver qué número sale?",
+      "solucion": "Lanzar el \\ro{dado}: no se sabe el resultado antes."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-02",
+   "titulo": "Probabilidad experimental",
+   "explicacion": "Si se repite un experimento muchas veces, la \\textbf{frecuencia relativa} de un evento (veces que ocurrió dividido por las repeticiones) es una estimación de su probabilidad. Sirve cuando los resultados no son igualmente probables, como al lanzar una chinche.",
+   "definicion": "P(A)\\approx fr(A)=\\dfrac{\\text{veces que ocurre }A}{\\text{repeticiones}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una chinche cae con la punta arriba $12$ de $40$ veces.",
+     "resolucion": "$fr=\\dfrac{12}{40}=\\ro{0{,}3}$."
+    },
+    {
+     "enunciado": "¿Cuántas veces en $500$ lanzamientos?",
+     "resolucion": "$0{,}3\\cdot500=\\ro{150}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Divide las veces que ocurrió el evento por la cantidad de repeticiones.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un experimento se lanzó una chinche $100$ veces y cayó con la punta hacia arriba $23$ veces. ¿Cuál es la frecuencia relativa de ese resultado?",
+      "solucion": "$\\dfrac{23}{100}=\\ro{0{,}23}$"
+     },
+     {
+      "enunciado": "En un experimento se lanzó un vaso plástico $100$ veces y cayó de pie $33$ veces. ¿Cuál es la frecuencia relativa de ese resultado?",
+      "solucion": "$\\dfrac{33}{100}=\\ro{0{,}33}$"
+     },
+     {
+      "enunciado": "En un experimento se lanzó una chinche $25$ veces y cayó con la punta hacia arriba $6$ veces. ¿Cuál es la frecuencia relativa de ese resultado?",
+      "solucion": "$\\dfrac{6}{25}=\\ro{0{,}24}$"
+     },
+     {
+      "enunciado": "En un experimento se lanzó una chinche $100$ veces y cayó con la punta hacia arriba $50$ veces. ¿Cuál es la frecuencia relativa de ese resultado?",
+      "solucion": "$\\dfrac{50}{100}=\\ro{0{,}5}$"
+     },
+     {
+      "enunciado": "En un experimento se lanzó una chinche $80$ veces y cayó con la punta hacia arriba $26$ veces. ¿Cuál es la frecuencia relativa de ese resultado?",
+      "solucion": "$\\dfrac{26}{80}=\\ro{0{,}325}$"
+     },
+     {
+      "enunciado": "En un experimento se lanzó un vaso plástico $20$ veces y cayó de pie $4$ veces. Si se repite $500$ veces, ¿cuántas veces se espera ese resultado?",
+      "solucion": "$\\dfrac{4}{20}\\cdot500\\approx\\ro{100}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-03",
+   "titulo": "Probabilidad teórica: regla de Laplace",
+   "explicacion": "Si todos los resultados de un experimento tienen la misma posibilidad, la probabilidad de un evento es la cantidad de casos favorables dividida por la cantidad de casos posibles.",
+   "definicion": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "La regla de Laplace solo vale si los resultados son \\textbf{igualmente probables}."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Urna con $3$ rojas y $5$ azules.",
+     "resolucion": "$P(\\text{roja})=\\ro{\\dfrac38}$."
+    },
+    {
+     "enunciado": "Dado: número primo.",
+     "resolucion": "$\\{2,3,5\\}$: $P=\\ro{\\dfrac12}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-PROB-F006]]",
+   "ejercicios": {
+    "instruccion": "Divide los casos favorables por los casos posibles (todos igualmente probables).",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una urna tiene $4$ bolitas rojas, $9$ bolitas verdes y $7$ amarillas. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?",
+      "solucion": "$P=\\dfrac{7}{20}=\\ro{\\dfrac{7}{20}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $9$ bolitas rojas, $2$ bolitas amarillas y $8$ verdes. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?",
+      "solucion": "$P=\\dfrac{8}{19}=\\ro{\\dfrac{8}{19}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas verdes, $2$ bolitas amarillas y $3$ azules. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?",
+      "solucion": "$P=\\dfrac{4}{9}=\\ro{\\dfrac{4}{9}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas amarillas, $9$ bolitas azules y $4$ rojas. Se saca una al azar. ¿Cuál es la probabilidad de que sea azule?",
+      "solucion": "$P=\\dfrac{9}{17}=\\ro{\\dfrac{9}{17}}$"
+     },
+     {
+      "enunciado": "Una urna tiene $4$ bolitas blancas, $8$ bolitas verdes y $3$ amarillas. Se saca una al azar. ¿Cuál es la probabilidad de que sea blanca?",
+      "solucion": "$P=\\dfrac{4}{15}=\\ro{\\dfrac{4}{15}}$"
+     },
+     {
+      "enunciado": "La ruleta está dividida en $8$ sectores iguales (R: rojo, A: azul, V: verde). ¿Cuál es la probabilidad de que la flecha se detenga en verde?\\\\[[fig:7B-EST-PROB-F001]]",
+      "solucion": "$P=\\dfrac{4}{8}=\\ro{\\dfrac{1}{2}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-04",
+   "titulo": "Probabilidad como fracción, decimal y porcentaje",
+   "explicacion": "Una probabilidad se puede escribir como fracción, decimal o porcentaje, y siempre está entre $0$ (imposible) y $1$ (seguro). La probabilidad de que un evento \\textbf{no} ocurra es $1$ menos la probabilidad de que ocurra.",
+   "definicion": "0\\le P(A)\\le1\\qquad P(\\text{no }A)=1-P(A)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P=\\dfrac38$.",
+     "resolucion": "$=\\ro{0{,}375}=\\ro{37{,}5\\%}$."
+    },
+    {
+     "enunciado": "Lluvia: $35\\%$.",
+     "resolucion": "No llueve: $\\ro{65\\%}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Expresa la probabilidad en la forma pedida; recuerda que está entre $0$ y $1$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Escribe la probabilidad $\\dfrac{1}{5}$ como número decimal y como porcentaje.",
+      "solucion": "$\\ro{0{,}2}$ y $\\ro{20\\%}$"
+     },
+     {
+      "enunciado": "Escribe la probabilidad $\\dfrac{3}{8}$ como número decimal y como porcentaje.",
+      "solucion": "$\\ro{0{,}375}$ y $\\ro{37{,}5\\%}$"
+     },
+     {
+      "enunciado": "Escribe la probabilidad $\\dfrac{1}{8}$ como número decimal y como porcentaje.",
+      "solucion": "$\\ro{0{,}125}$ y $\\ro{12{,}5\\%}$"
+     },
+     {
+      "enunciado": "Escribe la probabilidad $\\dfrac{1}{2}$ como número decimal y como porcentaje.",
+      "solucion": "$\\ro{0{,}5}$ y $\\ro{50\\%}$"
+     },
+     {
+      "enunciado": "¿Puede una probabilidad ser $1{,}2$ o $-0{,}3$? Explica.",
+      "solucion": "\\ro{No}: toda probabilidad está entre $0$ y $1$ (entre $0\\%$ y $100\\%$)."
+     },
+     {
+      "enunciado": "La probabilidad de lluvia para mañana es de $5\\%$. ¿Cuál es la probabilidad de que no llueva? Exprésala como fracción irreducible.",
+      "solucion": "$100\\%-5\\%=95\\%=\\ro{\\dfrac{19}{20}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-05",
+   "titulo": "Diagramas de árbol y tablas",
+   "explicacion": "Cuando el experimento tiene dos etapas (dos monedas, dos dados), un \\textbf{diagrama de árbol} o una \\textbf{tabla de doble entrada} permite escribir todos los resultados sin olvidar ninguno.",
+   "definicion": "\\text{dos monedas: }4\\text{ resultados}\\qquad\\text{dos dados: }36\\text{ resultados}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Dos monedas: al menos una cara.",
+     "resolucion": "$\\{CC,CS,SC\\}$: $\\ro{\\dfrac34}$."
+    },
+    {
+     "enunciado": "Dos dados: suma $7$.",
+     "resolucion": "$6$ casos: $\\ro{\\dfrac16}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-PROB-F007]]",
+   "ejercicios": {
+    "instruccion": "Usa el árbol o la tabla para contar todos los casos posibles y los favorables.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se lanzan dos monedas. Usa el diagrama de árbol para calcular la probabilidad de obtener dos caras.\\\\[[fig:7B-EST-PROB-F005]]",
+      "solucion": "$P=\\dfrac{1}{4}=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos monedas. Usa el diagrama de árbol para calcular la probabilidad de no obtener caras.\\\\[[fig:7B-EST-PROB-F005]]",
+      "solucion": "$P=\\dfrac{1}{4}=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos monedas. Usa el diagrama de árbol para calcular la probabilidad de obtener exactamente una cara.\\\\[[fig:7B-EST-PROB-F005]]",
+      "solucion": "$P=\\dfrac{2}{4}=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos monedas. Usa el diagrama de árbol para calcular la probabilidad de obtener al menos una cara.\\\\[[fig:7B-EST-PROB-F005]]",
+      "solucion": "$P=\\dfrac{3}{4}=\\ro{\\dfrac{3}{4}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos dados y se suman los puntos. Con la tabla, calcula la probabilidad de que la suma sea $3$.\\\\ $\\begin{array}{|c|c|c|c|c|c|c|}\\hline + & 1 & 2 & 3 & 4 & 5 & 6\\\\\\hline 1 & 2 & 3 & 4 & 5 & 6 & 7\\\\2 & 3 & 4 & 5 & 6 & 7 & 8\\\\3 & 4 & 5 & 6 & 7 & 8 & 9\\\\4 & 5 & 6 & 7 & 8 & 9 & 10\\\\5 & 6 & 7 & 8 & 9 & 10 & 11\\\\6 & 7 & 8 & 9 & 10 & 11 & 12\\\\\\hline \\end{array}$",
+      "solucion": "$2$ casos de $36$: $P=\\dfrac{2}{36}=\\ro{\\dfrac{1}{18}}$"
+     },
+     {
+      "enunciado": "Se lanzan dos dados y se suman los puntos. Con la tabla, calcula la probabilidad de que la suma sea $5$.\\\\ $\\begin{array}{|c|c|c|c|c|c|c|}\\hline + & 1 & 2 & 3 & 4 & 5 & 6\\\\\\hline 1 & 2 & 3 & 4 & 5 & 6 & 7\\\\2 & 3 & 4 & 5 & 6 & 7 & 8\\\\3 & 4 & 5 & 6 & 7 & 8 & 9\\\\4 & 5 & 6 & 7 & 8 & 9 & 10\\\\5 & 6 & 7 & 8 & 9 & 10 & 11\\\\6 & 7 & 8 & 9 & 10 & 11 & 12\\\\\\hline \\end{array}$",
+      "solucion": "$4$ casos de $36$: $P=\\dfrac{4}{36}=\\ro{\\dfrac{1}{9}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-06",
+   "titulo": "Frecuencia relativa y probabilidad teórica",
+   "explicacion": "Al repetir un experimento muchas veces, la frecuencia relativa de un evento se acerca cada vez más a su probabilidad teórica: es la \\textbf{ley de los grandes números}. Con pocas repeticiones, la frecuencia relativa puede ser muy distinta.",
+   "definicion": "n\\to\\text{grande}\\ \\Rightarrow\\ fr(A)\\to P(A)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Que salgan varias caras seguidas no hace más probable un sello en el siguiente lanzamiento: la moneda «no tiene memoria»."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Moneda: $7$ caras en $10$ lanzamientos.",
+     "resolucion": "$fr=0{,}7$, lejos de $\\ro{0{,}5}$, y es normal."
+    },
+    {
+     "enunciado": "$5{.}012$ caras en ${10.000}$.",
+     "resolucion": "$fr\\approx\\ro{0{,}50}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Compara la frecuencia relativa con la probabilidad teórica y considera cuántas veces se repitió.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se lanzó una ruleta de cuatro colores iguales muchas veces. ¿Cuál es la probabilidad teórica de obtener rojo?",
+      "solucion": "$P=\\ro{\\dfrac{1}{4}}$"
+     },
+     {
+      "enunciado": "Se lanzó una moneda muchas veces. ¿Cuál es la probabilidad teórica de obtener cara?",
+      "solucion": "$P=\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "Se lanzó un dado varias veces y se anotó cuántas veces salió un $6$. ¿A qué valor se acercan las frecuencias relativas a medida que aumentan los lanzamientos?\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Lanzamientos} & \\text{Veces un 6} & \\text{Frecuencia relativa}\\\\\\hline 10 & 6 & 0{,}6\\\\100 & 17 & 0{,}17\\\\1{.}000 & 149 & 0{,}149\\\\10{.}000 & 1{.}735 & 0{,}1735\\\\\\hline \\end{array}$",
+      "solucion": "A la probabilidad teórica $\\ro{\\dfrac{1}{6}}\\approx0{,}167$ (ley de los grandes números)"
+     },
+     {
+      "enunciado": "Se lanzó un dado varias veces y se anotó cuántas veces salió un $6$. ¿A qué valor se acercan las frecuencias relativas a medida que aumentan los lanzamientos?\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Lanzamientos} & \\text{Veces un 6} & \\text{Frecuencia relativa}\\\\\\hline 10 & 7 & 0{,}7\\\\100 & 26 & 0{,}26\\\\1{.}000 & 163 & 0{,}163\\\\10{.}000 & 1{.}630 & 0{,}163\\\\\\hline \\end{array}$",
+      "solucion": "A la probabilidad teórica $\\ro{\\dfrac{1}{6}}\\approx0{,}167$ (ley de los grandes números)"
+     },
+     {
+      "enunciado": "Se lanzó una ruleta de cuatro colores iguales varias veces y se anotó cuántas veces salió rojo. ¿A qué valor se acercan las frecuencias relativas a medida que aumentan los lanzamientos?\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Lanzamientos} & \\text{Veces rojo} & \\text{Frecuencia relativa}\\\\\\hline 10 & 7 & 0{,}7\\\\100 & 16 & 0{,}16\\\\1{.}000 & 250 & 0{,}25\\\\10{.}000 & 2{.}511 & 0{,}2511\\\\\\hline \\end{array}$",
+      "solucion": "A la probabilidad teórica $\\ro{\\dfrac{1}{4}}\\approx0{,}25$ (ley de los grandes números)"
+     },
+     {
+      "enunciado": "Se lanzó una ruleta de cuatro colores iguales varias veces y se anotó cuántas veces salió rojo. ¿A qué valor se acercan las frecuencias relativas a medida que aumentan los lanzamientos?\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Lanzamientos} & \\text{Veces rojo} & \\text{Frecuencia relativa}\\\\\\hline 10 & 5 & 0{,}5\\\\100 & 17 & 0{,}17\\\\1{.}000 & 250 & 0{,}25\\\\10{.}000 & 2{.}504 & 0{,}2504\\\\\\hline \\end{array}$",
+      "solucion": "A la probabilidad teórica $\\ro{\\dfrac{1}{4}}\\approx0{,}25$ (ley de los grandes números)"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-PROB-07",
+   "titulo": "Problemas de probabilidad",
+   "explicacion": "Para resolver un problema: identifica el experimento, cuenta los casos posibles (con lista, árbol o tabla), cuenta los favorables y calcula la probabilidad. Un juego es \\textbf{justo} si todos los jugadores tienen la misma probabilidad de ganar.",
+   "definicion": "\\text{veces esperadas}=P(A)\\cdot\\text{repeticiones}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Rifa de $200$ números; compro $5$.",
+     "resolucion": "$P=\\ro{2{,}5\\%}$."
+    },
+    {
+     "enunciado": "Dado $60$ veces: ¿cuántos pares?",
+     "resolucion": "$\\ro{30}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica los casos posibles y favorables, y calcula la probabilidad.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En una rifa se venden $200$ números y compras $5$. ¿Cuál es la probabilidad de ganar?",
+      "solucion": "$\\dfrac{5}{200}=\\ro{\\dfrac{1}{40}}=2{,}5\\%$"
+     },
+     {
+      "enunciado": "En un curso hay $18$ mujeres y $12$ hombres. Se elige un delegado al azar. ¿Cuál es la probabilidad de que sea mujer?",
+      "solucion": "$\\dfrac{18}{30}=\\ro{\\dfrac{3}{5}}$"
+     },
+     {
+      "enunciado": "La probabilidad de que un semáforo esté en verde al llegar es $0{,}4$. ¿Cuál es la probabilidad de que no esté en verde?",
+      "solucion": "$1-0{,}4=\\ro{0{,}6}$"
+     },
+     {
+      "enunciado": "Un juego paga si sale un número mayor que $4$ al lanzar un dado. ¿Es más probable ganar o perder?",
+      "solucion": "$P(\\text{ganar})=\\dfrac{2}{6}=\\dfrac13$: es más probable \\ro{perder}."
+     },
+     {
+      "enunciado": "En una bolsa hay $4$ dulces de menta y algunos de frutilla. La probabilidad de sacar menta es $\\dfrac{1}{3}$. ¿Cuántos son de frutilla?",
+      "solucion": "Total $12$: \\ro{$8$ de frutilla}"
+     },
+     {
+      "enunciado": "Se lanza un dado $60$ veces. ¿Cuántas veces se espera obtener un número par?",
+      "solucion": "$\\dfrac12\\cdot60=\\ro{30}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

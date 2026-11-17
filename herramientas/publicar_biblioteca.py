@@ -1,9 +1,9 @@
 """publicar_biblioteca.py · Reconstruye la carpeta vigente/ de la Biblioteca del proyecto y la entrega única.
 
 vigente/
-  algebra/, numeros/, geometria/<nivel>/  ficha, banco e ítems (docente y estudiante) de cada contenido
+  algebra/, numeros/, geometria/, datos/<nivel>/  ficha, banco e ítems (docente y estudiante) de cada contenido
   guias_tp/                               guías TP (docente y estudiante)
-  app/                                    exportación para la aplicación (algebra, numeros y geometria .json, errores.json, figuras/)
+  app/                                    exportación para la aplicación (algebra, numeros, geometria y datos .json, errores.json, figuras/)
   latex/                                  fuentes .tex de fichas, bancos e ítems, con modopaes.sty
   ENTREGA.md                              qué hay, fecha y estado de aprobación
 y entregas/modopaesmate_entrega_<fecha>.zip con todo vigente/.
@@ -44,9 +44,9 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     n = 0
     md = [f"# Entrega modopaesmate · {hoy}", "",
-          "Material vigente de los ejes Álgebra, Números y Geometría, de 7° básico a 4° medio. Esta carpeta se reconstruye completa "
+          "Material vigente de los ejes Álgebra, Números, Geometría y Datos y Azar, de 7° básico a 4° medio. Esta carpeta se reconstruye completa "
           "con `herramientas/publicar_biblioteca.py`: lo que no está aquí no es la versión vigente.", ""]
-    for eje, nombre in (("algebra", "Álgebra"), ("numeros", "Números"), ("geometria", "Geometría")):
+    for eje, nombre in (("algebra", "Álgebra"), ("numeros", "Números"), ("geometria", "Geometría"), ("datos", "Datos y Azar")):
         conts, filas, tot = estado(eje)
         for c in conts:
             d = os.path.join(tmp, eje, c["nivel"])
@@ -70,7 +70,7 @@ def main():
         shutil.copy2(f, os.path.join(tmp, "guias_tp"))
         n += 1
     os.makedirs(os.path.join(tmp, "app"), exist_ok=True)
-    for k in ("algebra.json", "numeros.json", "geometria.json", "errores.json", "resumen.json"):
+    for k in ("algebra.json", "numeros.json", "geometria.json", "datos.json", "errores.json", "resumen.json"):
         f = os.path.join(SAL, "app", k)
         if os.path.exists(f):
             shutil.copy2(f, os.path.join(tmp, "app"))
@@ -80,7 +80,7 @@ def main():
         shutil.copy2(f, os.path.join(tmp, "app", "figuras"))
     shutil.copy2(os.path.join(RAIZ, "plantillas", "modopaes.sty"), os.path.join(tmp, "latex"))
     md += ["## Carpetas", "",
-           "- `algebra/<nivel>/`, `numeros/<nivel>/` y `geometria/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
+           "- `algebra/<nivel>/`, `numeros/<nivel>/`, `geometria/<nivel>/` y `datos/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
            "claves) e `items_..._estudiante`.",
            "- `guias_tp/`: guías de trabajo práctico, versión docente y estudiante.",
            "- `app/`: exportación para la página web, con su formato descrito en `app/FORMATO_APP.md`; las figuras de "

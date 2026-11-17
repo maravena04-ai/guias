@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (2.1,0.55) {$P1$};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (2.1,-0.55) {$P2$};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n1_0_0) at (4.2,0.825) {$J1$};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (4.2,0.275) {$J2$};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_1_0) at (4.2,-0.275) {$J1$};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (4.2,-0.825) {$J2$};
+  \draw (n0_0_1) -- (n1_1_1);
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_0.east) {$P1J1$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_1.east) {$P1J2$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_0.east) {$P2J1$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_1.east) {$P2J2$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,515 @@
+{
+ "contenido": "7B-EST-TABL",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Tablas de frecuencia y gráficos",
+  "oa": {
+   "numero": "15",
+   "texto": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo."
+  },
+  "objetivo": "Organizar datos de una muestra en tablas de frecuencias y representarlos con el gráfico adecuado a la variable y a la pregunta.",
+  "indicadores": [
+   "Distinguen población y muestra, y clasifican variables.",
+   "Estiman porcentajes de una población con una muestra.",
+   "Construyen tablas de frecuencias absolutas, relativas y acumuladas.",
+   "Leen y construyen gráficos de barras y circulares.",
+   "Leen histogramas, polígonos de frecuencias y gráficos de líneas.",
+   "Eligen el gráfico adecuado y detectan errores."
+  ],
+  "definicion": "Una tabla de frecuencias registra cuántas veces aparece cada valor ($f_i$) y qué parte del total representa ($fr_i=\\dfrac{f_i}{n}$).",
+  "ejemplo": "Si en $20$ estudiantes $7$ tienen un hermano, $f=7$ y $fr=\\dfrac{7}{20}=0{,}35=35\\%$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-EST-TABL-01",
+   "titulo": "Población, muestra y tipos de variables",
+   "explicacion": "La \\textbf{estadística} recolecta, organiza, analiza e interpreta datos. La \\textbf{población} es el conjunto completo que se quiere estudiar y la \\textbf{muestra} es una parte de ella que se observa. Una \\textbf{variable} es la característica que se estudia: es \\textbf{cualitativa} si describe una cualidad (nominal, sin orden; ordinal, con orden) y \\textbf{cuantitativa} si toma valores numéricos (discreta, si se cuenta; continua, si se mide).",
+   "definicion": "\\text{Muestra}\\subseteq\\text{Población}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Una muestra debe elegirse \\textbf{al azar} para que represente a la población; si solo se pregunta a un grupo particular, queda sesgada."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Se encuesta a $80$ de los ${1.200}$ estudiantes de un liceo.",
+     "resolucion": "Población: los ${1.200}$; muestra: \\ro{los $80$}."
+    },
+    {
+     "enunciado": "Variable: talla de polera (S, M, L).",
+     "resolucion": "\\ro{Cualitativa ordinal}."
+    },
+    {
+     "enunciado": "Variable: número de hermanos.",
+     "resolucion": "\\ro{Cuantitativa discreta}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Identifica la población, la muestra o el tipo de variable, según corresponda.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Clasifica como cualitativa o cuantitativa la variable: la cantidad de mensajes enviados en un día.",
+      "solucion": "\\ro{cuantitativa}."
+     },
+     {
+      "enunciado": "Clasifica como cualitativa o cuantitativa la variable: la masa corporal en kilogramos.",
+      "solucion": "\\ro{cuantitativa}."
+     },
+     {
+      "enunciado": "Clasifica como cualitativa o cuantitativa la variable: la estatura en metros.",
+      "solucion": "\\ro{cuantitativa}."
+     },
+     {
+      "enunciado": "Clasifica como cualitativa o cuantitativa la variable: el tiempo que tarda en llegar al colegio.",
+      "solucion": "\\ro{cuantitativa}."
+     },
+     {
+      "enunciado": "Para conocer la fruta favorita de los ${1.200}$ estudiantes de un liceo se encuesta a ${80}$ de ellos. Identifica la población y la muestra.",
+      "solucion": "Población: \\ro{los ${1.200}$ estudiantes}; muestra: \\ro{los $80$ encuestados}."
+     },
+     {
+      "enunciado": "Clasifica la variable «el nivel de satisfacción con un servicio (malo, regular, bueno, excelente)» como cualitativa (nominal u ordinal) o cuantitativa (discreta o continua).",
+      "solucion": "\\ro{cualitativa ordinal}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-02",
+   "titulo": "Muestreo y estimación de porcentajes",
+   "explicacion": "Con una muestra al azar se puede \\textbf{estimar} el porcentaje de una característica en la población: se calcula el porcentaje en la muestra y se supone que en la población es parecido. Es una estimación: otra muestra podría dar un valor algo distinto, y las muestras más grandes suelen estimar mejor.",
+   "definicion": "\\%\\text{ estimado}=\\dfrac{\\text{casos en la muestra}}{\\text{tamaño de la muestra}}\\cdot100",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "En $40$ estudiantes al azar, $14$ usan micro. El colegio tiene $600$.",
+     "resolucion": "$\\dfrac{14}{40}=35\\%$; se estiman $0{,}35\\cdot600=\\ro{210}$."
+    },
+    {
+     "enunciado": "Muestras de $20$ y $200$ dan $40\\%$ y $47\\%$.",
+     "resolucion": "Es más confiable la de \\ro{$200$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el porcentaje en la muestra y úsalo para estimar en la población.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En una muestra de $40$ estudiantes de un club, $25$ usan bicicleta. ¿Qué porcentaje de la muestra cumple esa característica?",
+      "solucion": "$\\dfrac{25}{40}\\cdot100=\\ro{62{,}5\\%}$"
+     },
+     {
+      "enunciado": "En una muestra de $50$ estudiantes de un liceo, $5$ tienen mascota. ¿Qué porcentaje de la muestra cumple esa característica?",
+      "solucion": "$\\dfrac{5}{50}\\cdot100=\\ro{10\\%}$"
+     },
+     {
+      "enunciado": "En una muestra de $80$ estudiantes de una comuna, $59$ leen al menos un libro al mes. ¿Qué porcentaje de la muestra cumple esa característica?",
+      "solucion": "$\\dfrac{59}{80}\\cdot100=\\ro{73{,}75\\%}$"
+     },
+     {
+      "enunciado": "En una muestra de $20$ estudiantes de una comuna, $12$ usan bicicleta. ¿Qué porcentaje de la muestra cumple esa característica?",
+      "solucion": "$\\dfrac{12}{20}\\cdot100=\\ro{60\\%}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-03",
+   "titulo": "Tabla de frecuencias absolutas y relativas",
+   "explicacion": "La \\textbf{frecuencia absoluta} $f_i$ es la cantidad de veces que aparece un valor. La \\textbf{frecuencia relativa} $fr_i$ es la parte del total que representa: se divide por el total de datos $n$. Las frecuencias absolutas suman $n$ y las relativas suman $1$.",
+   "definicion": "fr_i=\\dfrac{f_i}{n}\\qquad \\sum f_i=n\\qquad \\sum fr_i=1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Hermanos de $20$ estudiantes: $0$ (4), $1$ (7), $2$ (6), $3$ (3).",
+     "resolucion": "$fr_1=\\dfrac{7}{20}=\\ro{0{,}35}$."
+    },
+    {
+     "enunciado": "Si $f_i=9$ y $n=36$.",
+     "resolucion": "$fr_i=\\ro{0{,}25}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-TABL-F045]]",
+   "ejercicios": {
+    "instruccion": "Cuenta cuántas veces aparece cada valor y escribe las frecuencias en la tabla.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se registró la cantidad de libros leídos en el mes de un grupo de vecinos: $5$; $0$; $4$; $3$; $0$; $2$; $4$; $4$; $5$; $4$; $4$; $3$; $4$; $4$; $0$; $3$; $2$; $0$; $0$; $1$. Construye la tabla de frecuencias absolutas.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 5\\\\1 & 1\\\\2 & 2\\\\3 & 3\\\\4 & 7\\\\5 & 2\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró el número de mascotas de un club deportivo: $0$; $3$; $0$; $0$; $0$; $0$; $1$; $1$; $2$; $4$; $0$; $0$; $2$; $0$; $2$; $2$; $0$; $0$; $0$; $0$. Construye la tabla de frecuencias absolutas.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 12\\\\1 & 2\\\\2 & 4\\\\3 & 1\\\\4 & 1\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró la cantidad de libros leídos en el mes de un grupo de vecinos: $4$; $5$; $2$; $4$; $4$; $2$; $0$; $1$; $4$; $3$; $1$; $1$; $5$; $5$; $5$; $5$; $0$; $5$; $5$; $5$. Construye la tabla de frecuencias absolutas.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 3\\\\2 & 2\\\\3 & 1\\\\4 & 4\\\\5 & 8\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Encuentra la frecuencia $x$ que falta en la tabla.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Fútbol} & x\\\\\\text{Básquetbol} & 1\\\\\\text{Vóleibol} & 14\\\\\\text{Tenis} & 1\\\\\\hline \\text{Total} & 25\\\\\\hline \\end{array}$",
+      "solucion": "$x=25-16=\\ro{9}$"
+     },
+     {
+      "enunciado": "Encuentra la frecuencia $x$ que falta en la tabla.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Matemática} & 20\\\\\\text{Lenguaje} & 10\\\\\\text{Historia} & 14\\\\\\text{Ciencias} & x\\\\\\hline \\text{Total} & 50\\\\\\hline \\end{array}$",
+      "solucion": "$x=50-44=\\ro{6}$"
+     },
+     {
+      "enunciado": "Encuentra la frecuencia $x$ que falta en la tabla.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Perro} & 8\\\\\\text{Gato} & 1\\\\\\text{Pez} & x\\\\\\text{Ave} & 9\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$",
+      "solucion": "$x=20-18=\\ro{2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-04",
+   "titulo": "Frecuencias acumuladas y porcentuales",
+   "explicacion": "La \\textbf{frecuencia absoluta acumulada} $F_i$ suma las frecuencias hasta ese valor: responde «¿cuántos hay hasta aquí?». La \\textbf{frecuencia relativa porcentual} es $fr_i\\cdot100$, y la acumulada porcentual suma esos porcentajes.",
+   "definicion": "F_i=f_1+f_2+\\cdots+f_i\\qquad fr_i\\%=fr_i\\cdot100",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "«A lo más $k$» incluye a $k$; «más de $k$» no lo incluye: se calcula como total menos $F$ hasta $k$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Con $f=4,\\ 7,\\ 6,\\ 3$.",
+     "resolucion": "$F=4,\\ 11,\\ 17,\\ \\ro{20}$: la última es el total."
+    },
+    {
+     "enunciado": "¿Cuántos tienen a lo más $1$ hermano?",
+     "resolucion": "$F_2=\\ro{11}$."
+    },
+    {
+     "enunciado": "¿Qué porcentaje tiene más de $1$?",
+     "resolucion": "$\\dfrac{9}{20}=\\ro{45\\%}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa la frecuencia acumulada para responder cuántos datos hay hasta un valor.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra el número de mascotas de $20$ estudiantes. ¿Cuántos tienen a lo más $1$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 4\\\\2 & 2\\\\3 & 9\\\\4 & 3\\\\\\hline \\text{Total} & 20\\\\\\hline \\end{array}$",
+      "solucion": "$F=2+4=\\ro{6}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hermanos de $25$ estudiantes. ¿Cuántos tienen a lo más $2$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 11\\\\1 & 1\\\\2 & 3\\\\3 & 8\\\\4 & 2\\\\\\hline \\text{Total} & 25\\\\\\hline \\end{array}$",
+      "solucion": "$F=11+1+3=\\ro{15}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de goles por partido de $40$ estudiantes. ¿Cuántos tienen a lo más $4$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 14\\\\1 & 1\\\\2 & 5\\\\3 & 1\\\\4 & 2\\\\5 & 17\\\\\\hline \\text{Total} & 40\\\\\\hline \\end{array}$",
+      "solucion": "$F=14+1+5+1+2=\\ro{23}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de mascotas de $50$ estudiantes. ¿Cuántos tienen a lo más $3$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 6\\\\1 & 21\\\\2 & 3\\\\3 & 2\\\\4 & 18\\\\\\hline \\text{Total} & 50\\\\\\hline \\end{array}$",
+      "solucion": "$F=6+21+3+2=\\ro{32}$"
+     },
+     {
+      "enunciado": "La tabla muestra la cantidad de libros leídos en el mes de $50$ estudiantes. ¿Qué porcentaje tiene más de $2$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 3\\\\2 & 8\\\\3 & 13\\\\4 & 6\\\\5 & 18\\\\\\hline \\text{Total} & 50\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{37}{50}\\cdot100=\\ro{74\\%}$"
+     },
+     {
+      "enunciado": "La tabla muestra las horas de deporte a la semana de $25$ estudiantes. ¿Qué porcentaje tiene más de $4$?\\\\ $\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 1 & 2\\\\2 & 1\\\\3 & 12\\\\4 & 3\\\\5 & 6\\\\6 & 1\\\\\\hline \\text{Total} & 25\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{7}{25}\\cdot100=\\ro{28\\%}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-05",
+   "titulo": "Gráfico de barras",
+   "explicacion": "El \\textbf{gráfico de barras} representa cada categoría o valor con una barra cuya altura es su frecuencia. Las barras tienen el mismo ancho y van separadas. Sirve para comparar frecuencias de variables cualitativas o cuantitativas discretas.",
+   "definicion": "\\text{altura de la barra}=f_i",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El eje vertical de un gráfico de barras debe partir en $0$; si no, las diferencias se ven exageradas."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Barras: Fútbol $12$, Tenis $5$, Vóleibol $8$.",
+     "resolucion": "Más frecuente: \\ro{Fútbol}; total \\ro{$25$}."
+    },
+    {
+     "enunciado": "¿Cuántos más prefieren fútbol que tenis?",
+     "resolucion": "$12-5=\\ro{7}$."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-TABL-F046]]",
+   "ejercicios": {
+    "instruccion": "Lee la altura de cada barra en el eje vertical.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El gráfico muestra el medio de transporte para ir al colegio de un curso. ¿Cuál es la categoría más frecuente y cuántos estudiantes la eligieron?\\\\[[fig:7B-EST-TABL-F001]]",
+      "solucion": "\\ro{Metro}, con $\\ro{8}$ estudiantes"
+     },
+     {
+      "enunciado": "El gráfico muestra la asignatura favorita de un curso. ¿Cuál es la categoría más frecuente y cuántos estudiantes la eligieron?\\\\[[fig:7B-EST-TABL-F002]]",
+      "solucion": "\\ro{Matemática}, con $\\ro{14}$ estudiantes"
+     },
+     {
+      "enunciado": "El gráfico muestra la fruta favorita de un curso. ¿Cuál es la categoría más frecuente y cuántos estudiantes la eligieron?\\\\[[fig:7B-EST-TABL-F003]]",
+      "solucion": "\\ro{Plátano}, con $\\ro{12}$ estudiantes"
+     },
+     {
+      "enunciado": "Construye un gráfico de barras con la tabla del género musical favorito de un grupo.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Pop} & 7\\\\\\text{Rock} & 13\\\\\\text{Reggaetón} & 5\\\\\\hline \\end{array}$",
+      "solucion": "Una barra por categoría, de altura igual a su frecuencia:\\\\[[fig:7B-EST-TABL-F010]]"
+     },
+     {
+      "enunciado": "El gráfico muestra el medio de transporte para ir al colegio de un curso. ¿Cuántos estudiantes respondieron en total y cuántos más eligieron «A pie» que «Micro»?\\\\[[fig:7B-EST-TABL-F004]]",
+      "solucion": "Total $\\ro{38}$; «A pie» tiene $\\ro{4}$ estudiantes menos que «Micro»"
+     },
+     {
+      "enunciado": "El gráfico muestra el medio de transporte para ir al colegio de un curso. ¿Cuántos estudiantes respondieron en total y cuántos más eligieron «Bicicleta» que «Metro»?\\\\[[fig:7B-EST-TABL-F005]]",
+      "solucion": "Total $\\ro{22}$; diferencia $6-1=\\ro{5}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-06",
+   "titulo": "Gráfico circular",
+   "explicacion": "El \\textbf{gráfico circular} muestra cómo se reparte un total: cada sector es proporcional a la frecuencia relativa. El ángulo del sector es la frecuencia relativa por $360^\\circ$ y los porcentajes suman $100\\%$.",
+   "definicion": "\\text{ángulo}=\\dfrac{f_i}{n}\\cdot360^\\circ",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$9$ de $36$ personas prefieren el gato.",
+     "resolucion": "$\\dfrac{9}{36}\\cdot360^\\circ=\\ro{90^\\circ}$."
+    },
+    {
+     "enunciado": "Un sector de $25\\%$ en una encuesta a $400$.",
+     "resolucion": "$\\ro{100}$ personas."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-TABL-F047]]",
+   "ejercicios": {
+    "instruccion": "El ángulo de cada sector es la frecuencia relativa multiplicada por $360^\\circ$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En un gráfico circular de la fruta favorita de $24$ personas, ¿cuánto mide el ángulo del sector «Plátano»?\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Manzana} & 15\\\\\\text{Plátano} & 7\\\\\\text{Naranja} & 2\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{7}{24}\\cdot360^\\circ=\\ro{105^\\circ}$"
+     },
+     {
+      "enunciado": "En un gráfico circular de la fruta favorita de $36$ personas, ¿cuánto mide el ángulo del sector «Plátano»?\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Manzana} & 12\\\\\\text{Plátano} & 20\\\\\\text{Naranja} & 4\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{20}{36}\\cdot360^\\circ=\\ro{200^\\circ}$"
+     },
+     {
+      "enunciado": "En un gráfico circular del medio de transporte para ir al colegio de $72$ personas, ¿cuánto mide el ángulo del sector «Metro»?\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Micro} & 26\\\\\\text{Metro} & 8\\\\\\text{Auto} & 38\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{8}{72}\\cdot360^\\circ=\\ro{40^\\circ}$"
+     },
+     {
+      "enunciado": "El gráfico circular muestra la asignatura favorita de $20$ personas. ¿Cuántas personas eligieron «Lenguaje»?\\\\[[fig:7B-EST-TABL-F016]]",
+      "solucion": "$65\\%$ de $20$: $\\ro{13}$"
+     },
+     {
+      "enunciado": "El gráfico circular muestra la mascota que tienen en casa de $50$ personas. ¿Cuántas personas eligieron «Gato»?\\\\[[fig:7B-EST-TABL-F017]]",
+      "solucion": "$10\\%$ de $50$: $\\ro{5}$"
+     },
+     {
+      "enunciado": "Calcula el ángulo de cada sector y construye el gráfico circular de la asignatura favorita de $24$ personas.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Categoría} & f_i\\\\\\hline \\text{Matemática} & 11\\\\\\text{Lenguaje} & 6\\\\\\text{Historia} & 5\\\\\\text{Ciencias} & 2\\\\\\hline \\end{array}$",
+      "solucion": "Ángulos: Matemática $\\ro{165^\\circ}$, Lenguaje $\\ro{90^\\circ}$, Historia $\\ro{75^\\circ}$, Ciencias $\\ro{30^\\circ}$.\\\\[[fig:7B-EST-TABL-F013]]"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-07",
+   "titulo": "Histograma y polígono de frecuencias",
+   "explicacion": "Cuando la variable es continua, los datos se agrupan en \\textbf{intervalos} de igual amplitud. El \\textbf{histograma} dibuja un rectángulo por intervalo, sin espacios entre ellos. El \\textbf{polígono de frecuencias} une los puntos medios superiores de los rectángulos (marca de clase, frecuencia).",
+   "definicion": "\\text{marca de clase}=\\dfrac{\\text{límite inferior}+\\text{límite superior}}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "En $[150,155)$ el corchete incluye el $150$ y el paréntesis deja fuera el $155$, que pertenece al intervalo siguiente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Intervalo $[150,155)$.",
+     "resolucion": "Marca de clase $\\ro{152{,}5}$."
+    },
+    {
+     "enunciado": "Frecuencias $3,\\ 8,\\ 12,\\ 5$.",
+     "resolucion": "Total $\\ro{28}$ personas."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-TABL-F048]]",
+   "ejercicios": {
+    "instruccion": "Lee en el eje horizontal los intervalos y en el vertical la frecuencia de cada uno.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El histograma muestra el puntaje de un grupo. ¿Cuántas personas hay en el intervalo $[40,50)$?\\\\[[fig:7B-EST-TABL-F023]]",
+      "solucion": "$\\ro{11}$ personas"
+     },
+     {
+      "enunciado": "El histograma muestra la masa (kg) de un grupo. ¿Cuántas personas hay en el intervalo $[55,60)$?\\\\[[fig:7B-EST-TABL-F024]]",
+      "solucion": "$\\ro{10}$ personas"
+     },
+     {
+      "enunciado": "El histograma muestra el tiempo (min) de un grupo. ¿Cuántas personas hay en el intervalo $[26,28)$?\\\\[[fig:7B-EST-TABL-F025]]",
+      "solucion": "$\\ro{11}$ personas"
+     },
+     {
+      "enunciado": "El histograma muestra la edad (años) de un grupo. ¿Cuántas personas hay en el intervalo $[8,12)$?\\\\[[fig:7B-EST-TABL-F026]]",
+      "solucion": "$\\ro{4}$ personas"
+     },
+     {
+      "enunciado": "El histograma muestra el tiempo (min) de un grupo. ¿Cuántas personas tienen un valor menor que $26$ y qué porcentaje del total son? Aproxima a la décima.\\\\[[fig:7B-EST-TABL-F027]]",
+      "solucion": "$1+1+13=\\ro{15}$; $\\ro{41{,}7\\%}$ de $36$"
+     },
+     {
+      "enunciado": "El histograma muestra el tiempo (min) de un grupo. ¿Cuántas personas tienen un valor menor que $18$ y qué porcentaje del total son? Aproxima a la décima.\\\\[[fig:7B-EST-TABL-F028]]",
+      "solucion": "$8+3+11+5=\\ro{27}$; $\\ro{75\\%}$ de $36$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-08",
+   "titulo": "Gráfico de líneas",
+   "explicacion": "El \\textbf{gráfico de líneas} une con segmentos los valores de una variable a lo largo del tiempo. Permite ver si aumenta, disminuye o se mantiene, y comparar períodos.",
+   "definicion": "\\text{variación}=\\text{valor final}-\\text{valor inicial}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Temperatura: $12^\\circ$ en marzo y $9^\\circ$ en abril.",
+     "resolucion": "Bajó $\\ro{3^\\circ}$."
+    },
+    {
+     "enunciado": "Ventas: $40$, $55$, $70$.",
+     "resolucion": "Aumentan $\\ro{15}$ por mes."
+    }
+   ],
+   "ilustracion": "[[fig:7B-EST-TABL-F049]]",
+   "ejercicios": {
+    "instruccion": "Lee cada punto del gráfico y compara meses consecutivos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El gráfico muestra la temperatura media de cada mes en Padre Las Casas. ¿En qué mes se alcanzó el valor más alto y cuál fue?\\\\[[fig:7B-EST-TABL-F036]]",
+      "solucion": "En \\ro{Jun}: $\\ro{16}^\\circ\\text{C}$"
+     },
+     {
+      "enunciado": "El gráfico muestra las visitas a un museo. ¿En qué mes se alcanzó el valor más alto y cuál fue?\\\\[[fig:7B-EST-TABL-F037]]",
+      "solucion": "En \\ro{Mar}: $\\ro{300}\\text{ visitas}$"
+     },
+     {
+      "enunciado": "El gráfico muestra las visitas a un museo. ¿En qué mes se alcanzó el valor más alto y cuál fue?\\\\[[fig:7B-EST-TABL-F038]]",
+      "solucion": "En \\ro{Abr}: $\\ro{300}\\text{ visitas}$"
+     },
+     {
+      "enunciado": "El gráfico muestra las visitas a un museo. ¿Entre qué meses consecutivos hubo el mayor aumento y de cuánto fue?\\\\[[fig:7B-EST-TABL-F039]]",
+      "solucion": "Entre \\ro{Mar} y \\ro{Abr}: $\\ro{170}\\text{ visitas}$"
+     },
+     {
+      "enunciado": "El gráfico muestra la temperatura media de cada mes en Lautaro. ¿Entre qué meses consecutivos hubo el mayor aumento y de cuánto fue?\\\\[[fig:7B-EST-TABL-F040]]",
+      "solucion": "Entre \\ro{Mar} y \\ro{Abr}: $\\ro{7}^\\circ\\text{C}$"
+     },
+     {
+      "enunciado": "El gráfico muestra las ventas mensuales de una tienda. ¿Entre qué meses consecutivos hubo el mayor aumento y de cuánto fue?\\\\[[fig:7B-EST-TABL-F041]]",
+      "solucion": "Entre \\ro{Abr} y \\ro{May}: $\\ro{80}\\text{ unidades}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-EST-TABL-09",
+   "titulo": "Elegir e interpretar gráficos",
+   "explicacion": "Cada gráfico sirve para algo: \\textbf{barras} para comparar categorías, \\textbf{circular} para partes de un todo, \\textbf{histograma} para variables continuas agrupadas y \\textbf{líneas} para la variación en el tiempo. Al leer un gráfico, revisa el título, los ejes, la escala y si el eje parte en $0$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos",
+    "contenido": "\\text{barras: comparar}\\quad\\text{circular: partes de un todo}\\\\\\text{histograma: intervalos}\\quad\\text{líneas: tiempo}"
+   },
+   "importante": [
+    "Un eje vertical que no parte en $0$ exagera las diferencias: es una de las formas más comunes de manipular un gráfico."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Presupuesto familiar en porcentajes.",
+     "resolucion": "Gráfico \\ro{circular}."
+    },
+    {
+     "enunciado": "Temperatura durante una semana.",
+     "resolucion": "Gráfico \\ro{de líneas}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Elige el gráfico según el tipo de variable y lo que se quiere mostrar, y justifica.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "¿Qué gráfico es más adecuado para representar la temperatura de una ciudad durante una semana?",
+      "solucion": "Gráfico \\ro{de líneas}: muestra la variación en el tiempo."
+     },
+     {
+      "enunciado": "¿Qué gráfico es más adecuado para representar las estaturas de 40 estudiantes agrupadas en intervalos?",
+      "solucion": "Gráfico \\ro{histograma}: la variable es continua y está agrupada."
+     },
+     {
+      "enunciado": "¿Qué gráfico es más adecuado para representar la cantidad de estudiantes que prefiere cada deporte?",
+      "solucion": "Gráfico \\ro{de barras}: compara frecuencias de categorías."
+     },
+     {
+      "enunciado": "¿Qué gráfico es más adecuado para representar el medio de transporte que usan los trabajadores de una empresa?",
+      "solucion": "Gráfico \\ro{de barras}: la variable es cualitativa."
+     },
+     {
+      "enunciado": "Un estudiante representó la temperatura de una ciudad durante una semana con un gráfico que no es el más adecuado. ¿Qué gráfico recomendarías y por qué?",
+      "solucion": "Gráfico \\ro{de líneas}, porque muestra la variación en el tiempo."
+     },
+     {
+      "enunciado": "Un estudiante representó la distribución del presupuesto familiar en porcentajes con un gráfico que no es el más adecuado. ¿Qué gráfico recomendarías y por qué?",
+      "solucion": "Gráfico \\ro{circular}, porque muestra partes de un todo."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \draw (-0.07,0) -- (0,0) node[left, inner sep=2pt] {$0$};
+  \draw[gray!30, very thin] (0,1.133) -- (6,1.133);
+  \draw (-0.07,1.133) -- (0,1.133) node[left, inner sep=2pt] {$5$};
+  \draw[gray!30, very thin] (0,2.267) -- (6,2.267);
+  \draw (-0.07,2.267) -- (0,2.267) node[left, inner sep=2pt] {$10$};
+  \draw[gray!30, very thin] (0,3.4) -- (6,3.4);
+  \draw (-0.07,3.4) -- (0,3.4) node[left, inner sep=2pt] {$15$};
+  \draw[-{Latex[length=1.8mm]}] (0,0) -- (0,3.8);
+  \node[above, inner sep=2pt] at (0,3.8) {Personas};
+  \node[below, inner sep=2pt] at (0.5,0) {$140$};
+  \node[below, inner sep=2pt] at (1.5,0) {$150$};
+  \node[below, inner sep=2pt] at (2.5,0) {$160$};
+  \node[below, inner sep=2pt] at (3.5,0) {$170$};
+  \node[below, inner sep=2pt] at (4.5,0) {$180$};
+  \node[below, inner sep=2pt] at (5.5,0) {$190$};
+  \fill[azul!45, draw=azul!80!black] (0.5,0) rectangle (1.5,1.133);
+  \fill[azul!45, draw=azul!80!black] (1.5,0) rectangle (2.5,0.453);
+  \fill[azul!45, draw=azul!80!black] (2.5,0) rectangle (3.5,0.907);
+  \fill[azul!45, draw=azul!80!black] (3.5,0) rectangle (4.5,2.947);
+  \fill[azul!45, draw=azul!80!black] (4.5,0) rectangle (5.5,0.907);
+  \draw[rojo, line width=1pt] (0,0) -- (1,1.133) -- (2,0.453) -- (3,0.907) -- (4,2.947) -- (5,0.907) -- (6,0);
+  \fill[rojo] (1,1.133) circle (1.6pt);
+  \fill[rojo] (2,0.453) circle (1.6pt);
+  \fill[rojo] (3,0.907) circle (1.6pt);
+  \fill[rojo] (4,2.947) circle (1.6pt);
+  \fill[rojo] (5,0.907) circle (1.6pt);
+  \draw[-{Latex[length=1.8mm]}] (0,0) -- (6.3,0);
+  \node[below, inner sep=2pt] at (3,-0.45) {La estatura (cm)};
+\end{tikzpicture}\end{center}
