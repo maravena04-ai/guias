@@ -263,7 +263,7 @@ $("pCarta").onclick=()=>{st.papel="carta";render()};$("pOficio").onclick=()=>{st
 ["est","doc"].forEach(i=>$(i).oninput=resumen);
 $("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
 
-function seleccion(){return[...st.subs,...st.extra].map(id=>subIdx[id]).filter(Boolean)}
+function seleccion(){return[...st.subs,...st.extra].sort().map(id=>subIdx[id]).filter(Boolean)}// orden del programa
 function nombreTipo(k){return TIPOS.find(t=>t.k===k).n}
 function resumen(){
   const c=st.cont,sel=seleccion();
@@ -281,13 +281,13 @@ function resumen(){
 // --- Planificación clase a clase ---
 function difDe(i,n){if(st.dif!=="P")return[st.dif];if(n<=1)return["B","M","A"];const r=i/(n-1);return r<.34?["B","M"]:r<.67?["M"]:["M","A"]}
 function planificar(sel,n,min){
-  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length,porEj=min>=90?8:5;
+  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length,porEj=min>=90?7:4;
   // cada subtema recibe al menos una clase; los días extra se asignan como práctica al subtema con más ejercicios
   const reparto=sel.map(()=>1);if(mm<k){/* varios subtemas por clase */}
   else{const tot=s=>s.B+s.M+s.A;let extra=mm-k;const orden=sel.map((s,i)=>[tot(s),i]).sort((a,b)=>b[0]-a[0]);let j=0;while(extra-->0){reparto[orden[j%k][1]]++;j++}}
   if(mm<k){const grupos=Array.from({length:mm},()=>[]);sel.forEach((s,i)=>grupos[Math.floor(i*mm/k)].push(s));
-    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:porEj}))}
-  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?porEj:12})});
+    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:g.length>1?porEj*g.length:(min>=90?10:6)}))}
+  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?(min>=90?10:6):12})});
   clases.forEach((cl,i)=>{if(!cl.dif)cl.dif=difDe(i,n)});
   if(conEval)clases.push({foco:sel,tipo:"ev",cierre:null,dif:difDe(n-1,n),ej:0});
   return clases}
@@ -301,8 +301,8 @@ function receta(cl,idx){
   const base={tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
   if(cl.tipo==="al")Object.assign(base,{cantidad:12,dificultad:cl.dif});
-  if(cl.tipo==="ti")Object.assign(base,{cantidad:4,dificultad:cl.dif});
-  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.dificultad=cl.dif}
+  if(cl.tipo==="ti")Object.assign(base,{cantidad:4,dificultad:null,completar:true});
+  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
 function usar(cl){// registra lo usado para que no se repita en la cuenta
   cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
@@ -334,7 +334,7 @@ $("gen").onclick=()=>{
   h+=`<div class="norep"><b>Sin repetir:</b> esta generación usó ${antes-despues} ejercicios e ítems nuevos de tu cuenta. Quedan ${despues} sin usar en estos subtemas.</div>`;
   h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
   h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
-  res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{planificacion:recetas},null,1);
+  res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{minutos_clase:+$("minutos").value,planificacion:recetas},null,1);
   $("copiar").onclick=()=>{const t=$("json").textContent;navigator.clipboard.writeText(t).then(()=>{$("copiar").textContent="Copiada"},()=>{const r=document.createRange();r.selectNodeContents($("json"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
   $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
   render();

@@ -239,6 +239,9 @@ def armar(r):
         el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl, vistos)
         sel["sm"] = [x for x in el if x["tipo"] == "seleccion_multiple"]
         sel["vf"] = [x for x in el if x["tipo"] == "verdadero_falso"]
+        falta = r.get("cantidad", 3) - len(el)
+        if falta > 0 and r.get("completar"):  # sin ítems suficientes: preguntas cortas de desarrollo
+            sel["ej"] = elegir(ejs, (falta + 1) // 2, r.get("dificultad") or ["B", "M"], rng, fijos, excl, vistos)
     elif tipo in ("teoria", "taller"):
         acts = r.get("actividades")
         pool = [x for x in ejs if not acts or x["actividad"] in acts]
@@ -256,7 +259,10 @@ def armar(r):
         sel["sm"] = elegir(sm, cant.get("seleccion_multiple", 0), dif, rng, fijos, excl, vistos) if cant.get("seleccion_multiple") else []
         sel["vf"] = elegir(vf, cant.get("verdadero_falso", 0), dif, rng, fijos, excl, vistos) if cant.get("verdadero_falso") else []
         sel["tp"] = elegir(tp, cant.get("terminos_pareados", 0), None, rng, fijos, excl, vistos) if cant.get("terminos_pareados") else []
-        sel["ej"] = elegir(ejs, cant.get("desarrollo", 0), dif, rng, fijos, excl, vistos) if cant.get("desarrollo") else []
+        falta = (cant.get("seleccion_multiple", 0) - len(sel["sm"])) + (cant.get("verdadero_falso", 0) - len(sel["vf"]))
+        extra = -(-falta // 3) if r.get("completar") and falta > 0 else 0  # cada desarrollo reemplaza ~3 ítems
+        n_des = cant.get("desarrollo", 0) + extra
+        sel["ej"] = elegir(ejs, n_des, dif, rng, fijos, excl, vistos) if n_des else []
     else:
         sys.exit("tipo de guía desconocido: " + tipo)
     if r.get("version", "A") == "B":
@@ -359,8 +365,9 @@ def _plataforma(tex, r, cats, sel):
     # una instrucción nunca queda sola al pie: no se permite el salto entre ella y su lista
     tex = re.sub(r"(?m)^(\\textit\{.*?)(\\par\\smallskip)?(\s*\n\s*\\begin\{enumerate\})",
                  lambda m: m.group(1) + r"\par\nopagebreak\smallskip" + m.group(3), tex)
-    if r["tipo"] == "ticket":
-        auto = (r"\par\bigskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt]\small\sffamily"
+    if r["tipo"] == "ticket":  # media página o una página: desarrollo corto
+        tex = tex.replace(r"\espacioresp{2.5cm}", r"\espacioresp{1.5cm}")
+        auto = (r"\par\smallskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt, top=2pt, bottom=2pt]\small\sffamily"
                 r"\textbf{\textcolor{naranjo}{¿Cómo me fue hoy?}}\hfill$\bigcirc$ Lo logré \quad $\bigcirc$ Casi \quad"
                 r" $\bigcirc$ Necesito ayuda\par\smallskip Lo que me costó: \dotfill\end{tcolorbox}")
         i = tex.rfind("\\end{document}") if "Solucionario" not in tex else tex.find("\\newpage\\section*{Solucionario}")
