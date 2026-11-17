@@ -17,6 +17,7 @@ Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificul
 
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
 import json
+import re
 import os
 import random
 import subprocess
@@ -318,7 +319,7 @@ def tex_receta(r, docente):
         tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub, hoja=r.get("hoja"))
         if sel["ej"]:  # prueba con preguntas de desarrollo: se agregan como parte final
             tex = _agregar_desarrollo(tex, sel, nom, docente, len(lista) > 0)
-        return tex
+        return _plataforma(tex, r, cats, sel) if r.get("hoja") else tex
     # teoria y taller: ejercicios por subtema (teoría de la ficha antes de cada subtema en la guía con teoría)
     secs = []
     for s in r["subtemas"]:
@@ -335,6 +336,35 @@ def tex_receta(r, docente):
         tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur, r.get("hoja"))
     if not docente:
         tex = _sin_solucionario(tex)
+    return _plataforma(tex, r, cats, sel) if r.get("hoja") else tex
+
+
+def _plataforma(tex, r, cats, sel):
+    """Aspecto de la plataforma (solo guías con hoja): ver \\estiloplataforma en modopaes.sty."""
+    pre = [r"\estiloplataforma"]
+    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
+    if all(t for _, t in oas):
+        pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
+    if r["tipo"] == "prueba":
+        pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
+        pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")
+    tex = tex.replace("\\begin{document}", "\n".join(pre) + "\n\\begin{document}", 1)
+    tex = tex.replace(r"\textbf{Ejercicios:}", r"\rotulo[naranjo]{Ejercicios}")
+    tex = re.sub(r"\\textbf\{(Ejemplo[^:{}]*|Práctica de la ficha):\}", lambda m: f"\\rotulo[verde]{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\par\\vspace\{([\d.]+)cm\}", lambda m: f"\\par\\espacioresp{{{max(1.0, float(m.group(1)))}cm}}", tex)
+    fig = re.compile(r"(\\bloque\{(?:\\textbf\{)?)((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
+                     r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}", re.S)
+    tex = fig.sub(lambda m: m.group(1) + "\\ejfig{" + m.group(2) + "}{" + m.group(3) + "}", tex)
+    # una instrucción nunca queda sola al pie: no se permite el salto entre ella y su lista
+    tex = re.sub(r"(?m)^(\\textit\{.*?)(\\par\\smallskip)?(\s*\n\s*\\begin\{enumerate\})",
+                 lambda m: m.group(1) + r"\par\nopagebreak\smallskip" + m.group(3), tex)
+    if r["tipo"] == "ticket":
+        auto = (r"\par\bigskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt]\small\sffamily"
+                r"\textbf{\textcolor{naranjo}{¿Cómo me fue hoy?}}\hfill$\bigcirc$ Lo logré \quad $\bigcirc$ Casi \quad"
+                r" $\bigcirc$ Necesito ayuda\par\smallskip Lo que me costó: \dotfill\end{tcolorbox}")
+        i = tex.rfind("\\end{document}") if "Solucionario" not in tex else tex.find("\\newpage\\section*{Solucionario}")
+        tex = tex[:i] + auto + "\n" + tex[i:]
     return tex
 
 

@@ -253,8 +253,8 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
     t = [clase(hoja) + ITEMS_EXTRA % ("true" if docente else "false"),
          f"\\estilobanco{{{niv}}}{{{cab['tema_corto']}}}",
          "\\begin{document}",
-         f"\\begin{{center}}{{\\LARGE\\bfseries {titulo}}}\\\\[4pt]{subtitulo}\\end{{center}}",
-         r"\lineaestudiante"]
+         *([f"\\tituloguia{{{titulo}}}{{{subtitulo}}}{{}}"] if hoja else
+           [f"\\begin{{center}}{{\\LARGE\\bfseries {titulo}}}\\\\[4pt]{subtitulo}\\end{{center}}", r"\lineaestudiante"])]
     rom = iter(["I", "II", "III"])
     if "SM" in partes and sm:
         t.append(f"\\parte{{{next(rom)}. Selección múltiple}}{{Marca la alternativa correcta. Solo una es correcta.}}")

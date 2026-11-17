@@ -118,6 +118,59 @@
     \cfoot{\small\thepage}}%
   \renewcommand{\lineaestudiante}{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\rule[-1ex]{0pt}{3.4ex}%
     \textbf{Nombre:}\hfill\textbf{RUT:}\hspace{2.8cm}\textbf{Curso:}\hspace{1.5cm}\textbf{Fecha:}\hspace{1.9cm}}}\par\vspace{8pt}}}
+% Defaults neutros de lo que la hoja de la plataforma decora (el banco y las fichas no cambian).
+\newcommand{\rotulo}[2][azul]{\textbf{#2:}}
+\newcommand{\tema}[1]{\textbf{#1:}}
+\newcommand{\espacioresp}[1]{\vspace{#1}}
+\newcommand{\ejfig}[2]{#1\\\begin{center}#2\end{center}}
+% \estiloplataforma: aspecto de las guías de la plataforma. armar_guia.py lo escribe justo antes de \begin{document}
+% (después de \estilobanco y de las definiciones de cada tipo de guía). Figuras 30 % más grandes, título en banda
+% de color, recuadro de datos, objetivo, rótulos de color, cuadrícula para responder y figura al lado del enunciado.
+\newcommand{\estiloplataforma}{%
+  \tikzset{geo/.append style={scale=1.3, font=\normalsize}}%
+  \renewcommand{\headrule}{{\color{azul}\hrule height 1pt}}%
+  \cfoot{}\rfoot{\small\textcolor{azul}{\textsf{\thepage\ / \pageref{LastPage}}}}%
+  \lfoot{}%
+  \renewcommand{\tituloguia}[3]{%
+    \begin{tcolorbox}[enhanced, colback=azul, colframe=azul, arc=3pt, boxrule=0pt, left=8pt, right=8pt, top=5pt,
+      bottom=5pt, halign=center, fontupper=\color{white}\sffamily]
+      {\LARGE\bfseries ##1}\if\relax\detokenize{##2}\relax\else\\[3pt]{\normalsize ##2}\fi
+      \if\relax\detokenize{##3}\relax\else\\[2pt]{\small ##3}\fi
+    \end{tcolorbox}\lineaestudiante}%
+  \renewcommand{\lineaestudiante}{\par\vspace{-2pt}\noindent
+    \begin{tcolorbox}[colback=azulC!35, colframe=azul, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+      \sffamily\small\textbf{Nombre:}\,\dotfill\ \textbf{RUT:}\,\makebox[2.6cm]{\dotfill}\ \textbf{Curso:}\,\makebox[1.4cm]{\dotfill}\
+      \textbf{Fecha:}\,\makebox[1.8cm]{\dotfill}\ifdefined\puntajehoja\\[6pt]\textbf{Puntaje:}\,\makebox[1.4cm]{\dotfill}\,/\,\puntajehoja
+      \hfill\textbf{Nota:}\,\makebox[1.4cm]{\dotfill}\fi
+    \end{tcolorbox}%
+    \ifdefined\objetivohoja\vspace{-4pt}
+    \begin{tcolorbox}[colback=verdeC, colframe=verde, boxrule=0pt, leftrule=3pt, arc=0pt, left=6pt, top=3pt, bottom=3pt]
+      \small\textsf{\textbf{\textcolor{verde}{Objetivo:}}} \objetivohoja
+    \end{tcolorbox}\fi\par\smallskip}%
+  \renewcommand{\seccion}[2]{\needspace{8\baselineskip}\par\medskip\franja{##1}%
+    \if\relax\detokenize{##2}\relax\else\textit{##2}\par\smallskip\fi}%
+  \def\parte##1##2{\needspace{6\baselineskip}\par\medskip\franja{##1}\textit{##2}\par\smallskip}%
+  \renewcommand{\rotulo}[2][azul]{\needspace{4\baselineskip}\par\smallskip\noindent\tcbox[on line, colback=##1, colframe=##1, boxrule=0pt,
+    arc=2pt, left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, fontupper=\color{white}\sffamily\bfseries\small]{##2}\par\nobreak\smallskip}%
+  \renewcommand{\tema}[1]{{\large\sffamily\bfseries\textcolor{azul}{##1}}\par\nobreak\vspace{-2pt}%
+    {\color{azul}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{-\parskip}\noindent\ignorespaces}%
+  \renewcommand{\espacioresp}[1]{\ifcuadlisto\global\cuadlistofalse\par\medskip\else\par\nopagebreak\smallskip\noindent\begin{tikzpicture}
+    \draw[azul!18, step=0.5cm, very thin] (0,0) grid (\linewidth, ##1);
+    \draw[azul!45, rounded corners=2pt] (0,0) rectangle (\linewidth, ##1);\end{tikzpicture}\par\medskip\fi}%
+  \renewcommand{\ejfig}[2]{%
+    \sbox\figcaja{\adjustbox{max width=0.45\linewidth}{##2}}%
+    \sbox\txtcaja{\parbox[t]{0.52\linewidth}{##1}}%
+    \setlength\altocuad{\dimexpr\ht\figcaja+\dp\figcaja-\ht\txtcaja-\dp\txtcaja-0.5cm\relax}%
+    \ifdim\altocuad>1.8cm\global\cuadlistotrue\fi
+    \begin{minipage}[t]{0.52\linewidth}##1\ifcuadlisto\par\medskip\noindent\begin{tikzpicture}
+      \draw[azul!18, step=0.5cm, very thin] (0,0) grid (\linewidth, \altocuad);
+      \draw[azul!45, rounded corners=2pt] (0,0) rectangle (\linewidth, \altocuad);\end{tikzpicture}\fi\end{minipage}\hfill
+    \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering\usebox\figcaja\end{minipage}}%
+}
+\newsavebox\figcaja\newsavebox\txtcaja\newlength\altocuad\newif\ifcuadlisto
+\newcommand{\franja}[1]{\noindent\colorbox{azul}{\parbox{\dimexpr\linewidth-2\fboxsep}{\rule[-0.6ex]{0pt}{2.6ex}%
+  \color{white}\sffamily\bfseries\large #1}}\par\nobreak\smallskip}
+\RequirePackage{lastpage}\RequirePackage{adjustbox}
 % \oa{número}{texto oficial del OA}{nivel}
 \newcommand{\oa}[3]{%
   \begin{center}\fcolorbox{mpazul}{mpazul!5}{\begin{minipage}{0.95\linewidth}
