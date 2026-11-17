@@ -234,7 +234,7 @@ def armar(r):
     if tipo == "alternativas":
         sel["sm"] = elegir(sm, r.get("cantidad", 10), r.get("dificultad"), rng, fijos, excl, vistos)
     elif tipo == "ticket":
-        assert len(r["subtemas"]) == 1 and 3 <= r.get("cantidad", 3) <= 5, "ticket: un subtema y de 3 a 5 preguntas"
+        assert 3 <= r.get("cantidad", 3) <= 5, "ticket: de 3 a 5 preguntas"
         pool = [x for x in sm + vf if x["tipo"] in ["seleccion_multiple" if t == "SM" else "verdadero_falso" for t in r.get("tipos", ["SM", "VF"])]]
         el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl, vistos)
         sel["sm"] = [x for x in el if x["tipo"] == "seleccion_multiple"]

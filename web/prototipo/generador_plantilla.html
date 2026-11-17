@@ -98,6 +98,11 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--azul);font-weight:600
 pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px;font-size:.74rem;overflow-x:auto;max-height:260px}
 .vacio{color:var(--muted);font-size:.88rem}
 .marca{font-size:.75rem;color:var(--muted);text-align:center}
+.vista{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--sombra)}
+.vista h2{font-family:var(--f-tit);font-size:1.05rem;margin:0 0 4px}
+.vista .chips{margin:10px 0 12px}
+.paginas{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.paginas img{height:auto;width:min(420px,85vw);flex:none;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);background:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -189,6 +194,12 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
   <p class="marca">@modopaesmate · prototipo de diseño</p>
 </aside>
 </div>
+<section class="vista" id="vista" hidden>
+  <h2>Vista previa</h2>
+  <p class="ayuda" id="vistaAyuda"></p>
+  <div class="chips" id="vistaTipos" role="group" aria-label="Guía a previsualizar"></div>
+  <div class="paginas" id="paginas"></div>
+</section>
 </div>
 
 <script>
@@ -298,6 +309,13 @@ function usar(cl){// registra lo usado para que no se repita en la cuenta
     if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
     if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?12:3)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
     if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab)u.A=(u.A||0)+Math.min(l.A,Math.ceil(st.evn.ab/f))}})}
+const PREV = __PREVIAS__;
+const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
+function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];
+  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}. Esta muestra es de 7° básico, triángulos; la tuya lleva tus subtemas (${sel.map(s=>s.n).join("; ")}), tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
+  const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
+    const pg=$("paginas");pg.innerHTML="";[1,2].forEach(n=>{const src=PREV[`${ARCH[act]}_${st.papel}-${n}`];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n}`;pg.appendChild(i)}})};
+  pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}
 const PILL={tp:"tp",al:"al",ti:"ti",ev:"ev"};
 $("gen").onclick=()=>{
   const sel=seleccion(),c=st.cont,res=$("res");if(!c||!sel.length)return;
@@ -320,6 +338,7 @@ $("gen").onclick=()=>{
   $("copiar").onclick=()=>{const t=$("json").textContent;navigator.clipboard.writeText(t).then(()=>{$("copiar").textContent="Copiada"},()=>{const r=document.createRange();r.selectNodeContents($("json"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
   $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
   render();
+  vista([...new Set(clases.flatMap(cl=>cl.cierre?[cl.tipo,cl.cierre]:[cl.tipo]))],sel);
 };
 // estado inicial: ejemplo cargado
 st.cont=CAT.find(c=>c.id==="7B-GEO-TRI")||CAT[0];st.nivel=st.cont.nivel;st.eje=st.cont.eje;st.subs=new Set(st.cont.s.slice(1,4).map(s=>s.id));
