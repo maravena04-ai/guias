@@ -1,0 +1,251 @@
+{
+ "contenido": "4M-EST-BIN",
+ "banco_items": {
+  "titulo": "Distribución binomial",
+  "tema_corto": "Distribución binomial (OA 2)",
+  "oa": "OA 2"
+ },
+ "items": [
+  {
+   "id": "4M-EST-BIN-SM01",
+   "subtema": "4M-EST-BIN-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Al lanzar un dado, con éxito «sale un $6$», el valor de $q$ es:",
+   "alternativas": [
+    "$\\dfrac56$",
+    "$\\dfrac16$",
+    "$6$",
+    "$\\dfrac12$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da $p$",
+    "C": "da el resultado",
+    "D": "supone dos resultados equiprobables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-VF01",
+   "subtema": "4M-EST-BIN-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Contar las bolitas rojas al sacar $3$ sin reposición es una variable binomial.",
+   "valor": false,
+   "justificacion": "Sin reposición $p$ cambia: los ensayos no son independientes.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM02",
+   "subtema": "4M-EST-BIN-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El valor de $\\dbinom{6}{2}$ es:",
+   "alternativas": [
+    "$30$",
+    "$15$",
+    "$12$",
+    "$3$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula $V^6_2$",
+    "C": "multiplica $6\\cdot2$",
+    "D": "divide $6$ entre $2$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-VF02",
+   "subtema": "4M-EST-BIN-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La fila $4$ del triángulo de Pascal es $1$, $4$, $6$, $4$, $1$.",
+   "valor": true,
+   "justificacion": "Son $\\binom4k$ para $k=0,\\ldots,4$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM03",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan $4$ monedas. La probabilidad de obtener exactamente $2$ caras es:",
+   "alternativas": [
+    "$\\dfrac12$",
+    "$\\dfrac{1}{16}$",
+    "$\\dfrac38$",
+    "$\\dfrac14$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que $2$ es la mitad",
+    "B": "olvida el coeficiente binomial",
+    "D": "calcula $\\left(\\frac12\\right)^2$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM04",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un tirador acierta con probabilidad $0{,}8$. La probabilidad de que acierte exactamente $2$ de $3$ disparos es:",
+   "alternativas": [
+    "$0{,}128$",
+    "$0{,}64$",
+    "$0{,}8$",
+    "$0{,}384$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "B": "calcula $0{,}8^2$",
+    "C": "toma $p$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM05",
+   "subtema": "4M-EST-BIN-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim B(3;\\,0{,}1)$, $P(X\\ge1)$ es:",
+   "alternativas": [
+    "$0{,}271$",
+    "$0{,}3$",
+    "$0{,}729$",
+    "$0{,}001$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma $0{,}1$ tres veces",
+    "C": "calcula $P(X=0)$",
+    "D": "calcula $P(X=3)$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM06",
+   "subtema": "4M-EST-BIN-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim B(100;\\,0{,}3)$, $E(X)$ y $V(X)$ son:",
+   "alternativas": [
+    "$30$ y $9$",
+    "$30$ y $21$",
+    "$0{,}3$ y $0{,}21$",
+    "$70$ y $21$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula $(np)\\cdot p$",
+    "C": "olvida $n$",
+    "D": "usa $q$ en la media"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-VF03",
+   "subtema": "4M-EST-BIN-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "En una binomial, $E(X)=np$.",
+   "valor": true,
+   "justificacion": "Es el número esperado de éxitos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-SM07",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El gráfico de $B(10;\\,0{,}2)$ es:",
+   "alternativas": [
+    "simétrico",
+    "asimétrico, con cola a la izquierda",
+    "asimétrico, con cola a la derecha",
+    "uniforme"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "solo con $p=0{,}5$",
+    "B": "corresponde a $p>0{,}5$",
+    "D": "confunde con equiprobable"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-VF04",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si una persona acierta $9$ de $10$ lanzamientos de moneda, queda probado que adivina.",
+   "valor": false,
+   "justificacion": "Es poco probable al azar, pero no imposible.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-TP01",
+   "subtema": "4M-EST-BIN-05",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada expresión de $B(n;p)$ con su significado.",
+   "columna_a": [
+    "$np$",
+    "$npq$",
+    "$\\binom{n}{k}p^kq^{n-k}$"
+   ],
+   "columna_b": [
+    "$P(X=k)$",
+    "varianza",
+    "$P(X\\le k)$",
+    "valor esperado"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "b",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "4M-EST-BIN-TP02",
+   "subtema": "4M-EST-BIN-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada experimento con su $p$.",
+   "columna_a": [
+    "sale $6$ en un dado",
+    "sale cara",
+    "acierta al azar entre $5$ alternativas"
+   ],
+   "columna_b": [
+    "$\\frac12$",
+    "$\\frac14$",
+    "$\\frac15$",
+    "$\\frac16$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "a",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  }
+ ]
+}

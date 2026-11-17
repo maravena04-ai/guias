@@ -1,0 +1,261 @@
+{
+ "contenido": "3M-EST-COND",
+ "banco_items": {
+  "titulo": "Probabilidad condicional",
+  "tema_corto": "Probabilidad condicional (OA 2)",
+  "oa": "OA 2"
+ },
+ "items": [
+  {
+   "id": "3M-EST-COND-SM01",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En un curso de $40$ estudiantes hay $20$ mujeres, de las cuales $6$ usan lentes. Si se elige una mujer al azar, la probabilidad de que use lentes es:",
+   "alternativas": [
+    "$0{,}3$",
+    "$0{,}15$",
+    "$\\dfrac37$",
+    "$0{,}5$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por el total del curso",
+    "C": "calcula $P(\\text{mujer}\\mid\\text{lentes})$",
+    "D": "da la proporción de mujeres"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-VF01",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "En general, $P(A\\mid B)=P(B\\mid A)$.",
+   "valor": false,
+   "justificacion": "Se divide por totales distintos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM02",
+   "subtema": "3M-EST-COND-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $P(B)=0{,}5$ y $P(A\\cap B)=0{,}2$, entonces $P(A\\mid B)$ es:",
+   "alternativas": [
+    "$0{,}1$",
+    "$0{,}4$",
+    "$0{,}7$",
+    "$2{,}5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "multiplica",
+    "C": "suma",
+    "D": "divide al revés"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM03",
+   "subtema": "3M-EST-COND-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se lanzan dos dados. La probabilidad de que la suma sea $7$, sabiendo que el primer dado es $3$, es:",
+   "alternativas": [
+    "$\\dfrac{1}{36}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac16$",
+    "$\\dfrac{1}{11}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula $P(A\\cap B)$",
+    "B": "usa el primer dado como resultado",
+    "D": "divide por los $11$ valores posibles de la suma"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM04",
+   "subtema": "3M-EST-COND-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una urna tiene $4$ blancas y $6$ negras. Se sacan dos sin reposición. La probabilidad de blanca y luego negra es:",
+   "alternativas": [
+    "$\\dfrac{6}{25}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{4}{15}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula con reposición",
+    "B": "da $P(N_2\\mid B_1)$",
+    "C": "suma las probabilidades"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-VF02",
+   "subtema": "3M-EST-COND-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si $P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\\cap B)=0{,}2$, $A$ y $B$ son independientes.",
+   "valor": true,
+   "justificacion": "$0{,}5\\cdot0{,}4=0{,}2$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM05",
+   "subtema": "3M-EST-COND-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Si $A$ y $B$ son independientes con $P(A)=0{,}3$, entonces $P(A\\mid B)$ es:",
+   "alternativas": [
+    "$0{,}3$",
+    "$0$",
+    "$0{,}7$",
+    "faltan datos"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde independientes con excluyentes",
+    "C": "da el complemento",
+    "D": "no usa la independencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM06",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La máquina A hace el $60\\%$ con $2\\%$ de defectuosos y la B el $40\\%$ con $5\\%$. La probabilidad de que un artículo sea defectuoso es:",
+   "alternativas": [
+    "$0{,}07$",
+    "$0{,}032$",
+    "$0{,}035$",
+    "$0{,}02$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma los porcentajes de defectuosos",
+    "C": "promedia sin ponderar",
+    "D": "considera solo un camino"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM07",
+   "subtema": "3M-EST-COND-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con los datos anteriores, si un artículo es defectuoso, la probabilidad de que venga de la máquina A es:",
+   "alternativas": [
+    "$0{,}6$",
+    "$0{,}02$",
+    "$0{,}375$",
+    "$0{,}012$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da $P(A)$",
+    "B": "da $P(D\\mid A)$",
+    "D": "no divide por $P(D)$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-VF03",
+   "subtema": "3M-EST-COND-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Un test muy preciso siempre implica que un positivo tiene alta probabilidad de estar enfermo.",
+   "valor": false,
+   "justificacion": "Si la enfermedad es rara, muchos positivos son falsos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-SM08",
+   "subtema": "3M-EST-COND-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "«El $80\\%$ de los accidentados no usaba casco» corresponde a:",
+   "alternativas": [
+    "$P(\\text{accidente}\\mid\\text{sin casco})$",
+    "$P(\\text{accidente})$",
+    "$P(\\text{sin casco})$",
+    "$P(\\text{sin casco}\\mid\\text{accidente})$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte la condición",
+    "B": "omite la condición",
+    "C": "omite la condición"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-TP01",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada fórmula con su nombre.",
+   "columna_a": [
+    "$\\frac{P(A\\cap B)}{P(B)}$",
+    "$\\sum P(A_i)P(B\\mid A_i)$",
+    "$\\frac{P(A_i)P(B\\mid A_i)}{P(B)}$"
+   ],
+   "columna_b": [
+    "regla aditiva",
+    "teorema de Bayes",
+    "probabilidad total",
+    "probabilidad condicional"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "c",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "3M-EST-COND-TP02",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada frase con su probabilidad.",
+   "columna_a": [
+    "de las mujeres, las que usan lentes",
+    "de quienes usan lentes, las mujeres",
+    "mujeres con lentes, del total"
+   ],
+   "columna_b": [
+    "$P(L\\mid M)$",
+    "$P(M\\cap L)$",
+    "$P(M\\cup L)$",
+    "$P(M\\mid L)$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "d",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  }
+ ]
+}

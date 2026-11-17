@@ -1,0 +1,262 @@
+{
+ "contenido": "2M-EST-VAD",
+ "banco_items": {
+  "titulo": "Variables aleatorias finitas",
+  "tema_corto": "Variable aleatoria (OA 10 y 12)",
+  "oa": "OA 10 y OA 12"
+ },
+ "items": [
+  {
+   "id": "2M-EST-VAD-SM01",
+   "subtema": "2M-EST-VAD-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanzan $3$ monedas y $X$ es el número de caras. El recorrido de $X$ es:",
+   "alternativas": [
+    "$\\{0,1,2,3\\}$",
+    "$\\{1,2,3\\}$",
+    "$\\{CCC,\\ldots,SSS\\}$",
+    "$\\{0,1\\}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida el $0$",
+    "C": "da el espacio muestral",
+    "D": "piensa en una moneda"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-VF01",
+   "subtema": "2M-EST-VAD-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Una variable aleatoria asigna un número a cada resultado de un experimento.",
+   "valor": true,
+   "justificacion": "Es una función del espacio muestral en los reales.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM02",
+   "subtema": "2M-EST-VAD-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En una función de probabilidad, $P(X=0)=0{,}2$, $P(X=1)=0{,}5$ y $P(X=2)=p$. Entonces $p$ es:",
+   "alternativas": [
+    "$0{,}7$",
+    "$0{,}3$",
+    "$0{,}35$",
+    "$1$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma los datos",
+    "C": "promedia",
+    "D": "piensa que cualquier valor sirve"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-VF02",
+   "subtema": "2M-EST-VAD-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Una probabilidad de la función de probabilidad puede ser mayor que $1$.",
+   "valor": false,
+   "justificacion": "Cada probabilidad está entre $0$ y $1$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM03",
+   "subtema": "2M-EST-VAD-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $P(X=0)=\\frac18$, $P(X=1)=\\frac38$, $P(X=2)=\\frac38$ y $P(X=3)=\\frac18$, el valor de $F(1)$ es:",
+   "alternativas": [
+    "$\\dfrac38$",
+    "$\\dfrac78$",
+    "$\\dfrac12$",
+    "$1$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da $P(X=1)$",
+    "B": "da $F(2)$",
+    "D": "da $F(3)$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-VF03",
+   "subtema": "2M-EST-VAD-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La función de distribución nunca disminuye.",
+   "valor": true,
+   "justificacion": "Acumula probabilidades no negativas.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM04",
+   "subtema": "2M-EST-VAD-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan $3$ monedas y $X$ es el número de caras. $E(X)$ es:",
+   "alternativas": [
+    "$1$",
+    "$2$",
+    "$6$",
+    "$1{,}5$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "toma el valor más probable menor",
+    "B": "toma el mayor más probable",
+    "C": "suma los valores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM05",
+   "subtema": "2M-EST-VAD-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se paga $\\$1.000$ por lanzar un dado y se recibe $\\$6.000$ si sale $6$ (recuperando la apuesta). La ganancia esperada es:",
+   "alternativas": [
+    "$\\$0$",
+    "$\\$1.000$",
+    "$\\$5.000$",
+    "$-\\$1.000$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "no descuenta la pérdida",
+    "C": "toma solo la ganancia",
+    "D": "supone que siempre pierde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM06",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Si $E(X)=2$ y $E(X^2)=5$, la varianza de $X$ es:",
+   "alternativas": [
+    "$3$",
+    "$1$",
+    "$1{,}5$",
+    "$9$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta $E(X^2)-E(X)$",
+    "C": "divide en vez de restar",
+    "D": "suma $E(X^2)+E(X)^2$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-VF04",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La desviación estándar es la raíz cuadrada de la varianza.",
+   "valor": true,
+   "justificacion": "$\\sigma=\\sqrt{V(X)}$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-SM07",
+   "subtema": "2M-EST-VAD-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Después de $5$ caras seguidas, la probabilidad de obtener sello en el siguiente lanzamiento es:",
+   "alternativas": [
+    "mayor que $\\dfrac12$",
+    "menor que $\\dfrac12$",
+    "$\\dfrac12$",
+    "$\\dfrac{1}{64}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cree que «le toca»",
+    "B": "cree que la racha sigue",
+    "D": "calcula la racha completa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-VF05",
+   "subtema": "2M-EST-VAD-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si el pronóstico dice $80\\%$ de lluvia y no llueve, el pronóstico estaba equivocado.",
+   "valor": false,
+   "justificacion": "Un evento probable puede no ocurrir.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-TP01",
+   "subtema": "2M-EST-VAD-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada concepto con su fórmula.",
+   "columna_a": [
+    "valor esperado",
+    "varianza",
+    "función de distribución"
+   ],
+   "columna_b": [
+    "$P(X\\le x)$",
+    "$\\sum P(X=x)$",
+    "$E(X^2)-E(X)^2$",
+    "$\\sum x\\,P(X=x)$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "c",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "2M-EST-VAD-TP02",
+   "subtema": "2M-EST-VAD-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada variable con su recorrido.",
+   "columna_a": [
+    "caras en $2$ monedas",
+    "suma de $2$ dados",
+    "resultado de un dado"
+   ],
+   "columna_b": [
+    "$\\{0,1,2\\}$",
+    "$\\{0,\\ldots,6\\}$",
+    "$\\{1,\\ldots,6\\}$",
+    "$\\{2,\\ldots,12\\}$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "d",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  }
+ ]
+}

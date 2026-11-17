@@ -346,7 +346,7 @@ def cargar(ruta):
     return json.load(open(ruta, encoding="utf-8"))
 
 
-EJES_CATALOGO = ("numeros", "algebra", "geometria")
+EJES_CATALOGO = ("numeros", "algebra", "geometria", "datos")
 
 
 def catalogo_completo(raiz):

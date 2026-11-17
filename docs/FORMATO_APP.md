@@ -6,7 +6,7 @@ nada de esto cambia los archivos de contenido.
 ## Cómo se genera
 
 ```
-python3 herramientas/web/exportar_app.py            # escribe salida/app/{algebra,numeros,geometria}.json, formulas.json, resumen.json
+python3 herramientas/web/exportar_app.py            # escribe salida/app/{algebra,numeros,geometria,datos}.json, formulas.json, resumen.json
 node herramientas/web/revisar_katex.js salida/app/formulas.json <node_modules con katex>   # debe dar 0 errores
 ```
 

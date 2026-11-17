@@ -1,0 +1,36 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (2.1,1.65) {$B1$};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (2.1,0) {$B2$};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n0_0_2) at (2.1,-1.65) {$B3$};
+  \draw (r) -- (n0_0_2);
+  \node[inner sep=2pt] (n1_0_0) at (4.2,2.2) {$F1$};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (4.2,1.65) {$F2$};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_0_2) at (4.2,1.1) {$F3$};
+  \draw (n0_0_0) -- (n1_0_2);
+  \node[inner sep=2pt] (n1_1_0) at (4.2,0.55) {$F1$};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (4.2,0) {$F2$};
+  \draw (n0_0_1) -- (n1_1_1);
+  \node[inner sep=2pt] (n1_1_2) at (4.2,-0.55) {$F3$};
+  \draw (n0_0_1) -- (n1_1_2);
+  \node[inner sep=2pt] (n1_2_0) at (4.2,-1.1) {$F1$};
+  \draw (n0_0_2) -- (n1_2_0);
+  \node[inner sep=2pt] (n1_2_1) at (4.2,-1.65) {$F2$};
+  \draw (n0_0_2) -- (n1_2_1);
+  \node[inner sep=2pt] (n1_2_2) at (4.2,-2.2) {$F3$};
+  \draw (n0_0_2) -- (n1_2_2);
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_0.east) {$B1F1$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_1.east) {$B1F2$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_0_2.east) {$B1F3$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_0.east) {$B2F1$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_1.east) {$B2F2$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_1_2.east) {$B2F3$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_2_0.east) {$B3F1$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_2_1.east) {$B3F2$};
+  \node[right, inner sep=4pt, font=\scriptsize] at (n1_2_2.east) {$B3F3$};
+\end{tikzpicture}\end{center}

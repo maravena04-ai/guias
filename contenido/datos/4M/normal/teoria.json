@@ -1,0 +1,451 @@
+{
+ "contenido": "4M-EST-NORM",
+ "ficha": {
+  "numero": 2,
+  "titulo": "Distribución normal",
+  "oa": {
+   "numero": "2",
+   "texto": "Fundamentar decisiones en situaciones de incerteza a partir del análisis crítico de datos estadísticos y con base en los modelos binomial y normal."
+  },
+  "objetivo": "Usar la distribución normal para calcular probabilidades con la regla empírica y la tabla Z, aproximar la binomial y estimar la media poblacional con intervalos de confianza.",
+  "indicadores": [
+   "Interpretan la densidad de una variable continua.",
+   "Describen la normal por sus parámetros.",
+   "Aplican la regla $68$-$95$-$99{,}7$.",
+   "Usan la tabla Z con complemento y simetría.",
+   "Estandarizan valores y calculan probabilidades.",
+   "Aproximan la binomial por la normal.",
+   "Construyen e interpretan intervalos de confianza.",
+   "Resuelven problemas en contexto."
+  ],
+  "definicion": "$z=\\dfrac{x-\\mu}{\\sigma}$ y el intervalo de confianza para $\\mu$ es $\\bar x\\pm z\\dfrac{\\sigma}{\\sqrt n}$.",
+  "ejemplo": "Si $X\\sim N(500;\\,100)$, $P(X<650)=P(Z<1{,}5)=0{,}9332$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-EST-NORM-01",
+   "titulo": "Variable aleatoria continua y densidad",
+   "explicacion": "Una variable \\textbf{continua} puede tomar cualquier valor de un intervalo (estatura, tiempo, masa). Se describe con una \\textbf{función de densidad} $f(x)\\ge0$: la probabilidad de un intervalo es el \\textbf{área} bajo la curva y el área total es $1$.",
+   "definicion": "P(a\\le X\\le b)=\\text{área bajo }f\\text{ entre }a\\text{ y }b\\qquad P(X=a)=0",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Uniforme entre $0$ y $10$: $P(2\\le X\\le5)$.",
+     "resolucion": "$3\\cdot\\dfrac{1}{10}=\\ro{0{,}3}$."
+    },
+    {
+     "enunciado": "$P(X=4)$.",
+     "resolucion": "$\\ro{0}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "En una variable continua, la probabilidad es un área bajo la curva de densidad.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Una variable continua $X$ tiene distribución uniforme entre $0$ y $10$ (densidad $f(x)=\\dfrac{1}{10}$). Calcula $P(5\\le X\\le8)$ como un área.",
+      "solucion": "Área del rectángulo: $(8-5)\\cdot\\dfrac{1}{10}=\\ro{0{,}3}$"
+     },
+     {
+      "enunciado": "Una variable continua $X$ tiene distribución uniforme entre $0$ y $10$ (densidad $f(x)=\\dfrac{1}{10}$). Calcula $P(0\\le X\\le9)$ como un área.",
+      "solucion": "Área del rectángulo: $(9-0)\\cdot\\dfrac{1}{10}=\\ro{0{,}9}$"
+     },
+     {
+      "enunciado": "Una variable continua $X$ tiene distribución uniforme entre $0$ y $10$ (densidad $f(x)=\\dfrac{1}{10}$). Calcula $P(2\\le X\\le4)$ como un área.",
+      "solucion": "Área del rectángulo: $(4-2)\\cdot\\dfrac{1}{10}=\\ro{0{,}2}$"
+     },
+     {
+      "enunciado": "Una variable continua $X$ tiene distribución uniforme entre $0$ y $10$ (densidad $f(x)=\\dfrac{1}{10}$). Calcula $P(3\\le X\\le4)$ como un área.",
+      "solucion": "Área del rectángulo: $(4-3)\\cdot\\dfrac{1}{10}=\\ro{0{,}1}$"
+     },
+     {
+      "enunciado": "¿Cuál de estas variables es continua: el número de hijos o la estatura?",
+      "solucion": "\\ro{La estatura}: puede tomar cualquier valor de un intervalo."
+     },
+     {
+      "enunciado": "Si $X$ es uniforme entre $0$ y $4$, ¿cuánto vale su densidad $f(x)$? ¿Cuánto vale $P(X=2)$?",
+      "solucion": "$f(x)=\\ro{\\dfrac{1}{4}}$ (área total $1$); $P(X=2)=\\ro{0}$: en una variable continua un punto tiene probabilidad $0$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-02",
+   "titulo": "Distribución normal y sus parámetros",
+   "explicacion": "La \\textbf{distribución normal} $N(\\mu;\\sigma)$ tiene forma de campana, es simétrica respecto de la media $\\mu$ y su ancho depende de la desviación estándar $\\sigma$. Modela muchas mediciones naturales.",
+   "definicion": "X\\sim N(\\mu;\\sigma)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Estaturas $N(165;\\,8)$.",
+     "resolucion": "Centro en $\\ro{165}$ cm."
+    },
+    {
+     "enunciado": "Mayor $\\sigma$.",
+     "resolucion": "Curva \\ro{más ancha y baja}."
+    }
+   ],
+   "ilustracion": "[[fig:4M-EST-NORM-F014]]",
+   "ejercicios": {
+    "instruccion": "$\\mu$ ubica el centro de la campana y $\\sigma$ su ancho.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La masa de los paquetes de arroz de una envasadora sigue una distribución $N(1{.}000;\\,10)$. ¿Cuál es la media, cuál la desviación estándar y dónde está el máximo de la curva?",
+      "solucion": "$\\mu=\\ro{1{.}000}$ g, $\\sigma=\\ro{10}$ g; el máximo está en $x=\\mu$."
+     },
+     {
+      "enunciado": "El puntaje de una prueba sigue una distribución $N(500;\\,100)$. ¿Cuál es la media, cuál la desviación estándar y dónde está el máximo de la curva?",
+      "solucion": "$\\mu=\\ro{500}$ puntos, $\\sigma=\\ro{100}$ puntos; el máximo está en $x=\\mu$."
+     },
+     {
+      "enunciado": "La vida útil de las ampolletas de una marca sigue una distribución $N(1{.}200;\\,150)$. ¿Cuál es la media, cuál la desviación estándar y dónde está el máximo de la curva?",
+      "solucion": "$\\mu=\\ro{1{.}200}$ horas, $\\sigma=\\ro{150}$ horas; el máximo está en $x=\\mu$."
+     },
+     {
+      "enunciado": "El tiempo de traslado de los trabajadores sigue una distribución $N(45;\\,10)$. ¿Cuál es la media, cuál la desviación estándar y dónde está el máximo de la curva?",
+      "solucion": "$\\mu=\\ro{45}$ min, $\\sigma=\\ro{10}$ min; el máximo está en $x=\\mu$."
+     },
+     {
+      "enunciado": "La curva representa el puntaje de una prueba, con distribución normal. Lee en el gráfico la media y la desviación estándar.\\\\[[fig:4M-EST-NORM-F001]]",
+      "solucion": "$\\mu=\\ro{500}$, $\\sigma=\\ro{100}$ (distancia entre marcas)"
+     },
+     {
+      "enunciado": "La curva representa la vida útil de las ampolletas de una marca, con distribución normal. Lee en el gráfico la media y la desviación estándar.\\\\[[fig:4M-EST-NORM-F002]]",
+      "solucion": "$\\mu=\\ro{1{.}200}$, $\\sigma=\\ro{150}$ (distancia entre marcas)"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-03",
+   "titulo": "Regla 68-95-99,7",
+   "explicacion": "En toda distribución normal, aproximadamente el $68\\%$ de los datos está a menos de $1\\sigma$ de la media, el $95\\%$ a menos de $2\\sigma$ y el $99{,}7\\%$ a menos de $3\\sigma$.",
+   "definicion": "\\mu\\pm\\sigma:\\ 68\\%\\qquad\\mu\\pm2\\sigma:\\ 95\\%\\qquad\\mu\\pm3\\sigma:\\ 99{,}7\\%",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$N(165;\\,8)$: $95\\%$ central.",
+     "resolucion": "Entre $\\ro{149}$ y $\\ro{181}$ cm."
+    },
+    {
+     "enunciado": "Mayor que $173$.",
+     "resolucion": "$\\dfrac{100-68}{2}=\\ro{16\\%}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-EST-NORM-F015]]",
+   "ejercicios": {
+    "instruccion": "Cuenta cuántas desviaciones estándar te alejas de la media.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El tiempo de traslado de los trabajadores es normal con $\\mu=45$ y $\\sigma=10$. ¿Entre qué valores está aproximadamente el $68\\%$ central de los datos?",
+      "solucion": "Entre $\\ro{35}$ y $\\ro{55}$ min"
+     },
+     {
+      "enunciado": "La temperatura máxima de enero en una ciudad es normal con $\\mu=28$ y $\\sigma=3$. ¿Entre qué valores está aproximadamente el $99{,}7\\%$ central de los datos?",
+      "solucion": "Entre $\\ro{19}$ y $\\ro{37}$ °C"
+     },
+     {
+      "enunciado": "El puntaje de una prueba es normal con $\\mu=500$ y $\\sigma=100$. ¿Entre qué valores está aproximadamente el $95\\%$ central de los datos?",
+      "solucion": "Entre $\\ro{300}$ y $\\ro{700}$ puntos"
+     },
+     {
+      "enunciado": "El tiempo de traslado de los trabajadores es normal con $\\mu=45$ y $\\sigma=10$. ¿Entre qué valores está aproximadamente el $99{,}7\\%$ central de los datos?",
+      "solucion": "Entre $\\ro{15}$ y $\\ro{75}$ min"
+     },
+     {
+      "enunciado": "La masa de los paquetes de arroz de una envasadora es normal con $\\mu=1{.}000$ y $\\sigma=10$. ¿Entre qué valores está aproximadamente el $95\\%$ central de los datos?",
+      "solucion": "Entre $\\ro{980}$ y $\\ro{1{.}020}$ g"
+     },
+     {
+      "enunciado": "El peso de los recién nacidos en un hospital es normal con $\\mu=3{.}300$ y $\\sigma=400$. Con la regla $68$-$95$-$99{,}7$, ¿qué porcentaje de los datos es menor que $2{.}500$ g?\\\\[[fig:4M-EST-NORM-F006]]",
+      "solucion": "$\\ro{2{,}5\\%}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-04",
+   "titulo": "Normal estándar y tabla Z",
+   "explicacion": "La \\textbf{normal estándar} $Z\\sim N(0;1)$ tiene media $0$ y desviación $1$. La tabla Z entrega $P(Z\\le z)$; para otros casos se usan el complemento y la simetría.",
+   "definicion": "P(Z>z)=1-P(Z\\le z)\\qquad P(Z\\le-z)=1-P(Z\\le z)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$P(Z\\le1)=0{,}8413$: $P(Z>1)$.",
+     "resolucion": "$\\ro{0{,}1587}$."
+    },
+    {
+     "enunciado": "$P(-1\\le Z\\le1)$.",
+     "resolucion": "$2\\cdot0{,}8413-1=\\ro{0{,}6826}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa el complemento y la simetría de la curva.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Usa $P(Z\\le0{,}8)=0{,}7881$ para calcular $P(Z>0{,}8)$.",
+      "solucion": "$1-0{,}7881=\\ro{0{,}2119}$"
+     },
+     {
+      "enunciado": "Usa $P(Z\\le1{,}8)=0{,}9641$ para calcular $P(Z>1{,}8)$.",
+      "solucion": "$1-0{,}9641=\\ro{0{,}0359}$"
+     },
+     {
+      "enunciado": "Usa $P(Z\\le1{,}5)=0{,}9332$ para calcular $P(Z>1{,}5)$.",
+      "solucion": "$1-0{,}9332=\\ro{0{,}0668}$"
+     },
+     {
+      "enunciado": "Usa $P(Z\\le1)=0{,}8413$ para calcular $P(Z>1)$.",
+      "solucion": "$1-0{,}8413=\\ro{0{,}1587}$"
+     },
+     {
+      "enunciado": "Usa $P(Z\\le1{,}2)=0{,}8849$ para calcular $P(Z>1{,}2)$.",
+      "solucion": "$1-0{,}8849=\\ro{0{,}1151}$"
+     },
+     {
+      "enunciado": "Usa $P(Z\\le1{,}8)=0{,}9641$ y la simetría de la curva para calcular $P(Z\\le-1{,}8)$ y $P(-1{,}8\\le Z\\le1{,}8)$.",
+      "solucion": "$P(Z\\le-1{,}8)=\\ro{0{,}0359}$; $P(-1{,}8\\le Z\\le1{,}8)=2\\cdot0{,}9641-1=\\ro{0{,}9282}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-05",
+   "titulo": "Estandarización",
+   "explicacion": "Para calcular probabilidades en cualquier normal se transforma el valor $x$ en su \\textbf{puntaje} $z$, que indica a cuántas desviaciones estándar está de la media.",
+   "definicion": "z=\\dfrac{x-\\mu}{\\sigma}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$N(500;\\,100)$, $x=650$.",
+     "resolucion": "$z=\\ro{1{,}5}$."
+    },
+    {
+     "enunciado": "$P(X<650)$ con $P(Z\\le1{,}5)=0{,}9332$.",
+     "resolucion": "$\\ro{0{,}9332}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Transforma con $z=\\dfrac{x-\\mu}{\\sigma}$ y usa la tabla.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La temperatura máxima de enero en una ciudad es normal con $\\mu=28$ y $\\sigma=3$. Estandariza el valor $x=33{,}4$.",
+      "solucion": "$z=\\dfrac{33{,}4-28}{3}=\\ro{1{,}8}$"
+     },
+     {
+      "enunciado": "El peso de los recién nacidos en un hospital es normal con $\\mu=3{.}300$ y $\\sigma=400$. Estandariza el valor $x=3{.}500$.",
+      "solucion": "$z=\\dfrac{3{.}500-3{.}300}{400}=\\ro{0{,}5}$"
+     },
+     {
+      "enunciado": "La estatura de los estudiantes de un colegio es normal con $\\mu=165$ y $\\sigma=8$. Estandariza el valor $x=178{,}12$.",
+      "solucion": "$z=\\dfrac{178{,}12-165}{8}=\\ro{1{,}64}$"
+     },
+     {
+      "enunciado": "La temperatura máxima de enero en una ciudad es normal con $\\mu=28$ y $\\sigma=3$. Estandariza el valor $x=33{,}88$.",
+      "solucion": "$z=\\dfrac{33{,}88-28}{3}=\\ro{1{,}96}$"
+     },
+     {
+      "enunciado": "La vida útil de las ampolletas de una marca es normal con $\\mu=1{.}200$ y $\\sigma=150$. Estandariza el valor $x=1{.}350$.",
+      "solucion": "$z=\\dfrac{1{.}350-1{.}200}{150}=\\ro{1}$"
+     },
+     {
+      "enunciado": "La vida útil de las ampolletas de una marca es normal con $\\mu=1{.}200$ y $\\sigma=150$. Usa $P(Z\\le1)=0{,}8413$ para calcular la probabilidad de que un caso sea menor que $1{.}350$ horas.",
+      "solucion": "$z=1$: $P(X<1{.}350)=\\ro{0{,}8413}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-06",
+   "titulo": "Aproximación de la binomial a la normal",
+   "explicacion": "Si $n$ es grande, la binomial $B(n;p)$ se parece a una normal con la misma media y desviación. Se acepta cuando $np\\ge5$ y $nq\\ge5$.",
+   "definicion": "B(n;p)\\approx N\\left(np;\\ \\sqrt{npq}\\right)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$B(100;\\,0{,}5)$.",
+     "resolucion": "$N(\\ro{50};\\ \\ro{5})$."
+    },
+    {
+     "enunciado": "$B(10;\\,0{,}1)$.",
+     "resolucion": "$np=1$: \\ro{no es adecuado}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa $\\mu=np$ y $\\sigma=\\sqrt{npq}$ cuando $np\\ge5$ y $nq\\ge5$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Si $X\\sim B(400;\\,0{,}3)$, ¿qué normal la aproxima? Indica $\\mu$ y $\\sigma$.",
+      "solucion": "$\\mu=np=\\ro{120}$, $\\sigma=\\sqrt{npq}\\approx\\ro{9{,}17}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(500;\\,0{,}2)$, ¿qué normal la aproxima? Indica $\\mu$ y $\\sigma$.",
+      "solucion": "$\\mu=np=\\ro{100}$, $\\sigma=\\sqrt{npq}\\approx\\ro{8{,}94}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(400;\\,0{,}5)$, ¿qué normal la aproxima? Indica $\\mu$ y $\\sigma$.",
+      "solucion": "$\\mu=np=\\ro{200}$, $\\sigma=\\sqrt{npq}\\approx\\ro{10}$"
+     },
+     {
+      "enunciado": "Si $X\\sim B(400;\\,0{,}1)$, ¿qué normal la aproxima? Indica $\\mu$ y $\\sigma$.",
+      "solucion": "$\\mu=np=\\ro{40}$, $\\sigma=\\sqrt{npq}\\approx\\ro{6}$"
+     },
+     {
+      "enunciado": "¿Es adecuado aproximar $B(20;\\,0{,}05)$ por una normal? Usa el criterio $np\\ge5$ y $nq\\ge5$.",
+      "solucion": "$np=1$, $nq=19$: \\ro{no}."
+     },
+     {
+      "enunciado": "¿Es adecuado aproximar $B(50;\\,0{,}5)$ por una normal? Usa el criterio $np\\ge5$ y $nq\\ge5$.",
+      "solucion": "$np=25$, $nq=25$: \\ro{sí}."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-07",
+   "titulo": "Intervalos de confianza para la media",
+   "explicacion": "Con una muestra de tamaño $n$ y media $\\bar x$, el \\textbf{intervalo de confianza} estima la media poblacional $\\mu$. El valor $z$ depende del nivel de confianza: $1{,}64$ ($90\\%$), $1{,}96$ ($95\\%$), $2{,}58$ ($99\\%$).",
+   "definicion": "\\left[\\bar x-z\\cdot\\dfrac{\\sigma}{\\sqrt n};\\ \\bar x+z\\cdot\\dfrac{\\sigma}{\\sqrt n}\\right]",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\bar x=52$, $\\sigma=10$, $n=100$, $95\\%$.",
+     "resolucion": "$E=1{,}96$: $\\ro{[50{,}04;\\ 53{,}96]}$."
+    },
+    {
+     "enunciado": "Si $n$ se cuadruplica.",
+     "resolucion": "El error \\ro{se reduce a la mitad}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "El intervalo es $\\bar x\\pm z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Para un nivel de confianza del $90\\%$ se usa $z=1{,}64$. Si $\\sigma=10$ y $n=49$, calcula el error $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+      "solucion": "$E=1{,}64\\cdot\\dfrac{10}{7}\\approx\\ro{2{,}34}$"
+     },
+     {
+      "enunciado": "Para un nivel de confianza del $95\\%$ se usa $z=1{,}96$. Si $\\sigma=4$ y $n=400$, calcula el error $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+      "solucion": "$E=1{,}96\\cdot\\dfrac{4}{20}\\approx\\ro{0{,}39}$"
+     },
+     {
+      "enunciado": "Para un nivel de confianza del $90\\%$ se usa $z=1{,}64$. Si $\\sigma=3$ y $n=100$, calcula el error $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+      "solucion": "$E=1{,}64\\cdot\\dfrac{3}{10}\\approx\\ro{0{,}49}$"
+     },
+     {
+      "enunciado": "Para un nivel de confianza del $99\\%$ se usa $z=2{,}58$. Si $\\sigma=100$ y $n=100$, calcula el error $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+      "solucion": "$E=2{,}58\\cdot\\dfrac{100}{10}\\approx\\ro{25{,}8}$"
+     },
+     {
+      "enunciado": "Para un nivel de confianza del $90\\%$ se usa $z=1{,}64$. Si $\\sigma=8$ y $n=400$, calcula el error $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$.",
+      "solucion": "$E=1{,}64\\cdot\\dfrac{8}{20}\\approx\\ro{0{,}66}$"
+     },
+     {
+      "enunciado": "En una muestra de $36$ casos de la temperatura máxima de enero en una ciudad se obtuvo $\\bar x=28{,}9$ °C. Si $\\sigma=3$, construye el intervalo de confianza del $90\\%$ para $\\mu$ ($z=1{,}64$).",
+      "solucion": "$E\\approx0{,}82$: $\\left[\\ro{28{,}08};\\ \\ro{29{,}72}\\right]$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-EST-NORM-08",
+   "titulo": "Problemas de aplicación",
+   "explicacion": "Para resolver un problema con la normal: identifica $\\mu$ y $\\sigma$, dibuja la curva y sombrea el área pedida, estandariza, usa la tabla y responde en el contexto (porcentaje, cantidad esperada o valor límite).",
+   "definicion": "x\\ \\to\\ z\\ \\to\\ \\text{tabla}\\ \\to\\ \\text{respuesta}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Baterías $N(40;\\,4)$: menos de $36$ horas.",
+     "resolucion": "$z=-1$: $\\ro{15{,}87\\%}$."
+    },
+    {
+     "enunciado": "Puntaje $N(500;\\,100)$: el $5\\%$ superior.",
+     "resolucion": "Sobre $\\ro{664}$ puntos."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Estandariza, usa la tabla e interpreta el resultado en el contexto.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La duración de las baterías de una marca es normal con $\\mu=40$ y $\\sigma=4$. ¿Qué porcentaje supera $44$ horas? Usa $P(Z\\le1)=0{,}8413$.",
+      "solucion": "$1-0{,}8413=0{,}1587$: $\\ro{15{,}87\\%}$"
+     },
+     {
+      "enunciado": "El tiempo de traslado de los trabajadores es normal con $\\mu=45$ y $\\sigma=10$. ¿Qué porcentaje supera $57$ min? Usa $P(Z\\le1{,}2)=0{,}8849$.",
+      "solucion": "$1-0{,}8849=0{,}1151$: $\\ro{11{,}51\\%}$"
+     },
+     {
+      "enunciado": "El puntaje de una prueba es normal con $\\mu=500$ y $\\sigma=100$. ¿Qué porcentaje supera $620$ puntos? Usa $P(Z\\le1{,}2)=0{,}8849$.",
+      "solucion": "$1-0{,}8849=0{,}1151$: $\\ro{11{,}51\\%}$"
+     },
+     {
+      "enunciado": "La duración de las baterías de una marca es normal con $\\mu=40$ y $\\sigma=4$. ¿Qué porcentaje supera $44{,}8$ horas? Usa $P(Z\\le1{,}2)=0{,}8849$.",
+      "solucion": "$1-0{,}8849=0{,}1151$: $\\ro{11{,}51\\%}$"
+     },
+     {
+      "enunciado": "La estatura de los estudiantes de un colegio es normal con $\\mu=165$ y $\\sigma=8$. De $2{.}000$ casos, ¿cuántos se espera que estén bajo $177$ cm? Usa $P(Z\\le1{,}5)=0{,}9332$.",
+      "solucion": "$2{.}000\\cdot0{,}9332\\approx\\ro{1{.}866}$"
+     },
+     {
+      "enunciado": "El puntaje de una prueba es normal con $\\mu=500$ y $\\sigma=100$. De $1{.}000$ casos, ¿cuántos se espera que estén bajo $700$ puntos? Usa $P(Z\\le2)=0{,}9772$.",
+      "solucion": "$1{.}000\\cdot0{,}9772\\approx\\ro{977}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

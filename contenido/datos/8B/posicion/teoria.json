@@ -1,0 +1,352 @@
+{
+ "contenido": "8B-EST-POS",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Medidas de posición y diagrama de cajón",
+  "oa": {
+   "numero": "15 y 16",
+   "texto": "Mostrar que comprenden las medidas de posición, percentiles y cuartiles: identificando la población que está sobre o bajo el percentil; representándolas con diagramas, incluyendo el diagrama de cajón, de manera manual y/o con software educativo; utilizándolas para comparar poblaciones. Evaluar la forma en que los datos están presentados: comparando la información de los mismos datos representada en distintos tipos de gráficos para determinar fortalezas y debilidades de cada uno; justificando la elección del gráfico para una determinada situación y su correspondiente conjunto de datos; detectando manipulaciones de gráficos para representar datos."
+  },
+  "objetivo": "Calcular e interpretar cuartiles y percentiles, representarlos en diagramas de cajón para comparar poblaciones y evaluar críticamente la forma en que se presentan los datos.",
+  "indicadores": [
+   "Calculan cuartiles con la posición $i\\cdot\\frac{n+1}{4}$.",
+   "Calculan percentiles, deciles y quintiles e interpretan su significado.",
+   "Calculan medidas de posición desde tablas de frecuencia.",
+   "Construyen y leen diagramas de cajón.",
+   "Comparan poblaciones con medianas y rangos intercuartílicos.",
+   "Detectan manipulaciones en gráficos y justifican la elección de un gráfico."
+  ],
+  "definicion": "Las medidas de posición dividen los datos ordenados en partes con igual cantidad de datos.",
+  "ejemplo": "Si $Q_3=29$, el $75\\%$ de los datos es menor o igual que $29$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-EST-POS-01",
+   "titulo": "Cuartiles",
+   "explicacion": "Las \\textbf{medidas de posición} indican qué lugar ocupa un valor respecto del resto. Los \\textbf{cuartiles} dividen los datos ordenados en cuatro partes con igual cantidad de datos: $Q_1$ deja bajo él el $25\\%$, $Q_2$ (la mediana) el $50\\%$ y $Q_3$ el $75\\%$. Se ubican con la posición $i\\cdot\\frac{n+1}{4}$; si no es entera, se interpola entre los dos datos vecinos.",
+   "definicion": "\\text{posición de }Q_i=i\\cdot\\dfrac{n+1}{4}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Antes de calcular cualquier medida de posición hay que \\textbf{ordenar} los datos."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Datos $12$; $15$; $18$; $20$; $21$; $25$; $28$; $30$; $33$ ($n=9$).",
+     "resolucion": "Posición de $Q_1$: $\\dfrac{10}{4}=2{,}5$: entre $15$ y $18$: $Q_1=\\ro{16{,}5}$."
+    },
+    {
+     "enunciado": "Mismos datos: $Q_3$.",
+     "resolucion": "Posición $7{,}5$: entre $28$ y $30$: $Q_3=\\ro{29}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Ordena los datos, calcula la posición $i\\cdot\\dfrac{n+1}{4}$ y ubica el valor (interpolando si la posición no es entera).",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula $Q_3$ de las estaturas (cm) de un grupo: $175$; $156$; $165$; $175$; $169$; $175$; $173$.",
+      "solucion": "Ordenados: $156$; $165$; $169$; $173$; $175$; $175$; $175$. $\\text{posición}=3\\cdot\\dfrac{7+1}{4}=6$: $Q_3=\\ro{175}$"
+     },
+     {
+      "enunciado": "Calcula $Q_2$ de los minutos de espera en un consultorio: $30$; $5$; $12$; $6$; $39$; $21$; $7$; $35$; $16$; $27$; $44$.",
+      "solucion": "Ordenados: $5$; $6$; $7$; $12$; $16$; $21$; $27$; $30$; $35$; $39$; $44$. $\\text{posición}=2\\cdot\\dfrac{11+1}{4}=6$: $Q_2=\\ro{21}$"
+     },
+     {
+      "enunciado": "Calcula $Q_1$ de los puntajes de una prueba: $48$; $30$; $50$; $20$; $23$; $26$; $57$; $26$; $31$; $55$; $49$.",
+      "solucion": "Ordenados: $20$; $23$; $26$; $26$; $30$; $31$; $48$; $49$; $50$; $55$; $57$. $\\text{posición}=\\dfrac{11+1}{4}=3$: $Q_1=\\ro{26}$"
+     },
+     {
+      "enunciado": "Calcula $Q_2$ de las estaturas (cm) de un grupo: $163$; $147$; $171$; $175$; $151$; $162$; $168$; $171$; $147$; $173$; $168$; $140$; $167$; $174$; $142$.",
+      "solucion": "Ordenados: $140$; $142$; $147$; $147$; $151$; $162$; $163$; $167$; $168$; $168$; $171$; $171$; $173$; $174$; $175$. $\\text{posición}=2\\cdot\\dfrac{15+1}{4}=8$: $Q_2=\\ro{167}$"
+     },
+     {
+      "enunciado": "Calcula $Q_3$ de los puntajes de un juego en línea: $217$; $275$; $107$; $183$; $207$; $235$; $122$; $249$; $248$; $204$; $243$; $171$; $157$; $286$; $220$.",
+      "solucion": "Ordenados: $107$; $122$; $157$; $171$; $183$; $204$; $207$; $217$; $220$; $235$; $243$; $248$; $249$; $275$; $286$. $\\text{posición}=3\\cdot\\dfrac{15+1}{4}=12$: $Q_3=\\ro{248}$"
+     },
+     {
+      "enunciado": "Calcula el primer y el tercer cuartil de los minutos de espera en un consultorio: $34$; $24$; $39$; $43$; $33$; $17$; $40$; $27$; $23$; $21$.",
+      "solucion": "Ordenados: $17$; $21$; $23$; $24$; $27$; $33$; $34$; $39$; $40$; $43$. $\\text{posición}=\\dfrac{10+1}{4}=2{,}75$: entre el dato $2$ ($21$) y el $3$ ($23$); $Q_1=21+0{,}75\\cdot(23-21)=\\ro{22{,}5}$. $\\text{posición}=3\\cdot\\dfrac{10+1}{4}=8{,}25$: entre el dato $8$ ($39$) y el $9$ ($40$); $Q_3=39+0{,}25\\cdot(40-39)=\\ro{39{,}25}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-POS-02",
+   "titulo": "Percentiles, deciles y quintiles",
+   "explicacion": "Los \\textbf{percentiles} dividen los datos en $100$ partes, los \\textbf{deciles} en $10$ y los \\textbf{quintiles} en $5$. El percentil $P_k$ deja bajo él el $k\\%$ de los datos. Se usan en la PAES, en las curvas de crecimiento y para los quintiles de ingreso.",
+   "definicion": "\\text{posición}=i\\cdot\\dfrac{n+1}{k}\\qquad k=100\\ (P_i),\\ 10\\ (D_i),\\ 5\\ (\\text{quintil } i)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "$Q_1=P_{25}$, $Q_2=P_{50}=D_5$ y $Q_3=P_{75}$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$P_{90}=720$ puntos en una prueba.",
+     "resolucion": "El \\ro{$90\\%$} obtuvo $720$ o menos."
+    },
+    {
+     "enunciado": "$n=19$, $D_3$.",
+     "resolucion": "Posición $3\\cdot\\dfrac{20}{10}=\\ro{6}$: el sexto dato."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa la posición $i\\cdot\\dfrac{n+1}{k}$, con $k=5$, $10$ o $100$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Calcula el quintil $K_2$ de los puntajes de un juego en línea: $223$; $194$; $204$; $108$; $135$; $140$; $205$; $146$; $188$; $212$; $261$; $100$; $108$; $239$; $199$; $212$; $102$; $160$; $117$.",
+      "solucion": "Ordenados: $100$; $102$; $108$; $108$; $117$; $135$; $140$; $146$; $160$; $188$; $194$; $199$; $204$; $205$; $212$; $212$; $223$; $239$; $261$. $\\text{posición}=2\\cdot\\dfrac{19+1}{5}=8$: $K_2=\\ro{146}$"
+     },
+     {
+      "enunciado": "Calcula el decil $D_3$ de las masas (kg) de un grupo de estudiantes: $69$; $64$; $45$; $40$; $62$; $43$; $63$; $61$; $46$.",
+      "solucion": "Ordenados: $40$; $43$; $45$; $46$; $61$; $62$; $63$; $64$; $69$. $\\text{posición}=3\\cdot\\dfrac{9+1}{10}=3$: $D_3=\\ro{45}$"
+     },
+     {
+      "enunciado": "Calcula el decil $D_7$ de las estaturas (cm) de un grupo: $167$; $167$; $141$; $152$; $140$; $153$; $173$; $170$; $169$; $148$; $150$; $147$; $151$; $145$; $148$; $153$; $159$; $152$; $175$.",
+      "solucion": "Ordenados: $140$; $141$; $145$; $147$; $148$; $148$; $150$; $151$; $152$; $152$; $153$; $153$; $159$; $167$; $167$; $169$; $170$; $173$; $175$. $\\text{posición}=7\\cdot\\dfrac{19+1}{10}=14$: $D_7=\\ro{167}$"
+     },
+     {
+      "enunciado": "Calcula el quintil $K_2$ de las estaturas (cm) de un grupo: $172$; $154$; $168$; $149$; $155$; $173$; $164$; $173$; $152$; $144$; $149$; $142$; $140$; $163$; $156$; $144$; $165$; $142$; $148$; $173$; $149$; $146$; $164$; $172$.",
+      "solucion": "Ordenados: $140$; $142$; $142$; $144$; $144$; $146$; $148$; $149$; $149$; $149$; $152$; $154$; $155$; $156$; $163$; $164$; $164$; $165$; $168$; $172$; $172$; $173$; $173$; $173$. $\\text{posición}=2\\cdot\\dfrac{24+1}{5}=10$: $K_2=\\ro{149}$"
+     },
+     {
+      "enunciado": "En una comuna, el percentil $30$ del ingreso familiar es $1{.}010$ mil pesos. ¿Qué porcentaje tiene un ingreso familiar mayor que ese valor?",
+      "solucion": "$\\ro{70\\%}$"
+     },
+     {
+      "enunciado": "En la PAES, el percentil $90$ del puntaje es $780$ puntos. ¿Qué porcentaje tiene un puntaje mayor que ese valor?",
+      "solucion": "$\\ro{10\\%}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-POS-03",
+   "titulo": "Posición en tablas de frecuencia",
+   "explicacion": "Si los datos están en una tabla, se calcula la posición y se busca en la columna de frecuencia absoluta acumulada $F_i$ el primer valor que la alcanza.",
+   "definicion": "\\text{primer }F_i\\ \\ge\\ \\text{posición}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$n=23$, $F$: $3, 9, 17, 21, 23$ para $0$ a $4$ hijos; $Q_1$.",
+     "resolucion": "Posición $6$: está en $F=9$: $Q_1=\\ro{1}$."
+    },
+    {
+     "enunciado": "Misma tabla: mediana.",
+     "resolucion": "Posición $12$: en $F=17$: $Me=\\ro{2}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la posición y búscala en la columna de frecuencia acumulada $F_i$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra el número de hijos de $35$ familias. Calcula la mediana usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 0 & 15 & 15\\\\1 & 5 & 20\\\\2 & 5 & 25\\\\3 & 6 & 31\\\\4 & 1 & 32\\\\5 & 3 & 35\\\\\\hline \\text{Total} & 35 & \\\\\\hline \\end{array}$",
+      "solucion": "Posición $\\dfrac{35+1}{2}=18$: según $F_i$, $Me=\\ro{1}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hijos de $35$ familias. Calcula la mediana usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 1 & 4 & 4\\\\2 & 9 & 13\\\\3 & 1 & 14\\\\4 & 11 & 25\\\\5 & 10 & 35\\\\\\hline \\text{Total} & 35 & \\\\\\hline \\end{array}$",
+      "solucion": "Posición $\\dfrac{35+1}{2}=18$: según $F_i$, $Me=\\ro{4}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hijos de $31$ familias. Calcula la mediana usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 1 & 3 & 3\\\\2 & 8 & 11\\\\3 & 6 & 17\\\\4 & 1 & 18\\\\5 & 2 & 20\\\\6 & 11 & 31\\\\\\hline \\text{Total} & 31 & \\\\\\hline \\end{array}$",
+      "solucion": "Posición $\\dfrac{31+1}{2}=16$: según $F_i$, $Me=\\ro{3}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hijos de $27$ familias. Calcula la mediana usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 1 & 4 & 4\\\\2 & 1 & 5\\\\3 & 13 & 18\\\\4 & 3 & 21\\\\5 & 6 & 27\\\\\\hline \\text{Total} & 27 & \\\\\\hline \\end{array}$",
+      "solucion": "Posición $\\dfrac{27+1}{2}=14$: según $F_i$, $Me=\\ro{3}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hijos de $31$ familias. Calcula $Q_1$ usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 1 & 2 & 2\\\\2 & 11 & 13\\\\3 & 6 & 19\\\\4 & 10 & 29\\\\5 & 2 & 31\\\\\\hline \\text{Total} & 31 & \\\\\\hline \\end{array}$",
+      "solucion": "$\\text{posición}=\\dfrac{31+1}{4}=8$: $Q_1=\\ro{2}$"
+     },
+     {
+      "enunciado": "La tabla muestra el número de hijos de $19$ familias. Calcula $Q_1$ usando la frecuencia acumulada.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 1 & 1 & 1\\\\2 & 5 & 6\\\\3 & 2 & 8\\\\4 & 7 & 15\\\\5 & 4 & 19\\\\\\hline \\text{Total} & 19 & \\\\\\hline \\end{array}$",
+      "solucion": "$\\text{posición}=\\dfrac{19+1}{4}=5$: $Q_1=\\ro{2}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-POS-04",
+   "titulo": "Diagrama de cajón",
+   "explicacion": "El \\textbf{diagrama de cajón} (o de caja y bigotes) resume los datos con cinco valores: mínimo, $Q_1$, mediana, $Q_3$ y máximo. La caja contiene el $50\\%$ central y su largo es el \\textbf{rango intercuartílico}.",
+   "definicion": "RIC=Q_3-Q_1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Cinco valores: $10$, $16{,}5$, $21$, $29$, $33$.",
+     "resolucion": "$RIC=\\ro{12{,}5}$; rango $\\ro{23}$."
+    },
+    {
+     "enunciado": "¿Qué porcentaje está entre $Q_1$ y el máximo?",
+     "resolucion": "El \\ro{$75\\%$}."
+    }
+   ],
+   "ilustracion": "[[fig:8B-EST-POS-F024]]",
+   "ejercicios": {
+    "instruccion": "Lee o calcula los cinco valores: mínimo, $Q_1$, mediana, $Q_3$ y máximo.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El diagrama de cajón resume los puntajes de una prueba. Lee el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.\\\\[[fig:8B-EST-POS-F001]]",
+      "solucion": "Mín. $\\ro{20}$, $Q_1=\\ro{30}$, $Me=\\ro{40}$, $Q_3=\\ro{50}$, máx. $\\ro{60}$"
+     },
+     {
+      "enunciado": "El diagrama de cajón resume las edades de los socios de un club. Lee el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.\\\\[[fig:8B-EST-POS-F002]]",
+      "solucion": "Mín. $\\ro{10}$, $Q_1=\\ro{20}$, $Me=\\ro{30}$, $Q_3=\\ro{50}$, máx. $\\ro{60}$"
+     },
+     {
+      "enunciado": "El diagrama de cajón resume los puntajes de un juego en línea. Lee el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.\\\\[[fig:8B-EST-POS-F003]]",
+      "solucion": "Mín. $\\ro{100}$, $Q_1=\\ro{150}$, $Me=\\ro{200}$, $Q_3=\\ro{250}$, máx. $\\ro{300}$"
+     },
+     {
+      "enunciado": "El diagrama de cajón resume las edades de los socios de un club. Lee el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.\\\\[[fig:8B-EST-POS-F004]]",
+      "solucion": "Mín. $\\ro{10}$, $Q_1=\\ro{20}$, $Me=\\ro{30}$, $Q_3=\\ro{40}$, máx. $\\ro{50}$"
+     },
+     {
+      "enunciado": "Construye el diagrama de cajón de los minutos de espera en un consultorio: $38$; $24$; $39$; $31$; $19$; $11$; $28$.",
+      "solucion": "Mín. $11$, $Q_1=19$, $Me=28$, $Q_3=38$, máx. $39$:\\\\[[fig:8B-EST-POS-F008]]"
+     },
+     {
+      "enunciado": "El diagrama de cajón resume los puntajes de una prueba. Calcula el rango y el rango intercuartílico.\\\\[[fig:8B-EST-POS-F001]]",
+      "solucion": "Rango $60-20=\\ro{40}$; $RIC=50-30=\\ro{20}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-POS-05",
+   "titulo": "Comparar poblaciones",
+   "explicacion": "Al poner los diagramas de cajón de dos grupos sobre un mismo eje se comparan sus medianas (cuál tiene valores más altos) y sus rangos intercuartílicos (cuál es más disperso).",
+   "definicion": "\\text{mayor mediana: valores más altos}\\qquad\\text{mayor }RIC\\text{: más dispersión}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Medianas $55$ y $45$.",
+     "resolucion": "El primer grupo tiene \\ro{puntajes más altos}."
+    },
+    {
+     "enunciado": "$RIC$ de $10$ y de $25$.",
+     "resolucion": "El segundo es \\ro{más disperso}."
+    }
+   ],
+   "ilustracion": "[[fig:8B-EST-POS-F025]]",
+   "ejercicios": {
+    "instruccion": "Compara las medianas y los rangos intercuartílicos de los grupos.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos en una prueba. ¿Qué curso tiene mayor mediana?\\\\[[fig:8B-EST-POS-F012]]",
+      "solucion": "\\ro{7° A} ($65$ contra $45$)"
+     },
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos en una prueba. ¿Qué curso tiene mayor mediana?\\\\[[fig:8B-EST-POS-F013]]",
+      "solucion": "\\ro{7° B} ($60$ contra $50$)"
+     },
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos en una prueba. ¿Qué curso tiene mayor mediana?\\\\[[fig:8B-EST-POS-F014]]",
+      "solucion": "\\ro{7° B} ($65$ contra $60$)"
+     },
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos en una prueba. ¿Qué curso tiene mayor mediana?\\\\[[fig:8B-EST-POS-F015]]",
+      "solucion": "\\ro{7° A} ($60$ contra $50$)"
+     },
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos. ¿Qué curso tiene puntajes más dispersos en su $50\\%$ central? Usa el rango intercuartílico.\\\\[[fig:8B-EST-POS-F016]]",
+      "solucion": "$RIC_A=15$ y $RIC_B=30$: más disperso \\ro{7° B}"
+     },
+     {
+      "enunciado": "Los diagramas comparan los puntajes de dos cursos. ¿Qué curso tiene puntajes más dispersos en su $50\\%$ central? Usa el rango intercuartílico.\\\\[[fig:8B-EST-POS-F017]]",
+      "solucion": "$RIC_A=15$ y $RIC_B=20$: más disperso \\ro{7° B}"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "8B-EST-POS-06",
+   "titulo": "Gráficos: elección y manipulaciones",
+   "explicacion": "Un mismo conjunto de datos puede mostrarse con distintos gráficos; cada uno tiene fortalezas y debilidades. Un gráfico puede \\textbf{engañar} si el eje no parte en $0$, si la escala no es uniforme, si se usan dibujos que crecen en área o volumen, o si se comparan totales en vez de proporciones.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Recordemos",
+    "contenido": "\\text{Revisa: inicio del eje, escala, áreas y totales}"
+   },
+   "importante": [
+    "Antes de sacar conclusiones de un gráfico, lee la escala de los ejes."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Ventas $90$ y $100$ con eje desde $80$.",
+     "resolucion": "La barra B parece el \\ro{doble}; es solo $\\approx1{,}11$ veces."
+    },
+    {
+     "enunciado": "Dibujo con el doble de alto y de ancho.",
+     "resolucion": "Su área es \\ro{$4$ veces} mayor."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Revisa la escala, el inicio de los ejes y las áreas antes de concluir.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un gráfico muestra las ventas de dos tiendas, $86$ y $99$ unidades, con el eje vertical empezando en $78$. ¿Cuántas veces mayor parece la barra de B que la de A? ¿Cuántas veces mayor es en realidad?",
+      "solucion": "Parece $\\dfrac{21}{8}\\approx\\ro{2{,}62}$ veces; en realidad $\\dfrac{99}{86}\\approx\\ro{1{,}15}$ veces"
+     },
+     {
+      "enunciado": "Un gráfico muestra las ventas de dos tiendas, $86$ y $96$ unidades, con el eje vertical empezando en $70$. ¿Cuántas veces mayor parece la barra de B que la de A? ¿Cuántas veces mayor es en realidad?",
+      "solucion": "Parece $\\dfrac{26}{16}\\approx\\ro{1{,}62}$ veces; en realidad $\\dfrac{96}{86}\\approx\\ro{1{,}12}$ veces"
+     },
+     {
+      "enunciado": "Un gráfico muestra las ventas de dos tiendas, $94$ y $102$ unidades, con el eje vertical empezando en $75$. ¿Cuántas veces mayor parece la barra de B que la de A? ¿Cuántas veces mayor es en realidad?",
+      "solucion": "Parece $\\dfrac{27}{19}\\approx\\ro{1{,}42}$ veces; en realidad $\\dfrac{102}{94}\\approx\\ro{1{,}09}$ veces"
+     },
+     {
+      "enunciado": "¿Qué gráfico usarías para mostrar qué parte del presupuesto se destina a cada ítem?",
+      "solucion": "Gráfico \\ro{circular}: muestra partes de un todo."
+     },
+     {
+      "enunciado": "¿Qué gráfico usarías para comparar las ventas de cinco productos?",
+      "solucion": "Gráfico \\ro{de barras}: compara cantidades de categorías."
+     },
+     {
+      "enunciado": "¿Qué gráfico usarías para comparar el 50% central de los sueldos de dos empresas?",
+      "solucion": "Gráfico \\ro{de cajón}: muestra los cuartiles."
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}

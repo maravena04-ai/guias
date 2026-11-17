@@ -1,0 +1,304 @@
+{
+ "contenido": "1M-EST-PROB",
+ "banco_items": {
+  "titulo": "Reglas de la probabilidad y azar",
+  "tema_corto": "Reglas de probabilidad (OA 14 y 15)",
+  "oa": "OA 14 y OA 15"
+ },
+ "items": [
+  {
+   "id": "1M-EST-PROB-SM01",
+   "subtema": "1M-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Al lanzar un dado, si $A$ es «par» y $B$ es «mayor que $3$», entonces $A\\cap B$ es:",
+   "alternativas": [
+    "$\\{4,6\\}$",
+    "$\\{2,4,5,6\\}$",
+    "$\\{2\\}$",
+    "$\\{1,3\\}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la unión",
+    "C": "toma los pares que no son mayores que $3$",
+    "D": "toma los complementos"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-VF01",
+   "subtema": "1M-EST-PROB-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si $A$ y $B$ son mutuamente excluyentes, $P(A\\cap B)=0$.",
+   "valor": true,
+   "justificacion": "No pueden ocurrir a la vez.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM02",
+   "subtema": "1M-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\\cap B)=0{,}2$, entonces $P(A\\cup B)$ es:",
+   "alternativas": [
+    "$0{,}9$",
+    "$0{,}7$",
+    "$0{,}2$",
+    "$1{,}1$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "no resta la intersección",
+    "C": "da la intersección",
+    "D": "suma todo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM03",
+   "subtema": "1M-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se saca una carta de un naipe inglés. La probabilidad de que sea un corazón o una figura es:",
+   "alternativas": [
+    "$\\dfrac{25}{52}$",
+    "$\\dfrac{3}{52}$",
+    "$\\dfrac{11}{26}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "no resta las figuras de corazón",
+    "B": "calcula la intersección",
+    "D": "considera solo los corazones"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM04",
+   "subtema": "1M-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanzan una moneda y un dado. La probabilidad de obtener cara y un $5$ es:",
+   "alternativas": [
+    "$\\dfrac23$",
+    "$\\dfrac18$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{12}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las probabilidades",
+    "B": "suma los casos posibles",
+    "C": "considera solo el dado"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-VF02",
+   "subtema": "1M-EST-PROB-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Extraer con reposición produce eventos independientes.",
+   "valor": true,
+   "justificacion": "La urna vuelve a quedar igual.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM05",
+   "subtema": "1M-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una caja tiene $4$ fichas rojas y $6$ azules. Se sacan dos sin reposición. La probabilidad de que ambas sean rojas es:",
+   "alternativas": [
+    "$\\dfrac{2}{15}$",
+    "$\\dfrac{4}{25}$",
+    "$\\dfrac{2}{5}$",
+    "$\\dfrac{7}{45}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula con reposición",
+    "C": "considera una sola extracción",
+    "D": "descuenta mal la segunda"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-VF03",
+   "subtema": "1M-EST-PROB-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Al extraer sin reposición, la probabilidad de la segunda extracción no cambia.",
+   "valor": false,
+   "justificacion": "Cambia, porque hay una ficha menos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM06",
+   "subtema": "1M-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $3$ bolitas rojas y $2$ azules, se sacan dos sin reposición. La probabilidad de que sean de distinto color es:",
+   "alternativas": [
+    "$\\dfrac{3}{10}$",
+    "$\\dfrac35$",
+    "$\\dfrac{12}{25}$",
+    "$\\dfrac25$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera solo el orden roja-azul",
+    "C": "calcula con reposición",
+    "D": "calcula el mismo color"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM07",
+   "subtema": "1M-EST-PROB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En una tabla de Galton de $4$ filas, la probabilidad de caer en el casillero $2$ es:",
+   "alternativas": [
+    "$\\dfrac15$",
+    "$\\dfrac{1}{16}$",
+    "$\\dfrac38$",
+    "$\\dfrac12$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone casilleros igualmente probables",
+    "B": "cuenta un solo camino",
+    "D": "piensa que es el centro con la mitad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-VF04",
+   "subtema": "1M-EST-PROB-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "En la tabla de Galton, todos los casilleros reciben la misma cantidad de bolitas a la larga.",
+   "valor": false,
+   "justificacion": "Los centrales reciben más, porque hay más caminos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-VF05",
+   "subtema": "1M-EST-PROB-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "En un paseo aleatorio de $3$ pasos desde $0$ es imposible terminar en $0$.",
+   "valor": true,
+   "justificacion": "Con un número impar de pasos la posición es impar.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM08",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "De una población, $\\dfrac13$ trabaja en la agricultura y el resto en la construcción. Se eligen dos personas independientes. La probabilidad de que ambas trabajen en la construcción es:",
+   "alternativas": [
+    "$\\dfrac23$",
+    "$\\dfrac19$",
+    "$\\dfrac43$",
+    "$\\dfrac49$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no multiplica",
+    "B": "usa la agricultura",
+    "C": "suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-SM09",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Pedro responde al azar $3$ preguntas de verdadero o falso. La probabilidad de que acierte al menos una es:",
+   "alternativas": [
+    "$\\dfrac78$",
+    "$\\dfrac18$",
+    "$\\dfrac32$",
+    "$\\dfrac12$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula todas",
+    "C": "suma $3$ veces $\\frac12$",
+    "D": "considera una pregunta"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-TP01",
+   "subtema": "1M-EST-PROB-02",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada expresión con su nombre.",
+   "columna_a": [
+    "$P(A)+P(B)-P(A\\cap B)$",
+    "$P(A)\\cdot P(B)$",
+    "$1-P(A)$"
+   ],
+   "columna_b": [
+    "regla aditiva",
+    "regla de tres",
+    "probabilidad del complemento",
+    "regla multiplicativa (independientes)"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "d",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  },
+  {
+   "id": "1M-EST-PROB-TP02",
+   "subtema": "1M-EST-PROB-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada evento con su descripción.",
+   "columna_a": [
+    "$A\\cup B$",
+    "$A\\cap B$",
+    "$A^c$"
+   ],
+   "columna_b": [
+    "$A$ menos $B$",
+    "no ocurre $A$",
+    "ocurre $A$ o $B$",
+    "ocurren $A$ y $B$"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "d",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+# Eje Datos y Azar · estructura y estándar de tablas y gráficos
+
+Estado: propuesta del 17-11-2026, por aprobar. El catálogo está en `curriculo/datos.json` (eje `EST`).
+
+## Orden
+Se sigue `curriculo/progresion.json` y las Bases Curriculares (`referencia/progresion_matematica.pdf`). Hay 14 contenidos y 95 subtemas:
+
+| Nivel | Contenido | OA | Fábrica |
+|---|---|---|---|
+| 7° básico | 7B-EST-TABL Tablas de frecuencia y gráficos | 15 | `est_7b.py` |
+| 7° básico | 7B-EST-MTC Medidas de tendencia central y rango | 16 | `est_7b.py` |
+| 7° básico | 7B-EST-PROB Probabilidad experimental y teórica | 17 y 18 | `est_7b.py` |
+| 8° básico | 8B-EST-POS Medidas de posición y diagrama de cajón | 15 y 16 | `est_8b.py` |
+| 8° básico | 8B-EST-COMB Principio multiplicativo | 17 | `est_8b.py` |
+| 1° medio | 1M-EST-PROB Reglas de la probabilidad y azar (Galton, paseos aleatorios) | 14 y 15 | `est_1m.py` |
+| 1° medio | 1M-EST-DOS Tablas de doble entrada y nubes de puntos | 12 y 13 | `est_1m.py` |
+| 1° medio | 1M-EST-AGRU Datos agrupados en intervalos (ampliación PAES) | — | `est_1m.py` |
+| 2° medio | 2M-EST-COMB Permutaciones y combinatoria | 11 | `est_2m.py` |
+| 2° medio | 2M-EST-VAD Variables aleatorias finitas | 10 y 12 | `est_2m.py` |
+| 3° medio | 3M-EST-DISP Medidas de dispersión | FG 2 | `est_3m.py` |
+| 3° medio | 3M-EST-COND Probabilidad condicional | FG 2 | `est_3m.py` |
+| 4° medio | 4M-EST-BIN Distribución binomial | FG 2 | `est_4m.py` |
+| 4° medio | 4M-EST-NORM Distribución normal e intervalos de confianza | FG 2 | `est_4m.py` |
+
+Fuentes: las 16 fichas del docente (en `/mnt/project-files/datos_azar/fuentes/`) y «Tipos de gráficos». No hubo ficha de medidas de dispersión: 3M-EST-DISP se redactó con el mismo formato.
+
+## Convenciones de cálculo (las de las fichas)
+- Medidas de posición con datos sueltos: posición $\frac{i(n+1)}{k}$ e interpolación lineal.
+- Datos agrupados: $Mo=L+\frac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}A$, $Me=L+\frac{n/2-F_a}{f_m}A$ y $P=L+\frac{k\,n/K-F_a}{f_i}A$ (posición $k\,n/K$, sin $+1$).
+- Varianza poblacional (se divide por $n$), la que usa la PAES.
+- En normal, los valores de la tabla Z se dan en el enunciado.
+
+## Estándar de tablas y gráficos
+1. **Las tablas** se escriben como `\begin{array}` en modo matemático (funcionan igual en el PDF y en KaTeX). Las construye `tabla()` de `herramientas/fabricas/est.py`.
+2. **El gráfico es el dato.** A diferencia de Geometría, en Datos y Azar el ejercicio consiste en leer el gráfico: los valores se calculan con los mismos datos del enunciado, así que gráfico y solución coinciden.
+3. **Tipos** (todos en TikZ, en `est.py`): barras simples, horizontales y dobles; circular; histograma, polígono de frecuencias y ojiva; líneas; puntos; diagrama de cajón; nube de puntos (uno o dos colores, con recta); árbol de probabilidades; tabla de Galton; ruleta; bastones; escalera $F(x)$; curva normal con área sombreada.
+4. Ejes con rejilla gris, marcas «redondas» (1, 2, 5, 10…) y título en cada eje.
+
+## Volumen
+Base: unas 90 preguntas por contenido. La ampliación (`datos_ampliacion.py`) las lleva a 3.408 ejercicios en total. Cinco contenidos quedan bajo el triple (8B-EST-COMB, 2M-EST-COMB, 2M-EST-VAD, 4M-EST-BIN, 4M-EST-NORM) porque las plantillas no dan más variantes sin repetir: se prefirió no meter clones.
+
+## Regenerar
+```
+python3 herramientas/fabricas/est_7b.py      # y est_8b, est_1m, est_2m, est_3m, est_4m
+python3 herramientas/fabricas/datos_ampliacion.py
+python3 herramientas/figuras_svg.py
+python3 herramientas/validar.py
+python3 herramientas/armar_guia.py banco 3M-EST-DISP --pdf
+python3 herramientas/menu_aprobacion_datos.py
+```

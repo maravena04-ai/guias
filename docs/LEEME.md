@@ -10,6 +10,7 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `curriculo/numeros.json` | Catálogo del eje Números: contenidos con código (`7B-NUM-FRAC`), OA, fase, prerrequisitos y subtemas con código (`7B-NUM-FRAC-03`). |
 | `curriculo/listas.json` | Listas cerradas: dificultad, actividades, tipos de ítem, fases y comandos LaTeX permitidos. |
 | `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución) e `items.json` (SM, V o F, pareados). |
+| `curriculo/{algebra,geometria,datos}.json` | Los otros ejes siguen el mismo modelo (`contenido/<eje>/...`). Ver `docs/GEOMETRIA.md` y `docs/DATOS.md` (Datos y Azar). |
 | `figuras/` | Una figura por archivo: `<código>.tex` (fuente TikZ, la usa el PDF) y `<código>.svg` (la usa la web). |
 | `plantillas/` | La única copia de `modopaes.sty` y las plantillas base. |
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |

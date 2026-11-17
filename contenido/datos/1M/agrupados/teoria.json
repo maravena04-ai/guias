@@ -1,0 +1,345 @@
+{
+ "contenido": "1M-EST-AGRU",
+ "ficha": {
+  "numero": 3,
+  "titulo": "Datos agrupados en intervalos",
+  "oa": {
+   "numero": "—",
+   "texto": "Ampliación (preparación PAES): organizar datos en intervalos y calcular medidas de tendencia central y de posición para datos agrupados."
+  },
+  "objetivo": "Organizar datos en intervalos y calcular e interpretar la media, la moda, la mediana y las medidas de posición de datos agrupados.",
+  "indicadores": [
+   "Determinan amplitud y marca de clase.",
+   "Construyen tablas de datos agrupados.",
+   "Calculan la media de datos agrupados.",
+   "Calculan la moda y la mediana con sus fórmulas.",
+   "Calculan cuartiles y percentiles de datos agrupados.",
+   "Leen histogramas y ojivas y describen la simetría."
+  ],
+  "definicion": "Con datos agrupados, cada intervalo se representa por su marca de clase y las medidas se calculan con las frecuencias de los intervalos.",
+  "ejemplo": "Con marcas $6$, $10$, $14$ y frecuencias $2$, $5$, $3$: $\\bar x=\\dfrac{12+50+42}{10}=10{,}4$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "1M-EST-AGRU-01",
+   "titulo": "Intervalos, amplitud y marca de clase",
+   "explicacion": "Cuando hay muchos datos distintos (estaturas, tiempos, puntajes), se agrupan en \\textbf{intervalos} de igual \\textbf{amplitud} $A$. Cada intervalo $[L_i, L_s)$ incluye su límite inferior y excluye el superior. La \\textbf{marca de clase} $x_i$ es su punto medio y representa a todos los datos del intervalo.",
+   "definicion": "A=L_s-L_i\\qquad x_i=\\dfrac{L_i+L_s}{2}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Intervalo $[150,155)$.",
+     "resolucion": "$A=\\ro{5}$, $x_i=\\ro{152{,}5}$."
+    },
+    {
+     "enunciado": "¿Dónde va el dato $155$?",
+     "resolucion": "En \\ro{$[155,160)$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "La amplitud es la diferencia entre los límites y la marca de clase, su punto medio.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "En el intervalo $[155,160)$, ¿cuál es la amplitud y la marca de clase?",
+      "solucion": "Amplitud $160-155=\\ro{5}$; marca de clase $\\ro{157{,}5}$"
+     },
+     {
+      "enunciado": "En el intervalo $[45,50)$, ¿cuál es la amplitud y la marca de clase?",
+      "solucion": "Amplitud $50-45=\\ro{5}$; marca de clase $\\ro{47{,}5}$"
+     },
+     {
+      "enunciado": "En el intervalo $[145,150)$, ¿cuál es la amplitud y la marca de clase?",
+      "solucion": "Amplitud $150-145=\\ro{5}$; marca de clase $\\ro{147{,}5}$"
+     },
+     {
+      "enunciado": "En el intervalo $[10,20)$, ¿cuál es la amplitud y la marca de clase?",
+      "solucion": "Amplitud $20-10=\\ro{10}$; marca de clase $\\ro{15}$"
+     },
+     {
+      "enunciado": "En el intervalo $[0,10)$, ¿cuál es la amplitud y la marca de clase?",
+      "solucion": "Amplitud $10-0=\\ro{10}$; marca de clase $\\ro{5}$"
+     },
+     {
+      "enunciado": "Los datos van de $11$ a $57$ y se quieren agrupar en $5$ intervalos de igual amplitud, empezando en $10$. ¿Qué amplitud conviene usar? Escribe los intervalos.",
+      "solucion": "Amplitud $\\ro{10}$: $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-AGRU-02",
+   "titulo": "Tabla de frecuencias con datos agrupados",
+   "explicacion": "La tabla de datos agrupados tiene una fila por intervalo, con su marca de clase $x_i$, su frecuencia absoluta $f_i$ y la acumulada $F_i$.",
+   "definicion": "\\text{Intervalo}\\ \\mid\\ x_i\\ \\mid\\ f_i\\ \\mid\\ F_i",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Edades de $40$ personas: $\\begin{array}{|c|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i & F_i\\\\\\hline {}[4,8) & 6 & 5 & 5\\\\{}[8,12) & 10 & 8 & 13\\\\{}[12,16) & 14 & 14 & 27\\\\{}[16,20) & 18 & 9 & 36\\\\{}[20,24) & 22 & 4 & 40\\\\\\hline \\end{array}$",
+     "resolucion": "La última $F_i$ es $\\ro{40}$, el total."
+    },
+    {
+     "enunciado": "¿Cuántos tienen menos de $16$ años?",
+     "resolucion": "$F_3=\\ro{27}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Cuenta cuántos datos caen en cada intervalo: incluye el límite inferior y excluye el superior.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Se registró la edad de $16$ socios de un club: $43$; $46$; $45$; $45$; $47$; $27$; $16$; $46$; $43$; $40$; $20$; $14$; $46$; $31$; $13$; $12$. Agrúpalos en una tabla con los intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & f_i\\\\\\hline {}[10,20) & 4\\\\{}[20,30) & 2\\\\{}[30,40) & 1\\\\{}[40,50) & 9\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró la estatura (cm) de $16$ estudiantes: $145$; $158$; $145$; $159$; $159$; $145$; $153$; $155$; $145$; $143$; $144$; $154$; $142$; $153$; $151$; $153$. Agrúpalos en una tabla con los intervalos $[140,145)$, $[145,150)$, $[150,155)$, $[155,160)$.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & f_i\\\\\\hline {}[140,145) & 3\\\\{}[145,150) & 4\\\\{}[150,155) & 5\\\\{}[155,160) & 4\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró la estatura (cm) de $16$ estudiantes: $148$; $145$; $145$; $147$; $159$; $145$; $147$; $159$; $144$; $155$; $140$; $152$; $149$; $149$; $149$; $143$. Agrúpalos en una tabla con los intervalos $[140,145)$, $[145,150)$, $[150,155)$, $[155,160)$.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & f_i\\\\\\hline {}[140,145) & 3\\\\{}[145,150) & 9\\\\{}[150,155) & 1\\\\{}[155,160) & 3\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró la nota (×10) de $16$ estudiantes: $46$; $43$; $13$; $32$; $34$; $18$; $48$; $48$; $29$; $30$; $14$; $15$; $41$; $41$; $19$; $28$. Agrúpalos en una tabla con los intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$.",
+      "solucion": " $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & f_i\\\\\\hline {}[10,20) & 5\\\\{}[20,30) & 2\\\\{}[30,40) & 3\\\\{}[40,50) & 6\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró el puntaje de $20$ postulantes: $28$; $68$; $43$; $34$; $55$; $55$; $51$; $33$; $31$; $40$; $20$; $22$; $24$; $28$; $63$; $55$; $58$; $42$; $51$; $63$. Agrúpalos en una tabla con los intervalos $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$, $[60,70)$.",
+      "solucion": " $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[20,30) & 25 & 5\\\\{}[30,40) & 35 & 3\\\\{}[40,50) & 45 & 3\\\\{}[50,60) & 55 & 6\\\\{}[60,70) & 65 & 3\\\\\\hline \\end{array}$"
+     },
+     {
+      "enunciado": "Se registró la estatura (cm) de $20$ estudiantes: $142$; $145$; $156$; $150$; $160$; $157$; $164$; $143$; $140$; $162$; $156$; $143$; $153$; $152$; $157$; $146$; $161$; $160$; $147$; $151$. Agrúpalos en una tabla con los intervalos $[140,145)$, $[145,150)$, $[150,155)$, $[155,160)$, $[160,165)$.",
+      "solucion": " $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[140,145) & 142{,}5 & 4\\\\{}[145,150) & 147{,}5 & 3\\\\{}[150,155) & 152{,}5 & 4\\\\{}[155,160) & 157{,}5 & 4\\\\{}[160,165) & 162{,}5 & 5\\\\\\hline \\end{array}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-AGRU-03",
+   "titulo": "Media de datos agrupados",
+   "explicacion": "Para calcular la media con datos agrupados se supone que todos los datos de un intervalo valen su marca de clase.",
+   "definicion": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [
+    "Es una aproximación: con los datos originales la media puede ser algo distinta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Tabla anterior.",
+     "resolucion": "$\\bar x=\\dfrac{30+80+196+162+88}{40}=\\dfrac{556}{40}=\\ro{13{,}9}$."
+    },
+    {
+     "enunciado": "Marcas $5$ y $15$ con frecuencias $3$ y $7$.",
+     "resolucion": "$\\bar x=\\dfrac{15+105}{10}=\\ro{12}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica cada marca de clase por su frecuencia, suma y divide por $n$.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra la edad de $59$ socios de un club. Calcula la media usando las marcas de clase.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[10,20) & 15 & 7\\\\{}[20,30) & 25 & 22\\\\{}[30,40) & 35 & 22\\\\{}[40,50) & 45 & 8\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{1{.}785}{59}\\approx\\ro{30{,}25}$"
+     },
+     {
+      "enunciado": "La tabla muestra la estatura (cm) de $51$ estudiantes. Calcula la media usando las marcas de clase.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[140,145) & 142{,}5 & 6\\\\{}[145,150) & 147{,}5 & 15\\\\{}[150,155) & 152{,}5 & 18\\\\{}[155,160) & 157{,}5 & 12\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{7{.}702{,}5}{51}\\approx\\ro{151{,}03}$"
+     },
+     {
+      "enunciado": "La tabla muestra la masa (kg) de $48$ estudiantes. Calcula la media usando las marcas de clase.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[40,45) & 42{,}5 & 8\\\\{}[45,50) & 47{,}5 & 22\\\\{}[50,55) & 52{,}5 & 11\\\\{}[55,60) & 57{,}5 & 7\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{2{.}365}{48}\\approx\\ro{49{,}27}$"
+     },
+     {
+      "enunciado": "La tabla muestra la estatura (cm) de $32$ estudiantes. Calcula la media usando las marcas de clase.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[140,145) & 142{,}5 & 1\\\\{}[145,150) & 147{,}5 & 8\\\\{}[150,155) & 152{,}5 & 12\\\\{}[155,160) & 157{,}5 & 11\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{4{.}885}{32}\\approx\\ro{152{,}66}$"
+     },
+     {
+      "enunciado": "La tabla muestra la estatura (cm) de $45$ estudiantes. Calcula la media usando las marcas de clase.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & x_i & f_i\\\\\\hline {}[140,145) & 142{,}5 & 7\\\\{}[145,150) & 147{,}5 & 16\\\\{}[150,155) & 152{,}5 & 14\\\\{}[155,160) & 157{,}5 & 8\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{6{.}752{,}5}{45}\\approx\\ro{150{,}06}$"
+     },
+     {
+      "enunciado": "La tabla muestra el puntaje de $49$ postulantes. Calcula la media.\\\\ $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & f_i\\\\\\hline {}[20,30) & 9\\\\{}[30,40) & 20\\\\{}[40,50) & 10\\\\{}[50,60) & 6\\\\{}[60,70) & 4\\\\\\hline \\end{array}$",
+      "solucion": "$\\bar x=\\dfrac{\\sum x_i f_i}{n}=\\dfrac{1{.}965}{49}\\approx\\ro{40{,}1}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-AGRU-04",
+   "titulo": "Moda y mediana de datos agrupados",
+   "explicacion": "El \\textbf{intervalo modal} es el de mayor frecuencia; la moda se ajusta dentro de él según las frecuencias vecinas ($f_a$ anterior, $f_b$ siguiente). El \\textbf{intervalo mediano} es el primero cuya $F_i$ alcanza $\\frac{n}{2}$.",
+   "definicion": "Mo=L+\\dfrac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}\\cdot A\\qquad Me=L+\\dfrac{\\frac{n}{2}-F_a}{f_m}\\cdot A",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Tabla anterior: moda.",
+     "resolucion": "Modal $[12,16)$: $Mo=12+\\dfrac{6}{6+5}\\cdot4\\approx\\ro{14{,}18}$."
+    },
+    {
+     "enunciado": "Mediana.",
+     "resolucion": "$\\frac{n}{2}=20$, en $[12,16)$: $Me=12+\\dfrac{20-13}{14}\\cdot4=\\ro{14}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Ubica el intervalo modal o mediano y aplica la fórmula.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra el tiempo (min) de traslado de $35$ trabajadores. Identifica el intervalo modal y calcula la moda.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[0,10) & 6 & 6\\\\{}[10,20) & 12 & 18\\\\{}[20,30) & 10 & 28\\\\{}[30,40) & 6 & 34\\\\{}[40,50) & 1 & 35\\\\\\hline \\end{array}$",
+      "solucion": "Intervalo modal $[10,20)$: $Mo=10+\\dfrac{6}{6+2}\\cdot10\\approx\\ro{17{,}5}$"
+     },
+     {
+      "enunciado": "La tabla muestra la edad de $41$ socios de un club. Identifica el intervalo modal y calcula la moda.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[10,20) & 3 & 3\\\\{}[20,30) & 3 & 6\\\\{}[30,40) & 10 & 16\\\\{}[40,50) & 14 & 30\\\\{}[50,60) & 11 & 41\\\\\\hline \\end{array}$",
+      "solucion": "Intervalo modal $[40,50)$: $Mo=40+\\dfrac{4}{4+3}\\cdot10\\approx\\ro{45{,}71}$"
+     },
+     {
+      "enunciado": "La tabla muestra la nota (×10) de $38$ estudiantes. Identifica el intervalo modal y calcula la moda.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[10,20) & 2 & 2\\\\{}[20,30) & 3 & 5\\\\{}[30,40) & 10 & 15\\\\{}[40,50) & 14 & 29\\\\{}[50,60) & 9 & 38\\\\\\hline \\end{array}$",
+      "solucion": "Intervalo modal $[40,50)$: $Mo=40+\\dfrac{4}{4+5}\\cdot10\\approx\\ro{44{,}44}$"
+     },
+     {
+      "enunciado": "La tabla muestra el puntaje de $35$ postulantes. Identifica el intervalo modal y calcula la moda.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[20,30) & 10 & 10\\\\{}[30,40) & 14 & 24\\\\{}[40,50) & 6 & 30\\\\{}[50,60) & 3 & 33\\\\{}[60,70) & 2 & 35\\\\\\hline \\end{array}$",
+      "solucion": "Intervalo modal $[30,40)$: $Mo=30+\\dfrac{4}{4+8}\\cdot10\\approx\\ro{33{,}33}$"
+     },
+     {
+      "enunciado": "La tabla muestra la nota (×10) de $53$ estudiantes. Identifica el intervalo modal y calcula la moda.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[10,20) & 5 & 5\\\\{}[20,30) & 6 & 11\\\\{}[30,40) & 20 & 31\\\\{}[40,50) & 15 & 46\\\\{}[50,60) & 7 & 53\\\\\\hline \\end{array}$",
+      "solucion": "Intervalo modal $[30,40)$: $Mo=30+\\dfrac{14}{14+5}\\cdot10\\approx\\ro{37{,}37}$"
+     },
+     {
+      "enunciado": "La tabla muestra la nota (×10) de $35$ estudiantes. Calcula la mediana.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[10,20) & 1 & 1\\\\{}[20,30) & 7 & 8\\\\{}[30,40) & 11 & 19\\\\{}[40,50) & 11 & 30\\\\{}[50,60) & 5 & 35\\\\\\hline \\end{array}$",
+      "solucion": "$\\dfrac{n}{2}=17{,}5$: intervalo $[30,40)$; $Me=30+\\dfrac{17{,}5-8}{11}\\cdot10\\approx\\ro{38{,}64}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-AGRU-05",
+   "titulo": "Cuartiles y percentiles de datos agrupados",
+   "explicacion": "Las medidas de posición se calculan igual que la mediana: se obtiene la posición $k\\cdot\\frac{n}{K}$ ($K=4$ cuartiles, $10$ deciles, $100$ percentiles), se ubica el intervalo con $F_i$ y se interpola.",
+   "definicion": "P=L+\\dfrac{k\\cdot\\frac{n}{K}-F_a}{f_i}\\cdot A",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Tabla anterior: $Q_3$.",
+     "resolucion": "Posición $30$, en $[16,20)$: $Q_3=16+\\dfrac{30-27}{9}\\cdot4\\approx\\ro{17{,}33}$."
+    },
+    {
+     "enunciado": "$Q_1$.",
+     "resolucion": "Posición $10$, en $[8,12)$: $Q_1=8+\\dfrac{10-5}{8}\\cdot4=\\ro{10{,}5}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula la posición $k\\cdot\\frac{n}{K}$, ubica el intervalo con $F_i$ y aplica la fórmula.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La tabla muestra el tiempo (min) de traslado de $72$ trabajadores. Calcula el cuartil $Q_{1}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[0,10) & 5 & 5\\\\{}[10,20) & 10 & 15\\\\{}[20,30) & 12 & 27\\\\{}[30,40) & 26 & 53\\\\{}[40,50) & 19 & 72\\\\\\hline \\end{array}$",
+      "solucion": "Posición $1\\cdot\\dfrac{72}{4}=18$: intervalo $[20,30)$; $Q_{1}=20+\\dfrac{18-15}{12}\\cdot10\\approx\\ro{22{,}5}$"
+     },
+     {
+      "enunciado": "La tabla muestra el puntaje de $64$ postulantes. Calcula el cuartil $Q_{3}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[20,30) & 5 & 5\\\\{}[30,40) & 19 & 24\\\\{}[40,50) & 24 & 48\\\\{}[50,60) & 13 & 61\\\\{}[60,70) & 3 & 64\\\\\\hline \\end{array}$",
+      "solucion": "Posición $3\\cdot\\dfrac{64}{4}=48$: intervalo $[40,50)$; $Q_{3}=40+\\dfrac{48-24}{24}\\cdot10\\approx\\ro{50}$"
+     },
+     {
+      "enunciado": "La tabla muestra la estatura (cm) de $63$ estudiantes. Calcula el cuartil $Q_{1}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[140,145) & 4 & 4\\\\{}[145,150) & 12 & 16\\\\{}[150,155) & 21 & 37\\\\{}[155,160) & 22 & 59\\\\{}[160,165) & 4 & 63\\\\\\hline \\end{array}$",
+      "solucion": "Posición $1\\cdot\\dfrac{63}{4}=15{,}75$: intervalo $[145,150)$; $Q_{1}=145+\\dfrac{15{,}75-4}{12}\\cdot5\\approx\\ro{149{,}9}$"
+     },
+     {
+      "enunciado": "La tabla muestra el tiempo (min) de traslado de $70$ trabajadores. Calcula el cuartil $Q_{1}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[0,10) & 3 & 3\\\\{}[10,20) & 10 & 13\\\\{}[20,30) & 19 & 32\\\\{}[30,40) & 25 & 57\\\\{}[40,50) & 13 & 70\\\\\\hline \\end{array}$",
+      "solucion": "Posición $1\\cdot\\dfrac{70}{4}=17{,}5$: intervalo $[20,30)$; $Q_{1}=20+\\dfrac{17{,}5-13}{19}\\cdot10\\approx\\ro{22{,}37}$"
+     },
+     {
+      "enunciado": "La tabla muestra la edad de $72$ socios de un club. Calcula el cuartil $Q_{3}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[10,20) & 12 & 12\\\\{}[20,30) & 28 & 40\\\\{}[30,40) & 17 & 57\\\\{}[40,50) & 12 & 69\\\\{}[50,60) & 3 & 72\\\\\\hline \\end{array}$",
+      "solucion": "Posición $3\\cdot\\dfrac{72}{4}=54$: intervalo $[30,40)$; $Q_{3}=30+\\dfrac{54-40}{17}\\cdot10\\approx\\ro{38{,}24}$"
+     },
+     {
+      "enunciado": "La tabla muestra la masa (kg) de $55$ estudiantes. Calcula el decil $D_{8}$.\\\\ $\\begin{array}{|c|c|c|}\\hline \\text{Intervalo} & f_i & F_i\\\\\\hline {}[40,45) & 6 & 6\\\\{}[45,50) & 10 & 16\\\\{}[50,55) & 19 & 35\\\\{}[55,60) & 13 & 48\\\\{}[60,65) & 7 & 55\\\\\\hline \\end{array}$",
+      "solucion": "Posición $8\\cdot\\dfrac{55}{10}=44$: intervalo $[55,60)$; $D_{8}=55+\\dfrac{44-35}{13}\\cdot5\\approx\\ro{58{,}46}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "1M-EST-AGRU-06",
+   "titulo": "Histograma, ojiva y simetría",
+   "explicacion": "El \\textbf{histograma} representa las frecuencias de los intervalos; la \\textbf{ojiva} une las frecuencias acumuladas en los límites superiores. Si el histograma es simétrico, la media, la mediana y la moda son parecidas; si tiene una cola a la derecha, la media es mayor que la mediana.",
+   "definicion": "\\text{cola a la derecha: }\\bar x>Me\\qquad\\text{cola a la izquierda: }\\bar x<Me",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Ingresos de una población.",
+     "resolucion": "Cola a la derecha: \\ro{media mayor que la mediana}."
+    },
+    {
+     "enunciado": "Ojiva: valor en $16$.",
+     "resolucion": "$F=\\ro{27}$ datos menores que $16$."
+    }
+   ],
+   "ilustracion": "[[fig:1M-EST-AGRU-F014]]",
+   "ejercicios": {
+    "instruccion": "Lee las frecuencias en el gráfico o describe su forma.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El histograma muestra el puntaje de $40$ postulantes. ¿Cuántos datos hay desde $40$ en adelante?\\\\[[fig:1M-EST-AGRU-F001]]",
+      "solucion": "$10+15+8=\\ro{33}$"
+     },
+     {
+      "enunciado": "El histograma muestra la masa (kg) de $46$ estudiantes. ¿Cuántos datos hay desde $50$ en adelante?\\\\[[fig:1M-EST-AGRU-F002]]",
+      "solucion": "$12+15+11=\\ro{38}$"
+     },
+     {
+      "enunciado": "El histograma muestra la estatura (cm) de $35$ estudiantes. ¿Cuántos datos hay desde $150$ en adelante?\\\\[[fig:1M-EST-AGRU-F003]]",
+      "solucion": "$7+4+2=\\ro{13}$"
+     },
+     {
+      "enunciado": "El histograma muestra el puntaje de $51$ postulantes. ¿Cuántos datos hay desde $60$ en adelante?\\\\[[fig:1M-EST-AGRU-F004]]",
+      "solucion": "$11=\\ro{11}$"
+     },
+     {
+      "enunciado": "La ojiva (polígono de frecuencias acumuladas) muestra el tiempo (min) de traslado de $36$ trabajadores. ¿Cuántos datos son menores que $10$?\\\\[[fig:1M-EST-AGRU-F005]]",
+      "solucion": "$\\ro{4}$"
+     },
+     {
+      "enunciado": "La ojiva (polígono de frecuencias acumuladas) muestra la estatura (cm) de $56$ estudiantes. ¿Cuántos datos son menores que $145$?\\\\[[fig:1M-EST-AGRU-F006]]",
+      "solucion": "$\\ro{8}$"
+     }
+    ]
+   },
+   "figuras": []
+  }
+ ]
+}
