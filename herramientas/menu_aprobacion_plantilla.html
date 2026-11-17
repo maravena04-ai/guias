@@ -134,7 +134,11 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], processEscapes: true, macros
   const ORIGENES = [["todas", "Todo"], ["ficha", "De las fichas"], ["nueva", "Nuevas"]];
   const NOMBRE = { pendiente: "Pendiente", aprobada: "Aprobada", editada: "Aprobada con cambios", rehacer: "Rehacer" };
   const $ = (s, el = document) => el.querySelector(s);
-  const estadoDe = id => (dec[id] && dec[id].estado) || "pendiente";
+  // Una decisión cuyos ids no cubren lo que hoy muestra la tarjeta (se agregaron ejercicios o ítems después) vuelve a pendiente.
+  const vigente = id => { const d = dec[id], g = G.find(x => x.id === id);
+    if (!d || !g || !g.ids || !Array.isArray(d.ejercicios) || d.tipo === "teoria" || d.tipo === "catalogo") return !!d;
+    const v = new Set(d.ejercicios); return g.ids.every(i => v.has(i)); };
+  const estadoDe = id => (vigente(id) && dec[id].estado) || "pendiente";
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   // Figuras empaquetadas (gzip en base64, ver EMPAQUE en menu_aprobacion_algebra.py): se descomprimen al mostrarse.
