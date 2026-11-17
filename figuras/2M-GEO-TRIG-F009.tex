@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \draw (-0.4,0) -- (6.6,0);
+  \draw[fill=azul!12] (5,0) rectangle (6,3.6);
+  \coordinate (O) at (0,0); \coordinate (T) at (5,3.6); \coordinate (Bs) at (5,0);
+  \coordinate (H) at (1.5,3.6);
+  \draw[aux] (T) -- (H); \draw[thin] (T) -- (O);
+  \pic[angx=10mm, "$\alpha$"] {angle=H--T--O};
+  \fill (O) circle (1.6pt) node[below] {$P$};
+  \path (O) -- node[below, font=\small] {$d$} (Bs);
+  \node[right, font=\small] at (6,1.8) {$x$};
+\end{tikzpicture}\end{center}

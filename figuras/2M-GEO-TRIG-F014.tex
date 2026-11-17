@@ -1,0 +1,31 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \draw (-0.4,0) -- (6.6,0);
+  \draw[fill=azul!12] (5,0) rectangle (6,3.6);
+  \coordinate (O) at (0,0); \coordinate (T) at (5,3.6); \coordinate (Bs) at (5,0);
+  \draw[thin] (O) -- (T);
+  \pic[angx=10mm, "$\alpha$"] {angle=Bs--O--T};
+  \fill (O) circle (1.6pt) node[below] {$P$};
+  \path (O) -- node[below, font=\small] {$d$} (Bs);
+  \node[right, font=\small] at (6,1.8) {$x$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.6]
+  \draw (-0.4,0) -- (6.6,0);
+  \draw[fill=azul!12] (5,0) rectangle (6,3.6);
+  \coordinate (O) at (0,0); \coordinate (T) at (5,3.6); \coordinate (Bs) at (5,0);
+  \coordinate (H) at (1.5,3.6);
+  \draw[aux] (T) -- (H); \draw[thin] (T) -- (O);
+  \pic[angx=10mm, "$\alpha$"] {angle=H--T--O};
+  \fill (O) circle (1.6pt) node[below] {$P$};
+  \path (O) -- node[below, font=\small] {$d$} (Bs);
+  \node[right, font=\small] at (6,1.8) {$x$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[geo, scale=0.55]
+  \draw[-{Latex[length=2mm]}, thick] (-0.5,0) -- (5.6,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,-0.5) -- (0,3.8) node[above] {\small $y$};
+  \coordinate (o0) at (0,0); \coordinate (x0) at (2,0); \coordinate (v0) at (4.6,3.1);
+  \draw[aux] (4.6,0) -- (4.6,3.1) -- (0,3.1);
+  \draw[vec, very thick] (o0) -- (v0) node[midway, above left, font=\small] {$\vec v$};
+  \draw[vec, rojo!80!black] (0,0) -- (4.6,0) node[midway, below, font=\small] {$v_x$};
+  \draw[vec, verde!50!black] (0,0) -- (0,3.1) node[midway, left, font=\small] {$v_y$};
+  \pic[angx=9mm, "$\theta$"] {angle=x0--o0--v0};
+\end{tikzpicture}\end{center}

@@ -53,9 +53,9 @@ def elementos_vector(scale=0.8):
 
 
 def vec():
-    K = Contenido(COD, "contenido/geometria/2M/vec", "Vectores", "Vectores (OA 8)",
+    K = Contenido(COD, "contenido/geometria/2M/vec", "Vectores", "Vectores (OA 9)",
                   "Magnitudes vectoriales, componentes y módulo, adición, sustracción, producto por escalar, vector unitario y combinación lineal",
-                  "OA 8")
+                  "OA 9")
     F = Figuras(COD)
     fdes = desplazamientos()
     fcomp = vplano(-1, 9, -3, 5, [((0, 0), (3, 4), "\\vec a", "a", "left"), ((1, -2), (5, -2), "\\vec b", "r", "below"),
@@ -288,8 +288,8 @@ def vec():
     K.tp(s(5), "B", "Relaciona cada operación con su resultado, si $\\vec v=(2,-4)$.",
          [("$3\\vec v$", "$(6,-12)$"), ("$-\\vec v$", "$(-2,4)$"), ("$\\dfrac12\\vec v$", "$(1,-2)$")], ["$(2,4)$"])
 
-    ficha = {"numero": 2, "titulo": "Vectores",
-             "oa": {"numero": "8", "texto": "Representar vectores en el plano cartesiano, operar con ellos (adición, sustracción, producto por un escalar) y aplicarlos a desplazamientos, velocidades y fuerzas."},
+    ficha = {"numero": 3, "titulo": "Vectores",
+             "oa": {"numero": "9", "texto": "Representar vectores en el plano cartesiano, operar con ellos (adición, sustracción, producto por un escalar) y aplicarlos a desplazamientos, velocidades y fuerzas."},
              "objetivo": "Representar vectores en el plano, calcular componentes y módulos, operar con vectores y resolver problemas de desplazamientos y fuerzas.",
              "indicadores": ["Distinguen magnitudes escalares y vectoriales.", "Calculan componentes y módulos.", "Suman vectores.", "Restan vectores.",
                              "Multiplican por un escalar y reconocen vectores paralelos.", "Calculan vectores unitarios.", "Escriben combinaciones lineales.", "Resuelven problemas con vectores."],
@@ -297,9 +297,9 @@ def vec():
              "ejemplo": "Si $A(1,2)$ y $B(4,6)$, $\\overrightarrow{AB}=(3,4)$ y $|\\overrightarrow{AB}|=5$.", "figuras": []}
     K.escribir(ficha)
     F.escribir()
-    registrar_catalogo(COD, {"estado": "migrado", "oa_numero": "OA 8", "oa_oficial": ficha["oa"]["texto"],
+    registrar_catalogo(COD, {"estado": "migrado", "oa_numero": "OA 9", "oa_oficial": ficha["oa"]["texto"],
                              "oa_resumen": "Vectores en el plano: operaciones y aplicaciones.",
-                             "oa_nota": "Borrador: el número y el texto del OA son una redacción provisoria; contrastar con curriculumnacional.cl. Falta la composición con trigonometría."})
+                             "oa_nota": "Borrador: el número y el texto del OA son una redacción provisoria; contrastar con curriculumnacional.cl. La descomposición con seno y coseno está en 2M-GEO-TRIG-07.", "nota": "La descomposición con razones trigonométricas se trabaja en 2M-GEO-TRIG."})
 
 
 if __name__ == "__main__":

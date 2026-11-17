@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (P) at (0,0);
+  \coordinate (Q) at (3.2,0);
+  \coordinate (T) at (1.6,2.771);
+  \coordinate (H) at (1.6,0);
+  \draw[fig, fill opacity=0.3] (P) -- (Q) -- (T) -- cycle; \draw[fig] (P) -- (H) -- (T) -- cycle; \recto{T}{H}{P}
+  \med{P}{H}{$1$} \med{T}{P}{$2$} \path (H) -- node[right, pos=0.4, font=\small, fill=white, inner sep=1pt] {$\sqrt3$} (T);
+  \pic[angx=6mm, "$60^\circ$"] {angle=H--P--T};
+  \pic[angx=7mm, "$30^\circ$"] {angle=P--T--H};
+  \coordinate (U) at (4.4,0);
+  \coordinate (V) at (6,0);
+  \coordinate (W) at (6,1.6);
+  \draw[fig] (U) -- (V) -- (W) -- cycle; \recto{W}{V}{U} \med{U}{V}{$1$} \med{V}{W}{$1$} \med{W}{U}{$\sqrt2$}
+  \pic[angx=5mm, "$45^\circ$"] {angle=V--U--W};
+\end{tikzpicture}\end{center}
