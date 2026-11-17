@@ -1,4 +1,4 @@
-\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+\begin{center}\begin{tikzpicture}[geo, scale=0.84]
   \coordinate (O) at (0,0);
   \draw[line width=0.8pt] (O) circle (1.6);
   \coordinate (A) at (1.596,-0.112);
@@ -14,8 +14,8 @@
   \node[font=\small] at (-0.587,-1.807) {$D$};
   \fill (D) circle (1.1pt);
   \draw[fig, fill opacity=0.6] (A) -- (B) -- (C) -- (D) -- cycle;
-  \pic[angx=6mm, "$\alpha$"] {angle=B--A--D};
-  \pic[angx=6mm, "$\beta$"] {angle=C--B--A};
-  \pic[angx=5mm, "$\gamma$"] {angle=D--C--B};
-  \pic[angx=5mm, "$\delta$"] {angle=A--D--C};
+  \pic[angx=6.0mm, angle eccentricity=1.60, "$\alpha$"] {angle=B--A--D};
+  \pic[angx=6.0mm, angle eccentricity=1.60, "$\beta$"] {angle=C--B--A};
+  \pic[angx=5.0mm, angle eccentricity=2.29, "$\gamma$"] {angle=D--C--B};
+  \pic[angx=5.0mm, angle eccentricity=1.60, "$\delta$"] {angle=A--D--C};
 \end{tikzpicture}\end{center}

@@ -17,6 +17,7 @@ Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificul
 
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
 import json
+import re
 import os
 import random
 import subprocess
@@ -315,10 +316,10 @@ def tex_receta(r, docente):
         sub = f"{{\\small {L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']} \\textbullet\\ {partes}}}"
         if cab["subtitulo"]:
             sub = f"{{\\large {cab['subtitulo']}}}\\\\[2pt]" + sub
-        tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub)
+        tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub, hoja=r.get("hoja"))
         if sel["ej"]:  # prueba con preguntas de desarrollo: se agregan como parte final
             tex = _agregar_desarrollo(tex, sel, nom, docente, len(lista) > 0)
-        return tex
+        return _plataforma(tex, r, cats, sel) if r.get("hoja") else tex
     # teoria y taller: ejercicios por subtema (teoría de la ficha antes de cada subtema en la guía con teoría)
     secs = []
     for s in r["subtemas"]:
@@ -330,11 +331,40 @@ def tex_receta(r, docente):
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
     if tipo == "taller":
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else "") + dur,
-                      titulo_libre=True)
+                      titulo_libre=True, hoja=r.get("hoja"))
     else:
-        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur)
+        tex = _guia_teoria(nivel, cab, secs, teo, docente, r.get("ejercicios_ficha", False), dur, r.get("hoja"))
     if not docente:
         tex = _sin_solucionario(tex)
+    return _plataforma(tex, r, cats, sel) if r.get("hoja") else tex
+
+
+def _plataforma(tex, r, cats, sel):
+    """Aspecto de la plataforma (solo guías con hoja): ver \\estiloplataforma en modopaes.sty."""
+    pre = [r"\estiloplataforma"]
+    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
+    if all(t for _, t in oas):
+        pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
+    if r["tipo"] == "prueba":
+        pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
+        pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")
+    tex = tex.replace("\\begin{document}", "\n".join(pre) + "\n\\begin{document}", 1)
+    tex = tex.replace(r"\textbf{Ejercicios:}", r"\rotulo[naranjo]{Ejercicios}")
+    tex = re.sub(r"\\textbf\{(Ejemplo[^:{}]*|Práctica de la ficha):\}", lambda m: f"\\rotulo[verde]{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\par\\vspace\{([\d.]+)cm\}", lambda m: f"\\par\\espacioresp{{{max(1.0, float(m.group(1)))}cm}}", tex)
+    fig = re.compile(r"(\\bloque\{(?:\\textbf\{)?)((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
+                     r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}", re.S)
+    tex = fig.sub(lambda m: m.group(1) + "\\ejfig{" + m.group(2) + "}{" + m.group(3) + "}", tex)
+    # una instrucción nunca queda sola al pie: no se permite el salto entre ella y su lista
+    tex = re.sub(r"(?m)^(\\textit\{.*?)(\\par\\smallskip)?(\s*\n\s*\\begin\{enumerate\})",
+                 lambda m: m.group(1) + r"\par\nopagebreak\smallskip" + m.group(3), tex)
+    if r["tipo"] == "ticket":
+        auto = (r"\par\bigskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt]\small\sffamily"
+                r"\textbf{\textcolor{naranjo}{¿Cómo me fue hoy?}}\hfill$\bigcirc$ Lo logré \quad $\bigcirc$ Casi \quad"
+                r" $\bigcirc$ Necesito ayuda\par\smallskip Lo que me costó: \dotfill\end{tcolorbox}")
+        i = tex.rfind("\\end{document}") if "Solucionario" not in tex else tex.find("\\newpage\\section*{Solucionario}")
+        tex = tex[:i] + auto + "\n" + tex[i:]
     return tex
 
 
@@ -343,25 +373,26 @@ def _sin_solucionario(tex):
     return tex if i < 0 else tex[:i] + "\\end{document}"
 
 
-def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur=""):
-    """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco."""
+def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=None):
+    """Guía con teoría: por cada subtema, el bloque de teoría de la ficha y los ejercicios elegidos del banco.
+    hoja: papel y datos del establecimiento (guías de la plataforma; ver latex.clase)."""
     previo, desde = None, 1
     for s in secs:
         s["_previo"], s["_desde"] = previo, (desde if previo == s["subtema"] else 1)
         desde = s["_desde"] + len(s["ejercicios"])
         previo = s["subtema"]
-    t = [L.PREAMBULO_BANCO, f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
+    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}",
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
         if b["subtema"] != s.get("_previo"):
             t += L.bloque_ficha(b, con_ejercicios=False)
-            t.append(r"\textbf{Ejercicios:}")
+            t.append(r"\needspace{6\baselineskip}\textbf{Ejercicios:}")
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
         t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
-        t += [f"  \\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
+        t += [f"  \\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])}}}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
         ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
         if con_ficha and ult and b["ejercicios"]["lista"]:  # ejercicios de la ficha del mismo subtema
@@ -403,7 +434,7 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
         if instr:
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
-        parte += [f"\\item \\dif{{{e['dificultad']}}} {L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}\\par\\vspace{{2.5cm}}"
+        parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}\\par\\vspace{{2.5cm}}"
                   for e in grupo]
         parte.append(r"\end{enumerate}")
         n += len(grupo)

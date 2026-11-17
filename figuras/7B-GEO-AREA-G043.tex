@@ -8,8 +8,8 @@
   \coordinate (V3) at (0.495,2.144);
   \node[above left, inner sep=2pt] at (V3) {$D$};
   \draw[fig] (V0) -- (V1) -- (V2) -- (V3) -- cycle;
-  \pic[angx=6mm, "$\alpha$"] {angle=V1--V0--V3};
-  \pic[angx=6mm, "$\beta$"] {angle=V2--V1--V0};
+  \pic[angx=4.0mm, angle eccentricity=1.60, "$\alpha$"] {angle=V1--V0--V3};
+  \pic[angx=6.0mm, angle eccentricity=2.05, "$\beta$"] {angle=V2--V1--V0};
   \pic[angx=6mm, "$\gamma$"] {angle=V3--V2--V1};
   \pic[angx=6mm, "$\delta$"] {angle=V0--V3--V2};
 \end{tikzpicture}\end{center}
