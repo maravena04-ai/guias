@@ -1,7 +1,7 @@
 """publicar_biblioteca.py · Reconstruye la carpeta vigente/ de la Biblioteca del proyecto y la entrega única.
 
 vigente/
-  algebra/<nivel>/  y  numeros/<nivel>/   ficha, banco e ítems (docente y estudiante) de cada contenido
+  algebra/, numeros/, geometria/<nivel>/  ficha, banco e ítems (docente y estudiante) de cada contenido
   guias_tp/                               guías TP (docente y estudiante)
   app/                                    exportación para la aplicación (algebra.json, numeros.json, errores.json)
   latex/                                  fuentes .tex de fichas, bancos e ítems, con modopaes.sty
@@ -44,9 +44,9 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     n = 0
     md = [f"# Entrega modopaesmate · {hoy}", "",
-          "Material vigente de los ejes Álgebra y Números, de 7° básico a 4° medio. Esta carpeta se reconstruye completa "
+          "Material vigente de los ejes Álgebra, Números y Geometría, de 7° básico a 4° medio. Esta carpeta se reconstruye completa "
           "con `herramientas/publicar_biblioteca.py`: lo que no está aquí no es la versión vigente.", ""]
-    for eje, nombre in (("algebra", "Álgebra"), ("numeros", "Números")):
+    for eje, nombre in (("algebra", "Álgebra"), ("numeros", "Números"), ("geometria", "Geometría")):
         conts, filas, tot = estado(eje)
         for c in conts:
             d = os.path.join(tmp, eje, c["nivel"])
@@ -77,7 +77,7 @@ def main():
     shutil.copy2(os.path.join(RAIZ, "docs", "FORMATO_APP.md"), os.path.join(tmp, "app"))
     shutil.copy2(os.path.join(RAIZ, "plantillas", "modopaes.sty"), os.path.join(tmp, "latex"))
     md += ["## Carpetas", "",
-           "- `algebra/<nivel>/` y `numeros/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
+           "- `algebra/<nivel>/`, `numeros/<nivel>/` y `geometria/<nivel>/`: por cada contenido, `ficha_`, `banco_`, `items_` (docente, con "
            "claves) e `items_..._estudiante`.",
            "- `guias_tp/`: guías de trabajo práctico, versión docente y estudiante.",
            "- `app/`: exportación para la página web, con su formato descrito en `app/FORMATO_APP.md`.",
