@@ -210,6 +210,11 @@ def datos_receta(r):
         c, t, e, i = contenido(cod)
         cats.append(c)
         teo.update({b["subtema"]: b for b in t["bloques"]})
+        amp = os.path.join(RAIZ, c["carpeta"], "teoria_ampliada.json")
+        if os.path.exists(amp):  # teoría ampliada (estilo ficha de trabajo) para la guía teórico-práctica
+            for a in L.cargar(amp)["bloques"]:
+                if a["subtema"] in teo:
+                    teo[a["subtema"]] = dict(teo[a["subtema"]], _amp=a)
         instr = secciones_de(e)
         for x in e["ejercicios"]:
             if x["subtema"] in subtemas:
@@ -307,7 +312,7 @@ def tex_receta(r, docente):
     cats, teo, sel = armar(r)
     if not docente and r.get("espacio_respuesta"):
         sel["ej"] = [dict(e, _espacio_tex=L.espacio_tex(e["_esp"])) for e in sel["ej"]]
-    dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and minutos(sel) else ""
+    dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
     nom = nombres_subtemas()
     nivel = cats[0]["nivel"]
     cab = dict(titulo=r.get("titulo", "Guía"), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
@@ -357,7 +362,8 @@ def _plataforma(tex, r, cats, sel):
     tex = tex.replace("\\begin{document}", "\n".join(pre) + "\n\\begin{document}", 1)
     tex = tex.replace(r"\textbf{Ejercicios:}", r"\rotulo[naranjo]{Ejercicios}")
     tex = re.sub(r"\\textbf\{(Ejemplo[^:{}]*|Práctica de la ficha):\}", lambda m: f"\\rotulo[verde]{{{m.group(1)}}}", tex)
-    tex = re.sub(r"\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\textbf\{(Pasos [^:{}]*):\}", lambda m: f"\\rotulo[azul]{{{m.group(1)}}}", tex)
+    tex = re.sub(r"(?m)^\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
     tex = re.sub(r"\\par\\vspace\{([\d.]+)cm\}", lambda m: f"\\par\\espacioresp{{{max(1.0, float(m.group(1)))}cm}}", tex)
     fig = re.compile(r"(\\bloque\{(?:\\textbf\{)?)((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
                      r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}", re.S)
@@ -394,7 +400,7 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=N
     for s in secs:
         b = dict(teo[s["subtema"]])
         if b["subtema"] != s.get("_previo"):
-            t += L.bloque_ficha(b, con_ejercicios=False)
+            t += L.bloque_ampliado(b, b["_amp"]) if hoja and b.get("_amp") else L.bloque_ficha(b, con_ejercicios=False)
             t.append(r"\needspace{6\baselineskip}\textbf{Ejercicios:}")
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))

@@ -140,6 +140,38 @@ def _recuadros(b):
            [f"\\observacion{{{tx(x)}}}" for x in b.get("observacion", [])]
 
 
+def bloque_ampliado(b, a):
+    """Un subtema con teoría ampliada (estilo ficha de trabajo): explicación en párrafos, definiciones, criterios,
+    recordemos, pasos a seguir y ejemplos resueltos paso a paso. b: bloque de teoria.json; a: de teoria_ampliada.json."""
+    t = [f"\\item \\textbf{{{b['titulo']}:}} " + "\\par ".join(tx(p) for p in a["explicacion"])]
+    if a.get("lista"):
+        t.append(r"\begin{itemize}[leftmargin=1.5em,itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["lista"]) + r"\end{itemize}")
+    if b.get("ilustracion"):
+        t.append(tx(b["ilustracion"]))
+    defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
+    if b.get("definicion") and all(b["definicion"] != c for _, c in defs):
+        defs.insert(0, ("Definición:", b["definicion"]))
+    if b.get("recuadro"):
+        defs.insert(0, (b["recuadro"]["titulo"], b["recuadro"]["contenido"]))
+    t += [f"\\recuadro{{{tx(ti)}}}{{{tx(c)}}}" for ti, c in defs]
+    t += [f"\\recordemostexto{{{tx(x)}}}" for x in a.get("recordemos", [])]
+    t += _recuadros(b) + [f"\\importante{{{tx(x)}}}" for x in a.get("importante", [])]
+    if a.get("pasos"):
+        t.append(f"\\textbf{{{a.get('pasos_titulo', 'Pasos a seguir')}:}}")
+        t.append(r"\begin{enumerate}[label=\arabic*),itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["pasos"]) + r"\end{enumerate}")
+    if a.get("ejemplos"):
+        t.append(r"\textbf{Ejemplo:}")
+        t.append(r"\begin{enumerate}[label=\Alph*),itemsep=6pt]")
+        for e in a["ejemplos"]:
+            pasos = "".join(f"\\item {tx(x)}" for x in e.get("pasos", []))
+            t.append(f"  \\item \\bloque{{\\textbf{{{tx(e['enunciado'])}}}"
+                     + (f"\\begin{{itemize}}[label=\\textcolor{{azul}}{{\\scriptsize$\\blacktriangleright$}},leftmargin=1.3em,"
+                        f"itemsep=0pt,topsep=2pt]{pasos}\\end{{itemize}}" if pasos else "\\par")
+                     + f"\\textbf{{Respuesta:}} {tx(e['resultado'])}}}")
+        t.append(r"\end{enumerate}")
+    return t
+
+
 def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
     """Un subtema de la ficha. ejercicios: lista alternativa de enunciados (guía con teoría)."""
     t = []
