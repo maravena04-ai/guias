@@ -300,7 +300,7 @@ function resumen(){
   $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
   $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
   $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():"");
-  $("pObj").innerHTML=`<div class="h">Al terminar esta guía serás capaz de…</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
+  $("pObj").innerHTML=`<div class="h">Objetivo de aprendizaje de esta guía</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
     (c?`<div class="oa"><b>${[...new Set(sel.map(x=>x.c.oa))].join(", ")} (Bases Curriculares):</b> ${c.oat.length>140?c.oat.slice(0,140)+"…":c.oat}</div>`:"");
   $("pTema").textContent=sel.length?sel[0].n:"";
   $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";

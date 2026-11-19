@@ -71,7 +71,20 @@ def incisos(t):
         tipo = tp
         actual.append((m.group(0), _limpia(x)))
     bloques.append(actual)
+    if len(bloques) == 2 and bloques[0][0][0].endswith(")") and bloques[1][0][0].startswith("("):
+        return base + r"\par\nopagebreak\smallskip" + _tabla_unir(bloques[0], bloques[1])
     return base + "".join(r"\par\nopagebreak\smallskip" + _tabla_incisos(b) for b in bloques)
+
+
+def _tabla_unir(izq, der):
+    """Ejercicio de unir: dos columnas enfrentadas, cada elemento con un punto para trazar la línea."""
+    filas = []
+    for k in range(max(len(izq), len(der))):
+        a = f"\\textbf{{{izq[k][0]}}}\\ {izq[k][1]}" if k < len(izq) else ""
+        b = f"\\textbf{{{der[k][0]}}}\\ {der[k][1]}" if k < len(der) else ""
+        filas.append(f"{a} & {'$\\bullet$' if a else ''} & {'$\\bullet$' if b else ''} & {b}\\\\[6pt]")
+    return (r"{\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X"
+            r"c@{\hspace{2.6cm}}c>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}" + "".join(filas) + r"\end{tabularx}}")
 
 
 def tx(s):
@@ -118,6 +131,58 @@ def espacio_tex(esp):
                 r"\draw[-{Stealth}] (-6.3,0)--(6.4,0) node[right]{\small $x$};\draw[-{Stealth}] (0,-5.3)--(0,5.4) "
                 r"node[above]{\small $y$};\end{tikzpicture}\par}")
     return f"\\par\\vspace{{{ESPACIO_CM.get(esp, 2)}cm}}"
+
+
+def _visible(s):
+    s = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", s or "")
+    s = re.sub(r"\\[a-zA-Z]+\*?", "", s)
+    s = re.sub(r"[{}$\\^_&]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_DIRECTO = re.compile(r"^\s*(?:Representa|Escribe|Indica|Completa|Ordena|Clasifica|Identifica|Nombra|Marca|Une|Señala|"
+                      r"Relaciona|Expresa|Redondea|Aproxima|Compara|Determina si|Decide si|¿)", re.I)
+_EXPLICA = re.compile(r"justific|explic|demuestr|argument|por qu[ée]|describ|fundament|interpreta|significa", re.I)
+_CALCULA = re.compile(r"calcul|resuelv|resolv|determin|encuentr|hall|simplific|reduc|factoriz|efect[úu]a|desarroll|"
+                      r"despej|plantea|construy|demuestr|verific|compru", re.I)
+_DIBUJA = re.compile(r"recta num[ée]rica|gr[áa]fic|dibuj|constru|traza|plano cartesiano|ubica", re.I)
+ALTO_EST = {"linea": 1.5, "corto": 2.5, "medio": 3.5, "largo": 4.5}
+
+
+_UNIR = re.compile(r"^\s*(?:Une|Relaciona|Asocia)\b", re.I)
+
+
+def alto_respuesta(e):
+    """Alto (cm) del espacio para responder, según lo que el estudiante debe escribir: el largo de la respuesta del
+    solucionario y el tipo de pregunta. Preguntas directas (representa, escribe, ordena, ¿cuál...?) con respuesta corta
+    llevan una o dos líneas; las que piden explicar llevan al menos 2,5 cm; los cálculos y problemas, lo que estima
+    herramientas/web/estimar.py, sin bajar de lo que ocupa la respuesta. Devuelve "recta" o "grafico" si corresponde."""
+    if e.get("_esp") in ("recta", "grafico"):
+        return e["_esp"]
+    if _UNIR.search(e.get("enunciado", "")) and "(i)" in e.get("enunciado", ""):
+        return 0  # se responde uniendo con líneas: no lleva cuadrícula
+    n = len(_visible(e.get("solucion")))
+    sol = 1.0 if n <= 30 else 1.5 if n <= 70 else 2.5 if n <= 140 else 3.5 if n <= 250 else 4.5
+    est = ALTO_EST.get(e.get("_esp"), 2.5)  # nunca más que la estimación de herramientas/web/estimar.py
+    enun = e.get("enunciado", "")
+    if re.search(r"(?:representa|ubica|marca)[^.?]*recta num[ée]rica", enun, re.I) and "[[fig:" not in enun:
+        return "recta"
+    if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
+        return est
+    if _EXPLICA.search(enun):
+        return max(2.5, min(sol, est))
+    if _DIRECTO.search(enun) and len(_visible(enun)) < 220:
+        return min(sol, est)
+    if "?" in enun and not _CALCULA.search(enun):  # pregunta de respuesta breve
+        return max(1.5, min(sol, est))
+    return est
+
+
+def espacio_respuesta(e):
+    a = alto_respuesta(e)
+    if not a:
+        return r"\par\medskip"
+    return espacio_tex(a) if isinstance(a, str) else f"\\par\\vspace{{{a}cm}}"
 
 
 def _lista(items, start, cols, sol=False):

@@ -14,6 +14,7 @@ import random
 import re
 
 import latex as L
+import objetivos as O
 
 COLOR_EJE = {"numeros": "ed-numeros", "algebra": "ed-algebra", "geometria": "ed-geometria", "datos": "ed-datos",
              "probabilidad": "ed-datos", "estadistica": "ed-datos"}
@@ -37,30 +38,44 @@ EJE = {"NUM": "Números", "ALG": "Álgebra y funciones", "GEO": "Geometría", "D
 
 
 def objetivos_guia(r, subs, teo, nom, cats=None):
-    """Objetivo de la guía: el de la receta (texto o lista), uno por subtema (teoria_ampliada: objetivo) o, en una
-    guía de muchas temáticas de varios contenidos, uno por contenido (su OA resumido)."""
+    """Objetivo de aprendizaje de la guía (no el OA del currículum): [(contenido o None, [acciones])].
+    Sale de la receta (objetivo: texto o lista) o de las temáticas elegidas (objetivos.py); una temática con teoría
+    ampliada usa su objetivo propio."""
     if r.get("objetivo"):
-        return [r["objetivo"]] if isinstance(r["objetivo"], str) else list(r["objetivo"])
-    if cats and len(cats) > 1 and len(subs) > 8:
-        return [f"\\textbf{{{c['titulo']}:}} {c.get('oa_resumen') or c['oa_oficial']}" for c in cats]
-    out = []
-    for s in subs:
-        a = teo.get(s, {}).get("_amp") or {}
-        out.append(a.get("objetivo") or f"Comprender y aplicar: {nom[s][0].lower() + nom[s][1:]}.")
-    return out
+        return [(None, [r["objetivo"]] if isinstance(r["objetivo"], str) else list(r["objetivo"]))]
+    import armar_guia as A
+    cats = cats or []
+    grupos = []
+    for c in cats or [None]:
+        temas = [(s, nom[s]) for s in subs if c is None or A.contenido_de(s) == c["id"]]
+        if not temas:
+            continue
+        amp = {s: teo[s]["_amp"]["objetivo"] for s, _ in temas if (teo.get(s, {}).get("_amp") or {}).get("objetivo")}
+        grupos.append((c["titulo"] if c and len(cats) > 1 else None,
+                       O.acciones(c["titulo"] if c else "", temas, amp)))
+    return grupos
 
 
-def _objetivos(cats, objs):
+def objetivo_texto(grupos):
+    """El objetivo de aprendizaje en una línea (recuadro de los tickets, pruebas y guías de alternativas)."""
+    return " ".join((f"\\textbf{{{t}:}} " if t else "") + " ".join(a) for t, a in grupos)
+
+
+def _objetivos(cats, grupos):
     oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
-    t = [r"\begin{edobjetivos}{Al terminar esta guía serás capaz de\ldots}",
-         r"\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,label={\color{uc}\ding{51}}]"]
-    t += [f"\\item {L.tx(o)}" for o in objs]
-    t.append(r"\end{itemize}")
-    if len(oas) > 1 and len(objs) == len(cats):  # un objetivo por contenido: ya llevan su OA resumido
-        pie = r"\textbf{\color{uc}Bases Curriculares:} " + ", ".join(n for n, _ in oas) + "."
+    t = [r"\begin{edobjetivos}{Objetivo de aprendizaje de esta guía}",
+         r"Al terminar la guía, serás capaz de:\par\nopagebreak"]
+    for tit, acc in grupos:
+        if tit:
+            t.append(f"\\par\\smallskip\\textbf{{\\color{{uc}}{tit}}}\\par\\nopagebreak")
+        t.append(r"\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,label={\color{uc}\ding{51}}]"
+                 + "".join(f"\\item {L.tx(x)}" for x in acc) + r"\end{itemize}")
+    if len(oas) > 1:
+        pie = r"\textbf{\color{uc}Objetivos de Aprendizaje del currículum:} " + "; ".join(
+            f"\\textbf{{{n}}}: {o}" for n, o in oas if o)
     else:
         pie = " ".join(f"\\textbf{{\\color{{uc}}{n} (Bases Curriculares):}} {o}" for n, o in oas if o)
-    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\small " + pie + "}")
+    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize " + pie + "}")
     t.append(r"\end{edobjetivos}")
     return t
 
@@ -115,10 +130,10 @@ def _teoria(b):
 
 def _respuesta(e):
     """Espacio para responder bajo el enunciado (solo estudiante): cuadrícula, recta o plano."""
-    esp = e.get("_esp")
-    if esp in ("recta", "grafico"):
-        return L.espacio_tex(esp)
-    return f"\\espacioresp{{{ESPACIO_CM.get(esp, 2.5)}cm}}"
+    a = L.alto_respuesta(e)  # según lo que debe responder el estudiante (latex.alto_respuesta)
+    if not a:
+        return ""
+    return L.espacio_tex(a) if isinstance(a, str) else f"\\espacioresp{{{a}cm}}"
 
 
 _FIG = re.compile(r"^((?:(?!\\begin\{center\}).)*?)\\\\\s*\\begin\{center\}(\\begin\{tikzpicture\}"

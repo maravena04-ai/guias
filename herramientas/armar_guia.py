@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import latex as L  # noqa: E402
+import secuencia as S  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
 from forma import grupo as _grupo  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
@@ -216,6 +217,11 @@ def datos_receta(r):
                 if a["subtema"] in teo:
                     teo[a["subtema"]] = dict(teo[a["subtema"]], _amp=a)
         instr = secciones_de(e)
+        # secuencia: un ejercicio que usa un concepto de una temática posterior va en esa temática (secuencia.py)
+        temas = sorted((k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod)
+        intro = S.introduce(temas)
+        e = dict(e, ejercicios=[dict(x, subtema=S.requerida(x, temas, intro)) for x in e["ejercicios"]])
+        i = dict(i, items=[dict(x, subtema=S.requerida(x, temas, intro)) for x in i["items"]])
         for x in e["ejercicios"]:
             if x["subtema"] in subtemas:
                 est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
@@ -313,7 +319,8 @@ def tex_receta(r, docente):
     if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
         sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
     if not docente and r.get("espacio_respuesta"):
-        sel["ej"] = [dict(e, _espacio_tex=L.espacio_tex(e["_esp"])) for e in sel["ej"]]
+        sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e) if r.get("hoja") else L.espacio_tex(e["_esp"]))
+                    for e in sel["ej"]]
     dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
     nom = nombres_subtemas()
     nivel = cats[0]["nivel"]
@@ -365,7 +372,7 @@ def _plataforma(tex, r, cats, sel):
     import editorial as E
     teo = datos_receta(r)[1]
     objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas(), cats)
-    pre.append(r"\def\objetivoguia{" + " ".join(L.tx(o) for o in objs) + "}")
+    pre.append(r"\def\objetivoguia{" + L.tx(E.objetivo_texto(objs)) + "}")
     if r["tipo"] == "prueba":
         pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
         pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")
