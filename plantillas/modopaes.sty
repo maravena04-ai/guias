@@ -14,6 +14,26 @@
 \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
 \IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}}{}
 \RequirePackage{amsmath,amssymb,amsthm}
+% Símbolos Unicode que llegan en textos del currículum o del banco (sin ellos pdflatex se detiene).
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{3}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00F7}{\ensuremath{\div}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2003}{\quad}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
 \RequirePackage{icomma}          % 0,5 sin espacio después de la coma decimal
 \RequirePackage{multicol,enumitem,array,tabularx}
 \RequirePackage{tikz}\usetikzlibrary{arrows.meta}
