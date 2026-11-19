@@ -19,6 +19,7 @@ _Generado por `herramientas/diagnostico.py` (solo lectura). Vuelve a generarse e
 | SM con distractor sin error escrito | 0 | 0,0 % |  |
 | SM con error genérico («error de cálculo»…) | 22 | 1,0 % | no sirve para retroalimentar |
 | SM con dos distractores con el mismo error | 48 | 2,1 % |  |
+| SM sin instrucción (enunciado = solo una expresión) | 0 | 0,0 % | redactar instrucción completa |
 | SM con alternativas repetidas | 0 | 0,0 % |  |
 | V/F sin justificación | 0 | 0,0 % |  |
 | Ejercicios sin solución | 0 | 0,0 % |  |

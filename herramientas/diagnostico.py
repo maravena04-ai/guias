@@ -216,6 +216,8 @@ def main():
     # ---------- 4. Ítems ----------
     sm = [x for x in I if x["tipo"] == "seleccion_multiple"]
     H["sm_claves"] = dict(C.Counter(x["clave"] for x in sm))
+    H["sm_sin_instruccion"] = [x["id"] for x in sm if not re.search(
+        r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{2,}", re.sub(r"\\[a-zA-Z]+", "", re.sub(r"\$[^$]*\$", "", x.get("enunciado") or "")))]
     H["sm_alt_repetidas"] = [x["id"] for x in sm if len({str(a).strip() for a in x["alternativas"]}) < len(x["alternativas"])]
     H["sm_n_alt_distinto_4"] = [x["id"] for x in sm if len(x["alternativas"]) != 4]
     falta_err, gen_err, err_rep = [], [], []
@@ -313,6 +315,7 @@ def informe_md(R, E, I):
         ("SM con distractor sin error escrito", len(H["sm_distractor_sin_error"]), sm, ""),
         ("SM con error genérico («error de cálculo»…)", len(H["sm_error_generico"]), sm, "no sirve para retroalimentar"),
         ("SM con dos distractores con el mismo error", len(H["sm_errores_repetidos_en_item"]), sm, ""),
+        ("SM sin instrucción (enunciado = solo una expresión)", len(H["sm_sin_instruccion"]), sm, "redactar instrucción completa"),
         ("SM con alternativas repetidas", len(H["sm_alt_repetidas"]), sm, ""),
         ("V/F sin justificación", len(H["vf_sin_justificacion"]), T["tipos_item"].get("verdadero_falso", 0), ""),
         ("Ejercicios sin solución", len(H["ej_sin_solucion"]), nE, ""),
