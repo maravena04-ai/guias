@@ -80,6 +80,12 @@
     \node[right=10pt of n, text=uc, font=\Large\bfseries, anchor=west, text width=\linewidth-3.6cm, align=left] (t) {#2};
   \end{tikzpicture}\par\nobreak\vspace{-4pt}{\color{uc}\rule{\linewidth}{1.2pt}}\par\nobreak\smallskip}
 % \edsub{título}: subtítulo con punto de color (Pasos a seguir, Ejemplos resueltos, Ejercicios).
+% \edlado{texto}{figura}: explicación y gráfico lado a lado; \edladotema{n}{título} pone el título del tema
+% solo si cabe junto con el bloque completo (así el título nunca queda separado de su contenido).
+\newsavebox{\edladobox}
+\newcommand{\edladoarma}[2]{\sbox{\edladobox}{\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright\parindent=0pt\parskip=4pt #1\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\centering\adjustbox{max width=\linewidth,max totalheight=5.4cm}{#2}\end{minipage}}}
+\newcommand{\edladopone}{\par\noindent\makebox[\linewidth][l]{\usebox{\edladobox}}\par\medskip}
 \newcommand{\edsub}[1]{\edneed{6\baselineskip}\par\medskip\noindent{\large\bfseries\color{uc}%
   \tikz[baseline=-0.6ex]\node[fill=uc, circle, inner sep=2.2pt]{};\hspace{8pt}#1}\par\nobreak\smallskip}
 % \edbanda{título}{bajada}: banda de apertura (Ponte a prueba, Hoja de respuestas).

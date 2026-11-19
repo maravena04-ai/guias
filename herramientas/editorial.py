@@ -89,18 +89,32 @@ def _objetivos(cats, grupos):
     return t
 
 
-def _teoria(b):
+def _teoria(b, cab=""):
     """Teoría de un subtema en cajas editoriales. b: bloque de teoria.json, con _amp si tiene teoría ampliada."""
     a = b.get("_amp") or {}
     t = []
     expl = a.get("explicacion") or [b["explicacion"]]
-    t.append("\n\n".join(L.tx(p) for p in expl))
+    figs = a.get("figuras", [])
+    texto = "\n\n".join(L.tx(p) for p in expl)
+    if len(figs) == 1 and "minipage" not in figs[0] and not a.get("lista"):
+        # explicación y gráfico lado a lado; el título solo se pone si cabe con el bloque entero
+        # si el bloque completo (banda, título y gráfico al lado) no cabe en lo que queda de página, la explicación
+        # va a todo el ancho y el gráfico debajo: así se aprovecha el espacio y el título nunca queda solo
+        extra = (r"+2cm" if "edbanda" in cab else "") + r"+3\baselineskip"
+        t.append(f"\\edladoarma{{{texto}}}{{{L.tx(figs[0])}}}\\par"
+                 + (r"\edneed{8cm}" if "edbanda" in cab else r"\edneed{12\baselineskip}")
+                 + r"\ifdim\dimexpr\ht\edladobox+\dp\edladobox" + extra + r"\relax>\dimexpr\pagegoal-\pagetotal\relax "
+                 + cab + "\n\n" + texto
+                 + r"\begin{center}" + L.tx(figs[0]) + r"\end{center}\else " + cab + r"\edladopone\fi")
+        figs = []
+    else:
+        t += [(r"\edneed{8cm}" if "edbanda" in cab else "") + cab, texto]
     if a.get("lista"):
         t.append(r"\begin{itemize}[leftmargin=*,itemsep=2pt,label={\color{uc}\ding{228}}]"
                  + "".join(f"\\item {L.tx(x)}" for x in a["lista"]) + r"\end{itemize}")
     if b.get("ilustracion"):
         t.append(r"\begin{center}" + L.tx(b["ilustracion"]) + r"\end{center}")
-    t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in a.get("figuras", [])]
+    t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in figs]
     defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
     if b.get("recuadro"):
         t.append(f"\\begin{{edpropiedad}}{{{_sin_dos_puntos(L.tx(b['recuadro']['titulo']))}}}"
@@ -203,9 +217,11 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         c = next((x for x in cats if s.startswith(x["id"] + "-")), None)
         if varios and c and c is not cont:  # guía de varios contenidos: banda al empezar cada uno
             cont = c
-            t.append(r"\edneed{7cm}" + f"\\edbanda{{{c['titulo']}}}{{{c['oa_numero']}: {c.get('oa_resumen') or ''}}}")
-        t.append(f"\\edtema{{{k}}}{{{b['titulo']}}}")
-        t += _teoria(b)
+            banda = f"\\edbanda{{{c['titulo']}}}{{{c['oa_numero']}: {c.get('oa_resumen') or ''}}}"
+        else:
+            banda = ""
+        # la banda del contenido y el título del tema van juntos con el comienzo de la teoría
+        t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
         t.append(r"\edneed{7cm}\edsub{Ejercicios}")
         for g in (x for x in secs if x["subtema"] == s):
             if g["instruccion"]:
