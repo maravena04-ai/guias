@@ -62,20 +62,29 @@ def objetivo_texto(grupos):
 
 
 def _objetivos(cats, grupos):
-    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
+    """Recuadro de objetivos compacto: con 5 o más logros van en dos columnas, y los OA del currículum en una línea
+    (texto oficial solo si es breve; si no, número y nombre corto del OA)."""
+    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", ""), c.get("oa_resumen", "")) for c in cats))
+    total = sum(len(acc) for _, acc in grupos)
+    lista = r"\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt,parsep=0pt,label={\color{uc}\ding{51}}]"
     t = [r"\begin{edobjetivos}{Objetivo de aprendizaje de esta guía}",
          r"Al terminar la guía, serás capaz de:\par\nopagebreak"]
+    dos = total >= 5
+    if dos:
+        t.append(r"\begin{multicols}{2}\raggedcolumns\small")
     for tit, acc in grupos:
         if tit:
             t.append(f"\\par\\smallskip\\textbf{{\\color{{uc}}{tit}}}\\par\\nopagebreak")
-        t.append(r"\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,label={\color{uc}\ding{51}}]"
-                 + "".join(f"\\item {L.tx(x)}" for x in acc) + r"\end{itemize}")
-    if len(oas) > 1:
-        pie = r"\textbf{\color{uc}Objetivos de Aprendizaje del currículum:} " + "; ".join(
-            f"\\textbf{{{n}}}: {o}" for n, o in oas if o)
+        t.append(lista + "".join(f"\\item {L.tx(x)}" for x in acc) + r"\end{itemize}")
+    if dos:
+        t.append(r"\end{multicols}")
+    largo = sum(len(o) for _, o, _ in oas)
+    if largo and largo <= 260:
+        pie = "; ".join(f"\\textbf{{{n}:}} {o}" for n, o, _ in oas if o)
     else:
-        pie = " ".join(f"\\textbf{{\\color{{uc}}{n} (Bases Curriculares):}} {o}" for n, o in oas if o)
-    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize " + pie + "}")
+        pie = "; ".join(f"\\textbf{{{n}:}} {r or o[:90]}" for n, o, r in oas)
+    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize\textbf{\color{uc}Bases Curriculares.} "
+             + pie + "}")
     t.append(r"\end{edobjetivos}")
     return t
 
@@ -91,17 +100,20 @@ def _teoria(b):
                  + "".join(f"\\item {L.tx(x)}" for x in a["lista"]) + r"\end{itemize}")
     if b.get("ilustracion"):
         t.append(r"\begin{center}" + L.tx(b["ilustracion"]) + r"\end{center}")
+    t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in a.get("figuras", [])]
     defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
     if b.get("recuadro"):
         t.append(f"\\begin{{edpropiedad}}{{{_sin_dos_puntos(L.tx(b['recuadro']['titulo']))}}}"
                  f"\\[\\begin{{gathered}}{L.tx(b['recuadro']['contenido'])}\\end{{gathered}}\\]\\end{{edpropiedad}}")
-    if b.get("definicion") and all(b["definicion"] != c for _, c in defs):
-        t.append(f"\\begin{{edpropiedad}}{{Propiedad}}\\[\\begin{{gathered}}{L.tx(b['definicion'])}\\end{{gathered}}\\]"
+    # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
+    # sus propias definiciones o si solo repite lo que la explicación dijo sin expresar una relación
+    if b.get("definicion") and not defs and not L.definicion_redundante(b):
+        t.append(f"\\begin{{edpropiedad}}{{En resumen}}\\[\\begin{{gathered}}{L.tx(b['definicion'])}\\end{{gathered}}\\]"
                  r"\end{edpropiedad}")
     for ti, c in defs:
         t.append(f"\\begin{{eddefinicion}}{{{_sin_dos_puntos(L.tx(ti))}}}\\[\\begin{{gathered}}{L.tx(c)}\\end{{gathered}}\\]"
                  r"\end{eddefinicion}")
-    if not a and b.get("recordemos"):
+    if not a.get("recordemos") and b.get("recordemos"):
         t.append(f"\\begin{{edpropiedad}}{{Recordemos que}}\\[\\begin{{gathered}}{L.tx(b['recordemos'])}\\end{{gathered}}\\]"
                  r"\end{edpropiedad}")
     t += [f"\\recordemostexto{{{L.tx(x)}}}" for x in a.get("recordemos", [])]

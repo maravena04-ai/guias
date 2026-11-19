@@ -1,0 +1,12 @@
+{
+ "contenido": "2M-ALG-INV",
+ "nota": "Complementos a teoria.json (gráficos).",
+ "bloques": [
+  {
+   "subtema": "2M-ALG-INV-06",
+   "figuras": [
+    "\\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-0.6) grid (4.6,4.6);\n\\draw[-latex] (-2.5,0)--(4.6+0.5,0) node[right]{$x$}; \\draw[-latex] (0,-0.6)--(0,4.6+0.500) node[above]{$y$};\n\\foreach \\t in {-2,-1,1,2,3,4} \\draw (\\t,2pt)--(\\t,-2pt) node[below,fill=white,inner sep=1pt]{$\\t$};\n\\foreach \\t in {1,2,3,4} \\draw (2pt,\\t)--(-2pt,\\t) node[left,fill=white,inner sep=1pt]{$\\t$};\n\\begin{scope}\\clip (-2.5,-0.6) rectangle (4.6,4.6);\n\\draw[uc,line width=1.1pt,domain=0:2.2,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[gris,line width=1.1pt,domain=0:4.6,samples=120,smooth] plot (\\x,{sqrt((\\x))});\n\\draw[uc!35,dashed,domain=-2.2:0,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\end{scope}\n\\draw[gris!60,densely dotted] (-0.5,-0.5)--(4.5,4.5) node[above,font=\\scriptsize]{$y=x$};\n\\fill[tinta] (1,1) circle (2.1pt) node[,fill=white,inner sep=1pt]{};\n\\fill[tinta] (2,4) circle (2.1pt) node[right,fill=white,inner sep=1pt]{$(2,4)$};\n\\fill[tinta] (4,2) circle (2.1pt) node[below,fill=white,inner sep=1pt]{$(4,2)$};\n\\node[uc,left] at (1.5,3.7) {$f(x)=x^2,\\ x\\ge0$};\n\\node[gris,below] at (3.2,1.2) {$f^{-1}(x)=\\sqrt{x}$};\n\\end{tikzpicture}"
+   ]
+  }
+ ]
+}

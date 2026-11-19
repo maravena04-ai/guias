@@ -263,17 +263,33 @@ def _recuadros(b):
            [f"\\observacion{{{tx(x)}}}" for x in b.get("observacion", [])]
 
 
+_REL = re.compile(r"=|\\iff|\\Leftrightarrow|\\Longleftrightarrow|\\Rightarrow|\\Longrightarrow|<|>|\\le|\\ge|\\neq|\\ne\\b|"
+                  r"\\to|\\rightarrow|\\in\\b|\\approx|\\sim|\\cong|\\parallel|\\perp|\\subset|:")
+
+
+def _plano(t):
+    return re.sub(r"\\(?:,|;|quad|qquad|left|right|dfrac|tfrac|frac|text|mathrm|\s)|[\s$\\{}]", "", t or "")
+
+
+def definicion_redundante(b):
+    """La fórmula del recuadro no aporta: repite algo que la explicación ya dijo y no expresa ninguna relación
+    (por ejemplo «(0,c)» después de «la parábola corta al eje Y en (0,c)»). Así no se muestra como propiedad."""
+    d = b.get("definicion") or ""
+    return bool(d) and not _REL.search(d) and _plano(d) in _plano(b.get("explicacion", ""))
+
+
 def bloque_ampliado(b, a):
     """Un subtema con teoría ampliada (estilo ficha de trabajo): explicación en párrafos, definiciones, criterios,
     recordemos, pasos a seguir y ejemplos resueltos paso a paso. b: bloque de teoria.json; a: de teoria_ampliada.json."""
-    t = [f"\\item \\textbf{{{b['titulo']}:}} " + "\\par ".join(tx(p) for p in a["explicacion"])]
+    t = [f"\\item \\textbf{{{b['titulo']}:}} " + "\\par ".join(tx(p) for p in (a.get("explicacion") or [b["explicacion"]]))]
     if a.get("lista"):
         t.append(r"\begin{itemize}[leftmargin=1.5em,itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["lista"]) + r"\end{itemize}")
+    t += [r"\begin{center}" + tx(f) + r"\end{center}" for f in a.get("figuras", [])]
     if b.get("ilustracion"):
         t.append(tx(b["ilustracion"]))
     defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
-    if b.get("definicion") and all(b["definicion"] != c for _, c in defs):
-        defs.insert(0, ("Definición:", b["definicion"]))
+    if b.get("definicion") and not defs and not definicion_redundante(b):
+        defs.insert(0, ("En resumen:", b["definicion"]))
     if b.get("recuadro"):
         defs.insert(0, (b["recuadro"]["titulo"], b["recuadro"]["contenido"]))
     t += [f"\\recuadro{{{tx(ti)}}}{{{tx(c)}}}" for ti, c in defs]
@@ -282,6 +298,9 @@ def bloque_ampliado(b, a):
     if a.get("pasos"):
         t.append(f"\\textbf{{{a.get('pasos_titulo', 'Pasos a seguir')}:}}")
         t.append(r"\begin{enumerate}[label=\arabic*),itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["pasos"]) + r"\end{enumerate}")
+    if not a.get("ejemplos"):
+        a = dict(a, ejemplos=[dict(enunciado=e["enunciado"], pasos=[], resultado=e.get("resolucion", ""))
+                              for e in b.get("ejemplos", [])])
     if a.get("ejemplos"):
         t.append(r"\textbf{Ejemplo:}")
         t.append(r"\begin{enumerate}[label=\Alph*),itemsep=6pt]")
