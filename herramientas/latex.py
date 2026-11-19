@@ -26,6 +26,67 @@ def figura(cod):
     return _cache_fig[cod]
 
 
+_MARCA_INC = re.compile(r"(?:(?<=^)|(?<=[\s:;.,]))(?:([a-h])\)|\((i|ii|iii|iv|v|vi|vii|viii)\))(?=\s)")
+_ROMANOS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+_SEP = r"(?:\s|\\\\|\\qquad|\\quad|\\;|\\,|\\ |;)"
+
+
+def _limpia(t):
+    t = re.sub(r"^" + _SEP + "+", "", t)
+    t = re.sub(_SEP + "+$", "", t)
+    return re.sub(r"\s*\\\\\s*", " ", t).strip()
+
+
+def _tabla_incisos(items):
+    filas = []
+    for k in range(0, len(items), 2):
+        par = items[k:k + 2] + [("", "")] * (2 - len(items[k:k + 2]))
+        filas.append(" & ".join(f"\\textbf{{{l}}}\\ {x}" if l else "" for l, x in par) + r"\\")
+    return (r"{\renewcommand{\arraystretch}{1.35}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X"
+            r">{\raggedright\arraybackslash}X@{}}" + "".join(filas) + r"\end{tabularx}}")
+
+
+def incisos(t):
+    """Enunciado con incisos en línea (a) ... b) ... o (i) ... (ii) ...): el texto común arriba y los incisos en una
+    tabla de dos columnas. Si no hay al menos dos incisos seguidos desde a) o (i), o el enunciado trae figura o tabla,
+    queda igual."""
+    if not t or "tikzpicture" in t or "tabular" in t:
+        return t
+    ms = list(_MARCA_INC.finditer(t))
+    let = [m for m in ms if m.group(1)]
+    rom = [m for m in ms if m.group(2)]
+    ok_let = len(let) >= 2 and [m.group(1) for m in let] == list("abcdefgh"[:len(let)])
+    ok_rom = len(rom) >= 2 and [m.group(2) for m in rom] == _ROMANOS[:len(rom)]
+    usar = sorted((let if ok_let else []) + (rom if ok_rom else []), key=lambda m: m.start())
+    if not usar or not ok_let:
+        return t
+    tramos = [(m, t[m.end():(usar[i + 1].start() if i + 1 < len(usar) else len(t))]) for i, m in enumerate(usar)]
+    base = _limpia(t[:usar[0].start()])
+    bloques, actual, tipo = [], [], None
+    for m, x in tramos:
+        tp = "l" if m.group(1) else "r"
+        if tp != tipo and actual:
+            bloques.append(actual)
+            actual = []
+        tipo = tp
+        actual.append((m.group(0), _limpia(x)))
+    bloques.append(actual)
+    if len(bloques) == 2 and bloques[0][0][0].endswith(")") and bloques[1][0][0].startswith("("):
+        return base + r"\par\nopagebreak\smallskip" + _tabla_unir(bloques[0], bloques[1])
+    return base + "".join(r"\par\nopagebreak\smallskip" + _tabla_incisos(b) for b in bloques)
+
+
+def _tabla_unir(izq, der):
+    """Ejercicio de unir: dos columnas enfrentadas, cada elemento con un punto para trazar la línea."""
+    filas = []
+    for k in range(max(len(izq), len(der))):
+        a = f"\\textbf{{{izq[k][0]}}}\\ {izq[k][1]}" if k < len(izq) else ""
+        b = f"\\textbf{{{der[k][0]}}}\\ {der[k][1]}" if k < len(der) else ""
+        filas.append(f"{a} & {'$\\bullet$' if a else ''} & {'$\\bullet$' if b else ''} & {b}\\\\[6pt]")
+    return (r"{\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X"
+            r"c@{\hspace{2.6cm}}c>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}" + "".join(filas) + r"\end{tabularx}}")
+
+
 def tx(s):
     """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
     if s is None:
@@ -53,6 +114,16 @@ def clase(hoja=None, pt=11):
             f"\\datoshoja{{{_esc(hoja.get('establecimiento', ''))}}}{{{_esc(hoja.get('docente', ''))}}}{{{hoja.get('logo', '')}}}\n")
 
 
+def colores_tex(r):
+    """Color de la guía elegido en la receta: "eje" (por defecto), "gris" o un color "#RRGGBB" institucional."""
+    c = str(r.get("color") or "eje").strip()
+    if c == "gris":
+        return [r"\coloresgris"]
+    if re.fullmatch(r"#?[0-9A-Fa-f]{6}", c):
+        return [f"\\coloresinst{{{c.lstrip('#').upper()}}}"]
+    return []
+
+
 def preambulo_banco(hoja=None):
     return clase(hoja) + "\\setlist[enumerate]{label=\\textbf{\\arabic*.},itemsep=6pt}\n"
 
@@ -70,6 +141,58 @@ def espacio_tex(esp):
                 r"\draw[-{Stealth}] (-6.3,0)--(6.4,0) node[right]{\small $x$};\draw[-{Stealth}] (0,-5.3)--(0,5.4) "
                 r"node[above]{\small $y$};\end{tikzpicture}\par}")
     return f"\\par\\vspace{{{ESPACIO_CM.get(esp, 2)}cm}}"
+
+
+def _visible(s):
+    s = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", s or "")
+    s = re.sub(r"\\[a-zA-Z]+\*?", "", s)
+    s = re.sub(r"[{}$\\^_&]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_DIRECTO = re.compile(r"^\s*(?:Representa|Escribe|Indica|Completa|Ordena|Clasifica|Identifica|Nombra|Marca|Une|Señala|"
+                      r"Relaciona|Expresa|Redondea|Aproxima|Compara|Determina si|Decide si|¿)", re.I)
+_EXPLICA = re.compile(r"justific|explic|demuestr|argument|por qu[ée]|describ|fundament|interpreta|significa", re.I)
+_CALCULA = re.compile(r"calcul|resuelv|resolv|determin|encuentr|hall|simplific|reduc|factoriz|efect[úu]a|desarroll|"
+                      r"despej|plantea|construy|demuestr|verific|compru", re.I)
+_DIBUJA = re.compile(r"recta num[ée]rica|gr[áa]fic|dibuj|constru|traza|plano cartesiano|ubica", re.I)
+ALTO_EST = {"linea": 1.5, "corto": 2.5, "medio": 3.5, "largo": 4.5}
+
+
+_UNIR = re.compile(r"^\s*(?:Une|Relaciona|Asocia)\b", re.I)
+
+
+def alto_respuesta(e):
+    """Alto (cm) del espacio para responder, según lo que el estudiante debe escribir: el largo de la respuesta del
+    solucionario y el tipo de pregunta. Preguntas directas (representa, escribe, ordena, ¿cuál...?) con respuesta corta
+    llevan una o dos líneas; las que piden explicar llevan al menos 2,5 cm; los cálculos y problemas, lo que estima
+    herramientas/web/estimar.py, sin bajar de lo que ocupa la respuesta. Devuelve "recta" o "grafico" si corresponde."""
+    if e.get("_esp") in ("recta", "grafico"):
+        return e["_esp"]
+    if _UNIR.search(e.get("enunciado", "")) and "(i)" in e.get("enunciado", ""):
+        return 0  # se responde uniendo con líneas: no lleva cuadrícula
+    n = len(_visible(e.get("solucion")))
+    sol = 1.0 if n <= 30 else 1.5 if n <= 70 else 2.5 if n <= 140 else 3.5 if n <= 250 else 4.5
+    est = ALTO_EST.get(e.get("_esp"), 2.5)  # nunca más que la estimación de herramientas/web/estimar.py
+    enun = e.get("enunciado", "")
+    if re.search(r"(?:representa|ubica|marca)[^.?]*recta num[ée]rica", enun, re.I) and "[[fig:" not in enun:
+        return "recta"
+    if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
+        return est
+    if _EXPLICA.search(enun):
+        return max(2.5, min(sol, est))
+    if _DIRECTO.search(enun) and len(_visible(enun)) < 220:
+        return min(sol, est)
+    if "?" in enun and not _CALCULA.search(enun):  # pregunta de respuesta breve
+        return max(1.5, min(sol, est))
+    return est
+
+
+def espacio_respuesta(e):
+    a = alto_respuesta(e)
+    if not a:
+        return r"\par\medskip"
+    return espacio_tex(a) if isinstance(a, str) else f"\\par\\vspace{{{a}cm}}"
 
 
 def _lista(items, start, cols, sol=False):
@@ -138,6 +261,57 @@ INTRO_PROBLEMAS = (r"Aplica los cuatro pasos: \textbf{1)} identificar qué se pr
 def _recuadros(b):
     return [f"\\importante{{{tx(x)}}}" for x in b.get("importante", [])] + \
            [f"\\observacion{{{tx(x)}}}" for x in b.get("observacion", [])]
+
+
+_REL = re.compile(r"=|\\iff|\\Leftrightarrow|\\Longleftrightarrow|\\Rightarrow|\\Longrightarrow|<|>|\\le|\\ge|\\neq|\\ne\\b|"
+                  r"\\to|\\rightarrow|\\in\\b|\\approx|\\sim|\\cong|\\parallel|\\perp|\\subset|:")
+
+
+def _plano(t):
+    return re.sub(r"\\(?:,|;|quad|qquad|left|right|dfrac|tfrac|frac|text|mathrm|\s)|[\s$\\{}]", "", t or "")
+
+
+def definicion_redundante(b):
+    """La fórmula del recuadro no aporta: repite algo que la explicación ya dijo y no expresa ninguna relación
+    (por ejemplo «(0,c)» después de «la parábola corta al eje Y en (0,c)»). Así no se muestra como propiedad."""
+    d = b.get("definicion") or ""
+    return bool(d) and not _REL.search(d) and _plano(d) in _plano(b.get("explicacion", ""))
+
+
+def bloque_ampliado(b, a):
+    """Un subtema con teoría ampliada (estilo ficha de trabajo): explicación en párrafos, definiciones, criterios,
+    recordemos, pasos a seguir y ejemplos resueltos paso a paso. b: bloque de teoria.json; a: de teoria_ampliada.json."""
+    t = [f"\\item \\textbf{{{b['titulo']}:}} " + "\\par ".join(tx(p) for p in (a.get("explicacion") or [b["explicacion"]]))]
+    if a.get("lista"):
+        t.append(r"\begin{itemize}[leftmargin=1.5em,itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["lista"]) + r"\end{itemize}")
+    t += [r"\begin{center}" + tx(f) + r"\end{center}" for f in a.get("figuras", [])]
+    if b.get("ilustracion"):
+        t.append(tx(b["ilustracion"]))
+    defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
+    if b.get("definicion") and not defs and not definicion_redundante(b):
+        defs.insert(0, ("En resumen:", b["definicion"]))
+    if b.get("recuadro"):
+        defs.insert(0, (b["recuadro"]["titulo"], b["recuadro"]["contenido"]))
+    t += [f"\\recuadro{{{tx(ti)}}}{{{tx(c)}}}" for ti, c in defs]
+    t += [f"\\recordemostexto{{{tx(x)}}}" for x in a.get("recordemos", [])]
+    t += _recuadros(b) + [f"\\importante{{{tx(x)}}}" for x in a.get("importante", [])]
+    if a.get("pasos"):
+        t.append(f"\\textbf{{{a.get('pasos_titulo', 'Pasos a seguir')}:}}")
+        t.append(r"\begin{enumerate}[label=\arabic*),itemsep=1pt]" + "".join(f"\\item {tx(x)}" for x in a["pasos"]) + r"\end{enumerate}")
+    if not a.get("ejemplos"):
+        a = dict(a, ejemplos=[dict(enunciado=e["enunciado"], pasos=[], resultado=e.get("resolucion", ""))
+                              for e in b.get("ejemplos", [])])
+    if a.get("ejemplos"):
+        t.append(r"\textbf{Ejemplo:}")
+        t.append(r"\begin{enumerate}[label=\Alph*),itemsep=6pt]")
+        for e in a["ejemplos"]:
+            pasos = "".join(f"\\item {tx(x)}" for x in e.get("pasos", []))
+            t.append(f"  \\item \\bloque{{\\textbf{{{tx(e['enunciado'])}}}"
+                     + (f"\\begin{{itemize}}[label=\\textcolor{{azul}}{{\\scriptsize$\\blacktriangleright$}},leftmargin=1.3em,"
+                        f"itemsep=0pt,topsep=2pt]{pasos}\\end{{itemize}}" if pasos else "\\par")
+                     + f"\\textbf{{Respuesta:}} {tx(e['resultado'])}}}")
+        t.append(r"\end{enumerate}")
+    return t
 
 
 def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
@@ -232,7 +406,20 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 """
 
 
+def enunciado_sm(e):
+    """Una pregunta de alternativas que es solo una expresión ("$10^3=$") recibe su instrucción."""
+    fuera = re.sub(r"\\[a-zA-Z]+", "", re.sub(r"\$[^$]*\$", "", e))
+    if re.search(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{2,}", fuera):
+        return e
+    m = re.fullmatch(r"\s*(\\mbox\{)?\$(.*?)\s*(=|\\approx)\s*\$(\})?\s*", e, re.S)
+    if not m:
+        return e
+    frase = "el valor aproximado de" if m.group(3) == "\\approx" else "el resultado de"
+    return f"¿Cuál es {frase} \\mbox{{${m.group(2)}$}}?"
+
+
 def _alternativas(alts):
+    """Siempre una alternativa bajo otra (preferencia del docente)."""
     return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
             + "\n".join(f"\\item {tx(a)}" for a in alts) + "\n\\end{enumerate}")
 
@@ -262,7 +449,7 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         for it in sm:
             c, d = nombres[it["subtema"]], it["dificultad"]
             comp = it.get("complemento")
-            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
+            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(enunciado_sm(it['enunciado']))}}} \\etiq{{{c}}}{{{d}}}"
                      + (f"\\par\\smallskip{{\\centering {tx(comp)}\\par}}" if comp else "")
                      + _alternativas(it["alternativas"]) + "}")
         t.append(r"\end{enumerate}")

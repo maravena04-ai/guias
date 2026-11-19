@@ -14,8 +14,28 @@
 \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
 \IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}}{}
 \RequirePackage{amsmath,amssymb,amsthm}
+% Símbolos Unicode que llegan en textos del currículum o del banco (sin ellos pdflatex se detiene).
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{2}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{3}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00F7}{\ensuremath{\div}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2003}{\quad}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
 \RequirePackage{icomma}          % 0,5 sin espacio después de la coma decimal
-\RequirePackage{multicol,enumitem,array}
+\RequirePackage{multicol,enumitem,array,tabularx}
 \RequirePackage{tikz}\usetikzlibrary{arrows.meta}
 \RequirePackage{graphicx,xcolor,cancel,fancybox}
 \RequirePackage{fancyhdr,needspace}
@@ -44,6 +64,7 @@
   \az{#1}\par\smallskip $\displaystyle\begin{gathered}#2\end{gathered}$\end{minipage}}\end{center}}
 \newcommand{\definicion}[1]{\recuadro{Definición:}{#1}}
 \newcommand{\recordemos}[1]{\recuadro{Recordemos que:}{#1}}
+\newcommand{\recordemostexto}[1]{\begin{center}\shadowbox{\begin{minipage}{0.86\linewidth}\centering\az{Recordemos que:}\par\smallskip #1\end{minipage}}\end{center}}
 \newcommand{\cuadrorespuesta}[1][3cm]{%
   \begin{flushleft}\framebox{\parbox[t][#1][t]{0.95\linewidth}{\shadowbox{Respuesta}}}\end{flushleft}}
 
@@ -126,6 +147,25 @@
 % \estiloplataforma: aspecto de las guías de la plataforma. armar_guia.py lo escribe justo antes de \begin{document}
 % (después de \estilobanco y de las definiciones de cada tipo de guía). Figuras 30 % más grandes, título en banda
 % de color, recuadro de datos, objetivo, rótulos de color, cuadrícula para responder y figura al lado del enunciado.
+
+% ---------- Colores elegidos por el docente (receta "color") ----------
+% \coloresgris: toda la guía en escala de grises (fotocopia en blanco y negro).
+% \coloresinst{HEX}: color institucional como color principal de la guía.
+\newcommand{\coloresgris}{%
+  \definecolor{azul}{HTML}{374151}\definecolor{azulC}{HTML}{D1D5DB}%
+  \definecolor{rojo}{HTML}{4B5563}\definecolor{rojoC}{HTML}{E5E7EB}%
+  \definecolor{verde}{HTML}{404040}\definecolor{verdeC}{HTML}{E5E5E5}%
+  \definecolor{naranjo}{HTML}{6B7280}\definecolor{naranjoC}{HTML}{F3F4F6}%
+  \definecolor{morado}{HTML}{404040}\definecolor{moradoC}{HTML}{E5E5E5}%
+  \definecolor{turquesa}{HTML}{525252}\definecolor{turquesaC}{HTML}{E5E5E5}%
+  \definecolor{mpazul}{gray}{0.15}\definecolor{mprojo}{gray}{0.4}%
+  \definecolor{red}{gray}{0.35}\definecolor{blue}{gray}{0.2}\definecolor{green}{gray}{0.45}%
+  \definecolor{orange}{gray}{0.5}\definecolor{teal}{gray}{0.3}\definecolor{violet}{gray}{0.3}%
+  \definecolor{cyan}{gray}{0.55}\definecolor{magenta}{gray}{0.4}%
+  \definecolor{alerta}{HTML}{374151}\definecolor{tip}{HTML}{4B5563}\colorlet{uc}{azul}}
+\newcommand{\coloresinst}[1]{%
+  \definecolor{azul}{HTML}{#1}\colorlet{azulC}{azul!22}\colorlet{uc}{azul}}
+
 \newcommand{\estiloplataforma}{%
   \tikzset{geo/.append style={scale=1.3, font=\normalsize}}%
   \renewcommand{\headrule}{{\color{azul}\hrule height 1pt}}%
@@ -145,7 +185,9 @@
     \end{tcolorbox}%
     \ifdefined\objetivohoja\vspace{-4pt}
     \begin{tcolorbox}[colback=verdeC, colframe=verde, boxrule=0pt, leftrule=3pt, arc=0pt, left=6pt, top=3pt, bottom=3pt]
-      \small\textsf{\textbf{\textcolor{verde}{Objetivo:}}} \objetivohoja
+      \small\ifdefined\objetivoguia\textsf{\textbf{\textcolor{verde}{Objetivo de aprendizaje:}}} \objetivoguia\par\smallskip
+      \footnotesize\textsf{\textbf{\textcolor{verde}{Bases Curriculares:}}} \objetivohoja
+      \else\textsf{\textbf{\textcolor{verde}{Objetivo:}}} \objetivohoja\fi
     \end{tcolorbox}\fi\par\smallskip}%
   \renewcommand{\seccion}[2]{\needspace{8\baselineskip}\par\medskip\franja{##1}%
     \if\relax\detokenize{##2}\relax\else\textit{##2}\par\smallskip\fi}%
@@ -193,6 +235,7 @@
 % trazo negro grueso, relleno solo si la región se pregunta, una marca por igualdad, rótulos que no tocan el trazo.
 \usetikzlibrary{calc,angles,quotes,patterns,decorations.markings,decorations.pathreplacing}
 \definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\providecolor{uc}{HTML}{1F5FA8}\providecolor{gris}{HTML}{6B7280}\providecolor{tinta}{HTML}{1F2937}% para figuras de teoría ampliada
 \definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
 \definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
 \definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}

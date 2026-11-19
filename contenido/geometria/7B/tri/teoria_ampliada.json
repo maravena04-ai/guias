@@ -1,0 +1,351 @@
+{
+ "contenido": "7B-GEO-TRI",
+ "nota": "Teoría ampliada para la guía teórico-práctica (estilo ficha): se suma a teoria.json, no lo reemplaza.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-TRI-01",
+   "explicacion": [
+    "Un \\textbf{triángulo} es la figura formada por tres puntos no colineales $A$, $B$ y $C$, llamados \\textbf{vértices}, unidos por tres segmentos llamados \\textbf{lados}. Se anota $\\triangle ABC$.",
+    "Sus \\textbf{elementos primarios} son los tres vértices, los tres lados y los tres ángulos interiores. Por convención, los vértices se nombran con mayúsculas en sentido antihorario; cada lado, con la minúscula del vértice opuesto ($a=\\overline{BC}$, $b=\\overline{CA}$, $c=\\overline{AB}$), y los ángulos interiores con letras griegas: $\\alpha$ en $A$, $\\beta$ en $B$ y $\\gamma$ en $C$.",
+    "Un \\textbf{ángulo exterior} se forma entre un lado y la prolongación del lado contiguo. En cada vértice, el ángulo interior y el exterior son suplementarios: suman $180^\\circ$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Perímetro y semiperímetro:",
+     "contenido": "P=a+b+c\\qquad s=\\dfrac{a+b+c}{2}"
+    },
+    {
+     "titulo": "Ángulo exterior:",
+     "contenido": "\\alpha'=180^\\circ-\\alpha"
+    }
+   ],
+   "lista": [],
+   "recordemos": [
+    "El lado opuesto a un vértice es el que no pasa por él; los dos lados que pasan por un vértice forman su ángulo."
+   ],
+   "importante": [],
+   "pasos": [],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "En el $\\triangle MNP$, ¿cuál es el lado opuesto al vértice $N$ y cómo se denota?",
+     "pasos": [
+      "Los lados que pasan por $N$ son $\\overline{MN}$ y $\\overline{NP}$.",
+      "El único lado que no pasa por $N$ es $\\overline{PM}$."
+     ],
+     "resultado": "$\\ro{\\overline{PM}=n}$"
+    },
+    {
+     "enunciado": "Un triángulo tiene lados $a=8$ cm, $b=11$ cm y $c=15$ cm. Calcula su perímetro y su semiperímetro.",
+     "pasos": [
+      "$P=a+b+c=8+11+15=34$ cm.",
+      "$s=\\dfrac{P}{2}=\\dfrac{34}{2}=17$ cm."
+     ],
+     "resultado": "$P=\\ro{34}$ cm y $s=\\ro{17}$ cm"
+    },
+    {
+     "enunciado": "En el $\\triangle PQR$ el ángulo interior en $Q$ mide $64^\\circ$. ¿Cuánto mide el ángulo exterior en $Q$?",
+     "pasos": [
+      "El ángulo interior y el exterior de un mismo vértice son suplementarios.",
+      "$180^\\circ-64^\\circ=116^\\circ$."
+     ],
+     "resultado": "$\\ro{116^\\circ}$"
+    }
+   ],
+   "objetivo": "Identificar los vértices, lados y ángulos de un triángulo y nombrarlos con la notación correcta.",
+   "error_frecuente": "Confundir el lado opuesto a un vértice con un lado que pasa por él. El lado opuesto a $C$ es $\\overline{AB}$, el único que \\textbf{no} toca a $C$; por eso se llama $c$.",
+   "consejo": "Antes de calcular, rotula la figura: escribe la minúscula de cada lado frente a la mayúscula de su vértice opuesto y la letra griega en cada ángulo. Con la figura rotulada, cada dato tiene un lugar y no se confunden."
+  },
+  {
+   "subtema": "7B-GEO-TRI-02",
+   "explicacion": [
+    "Todo triángulo tiene \\textbf{dos nombres}: uno según sus lados y otro según sus ángulos.",
+    "\\textbf{Según sus lados} es \\textbf{equilátero} si sus tres lados son iguales, \\textbf{isósceles} si tiene al menos dos lados iguales y \\textbf{escaleno} si sus tres lados son distintos.",
+    "\\textbf{Según sus ángulos} es \\textbf{acutángulo} si sus tres ángulos son agudos, \\textbf{rectángulo} si tiene un ángulo recto y \\textbf{obtusángulo} si tiene un ángulo obtuso. En el triángulo rectángulo, los lados que forman el ángulo recto son los \\textbf{catetos} y el lado opuesto es la \\textbf{hipotenusa}."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Según sus ángulos basta mirar el mayor:",
+     "contenido": "\\text{mayor}<90^\\circ\\ \\Rightarrow\\ \\text{acutángulo}\\qquad \\text{mayor}=90^\\circ\\ \\Rightarrow\\ \\text{rectángulo}\\qquad \\text{mayor}>90^\\circ\\ \\Rightarrow\\ \\text{obtusángulo}"
+    }
+   ],
+   "lista": [],
+   "recordemos": [
+    "A ángulos iguales se oponen lados iguales, y a lados iguales se oponen ángulos iguales."
+   ],
+   "importante": [],
+   "pasos": [
+    "Identifica el ángulo mayor y compáralo con $90^\\circ$: así obtienes el nombre según los ángulos.",
+    "Compara las medidas de los lados (o de los ángulos): tres iguales, dos iguales o todas distintas.",
+    "Escribe los dos nombres: primero según los ángulos y luego según los lados."
+   ],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "Clasifica el triángulo de ángulos $25^\\circ$, $25^\\circ$ y $130^\\circ$.",
+     "pasos": [
+      "El ángulo mayor mide $130^\\circ>90^\\circ$: es obtusángulo.",
+      "Tiene dos ángulos iguales, por lo tanto dos lados iguales: es isósceles."
+     ],
+     "resultado": "\\ro{obtusángulo isósceles}"
+    },
+    {
+     "enunciado": "Clasifica el triángulo de ángulos $30^\\circ$, $60^\\circ$ y $90^\\circ$.",
+     "pasos": [
+      "Tiene un ángulo de $90^\\circ$: es rectángulo.",
+      "Sus tres ángulos son distintos, así que sus tres lados también: es escaleno."
+     ],
+     "resultado": "\\ro{rectángulo escaleno}"
+    },
+    {
+     "enunciado": "Clasifica el triángulo de lados $9$ cm, $9$ cm y $9$ cm.",
+     "pasos": [
+      "Sus tres lados son iguales: es equilátero.",
+      "Sus tres ángulos también son iguales y miden $60^\\circ$, que es agudo: es acutángulo."
+     ],
+     "resultado": "\\ro{acutángulo equilátero}"
+    }
+   ],
+   "objetivo": "Clasificar triángulos según la medida de sus lados y de sus ángulos.",
+   "error_frecuente": "Clasificar por ángulos mirando el primer ángulo dado. Si los ángulos miden $40^\\circ$, $35^\\circ$ y $105^\\circ$, el triángulo es \\textbf{obtusángulo}: lo decide el ángulo mayor, no el primero.",
+   "consejo": "Da siempre los dos nombres del triángulo, uno por lados y otro por ángulos (por ejemplo, isósceles rectángulo). Para los ángulos, basta mirar el mayor: si es agudo, recto u obtuso, así es el triángulo."
+  },
+  {
+   "subtema": "7B-GEO-TRI-03",
+   "explicacion": [
+    "Si por el vértice $C$ trazamos una recta paralela al lado $\\overline{AB}$, los ángulos alternos internos entre paralelas son iguales. Así, $\\alpha$, $\\gamma$ y $\\beta$ quedan uno al lado del otro y forman un ángulo extendido: \\textbf{los ángulos interiores de todo triángulo suman $180^\\circ$}.",
+    "Cada ángulo exterior es suplementario con el interior de su vértice. Como $\\alpha+\\beta+\\gamma=180^\\circ$ y $\\gamma+\\gamma'=180^\\circ$, resulta que \\textbf{cada ángulo exterior es igual a la suma de los dos ángulos interiores no adyacentes}. Además, los tres ángulos exteriores suman $360^\\circ$."
+   ],
+   "definiciones": [],
+   "lista": [],
+   "recordemos": [],
+   "importante": [],
+   "pasos": [],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "En el $\\triangle ABC$, $\\alpha=53^\\circ$ y $\\beta=74^\\circ$. Calcula $\\gamma$ y el ángulo exterior $\\gamma'$.",
+     "pasos": [
+      "$\\gamma=180^\\circ-(53^\\circ+74^\\circ)=180^\\circ-127^\\circ=53^\\circ$.",
+      "$\\gamma'=\\alpha+\\beta=53^\\circ+74^\\circ=127^\\circ$ (también $180^\\circ-53^\\circ=127^\\circ$)."
+     ],
+     "resultado": "$\\gamma=\\ro{53^\\circ}$ y $\\gamma'=\\ro{127^\\circ}$"
+    },
+    {
+     "enunciado": "Los ángulos interiores de un triángulo miden $x$, $3x$ y $5x$. Calcula cada ángulo.",
+     "pasos": [
+      "Planteamos $x+3x+5x=180^\\circ$, es decir, $9x=180^\\circ$.",
+      "Despejamos: $x=20^\\circ$.",
+      "Los ángulos miden $20^\\circ$, $3\\cdot20^\\circ=60^\\circ$ y $5\\cdot20^\\circ=100^\\circ$."
+     ],
+     "resultado": "$\\ro{20^\\circ}$, $\\ro{60^\\circ}$ y $\\ro{100^\\circ}$"
+    },
+    {
+     "enunciado": "En el $\\triangle ABC$ el ángulo exterior en $B$ mide $133^\\circ$ y $\\alpha=58^\\circ$. Calcula $\\gamma$.",
+     "pasos": [
+      "Por la propiedad del ángulo exterior: $\\beta'=\\alpha+\\gamma$.",
+      "$133^\\circ=58^\\circ+\\gamma$, luego $\\gamma=133^\\circ-58^\\circ=75^\\circ$."
+     ],
+     "resultado": "$\\gamma=\\ro{75^\\circ}$"
+    }
+   ],
+   "objetivo": "Calcular ángulos interiores y exteriores de un triángulo usando que los interiores suman $180^\\circ$ y que cada exterior es igual a la suma de los dos interiores no adyacentes.",
+   "error_frecuente": "Sumar el ángulo exterior con su interior adyacente para obtener otro ángulo interior. El exterior en $C$ es igual a $\\alpha+\\beta$, los dos interiores \\textbf{no} adyacentes; junto con $\\gamma$ suma $180^\\circ$.",
+   "consejo": "Si te piden un ángulo exterior, no calcules primero el interior: súmale directamente los dos interiores no adyacentes. Es un paso menos y un error menos."
+  },
+  {
+   "subtema": "7B-GEO-TRI-04",
+   "explicacion": [
+    "En un triángulo \\textbf{isósceles}, el lado distinto se llama \\textbf{base} y los ángulos que se apoyan en ella son los \\textbf{ángulos basales}. Los ángulos basales son iguales, porque se oponen a los lados iguales. El ángulo opuesto a la base es el \\textbf{ángulo del vértice}.",
+    "En un triángulo \\textbf{equilátero} los tres lados son iguales y, por lo tanto, también sus tres ángulos: cada uno mide $180^\\circ:3=60^\\circ$. Todo triángulo equilátero es también isósceles."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ángulo del vértice:",
+     "contenido": "\\gamma=180^\\circ-2\\cdot\\text{basal}"
+    }
+   ],
+   "lista": [],
+   "recordemos": [],
+   "importante": [
+    "Si conoces un ángulo de un triángulo isósceles, primero decide si es basal o del vértice: el cálculo cambia."
+   ],
+   "pasos": [],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "En un triángulo isósceles el ángulo del vértice mide $40^\\circ$. ¿Cuánto mide cada ángulo basal?",
+     "pasos": [
+      "Los ángulos basales son iguales; llamemos $x$ a cada uno.",
+      "$x+x+40^\\circ=180^\\circ\\ \\Rightarrow\\ 2x=140^\\circ\\ \\Rightarrow\\ x=70^\\circ$."
+     ],
+     "resultado": "cada ángulo basal mide $\\ro{70^\\circ}$"
+    },
+    {
+     "enunciado": "En un triángulo isósceles un ángulo basal mide $47^\\circ$. ¿Cuánto mide el ángulo del vértice?",
+     "pasos": [
+      "Los dos ángulos basales miden $47^\\circ$.",
+      "$180^\\circ-2\\cdot47^\\circ=180^\\circ-94^\\circ=86^\\circ$."
+     ],
+     "resultado": "$\\ro{86^\\circ}$"
+    },
+    {
+     "enunciado": "Un triángulo isósceles tiene perímetro $32$ cm y base $10$ cm. ¿Cuánto mide cada lado igual?",
+     "pasos": [
+      "Los dos lados iguales suman $32-10=22$ cm.",
+      "Cada uno mide $22:2=11$ cm."
+     ],
+     "resultado": "$\\ro{11}$ cm"
+    }
+   ],
+   "objetivo": "Calcular ángulos y lados desconocidos en triángulos isósceles y equiláteros usando sus propiedades.",
+   "error_frecuente": "Repartir mal los ángulos del isósceles: los ángulos iguales son los basales, opuestos a los lados iguales. Si el ángulo del vértice mide $40^\\circ$, cada basal mide $(180^\\circ-40^\\circ):2=70^\\circ$, no $40^\\circ$.",
+   "consejo": "En un isósceles, marca en la figura los dos lados iguales y luego los dos ángulos opuestos a ellos. Si te dan un ángulo, pregúntate primero si es el del vértice o uno basal."
+  },
+  {
+   "subtema": "7B-GEO-TRI-05",
+   "explicacion": [
+    "No cualquier trío de segmentos forma un triángulo. Para que exista, \\textbf{cada lado debe ser menor que la suma de los otros dos y mayor que su diferencia}. Esta condición se llama \\textbf{desigualdad triangular}.",
+    "En la práctica basta comprobar que el lado mayor sea menor que la suma de los otros dos. Si es igual, los segmentos quedan tendidos sobre una recta y no se forma triángulo.",
+    "Además, en todo triángulo \\textbf{a mayor lado se opone mayor ángulo}, y a menor lado, menor ángulo."
+   ],
+   "definiciones": [],
+   "lista": [],
+   "recordemos": [],
+   "importante": [],
+   "pasos": [
+    "Ordena las medidas y ubica el lado mayor.",
+    "Suma los dos lados menores.",
+    "Si la suma es mayor que el lado mayor, el triángulo existe; si es igual o menor, no existe."
+   ],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "¿Existe un triángulo de lados $3$ cm, $8$ cm y $13$ cm?",
+     "pasos": [
+      "El lado mayor mide $13$ cm.",
+      "$3+8=11$ y $11<13$."
+     ],
+     "resultado": "\\ro{No existe}: los lados menores no alcanzan a cerrar el triángulo."
+    },
+    {
+     "enunciado": "¿Existe un triángulo de lados $5$ cm, $8$ cm y $10$ cm?",
+     "pasos": [
+      "El lado mayor mide $10$ cm.",
+      "$5+8=13$ y $13>10$."
+     ],
+     "resultado": "\\ro{Sí existe}."
+    },
+    {
+     "enunciado": "Dos lados de un triángulo miden $6$ cm y $9$ cm. ¿Entre qué valores puede estar el tercer lado $x$?",
+     "pasos": [
+      "$x$ debe ser menor que la suma: $x<6+9=15$.",
+      "$x$ debe ser mayor que la diferencia: $x>9-6=3$."
+     ],
+     "resultado": "$\\ro{3<x<15}$ cm"
+    },
+    {
+     "enunciado": "En el $\\triangle ABC$, $a=9$ cm, $b=4$ cm y $c=7$ cm. Ordena sus ángulos de menor a mayor.",
+     "pasos": [
+      "A mayor lado se opone mayor ángulo.",
+      "Como $b<c<a$, entonces $\\beta<\\gamma<\\alpha$."
+     ],
+     "resultado": "$\\ro{\\beta<\\gamma<\\alpha}$"
+    }
+   ],
+   "objetivo": "Decidir si tres medidas forman un triángulo con la desigualdad triangular y relacionar el lado mayor con el ángulo mayor.",
+   "error_frecuente": "Comprobar la desigualdad con un solo par de lados. Con $3$, $4$ y $8$: $3+8>4$ se cumple, pero $3+4=7<8$, así que \\textbf{no} forman triángulo.",
+   "consejo": "No necesitas revisar las tres desigualdades: basta comprobar que la suma de los dos lados menores sea mayor que el lado mayor."
+  },
+  {
+   "subtema": "7B-GEO-TRI-06",
+   "explicacion": [
+    "Dos triángulos son \\textbf{congruentes} ($\\cong$) cuando tienen la misma forma y el mismo tamaño: al superponerlos coinciden. Entonces sus lados correspondientes y sus ángulos correspondientes son iguales.",
+    "Para asegurar que dos triángulos son congruentes no hace falta comparar los seis elementos; basta con que se cumpla uno de estos \\textbf{criterios}:"
+   ],
+   "definiciones": [],
+   "lista": [
+    "\\textbf{LLL}: los tres lados son respectivamente iguales.",
+    "\\textbf{LAL}: dos lados y el ángulo comprendido entre ellos son iguales.",
+    "\\textbf{ALA}: dos ángulos y el lado comprendido entre ellos son iguales.",
+    "\\textbf{LLA}: dos lados y el ángulo opuesto al mayor de ellos son iguales."
+   ],
+   "recordemos": [],
+   "importante": [
+    "El orden de las letras importa: en $\\triangle ABC\\cong\\triangle DEF$, $A$ corresponde a $D$, $B$ a $E$ y $C$ a $F$."
+   ],
+   "pasos": [],
+   "pasos_titulo": "Pasos a seguir",
+   "ejemplos": [
+    {
+     "enunciado": "Si $\\triangle ABC\\cong\\triangle PQR$, $AB=7$ cm y $\\angle B=50^\\circ$, ¿qué lado y qué ángulo del $\\triangle PQR$ conoces?",
+     "pasos": [
+      "Por el orden de las letras: $A\\leftrightarrow P$, $B\\leftrightarrow Q$ y $C\\leftrightarrow R$.",
+      "$\\overline{AB}$ corresponde a $\\overline{PQ}$ y $\\angle B$ corresponde a $\\angle Q$."
+     ],
+     "resultado": "$PQ=\\ro{7}$ cm y $\\angle Q=\\ro{50^\\circ}$"
+    },
+    {
+     "enunciado": "Dos triángulos tienen lados de $5$ cm y $8$ cm, y el ángulo comprendido entre ellos mide $70^\\circ$ en ambos. ¿Son congruentes? ¿Por qué criterio?",
+     "pasos": [
+      "Coinciden dos lados y el ángulo comprendido entre ellos."
+     ],
+     "resultado": "\\ro{Sí, por el criterio LAL}."
+    },
+    {
+     "enunciado": "Dos triángulos tienen sus tres ángulos iguales: $50^\\circ$, $60^\\circ$ y $70^\\circ$. ¿Son necesariamente congruentes?",
+     "pasos": [
+      "Con los tres ángulos iguales tienen la misma forma, pero pueden tener distinto tamaño.",
+      "No hay ningún lado que sepamos igual."
+     ],
+     "resultado": "\\ro{No necesariamente}: igualdad de ángulos (AAA) no es criterio de congruencia."
+    }
+   ],
+   "objetivo": "Reconocer triángulos congruentes y justificar su congruencia con los criterios LLL, LAL y ALA.",
+   "error_frecuente": "Aplicar LAL con un ángulo que no está entre los dos lados. En LAL el ángulo debe ser el \\textbf{comprendido} entre esos lados; si no, el criterio no sirve (LLA no asegura congruencia).",
+   "consejo": "Escribe la correspondencia en orden: si $\\triangle ABC\\cong\\triangle DEF$, entonces $A\\leftrightarrow D$, $B\\leftrightarrow E$ y $C\\leftrightarrow F$. Así sabes de inmediato qué lado o ángulo es igual a cuál."
+  },
+  {
+   "subtema": "7B-GEO-TRI-07",
+   "explicacion": [
+    "Para resolver un problema no existe una receta única, pero sí una estructura que ayuda a analizarlo de mejor manera. Usaremos los siguientes pasos:"
+   ],
+   "definiciones": [],
+   "lista": [],
+   "recordemos": [],
+   "importante": [],
+   "pasos": [
+    "\\textbf{Comprende el problema.} Subraya lo que se pregunta y explícalo con tus palabras.",
+    "\\textbf{Identifica los datos útiles.} Haz un dibujo del triángulo y anota en él las medidas conocidas.",
+    "\\textbf{Elige una estrategia y aplícala.} Usa la propiedad que relaciona los datos (suma de ángulos, ángulo exterior, isósceles o desigualdad triangular) y calcula en orden.",
+    "\\textbf{Comprueba la solución.} Verifica que los ángulos sumen $180^\\circ$ o que las medidas tengan sentido, y responde con una frase."
+   ],
+   "pasos_titulo": "Pasos para resolver un problema",
+   "ejemplos": [
+    {
+     "enunciado": "Un terreno triangular tiene un ángulo de $72^\\circ$ y otro que mide el doble del tercero. ¿Cuánto miden los ángulos que faltan?",
+     "pasos": [
+      "\\textbf{Paso 1:} se piden los otros dos ángulos del triángulo.",
+      "\\textbf{Paso 2:} un ángulo mide $72^\\circ$; si el tercero mide $x$, el otro mide $2x$.",
+      "\\textbf{Paso 3:} $72^\\circ+x+2x=180^\\circ\\ \\Rightarrow\\ 3x=108^\\circ\\ \\Rightarrow\\ x=36^\\circ$ y $2x=72^\\circ$.",
+      "\\textbf{Paso 4:} $72^\\circ+36^\\circ+72^\\circ=180^\\circ$. Se cumple."
+     ],
+     "resultado": "Los ángulos que faltan miden $\\ro{36^\\circ}$ y $\\ro{72^\\circ}$ (el terreno tiene forma de triángulo isósceles)."
+    },
+    {
+     "enunciado": "Con $50$ m de cuerda se cerca un terreno con forma de triángulo isósceles cuyos lados iguales miden $18$ m. ¿Cuánto mide la base? ¿Es posible ese triángulo?",
+     "pasos": [
+      "\\textbf{Paso 1:} se pide la base y comprobar si el triángulo existe.",
+      "\\textbf{Paso 2:} perímetro $50$ m; lados iguales de $18$ m.",
+      "\\textbf{Paso 3:} base $=50-2\\cdot18=50-36=14$ m.",
+      "\\textbf{Paso 4:} desigualdad triangular: el lado mayor es $18$ y $18<18+14=32$. Se cumple."
+     ],
+     "resultado": "La base mide $\\ro{14}$ m y el triángulo \\ro{sí existe}."
+    }
+   ],
+   "objetivo": "Resolver problemas que integran las propiedades de los ángulos y los lados de un triángulo.",
+   "error_frecuente": "Responder con el valor de $x$ cuando la pregunta pide un ángulo. Si los ángulos son $x$, $2x$ y $3x$ y se pregunta por el mayor, la respuesta es $3x=90^\\circ$, no $x=30^\\circ$.",
+   "consejo": "Al terminar, vuelve a leer la pregunta y comprueba tu respuesta con la figura: los ángulos deben sumar $180^\\circ$ y el lado mayor debe estar frente al ángulo mayor."
+  }
+ ]
+}

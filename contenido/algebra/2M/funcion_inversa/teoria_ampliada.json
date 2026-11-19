@@ -1,0 +1,12 @@
+{
+ "contenido": "2M-ALG-INV",
+ "nota": "Complementos a teoria.json (gráficos).",
+ "bloques": [
+  {
+   "subtema": "2M-ALG-INV-06",
+   "figuras": [
+    "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-0.6) grid (4.6,4.6);\n\\draw[-latex] (-2.5,0)--(4.6+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-0.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-0.6) rectangle (4.6,4.6);\n\\draw[uc,line width=1.1pt,domain=0:2.2,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[gris,line width=1.1pt,domain=0:4.6,samples=120,smooth] plot (\\x,{sqrt((\\x))});\n\\draw[uc!35,dashed,domain=-2.2:0,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\end{scope}\n\\draw[gris!60,densely dotted] (-0.5,-0.5)--(4.5,4.5) node[above,font=\\scriptsize]{$y=x$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (1,1) circle (2.1pt);\n\\fill[tinta] (2,4) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (2,4) {$(2,4)$};\n\\fill[tinta] (4,2) circle (2.1pt);\n\\node[below,inner sep=1.5pt] at (4,2) {$(4,2)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2,\\ x\\ge0$\\quad \\textcolor{gris}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f^{-1}(x)=\\sqrt{x}$};\n\\end{tikzpicture}"
+   ]
+  }
+ ]
+}

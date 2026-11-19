@@ -1,0 +1,687 @@
+<title>Generador ModoPAESMate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Plataforma: portada con muestra real, pasos en tarjetas, todo se tiñe con el color del eje elegido (el mismo de la guía impresa). */
+:root{
+  --bg:#F4F6FB; --panel:#FFFFFF; --ink:#111C33; --muted:#5A6882; --line:#DFE5EF;
+  --naranjo:#C2410C; --naranjoC:#FFEDD5; --verde:#15803D; --verdeC:#DCFCE7; --rojo:#B91C1C;
+  --papel:#FFFFFF; --sombra:0 1px 2px rgba(17,28,51,.05),0 10px 30px -12px rgba(17,28,51,.18);
+  --f-tit:"Lexend",system-ui,sans-serif; --f-txt:"Inter",system-ui,sans-serif;
+  --ac-l:#1F5FA8; --ac-d:#7DB3F0; --pa:#1F5FA8;
+  --azul:var(--ac-l); --azulC:color-mix(in srgb,var(--azul) 11%,var(--panel));
+  --heroA:#0B1A33; --heroB:color-mix(in srgb,var(--pa) 70%,#0B1A33);
+}
+:root[data-eje="num"]{--ac-l:#0F766E;--ac-d:#5EEAD4;--pa:#0F766E}
+:root[data-eje="alg"]{--ac-l:#4338CA;--ac-d:#A5B4FC;--pa:#4338CA}
+:root[data-eje="geo"]{--ac-l:#1F5FA8;--ac-d:#7DB3F0;--pa:#1F5FA8}
+:root[data-eje="dat"]{--ac-l:#C2410C;--ac-d:#FDBA74;--pa:#C2410C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --panel:#131C2E; --ink:#E7EDF7; --muted:#97A6BE; --line:#26344C;
+  --naranjo:#FDBA74; --naranjoC:#3A2414; --verde:#6EE7A0; --verdeC:#123222; --rojo:#FCA5A5;
+  --papel:#FBFCFE; --sombra:0 10px 30px -12px rgba(0,0,0,.6); --azul:var(--ac-d); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --panel:#131C2E; --ink:#E7EDF7; --muted:#97A6BE; --line:#26344C;
+  --naranjo:#FDBA74; --naranjoC:#3A2414; --verde:#6EE7A0; --verdeC:#123222; --rojo:#FCA5A5;
+  --papel:#FBFCFE; --sombra:0 10px 30px -12px rgba(0,0,0,.6); --azul:var(--ac-d); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-txt);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* portada */
+.hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,var(--heroB) 0%,var(--heroA) 62%);padding:34px 34px 30px;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;transition:background .4s}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='white' stroke-width='1.4' font-family='Georgia' font-size='22' %3E%3Ctext x='12' y='34' fill='white' stroke='none'%3E%CF%80%3C/text%3E%3Ctext x='96' y='56' fill='white' stroke='none'%3E%E2%88%9A%3C/text%3E%3Ctext x='30' y='122' fill='white' stroke='none'%3Ex%C2%B2%3C/text%3E%3Ctext x='110' y='140' fill='white' stroke='none'%3E%E2%88%91%3C/text%3E%3Cpath d='M70 96l18-30 18 30z'/%3E%3Ccircle cx='132' cy='96' r='10'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.marcaH{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-tit);font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#CFE0FF}
+.marcaH i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#FDE68A,#F97316);color:#111C33;font-style:normal;font-weight:700;font-size:.9rem;letter-spacing:0}
+.hero h1{font-family:var(--f-tit);font-size:clamp(1.6rem,3.4vw,2.45rem);line-height:1.12;letter-spacing:-.02em;margin:14px 0 12px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#FDE68A,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:0 0 18px;color:#D5DEEE;max-width:52ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.stats span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:.84rem;color:#E9F0FB}
+.stats b{font-family:var(--f-tit);color:#fff;margin-right:3px}
+.cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-tit);font-weight:600;font-size:1rem;color:#111C33;background:linear-gradient(135deg,#FDE68A,#FB923C);border:none;border-radius:12px;padding:12px 20px;text-decoration:none;box-shadow:0 8px 24px -8px rgba(251,146,60,.7);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.hojas{position:relative;height:280px}
+.hojas img{position:absolute;width:min(205px,44%);aspect-ratio:21.6/27.9;object-fit:cover;object-position:top;border-radius:6px;background:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transition:transform .3s}
+.hojas img:nth-child(1){left:6%;top:24px;transform:rotate(-7deg)}
+.hojas img:nth-child(2){left:31%;top:6px;transform:rotate(1deg);z-index:2}
+.hojas img:nth-child(3){left:55%;top:30px;transform:rotate(8deg)}
+.hero:hover .hojas img:nth-child(1){transform:rotate(-10deg) translateX(-8px)}
+.hero:hover .hojas img:nth-child(3){transform:rotate(11deg) translateX(8px)}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding:26px 20px}.hojas{height:200px}.hojas img{width:38%}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+main{counter-reset:paso;position:relative}
+.paso{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px 20px;margin-bottom:16px;box-shadow:var(--sombra);transition:border-color .2s}
+.paso:focus-within{border-color:color-mix(in srgb,var(--azul) 45%,var(--line))}
+.paso h2{font-family:var(--f-tit);font-size:1.08rem;margin:0 0 12px;display:flex;align-items:center;gap:12px;letter-spacing:-.01em}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--azul),color-mix(in srgb,var(--azul) 60%,#111C33));color:#fff;font-family:var(--f-tit);font-size:.95rem;font-weight:700;flex:none;box-shadow:0 6px 14px -6px var(--azul)}
+.ayuda{color:var(--muted);font-size:.86rem;margin:-4px 0 12px}
+label.campo{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:500;color:var(--muted);min-width:0}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--azul);box-shadow:0 0 0 3px color-mix(in srgb,var(--azul) 20%,transparent);outline:none}
+input[type=file]{font-size:.82rem;color:var(--muted);min-width:0;width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px dashed var(--azul);background:var(--azulC);color:var(--azul);border-radius:9px;padding:7px 11px;margin-right:8px;cursor:pointer}
+button:focus-visible,.op:focus-within{outline:2px solid var(--azul);outline-offset:2px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.88rem;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.chip:hover{border-color:var(--azul)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600;box-shadow:0 6px 14px -8px var(--azul)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .num,:root:not([data-theme="light"]) .tipo[aria-pressed=true] .ic,:root:not([data-theme="light"]) .chip[aria-pressed=true],:root:not([data-theme="light"]) .seg button[aria-pressed=true],:root:not([data-theme="light"]) .generar{color:#0B1220}}
+:root[data-theme="dark"] .num,:root[data-theme="dark"] .tipo[aria-pressed=true] .ic,:root[data-theme="dark"] .chip[aria-pressed=true],:root[data-theme="dark"] .seg button[aria-pressed=true],:root[data-theme="dark"] .generar{color:#0B1220}
+.rot{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+#ejes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.eje{font:inherit;text-align:left;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:.9rem;line-height:1.25;transition:border-color .15s,transform .1s,background .15s}
+.eje:hover{transform:translateY(-1px);border-color:var(--c)}
+.eje .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-family:var(--f-tit);font-weight:700}
+.eje[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.eje[aria-pressed=true] .ic{background:var(--c);color:#fff}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tipo{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:12px 13px;cursor:pointer;transition:border-color .15s,transform .1s,background .15s}
+.tipo:hover{transform:translateY(-1px);border-color:var(--azul)}
+.tipo .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--azulC);color:var(--azul);margin-bottom:8px}
+.tipo b{display:block;font-family:var(--f-tit);font-weight:600;font-size:.96rem}
+.tipo span{color:var(--muted);font-size:.8rem}
+.tipo[aria-pressed=true]{border-color:var(--azul);background:var(--azulC)}
+.tipo[aria-pressed=true] .ic{background:var(--azul);color:#fff}
+.sub{display:grid;gap:8px;margin-top:10px}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer}
+.op input{margin-top:3px;accent-color:var(--azul)}
+.op .t{flex:1;min-width:0}
+.op .c{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.op .ext{font-size:.72rem;color:var(--naranjo);font-weight:600;margin-left:6px}
+.evalg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px;padding:12px;border-radius:12px;background:var(--naranjoC)}
+.evalg .op{background:var(--panel)}
+.evalg input[type=number]{width:64px;padding:4px 6px}
+.mas{margin-top:12px}
+.crow{border:1px solid var(--line);border-left:4px solid var(--azul);border-radius:12px;background:var(--bg);transition:opacity .2s}
+.crow[data-on=false]{opacity:.55;border-left-color:var(--line)}
+.crow .cab{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer}
+.crow .cab input{margin-top:3px;accent-color:var(--azul);width:16px;height:16px}
+.crow .cab .t{flex:1;min-width:0;font-weight:600}
+.crow .cab small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.crow details{margin:0;padding:0 12px 10px 38px}
+.crow summary{font-size:.8rem}
+.crow .sub{margin-top:6px}
+.crow .quitar{font-size:.78rem}
+button.lnk{font:inherit;font-size:.87rem;background:none;border:none;color:var(--azul);cursor:pointer;padding:4px 0;font-weight:600}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);flex-wrap:wrap;max-width:100%}
+.seg button{font:inherit;font-size:.88rem;font-weight:500;background:transparent;color:var(--ink);border:none;border-radius:9px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.seg button:hover{background:var(--azulC)}
+.seg button[aria-pressed=true]{background:var(--azul);color:#fff;font-weight:600}
+#difs button::before{content:"";display:inline-block;width:22px;height:6px;margin-right:7px;vertical-align:middle;border-radius:3px;background:radial-gradient(circle,currentColor 2.4px,transparent 2.6px) 0 0/8px 6px repeat-x;opacity:.85}
+#difs button:nth-child(1)::before{width:6px}#difs button:nth-child(2)::before{width:14px}
+#difs button:nth-child(4)::before{width:14px;background:linear-gradient(90deg,currentColor,transparent);border-radius:3px;height:3px}
+.dias{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.dias label{width:140px}
+.generar{position:relative;width:100%;font-family:var(--f-tit);font-size:1.12rem;font-weight:600;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--azul),color-mix(in srgb,var(--azul) 55%,#111C33));color:#fff;cursor:pointer;box-shadow:0 14px 30px -14px var(--azul);transition:transform .15s,box-shadow .15s}
+.generar::after{content:" →"}
+.generar:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px var(--azul)}
+.generar:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.aviso{font-size:.84rem;color:var(--rojo);margin-top:8px}
+aside{position:sticky;top:max(12px,env(safe-area-inset-top,0px));display:grid;gap:16px}
+@media (max-width:900px){aside{position:static}}
+.hojaprev{background:linear-gradient(180deg,color-mix(in srgb,var(--azul) 9%,var(--panel)),var(--panel) 60%);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra)}
+.hojaprev h3,.res h3{font-family:var(--f-tit);font-size:.78rem;margin:0 0 12px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hojaprev h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px color-mix(in srgb,#22C55E 25%,transparent)}
+.papel{background:var(--papel);border-radius:3px;margin:0 auto;width:76%;padding:6% 7%;color:#16233A;font-size:7px;line-height:1.35;box-shadow:0 2px 4px rgba(0,0,0,.06),0 22px 40px -16px rgba(17,28,51,.45);transition:aspect-ratio .3s;transform:rotate(-.6deg)}
+.papel.carta{aspect-ratio:21.6/27.9}.papel.oficio{aspect-ratio:21.6/33}
+.p-enc{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.2px solid var(--pa);padding-bottom:4px;gap:6px}
+.p-logo{width:30px;height:30px;border-radius:50%;border:1px dashed #9AAAC0;display:grid;place-items:center;font-size:5.5px;color:#5B6B82;overflow:hidden;flex:none}
+.p-logo img{width:100%;height:100%;object-fit:contain}
+.p-der{text-align:right;min-width:0}.p-der b{font-size:8px}
+.p-tit{background:var(--pa);color:#fff;text-align:center;border-radius:3px;padding:5px;margin:6px 0 4px;font-weight:700;font-size:9px}
+.p-datos{border:1px solid var(--pa);background:color-mix(in srgb,var(--pa) 7%,#fff);border-radius:2px;padding:3px 4px;font-size:6px}
+.p-obj{border:1px solid var(--pa);background:#fff;border-radius:3px;padding:0;overflow:hidden;margin-top:3px;font-size:6px}
+.p-obj .h{background:var(--pa);color:#fff;font-weight:700;padding:2px 4px}.p-obj ul{margin:2px 0 0;padding:0 4px 0 12px}.p-obj li::marker{content:"✓ ";color:var(--pa)}
+.p-obj .oa{border-top:1px solid color-mix(in srgb,var(--pa) 25%,#fff);margin:2px 4px 0;padding:2px 0 3px;color:var(--pa)}
+.p-tema{display:flex;align-items:center;gap:4px;margin-top:6px;border-bottom:1px solid var(--pa);padding-bottom:2px}
+.p-tema span{background:var(--pa);color:#fff;border-radius:2px;padding:1px 4px;font-weight:700}.p-tema b{color:var(--pa);font-size:8px}
+.p-caja{border-left:2px solid var(--pa);background:color-mix(in srgb,var(--pa) 8%,#fff);border-radius:2px;margin-top:6px;padding:5px 4px 3px;position:relative;min-height:10px}
+.p-caja i{position:absolute;top:-4px;left:5px;font-style:normal;font-weight:700;color:#fff;background:var(--pa);border-radius:2px;padding:0 3px;font-size:5px}
+.p-caja.ej{border-color:#6B7280;background:#F3F4F6}.p-caja.ej i{background:#6B7280}
+.p-caja.err{border-color:#B91C1C;background:#FDF2F2}.p-caja.err i{background:#B91C1C}
+.p-preg{display:flex;gap:4px;border:1px solid color-mix(in srgb,var(--pa) 25%,#fff);border-radius:3px;padding:3px;margin-top:6px}
+.p-preg>span{background:var(--pa);color:#fff;border-radius:50%;width:9px;height:9px;display:grid;place-items:center;font-size:5px;flex:none}
+.p-lin{height:4px;background:#E3E8EF;border-radius:2px;margin-top:5px}
+.p-cuad{height:22px;margin-top:5px;border:1px solid color-mix(in srgb,var(--pa) 25%,#fff);background-image:linear-gradient(color-mix(in srgb,var(--pa) 12%,#fff) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pa) 12%,#fff) 1px,transparent 1px);background-size:5px 5px}
+.p-pie{text-align:right;color:var(--pa);font-size:6px;margin-top:6px}
+.tam{text-align:center;color:var(--muted);font-size:.78rem;margin:12px 0 0}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra)}
+.res table{width:100%;border-collapse:collapse;font-size:.82rem}
+.res th,.res td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.res th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+.tb{overflow-x:auto}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.tp{background:var(--azulC);color:var(--azul)}.pill.al{background:var(--verdeC);color:var(--verde)}
+.pill.ti{background:var(--naranjoC);color:var(--naranjo)}.pill.ev{background:var(--rojo);color:var(--panel)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85rem;margin-bottom:10px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0}
+.norep{background:var(--verdeC);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:.84rem;margin:10px 0}
+details{margin-top:10px}summary{cursor:pointer;color:var(--azul);font-weight:600;font-size:.86rem}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:.74rem;overflow-x:auto;max-height:260px}
+.vacio{color:var(--muted);font-size:.88rem;margin:0}
+.marca{font-size:.75rem;color:var(--muted);text-align:center;margin:0}
+.vista{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--sombra);min-width:0;max-width:100%;overflow:hidden}
+.vista h2{font-family:var(--f-tit);font-size:1.15rem;margin:0 0 4px}
+.vista .chips{margin:12px 0 14px}
+aside,main{min-width:0}aside{grid-template-columns:minmax(0,1fr)}.kv dd{min-width:0;overflow-wrap:anywhere}
+.paginas{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 12px;max-width:100%;scroll-snap-type:x mandatory}
+.paginas img{height:auto;width:min(420px,82vw);flex:none;border-radius:4px;scroll-snap-align:start;box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -16px rgba(17,28,51,.45);background:#fff}
+/* ===== página de producto ===== */
+.land{--nv:#0E1A2E;--nv2:#13233D;--oro:#D9B36A;--oro2:#B8913F;--az:#5B8FD6;--tu:#5FA8A0}
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:20px;padding:18px max(20px,env(safe-area-inset-left,0px));max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-tit);font-weight:700;color:#fff;font-size:1.08rem;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:var(--oro);color:var(--nv);font-size:1rem}
+.nav .links{display:flex;gap:22px;margin-left:auto}
+.nav .links a{color:#C8D3E6;text-decoration:none;font-size:.92rem;font-weight:500}
+.nav .links a:hover{color:#fff}
+.nav .pildora{color:var(--nv);background:#fff;border-radius:999px;padding:9px 18px;font-family:var(--f-tit);font-weight:600;font-size:.9rem;text-decoration:none}
+@media (max-width:760px){.nav .links{display:none}.nav .pildora{margin-left:auto}}
+.heroX{position:relative;overflow:hidden;background:var(--nv);color:#fff;padding:120px max(20px,env(safe-area-inset-left,0px)) 90px;isolation:isolate}
+.heroX .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-1;animation:deriva 18s ease-in-out infinite alternate}
+.b1{width:560px;height:560px;background:#1F4E8C;top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:#2B5C9E;top:40px;right:-140px;animation-delay:-6s!important;opacity:.4!important}
+.b3{width:380px;height:380px;background:var(--oro);bottom:-240px;left:35%;animation-delay:-12s!important;opacity:.14!important}
+.b4{width:300px;height:300px;background:var(--tu);bottom:-120px;right:8%;opacity:.16!important;animation-delay:-3s!important}
+@keyframes deriva{to{transform:translate(60px,40px) scale(1.12)}}
+.heroX .grano{position:absolute;inset:0;z-index:-1;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.heroIn{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px 6px 6px;font-size:.86rem;color:#DCE4F2}
+.badge b{background:var(--oro);color:var(--nv);border-radius:999px;padding:2px 9px;font-size:.74rem;font-family:var(--f-tit)}
+.heroX h1{font-family:var(--f-tit);font-weight:700;font-size:clamp(2.3rem,5.4vw,4.3rem);line-height:1.02;letter-spacing:-.035em;margin:22px 0 18px;text-wrap:balance}
+.heroX h1 .g{background:linear-gradient(100deg,#F0D9A8,var(--oro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroX h1 .sub{position:relative;white-space:nowrap}
+.heroX h1 .sub svg{position:absolute;left:0;bottom:-10px;width:100%;height:16px}
+.heroX .lead{font-size:1.12rem;color:#C8D3E6;max-width:50ch;margin:0 0 28px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btnA{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-tit);font-weight:600;font-size:1.05rem;color:var(--nv);background:var(--oro);border-radius:12px;padding:15px 24px;text-decoration:none;box-shadow:0 12px 30px -14px rgba(217,179,106,.9);transition:transform .15s,background .15s}
+.btnA:hover{transform:translateY(-2px);background:#E4C283}
+.btnB{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;padding:15px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.28)}
+.btnB:hover{background:rgba(255,255,255,.08)}
+.cifras{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.cifras div{font-size:.84rem;color:#9FB0CC}
+.cifras b{display:block;font-family:var(--f-tit);font-size:2rem;color:#fff;line-height:1;letter-spacing:-.03em}
+.escena{position:relative;height:470px;perspective:1400px}
+.escena .pg{position:absolute;width:56%;aspect-ratio:21.6/27.9;border-radius:8px;background:#fff center top/cover no-repeat;box-shadow:0 40px 80px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.2);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.escena .pg:nth-child(1){left:2%;top:60px;transform:rotateY(18deg) rotateZ(-8deg)}
+.escena .pg:nth-child(2){left:22%;top:10px;z-index:2;transform:rotateY(-6deg) rotateZ(2deg) translateZ(40px);animation:flota 6s ease-in-out infinite}
+.escena .pg:nth-child(3){left:44%;top:78px;transform:rotateY(-20deg) rotateZ(9deg)}
+.escena:hover .pg:nth-child(1){transform:rotateY(10deg) rotateZ(-13deg) translateX(-20px)}
+.escena:hover .pg:nth-child(3){transform:rotateY(-12deg) rotateZ(14deg) translateX(20px)}
+@keyframes flota{50%{transform:rotateY(-6deg) rotateZ(2deg) translateZ(40px) translateY(-12px)}}
+.ficha{position:absolute;z-index:3;display:grid;place-items:center;width:62px;height:62px;border-radius:18px;font-family:var(--f-tit);font-weight:700;font-size:1.6rem;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:flota2 5s ease-in-out infinite}
+.f1{top:0;right:6%;color:var(--oro)}.f2{bottom:40px;left:-2%;color:#BFD3F2;animation-delay:-2s}.f3{bottom:-6px;right:14%;color:var(--oro);animation-delay:-3.5s;width:54px;height:54px;font-size:1.3rem}.f4{top:44%;right:-2%;color:#fff;animation-delay:-1s;width:50px;height:50px;font-size:1.2rem}
+@keyframes flota2{50%{transform:translateY(-14px) rotate(6deg)}}
+.chipflot{position:absolute;z-index:4;left:6%;top:6px;background:#fff;color:var(--nv);border-radius:14px;padding:10px 14px;font-size:.82rem;font-weight:600;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);display:flex;align-items:center;gap:8px;animation:flota2 7s ease-in-out infinite;animation-delay:-4s}
+.chipflot span{width:26px;height:26px;border-radius:8px;background:#DCFCE7;color:#15803D;display:grid;place-items:center}
+@media (max-width:900px){.heroIn{grid-template-columns:minmax(0,1fr)}.escena{height:340px}.heroX{padding-top:100px}}
+@media (max-width:520px){.escena{height:270px}.ficha{display:none}.chipflot{font-size:.74rem;padding:8px 10px}}
+.cinta{background:#0A1424;color:#fff;overflow:hidden;padding:16px 0;border-block:1px solid rgba(255,255,255,.08)}
+.cinta .pista{display:flex;gap:34px;width:max-content;animation:cinta 70s linear infinite}
+.cinta span{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-tit);font-weight:500;font-size:1.02rem;white-space:nowrap;color:#C8D3E6}
+.cinta span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.sec{max-width:1200px;margin:0 auto;padding:84px max(20px,env(safe-area-inset-left,0px)) 20px}
+.eyebrow{display:inline-block;font-family:var(--f-tit);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#1F5FA8;background:color-mix(in srgb,#1F5FA8 10%,transparent);border-radius:999px;padding:5px 12px}
+h2.big{font-family:var(--f-tit);font-size:clamp(1.8rem,3.6vw,2.8rem);letter-spacing:-.03em;line-height:1.08;margin:14px 0 12px;max-width:22ch;text-wrap:balance}
+p.intro{color:var(--muted);font-size:1.05rem;max-width:60ch;margin:0 0 36px}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.pasos3{grid-template-columns:minmax(0,1fr)}}
+.p3{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 24px;overflow:hidden;box-shadow:var(--sombra)}
+.p3 .n{font-family:var(--f-tit);font-weight:700;font-size:4.6rem;line-height:.9;letter-spacing:-.05em;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.p3 h3{font-family:var(--f-tit);font-size:1.2rem;margin:14px 0 6px}
+.p3 p{margin:0;color:var(--muted)}
+.p3::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));opacity:.14}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}
+.bt{position:relative;border-radius:24px;padding:76px 24px 24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.bt h3{font-family:var(--f-tit);font-size:1.3rem;margin:0 0 6px;letter-spacing:-.01em}
+.bt p{margin:0;opacity:.88;font-size:.95rem}
+.bt .ico{position:absolute;top:20px;left:22px;font-family:var(--f-tit);font-weight:700;font-size:2.2rem;opacity:.95}
+.bt.a{padding-top:24px;grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#1B3358,#0E1A2E);justify-content:flex-start}
+.bt.a img{position:absolute;width:52%;right:-4%;bottom:-26%;border-radius:8px;transform:rotate(-6deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .5s}
+.bt.a:hover img{transform:rotate(-2deg) translateY(-14px)}
+.bt.a .txt{max-width:44%}
+.bt.b{grid-column:span 2;background:linear-gradient(120deg,#1F5FA8,#244B7E)}
+.bt.c{background:#2F5D62}
+.bt.d{background:#3E4C63}
+.bt.e{grid-column:span 2;background:#EFE3C8;color:#2A2215}
+.bt.f{padding-top:24px;grid-column:span 2;background:#0E1A2E}
+.ejesB{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ejesB span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+.ejesB span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c);font-style:normal}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bt.a{grid-row:span 1;min-height:340px}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bt.a,.bt.b,.bt.e,.bt.f{grid-column:auto}.bt.a .txt{max-width:100%}.bt.a img{width:58%;bottom:-34%}}
+.crear{position:relative;margin-top:84px;background:linear-gradient(180deg,color-mix(in srgb,#7C3AED 7%,var(--bg)),var(--bg) 380px)}
+.crear .cab{max-width:1200px;margin:0 auto;padding:70px max(20px,env(safe-area-inset-left,0px)) 10px;text-align:center}
+.crear .cab h2.big{margin-inline:auto}
+.crear .cab p.intro{margin-inline:auto}
+.pie{background:#0A1424;color:#9FB0CC;padding:40px 20px;text-align:center;font-size:.88rem;margin-top:30px}
+.pie .logo{justify-content:center;margin-bottom:10px}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.heroX .blob,.escena .pg,.ficha,.chipflot,.cinta .pista{animation:none!important}.rev{opacity:1;transform:none}}
+
+/* pestañas tipo app: Inicio / Diseñar guía */
+.tabs{display:flex;gap:4px;margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px}
+.tabs a{color:#C8D3E6;text-decoration:none;font-size:.9rem;font-weight:600;padding:7px 14px;border-radius:9px;transition:background .15s}
+.tabs a[aria-current=page]{background:#fff;color:var(--nv)}
+.tabs a:not([aria-current=page]):hover{background:rgba(255,255,255,.1)}
+.nav .pildora{margin-left:6px}
+body.dis .nav .pildora{display:none}
+.tabbar{display:none}
+@media (max-width:760px){
+  .tabs{display:none}
+  .tabbar{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 12px max(8px,env(safe-area-inset-bottom,0px))}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:600;color:var(--muted);text-decoration:none;padding:4px}
+  .tabbar a[aria-current=page]{color:var(--azul)}
+  body{padding-bottom:64px}}
+.ctaF{max-width:1200px;margin:70px auto 0;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.ctaF div{background:var(--nv);color:#fff;border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.ctaF div::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:#1F4E8C;filter:blur(60px);opacity:.6}
+.ctaF h2{font-family:var(--f-tit);font-size:clamp(1.4rem,3vw,2rem);margin:0;letter-spacing:-.02em;position:relative;z-index:1}
+.ctaF p{margin:6px 0 0;color:#9FB0CC;position:relative;z-index:1}
+.ctaF .btnA{position:relative;z-index:1}
+/* vista del diseñador */
+.disHero{position:relative;overflow:hidden;background:var(--nv);color:#fff;padding:104px max(20px,env(safe-area-inset-left,0px)) 86px;isolation:isolate}
+.disHero .blob{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1}
+.disIn{max-width:1200px;margin:0 auto}
+.disIn h1{font-family:var(--f-tit);font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.03em;margin:10px 0 8px}
+.disIn p{color:#C8D3E6;margin:0 0 22px;max-width:60ch}
+.disIn .eyebrow{color:var(--oro);background:rgba(217,179,106,.12)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap}
+.stepper button{font:inherit;font-size:.85rem;font-weight:600;color:#DCE4F2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s}
+.stepper button:hover{background:rgba(255,255,255,.14)}
+.stepper button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--oro);color:var(--nv);font-size:.75rem}
+#vDisenar .wrap{margin-top:-54px;position:relative;z-index:2}
+#vDisenar .paso{scroll-margin-top:16px}
+/* selector de colores de la guía */
+.paleta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pal{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.pal:hover{transform:translateY(-1px);border-color:var(--azul)}
+.pal[aria-checked=true]{border-color:var(--azul);background:var(--azulC)}
+.pal b{display:block;font-family:var(--f-tit);font-size:.95rem;margin-top:8px}
+.pal span.d{color:var(--muted);font-size:.8rem}
+.sws{display:flex;gap:4px}
+.sws i{width:22px;height:22px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.inst{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
+.inst input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--panel);cursor:pointer}
+.inst .pre{display:flex;gap:6px;flex-wrap:wrap}
+.inst .pre button{width:30px;height:30px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.inst .pre button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.papel.gris,.paginas.gris img,.hojas.gris{filter:grayscale(1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<div class="land">
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#inicio"><i>M</i>ModoPAESMate</a>
+  <div class="tabs" role="tablist"><a href="#inicio" data-v="inicio">Inicio</a><a href="#disenar" data-v="disenar">Diseñar guía</a></div>
+  <a class="pildora" href="#disenar">Diseñar mi guía</a>
+</nav>
+<div id="vInicio">
+<header class="heroX">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grano"></div>
+  <div class="heroIn">
+    <div>
+      <span class="badge"><b>Nuevo</b> Formato editorial para 7° básico a 4° medio</span>
+      <h1>Tu guía de matemática, <span class="g">lista para imprimir</span> en <span class="sub">minutos<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 50 3, 120 3, 197 9" stroke="#D9B36A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Elige el nivel y los contenidos. ModoPAESMate arma la teoría, los ejemplos resueltos, los ejercicios graduados y el solucionario, con el logo de tu colegio.</p>
+      <div class="acciones"><a class="btnA" href="#disenar">Diseñar mi guía →</a><a class="btnB" href="#trae">Ver qué trae ↓</a></div>
+      <div class="cifras" id="stats"></div>
+    </div>
+    <div class="escena" id="hojas" aria-hidden="true">
+      <div class="pg"></div><div class="pg"></div><div class="pg"></div>
+      <div class="ficha f1">π</div><div class="ficha f2">x²</div><div class="ficha f3">△</div><div class="ficha f4">√</div>
+      <div class="chipflot"><span>✓</span>Solucionario incluido</div>
+    </div>
+  </div>
+</header>
+<div class="cinta" aria-hidden="true"><div class="pista" id="cinta"></div></div>
+
+<section class="sec" id="como">
+  <span class="eyebrow">Cómo funciona</span>
+  <h2 class="big rev">De la planificación a la fotocopiadora en tres pasos</h2>
+  <p class="intro rev">Sin plantillas que ajustar, sin copiar y pegar ejercicios.</p>
+  <div class="pasos3">
+    <div class="p3 rev" style="--a:#7C3AED;--b:#FF4D8D"><div class="n">01</div><h3>Elige qué enseñar</h3><p>Nivel, eje y contenidos de las Bases Curriculares. Quita o agrega temáticas a tu medida.</p></div>
+    <div class="p3 rev" style="--a:#FF8A3D;--b:#FFD23F"><div class="n">02</div><h3>Elige el material</h3><p>Teórico-práctica, alternativas, ticket de salida o evaluación, con la dificultad que necesitas.</p></div>
+    <div class="p3 rev" style="--a:#0F766E;--b:#2EE6C5"><div class="n">03</div><h3>Imprime y enseña</h3><p>PDF del estudiante y del docente, en carta u oficio, con tu establecimiento en cada página.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="trae">
+  <span class="eyebrow">Qué trae cada guía</span>
+  <h2 class="big rev">Calidad de texto escolar, hecha para tu curso</h2>
+  <p class="intro rev">Cada guía sigue la misma estructura editorial, revisada para que el estudiante avance de lo simple a lo desafiante.</p>
+  <div class="bento">
+    <div class="bt a rev"><div class="txt"><h3>Formato editorial</h3><p>Objetivo de la guía, cajas de definición, ejemplos resueltos, error frecuente y estrategia del experto.</p></div><img id="bentoImg" alt=""></div>
+    <div class="bt b rev"><span class="ico">✓</span><h3>Solucionario comentado</h3><p>La versión docente explica cada respuesta y por qué las alternativas incorrectas atraen al estudiante.</p></div>
+    <div class="bt c rev"><span class="ico">↻</span><h3>Nunca repite</h3><p>Los ejercicios usados no vuelven a salir en tu cuenta.</p></div>
+    <div class="bt d rev"><span class="ico">▤</span><h3>Carta u oficio</h3><p>Espacios de respuesta medidos según lo que se responde.</p></div>
+    <div class="bt e rev"><span class="ico">●●●</span><h3>Dificultad graduada</h3><p>Básica, media y avanzada, o progresiva a lo largo de la guía.</p></div>
+    <div class="bt f rev"><h3>Los cuatro ejes</h3><p>Contenidos ordenados según la secuencia del currículum.</p><div class="ejesB" id="ejesB"></div></div>
+  </div>
+</section>
+
+<section class="ctaF"><div><span><h2>Tu próxima guía, lista para imprimir</h2><p>Elige contenidos, tipo de material, dificultad y colores.</p></span><a class="btnA" href="#disenar">Diseñar mi guía →</a></div></section>
+</div>
+<div id="vDisenar" hidden>
+<header class="disHero">
+  <div class="blob" style="width:520px;height:520px;background:#1F4E8C;opacity:.5;top:-200px;right:-120px"></div>
+  <div class="blob" style="width:340px;height:340px;background:#D9B36A;opacity:.12;bottom:-220px;left:10%"></div>
+  <div class="disIn">
+    <span class="eyebrow">Diseñador</span>
+    <h1>Diseña tu guía</h1>
+    <p>Completa los pasos. La hoja de muestra se actualiza mientras eliges, y al final generas la versión del estudiante y la del docente.</p>
+    <div class="stepper" id="stepper"></div>
+  </div>
+</header>
+<div class="wrap">
+
+<div class="grid">
+<main id="pasos">
+  <section class="paso" id="paso1">
+    <h2><span class="num">1</span>Tu establecimiento</h2>
+    <p class="ayuda">Se guarda en tu cuenta y aparece en el encabezado de cada guía.</p>
+    <div class="fila">
+      <label class="campo">Establecimiento<input id="est" type="text" value="Liceo Bicentenario de Ejemplo"></label>
+      <label class="campo">Docente<input id="doc" type="text" value="Nombre del docente"></label>
+      <label class="campo">Logo (PNG o JPG)<input id="logo" type="file" accept="image/png,image/jpeg"></label>
+    </div>
+    <div style="margin-top:12px" class="seg" role="group" aria-label="Tamaño de hoja">
+      <button id="pCarta" aria-pressed="true">Carta</button><button id="pOficio" aria-pressed="false">Oficio</button>
+    </div>
+  </section>
+
+  <section class="paso" id="paso2">
+    <h2><span class="num">2</span>Colores de la guía</h2>
+    <p class="ayuda">Elige cómo se imprime: con el color de cada eje, en escala de grises para fotocopiar, o con el color de tu establecimiento.</p>
+    <div class="paleta" id="paleta" role="radiogroup" aria-label="Colores de la guía"></div>
+    <div class="inst" id="instBox" hidden>
+      <label class="campo" style="flex-direction:row;align-items:center;gap:10px">Color institucional <input type="color" id="colInst" value="#7A1E2C"></label>
+      <div class="pre" id="instPre" role="group" aria-label="Colores sugeridos"></div>
+    </div>
+  </section>
+
+  <section class="paso" id="paso3">
+    <h2><span class="num">3</span>Nivel, eje y contenidos</h2>
+    <p class="rot">Nivel</p><div class="chips" id="cursos" role="group" aria-label="Nivel"></div>
+    <p class="rot" style="margin-top:14px">Eje temático</p><div id="ejes" role="group" aria-label="Eje temático"></div>
+    <p class="ayuda" style="margin:12px 0 0">Se cargan los contenidos del nivel y eje elegidos. Quita los que no quieras o abre cada uno para elegir sus temáticas.</p>
+    <div class="sub" id="conts"></div>
+    <div class="mas">
+      <button class="lnk" id="btnMas">+ Agregar un contenido de otro eje o nivel</button>
+      <div id="masBox" hidden style="margin-top:8px">
+        <select id="masSel" aria-label="Contenido para agregar"></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="paso" id="paso4">
+    <h2><span class="num">4</span>Tipo de guía</h2>
+    <div class="tipos" id="tipos"></div>
+    <div id="evalOps" class="evalg" hidden></div>
+    <div id="alOps" class="evalg" hidden><label class="op"><span class="t">Preguntas de alternativas</span><input type="number" class="alN" min="4" max="40" aria-label="Cantidad de preguntas de alternativas"></label></div>
+  </section>
+
+  <section class="paso" id="paso5">
+    <h2><span class="num">5</span>Una guía o una planificación</h2>
+    <div class="seg" role="group" aria-label="Modalidad">
+      <button id="mUna" aria-pressed="true">Una guía</button><button id="mPlan" aria-pressed="false">Planificación por días</button>
+    </div>
+    <div class="dias" id="diasBox" hidden>
+      <label class="campo">Clases<input id="dias" type="number" min="2" max="20" value="5"></label>
+      <label class="campo">Minutos por clase<select id="minutos"><option>45</option><option selected>90</option></select></label>
+      <label class="campo">Preguntas por clase de alternativas<input class="alN" type="number" min="4" max="40"></label>
+      <span class="ayuda" style="margin:0">La plataforma reparte los subtemas clase a clase y cierra con evaluación.</span>
+    </div>
+  </section>
+
+  <section class="paso" id="paso6">
+    <h2><span class="num">6</span>Dificultad</h2>
+    <div class="seg" id="difs" role="group" aria-label="Dificultad"></div>
+    <p class="ayuda" style="margin:8px 0 0" id="difAyuda"></p>
+  </section>
+
+  <button class="generar" id="gen">Generar</button>
+  <p class="aviso" id="aviso" hidden></p>
+</main>
+
+<aside>
+  <div class="hojaprev">
+    <h3>Así se verá la hoja</h3>
+    <div class="papel carta" id="papel">
+      <div class="p-enc"><div class="p-logo" id="pLogo">LOGO</div>
+        <div class="p-der"><b id="pEst"></b><br><span id="pDoc"></span><br><span id="pCur" style="color:#5B6B82"></span></div></div>
+      <div class="p-tit" id="pTit"></div>
+      <div class="p-datos"><b>Nombre:</b> ………………………… <b>RUT:</b> ……… <b>Curso:</b> …… <b>Fecha:</b> ……</div>
+      <div class="p-obj" id="pObj"></div>
+      <div class="p-tema"><span>Tema 1</span><b id="pTema"></b></div>
+      <div class="p-lin" style="width:96%"></div><div class="p-lin" style="width:88%"></div><div class="p-lin" style="width:70%"></div>
+      <div class="p-caja def"><i>Definición</i></div>
+      <div class="p-caja ej"><i>Ejemplo resuelto 1</i><div class="p-lin" style="width:80%"></div><div class="p-lin" style="width:60%"></div></div>
+      <div class="p-caja err"><i>Error frecuente</i></div>
+      <div class="p-preg"><span>1</span><div style="flex:1"><div class="p-lin" style="width:85%;margin-top:0"></div><div class="p-cuad"></div></div></div>
+      <div class="p-pie">1 / 3</div>
+    </div>
+    <p class="tam" id="tam"></p>
+  </div>
+  <div class="res" id="res"><h3>Resultado</h3><p class="vacio">Completa los pasos y presiona Generar. Aquí aparece el resumen y, si eliges planificación, el detalle clase a clase.</p></div>
+  
+</aside>
+</div>
+<section class="vista" id="vista" hidden>
+  <h2>Vista previa</h2>
+  <p class="ayuda" id="vistaAyuda"></p>
+  <div class="chips" id="vistaTipos" role="group" aria-label="Guía a previsualizar"></div>
+  <div class="paginas" id="paginas"></div>
+</section>
+</div>
+
+</div>
+<footer class="pie"><a class="logo" href="#"><i>M</i>ModoPAESMate</a>Guías de matemática para Chile · prototipo de diseño</footer>
+<nav class="tabbar" aria-label="Secciones"><a href="#inicio" data-v="inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#disenar" data-v="disenar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>Diseñar guía</a></nav>
+</div>
+<script>
+const CAT = __CATALOGO__;
+const NIVELES=[["7B","7° básico"],["8B","8° básico"],["1M","1° medio"],["2M","2° medio"],["3M","3° medio"],["4M","4° medio"]];
+const EJES=["Números","Álgebra y funciones","Geometría","Probabilidad y estadística"];
+const TIPOS=[
+ {k:"tp",n:"Teórico-práctica",d:"Teoría, ejemplos resueltos y ejercicios"},
+ {k:"al",n:"Alternativas",d:"Selección múltiple con hoja de respuestas"},
+ {k:"ti",n:"Ticket de salida",d:"3 a 4 preguntas para cerrar la clase"},
+ {k:"ev",n:"Evaluación",d:"Elige las secciones de la prueba"}];
+const EVAL=[{k:"sm",n:"Alternativas",v:10},{k:"vf",n:"Verdadero o falso",v:5},{k:"tp",n:"Términos pareados",v:1},{k:"ab",n:"Preguntas abiertas",v:3}];
+const DIFS=[["B","Básica","Aplicación directa y procedimientos fundamentales."],["M","Media","Integra procedimientos y elige estrategias."],["A","Avanzada","Razonamiento no inmediato, transferencia y modelación."],["P","Progresiva","Parte en básica y sube a avanzada a lo largo de la guía o de las clases."]];
+const $=id=>document.getElementById(id);
+const EJE_K={"Números":"num","Álgebra y funciones":"alg","Geometría":"geo","Probabilidad y estadística":"dat"};
+const EJE_C={"Números":"#0F766E","Álgebra y funciones":"#4338CA","Geometría":"#1F5FA8","Probabilidad y estadística":"#C2410C"};
+const EJE_IC={"Números":"½","Álgebra y funciones":"x²","Geometría":"△","Probabilidad y estadística":"%"};
+const TIPO_IC={tp:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 1",al:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",ti:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10",ev:"M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12l3 3 5-6"};
+function ico(d){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
+
+const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12};
+function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let usados=lee("mpm_usados",{});
+const hoja=lee("mpm_hoja",null); if(hoja){$("est").value=hoja.est||$("est").value;$("doc").value=hoja.doc||$("doc").value;st.papel=hoja.papel||"carta";st.color=hoja.color||"eje";st.inst=hoja.inst||st.inst}
+const subIdx={}; CAT.forEach(c=>c.s.forEach(s=>subIdx[s.id]=Object.assign({c},s)));
+
+function btn(el,attrs,txt){const b=document.createElement("button");b.type="button";Object.assign(b,attrs);if(txt!=null)b.innerHTML=txt;el.appendChild(b);return b}
+function render(){
+  // cursos y ejes
+  const cu=$("cursos");cu.innerHTML="";NIVELES.forEach(([k,n])=>{const b=btn(cu,{className:"chip"},n);b.setAttribute("aria-pressed",st.nivel===k);b.onclick=()=>{st.nivel=k;cargar();render()}});
+  const ej=$("ejes");ej.innerHTML="";document.documentElement.dataset.eje=EJE_K[st.eje];EJES.forEach(e=>{const b=btn(ej,{className:"eje"},`<span class="ic">${EJE_IC[e]}</span>${e}`);b.style.setProperty("--c",EJE_C[e]);b.setAttribute("aria-pressed",st.eje===e);b.onclick=()=>{st.eje=e;cargar();render()}});
+  const cs=$("conts");cs.innerHTML="";
+  if(!st.conts.length)cs.innerHTML='<p class="vacio">No hay contenidos de este eje en el nivel elegido. Puedes agregar uno de otro eje o nivel.</p>';
+  st.conts.forEach(c=>cs.appendChild(filaCont(c)));
+  const ms=$("masSel");ms.innerHTML='<option value="">Elige un contenido…</option>';
+  NIVELES.forEach(([k,n])=>{const g=document.createElement("optgroup");g.label=n;
+    CAT.filter(c=>c.nivel===k&&!st.conts.includes(c)).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=`${c.eje} · ${c.t}`;g.appendChild(o)});
+    if(g.children.length)ms.appendChild(g)});
+  // tipos
+  const tp=$("tipos");tp.innerHTML="";TIPOS.forEach(t=>{const b=btn(tp,{className:"tipo"},`<span class="ic">${ico(TIPO_IC[t.k])}</span><b>${t.n}</b><span>${t.d}</span>`);b.setAttribute("aria-pressed",st.tipo===t.k);b.onclick=()=>{st.tipo=t.k;render()}});
+  const eo=$("evalOps");eo.hidden=st.tipo!=="ev";eo.innerHTML="";
+  EVAL.forEach(o=>{const d=document.createElement("label");d.className="op";
+    d.innerHTML=`<input type="checkbox" id="ev_${o.k}" ${st.ev[o.k]?"checked":""}><span class="t">${o.n}</span><input type="number" id="evn_${o.k}" min="1" max="30" value="${st.evn[o.k]}" aria-label="Cantidad de ${o.n}">`;
+    eo.appendChild(d);d.querySelector("input[type=checkbox]").onchange=e=>{st.ev[o.k]=e.target.checked;resumen()};
+    d.querySelector("input[type=number]").oninput=e=>{st.evn[o.k]=Math.max(1,+e.target.value||1);resumen()}});
+  $("alOps").hidden=st.tipo!=="al"||st.modo==="plan";
+  document.querySelectorAll(".alN").forEach(i=>{i.value=st.alN;i.oninput=e=>{st.alN=Math.max(4,Math.min(40,+e.target.value||12));document.querySelectorAll(".alN").forEach(o=>{if(o!==i)o.value=st.alN});resumen()}});
+  // modo y dificultad
+  $("mUna").setAttribute("aria-pressed",st.modo==="una");$("mPlan").setAttribute("aria-pressed",st.modo==="plan");$("diasBox").hidden=st.modo!=="plan";
+  const df=$("difs");df.innerHTML="";DIFS.forEach(([k,n,d])=>{const b=btn(df,{},n);b.setAttribute("aria-pressed",st.dif===k);b.onclick=()=>{st.dif=k;render()}});
+  $("difAyuda").textContent=DIFS.find(d=>d[0]===st.dif)[2];
+  $("pCarta").setAttribute("aria-pressed",st.papel==="carta");$("pOficio").setAttribute("aria-pressed",st.papel==="oficio");
+  resumen();
+}
+function libres(s){const u=usados[s.id]||{};return{B:s.B-(u.B||0),M:s.M-(u.M||0),A:s.A-(u.A||0),sm:s.sm-(u.sm||0),vf:s.vf-(u.vf||0),tp:s.tp-(u.tp||0)}}
+function opSub(s,set){const d=document.createElement("label");d.className="op";
+  d.innerHTML=`<input type="checkbox" ${set.has(s.id)?"checked":""}><span class="t">${s.n}</span>`;
+  d.querySelector("input").onchange=e=>{e.target.checked?set.add(s.id):set.delete(s.id);render()};return d}
+// los contenidos que van en el nivel y eje elegidos, con todas sus temáticas marcadas
+function cargar(){st.conts=CAT.filter(c=>c.nivel===st.nivel&&c.eje===st.eje);st.subs=new Set(st.conts.flatMap(c=>c.s.map(s=>s.id)));st.abiertos.clear()}
+function filaCont(c){const n=c.s.filter(s=>st.subs.has(s.id)).length,on=n>0,fuera=c.nivel!==st.nivel||c.eje!==st.eje;
+  const d=document.createElement("div");d.className="crow";d.dataset.on=on;
+  d.innerHTML=`<label class="cab"><input type="checkbox" ${on?"checked":""}><span class="t">${c.t}<small>${fuera?c.nt+" · "+c.eje+" · ":""}${c.oa} · ${n===c.s.length?"todas las temáticas":n+" de "+c.s.length+" temáticas"}</small></span></label>`+
+    `<details ${st.abiertos.has(c.id)?"open":""}><summary>Elegir temáticas</summary><div class="sub"></div>${fuera?'<button class="lnk quitar">Quitar este contenido</button>':""}</details>`;
+  d.querySelector(".cab input").onchange=e=>{c.s.forEach(s=>e.target.checked?st.subs.add(s.id):st.subs.delete(s.id));render()};
+  const det=d.querySelector("details");det.ontoggle=()=>{det.open?st.abiertos.add(c.id):st.abiertos.delete(c.id)};
+  const box=d.querySelector(".sub");c.s.forEach(s=>box.appendChild(opSub(s,st.subs)));
+  const q=d.querySelector(".quitar");if(q)q.onclick=()=>{st.conts=st.conts.filter(x=>x!==c);c.s.forEach(s=>st.subs.delete(s.id));render()};
+  return d}
+$("masSel").onchange=e=>{const c=CAT.find(x=>x.id===e.target.value);if(!c)return;st.conts.push(c);c.s.forEach(s=>st.subs.add(s.id));st.abiertos.add(c.id);$("masBox").hidden=true;render()};
+$("btnMas").onclick=()=>{$("masBox").hidden=!$("masBox").hidden};
+$("mUna").onclick=()=>{st.modo="una";render()};$("mPlan").onclick=()=>{st.modo="plan";render()};
+$("pCarta").onclick=()=>{st.papel="carta";render()};$("pOficio").onclick=()=>{st.papel="oficio";render()};
+["est","doc"].forEach(i=>$(i).oninput=resumen);
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
+
+function seleccion(){return st.conts.flatMap(c=>c.s.filter(s=>st.subs.has(s.id)).map(s=>subIdx[s.id]))}// orden: contenidos del nivel y luego los agregados
+// contenido principal (título y OA): el primero con temáticas marcadas
+function principal(){const sel=seleccion();return sel.length?sel[0].c:null}
+function titulo(sel){const cs=[...new Set(sel.map(s=>s.c))];return cs.length===1?cs[0].t:cs.length===2?cs.map(x=>x.t.split(":")[0]).join(" y "):`${cs[0].eje}, ${cs.length} contenidos`}
+function nombreTipo(k){return TIPOS.find(t=>t.k===k).n}
+function resumen(){
+  const c=principal(),sel=seleccion();
+  $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
+  $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
+  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():"");
+  $("pObj").innerHTML=`<div class="h">Objetivo de aprendizaje de esta guía</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
+    (c?`<div class="oa"><b>${[...new Set(sel.map(x=>x.c.oa))].join(", ")} (Bases Curriculares):</b> ${c.oat.length>140?c.oat.slice(0,140)+"…":c.oat}</div>`:"");
+  $("pTema").textContent=sel.length?sel[0].n:"";
+  $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";
+  $("papel").className="papel "+st.papel;$("tam").textContent=st.papel==="carta"?"Carta · 21,6 × 27,9 cm":"Oficio · 21,6 × 33 cm";
+  guarda("mpm_hoja",{est:$("est").value,doc:$("doc").value,papel:st.papel,color:st.color,inst:st.inst});aplicaColor();
+  let msg="";if(!sel.length)msg="Marca al menos un contenido o temática.";
+  else if(st.tipo==="ev"&&!Object.values(st.ev).some(Boolean))msg="Elige al menos una sección para la evaluación.";
+  $("gen").disabled=!!msg;$("aviso").hidden=!msg;$("aviso").textContent=msg;
+}
+// --- Planificación clase a clase ---
+function difDe(i,n){if(st.dif!=="P")return[st.dif];if(n<=1)return["B","M","A"];const r=i/(n-1);return r<.34?["B","M"]:r<.67?["M"]:["M","A"]}
+function planificar(sel,n,min){
+  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length,porEj=min>=90?7:4;
+  // cada subtema recibe al menos una clase; los días extra se asignan como práctica al subtema con más ejercicios
+  const reparto=sel.map(()=>1);if(mm<k){/* varios subtemas por clase */}
+  else{const tot=s=>s.B+s.M+s.A;let extra=mm-k;const orden=sel.map((s,i)=>[tot(s),i]).sort((a,b)=>b[0]-a[0]);let j=0;while(extra-->0){reparto[orden[j%k][1]]++;j++}}
+  if(mm<k){const grupos=Array.from({length:mm},()=>[]);sel.forEach((s,i)=>grupos[Math.floor(i*mm/k)].push(s));
+    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:g.length>1?porEj*g.length:(min>=90?10:6)}))}
+  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?(min>=90?10:6):st.alN})});
+  clases.forEach((cl,i)=>{if(!cl.dif)cl.dif=difDe(i,n)});
+  if(conEval)clases.push({foco:sel,tipo:"ev",cierre:null,dif:difDe(n-1,n),ej:0});
+  return clases}
+function cuenta(foco,dif,n){// toma ejercicios sin repetir, reparte entre subtemas y dificultades
+  const pick={};let falta=0;foco.forEach((s,i)=>{const q=Math.round(n/foco.length)+(i<n%foco.length?0:0);let r=q;const l=libres(s);
+    for(const d of dif){const t=Math.min(l[d]-((pick[s.id]||{})[d]||0),Math.ceil(r/dif.length));if(t>0){pick[s.id]=pick[s.id]||{};pick[s.id][d]=(pick[s.id][d]||0)+t;r-=t}}
+    falta+=Math.max(0,r)});return{pick,falta}}
+function receta(cl,idx){
+  const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
+  const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase();
+  const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
+  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
+  if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
+  if(cl.tipo==="ti")Object.assign(base,{cantidad:4,dificultad:null,completar:true});
+  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
+  return base}
+function usar(cl){// registra lo usado para que no se repita en la cuenta
+  cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
+    if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
+    if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?st.alN:3)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
+    if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab)u.A=(u.A||0)+Math.min(l.A,Math.ceil(st.evn.ab/f))}})}
+const PREV = __PREVIAS__;
+const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
+function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];
+  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios con cuadrícula y Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
+  const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
+    const pg=$("paginas");pg.innerHTML="";[1,2,3,4].forEach(n=>{const src=PREV[`${ARCH[act]}_${st.papel}-${n}`];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n}`;pg.appendChild(i)}})};
+  pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}
+const PILL={tp:"tp",al:"al",ti:"ti",ev:"ev"};
+$("gen").onclick=()=>{
+  const sel=seleccion(),c=principal(),res=$("res");if(!c||!sel.length)return;
+  const antes=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
+  let clases,recetas=[];
+  if(st.modo==="plan"){const n=Math.max(2,Math.min(20,+$("dias").value||5)),min=+$("minutos").value;clases=planificar(sel,n,min)}
+  else clases=[{foco:sel,tipo:st.tipo,cierre:null,dif:st.dif==="P"?["B","M","A"]:[st.dif],ej:6*sel.length}];
+  clases.forEach((cl,i)=>{recetas.push(receta(cl,st.modo==="plan"?i:null));usar(cl);if(cl.cierre){const t={foco:cl.foco,tipo:"ti",dif:cl.dif};recetas.push(receta(t,st.modo==="plan"?i:null));usar(t)}});
+  guarda("mpm_usados",usados);
+  const despues=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
+  const difTxt=d=>d.map(x=>({B:"básica",M:"media",A:"avanzada"}[x])).join(" + ");
+  let h=`<h3>Resultado</h3><dl class="kv"><dt>Nivel</dt><dd>${c.nt} · ${titulo(sel)}</dd><dt>Temáticas</dt><dd>${sel.slice(0,6).map(s=>s.n).join("; ")}${sel.length>6?` y ${sel.length-6} más`:""}</dd><dt>Hoja</dt><dd>${st.papel==="carta"?"Carta":"Oficio"}</dd><dt>PDF</dt><dd>${recetas.length} archivo${recetas.length>1?"s":""} (versión estudiante y docente con solucionario)</dd></dl>`;
+  if(st.modo==="plan"){h+=`<div class="tb"><table><thead><tr><th>Clase</th><th>Foco</th><th>Material</th><th>Nivel</th></tr></thead><tbody>`+
+    clases.map((cl,i)=>`<tr><td>${i+1}</td><td>${cl.tipo==="ev"?"Todos los subtemas":cl.foco.map(s=>s.n).join("; ")}</td><td><span class="pill ${PILL[cl.tipo]}">${nombreTipo(cl.tipo)}</span>${cl.cierre?` <span class="pill ti">Ticket</span>`:""}</td><td>${difTxt(cl.dif)}</td></tr>`).join("")+`</tbody></table></div>`}
+  else h+=`<p><span class="pill ${PILL[st.tipo]}">${nombreTipo(st.tipo)}</span> &nbsp;Nivel: ${st.dif==="P"?"progresiva":difTxt([st.dif])}</p>`;
+  h+=`<div class="norep"><b>Sin repetir:</b> los ejercicios y preguntas de esta generación no se volverán a usar en tu cuenta.</div>`;
+  h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
+  h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
+  res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{minutos_clase:+$("minutos").value,planificacion:recetas},null,1);
+  $("copiar").onclick=()=>{const t=$("json").textContent;navigator.clipboard.writeText(t).then(()=>{$("copiar").textContent="Copiada"},()=>{const r=document.createRange();r.selectNodeContents($("json"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
+  $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
+  render();
+  vista([...new Set(clases.flatMap(cl=>cl.cierre?[cl.tipo,cl.cierre]:[cl.tipo]))],sel);
+};
+// portada: cifras, páginas reales, cinta de temáticas y ejes
+(function(){const nt=CAT.reduce((a,c)=>a+c.s.length,0),nv=new Set(CAT.map(c=>c.nivel)).size;
+  $("stats").innerHTML=`<div><b>${nv}</b>niveles</div><div><b>${CAT.length}</b>contenidos</div><div><b>${nt}</b>temáticas</div>`;
+  const pgs=document.querySelectorAll("#hojas .pg");["teorico_practica_carta-2","teorico_practica_carta-1","teorico_practica_carta-4"].forEach((k,i)=>{if(PREV[k]&&pgs[i])pgs[i].style.backgroundImage=`url(${PREV[k]})`});
+  if(PREV["teorico_practica_carta-1"])$("bentoImg").src=PREV["teorico_practica_carta-1"];
+  const vistos=new Set(),items=[];CAT.forEach(c=>{if(items.length<40&&!vistos.has(c.t.split(":")[0])){vistos.add(c.t.split(":")[0]);items.push(`<span style="--c:${EJE_C[c.eje]}">${c.t.split(":")[0]}</span>`)}});
+  $("cinta").innerHTML=items.join("")+items.join("");
+  $("ejesB").innerHTML=EJES.map(e=>`<span style="--c:${EJE_C[e]}"><i></i>${e} · ${CAT.filter(c=>c.eje===e).length}</span>`).join("");
+  const rv=document.querySelectorAll(".rev");
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});rv.forEach(x=>io.observe(x))}else rv.forEach(x=>x.classList.add("on"))})();
+
+// colores de la guía: eje, escala de grises o institucional
+const PALS=[{k:"eje",n:"Color del eje",d:"Cambia según el eje temático",sw:()=>Object.values(EJE_C)},
+ {k:"gris",n:"Escala de grises",d:"Ideal para fotocopiar",sw:()=>["#374151","#6B7280","#D1D5DB"]},
+ {k:"inst",n:"Institucional",d:"El color de tu establecimiento",sw:()=>[st.inst,st.inst+"55"]}];
+const INST_PRE=[["Burdeo","#7A1E2C"],["Azul marino","#1E3A5F"],["Verde","#1F5132"],["Morado","#4C2A85"],["Café","#6B4226"],["Gris carbón","#2F3437"]];
+function pintaPaleta(){const pa=$("paleta");pa.innerHTML="";PALS.forEach(o=>{const b=btn(pa,{className:"pal"},`<span class="sws">${o.sw().map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${o.n}</b><span class="d">${o.d}</span>`);
+  b.setAttribute("role","radio");b.setAttribute("aria-checked",st.color===o.k);b.onclick=()=>{st.color=o.k;pintaPaleta();resumen()}});
+  $("instBox").hidden=st.color!=="inst";$("colInst").value=st.inst;
+  const pr=$("instPre");pr.innerHTML="";INST_PRE.forEach(([n,c])=>{const b=btn(pr,{title:n},"");b.style.background=c;b.setAttribute("aria-label",n);b.setAttribute("aria-pressed",st.inst.toLowerCase()===c.toLowerCase());b.onclick=()=>{st.inst=c;pintaPaleta();resumen()}})}
+$("colInst").oninput=e=>{st.inst=e.target.value;pintaPaleta();resumen()};
+function aplicaColor(){const r=document.documentElement.style;
+  if(st.color==="eje")r.removeProperty("--pa");else r.setProperty("--pa",st.color==="gris"?"#374151":st.inst);
+  $("papel").classList.toggle("gris",st.color==="gris");$("paginas").classList.toggle("gris",st.color==="gris")}
+// vistas: Inicio y Diseñar guía (rutas con #, listas para pasar a app)
+const PASOS=["Establecimiento","Colores","Contenidos","Tipo","Modalidad","Dificultad"];
+PASOS.forEach((n,i)=>{const b=btn($("stepper"),{},`<b>${i+1}</b>${n}`);b.onclick=()=>$("paso"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"})});
+function ruta(){const v=location.hash==="#disenar"?"disenar":"inicio";
+  $("vInicio").hidden=v!=="inicio";$("vDisenar").hidden=v!=="disenar";document.body.classList.toggle("dis",v==="disenar");
+  document.querySelectorAll("[data-v]").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0)}
+window.addEventListener("hashchange",ruta);
+// estado inicial: ejemplo cargado
+cargar();
+pintaPaleta();
+render();
+ruta();
+</script>

@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import latex as L  # noqa: E402
+import secuencia as S  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
 from forma import grupo as _grupo  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
@@ -210,7 +211,17 @@ def datos_receta(r):
         c, t, e, i = contenido(cod)
         cats.append(c)
         teo.update({b["subtema"]: b for b in t["bloques"]})
+        amp = os.path.join(RAIZ, c["carpeta"], "teoria_ampliada.json")
+        if os.path.exists(amp):  # teoría ampliada (estilo ficha de trabajo) para la guía teórico-práctica
+            for a in L.cargar(amp)["bloques"]:
+                if a["subtema"] in teo:
+                    teo[a["subtema"]] = dict(teo[a["subtema"]], _amp=a)
         instr = secciones_de(e)
+        # secuencia: un ejercicio que usa un concepto de una temática posterior va en esa temática (secuencia.py)
+        temas = sorted((k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod)
+        intro = S.introduce(temas)
+        e = dict(e, ejercicios=[dict(x, subtema=S.requerida(x, temas, intro)) for x in e["ejercicios"]])
+        i = dict(i, items=[dict(x, subtema=S.requerida(x, temas, intro)) for x in i["items"]])
         for x in e["ejercicios"]:
             if x["subtema"] in subtemas:
                 est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
@@ -234,11 +245,14 @@ def armar(r):
     if tipo == "alternativas":
         sel["sm"] = elegir(sm, r.get("cantidad", 10), r.get("dificultad"), rng, fijos, excl, vistos)
     elif tipo == "ticket":
-        assert len(r["subtemas"]) == 1 and 3 <= r.get("cantidad", 3) <= 5, "ticket: un subtema y de 3 a 5 preguntas"
+        assert 3 <= r.get("cantidad", 3) <= 5, "ticket: de 3 a 5 preguntas"
         pool = [x for x in sm + vf if x["tipo"] in ["seleccion_multiple" if t == "SM" else "verdadero_falso" for t in r.get("tipos", ["SM", "VF"])]]
         el = elegir(pool, r.get("cantidad", 3), r.get("dificultad"), rng, fijos, excl, vistos)
         sel["sm"] = [x for x in el if x["tipo"] == "seleccion_multiple"]
         sel["vf"] = [x for x in el if x["tipo"] == "verdadero_falso"]
+        falta = r.get("cantidad", 3) - len(el)
+        if falta > 0 and r.get("completar"):  # sin ítems suficientes: preguntas cortas de desarrollo
+            sel["ej"] = elegir(ejs, (falta + 1) // 2, r.get("dificultad") or ["B", "M"], rng, fijos, excl, vistos)
     elif tipo in ("teoria", "taller"):
         acts = r.get("actividades")
         pool = [x for x in ejs if not acts or x["actividad"] in acts]
@@ -256,7 +270,10 @@ def armar(r):
         sel["sm"] = elegir(sm, cant.get("seleccion_multiple", 0), dif, rng, fijos, excl, vistos) if cant.get("seleccion_multiple") else []
         sel["vf"] = elegir(vf, cant.get("verdadero_falso", 0), dif, rng, fijos, excl, vistos) if cant.get("verdadero_falso") else []
         sel["tp"] = elegir(tp, cant.get("terminos_pareados", 0), None, rng, fijos, excl, vistos) if cant.get("terminos_pareados") else []
-        sel["ej"] = elegir(ejs, cant.get("desarrollo", 0), dif, rng, fijos, excl, vistos) if cant.get("desarrollo") else []
+        falta = (cant.get("seleccion_multiple", 0) - len(sel["sm"])) + (cant.get("verdadero_falso", 0) - len(sel["vf"]))
+        extra = -(-falta // 3) if r.get("completar") and falta > 0 else 0  # cada desarrollo reemplaza ~3 ítems
+        n_des = cant.get("desarrollo", 0) + extra
+        sel["ej"] = elegir(ejs, n_des, dif, rng, fijos, excl, vistos) if n_des else []
     else:
         sys.exit("tipo de guía desconocido: " + tipo)
     if r.get("version", "A") == "B":
@@ -299,9 +316,12 @@ def minutos(sel):
 
 def tex_receta(r, docente):
     cats, teo, sel = armar(r)
+    if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
+        sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
     if not docente and r.get("espacio_respuesta"):
-        sel["ej"] = [dict(e, _espacio_tex=L.espacio_tex(e["_esp"])) for e in sel["ej"]]
-    dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and minutos(sel) else ""
+        sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e) if r.get("hoja") else L.espacio_tex(e["_esp"]))
+                    for e in sel["ej"]]
+    dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
     nom = nombres_subtemas()
     nivel = cats[0]["nivel"]
     cab = dict(titulo=r.get("titulo", "Guía"), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
@@ -329,6 +349,10 @@ def tex_receta(r, docente):
         for instr, ayuda, grupo in grupos_instruccion(ej, docente):
             secs.append(dict(titulo=nom[s], instruccion=instr, columnas=1, columnas_solucion=1,
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
+    if tipo == "teoria" and r.get("hoja") and r.get("estilo", "editorial") == "editorial":
+        import editorial as E
+        its = datos_receta(r)[3]
+        return E.guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur)[0]
     if tipo == "taller":
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else "") + dur,
                       titulo_libre=True, hoja=r.get("hoja"))
@@ -341,17 +365,22 @@ def tex_receta(r, docente):
 
 def _plataforma(tex, r, cats, sel):
     """Aspecto de la plataforma (solo guías con hoja): ver \\estiloplataforma en modopaes.sty."""
-    pre = [r"\estiloplataforma"]
+    pre = [r"\estiloplataforma", *L.colores_tex(r)]
     oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
     if all(t for _, t in oas):
         pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
+    import editorial as E
+    teo = datos_receta(r)[1]
+    objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas(), cats)
+    pre.append(r"\def\objetivoguia{" + L.tx(E.objetivo_texto(objs)) + "}")
     if r["tipo"] == "prueba":
         pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
         pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")
     tex = tex.replace("\\begin{document}", "\n".join(pre) + "\n\\begin{document}", 1)
     tex = tex.replace(r"\textbf{Ejercicios:}", r"\rotulo[naranjo]{Ejercicios}")
     tex = re.sub(r"\\textbf\{(Ejemplo[^:{}]*|Práctica de la ficha):\}", lambda m: f"\\rotulo[verde]{{{m.group(1)}}}", tex)
-    tex = re.sub(r"\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
+    tex = re.sub(r"\\textbf\{(Pasos [^:{}]*):\}", lambda m: f"\\rotulo[azul]{{{m.group(1)}}}", tex)
+    tex = re.sub(r"(?m)^\\item \\textbf\{([^{}]+):\}", lambda m: f"\\needspace{{14\\baselineskip}}\\item \\tema{{{m.group(1)}}}", tex)
     tex = re.sub(r"\\par\\vspace\{([\d.]+)cm\}", lambda m: f"\\par\\espacioresp{{{max(1.0, float(m.group(1)))}cm}}", tex)
     fig = re.compile(r"(\\bloque\{(?:\\textbf\{)?)((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
                      r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}", re.S)
@@ -359,8 +388,9 @@ def _plataforma(tex, r, cats, sel):
     # una instrucción nunca queda sola al pie: no se permite el salto entre ella y su lista
     tex = re.sub(r"(?m)^(\\textit\{.*?)(\\par\\smallskip)?(\s*\n\s*\\begin\{enumerate\})",
                  lambda m: m.group(1) + r"\par\nopagebreak\smallskip" + m.group(3), tex)
-    if r["tipo"] == "ticket":
-        auto = (r"\par\bigskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt]\small\sffamily"
+    if r["tipo"] == "ticket":  # media página o una página: desarrollo corto
+        tex = tex.replace(r"\espacioresp{2.5cm}", r"\espacioresp{1.5cm}")
+        auto = (r"\par\smallskip\begin{tcolorbox}[colback=naranjoC, colframe=naranjo, boxrule=0.6pt, arc=2pt, top=2pt, bottom=2pt]\small\sffamily"
                 r"\textbf{\textcolor{naranjo}{¿Cómo me fue hoy?}}\hfill$\bigcirc$ Lo logré \quad $\bigcirc$ Casi \quad"
                 r" $\bigcirc$ Necesito ayuda\par\smallskip Lo que me costó: \dotfill\end{tcolorbox}")
         i = tex.rfind("\\end{document}") if "Solucionario" not in tex else tex.find("\\newpage\\section*{Solucionario}")
@@ -387,7 +417,7 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=N
     for s in secs:
         b = dict(teo[s["subtema"]])
         if b["subtema"] != s.get("_previo"):
-            t += L.bloque_ficha(b, con_ejercicios=False)
+            t += L.bloque_ampliado(b, b["_amp"]) if hoja and b.get("_amp") else L.bloque_ficha(b, con_ejercicios=False)
             t.append(r"\needspace{6\baselineskip}\textbf{Ejercicios:}")
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
