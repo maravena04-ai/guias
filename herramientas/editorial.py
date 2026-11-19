@@ -101,11 +101,13 @@ def _teoria(b, cab=""):
         # si el bloque completo (banda, título y gráfico al lado) no cabe en lo que queda de página, la explicación
         # va a todo el ancho y el gráfico debajo: así se aprovecha el espacio y el título nunca queda solo
         extra = (r"+2cm" if "edbanda" in cab else "") + r"+3\baselineskip"
-        t.append(f"\\edladoarma{{{texto}}}{{{L.tx(figs[0])}}}\\par"
+        # una figura del banco ([[fig:..]]) llega envuelta en center, que no puede ir dentro de la caja lateral
+        fig = re.sub(r"^\s*\\begin\{center\}(.*)\\end\{center\}\s*$", r"\1", L.tx(figs[0]), flags=re.S)
+        t.append(f"\\edladoarma{{{texto}}}{{{fig}}}\\par"
                  + (r"\edneed{8cm}" if "edbanda" in cab else r"\edneed{12\baselineskip}")
                  + r"\ifdim\dimexpr\ht\edladobox+\dp\edladobox" + extra + r"\relax>\dimexpr\pagegoal-\pagetotal\relax "
                  + cab + "\n\n" + texto
-                 + r"\begin{center}" + L.tx(figs[0]) + r"\end{center}\else " + cab + r"\edladopone\fi")
+                 + r"\begin{center}" + fig + r"\end{center}\else " + cab + r"\edladopone\fi")
         figs = []
     else:
         t += [(r"\edneed{8cm}" if "edbanda" in cab else "") + cab, texto]
