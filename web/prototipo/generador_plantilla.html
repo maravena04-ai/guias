@@ -56,6 +56,16 @@ input:focus-visible,select:focus-visible,button:focus-visible,.op:focus-within{o
 .evalg .op{background:var(--panel)}
 .evalg input[type=number]{width:64px;padding:4px 6px}
 .mas{margin-top:10px}
+.crow{border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.crow[data-on=false]{opacity:.6}
+.crow .cab{display:flex;gap:10px;align-items:flex-start;padding:8px 10px}
+.crow .cab input{margin-top:3px;accent-color:var(--azul)}
+.crow .cab .t{flex:1;min-width:0;font-weight:600}
+.crow .cab small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.crow details{margin:0;padding:0 10px 8px 34px}
+.crow summary{font-size:.8rem}
+.crow .sub{margin-top:6px}
+.crow .quitar{font-size:.78rem}
 button.lnk{font:inherit;font-size:.87rem;background:none;border:none;color:var(--azul);cursor:pointer;padding:4px 0;font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
 .seg button{font:inherit;font-size:.87rem;background:var(--bg);color:var(--ink);border:none;border-right:1px solid var(--line);padding:8px 13px;cursor:pointer}
@@ -101,7 +111,8 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
 .vista{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--sombra)}
 .vista h2{font-family:var(--f-tit);font-size:1.05rem;margin:0 0 4px}
 .vista .chips{margin:10px 0 12px}
-.paginas{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.vista{min-width:0;max-width:100%;overflow:hidden}
+.paginas{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;max-width:100%}
 .paginas img{height:auto;width:min(420px,85vw);flex:none;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);background:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -128,10 +139,17 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
   </section>
 
   <section class="paso">
-    <h2><span class="num">2</span>Curso y contenido</h2>
-    <div class="chips" id="cursos" role="group" aria-label="Curso"></div>
-    <div class="chips" id="ejes" role="group" aria-label="Eje" style="margin-top:10px"></div>
-    <div class="contenidos" id="conts"></div>
+    <h2><span class="num">2</span>Nivel, eje y contenidos</h2>
+    <div class="chips" id="cursos" role="group" aria-label="Nivel"></div>
+    <div class="chips" id="ejes" role="group" aria-label="Eje temático" style="margin-top:10px"></div>
+    <p class="ayuda" style="margin:12px 0 0">Se cargan los contenidos del nivel y eje elegidos. Quita los que no quieras o abre cada uno para elegir sus temáticas.</p>
+    <div class="sub" id="conts"></div>
+    <div class="mas">
+      <button class="lnk" id="btnMas">+ Agregar un contenido de otro eje o nivel</button>
+      <div id="masBox" hidden style="margin-top:8px">
+        <select id="masSel" aria-label="Contenido para agregar"></select>
+      </div>
+    </div>
   </section>
 
   <section class="paso">
@@ -141,20 +159,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
   </section>
 
   <section class="paso">
-    <h2><span class="num">4</span>Temáticas</h2>
-    <p class="ayuda" id="temAyuda">Marca los subtemas que quieres incluir.</p>
-    <div class="sub" id="subs"></div>
-    <div class="mas">
-      <button class="lnk" id="btnMas">+ Agregar temáticas de otro contenido del mismo curso</button>
-      <div id="masBox" hidden style="margin-top:8px">
-        <select id="masSel" aria-label="Otro contenido"></select>
-        <div class="sub" id="masSubs"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="paso">
-    <h2><span class="num">5</span>Una guía o una planificación</h2>
+    <h2><span class="num">4</span>Una guía o una planificación</h2>
     <div class="seg" role="group" aria-label="Modalidad">
       <button id="mUna" aria-pressed="true">Una guía</button><button id="mPlan" aria-pressed="false">Planificación por días</button>
     </div>
@@ -166,7 +171,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
   </section>
 
   <section class="paso">
-    <h2><span class="num">6</span>Dificultad</h2>
+    <h2><span class="num">5</span>Dificultad</h2>
     <div class="seg" id="difs" role="group" aria-label="Dificultad"></div>
     <p class="ayuda" style="margin:8px 0 0" id="difAyuda"></p>
   </section>
@@ -190,7 +195,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
     </div>
     <p class="tam" id="tam"></p>
   </div>
-  <div class="res" id="res"><h3>Resultado</h3><p class="vacio">Completa los pasos y presiona Generar. Aquí aparece el resumen, la planificación clase a clase y los ejercicios que quedan sin repetir en tu cuenta.</p></div>
+  <div class="res" id="res"><h3>Resultado</h3><p class="vacio">Completa los pasos y presiona Generar. Aquí aparece el resumen y, si eliges planificación, el detalle clase a clase.</p></div>
   <p class="marca">@modopaesmate · prototipo de diseño</p>
 </aside>
 </div>
@@ -214,7 +219,7 @@ const TIPOS=[
 const EVAL=[{k:"sm",n:"Alternativas",v:10},{k:"vf",n:"Verdadero o falso",v:5},{k:"tp",n:"Términos pareados",v:1},{k:"ab",n:"Preguntas abiertas",v:3}];
 const DIFS=[["B","Básica","Aplicación directa y procedimientos fundamentales."],["M","Media","Integra procedimientos y elige estrategias."],["A","Avanzada","Razonamiento no inmediato, transferencia y modelación."],["P","Progresiva","Parte en básica y sube a avanzada a lo largo de la guía o de las clases."]];
 const $=id=>document.getElementById(id);
-const st={papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),extra:new Set(),modo:"una",dif:"P",logo:null};
+const st={papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null};
 function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let usados=lee("mpm_usados",{});
@@ -224,13 +229,15 @@ const subIdx={}; CAT.forEach(c=>c.s.forEach(s=>subIdx[s.id]=Object.assign({c},s)
 function btn(el,attrs,txt){const b=document.createElement("button");b.type="button";Object.assign(b,attrs);if(txt!=null)b.innerHTML=txt;el.appendChild(b);return b}
 function render(){
   // cursos y ejes
-  const cu=$("cursos");cu.innerHTML="";NIVELES.forEach(([k,n])=>{const b=btn(cu,{className:"chip"},n);b.setAttribute("aria-pressed",st.nivel===k);b.onclick=()=>{st.nivel=k;st.cont=null;st.subs.clear();st.extra.clear();render()}});
-  const ej=$("ejes");ej.innerHTML="";EJES.forEach(e=>{const b=btn(ej,{className:"chip"},e);b.setAttribute("aria-pressed",st.eje===e);b.onclick=()=>{st.eje=e;render()}});
-  const cs=$("conts");cs.innerHTML="";const lista=CAT.filter(c=>c.nivel===st.nivel&&c.eje===st.eje);
-  if(!lista.length)cs.innerHTML='<p class="vacio">No hay contenidos de este eje en el curso elegido.</p>';
-  lista.forEach(c=>{const tot=c.s.reduce((a,s)=>a+s.B+s.M+s.A,0),it=c.s.reduce((a,s)=>a+s.sm+s.vf+s.tp,0);
-    const b=btn(cs,{className:"cont"},`${c.t}<small>${c.oa} · ${c.s.length} subtemas · ${tot} ejercicios · ${it} ítems</small>`);
-    b.setAttribute("aria-pressed",st.cont&&st.cont.id===c.id);b.onclick=()=>{st.cont=c;st.subs=new Set(c.s.map(s=>s.id));st.extra.clear();render()}});
+  const cu=$("cursos");cu.innerHTML="";NIVELES.forEach(([k,n])=>{const b=btn(cu,{className:"chip"},n);b.setAttribute("aria-pressed",st.nivel===k);b.onclick=()=>{st.nivel=k;cargar();render()}});
+  const ej=$("ejes");ej.innerHTML="";EJES.forEach(e=>{const b=btn(ej,{className:"chip"},e);b.setAttribute("aria-pressed",st.eje===e);b.onclick=()=>{st.eje=e;cargar();render()}});
+  const cs=$("conts");cs.innerHTML="";
+  if(!st.conts.length)cs.innerHTML='<p class="vacio">No hay contenidos de este eje en el nivel elegido. Puedes agregar uno de otro eje o nivel.</p>';
+  st.conts.forEach(c=>cs.appendChild(filaCont(c)));
+  const ms=$("masSel");ms.innerHTML='<option value="">Elige un contenido…</option>';
+  NIVELES.forEach(([k,n])=>{const g=document.createElement("optgroup");g.label=n;
+    CAT.filter(c=>c.nivel===k&&!st.conts.includes(c)).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=`${c.eje} · ${c.t}`;g.appendChild(o)});
+    if(g.children.length)ms.appendChild(g)});
   // tipos
   const tp=$("tipos");tp.innerHTML="";TIPOS.forEach(t=>{const b=btn(tp,{className:"tipo"},`<b>${t.n}</b><span>${t.d}</span>`);b.setAttribute("aria-pressed",st.tipo===t.k);b.onclick=()=>{st.tipo=t.k;render()}});
   const eo=$("evalOps");eo.hidden=st.tipo!=="ev";eo.innerHTML="";
@@ -238,13 +245,6 @@ function render(){
     d.innerHTML=`<input type="checkbox" id="ev_${o.k}" ${st.ev[o.k]?"checked":""}><span class="t">${o.n}</span><input type="number" id="evn_${o.k}" min="1" max="30" value="${st.evn[o.k]}" aria-label="Cantidad de ${o.n}">`;
     eo.appendChild(d);d.querySelector("input[type=checkbox]").onchange=e=>{st.ev[o.k]=e.target.checked;resumen()};
     d.querySelector("input[type=number]").oninput=e=>{st.evn[o.k]=Math.max(1,+e.target.value||1);resumen()}});
-  // subtemas
-  const sb=$("subs");sb.innerHTML="";
-  if(!st.cont){sb.innerHTML='<p class="vacio">Elige un contenido en el paso 2.</p>'}
-  else st.cont.s.forEach(s=>sb.appendChild(opSub(s,st.subs)));
-  const ms=$("masSel");ms.innerHTML='<option value="">Elige otro contenido…</option>';
-  CAT.filter(c=>c.nivel===st.nivel&&(!st.cont||c.id!==st.cont.id)).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=`${c.eje} · ${c.t}`;ms.appendChild(o)});
-  $("masSubs").innerHTML="";
   // modo y dificultad
   $("mUna").setAttribute("aria-pressed",st.modo==="una");$("mPlan").setAttribute("aria-pressed",st.modo==="plan");$("diasBox").hidden=st.modo!=="plan";
   const df=$("difs");df.innerHTML="";DIFS.forEach(([k,n,d])=>{const b=btn(df,{},n);b.setAttribute("aria-pressed",st.dif===k);b.onclick=()=>{st.dif=k;render()}});
@@ -253,28 +253,42 @@ function render(){
   resumen();
 }
 function libres(s){const u=usados[s.id]||{};return{B:s.B-(u.B||0),M:s.M-(u.M||0),A:s.A-(u.A||0),sm:s.sm-(u.sm||0),vf:s.vf-(u.vf||0),tp:s.tp-(u.tp||0)}}
-function opSub(s,set,ext){const l=libres(s),d=document.createElement("label");d.className="op";
-  d.innerHTML=`<input type="checkbox" ${set.has(s.id)?"checked":""}><span class="t">${s.n}${ext?`<span class="ext">${ext}</span>`:""}<br><span class="c">Ejercicios sin usar: B ${l.B} · M ${l.M} · A ${l.A} &nbsp;|&nbsp; Ítems: ${l.sm} alt. · ${l.vf} V/F · ${l.tp} pareados</span></span>`;
-  d.querySelector("input").onchange=e=>{e.target.checked?set.add(s.id):set.delete(s.id);resumen()};return d}
-$("masSel").onchange=e=>{const c=CAT.find(x=>x.id===e.target.value),box=$("masSubs");box.innerHTML="";if(c)c.s.forEach(s=>box.appendChild(opSub(s,st.extra,c.t)))};
+function opSub(s,set){const d=document.createElement("label");d.className="op";
+  d.innerHTML=`<input type="checkbox" ${set.has(s.id)?"checked":""}><span class="t">${s.n}</span>`;
+  d.querySelector("input").onchange=e=>{e.target.checked?set.add(s.id):set.delete(s.id);render()};return d}
+// los contenidos que van en el nivel y eje elegidos, con todas sus temáticas marcadas
+function cargar(){st.conts=CAT.filter(c=>c.nivel===st.nivel&&c.eje===st.eje);st.subs=new Set(st.conts.flatMap(c=>c.s.map(s=>s.id)));st.abiertos.clear()}
+function filaCont(c){const n=c.s.filter(s=>st.subs.has(s.id)).length,on=n>0,fuera=c.nivel!==st.nivel||c.eje!==st.eje;
+  const d=document.createElement("div");d.className="crow";d.dataset.on=on;
+  d.innerHTML=`<label class="cab"><input type="checkbox" ${on?"checked":""}><span class="t">${c.t}<small>${fuera?c.nt+" · "+c.eje+" · ":""}${c.oa} · ${n===c.s.length?"todas las temáticas":n+" de "+c.s.length+" temáticas"}</small></span></label>`+
+    `<details ${st.abiertos.has(c.id)?"open":""}><summary>Elegir temáticas</summary><div class="sub"></div>${fuera?'<button class="lnk quitar">Quitar este contenido</button>':""}</details>`;
+  d.querySelector(".cab input").onchange=e=>{c.s.forEach(s=>e.target.checked?st.subs.add(s.id):st.subs.delete(s.id));render()};
+  const det=d.querySelector("details");det.ontoggle=()=>{det.open?st.abiertos.add(c.id):st.abiertos.delete(c.id)};
+  const box=d.querySelector(".sub");c.s.forEach(s=>box.appendChild(opSub(s,st.subs)));
+  const q=d.querySelector(".quitar");if(q)q.onclick=()=>{st.conts=st.conts.filter(x=>x!==c);c.s.forEach(s=>st.subs.delete(s.id));render()};
+  return d}
+$("masSel").onchange=e=>{const c=CAT.find(x=>x.id===e.target.value);if(!c)return;st.conts.push(c);c.s.forEach(s=>st.subs.add(s.id));st.abiertos.add(c.id);$("masBox").hidden=true;render()};
 $("btnMas").onclick=()=>{$("masBox").hidden=!$("masBox").hidden};
 $("mUna").onclick=()=>{st.modo="una";render()};$("mPlan").onclick=()=>{st.modo="plan";render()};
 $("pCarta").onclick=()=>{st.papel="carta";render()};$("pOficio").onclick=()=>{st.papel="oficio";render()};
 ["est","doc"].forEach(i=>$(i).oninput=resumen);
 $("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
 
-function seleccion(){return[...st.subs,...st.extra].sort().map(id=>subIdx[id]).filter(Boolean)}// orden del programa
+function seleccion(){return st.conts.flatMap(c=>c.s.filter(s=>st.subs.has(s.id)).map(s=>subIdx[s.id]))}// orden: contenidos del nivel y luego los agregados
+// contenido principal (título y OA): el primero con temáticas marcadas
+function principal(){const sel=seleccion();return sel.length?sel[0].c:null}
+function titulo(sel){const cs=[...new Set(sel.map(s=>s.c))];return cs.length===1?cs[0].t:cs.length===2?cs.map(x=>x.t.split(":")[0]).join(" y "):`${cs[0].eje}, ${cs.length} contenidos`}
 function nombreTipo(k){return TIPOS.find(t=>t.k===k).n}
 function resumen(){
-  const c=st.cont,sel=seleccion();
+  const c=principal(),sel=seleccion();
   $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
   $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
-  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+c.t.toLowerCase():"");
+  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():"");
   $("pObj").innerHTML=c?`<b style="color:#1E8449">Objetivo:</b> <b>${c.oa}:</b> ${c.oat}`:"<b style='color:#1E8449'>Objetivo:</b> se completa con el OA del contenido.";
   $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";
   $("papel").className="papel "+st.papel;$("tam").textContent=st.papel==="carta"?"Carta · 21,6 × 27,9 cm":"Oficio · 21,6 × 33 cm";
   guarda("mpm_hoja",{est:$("est").value,doc:$("doc").value,papel:st.papel});
-  let msg="";if(!c)msg="Elige un contenido.";else if(!sel.length)msg="Marca al menos un subtema.";
+  let msg="";if(!sel.length)msg="Marca al menos un contenido o temática.";
   else if(st.tipo==="ev"&&!Object.values(st.ev).some(Boolean))msg="Elige al menos una sección para la evaluación.";
   $("gen").disabled=!!msg;$("aviso").hidden=!msg;$("aviso").textContent=msg;
 }
@@ -296,8 +310,8 @@ function cuenta(foco,dif,n){// toma ejercicios sin repetir, reparte entre subtem
     for(const d of dif){const t=Math.min(l[d]-((pick[s.id]||{})[d]||0),Math.ceil(r/dif.length));if(t>0){pick[s.id]=pick[s.id]||{};pick[s.id][d]=(pick[s.id][d]||0)+t;r-=t}}
     falta+=Math.max(0,r)});return{pick,falta}}
 function receta(cl,idx){
-  const c=st.cont,h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
-  const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:c.t).toLowerCase();
+  const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
+  const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase();
   const base={tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
   if(cl.tipo==="al")Object.assign(base,{cantidad:12,dificultad:cl.dif});
@@ -318,7 +332,7 @@ function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];
   pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}
 const PILL={tp:"tp",al:"al",ti:"ti",ev:"ev"};
 $("gen").onclick=()=>{
-  const sel=seleccion(),c=st.cont,res=$("res");if(!c||!sel.length)return;
+  const sel=seleccion(),c=principal(),res=$("res");if(!c||!sel.length)return;
   const antes=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
   let clases,recetas=[];
   if(st.modo==="plan"){const n=Math.max(2,Math.min(20,+$("dias").value||5)),min=+$("minutos").value;clases=planificar(sel,n,min)}
@@ -327,11 +341,11 @@ $("gen").onclick=()=>{
   guarda("mpm_usados",usados);
   const despues=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
   const difTxt=d=>d.map(x=>({B:"básica",M:"media",A:"avanzada"}[x])).join(" + ");
-  let h=`<h3>Resultado</h3><dl class="kv"><dt>Curso</dt><dd>${c.nt} · ${c.t}</dd><dt>Subtemas</dt><dd>${sel.map(s=>s.n).join("; ")}</dd><dt>Hoja</dt><dd>${st.papel==="carta"?"Carta":"Oficio"}</dd><dt>PDF</dt><dd>${recetas.length} archivo${recetas.length>1?"s":""} (versión estudiante y docente con solucionario)</dd></dl>`;
+  let h=`<h3>Resultado</h3><dl class="kv"><dt>Nivel</dt><dd>${c.nt} · ${titulo(sel)}</dd><dt>Subtemas</dt><dd>${sel.map(s=>s.n).join("; ")}</dd><dt>Hoja</dt><dd>${st.papel==="carta"?"Carta":"Oficio"}</dd><dt>PDF</dt><dd>${recetas.length} archivo${recetas.length>1?"s":""} (versión estudiante y docente con solucionario)</dd></dl>`;
   if(st.modo==="plan"){h+=`<div class="tb"><table><thead><tr><th>Clase</th><th>Foco</th><th>Material</th><th>Nivel</th></tr></thead><tbody>`+
     clases.map((cl,i)=>`<tr><td>${i+1}</td><td>${cl.tipo==="ev"?"Todos los subtemas":cl.foco.map(s=>s.n).join("; ")}</td><td><span class="pill ${PILL[cl.tipo]}">${nombreTipo(cl.tipo)}</span>${cl.cierre?` <span class="pill ti">Ticket</span>`:""}</td><td>${difTxt(cl.dif)}</td></tr>`).join("")+`</tbody></table></div>`}
   else h+=`<p><span class="pill ${PILL[st.tipo]}">${nombreTipo(st.tipo)}</span> &nbsp;Nivel: ${st.dif==="P"?"progresiva":difTxt([st.dif])}</p>`;
-  h+=`<div class="norep"><b>Sin repetir:</b> esta generación usó ${antes-despues} ejercicios e ítems nuevos de tu cuenta. Quedan ${despues} sin usar en estos subtemas.</div>`;
+  h+=`<div class="norep"><b>Sin repetir:</b> los ejercicios y preguntas de esta generación no se volverán a usar en tu cuenta.</div>`;
   h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
   h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
   res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{minutos_clase:+$("minutos").value,planificacion:recetas},null,1);
@@ -341,6 +355,6 @@ $("gen").onclick=()=>{
   vista([...new Set(clases.flatMap(cl=>cl.cierre?[cl.tipo,cl.cierre]:[cl.tipo]))],sel);
 };
 // estado inicial: ejemplo cargado
-st.cont=CAT.find(c=>c.id==="7B-GEO-TRI")||CAT[0];st.nivel=st.cont.nivel;st.eje=st.cont.eje;st.subs=new Set(st.cont.s.slice(1,4).map(s=>s.id));
+cargar();
 render();
 </script>
