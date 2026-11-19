@@ -70,7 +70,7 @@ def plan_docente(plan, recetas, sels, minutos, hoja):
     tema = cats[0]["titulo"]
     clases = _clases(recetas, sels)
     oa = "; ".join(f"\\textbf{{{c['oa_numero']}:}} {c['oa_oficial']}" for c in cats)
-    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{tema}}}", r"\estiloplataforma",
+    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{tema}}}", r"\estiloplataforma", *L.colores_tex(recetas[0] if recetas else {}),
          f"\\def\\objetivohoja{{{oa}}}", r"\renewcommand{\lineaestudiante}{\par\smallskip"
          r"\ifdefined\objetivohoja\begin{tcolorbox}[colback=verdeC, colframe=verde, boxrule=0pt, leftrule=3pt, arc=0pt,"
          r" left=6pt, top=3pt, bottom=3pt]\small\textsf{\textbf{\textcolor{verde}{Objetivo:}}} \objetivohoja"
