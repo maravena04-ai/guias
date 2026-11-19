@@ -110,7 +110,7 @@
   \renewcommand{\tituloguia}[3]{%
     \begin{tcolorbox}[enhanced, colback=uc, colframe=uc, arc=4pt, boxrule=0pt, left=10pt, right=10pt, top=7pt,
       bottom=7pt, halign=center, fontupper=\color{white}]
-      {\LARGE\bfseries ##1}\if\relax\detokenize{##2}\relax\else\\[3pt]{\normalsize\itshape ##2}\fi
+      \hyphenpenalty=10000\exhyphenpenalty=10000{\LARGE\bfseries ##1}\if\relax\detokenize{##2}\relax\else\\[3pt]{\normalsize\itshape ##2}\fi
       \if\relax\detokenize{##3}\relax\else\\[3pt]{\small\sffamily ##3}\fi
     \end{tcolorbox}\lineaestudiante}%
   \renewcommand{\lineaestudiante}{\par\vspace{-2pt}\noindent

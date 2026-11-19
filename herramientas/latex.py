@@ -28,7 +28,7 @@ def figura(cod):
 
 _MARCA_INC = re.compile(r"(?:(?<=^)|(?<=[\s:;.,]))(?:([a-h])\)|\((i|ii|iii|iv|v|vi|vii|viii)\))(?=\s)")
 _ROMANOS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
-_SEP = r"(?:\s|\\\\|\\qquad|\\quad|\;|\\,|\\ |;)"
+_SEP = r"(?:\s|\\\\|\\qquad|\\quad|\\;|\\,|\\ |;)"
 
 
 def _limpia(t):
