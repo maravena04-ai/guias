@@ -407,6 +407,14 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 
 
 def _alternativas(alts):
+    """Alternativas cortas en una fila (4 columnas) o en 2x2; largas, una bajo otra."""
+    vis = [len(re.sub(r"\\[a-zA-Z]+|[{}$^_\\]", "", a)) for a in alts]
+    if len(alts) == 4 and not any("tikz" in a or "tabular" in a for a in alts) and max(vis) <= 34:
+        cols = 4 if max(vis) <= 12 else 2
+        cel = [f"{'ABCD'[i]})~{tx(a)}" for i, a in enumerate(alts)]
+        filas = [" & ".join(cel[i:i + cols]) + r" \\" for i in range(0, 4, cols)]
+        return ("\\nopagebreak\\par\\smallskip{\\renewcommand{\\arraystretch}{1.5}\\noindent\\begin{tabularx}{\\linewidth}{@{\\hspace{1.2em}}"
+                + "*{%d}{>{\\raggedright\\arraybackslash}X}@{}}" % cols + "\n".join(filas) + "\\end{tabularx}}")
     return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
             + "\n".join(f"\\item {tx(a)}" for a in alts) + "\n\\end{enumerate}")
 
