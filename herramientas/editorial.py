@@ -237,7 +237,11 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         t.append(f"\\edbanda{{Ponte a prueba: {len(prueba)} preguntas de selección múltiple}}"
                  f"{{{L.INSTR_SM} Tiempo sugerido: {5 * round(2.5 * len(prueba) / 5)} minutos.}}")
         for it in prueba:
-            t.append(f"\\begin{{edpregunta}}{_enunciado(L.tx(it['enunciado']))}{_alternativas(it)}\\end{{edpregunta}}")
+            en, m = L.tx(it['enunciado']), _FIG.match(L.tx(it['enunciado']))
+            if m and not m.group(3).strip():  # con gráfico: enunciado y alternativas a la izquierda, gráfico a la derecha
+                t.append(f"\\begin{{edpregunta}}\\ejfigalt{{{L.incisos(m.group(1))}}}{{{m.group(2)}}}{{{_alternativas(it)}}}\\end{{edpregunta}}")
+            else:
+                t.append(f"\\begin{{edpregunta}}{_enunciado(en)}{_alternativas(it)}\\end{{edpregunta}}")
     if not docente and prueba:
         t.append(r"\par\bigskip\edneed{12cm}\edbanda{Hoja de respuestas}{Rellena la alternativa elegida. "
                  r"Luego revisa con tu profesor o profesora.}")

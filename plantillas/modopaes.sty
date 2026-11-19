@@ -144,6 +144,10 @@
 \newcommand{\tema}[1]{\textbf{#1:}}
 \newcommand{\espacioresp}[1]{\vspace{#1}}
 \newcommand{\ejfig}[2]{#1\\\begin{center}#2\end{center}}
+% \ejfigalt{enunciado}{figura}{alternativas}: pregunta de alternativas con gráfico. El enunciado y, debajo, las
+% alternativas a la izquierda; el gráfico a la derecha. Sin cuadrícula de trabajo (preferencia del docente).
+\newcommand{\ejfigalt}[3]{\begin{minipage}[t]{0.55\linewidth}#1#3\end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering\adjustbox{max width=\linewidth,max totalheight=6.5cm}{#2}\end{minipage}}
 % \estiloplataforma: aspecto de las guías de la plataforma. armar_guia.py lo escribe justo antes de \begin{document}
 % (después de \estilobanco y de las definiciones de cada tipo de guía). Figuras 30 % más grandes, título en banda
 % de color, recuadro de datos, objetivo, rótulos de color, cuadrícula para responder y figura al lado del enunciado.

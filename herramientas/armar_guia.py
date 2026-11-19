@@ -432,6 +432,12 @@ def _plataforma(tex, r, cats, sel):
     tex = re.sub(r"\\par\\vspace\{([\d.]+)cm\}", lambda m: f"\\par\\espacioresp{{{max(1.0, float(m.group(1)))}cm}}", tex)
     fig = re.compile(r"(\\bloque\{(?:\\textbf\{)?)((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
                      r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}", re.S)
+    # alternativas con gráfico: enunciado y alternativas a la izquierda, gráfico a la derecha (sin cuadrícula)
+    figalt = re.compile(r"\\bloque\{\\textbf\{((?:(?!\\bloque\{|\\item ).)*?)\\\\\s*\\begin\{center\}"
+                        r"(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}\}"
+                        r"(\s*\\etiq\{[^{}]*\}\{[^{}]*\})(\\nopagebreak\\begin\{enumerate\}\[label=\\Alph\*\).*?\\end\{enumerate\})\}", re.S)
+    tex = figalt.sub(lambda m: "\\bloque{\\ejfigalt{\\textbf{" + m.group(1) + "}" + m.group(3) + "}{" + m.group(2) + "}{"
+                     + m.group(4) + "}}", tex)
     tex = fig.sub(lambda m: m.group(1) + "\\ejfig{" + m.group(2) + "}{" + m.group(3) + "}", tex)
     # una instrucción nunca queda sola al pie: no se permite el salto entre ella y su lista
     tex = re.sub(r"(?m)^(\\textit\{.*?)(\\par\\smallskip)?(\s*\n\s*\\begin\{enumerate\})",
