@@ -164,6 +164,7 @@ aside{position:sticky;top:max(12px,env(safe-area-inset-top,0px));display:grid;ga
 .pill.ti{background:var(--naranjoC);color:var(--naranjo)}.pill.ev{background:var(--rojo);color:var(--panel)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85rem;margin-bottom:10px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0}
+.norep.cambia{background:color-mix(in srgb,var(--azul) 10%,var(--panel))}
 .norep{background:var(--verdeC);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:.84rem;margin:10px 0}
 details{margin-top:10px}summary{cursor:pointer;color:var(--azul);font-weight:600;font-size:.86rem}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:.74rem;overflow-x:auto;max-height:260px}
@@ -687,6 +688,7 @@ $("gen").onclick=()=>{
     clases.map((cl,i)=>`<tr><td>${i+1}</td><td>${cl.tipo==="ev"?"Todos los subtemas":cl.foco.map(s=>s.n).join("; ")}</td><td><span class="pill ${PILL[cl.tipo]}">${nombreTipo(cl.tipo)}</span>${cl.cierre?` <span class="pill ti">Ticket</span>`:""}</td><td>${difTxt(cl.dif)}</td></tr>`).join("")+`</tbody></table></div>`}
   else h+=`<p><span class="pill ${PILL[st.tipo]}">${nombreTipo(st.tipo)}</span> &nbsp;Nivel: ${st.dif==="P"?"progresiva":difTxt([st.dif])}</p>`;
   h+=`<div class="norep"><b>Sin repetir:</b> los ejercicios y preguntas de esta generación no se volverán a usar en tu cuenta.</div>`;
+  h+=`<div class="norep cambia"><b>¿Algún ejercicio no te convence?</b> En la vista previa de la guía, cada ejercicio trae el botón <b>Cambiar</b>: elige <i>otro similar</i>, <i>uno más fácil</i> o <i>uno más difícil</i>. Solo cambia ese ejercicio; el resto de la guía queda igual.</div>`;
   h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
   h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
   res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{minutos_clase:+$("minutos").value,planificacion:recetas},null,1);

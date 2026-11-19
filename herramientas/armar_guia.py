@@ -14,12 +14,14 @@ Guías a pedido, a partir de una receta JSON (ver docs/RECETAS.md y recetas/):
 
 Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificultad, que no estén en la guía):
   python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-SM03 recetas/ejemplo_prueba.json
+Para aplicar el cambio, la receta lleva "cambiar": [{"id": ..., "por": "similar" | "facil" | "dificil"}]; ver aplicar_cambios.
 
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
 import json
 import re
 import os
 import random
+import zlib
 import subprocess
 import sys
 
@@ -280,10 +282,56 @@ def armar(r):
         pools = {"sm": sm, "vf": vf, "tp": tp,
                  "ej": [x for x in ejs if not r.get("actividades") or x["actividad"] in r["actividades"]]}
         sel = version_b(sel, pools, random.Random(r.get("semilla", 1) + 1))
+    if r.get("cambiar"):
+        acts = r.get("actividades")
+        pools = {"sm": sm, "vf": vf, "tp": tp, "ej": [x for x in ejs if not acts or x["actividad"] in acts]}
+        sel = aplicar_cambios(sel, pools, r["cambiar"], excl)
     k = _orden(orden)
     for t in sel:
         sel[t].sort(key=k)
     return cats, teo, sel
+
+
+_DIF = "BMA"
+
+
+def aplicar_cambios(sel, pools, cambios, excl=()):
+    """El docente cambia ejercicios de su guía. cambios: [{"id": ..., "por": "similar" | "facil" | "dificil"}].
+    Cada uno se reemplaza en su mismo lugar por otro del mismo subtema y tipo que no esté en la guía: de la misma
+    dificultad (similar), de una menor (facil) o de una mayor (dificil); si no hay, de la dificultad más cercana,
+    y si el subtema ya no tiene ejercicios libres, de otro subtema de la misma guía."""
+    usados = {x["id"] for v in sel.values() for x in v}
+    for c in cambios:
+        lugar = next(((t, i) for t, v in sel.items() for i, x in enumerate(v) if x["id"] == c["id"]), None)
+        if not lugar:
+            print(f"  aviso: {c['id']} no está en la guía; no se cambia")
+            continue
+        t, i = lugar
+        x = sel[t][i]
+        d = _DIF.index(x["dificultad"])
+        por = c.get("por", "similar")
+        orden = {"similar": [d], "facil": list(range(d - 1, -1, -1)) or [d],
+                 "dificil": list(range(d + 1, 3)) or [d]}[por]
+        orden += sorted({0, 1, 2} - set(orden), key=lambda k: abs(k - d))
+        libres = [y for y in pools[t] if y.get("tipo", "desarrollo") == x.get("tipo", "desarrollo")
+                  and y["id"] not in usados and y["id"] not in excl]
+        nuevo = None
+        # primero el mismo subtema; si ya se usaron todos, otro subtema de la misma guía
+        for cand in ([y for y in libres if y["subtema"] == x["subtema"]], libres):
+            for k in orden:
+                op = [y for y in cand if y["dificultad"] == _DIF[k]]
+                if op:
+                    nuevo = random.Random(zlib.crc32(c["id"].encode())).choice(sorted(op, key=lambda y: y["id"]))
+                    break
+            if nuevo:
+                break
+        if not nuevo:
+            print(f"  aviso: no quedan ejercicios libres para reemplazar {c['id']}")
+            continue
+        sel[t][i] = nuevo
+        usados.add(nuevo["id"])
+        print(f"  cambio: {c['id']} [{x['dificultad']}] -> {nuevo['id']} [{nuevo['dificultad']}] ({por})")
+    return sel
 
 
 def grupos_instruccion(ejs, docente):
