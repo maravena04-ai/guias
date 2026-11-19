@@ -362,7 +362,7 @@ def _plataforma(tex, r, cats, sel):
         pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
     import editorial as E
     teo = datos_receta(r)[1]
-    objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas())
+    objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas(), cats)
     pre.append(r"\def\objetivoguia{" + " ".join(L.tx(o) for o in objs) + "}")
     if r["tipo"] == "prueba":
         pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])

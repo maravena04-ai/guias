@@ -32,10 +32,17 @@ def _sin_dos_puntos(t):
     return t.strip().rstrip(":").strip()
 
 
-def objetivos_guia(r, subs, teo, nom):
-    """Objetivo de la guía: el de la receta (texto o lista) o uno por subtema (teoria_ampliada: objetivo)."""
+EJE = {"NUM": "Números", "ALG": "Álgebra y funciones", "GEO": "Geometría", "DAT": "Probabilidad y estadística",
+       "PRO": "Probabilidad y estadística", "EST": "Probabilidad y estadística"}
+
+
+def objetivos_guia(r, subs, teo, nom, cats=None):
+    """Objetivo de la guía: el de la receta (texto o lista), uno por subtema (teoria_ampliada: objetivo) o, en una
+    guía de muchas temáticas de varios contenidos, uno por contenido (su OA resumido)."""
     if r.get("objetivo"):
         return [r["objetivo"]] if isinstance(r["objetivo"], str) else list(r["objetivo"])
+    if cats and len(cats) > 1 and len(subs) > 8:
+        return [f"\\textbf{{{c['titulo']}:}} {c.get('oa_resumen') or c['oa_oficial']}" for c in cats]
     out = []
     for s in subs:
         a = teo.get(s, {}).get("_amp") or {}
@@ -49,8 +56,11 @@ def _objetivos(cats, objs):
          r"\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,label={\color{uc}\ding{51}}]"]
     t += [f"\\item {L.tx(o)}" for o in objs]
     t.append(r"\end{itemize}")
-    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\small" + " ".join(
-        f"\\textbf{{\\color{{uc}}{n} (Bases Curriculares):}} {o}" for n, o in oas if o) + "}")
+    if len(oas) > 1 and len(objs) == len(cats):  # un objetivo por contenido: ya llevan su OA resumido
+        pie = r"\textbf{\color{uc}Bases Curriculares:} " + ", ".join(n for n, _ in oas) + "."
+    else:
+        pie = " ".join(f"\\textbf{{\\color{{uc}}{n} (Bases Curriculares):}} {o}" for n, o in oas if o)
+    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\small " + pie + "}")
     t.append(r"\end{edobjetivos}")
     return t
 
@@ -147,6 +157,8 @@ def ponte_a_prueba(its, subs, n, excl, semilla):
 def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
     """Tex completo de la guía editorial. secs: grupos de ejercicios por subtema (armar_guia.tex_receta)."""
     hoja = r["hoja"]
+    if len(cats) > 1 and "tema_corto" not in r:  # encabezado: el eje, no el primer contenido
+        cab = dict(cab, tema_corto=EJE.get(cats[0].get("eje"), cats[0]["titulo"]) + f" ({len(cats)} contenidos)")
     subs = list(dict.fromkeys(s["subtema"] for s in secs))
     excl = set(r.get("excluir", [])) | {x["id"] for k in sel for x in sel[k]}
     prueba = ponte_a_prueba(its, subs, r.get("ponte_a_prueba", 10), excl, r.get("semilla", 1)) \
@@ -156,9 +168,15 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
          f"\\estiloeditorial{{{color(cats[0])}}}", r"\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}"
          f" \\textbullet\\ {len(sel['ej'])} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
-    t += _objetivos(cats, objetivos_guia(r, subs, teo, nom))
+    t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
+    varios = len(cats) > 1
+    cont = None
     for k, s in enumerate(subs, 1):
         b = teo[s]
+        c = next((x for x in cats if s.startswith(x["id"] + "-")), None)
+        if varios and c and c is not cont:  # guía de varios contenidos: banda al empezar cada uno
+            cont = c
+            t.append(r"\edneed{7cm}" + f"\\edbanda{{{c['titulo']}}}{{{c['oa_numero']}: {c.get('oa_resumen') or ''}}}")
         t.append(f"\\edtema{{{k}}}{{{b['titulo']}}}")
         t += _teoria(b)
         t.append(r"\edneed{7cm}\edsub{Ejercicios}")
