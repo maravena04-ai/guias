@@ -406,18 +406,6 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 """
 
 
-def enunciado_sm(e):
-    """Una pregunta de alternativas que es solo una expresión ("$10^3=$") recibe su instrucción."""
-    fuera = re.sub(r"\\[a-zA-Z]+", "", re.sub(r"\$[^$]*\$", "", e))
-    if re.search(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{2,}", fuera):
-        return e
-    m = re.fullmatch(r"\s*(\\mbox\{)?\$(.*?)\s*(=|\\approx)\s*\$(\})?\s*", e, re.S)
-    if not m:
-        return e
-    frase = "el valor aproximado de" if m.group(3) == "\\approx" else "el resultado de"
-    return f"¿Cuál es {frase} \\mbox{{${m.group(2)}$}}?"
-
-
 def _alternativas(alts):
     """Siempre una alternativa bajo otra (preferencia del docente)."""
     return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
@@ -449,7 +437,7 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         for it in sm:
             c, d = nombres[it["subtema"]], it["dificultad"]
             comp = it.get("complemento")
-            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(enunciado_sm(it['enunciado']))}}} \\etiq{{{c}}}{{{d}}}"
+            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
                      + (f"\\par\\smallskip{{\\centering {tx(comp)}\\par}}" if comp else "")
                      + _alternativas(it["alternativas"]) + "}")
         t.append(r"\end{enumerate}")
