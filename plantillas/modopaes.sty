@@ -145,10 +145,11 @@
 \newcommand{\espacioresp}[1]{\vspace{#1}}
 \newcommand{\ejfig}[2]{#1\\\begin{center}#2\end{center}}
 % \ejfigalt{enunciado}{figura}{alternativas}: pregunta de alternativas con gráfico. Primero el enunciado a todo el
-% ancho; debajo, las alternativas a la izquierda y el gráfico a la derecha. Sin cuadrícula (preferencia del docente).
+% ancho; debajo, las alternativas a la izquierda (centradas en altura respecto del gráfico) y el gráfico a la
+% derecha. Sin cuadrícula (preferencia del docente).
 \newcommand{\ejfigalt}[3]{#1\par\nopagebreak\smallskip\noindent
-  \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}#3\end{minipage}\hfill
-  \begin{minipage}[t]{0.47\linewidth}\vspace{0pt}\centering\adjustbox{max width=\linewidth,max totalheight=6.5cm}{#2}\end{minipage}}
+  \begin{minipage}[c]{0.5\linewidth}#3\end{minipage}\hfill
+  \begin{minipage}[c]{0.47\linewidth}\centering\adjustbox{max width=\linewidth,max totalheight=6.5cm}{#2}\end{minipage}}
 % \estiloplataforma: aspecto de las guías de la plataforma. armar_guia.py lo escribe justo antes de \begin{document}
 % (después de \estilobanco y de las definiciones de cada tipo de guía). Figuras 30 % más grandes, título en banda
 % de color, recuadro de datos, objetivo, rótulos de color, cuadrícula para responder y figura al lado del enunciado.
