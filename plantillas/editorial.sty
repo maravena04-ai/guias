@@ -51,7 +51,7 @@
 \newcounter{edpreg}
 % pregunta: recuadro con el número en un círculo; opcional: B, M o A (dificultad, arriba a la derecha).
 \newtcolorbox{edpregunta}[1][]{enhanced, breakable=false, arc=3pt, boxrule=0.6pt, colframe=uc!35, colback=white,
-  left=34pt, right=10pt, top=8pt, bottom=8pt, before skip=6pt, after skip=6pt, before upper={\stepcounter{edpreg}},
+  left=34pt, right=10pt, top=8pt, bottom=8pt, before skip=6pt, after skip=\dimexpr6pt+2mm\relax, before upper={\stepcounter{edpreg}},
   overlay={\node[circle, fill=uc, text=white, font=\bfseries\sffamily, minimum size=20pt, inner sep=0pt]
     at ([xshift=17pt, yshift=-17pt]frame.north west) {\theedpreg};
     \if\relax\detokenize{#1}\relax\else\node[fill=white, inner xsep=3pt, inner ysep=1pt, anchor=east]

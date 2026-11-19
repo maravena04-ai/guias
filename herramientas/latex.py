@@ -125,7 +125,7 @@ def colores_tex(r):
 
 
 def preambulo_banco(hoja=None):
-    return clase(hoja) + "\\setlist[enumerate]{label=\\textbf{\\arabic*.},itemsep=6pt}\n"
+    return clase(hoja) + "\\setlist[enumerate]{label=\\textbf{\\arabic*.},itemsep=\\dimexpr6pt+2mm\\relax}\n"
 
 
 ESPACIO_CM = {"linea": 0.8, "corto": 2, "medio": 3.8, "largo": 8}
@@ -402,7 +402,7 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 \newcommand{\etiq}[2]{\ifdocente\hfill{\scriptsize\textcolor{gray}{[#1 \textbullet\ #2]}}\fi}
 \newcommand{\vf}{\makebox[1.2cm]{\hrulefill}\ }
 \newcommand{\parte}[2]{\needspace{6\baselineskip}\section*{#1}\textit{#2}\par\smallskip}
-\setlist[enumerate]{label=\textbf{\arabic*.},itemsep=10pt}
+\setlist[enumerate]{label=\textbf{\arabic*.},itemsep=\dimexpr10pt+2mm\relax}
 """
 
 
@@ -443,14 +443,14 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         t.append(r"\end{enumerate}")
     if "VF" in partes and vf:
         t.append(f"\\parte{{{next(rom)}. Verdadero o falso}}{{Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.}}")
-        t.append(r"\begin{enumerate}[itemsep=7pt]")
+        t.append(r"\begin{enumerate}[itemsep=\dimexpr7pt+2mm\relax]")
         for it in vf:
             c, d = nombres[it["subtema"]], it["dificultad"]
             t.append(f"\\item \\dif{{{d}}} \\vf {tx(it['enunciado'])} \\etiq{{{c}}}{{{d}}}")
         t.append(r"\end{enumerate}")
     if "TP" in partes and tp:
         t.append(f"\\parte{{{next(rom)}. Términos pareados}}{{Escribe en cada línea la letra de la columna B que corresponde. En la columna B puede sobrar alguna opción.}}")
-        t.append(r"\begin{enumerate}[itemsep=14pt]")
+        t.append(r"\begin{enumerate}[itemsep=\dimexpr14pt+2mm\relax]")
         for it in tp:
             a, b = it["columna_a"], it["columna_b"]
             cuerpo = []
