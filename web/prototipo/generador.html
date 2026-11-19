@@ -283,6 +283,15 @@ body.dis .nav .pildora{display:none}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:600;color:var(--muted);text-decoration:none;padding:4px}
   .tabbar a[aria-current=page]{color:var(--azul)}
   body{padding-bottom:64px}}
+.autor{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--sombra)}
+.autor .av{width:150px;height:150px;border-radius:50%;background:linear-gradient(160deg,#1B3358,#0E1A2E);color:#D9B36A;display:grid;place-items:center;font-family:var(--f-tit);font-size:3rem;font-weight:700;letter-spacing:.02em;box-shadow:0 0 0 6px color-mix(in srgb,#D9B36A 25%,transparent)}
+.autor h2{font-family:var(--f-tit);font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:6px 0 10px}
+.autor p{margin:0 0 14px;color:var(--muted);max-width:70ch}
+.autor blockquote{margin:0 0 18px;padding:2px 0 2px 16px;border-left:3px solid #D9B36A;font-style:italic;color:var(--ink);max-width:70ch}
+.autor .datos{display:flex;flex-wrap:wrap;gap:10px}
+.autor .datos span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:.86rem}
+.autor .datos b{font-family:var(--f-tit);margin-right:4px}
+@media(max-width:700px){.autor{grid-template-columns:1fr;padding:24px;gap:20px;text-align:left}.autor .av{width:96px;height:96px;font-size:2rem}}
 .ctaF{max-width:1200px;margin:70px auto 0;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .ctaF div{background:var(--nv);color:#fff;border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
 .ctaF div::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:#1F4E8C;filter:blur(60px);opacity:.6}
@@ -368,6 +377,20 @@ body.dis .nav .pildora{display:none}
     <div class="bt d rev"><span class="ico">▤</span><h3>Carta u oficio</h3><p>Espacios de respuesta medidos según lo que se responde.</p></div>
     <div class="bt e rev"><span class="ico">●●●</span><h3>Dificultad graduada</h3><p>Básica, media y avanzada, o progresiva a lo largo de la guía.</p></div>
     <div class="bt f rev"><h3>Los cuatro ejes</h3><p>Contenidos ordenados según la secuencia del currículum.</p><div class="ejesB" id="ejesB"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="autor">
+  <div class="autor rev">
+    <div class="av" aria-hidden="true">MA</div>
+    <div>
+      <span class="eyebrow">Quién está detrás</span>
+      <h2>Hecha por un profesor de aula, para profesores de aula</h2>
+      <p>Soy Marcelo Aravena, profesor de matemática con 14 años de experiencia en el Liceo Bicentenario de Temuco. Tengo un magíster en Educación Matemática y otro en Matemática Aplicada, y soy autor de un libro con más de 1.700 ejercicios de preparación PAES, que también está disponible en la plataforma para que los estudiantes avancen a su ritmo.</p>
+      <p>Además, soy quien define el formato pedagógico de cada guía: el orden de los contenidos, cómo se gradúa la dificultad, qué se explica antes de cada ejercicio y cómo se presenta cada pregunta.</p>
+      <blockquote>Sé cuántas horas toma preparar una guía: buscar ejercicios, insertar imágenes, darle formato. Creé este generador para que ese tiempo vuelva a la sala de clases.</blockquote>
+      <div class="datos"><span><b>14</b>años en aula</span><span><b>2</b>magíster</span><span><b>+1.700</b>ejercicios PAES</span></div>
+    </div>
   </div>
 </section>
 
