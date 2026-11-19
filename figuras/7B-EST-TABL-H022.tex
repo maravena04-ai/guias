@@ -1,0 +1,23 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \fill[azul!50, draw=white, line width=1pt] (0,0) -- (90:1.7) arc[start angle=90, end angle=18, radius=1.7] -- cycle;
+  \node at (54:1.088) {$20\%$};
+  \fill[naranjo!50, draw=white, line width=1pt] (0,0) -- (18:1.7) arc[start angle=18, end angle=-18, radius=1.7] -- cycle;
+  \node at (0:1.088) {$10\%$};
+  \fill[verde!50, draw=white, line width=1pt] (0,0) -- (-18:1.7) arc[start angle=-18, end angle=-126, radius=1.7] -- cycle;
+  \node at (-72:1.088) {$30\%$};
+  \fill[morado!50, draw=white, line width=1pt] (0,0) -- (-126:1.7) arc[start angle=-126, end angle=-216, radius=1.7] -- cycle;
+  \node at (-171:1.088) {$25\%$};
+  \fill[turquesa!50, draw=white, line width=1pt] (0,0) -- (-216:1.7) arc[start angle=-216, end angle=-270, radius=1.7] -- cycle;
+  \node at (-243:1.088) {$15\%$};
+  \draw[line width=0.6pt] (0,0) circle (1.7);
+  \fill[azul!55, draw=azul!80!black] (2.3,0.89) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,1) {Pop};
+  \fill[naranjo!55, draw=naranjo!80!black] (2.3,0.39) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0.5) {Cumbia};
+  \fill[verde!55, draw=verde!80!black] (2.3,-0.11) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0) {Rock};
+  \fill[morado!55, draw=morado!80!black] (2.3,-0.61) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-0.5) {Clásica};
+  \fill[turquesa!55, draw=turquesa!80!black] (2.3,-1.11) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-1) {Reguetón};
+\end{tikzpicture}\end{center}

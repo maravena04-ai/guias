@@ -1,0 +1,23 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \fill[azul!50, draw=white, line width=1pt] (0,0) -- (90:1.7) arc[start angle=90, end angle=0, radius=1.7] -- cycle;
+  \node at (45:1.088) {$25\%$};
+  \fill[naranjo!50, draw=white, line width=1pt] (0,0) -- (0:1.7) arc[start angle=0, end angle=-36, radius=1.7] -- cycle;
+  \node at (-18:1.088) {$10\%$};
+  \fill[verde!50, draw=white, line width=1pt] (0,0) -- (-36:1.7) arc[start angle=-36, end angle=-144, radius=1.7] -- cycle;
+  \node at (-90:1.088) {$30\%$};
+  \fill[morado!50, draw=white, line width=1pt] (0,0) -- (-144:1.7) arc[start angle=-144, end angle=-216, radius=1.7] -- cycle;
+  \node at (-180:1.088) {$20\%$};
+  \fill[turquesa!50, draw=white, line width=1pt] (0,0) -- (-216:1.7) arc[start angle=-216, end angle=-270, radius=1.7] -- cycle;
+  \node at (-243:1.088) {$15\%$};
+  \draw[line width=0.6pt] (0,0) circle (1.7);
+  \fill[azul!55, draw=azul!80!black] (2.3,0.89) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,1) {Sur};
+  \fill[naranjo!55, draw=naranjo!80!black] (2.3,0.39) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0.5) {Ciudad};
+  \fill[verde!55, draw=verde!80!black] (2.3,-0.11) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0) {Campo};
+  \fill[morado!55, draw=morado!80!black] (2.3,-0.61) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-0.5) {Playa};
+  \fill[turquesa!55, draw=turquesa!80!black] (2.3,-1.11) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-1) {Norte};
+\end{tikzpicture}\end{center}

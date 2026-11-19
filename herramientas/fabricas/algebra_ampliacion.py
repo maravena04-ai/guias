@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from algebra_2m import RAIZ, habilidad_ejercicio  # noqa: E402
 
 ORIGEN = "ampliacion"
+POSTERIORES = {"graficos"}
 MEZCLA = {"B": 0.35, "M": 0.45, "A": 0.20}
 MINIMO = {"B": 5, "M": 6, "A": 4}
 TOTAL = 210
@@ -48,8 +49,12 @@ def ampliar(cod, specs, total=TOTAL, catalogo="algebra", habilidad=True):
     ruta = os.path.join(RAIZ, ent["carpeta"], "ejercicios.json")
     doc = json.load(open(ruta, encoding="utf-8"))
     ban = doc["banco"]
-    ban["secciones"] = [s for s in ban["secciones"] if s.get("origen") != ORIGEN]
-    ej = [e for e in doc["ejercicios"] if e.get("origen") != ORIGEN]
+    # lo que agregan scripts posteriores (p. ej. datos_graficos_7b.py, origen "graficos") se aparta y vuelve al final,
+    # para que no cambie la numeración de esta ampliación
+    post_s = [s for s in ban["secciones"] if s.get("origen") in POSTERIORES]
+    post_e = [e for e in doc["ejercicios"] if e.get("origen") in POSTERIORES]
+    ban["secciones"] = [s for s in ban["secciones"] if s.get("origen") not in POSTERIORES | {ORIGEN}]
+    ej = [e for e in doc["ejercicios"] if e.get("origen") not in POSTERIORES | {ORIGEN}]
     vistos = {_norm(e["enunciado"]) for e in ej}
     subs = [s["id"] for s in ent["subtemas"]]
     cnt = {s: {"B": 0, "M": 0, "A": 0} for s in subs}
@@ -128,7 +133,8 @@ def ampliar(cod, specs, total=TOTAL, catalogo="algebra", habilidad=True):
                 r["habilidad_verificada"] = False
             ej.append(r)
             nuevos += 1
-    doc["ejercicios"] = ej
+    ban["secciones"] += post_s
+    doc["ejercicios"] = ej + post_e
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
         f.write("\n")

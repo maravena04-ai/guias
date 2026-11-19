@@ -563,7 +563,8 @@ def ruta(cod):
 def ampliar(cod):
     p = ruta(cod)
     data = json.load(open(p, encoding="utf-8"))
-    base = [i for i in data["items"] if i.get("origen") != ORIGEN]
+    post = [i for i in data["items"] if i.get("origen") == "graficos"]  # de datos_graficos_7b.py: vuelven al final
+    base = [i for i in data["items"] if i.get("origen") not in (ORIGEN, "graficos")]
     nsm = sum(1 for i in base if i["tipo"] == "seleccion_multiple")
     nvf = sum(1 for i in base if i["tipo"] == "verdadero_falso")
     vistos = {i["enunciado"] for i in base}
@@ -598,7 +599,7 @@ def ampliar(cod):
                   "valor": g["v"], "justificacion": g["j"]}
         it.update({"habilidad": g["hab"], "habilidad_verificada": False, "origen": ORIGEN})
         nuevos.append(it)
-    data["items"] = base + nuevos
+    data["items"] = base + nuevos + post
     with open(p, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")

@@ -39,11 +39,22 @@ Fuentes: las 16 fichas del docente (en `/mnt/project-files/datos_azar/fuentes/`)
 ## Volumen
 Base: unas 90 preguntas por contenido. La ampliación (`datos_ampliacion.py`, con las plantillas de cada fábrica y las de `est_extra.py`) lleva cada contenido al triple: 3.699 ejercicios en total. `datos_items.py` agrega 606 ítems de alternativas y verdadero o falso (824 ítems en total).
 
+## Gráficos en 7B-EST-TABL (encargo del 19-11-2026)
+`datos_graficos_7b.py` (con los dibujos de `est_graficos.py`) agrega al contenido de tablas y gráficos de 7° básico:
+- 42 ítems de selección múltiple con gráfico o tabla dibujada (SM51 a SM92): barras simples, horizontales y dobles, pictograma, circular, líneas de una y dos series, histograma, polígono de frecuencias y tablas. Piden leer, comparar, calcular desde el gráfico, elegir el gráfico que corresponde a una tabla (I a IV) y detectar gráficos engañosos.
+- 35 ejercicios en 10 secciones nuevas: desarrollo con gráfico (varias preguntas sobre el mismo gráfico) y preguntas abiertas para construir el gráfico (la solución trae el gráfico correcto) o interpretarlo (con respuesta modelo).
+- `teoria_ampliada.json` con un gráfico de cada tipo para la guía teórico-práctica.
+
+Reglas de dibujo (pedidas por el docente): ningún texto tapa el gráfico. Las barras no llevan su valor encima, porque se lee en el eje, y los datos son múltiplos del paso, así que caen en una línea de la rejilla. La leyenda va a la derecha, fuera del gráfico. El eje deja una línea libre sobre el valor más alto y se alarga si hay muchas marcas. En el circular, el porcentaje va dentro solo en sectores de 10 % o más (los datos usan siempre 10 % o más). El enunciado no repite los datos que se leen en el gráfico.
+
+Lo agregado lleva `"origen": "graficos"`, figuras `-Hnnn` y `verificado: true` (el docente pidió agregarlo directo; las respuestas son calculadas). `datos_items.py` y la ampliación lo apartan y lo devuelven al final, así que no cambian su numeración.
+
 ## Regenerar
 ```
 python3 herramientas/fabricas/est_7b.py      # y est_8b, est_1m, est_2m, est_3m, est_4m
 python3 herramientas/fabricas/datos_items.py
 python3 herramientas/fabricas/datos_ampliacion.py
+python3 herramientas/fabricas/datos_graficos_7b.py
 python3 herramientas/figuras_svg.py
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 3M-EST-DISP --pdf
