@@ -114,6 +114,16 @@ def clase(hoja=None, pt=11):
             f"\\datoshoja{{{_esc(hoja.get('establecimiento', ''))}}}{{{_esc(hoja.get('docente', ''))}}}{{{hoja.get('logo', '')}}}\n")
 
 
+def colores_tex(r):
+    """Color de la guía elegido en la receta: "eje" (por defecto), "gris" o un color "#RRGGBB" institucional."""
+    c = str(r.get("color") or "eje").strip()
+    if c == "gris":
+        return [r"\coloresgris"]
+    if re.fullmatch(r"#?[0-9A-Fa-f]{6}", c):
+        return [f"\\coloresinst{{{c.lstrip('#').upper()}}}"]
+    return []
+
+
 def preambulo_banco(hoja=None):
     return clase(hoja) + "\\setlist[enumerate]{label=\\textbf{\\arabic*.},itemsep=6pt}\n"
 

@@ -365,7 +365,7 @@ def tex_receta(r, docente):
 
 def _plataforma(tex, r, cats, sel):
     """Aspecto de la plataforma (solo guías con hoja): ver \\estiloplataforma en modopaes.sty."""
-    pre = [r"\estiloplataforma"]
+    pre = [r"\estiloplataforma", *L.colores_tex(r)]
     oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
     if all(t for _, t in oas):
         pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")

@@ -180,7 +180,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         if r.get("ponte_a_prueba", 10) else []
     t = [L.preambulo_banco(hoja).replace(r"\usepackage{modopaes}", "\\usepackage{modopaes}\n\\usepackage{editorial}"),
          f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", r"\estiloplataforma",
-         f"\\estiloeditorial{{{color(cats[0])}}}", r"\begin{document}",
+         f"\\estiloeditorial{{{color(cats[0])}}}", *L.colores_tex(r), r"\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}"
          f" \\textbullet\\ {len(sel['ej'])} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
     t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
