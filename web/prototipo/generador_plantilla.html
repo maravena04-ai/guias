@@ -429,6 +429,7 @@ body.dis .nav .pildora{display:none}
     <h2><span class="num">4</span>Tipo de guía</h2>
     <div class="tipos" id="tipos"></div>
     <div id="evalOps" class="evalg" hidden></div>
+    <div id="alOps" class="evalg" hidden><label class="op"><span class="t">Preguntas de alternativas</span><input type="number" class="alN" min="4" max="40" aria-label="Cantidad de preguntas de alternativas"></label></div>
   </section>
 
   <section class="paso" id="paso5">
@@ -439,6 +440,7 @@ body.dis .nav .pildora{display:none}
     <div class="dias" id="diasBox" hidden>
       <label class="campo">Clases<input id="dias" type="number" min="2" max="20" value="5"></label>
       <label class="campo">Minutos por clase<select id="minutos"><option>45</option><option selected>90</option></select></label>
+      <label class="campo">Preguntas por clase de alternativas<input class="alN" type="number" min="4" max="40"></label>
       <span class="ayuda" style="margin:0">La plataforma reparte los subtemas clase a clase y cierra con evaluación.</span>
     </div>
   </section>
@@ -506,7 +508,7 @@ const EJE_IC={"Números":"½","Álgebra y funciones":"x²","Geometría":"△","P
 const TIPO_IC={tp:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 1",al:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",ti:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10",ev:"M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12l3 3 5-6"};
 function ico(d){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
 
-const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null};
+const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12};
 function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let usados=lee("mpm_usados",{});
@@ -532,6 +534,8 @@ function render(){
     d.innerHTML=`<input type="checkbox" id="ev_${o.k}" ${st.ev[o.k]?"checked":""}><span class="t">${o.n}</span><input type="number" id="evn_${o.k}" min="1" max="30" value="${st.evn[o.k]}" aria-label="Cantidad de ${o.n}">`;
     eo.appendChild(d);d.querySelector("input[type=checkbox]").onchange=e=>{st.ev[o.k]=e.target.checked;resumen()};
     d.querySelector("input[type=number]").oninput=e=>{st.evn[o.k]=Math.max(1,+e.target.value||1);resumen()}});
+  $("alOps").hidden=st.tipo!=="al"||st.modo==="plan";
+  document.querySelectorAll(".alN").forEach(i=>{i.value=st.alN;i.oninput=e=>{st.alN=Math.max(4,Math.min(40,+e.target.value||12));document.querySelectorAll(".alN").forEach(o=>{if(o!==i)o.value=st.alN});resumen()}});
   // modo y dificultad
   $("mUna").setAttribute("aria-pressed",st.modo==="una");$("mPlan").setAttribute("aria-pressed",st.modo==="plan");$("diasBox").hidden=st.modo!=="plan";
   const df=$("difs");df.innerHTML="";DIFS.forEach(([k,n,d])=>{const b=btn(df,{},n);b.setAttribute("aria-pressed",st.dif===k);b.onclick=()=>{st.dif=k;render()}});
@@ -590,7 +594,7 @@ function planificar(sel,n,min){
   else{const tot=s=>s.B+s.M+s.A;let extra=mm-k;const orden=sel.map((s,i)=>[tot(s),i]).sort((a,b)=>b[0]-a[0]);let j=0;while(extra-->0){reparto[orden[j%k][1]]++;j++}}
   if(mm<k){const grupos=Array.from({length:mm},()=>[]);sel.forEach((s,i)=>grupos[Math.floor(i*mm/k)].push(s));
     grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:g.length>1?porEj*g.length:(min>=90?10:6)}))}
-  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?(min>=90?10:6):12})});
+  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?(min>=90?10:6):st.alN})});
   clases.forEach((cl,i)=>{if(!cl.dif)cl.dif=difDe(i,n)});
   if(conEval)clases.push({foco:sel,tipo:"ev",cierre:null,dif:difDe(n-1,n),ej:0});
   return clases}
@@ -603,14 +607,14 @@ function receta(cl,idx){
   const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase();
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
-  if(cl.tipo==="al")Object.assign(base,{cantidad:12,dificultad:cl.dif});
+  if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:4,dificultad:null,completar:true});
   if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
 function usar(cl){// registra lo usado para que no se repita en la cuenta
   cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
     if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
-    if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?12:3)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
+    if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?st.alN:3)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
     if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab)u.A=(u.A||0)+Math.min(l.A,Math.ceil(st.evn.ab/f))}})}
 const PREV = __PREVIAS__;
 const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
