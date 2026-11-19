@@ -129,7 +129,7 @@ def _enunciado(txt):
     """Si el enunciado trae una figura al final, la pone al lado del texto (\\ejfig)."""
     m = _FIG.match(txt)
     if m and not m.group(3).strip():
-        return f"\\ejfig{{{m.group(1)}}}{{{m.group(2)}}}"
+        return f"\\ejfig{{{L.incisos(m.group(1))}}}{{{m.group(2)}}}"
     return txt
 
 

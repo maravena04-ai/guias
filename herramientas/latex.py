@@ -26,6 +26,54 @@ def figura(cod):
     return _cache_fig[cod]
 
 
+_MARCA_INC = re.compile(r"(?:(?<=^)|(?<=[\s:;.,]))(?:([a-h])\)|\((i|ii|iii|iv|v|vi|vii|viii)\))(?=\s)")
+_ROMANOS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+_SEP = r"(?:\s|\\\\|\\qquad|\\quad|\;|\\,|\\ |;)"
+
+
+def _limpia(t):
+    t = re.sub(r"^" + _SEP + "+", "", t)
+    t = re.sub(_SEP + "+$", "", t)
+    return re.sub(r"\s*\\\\\s*", " ", t).strip()
+
+
+def _tabla_incisos(items):
+    filas = []
+    for k in range(0, len(items), 2):
+        par = items[k:k + 2] + [("", "")] * (2 - len(items[k:k + 2]))
+        filas.append(" & ".join(f"\\textbf{{{l}}}\\ {x}" if l else "" for l, x in par) + r"\\")
+    return (r"{\renewcommand{\arraystretch}{1.35}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X"
+            r">{\raggedright\arraybackslash}X@{}}" + "".join(filas) + r"\end{tabularx}}")
+
+
+def incisos(t):
+    """Enunciado con incisos en línea (a) ... b) ... o (i) ... (ii) ...): el texto común arriba y los incisos en una
+    tabla de dos columnas. Si no hay al menos dos incisos seguidos desde a) o (i), o el enunciado trae figura o tabla,
+    queda igual."""
+    if not t or "tikzpicture" in t or "tabular" in t:
+        return t
+    ms = list(_MARCA_INC.finditer(t))
+    let = [m for m in ms if m.group(1)]
+    rom = [m for m in ms if m.group(2)]
+    ok_let = len(let) >= 2 and [m.group(1) for m in let] == list("abcdefgh"[:len(let)])
+    ok_rom = len(rom) >= 2 and [m.group(2) for m in rom] == _ROMANOS[:len(rom)]
+    usar = sorted((let if ok_let else []) + (rom if ok_rom else []), key=lambda m: m.start())
+    if not usar or not ok_let:
+        return t
+    tramos = [(m, t[m.end():(usar[i + 1].start() if i + 1 < len(usar) else len(t))]) for i, m in enumerate(usar)]
+    base = _limpia(t[:usar[0].start()])
+    bloques, actual, tipo = [], [], None
+    for m, x in tramos:
+        tp = "l" if m.group(1) else "r"
+        if tp != tipo and actual:
+            bloques.append(actual)
+            actual = []
+        tipo = tp
+        actual.append((m.group(0), _limpia(x)))
+    bloques.append(actual)
+    return base + "".join(r"\par\nopagebreak\smallskip" + _tabla_incisos(b) for b in bloques)
+
+
 def tx(s):
     """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
     if s is None:

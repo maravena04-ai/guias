@@ -310,6 +310,8 @@ def minutos(sel):
 
 def tex_receta(r, docente):
     cats, teo, sel = armar(r)
+    if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
+        sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
     if not docente and r.get("espacio_respuesta"):
         sel["ej"] = [dict(e, _espacio_tex=L.espacio_tex(e["_esp"])) for e in sel["ej"]]
     dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
