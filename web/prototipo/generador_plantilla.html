@@ -89,6 +89,17 @@ aside{position:sticky;top:max(12px,env(safe-area-inset-top,0px));display:grid;ga
 .p-tit{background:#1F5FA8;color:#fff;text-align:center;border-radius:3px;padding:5px;margin:6px 0 4px;font-weight:700;font-size:9px}
 .p-datos{border:1px solid #1F5FA8;background:#EEF4FC;border-radius:2px;padding:3px 4px;font-size:6px}
 .p-obj{border-left:2px solid #1E8449;background:#E2F4E8;padding:3px 4px;margin-top:3px;font-size:6px}
+.p-obj{border:1px solid #1F5FA8;border-left-width:1px;background:#fff;border-radius:3px;padding:0;overflow:hidden}
+.p-obj .h{background:#1F5FA8;color:#fff;font-weight:700;padding:2px 4px}.p-obj ul{margin:2px 0 0;padding:0 4px 0 12px}.p-obj li::marker{content:"✓ ";color:#1F5FA8}
+.p-obj .oa{border-top:1px solid #C9DDF4;margin:2px 4px 0;padding:2px 0 3px;color:#1F5FA8}
+.p-tema{display:flex;align-items:center;gap:4px;margin-top:6px;border-bottom:1px solid #1F5FA8;padding-bottom:2px}
+.p-tema span{background:#1F5FA8;color:#fff;border-radius:2px;padding:1px 4px;font-weight:700}.p-tema b{color:#1F5FA8;font-size:8px}
+.p-caja{border-left:2px solid #1F5FA8;background:#EEF4FB;border-radius:2px;margin-top:6px;padding:5px 4px 3px;position:relative;min-height:10px}
+.p-caja i{position:absolute;top:-4px;left:5px;font-style:normal;font-weight:700;color:#fff;background:#1F5FA8;border-radius:2px;padding:0 3px;font-size:5px}
+.p-caja.ej{border-color:#6B7280;background:#F3F4F6}.p-caja.ej i{background:#6B7280}
+.p-caja.err{border-color:#B91C1C;background:#FDF2F2}.p-caja.err i{background:#B91C1C}
+.p-preg{display:flex;gap:4px;border:1px solid #C9DDF4;border-radius:3px;padding:3px;margin-top:6px}
+.p-preg>span{background:#1F5FA8;color:#fff;border-radius:50%;width:9px;height:9px;display:grid;place-items:center;font-size:5px;flex:none}
 .p-lin{height:4px;background:#E3E8EF;border-radius:2px;margin-top:5px}
 .p-cuad{height:22px;margin-top:5px;border:1px solid #C9DDF4;background-image:linear-gradient(#E3EDF9 1px,transparent 1px),linear-gradient(90deg,#E3EDF9 1px,transparent 1px);background-size:5px 5px}
 .p-pie{text-align:right;color:#1F5FA8;font-size:6px;margin-top:6px}
@@ -112,6 +123,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
 .vista h2{font-family:var(--f-tit);font-size:1.05rem;margin:0 0 4px}
 .vista .chips{margin:10px 0 12px}
 .vista{min-width:0;max-width:100%;overflow:hidden}
+aside,main{min-width:0}aside{grid-template-columns:minmax(0,1fr)}.kv dd{min-width:0;overflow-wrap:anywhere}
 .paginas{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;max-width:100%}
 .paginas img{height:auto;width:min(420px,85vw);flex:none;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);background:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -189,8 +201,12 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:
       <div class="p-tit" id="pTit"></div>
       <div class="p-datos"><b>Nombre:</b> ………………………… <b>RUT:</b> ……… <b>Curso:</b> …… <b>Fecha:</b> ……</div>
       <div class="p-obj" id="pObj"></div>
-      <div class="p-lin" style="width:90%"></div><div class="p-lin" style="width:75%"></div>
-      <div class="p-cuad"></div><div class="p-lin" style="width:82%"></div><div class="p-cuad"></div>
+      <div class="p-tema"><span>Tema 1</span><b id="pTema"></b></div>
+      <div class="p-lin" style="width:96%"></div><div class="p-lin" style="width:88%"></div><div class="p-lin" style="width:70%"></div>
+      <div class="p-caja def"><i>Definición</i></div>
+      <div class="p-caja ej"><i>Ejemplo resuelto 1</i><div class="p-lin" style="width:80%"></div><div class="p-lin" style="width:60%"></div></div>
+      <div class="p-caja err"><i>Error frecuente</i></div>
+      <div class="p-preg"><span>1</span><div style="flex:1"><div class="p-lin" style="width:85%;margin-top:0"></div><div class="p-cuad"></div></div></div>
       <div class="p-pie">1 / 3</div>
     </div>
     <p class="tam" id="tam"></p>
@@ -284,7 +300,9 @@ function resumen(){
   $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
   $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
   $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():"");
-  $("pObj").innerHTML=c?`<b style="color:#1E8449">Objetivo:</b> <b>${c.oa}:</b> ${c.oat}`:"<b style='color:#1E8449'>Objetivo:</b> se completa con el OA del contenido.";
+  $("pObj").innerHTML=`<div class="h">Al terminar esta guía serás capaz de…</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
+    (c?`<div class="oa"><b>${[...new Set(sel.map(x=>x.c.oa))].join(", ")} (Bases Curriculares):</b> ${c.oat.length>140?c.oat.slice(0,140)+"…":c.oat}</div>`:"");
+  $("pTema").textContent=sel.length?sel[0].n:"";
   $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";
   $("papel").className="papel "+st.papel;$("tam").textContent=st.papel==="carta"?"Carta · 21,6 × 27,9 cm":"Oficio · 21,6 × 33 cm";
   guarda("mpm_hoja",{est:$("est").value,doc:$("doc").value,papel:st.papel});
@@ -326,9 +344,9 @@ function usar(cl){// registra lo usado para que no se repita en la cuenta
 const PREV = __PREVIAS__;
 const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
 function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];
-  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}. Esta muestra es de 7° básico, triángulos; la tuya lleva tus subtemas (${sel.map(s=>s.n).join("; ")}), tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
+  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios con cuadrícula y Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
   const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
-    const pg=$("paginas");pg.innerHTML="";[1,2].forEach(n=>{const src=PREV[`${ARCH[act]}_${st.papel}-${n}`];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n}`;pg.appendChild(i)}})};
+    const pg=$("paginas");pg.innerHTML="";[1,2,3,4].forEach(n=>{const src=PREV[`${ARCH[act]}_${st.papel}-${n}`];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n}`;pg.appendChild(i)}})};
   pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}
 const PILL={tp:"tp",al:"al",ti:"ti",ev:"ev"};
 $("gen").onclick=()=>{
