@@ -233,7 +233,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
     if prueba:
         t.append(r"\newpage\markboth{Ponte a prueba}{}\setcounter{edpreg}{0}")
         t.append(f"\\edbanda{{Ponte a prueba: {len(prueba)} preguntas de selección múltiple}}"
-                 f"{{Marca una sola alternativa. Tiempo sugerido: {5 * round(2.5 * len(prueba) / 5)} minutos.}}")
+                 f"{{{L.INSTR_SM} Tiempo sugerido: {5 * round(2.5 * len(prueba) / 5)} minutos.}}")
         for it in prueba:
             t.append(f"\\begin{{edpregunta}}{_enunciado(L.tx(it['enunciado']))}{_alternativas(it)}\\end{{edpregunta}}")
     if not docente and prueba:

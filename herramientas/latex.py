@@ -406,6 +406,11 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 """
 
 
+INSTR_SM = ("Lee con atención cada pregunta y resuélvela en el espacio en blanco de la hoja. Luego encierra en un círculo "
+            "la letra de la alternativa correcta. Cada pregunta tiene una sola respuesta correcta; si marcas más de una, "
+            "la respuesta se considera incorrecta.")
+
+
 def _alternativas(alts):
     """Siempre una alternativa bajo otra (preferencia del docente)."""
     return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
@@ -432,7 +437,7 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
            [f"\\begin{{center}}{{\\LARGE\\bfseries {titulo}}}\\\\[4pt]{subtitulo}\\end{{center}}", r"\lineaestudiante"])]
     rom = iter(["I", "II", "III"])
     if "SM" in partes and sm:
-        t.append(f"\\parte{{{next(rom)}. Selección múltiple}}{{Marca la alternativa correcta. Solo una es correcta.}}")
+        t.append(f"\\parte{{{next(rom)}. Selección múltiple}}{{{INSTR_SM}}}")
         t.append(r"\begin{enumerate}")
         for it in sm:
             c, d = nombres[it["subtema"]], it["dificultad"]
