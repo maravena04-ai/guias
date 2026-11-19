@@ -70,6 +70,8 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 ## Pendiente (próxima sesión)
 - Confirmar en la Base Curricular impresa: 8° OA 2 (frase "en el contexto de la resolución de problemas") y 8° OA 3 ("la multiplicación y la división" o "la multiplicación y división").
 - Verificar OA de 3° medio (complejos) y 4° medio (financiera), que no estaban en la lista.
+- Solucionario explicado paso a paso para los ejercicios de desarrollo (hoy ~90 % trae solo el resultado). Partir por dificultad M y A. Acordado con el docente el 19-11-2026; hacerlo en una sesión dedicada.
+- Revisar y aprobar las 150 alternativas propuestas de 4M geometría analítica (/mnt/project-files/plataforma/plan_4m_geometria_analitica/propuesta_alternativas_4M_geometria_analitica.pdf) y regenerar la planificación 4M con clases de alternativas.
 
 ## Hecho en v3 (noviembre 2026, reorganización)
 - Proyecto en Git, una sola copia de `modopaes.sty`, lo generado fuera del repositorio.
