@@ -1,0 +1,137 @@
+% =====================================================================
+%  editorial.sty · Estilo editorial de las guías teórico-prácticas de la plataforma
+%  Mezcla la ficha de trabajo del docente (explicación en párrafos, pasos a seguir, ejemplos resueltos paso a paso,
+%  ejercicios en una columna con cuadrícula) con el formato de guía de estudio de editorial: cajas con título
+%  (Definición, Propiedad, Ejemplo resuelto, Error frecuente, Estrategia), objetivos al inicio, preguntas en recuadro
+%  numerado, "Ponte a prueba", hoja de respuestas y solucionario comentado. Sin portada, índice ni columnas.
+%  Se carga después de modopaes (armar_guia.py / editorial.py) y se activa con \estiloeditorial{color}.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{editorial}[2026/11/18 v0.1 Guía editorial @modopaesmate]
+\RequirePackage{mathpazo}
+\RequirePackage{pifont,tabularx,booktabs}
+\usetikzlibrary{positioning}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+
+\definecolor{tinta}{HTML}{1F2937}
+\definecolor{gris}{HTML}{6B7280}
+\definecolor{grisclaro}{HTML}{F3F4F6}
+\definecolor{alerta}{HTML}{B91C1C}
+\definecolor{tip}{HTML}{A16207}
+\definecolor{ed-numeros}{HTML}{0F766E}
+\definecolor{ed-algebra}{HTML}{4338CA}
+\definecolor{ed-geometria}{HTML}{1F5FA8}
+\definecolor{ed-datos}{HTML}{C2410C}
+\colorlet{uc}{ed-geometria}
+
+% ---------- Cajas didácticas ----------
+\tcbset{edbase/.style={enhanced, breakable=false, arc=3pt, boxrule=0pt, left=10pt, right=10pt, top=11pt, bottom=5pt,
+  before skip=10pt, after skip=8pt, fonttitle=\bfseries\sffamily\small, coltitle=white,
+  attach boxed title to top left={xshift=8pt, yshift=-8pt}, boxed title style={arc=2pt, boxrule=0pt}}}
+\newtcolorbox{eddefinicion}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc},
+  boxed title style={colback=uc}, title={#1}}
+\newtcolorbox{edpropiedad}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc!70!black},
+  boxed title style={colback=uc!70!black}, title={#1}}
+\newtcolorbox{edejemplo}[1]{edbase, colback=grisclaro, colframe=gris, borderline west={3pt}{0pt}{gris},
+  boxed title style={colback=gris}, title={#1}}
+\newtcolorbox{ederror}{edbase, colback=alerta!5, colframe=alerta, borderline west={3pt}{0pt}{alerta},
+  boxed title style={colback=alerta}, title={\ding{55}\ Error frecuente}}
+\newtcolorbox{edconsejo}{edbase, colback=tip!7, colframe=tip, borderline west={3pt}{0pt}{tip},
+  boxed title style={colback=tip}, title={\ding{72}\ Estrategia del experto}}
+\newtcolorbox{edimportante}{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc!70!black},
+  boxed title style={colback=uc!70!black}, title={¡Importante!}}
+\newtcolorbox{edobjetivos}[1]{enhanced, arc=4pt, boxrule=0.8pt, colframe=uc, colback=white, left=10pt, right=10pt,
+  top=4pt, bottom=4pt, title={\bfseries\sffamily #1}, colbacktitle=uc, coltitle=white}
+
+% ---------- Preguntas y ejercicios en recuadro numerado ----------
+% \edpuntos{B|M|A}: dificultad del ejercicio (uno, dos o tres puntos) en la esquina del recuadro.
+\newcommand{\edpuntos}[1]{\ifx B#1\def\edn{1}\fi\ifx M#1\def\edn{2}\fi\ifx A#1\def\edn{3}\fi
+  \foreach \k in {1,2,3}{\ifnum\k>\edn\relax\draw[uc!45] (0.22*\k,0) circle (2.4pt);\else\fill[uc] (0.22*\k,0) circle (2.4pt);\fi}}
+\newcounter{edpreg}
+% pregunta: recuadro con el número en un círculo; opcional: B, M o A (dificultad, arriba a la derecha).
+\newtcolorbox{edpregunta}[1][]{enhanced, breakable=false, arc=3pt, boxrule=0.6pt, colframe=uc!35, colback=white,
+  left=34pt, right=10pt, top=8pt, bottom=8pt, before skip=6pt, after skip=6pt, before upper={\stepcounter{edpreg}},
+  overlay={\node[circle, fill=uc, text=white, font=\bfseries\sffamily, minimum size=20pt, inner sep=0pt]
+    at ([xshift=17pt, yshift=-17pt]frame.north west) {\theedpreg};
+    \if\relax\detokenize{#1}\relax\else\node[fill=white, inner xsep=3pt, inner ysep=1pt, anchor=east]
+      at ([xshift=-10pt]frame.north east) {\tikz{\edpuntos{#1}}};\fi}}
+
+\newcommand{\edalt}[1]{\tikz[baseline=(x.base)]\node[draw=uc, circle, inner sep=0.8pt, minimum size=14pt,
+  font=\footnotesize\bfseries\sffamily, text=uc](x){#1};}
+% Alternativas cortas en dos filas (A B / C D) o largas, una por línea.
+\newcommand{\edalternativas}[4]{\par\smallskip{\renewcommand{\arraystretch}{1.3}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \edalt{A}\,#1 & \edalt{B}\,#2\\[6pt] \edalt{C}\,#3 & \edalt{D}\,#4\end{tabularx}}}
+\newcommand{\edalternativasL}[4]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}
+    \edalt{A}\,#1\\[4pt] \edalt{B}\,#2\\[4pt] \edalt{C}\,#3\\[4pt] \edalt{D}\,#4\end{tabularx}}
+
+% ---------- Títulos ----------
+% \edneed{alto}: salta de página solo si no cabe "alto" (como \needspace, pero sin el \penalty-100 que, con cajas
+% que no se cortan, hacía saltar antes de tiempo y dejaba media página en blanco).
+\makeatletter
+\newcommand{\edneed}[1]{\par\begingroup\dimen@=#1\relax\dimen@ii=\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\penalty-10000\fi\endgroup}
+\makeatother
+% \edtema{n}{título}: banda "Tema n" y título del subtema, con línea; el título va al encabezado de la página.
+\newcommand{\edtema}[2]{\edneed{12\baselineskip}\par\bigskip\markboth{#2}{}\setcounter{edpreg}{0}\noindent
+  \begin{tikzpicture}[baseline=(t.base)]
+    \node[fill=uc, text=white, rounded corners=4pt, inner xsep=9pt, inner ysep=6pt, font=\large\bfseries\sffamily] (n) {Tema #1};
+    \node[right=10pt of n, text=uc, font=\Large\bfseries, anchor=west, text width=\linewidth-3.6cm, align=left] (t) {#2};
+  \end{tikzpicture}\par\nobreak\vspace{-4pt}{\color{uc}\rule{\linewidth}{1.2pt}}\par\nobreak\smallskip}
+% \edsub{título}: subtítulo con punto de color (Pasos a seguir, Ejemplos resueltos, Ejercicios).
+\newcommand{\edsub}[1]{\edneed{6\baselineskip}\par\medskip\noindent{\large\bfseries\color{uc}%
+  \tikz[baseline=-0.6ex]\node[fill=uc, circle, inner sep=2.2pt]{};\hspace{8pt}#1}\par\nobreak\smallskip}
+% \edbanda{título}{bajada}: banda de apertura (Ponte a prueba, Hoja de respuestas).
+\newcommand{\edbanda}[2]{\par\medskip\begin{tcolorbox}[enhanced, colback=uc, colframe=uc, arc=4pt, coltext=white,
+  halign=center, top=6pt, bottom=6pt]\large\bfseries\sffamily #1\if\relax\detokenize{#2}\relax\else\\[2pt]
+  \normalsize\mdseries #2\fi\end{tcolorbox}}
+\newcommand{\edcabsol}[1]{\begin{tcolorbox}[colback=uc, colframe=uc, coltext=white, arc=3pt, top=3pt, bottom=3pt,
+  left=8pt]\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\edsol}[2]{\item[{\tikz[baseline=(x.base)]\node[fill=uc, text=white, rounded corners=2pt,
+  font=\footnotesize\bfseries\sffamily, inner sep=3pt](x){#1};}] #2}
+% Hoja de respuestas: \edhoja{n}  (n preguntas de A a D, en filas de diez)
+\newcommand{\edhoja}[1]{\begin{tikzpicture}
+  \foreach \n in {1,...,#1}{\pgfmathtruncatemacro\col{(\n-1)/10}\pgfmathtruncatemacro\fil{mod(\n-1,10)+1}
+    \node[font=\small\bfseries] at (5*\col, -0.62*\fil) {\n.};
+    \foreach \l [count=\c] in {A,B,C,D}
+      \node[draw=uc, circle, minimum size=15pt, inner sep=0pt, font=\scriptsize, text=uc] at (5*\col+0.25+0.75*\c, -0.62*\fil) {\l};}
+  \end{tikzpicture}}
+
+% ---------- Activación ----------
+% \estiloeditorial{color}: después de \estiloplataforma. Encabezado con el tema actual, número de página en un
+% círculo, título en banda, recuadro de datos y cajas de la ficha (importante, observación, recordemos) con el
+% estilo de las cajas didácticas.
+\newcommand{\estiloeditorial}[1]{%
+  \colorlet{uc}{#1}\color{tinta}\raggedbottom%
+  \renewcommand{\headrule}{{\color{uc}\hrule height 0.8pt}}%
+  \fancyfoot{}\fancyfoot[C]{\tikz{\node[circle, fill=uc, text=white, inner sep=2pt, minimum size=18pt,
+    font=\small\bfseries\sffamily]{\thepage};}}%
+  \renewcommand{\tituloguia}[3]{%
+    \begin{tcolorbox}[enhanced, colback=uc, colframe=uc, arc=4pt, boxrule=0pt, left=10pt, right=10pt, top=7pt,
+      bottom=7pt, halign=center, fontupper=\color{white}]
+      {\LARGE\bfseries ##1}\if\relax\detokenize{##2}\relax\else\\[3pt]{\normalsize\itshape ##2}\fi
+      \if\relax\detokenize{##3}\relax\else\\[3pt]{\small\sffamily ##3}\fi
+    \end{tcolorbox}\lineaestudiante}%
+  \renewcommand{\lineaestudiante}{\par\vspace{-2pt}\noindent
+    \begin{tcolorbox}[colback=uc!5, colframe=uc!60, boxrule=0.6pt, arc=3pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+      \sffamily\small\textbf{Nombre:}\,\dotfill\ \textbf{RUT:}\,\makebox[2.6cm]{\dotfill}\ \textbf{Curso:}\,\makebox[1.4cm]{\dotfill}\
+      \textbf{Fecha:}\,\makebox[1.8cm]{\dotfill}\ifdefined\puntajehoja\\[6pt]\textbf{Puntaje:}\,\makebox[1.4cm]{\dotfill}\,/\,\puntajehoja
+      \hfill\textbf{Nota:}\,\makebox[1.4cm]{\dotfill}\fi
+    \end{tcolorbox}\par\smallskip}%
+  \renewcommand{\importante}[1]{\begin{edimportante}##1\end{edimportante}}%
+  \renewcommand{\observacion}[1]{\begin{edpropiedad}{Observación}##1\end{edpropiedad}}%
+  \renewcommand{\recordemostexto}[1]{\begin{edpropiedad}{Recordemos que}##1\end{edpropiedad}}%
+  \renewcommand{\ejfig}[2]{%
+    \sbox\figcaja{\adjustbox{max width=0.42\linewidth, max height=4.6cm}{##2}}%
+    \sbox\txtcaja{\parbox[t]{0.55\linewidth}{##1}}%
+    \setlength\altocuad{\dimexpr\ht\figcaja+\dp\figcaja-\ht\txtcaja-\dp\txtcaja-0.5cm\relax}%
+    \ifdim\altocuad>1.5cm\global\cuadlistotrue\fi
+    \begin{minipage}[t]{0.55\linewidth}##1\ifcuadlisto\par\medskip\noindent\begin{tikzpicture}
+      \draw[uc!16, step=0.5cm, very thin] (0,0) grid (\linewidth, \altocuad);
+      \draw[uc!40, rounded corners=2pt] (0,0) rectangle (\linewidth, \altocuad);\end{tikzpicture}\fi\end{minipage}\hfill
+    \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering\usebox\figcaja\end{minipage}}%
+  \renewcommand{\espacioresp}[1]{\ifcuadlisto\global\cuadlistofalse\else\par\nopagebreak\smallskip\noindent\begin{tikzpicture}
+    \draw[uc!16, step=0.5cm, very thin] (0,0) grid (\linewidth, ##1);
+    \draw[uc!40, rounded corners=2pt] (0,0) rectangle (\linewidth, ##1);\end{tikzpicture}\fi}%
+}

@@ -340,6 +340,10 @@ def tex_receta(r, docente):
         for instr, ayuda, grupo in grupos_instruccion(ej, docente):
             secs.append(dict(titulo=nom[s], instruccion=instr, columnas=1, columnas_solucion=1,
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
+    if tipo == "teoria" and r.get("hoja") and r.get("estilo", "editorial") == "editorial":
+        import editorial as E
+        its = datos_receta(r)[3]
+        return E.guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur)[0]
     if tipo == "taller":
         tex = L.banco(nivel, cab, secs, linea_extra=f"{len(sel['ej'])} ejercicios" + (" con solucionario" if docente else "") + dur,
                       titulo_libre=True, hoja=r.get("hoja"))
@@ -356,6 +360,10 @@ def _plataforma(tex, r, cats, sel):
     oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
     if all(t for _, t in oas):
         pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
+    import editorial as E
+    teo = datos_receta(r)[1]
+    objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas())
+    pre.append(r"\def\objetivoguia{" + " ".join(L.tx(o) for o in objs) + "}")
     if r["tipo"] == "prueba":
         pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
         pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")

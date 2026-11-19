@@ -1,0 +1,208 @@
+"""editorial.py · Guía teórico-práctica de la plataforma con estilo editorial (plantillas/editorial.sty).
+
+Mezcla la ficha de trabajo del docente con la guía de estudio de editorial:
+  · objetivos al inicio: el OA oficial y el objetivo propio de la guía (uno por subtema, o el de la receta),
+  · por subtema: explicación en párrafos, definiciones y propiedades en cajas, pasos a seguir, ejemplos resueltos
+    paso a paso, error frecuente y estrategia del experto (de teoria_ampliada.json),
+  · ejercicios del banco en una sola columna, cada uno en un recuadro numerado con su dificultad y cuadrícula,
+  · "Ponte a prueba": preguntas de selección múltiple del banco de ítems,
+  · estudiante: hoja de respuestas y tabla de logro; docente: solucionario comentado (por qué cada distractor es
+    incorrecto).
+Sin portada, índice ni columnas. Lo usa armar_guia.tex_receta cuando la receta es tipo teoria, tiene hoja y su
+estilo no es "ficha"."""
+import random
+import re
+
+import latex as L
+
+COLOR_EJE = {"numeros": "ed-numeros", "algebra": "ed-algebra", "geometria": "ed-geometria", "datos": "ed-datos",
+             "probabilidad": "ed-datos", "estadistica": "ed-datos"}
+ESPACIO_CM = {"linea": 1.5, "corto": 2.5, "medio": 3.5, "largo": 4.5}  # cuadrícula dentro del recuadro
+DIF_TXT = {"B": "básico", "M": "medio", "A": "avanzado"}
+
+
+def color(cat):
+    for k, v in COLOR_EJE.items():
+        if k in cat.get("carpeta", ""):
+            return v
+    return "ed-geometria"
+
+
+def _sin_dos_puntos(t):
+    return t.strip().rstrip(":").strip()
+
+
+def objetivos_guia(r, subs, teo, nom):
+    """Objetivo de la guía: el de la receta (texto o lista) o uno por subtema (teoria_ampliada: objetivo)."""
+    if r.get("objetivo"):
+        return [r["objetivo"]] if isinstance(r["objetivo"], str) else list(r["objetivo"])
+    out = []
+    for s in subs:
+        a = teo.get(s, {}).get("_amp") or {}
+        out.append(a.get("objetivo") or f"Comprender y aplicar: {nom[s][0].lower() + nom[s][1:]}.")
+    return out
+
+
+def _objetivos(cats, objs):
+    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
+    t = [r"\begin{edobjetivos}{Al terminar esta guía serás capaz de\ldots}",
+         r"\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,label={\color{uc}\ding{51}}]"]
+    t += [f"\\item {L.tx(o)}" for o in objs]
+    t.append(r"\end{itemize}")
+    t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\small" + " ".join(
+        f"\\textbf{{\\color{{uc}}{n} (Bases Curriculares):}} {o}" for n, o in oas if o) + "}")
+    t.append(r"\end{edobjetivos}")
+    return t
+
+
+def _teoria(b):
+    """Teoría de un subtema en cajas editoriales. b: bloque de teoria.json, con _amp si tiene teoría ampliada."""
+    a = b.get("_amp") or {}
+    t = []
+    expl = a.get("explicacion") or [b["explicacion"]]
+    t.append("\n\n".join(L.tx(p) for p in expl))
+    if a.get("lista"):
+        t.append(r"\begin{itemize}[leftmargin=*,itemsep=2pt,label={\color{uc}\ding{228}}]"
+                 + "".join(f"\\item {L.tx(x)}" for x in a["lista"]) + r"\end{itemize}")
+    if b.get("ilustracion"):
+        t.append(r"\begin{center}" + L.tx(b["ilustracion"]) + r"\end{center}")
+    defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
+    if b.get("recuadro"):
+        t.append(f"\\begin{{edpropiedad}}{{{_sin_dos_puntos(L.tx(b['recuadro']['titulo']))}}}"
+                 f"\\[\\begin{{gathered}}{L.tx(b['recuadro']['contenido'])}\\end{{gathered}}\\]\\end{{edpropiedad}}")
+    if b.get("definicion") and all(b["definicion"] != c for _, c in defs):
+        t.append(f"\\begin{{edpropiedad}}{{Propiedad}}\\[\\begin{{gathered}}{L.tx(b['definicion'])}\\end{{gathered}}\\]"
+                 r"\end{edpropiedad}")
+    for ti, c in defs:
+        t.append(f"\\begin{{eddefinicion}}{{{_sin_dos_puntos(L.tx(ti))}}}\\[\\begin{{gathered}}{L.tx(c)}\\end{{gathered}}\\]"
+                 r"\end{eddefinicion}")
+    if not a and b.get("recordemos"):
+        t.append(f"\\begin{{edpropiedad}}{{Recordemos que}}\\[\\begin{{gathered}}{L.tx(b['recordemos'])}\\end{{gathered}}\\]"
+                 r"\end{edpropiedad}")
+    t += [f"\\recordemostexto{{{L.tx(x)}}}" for x in a.get("recordemos", [])]
+    t += [f"\\importante{{{L.tx(x)}}}" for x in b.get("importante", []) + a.get("importante", [])]
+    t += [f"\\observacion{{{L.tx(x)}}}" for x in b.get("observacion", [])]
+    if a.get("pasos"):
+        t.append(f"\\edsub{{{_sin_dos_puntos(a.get('pasos_titulo', 'Pasos a seguir'))}}}")
+        t.append(r"\begin{enumerate}[label=\textcolor{uc}{\textbf{\arabic*)}},itemsep=1pt]"
+                 + "".join(f"\\item {L.tx(x)}" for x in a["pasos"]) + r"\end{enumerate}")
+    ejemplos = a.get("ejemplos") or [dict(enunciado=e["enunciado"], pasos=[], resultado=e.get("resolucion", ""))
+                                     for e in b.get("ejemplos", [])]
+    if ejemplos:
+        t.append(r"\edsub{Ejemplos resueltos}")
+    for k, e in enumerate(ejemplos, 1):
+        pasos = "".join(f"\\item {L.tx(x)}" for x in e.get("pasos", []))
+        t.append(f"\\begin{{edejemplo}}{{Ejemplo resuelto {k}}}{L.tx(e['enunciado'])}\\par\\smallskip"
+                 + (r"\textbf{Solución.}\begin{itemize}[leftmargin=1.3em,itemsep=0pt,topsep=2pt,"
+                    r"label={\color{uc}\scriptsize$\blacktriangleright$}]" + pasos + r"\end{itemize}" if pasos else "")
+                 + (f"\\textbf{{Respuesta:}} {L.tx(e['resultado'])}" if e.get("resultado") else "") + r"\end{edejemplo}")
+    if a.get("error_frecuente"):
+        t.append(f"\\begin{{ederror}}{L.tx(a['error_frecuente'])}\\end{{ederror}}")
+    if a.get("consejo"):
+        t.append(f"\\begin{{edconsejo}}{L.tx(a['consejo'])}\\end{{edconsejo}}")
+    return t
+
+
+def _respuesta(e):
+    """Espacio para responder bajo el enunciado (solo estudiante): cuadrícula, recta o plano."""
+    esp = e.get("_esp")
+    if esp in ("recta", "grafico"):
+        return L.espacio_tex(esp)
+    return f"\\espacioresp{{{ESPACIO_CM.get(esp, 2.5)}cm}}"
+
+
+_FIG = re.compile(r"^((?:(?!\\begin\{center\}).)*?)\\\\\s*\\begin\{center\}(\\begin\{tikzpicture\}"
+                  r"(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}(.*)$", re.S)
+
+
+def _enunciado(txt):
+    """Si el enunciado trae una figura al final, la pone al lado del texto (\\ejfig)."""
+    m = _FIG.match(txt)
+    if m and not m.group(3).strip():
+        return f"\\ejfig{{{m.group(1)}}}{{{m.group(2)}}}"
+    return txt
+
+
+def _alternativas(it):
+    alts = [L.tx(a) for a in it["alternativas"]]
+    cortas = all(len(re.sub(r"\\[a-zA-Z]+|[{}$^_\\]", "", a)) <= 24 and "tikz" not in a for a in alts)
+    return ("\\edalternativas" if cortas else "\\edalternativasL") + "".join(f"{{{a}}}" for a in alts)
+
+
+def ponte_a_prueba(its, subs, n, excl, semilla):
+    """n preguntas de selección múltiple, repartidas entre los subtemas y en orden de dificultad."""
+    rng = random.Random(semilla)
+    por = {s: [x for x in its if x["subtema"] == s and x["tipo"] == "seleccion_multiple" and x["id"] not in excl
+               and x.get("verificado", True) and len(x.get("alternativas", [])) == 4] for s in subs}
+    for v in por.values():
+        rng.shuffle(v)
+    out = []
+    while len(out) < n and any(por.values()):
+        for s in subs:
+            if por[s] and len(out) < n:
+                out.append(por[s].pop())
+    return sorted(out, key=lambda x: (subs.index(x["subtema"]), "BMA".index(x.get("dificultad", "M"))))
+
+
+def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
+    """Tex completo de la guía editorial. secs: grupos de ejercicios por subtema (armar_guia.tex_receta)."""
+    hoja = r["hoja"]
+    subs = list(dict.fromkeys(s["subtema"] for s in secs))
+    excl = set(r.get("excluir", [])) | {x["id"] for k in sel for x in sel[k]}
+    prueba = ponte_a_prueba(its, subs, r.get("ponte_a_prueba", 10), excl, r.get("semilla", 1)) \
+        if r.get("ponte_a_prueba", 10) else []
+    t = [L.preambulo_banco(hoja).replace(r"\usepackage{modopaes}", "\\usepackage{modopaes}\n\\usepackage{editorial}"),
+         f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", r"\estiloplataforma",
+         f"\\estiloeditorial{{{color(cats[0])}}}", r"\begin{document}",
+         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}"
+         f" \\textbullet\\ {len(sel['ej'])} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
+    t += _objetivos(cats, objetivos_guia(r, subs, teo, nom))
+    for k, s in enumerate(subs, 1):
+        b = teo[s]
+        t.append(f"\\edtema{{{k}}}{{{b['titulo']}}}")
+        t += _teoria(b)
+        t.append(r"\edneed{7cm}\edsub{Ejercicios}")
+        for g in (x for x in secs if x["subtema"] == s):
+            if g["instruccion"]:
+                t.append(f"\\edneed{{6cm}}\\textit{{{g['instruccion']}}}"
+                         + (f" {g['nota']}" if g["nota"] else "") + r"\par\nopagebreak")
+            for e in g["ejercicios"]:
+                t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
+                         + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
+        t.append("")
+    if prueba:
+        t.append(r"\newpage\markboth{Ponte a prueba}{}\setcounter{edpreg}{0}")
+        t.append(f"\\edbanda{{Ponte a prueba: {len(prueba)} preguntas de selección múltiple}}"
+                 f"{{Marca una sola alternativa. Tiempo sugerido: {5 * round(2.5 * len(prueba) / 5)} minutos.}}")
+        for it in prueba:
+            t.append(f"\\begin{{edpregunta}}{_enunciado(L.tx(it['enunciado']))}{_alternativas(it)}\\end{{edpregunta}}")
+    if not docente and prueba:
+        t.append(r"\par\bigskip\edneed{12cm}\edbanda{Hoja de respuestas}{Rellena la alternativa elegida. "
+                 r"Luego revisa con tu profesor o profesora.}")
+        t.append(f"\\begin{{center}}\\edhoja{{{len(prueba)}}}\\end{{center}}")
+        t.append(r"\begin{center}\begin{tabular}{ccc}\toprule\textbf{Correctas} & \textbf{Porcentaje de logro} & "
+                 r"\textbf{Nivel}\\\midrule" + f"\\rule{{1.2cm}}{{0.4pt}} / {len(prueba)}"
+                 r" & \rule{1.5cm}{0.4pt}\,\% & \rule{2.5cm}{0.4pt}\\\bottomrule\end{tabular}\par\smallskip"
+                 r"{\footnotesize\color{gris} Nivel: 90\,\% o más Destacado \;·\; 70\,\% a 89\,\% Adecuado \;·\; "
+                 r"50\,\% a 69\,\% Elemental \;·\; menos de 50\,\% Insuficiente (repasa la teoría).}\end{center}")
+    if docente:
+        t.append(r"\newpage\markboth{Solucionario comentado}{}")
+        t.append(r"\edbanda{Solucionario comentado}{}")
+        t.append(r"{\small")
+        for k, s in enumerate(subs, 1):
+            ejs = [e for g in secs if g["subtema"] == s for e in g["ejercicios"]]
+            t.append(f"\\edcabsol{{Tema {k} \\textbullet\\ {teo[s]['titulo']}}}")
+            t.append(r"\begin{itemize}[leftmargin=1.2cm,itemsep=2pt,labelsep=8pt]")
+            t += [f"\\edsol{{{i}}}{{{L.tx(e['solucion'])}}}" for i, e in enumerate(ejs, 1)]
+            t.append(r"\end{itemize}")
+        if prueba:
+            t.append(r"\edcabsol{Ponte a prueba}")
+            t.append(r"\begin{itemize}[leftmargin=1.5cm,itemsep=2pt,labelsep=8pt]")
+            for i, it in enumerate(prueba, 1):
+                errs = "".join(f" \\emph{{Distractor {l}: {L.tx(m)}.}}" for l, m in sorted((it.get("errores") or {}).items()) if m)
+                t.append(f"\\edsol{{{i} \\textperiodcentered\\ {it['clave']}}}{{{L.tx(it['alternativas']['ABCD'.index(it['clave'])])}"
+                         f" ({nom[it['subtema']].lower()}).{errs}}}")
+            t.append(r"\end{itemize}")
+        t.append("}")
+    t.append(r"\end{document}")
+    return "\n".join(t), prueba
