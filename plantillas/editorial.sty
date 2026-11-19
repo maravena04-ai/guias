@@ -59,10 +59,7 @@
 
 \newcommand{\edalt}[1]{\tikz[baseline=(x.base)]\node[draw=uc, circle, inner sep=0.8pt, minimum size=14pt,
   font=\footnotesize\bfseries\sffamily, text=uc](x){#1};}
-% Alternativas cortas en dos filas (A B / C D) o largas, una por línea.
-\newcommand{\edalternativas}[4]{\par\smallskip{\renewcommand{\arraystretch}{1.3}%
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-    \edalt{A}\,#1 & \edalt{B}\,#2\\[6pt] \edalt{C}\,#3 & \edalt{D}\,#4\end{tabularx}}}
+% Alternativas siempre una bajo otra (preferencia del docente: nunca en horizontal).
 \newcommand{\edalternativasL}[4]{\par\smallskip\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}
     \edalt{A}\,#1\\[4pt] \edalt{B}\,#2\\[4pt] \edalt{C}\,#3\\[4pt] \edalt{D}\,#4\end{tabularx}}
 

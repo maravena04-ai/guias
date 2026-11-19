@@ -406,15 +406,20 @@ ITEMS_EXTRA = r"""\usepackage{longtable}
 """
 
 
+def enunciado_sm(e):
+    """Una pregunta de alternativas que es solo una expresión ("$10^3=$") recibe su instrucción."""
+    fuera = re.sub(r"\\[a-zA-Z]+", "", re.sub(r"\$[^$]*\$", "", e))
+    if re.search(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{2,}", fuera):
+        return e
+    m = re.fullmatch(r"\s*(\\mbox\{)?\$(.*?)\s*(=|\\approx)\s*\$(\})?\s*", e, re.S)
+    if not m:
+        return e
+    frase = "el valor aproximado de" if m.group(3) == "\\approx" else "el resultado de"
+    return f"¿Cuál es {frase} \\mbox{{${m.group(2)}$}}?"
+
+
 def _alternativas(alts):
-    """Alternativas cortas en una fila (4 columnas) o en 2x2; largas, una bajo otra."""
-    vis = [len(re.sub(r"\\[a-zA-Z]+|[{}$^_\\]", "", a)) for a in alts]
-    if len(alts) == 4 and not any("tikz" in a or "tabular" in a for a in alts) and max(vis) <= 34:
-        cols = 4 if max(vis) <= 12 else 2
-        cel = [f"{'ABCD'[i]})~{tx(a)}" for i, a in enumerate(alts)]
-        filas = [" & ".join(cel[i:i + cols]) + r" \\" for i in range(0, 4, cols)]
-        return ("\\nopagebreak\\par\\smallskip{\\renewcommand{\\arraystretch}{1.5}\\noindent\\begin{tabularx}{\\linewidth}{@{\\hspace{1.2em}}"
-                + "*{%d}{>{\\raggedright\\arraybackslash}X}@{}}" % cols + "\n".join(filas) + "\\end{tabularx}}")
+    """Siempre una alternativa bajo otra (preferencia del docente)."""
     return ("\\nopagebreak\\begin{enumerate}[label=\\Alph*),leftmargin=2.2em,itemsep=3pt,topsep=4pt]\n"
             + "\n".join(f"\\item {tx(a)}" for a in alts) + "\n\\end{enumerate}")
 
@@ -444,7 +449,7 @@ def items(nivel, cab, lista, nombres, docente=True, titulo=None, subtitulo=None,
         for it in sm:
             c, d = nombres[it["subtema"]], it["dificultad"]
             comp = it.get("complemento")
-            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(it['enunciado'])}}} \\etiq{{{c}}}{{{d}}}"
+            t.append(f"\\item \\dif{{{d}}} \\bloque{{\\textbf{{{tx(enunciado_sm(it['enunciado']))}}} \\etiq{{{c}}}{{{d}}}"
                      + (f"\\par\\smallskip{{\\centering {tx(comp)}\\par}}" if comp else "")
                      + _alternativas(it["alternativas"]) + "}")
         t.append(r"\end{enumerate}")

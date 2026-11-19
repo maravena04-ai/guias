@@ -176,8 +176,7 @@ def _enunciado(txt):
 
 def _alternativas(it):
     alts = [L.tx(a) for a in it["alternativas"]]
-    cortas = all(len(re.sub(r"\\[a-zA-Z]+|[{}$^_\\]", "", a)) <= 24 and "tikz" not in a for a in alts)
-    return ("\\edalternativas" if cortas else "\\edalternativasL") + "".join(f"{{{a}}}" for a in alts)
+    return "\\edalternativasL" + "".join(f"{{{a}}}" for a in alts)  # siempre en vertical
 
 
 def ponte_a_prueba(its, subs, n, excl, semilla):
@@ -236,7 +235,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         t.append(f"\\edbanda{{Ponte a prueba: {len(prueba)} preguntas de selección múltiple}}"
                  f"{{Marca una sola alternativa. Tiempo sugerido: {5 * round(2.5 * len(prueba) / 5)} minutos.}}")
         for it in prueba:
-            t.append(f"\\begin{{edpregunta}}{_enunciado(L.tx(it['enunciado']))}{_alternativas(it)}\\end{{edpregunta}}")
+            t.append(f"\\begin{{edpregunta}}{_enunciado(L.tx(L.enunciado_sm(it['enunciado'])))}{_alternativas(it)}\\end{{edpregunta}}")
     if not docente and prueba:
         t.append(r"\par\bigskip\edneed{12cm}\edbanda{Hoja de respuestas}{Rellena la alternativa elegida. "
                  r"Luego revisa con tu profesor o profesora.}")
