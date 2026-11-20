@@ -123,3 +123,35 @@ python3 herramientas/revision_algebra.py --pdf         # cuaderno de aprobación
 
 Importante: si se vuelve a correr una fábrica de nivel, hay que correr después `algebra_ampliacion.py`, porque la
 fábrica reescribe `ejercicios.json` sin la ampliación.
+
+## Gráficas en los bancos de funciones (encargo del 20-11-2026)
+
+Diagnóstico: en los 9 contenidos de funciones (8B-AFIN, 8B-FUN, 1M-RECTA, 2M-FCUAD, 2M-INV, 2M-EXP, 3M-FEXP, 3M-LOG,
+4M-POT) ninguno de los 2.048 ejercicios ni de los 487 ítems traía una gráfica. `algebra_graficos.py` (con el motor
+`alg_graficos.py`) agrega, con datos al azar (semilla fija) y respuestas calculadas:
+
+- 138 ítems de selección múltiple con gráfica: leer la gráfica (pendiente, cortes, vértice, asíntota, imagen y
+  preimagen, valor inicial y factor), identificar la función a partir de su gráfica y elegir entre cuatro gráficas
+  (I a IV).
+- 59 ejercicios en 17 secciones nuevas: desarrollo con gráfica (varias preguntas sobre la misma gráfica), problemas en
+  contexto con gráfica y ejercicios de construir la gráfica (la solución trae la gráfica correcta).
+- La gráfica en la solución de 118 ejercicios existentes que piden graficar, construir la ficha de la función o
+  describir sus transformaciones (lista `existentes` de cada contenido). Sus ids se liberaron en `huellas.json`.
+
+Reglas de dibujo (las mismas de Datos y Azar): ningún texto tapa la curva; los números de los ejes que chocarían con
+una curva o un punto se omiten; los rótulos de los puntos buscan la posición libre; las fórmulas van en una leyenda
+debajo, fuera del gráfico; los puntos que se leen caen en la cuadrícula; el enunciado no repite lo que se lee en la
+gráfica. Lo agregado lleva `"origen": "graficos"`, figuras `-Hnnn` y `verificado: true`.
+
+Orden (pedido del docente): en `items.json` los ítems van por tipo, subtema (orden de la ficha) y dificultad B, M, A;
+en `ejercicios.json` las secciones van agrupadas por subtema (primero las de la ficha, luego la ampliación y luego las
+de gráficas). Los ids y los números de sección no cambian (las aprobaciones los usan); los PDF numeran por posición.
+`verificar_graficos.py` comprueba que cada pregunta nueva aparece en el PDF, que cada figura citada está dibujada y
+que el orden de los datos y del PDF es el esperado.
+
+```
+python3 herramientas/fabricas/algebra_graficos.py        # después de la ampliación y del complemento de ítems
+python3 herramientas/figuras_svg.py
+python3 herramientas/armar_guia.py items 2M-ALG-FCUAD --pdf   # y banco, para cada contenido
+python3 herramientas/fabricas/verificar_graficos.py
+```
