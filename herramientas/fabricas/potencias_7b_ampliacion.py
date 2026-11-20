@@ -531,6 +531,43 @@ vf("12", "A", "En una comuna de $3\\cdot10^5$ habitantes, cada persona recicla $
    "$3\\cdot10^5\\cdot2=6\\cdot10^5$ kg: multiplicar por $2$ no cambia el exponente.")
 
 
+# =========================================================================== términos pareados
+TP = []
+
+
+def tp(sub, dif, enunciado, pares, sobrantes, semilla):
+    """pares: lista de (columna A, columna B correcta). sobrantes: opciones de la columna B que no se usan."""
+    a = [x for x, _ in pares]
+    b = [y for _, y in pares] + list(sobrantes)
+    assert len(set(a)) == len(a) and len(set(b)) == len(b), (enunciado, b)
+    random.Random(semilla).shuffle(b)
+    TP.append(dict(sub=sub, dif=dif, enunciado=enunciado, columna_a=a, columna_b=b,
+                   pares={str(k + 1): chr(97 + b.index(y)) for k, (_, y) in enumerate(pares)}))
+
+
+assert valor_cifra(4705, 7) == [2] and valor_cifra(17060, 7) == [3] and valor_cifra(370000, 7) == [4] and valor_cifra(7, 7) == [0] and valor_cifra(2470, 7) == [1]
+tp("04", "M", "Une cada número con el valor de su cifra $7$.",
+   [("$4{.}705$", "$7\\cdot10^2$"), ("$17{.}060$", "$7\\cdot10^3$"), ("$370{.}000$", "$7\\cdot10^4$"),
+    ("$2{.}470$", "$7\\cdot10^1$"), ("$7$", "$7\\cdot10^0$")],
+   ["$7\\cdot10^5$", "$7\\cdot10^6$"], 11)
+C = [(6 * 10 ** 4 + 2 * 10 ** 1, "$6\\cdot10^4+2\\cdot10^1$"), (6 * 10 ** 3 + 2 * 10 ** 2, "$6\\cdot10^3+2\\cdot10^2$"),
+     (2 * 10 ** 4 + 6 * 10 ** 0, "$2\\cdot10^4+6\\cdot10^0$"), (6 * 10 ** 5 + 2 * 10 ** 3, "$6\\cdot10^5+2\\cdot10^3$"),
+     (6 * 10 ** 2 + 2 * 10 ** 0, "$6\\cdot10^2+2\\cdot10^0$")]
+assert [v for v, _ in C] == [60020, 6200, 20006, 602000, 602]
+tp("06", "B", "Une cada descomposición con el número que representa.",
+   [(d, N(v)) for v, d in C], [N(62), N(60200)], 12)
+O = [("$4{,}2\\cdot10^2$", D("4.2") * 10 ** 2), ("$0{,}042\\cdot10^3$", D("0.042") * 10 ** 3), ("$420:10^3$", D(420) / 10 ** 3),
+     ("$4{.}200:10^5$", D(4200) / 10 ** 5), ("$0{,}42\\cdot10^4$", D("0.42") * 10 ** 4)]
+assert [v for _, v in O] == [420, 42, D("0.42"), D("0.042"), 4200]
+tp("08", "M", "Une cada operación con su resultado.",
+   [(e, N(v)) for e, v in O], [N(D("4.2")), N(42000)], 14)
+F = [("$6\\cdot10^4$", 6 * 10 ** 4), ("$6{,}2\\cdot10^5$", D("6.2") * 10 ** 5), ("$2{,}06\\cdot10^6$", D("2.06") * 10 ** 6),
+     ("$2{,}6\\cdot10^3$", D("2.6") * 10 ** 3), ("$6{,}02\\cdot10^7$", D("6.02") * 10 ** 7)]
+assert [v for _, v in F] == [60000, 620000, 2060000, 2600, 60200000]
+tp("11", "M", "Une cada número en notación científica con su forma estándar.",
+   [(e, N(v)) for e, v in F], [N(26000), N(6200000)], 15)
+
+
 # =========================================================================== armado
 def armar():
     d = json.load(open(RUTA, encoding="utf-8"))
@@ -582,6 +619,15 @@ def armar():
             "justificacion": v["justificacion"], "habilidad": "Argumentar", "habilidad_verificada": False,
             "origen": "ampliacion", "verificado": True})
 
+    n = sig("terminos_pareados")
+    for t in sorted(TP, key=lambda t: t["sub"]):
+        n += 1
+        nuevos.append({
+            "id": f"{COD}-TP{n:02d}", "subtema": f"{COD}-{t['sub']}", "tipo": "terminos_pareados",
+            "dificultad": t["dif"], "enunciado": t["enunciado"], "columna_a": t["columna_a"],
+            "columna_b": t["columna_b"], "pares": t["pares"], "habilidad": "Representar",
+            "habilidad_verificada": False, "origen": "ampliacion", "verificado": True})
+
     # orden: por tipo (SM, VF, TP), por subtema; en cada subtema, primero lo que ya estaba
     final = []
     for tipo in ("seleccion_multiple", "verdadero_falso", "terminos_pareados"):
@@ -599,7 +645,7 @@ def armar():
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write("\n")
     c = Counter(i["tipo"] for i in final)
-    print(f"{RUTA}: {len(SM)} SM y {len(VF)} VF nuevos -> {dict(c)}")
+    print(f"{RUTA}: {len(SM)} SM, {len(VF)} VF y {len(TP)} TP nuevos -> {dict(c)}")
     print("claves SM:", dict(sorted(Counter(i['clave'] for i in final if i['tipo'] == 'seleccion_multiple').items())))
     print("dificultad nuevos:", dict(Counter(i["dificultad"] for i in nuevos)))
 
