@@ -1,0 +1,407 @@
+{
+ "contenido": "1M-ALG-RECTA",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "1M-ALG-RECTA-01",
+   "ejemplo": {
+    "enunciado": "Ubica en el plano los puntos $A(2,3)$, $B(-3,1)$, $C(-2,-2)$ y $D(4,-1)$.",
+    "curvas": [],
+    "pares": [
+     [
+      2,
+      3
+     ],
+     [
+      -3,
+      1
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      4,
+      -1
+     ]
+    ],
+    "puntos": [
+     [
+      2,
+      3,
+      "$A$"
+     ],
+     [
+      -3,
+      1,
+      "$B$"
+     ],
+     [
+      -2,
+      -2,
+      "$C$"
+     ],
+     [
+      4,
+      -1,
+      "$D$"
+     ]
+    ],
+    "comentario": "El signo de cada coordenada dice el cuadrante: $A$ en el I, $B$ en el II, $C$ en el III y $D$ en el IV."
+   },
+   "practica": {
+    "enunciado": "Ubica en el plano los puntos $P(1,-3)$, $Q(-4,2)$, $R(0,3)$ y $S(-2,0)$.",
+    "curvas": [],
+    "pares": [
+     [
+      1,
+      -3
+     ],
+     [
+      -4,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      -2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-02",
+   "ejemplo": {
+    "enunciado": "Ubica $A(1,1)$ y $B(4,5)$, dibuja el segmento $AB$ y calcula su largo.",
+    "curvas": [],
+    "pares": [
+     [
+      1,
+      1
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "unir": true,
+    "puntos": [
+     [
+      1,
+      1,
+      "$A$",
+      "left"
+     ],
+     [
+      4,
+      5,
+      "$B$",
+      "left"
+     ]
+    ],
+    "extra": "\\draw[naranjo,dashed] (1,1)--(4,1)--(4,5);",
+    "comentario": "El segmento es la hipotenusa de un triángulo rectángulo de catetos $3$ y $4$: $d=\\sqrt{3^2+4^2}=5$."
+   },
+   "practica": {
+    "enunciado": "Ubica $P(-2,1)$ y $Q(4,9)$, dibuja el segmento $PQ$ y calcula su largo.",
+    "curvas": [],
+    "pares": [
+     [
+      -2,
+      1
+     ],
+     [
+      4,
+      9
+     ]
+    ],
+    "unir": true
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-03",
+   "ejemplo": {
+    "enunciado": "Grafica la recta que pasa por $(0,1)$ y $(2,5)$ y muestra su pendiente.",
+    "curvas": [
+     {
+      "f": "y=2x+1",
+      "expr": "2*(\\x)+1",
+      "xs": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "extra": "\\draw[naranjo,line width=1pt,-latex] (0,1)--(2,1) node[midway,below]{\\tiny avanza 2};\\draw[naranjo,line width=1pt,-latex] (2,1)--(2,5) node[midway,right]{\\tiny sube 4};",
+    "comentario": "De $(0,1)$ a $(2,5)$ se avanza $2$ y se sube $4$: $m=\\dfrac{4}{2}=2$."
+   },
+   "practica": {
+    "enunciado": "Grafica la recta que pasa por $(-2,4)$ y $(2,2)$. ¿Su pendiente es positiva o negativa?",
+    "curvas": [
+     {
+      "f": "y=-\\tfrac{1}{2}x+3",
+      "expr": "-0.5*(\\x)+3",
+      "xs": [
+       -2,
+       0,
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-04",
+   "ejemplo": {
+    "enunciado": "Grafica la recta $y=3x-2$.",
+    "curvas": [
+     {
+      "f": "y=3x-2",
+      "expr": "3*(\\x)-2",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "sust": "3\\cdot{x}-2"
+     }
+    ],
+    "comentario": "En la forma explícita se lee todo: corta al eje $Y$ en $(0,-2)$ y sube $3$ por cada unidad."
+   },
+   "practica": {
+    "enunciado": "Grafica la recta $y=-2x+1$.",
+    "curvas": [
+     {
+      "f": "y=-2x+1",
+      "expr": "-2*(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-05",
+   "ejemplo": {
+    "enunciado": "Grafica la recta $y-1=2(x-1)$.",
+    "curvas": [
+     {
+      "f": "y-1=2(x-1)",
+      "expr": "2*(\\x)-1",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y",
+      "sust": "2\\left({x}-1\\right)+1"
+     }
+    ],
+    "puntos": [
+     [
+      1,
+      1,
+      "$(1,1)$",
+      "right"
+     ]
+    ],
+    "comentario": "Pasa por el punto $(1,1)$ y tiene pendiente $2$. Despejando, $y=2x-1$."
+   },
+   "practica": {
+    "enunciado": "Grafica la recta $y+2=-(x-1)$.",
+    "curvas": [
+     {
+      "f": "y+2=-(x-1)",
+      "expr": "-(\\x)-1",
+      "xs": [
+       -2,
+       0,
+       1,
+       2
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-06",
+   "ejemplo": {
+    "enunciado": "Grafica la recta que pasa por $A(-1,-1)$ y $B(2,5)$.",
+    "curvas": [
+     {
+      "f": "y=2x+1",
+      "expr": "2*(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       2
+      ],
+      "sust": "2\\cdot{x}+1"
+     }
+    ],
+    "puntos": [
+     [
+      -1,
+      -1,
+      "$A$",
+      "left"
+     ],
+     [
+      2,
+      5,
+      "$B$",
+      "left"
+     ]
+    ],
+    "comentario": "$m=\\dfrac{5-(-1)}{2-(-1)}=2$ y con $A$: $y+1=2(x+1)$, o sea $y=2x+1$."
+   },
+   "practica": {
+    "enunciado": "Grafica la recta que pasa por $(0,3)$ y $(3,0)$ y escribe su ecuación.",
+    "curvas": [
+     {
+      "f": "y=-x+3",
+      "expr": "-(\\x)+3",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-07",
+   "ejemplo": {
+    "enunciado": "Grafica la recta $2x+y-4=0$.",
+    "curvas": [
+     {
+      "f": "2x+y-4=0",
+      "expr": "-2*(\\x)+4",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y",
+      "sust": "4-2\\cdot{x}"
+     }
+    ],
+    "comentario": "Despejando $y$ queda $y=-2x+4$: corta a los ejes en $(0,4)$ y $(2,0)$."
+   },
+   "practica": {
+    "enunciado": "Grafica la recta $x-2y+2=0$.",
+    "curvas": [
+     {
+      "f": "x-2y+2=0",
+      "expr": "0.5*(\\x)+1",
+      "xs": [
+       -2,
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-08",
+   "ejemplo": {
+    "enunciado": "Grafica las rectas $y=2$ y $x=-3$.",
+    "curvas": [
+     {
+      "f": "y=2",
+      "expr": "2",
+      "xs": [
+       -2,
+       0,
+       2
+      ]
+     }
+    ],
+    "xr": [
+     -5,
+     4
+    ],
+    "yr": [
+     -3,
+     4
+    ],
+    "extra": "\\draw[naranjo,line width=1.1pt] (-3,-3)--(-3,4) node[below right,pos=0.9]{\\scriptsize$x=-3$};",
+    "comentario": "$y=2$ es \\textbf{horizontal} (pendiente $0$); $x=-3$ es \\textbf{vertical}: todos sus puntos tienen abscisa $-3$ y no es función."
+   },
+   "practica": {
+    "enunciado": "Grafica las rectas $y=-1$ y $x=2$.",
+    "curvas": [
+     {
+      "f": "y=-1",
+      "expr": "-1",
+      "xs": [
+       -2,
+       0,
+       2
+      ]
+     }
+    ],
+    "xr": [
+     -4,
+     4
+    ],
+    "yr": [
+     -3,
+     3
+    ],
+    "extra": "\\draw[naranjo,line width=1.1pt] (2,-3)--(2,3) node[below right,pos=0.9]{\\scriptsize$x=2$};"
+   }
+  },
+  {
+   "subtema": "1M-ALG-RECTA-09",
+   "ejemplo": {
+    "enunciado": "Grafica $y=\\tfrac{2}{3}x-1$ usando la pendiente.",
+    "curvas": [
+     {
+      "f": "y=\\tfrac{2}{3}x-1",
+      "expr": "2/3*(\\x)-1",
+      "xs": [
+       -3,
+       0,
+       3
+      ]
+     }
+    ],
+    "extra": "\\draw[naranjo,line width=1pt,-latex] (0,-1)--(3,-1);\\draw[naranjo,line width=1pt,-latex] (3,-1)--(3,1);",
+    "comentario": "Desde $(0,-1)$ se avanza $3$ a la derecha y se sube $2$: se llega a $(3,1)$. Elegir $x$ múltiplos de $3$ evita fracciones en la tabla."
+   },
+   "practica": {
+    "enunciado": "Grafica $y=-\\tfrac{3}{4}x+2$ usando la pendiente.",
+    "curvas": [
+     {
+      "f": "y=-\\tfrac{3}{4}x+2",
+      "expr": "-0.75*(\\x)+2",
+      "xs": [
+       -4,
+       0,
+       4
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

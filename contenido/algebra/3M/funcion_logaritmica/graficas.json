@@ -1,0 +1,415 @@
+{
+ "contenido": "3M-ALG-LOG",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "3M-ALG-LOG-01",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=\\log_2x$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_2x",
+      "expr": "ln((\\x))/ln(2)",
+      "xs": [
+       "1/4",
+       "1/2",
+       1,
+       2,
+       4,
+       8
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       9
+      ]
+     }
+    ],
+    "comentario": "Conviene elegir potencias de $2$ para $x$: $\\log_2 8=3$ porque $2^3=8$. Solo existen logaritmos de números positivos, así que la curva vive a la derecha del eje $Y$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\log_3x$.",
+    "curvas": [
+     {
+      "f": "g(x)=\\log_3x",
+      "expr": "ln((\\x))/ln(3)",
+      "xs": [
+       "1/3",
+       1,
+       3,
+       9
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-02",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=\\log_{1/2}x$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_{1/2}x",
+      "expr": "-ln((\\x))/ln(2)",
+      "xs": [
+       "1/4",
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.15,
+       5
+      ]
+     }
+    ],
+    "comentario": "Con base entre $0$ y $1$ la función es \\textbf{decreciente}. Todas las funciones $\\log_a x$ pasan por $(1,0)$ y tienen asíntota $x=0$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\log_{10}x$.",
+    "curvas": [
+     {
+      "f": "g(x)=\\log_{10}x",
+      "expr": "ln((\\x))/ln(10)",
+      "xs": [
+       "1/10",
+       1,
+       10
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.08,
+       11
+      ]
+     }
+    ],
+    "escala_libre": true
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-03",
+   "ejemplo": {
+    "enunciado": "Construye en el mismo plano $f(x)=\\log_2x$ y $g(x)=\\log_2(2x)$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_2x",
+      "expr": "ln((\\x))/ln(2)",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       5
+      ]
+     },
+     {
+      "f": "g(x)=\\log_2(2x)",
+      "expr": "ln(2*(\\x))/ln(2)",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       5
+      ]
+     }
+    ],
+    "comentario": "Por la propiedad del producto, $\\log_2(2x)=1+\\log_2x$: la curva de $g$ es la de $f$ una unidad más arriba."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $h(x)=\\log_2(x^2)$ para $x>0$ y compárala con $2\\log_2x$.",
+    "curvas": [
+     {
+      "f": "h(x)=\\log_2(x^2)",
+      "expr": "2*ln((\\x))/ln(2)",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.3,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-04",
+   "ejemplo": {
+    "enunciado": "Usa el cambio de base para construir la gráfica de $f(x)=\\log_4x=\\dfrac{\\log_2x}{2}$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_4x",
+      "expr": "ln((\\x))/ln(4)",
+      "xs": [
+       "1/4",
+       1,
+       4,
+       16
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.15,
+       17
+      ]
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "$\\log_4 16=\\dfrac{\\log_2 16}{\\log_2 4}=\\dfrac{4}{2}=2$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\ln x$ (usa calculadora y aproxima a dos decimales).",
+    "curvas": [
+     {
+      "f": "g(x)=\\ln x",
+      "expr": "ln((\\x))",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-05",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=\\log_2(x+2)$ y dibuja su asíntota.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_2(x+2)",
+      "expr": "ln((\\x)+2)/ln(2)",
+      "xs": [
+       "-3/2",
+       -1,
+       0,
+       2
+      ],
+      "trazo": "curva",
+      "dom": [
+       -1.85,
+       3
+      ]
+     }
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (-2,-2)--(-2,3);",
+    "xr": [
+     -3,
+     3
+    ],
+    "comentario": "Es $y=\\log_2x$ trasladada $2$ unidades a la izquierda: su asíntota es $x=-2$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\log_2x+1$.",
+    "curvas": [
+     {
+      "f": "g(x)=\\log_2x+1",
+      "expr": "ln((\\x))/ln(2)+1",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-06",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=\\log_2(x-1)$; marca su asíntota y su intersección con el eje $X$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\log_2(x-1)",
+      "expr": "ln((\\x)-1)/ln(2)",
+      "xs": [
+       "3/2",
+       2,
+       3,
+       5
+      ],
+      "trazo": "curva",
+      "dom": [
+       1.15,
+       6
+      ]
+     }
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (1,-2)--(1,3);",
+    "puntos": [
+     [
+      2,
+      0,
+      "$(2,0)$",
+      "below right"
+     ]
+    ],
+    "comentario": "$\\mathrm{Dom}\\,f=\\left]1,+\\infty\\right[$ y la asíntota es $x=1$. Corta al eje $X$ en $(2,0)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\log_3(x+1)$ y marca su asíntota.",
+    "curvas": [
+     {
+      "f": "g(x)=\\log_3(x+1)",
+      "expr": "ln((\\x)+1)/ln(3)",
+      "xs": [
+       "-2/3",
+       0,
+       2,
+       8
+      ],
+      "trazo": "curva",
+      "dom": [
+       -0.85,
+       9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-07",
+   "ejemplo": {
+    "enunciado": "Resuelve gráficamente $\\log_2x=3$.",
+    "curvas": [
+     {
+      "f": "y=\\log_2x",
+      "expr": "ln((\\x))/ln(2)",
+      "xs": [
+       "1/2",
+       1,
+       2,
+       4,
+       8
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       9
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=3",
+      "expr": "3",
+      "xs": [],
+      "tabla": false
+     }
+    ],
+    "puntos": [
+     [
+      8,
+      3,
+      "$(8,3)$",
+      "below right"
+     ]
+    ],
+    "comentario": "Las gráficas se cortan en $(8,3)$: $x=8$, porque $2^3=8$."
+   },
+   "practica": {
+    "enunciado": "Resuelve gráficamente $\\log_3x=2$.",
+    "curvas": [
+     {
+      "f": "y=\\log_3x",
+      "expr": "ln((\\x))/ln(3)",
+      "xs": [
+       "1/3",
+       1,
+       3,
+       9
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.2,
+       10
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=2",
+      "expr": "2",
+      "xs": [],
+      "tabla": false
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-LOG-08",
+   "ejemplo": {
+    "enunciado": "El nivel de sonido es $L(x)=10\\log_{10}x$ (en decibeles, con $x$ veces la intensidad de referencia). Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "L(x)=10\\log_{10}x",
+      "expr": "10*ln((\\x))/ln(10)",
+      "xs": [
+       1,
+       10,
+       100
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.5,
+       100
+      ]
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Multiplicar la intensidad por $10$ solo suma $10$ dB: eso es una \\textbf{escala logarítmica}."
+   },
+   "practica": {
+    "enunciado": "La magnitud de un sismo crece con el logaritmo de su energía: $M(x)=\\log_{10}x$. Construye la gráfica para $x=1$, $10$, $100$ y $1000$.",
+    "curvas": [
+     {
+      "f": "M(x)=\\log_{10}x",
+      "expr": "ln((\\x))/ln(10)",
+      "xs": [
+       1,
+       10,
+       100,
+       1000
+      ],
+      "trazo": "curva",
+      "dom": [
+       0.5,
+       1000
+      ]
+     }
+    ],
+    "escala_libre": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "contenido": "1M-ALG-SIST",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "1M-ALG-SIST-01",
+   "ejemplo": {
+    "enunciado": "Resuelve gráficamente $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$.",
+    "curvas": [
+     {
+      "f": "x+y=5",
+      "expr": "5-(\\x)",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     },
+     {
+      "f": "x-y=1",
+      "expr": "(\\x)-1",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     }
+    ],
+    "puntos": [
+     [
+      3,
+      2,
+      "$(3,2)$",
+      "right"
+     ]
+    ],
+    "comentario": "Despejando: $y=5-x$ e $y=x-1$. Las rectas se cortan en $(3,2)$: esa es la \\textbf{solución}."
+   },
+   "practica": {
+    "enunciado": "Resuelve gráficamente $\\begin{cases}x+y=4\\\\2x-y=2\\end{cases}$.",
+    "curvas": [
+     {
+      "f": "x+y=4",
+      "expr": "4-(\\x)",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     },
+     {
+      "f": "2x-y=2",
+      "expr": "2*(\\x)-2",
+      "xs": [
+       0,
+       1,
+       3
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-02",
+   "ejemplo": {
+    "enunciado": "Grafica $\\begin{cases}y=2x+1\\\\y=2x-2\\end{cases}$ y clasifica el sistema.",
+    "curvas": [
+     {
+      "f": "y=2x+1",
+      "expr": "2*(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=2x-2",
+      "expr": "2*(\\x)-2",
+      "xs": [
+       0,
+       1,
+       2
+      ],
+      "col": "y"
+     }
+    ],
+    "comentario": "Igual pendiente y distinto coeficiente de posición: rectas \\textbf{paralelas}, el sistema no tiene solución."
+   },
+   "practica": {
+    "enunciado": "Grafica $\\begin{cases}x-y=-1\\\\2x-2y=-2\\end{cases}$ y clasifica el sistema.",
+    "curvas": [
+     {
+      "f": "x-y=-1",
+      "expr": "(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1
+      ],
+      "col": "y"
+     },
+     {
+      "f": "2x-2y=-2",
+      "expr": "(\\x)+1",
+      "xs": [
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-03",
+   "ejemplo": {
+    "enunciado": "En $\\begin{cases}y=2x+1\\\\y=kx-3\\end{cases}$, grafica el caso $k=2$. ¿Qué ocurre?",
+    "curvas": [
+     {
+      "f": "y=2x+1",
+      "expr": "2*(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=2x-3",
+      "expr": "2*(\\x)-3",
+      "xs": [
+       0,
+       1,
+       2
+      ],
+      "col": "y"
+     }
+    ],
+    "comentario": "Con $k=2$ las pendientes son iguales: las rectas son paralelas y no hay solución. Con cualquier otro $k$ se cortan en un punto."
+   },
+   "practica": {
+    "enunciado": "En $\\begin{cases}y=-x+4\\\\y=kx\\end{cases}$, grafica el caso $k=1$ y encuentra la solución.",
+    "curvas": [
+     {
+      "f": "y=-x+4",
+      "expr": "-(\\x)+4",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=x",
+      "expr": "(\\x)",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-04",
+   "ejemplo": {
+    "enunciado": "Resuelve $\\begin{cases}y=2x-1\\\\x+y=5\\end{cases}$ por sustitución y compruébalo en el gráfico.",
+    "curvas": [
+     {
+      "f": "y=2x-1",
+      "expr": "2*(\\x)-1",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     },
+     {
+      "f": "x+y=5",
+      "expr": "5-(\\x)",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     }
+    ],
+    "puntos": [
+     [
+      2,
+      3,
+      "$(2,3)$",
+      "right"
+     ]
+    ],
+    "comentario": "Sustituyendo, $x+2x-1=5$, así que $x=2$ e $y=3$. Las rectas se cortan justo en $(2,3)$."
+   },
+   "practica": {
+    "enunciado": "Resuelve $\\begin{cases}y=x-2\\\\x+y=4\\end{cases}$ y compruébalo graficando.",
+    "curvas": [
+     {
+      "f": "y=x-2",
+      "expr": "(\\x)-2",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     },
+     {
+      "f": "x+y=4",
+      "expr": "4-(\\x)",
+      "xs": [
+       0,
+       2,
+       4
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-05",
+   "ejemplo": {
+    "enunciado": "Resuelve $\\begin{cases}y=x+3\\\\y=-2x+6\\end{cases}$ por igualación y compruébalo en el gráfico.",
+    "curvas": [
+     {
+      "f": "y=x+3",
+      "expr": "(\\x)+3",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=-2x+6",
+      "expr": "-2*(\\x)+6",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     }
+    ],
+    "puntos": [
+     [
+      1,
+      4,
+      "$(1,4)$",
+      "right"
+     ]
+    ],
+    "comentario": "$x+3=-2x+6$ da $x=1$ e $y=4$: el punto de corte es $(1,4)$."
+   },
+   "practica": {
+    "enunciado": "Resuelve $\\begin{cases}y=2x-3\\\\y=-x+3\\end{cases}$ y compruébalo graficando.",
+    "curvas": [
+     {
+      "f": "y=2x-3",
+      "expr": "2*(\\x)-3",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     },
+     {
+      "f": "y=-x+3",
+      "expr": "-(\\x)+3",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-06",
+   "ejemplo": {
+    "enunciado": "Resuelve $\\begin{cases}x+y=6\\\\x-y=2\\end{cases}$ por reducción y compruébalo en el gráfico.",
+    "curvas": [
+     {
+      "f": "x+y=6",
+      "expr": "6-(\\x)",
+      "xs": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "col": "y"
+     },
+     {
+      "f": "x-y=2",
+      "expr": "(\\x)-2",
+      "xs": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "col": "y"
+     }
+    ],
+    "puntos": [
+     [
+      4,
+      2,
+      "$(4,2)$",
+      "above right"
+     ]
+    ],
+    "comentario": "Sumando, $2x=8$: $x=4$ e $y=2$. Las rectas se cortan en $(4,2)$."
+   },
+   "practica": {
+    "enunciado": "Resuelve $\\begin{cases}2x+y=5\\\\x-y=1\\end{cases}$ y compruébalo graficando.",
+    "curvas": [
+     {
+      "f": "2x+y=5",
+      "expr": "5-2*(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     },
+     {
+      "f": "x-y=1",
+      "expr": "(\\x)-1",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "col": "y"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "1M-ALG-SIST-07",
+   "ejemplo": {
+    "enunciado": "El plan A cobra \\$2\\,000 fijos más \\$1\\,000 por hora y el plan B \\$4\\,000 más \\$500 por hora. Grafica los costos (en miles) y encuentra cuándo cuestan lo mismo.",
+    "curvas": [
+     {
+      "f": "A(x)=x+2",
+      "expr": "(\\x)+2",
+      "xs": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "dom": [
+       0,
+       8
+      ],
+      "col": "A"
+     },
+     {
+      "f": "B(x)=\\tfrac{1}{2}x+4",
+      "expr": "0.5*(\\x)+4",
+      "xs": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "dom": [
+       0,
+       8
+      ],
+      "col": "B"
+     }
+    ],
+    "puntos": [
+     [
+      4,
+      6,
+      "$(4,6)$",
+      "above left"
+     ]
+    ],
+    "comentario": "Las rectas se cortan en $(4,6)$: con $4$ horas ambos planes cuestan \\$6\\,000. Antes conviene A; después, B."
+   },
+   "practica": {
+    "enunciado": "Una vela de $10$ cm baja $1$ cm por hora y otra de $6$ cm baja $\\tfrac{1}{2}$ cm por hora. Grafica los largos y encuentra cuándo miden lo mismo.",
+    "curvas": [
+     {
+      "f": "L_1(t)=10-t",
+      "expr": "10-(\\x)",
+      "xs": [
+       0,
+       4,
+       8,
+       10
+      ],
+      "dom": [
+       0,
+       10
+      ],
+      "var": "t",
+      "col": "L_1"
+     },
+     {
+      "f": "L_2(t)=6-\\tfrac{1}{2}t",
+      "expr": "6-0.5*(\\x)",
+      "xs": [
+       0,
+       4,
+       8,
+       10
+      ],
+      "dom": [
+       0,
+       10
+      ],
+      "var": "t",
+      "col": "L_2"
+     }
+    ]
+   }
+  }
+ ]
+}

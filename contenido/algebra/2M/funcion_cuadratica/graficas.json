@@ -1,0 +1,507 @@
+{
+ "contenido": "2M-ALG-FCUAD",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "2M-ALG-FCUAD-01",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2$.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2",
+      "expr": "(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2"
+     }
+    ],
+    "comentario": "Números opuestos tienen la misma imagen: la curva es simétrica y sus ramas se abren hacia arriba ($a=1>0$). Es una \\textbf{parábola}."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x^2$. ¿Hacia dónde se abren sus ramas?",
+    "curvas": [
+     {
+      "f": "g(x)=-x^2",
+      "expr": "-(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-02",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-4x+3$ y marca dónde corta al eje $Y$.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-4x+3",
+      "expr": "(\\x)^2-4*(\\x)+3",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2-4\\cdot{x}+3"
+     }
+    ],
+    "puntos": [
+     [
+      0,
+      3,
+      "$(0,3)$",
+      "left"
+     ]
+    ],
+    "comentario": "Con $x=0$ queda $f(0)=c=3$: corta al eje $Y$ en $(0,3)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x^2+4x-1$ y marca dónde corta al eje $Y$.",
+    "curvas": [
+     {
+      "f": "g(x)=-x^2+4x-1",
+      "expr": "-(\\x)^2+4*(\\x)-1",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-03",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-4$ y marca sus intersecciones con el eje $X$.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-4",
+      "expr": "(\\x)^2-4",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2-4"
+     }
+    ],
+    "puntos": [
+     [
+      -2,
+      0,
+      "$(-2,0)$",
+      "above left"
+     ],
+     [
+      2,
+      0,
+      "$(2,0)$",
+      "above right"
+     ]
+    ],
+    "comentario": "Las raíces de $x^2-4=0$ son $x=-2$ y $x=2$: la parábola corta al eje $X$ en $(-2,0)$ y $(2,0)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-2x-3$ y marca sus intersecciones con el eje $X$.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-2x-3",
+      "expr": "(\\x)^2-2*(\\x)-3",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-04",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-2x+1$ y relaciónala con su discriminante.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-2x+1",
+      "expr": "(\\x)^2-2*(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2-2\\cdot{x}+1"
+     }
+    ],
+    "comentario": "$\\Delta=(-2)^2-4\\cdot1\\cdot1=0$: la parábola solo \\textbf{toca} al eje $X$, en $(1,0)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $h(x)=x^2-x-2$. ¿Cuántas veces corta al eje $X$? Compáralo con su discriminante.",
+    "curvas": [
+     {
+      "f": "h(x)=x^2-x-2",
+      "expr": "(\\x)^2-(\\x)-2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-05",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-4x+5$ y marca su vértice.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-4x+5",
+      "expr": "(\\x)^2-4*(\\x)+5",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2-4\\cdot{x}+5"
+     }
+    ],
+    "puntos": [
+     [
+      2,
+      1,
+      "$V(2,1)$",
+      "below"
+     ]
+    ],
+    "comentario": "$x_V=\\dfrac{-b}{2a}=\\dfrac{4}{2}=2$ y $f(2)=1$: el vértice es $(2,1)$. Conviene poner el vértice al centro de la tabla."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x^2+2x+3$ y marca su vértice.",
+    "curvas": [
+     {
+      "f": "g(x)=-x^2+2x+3",
+      "expr": "-(\\x)^2+2*(\\x)+3",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-06",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2+2x-3$ y dibuja su eje de simetría.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2+2x-3",
+      "expr": "(\\x)^2+2*(\\x)-3",
+      "xs": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2+2\\cdot{x}-3"
+     }
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (-1,-5)--(-1,2);",
+    "comentario": "El eje de simetría es la recta $x=-1$: puntos a igual distancia de ella tienen la misma imagen."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-6x+8$ y dibuja su eje de simetría.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-6x+8",
+      "expr": "(\\x)^2-6*(\\x)+8",
+      "xs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-07",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=-x^2+4x$ y lee su valor máximo.",
+    "curvas": [
+     {
+      "f": "f(x)=-x^2+4x",
+      "expr": "-(\\x)^2+4*(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva",
+      "sust": "-{x}^2+4\\cdot{x}"
+     }
+    ],
+    "puntos": [
+     [
+      2,
+      4,
+      "$(2,4)$",
+      "above"
+     ]
+    ],
+    "comentario": "Como $a<0$, el vértice $(2,4)$ es el punto más alto: el \\textbf{valor máximo} es $4$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=x^2+2x$ y lee su valor mínimo.",
+    "curvas": [
+     {
+      "f": "g(x)=x^2+2x",
+      "expr": "(\\x)^2+2*(\\x)",
+      "xs": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-08",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2-3$ y lee su recorrido.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2-3",
+      "expr": "(\\x)^2-3",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2-3"
+     }
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (-3,-3)--(3,-3);",
+    "comentario": "La curva nunca baja de $y=-3$: $\\mathrm{Rec}\\,f=[-3,+\\infty[$. El dominio son todos los reales."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x^2+2$ y lee su recorrido.",
+    "curvas": [
+     {
+      "f": "g(x)=-x^2+2",
+      "expr": "-(\\x)^2+2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-09",
+   "ejemplo": {
+    "enunciado": "Construye en el mismo plano $f(x)=2x^2$ y $g(x)=\\tfrac{1}{2}x^2$.",
+    "curvas": [
+     {
+      "f": "f(x)=2x^2",
+      "expr": "2*(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "2\\cdot{x}^2"
+     },
+     {
+      "f": "g(x)=\\tfrac{1}{2}x^2",
+      "expr": "0.5*(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "comentario": "Con $|a|>1$ la parábola es más \\textbf{cerrada}; con $0<|a|<1$, más \\textbf{abierta}."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $h(x)=-2x^2$. ¿Es más abierta o más cerrada que $y=-x^2$?",
+    "curvas": [
+     {
+      "f": "h(x)=-2x^2",
+      "expr": "-2*(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-10",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=(x-1)^2-2$.",
+    "curvas": [
+     {
+      "f": "f(x)=(x-1)^2-2",
+      "expr": "((\\x)-1)^2-2",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "sust": "\\left({x}-1\\right)^2-2"
+     }
+    ],
+    "puntos": [
+     [
+      1,
+      -2,
+      "$V(1,-2)$",
+      "below"
+     ]
+    ],
+    "comentario": "En la forma canónica se lee el vértice: $(h,k)=(1,-2)$. La parábola es $y=x^2$ trasladada $1$ a la derecha y $2$ hacia abajo."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-(x+1)^2+3$.",
+    "curvas": [
+     {
+      "f": "g(x)=-(x+1)^2+3",
+      "expr": "-((\\x)+1)^2+3",
+      "xs": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "2M-ALG-FCUAD-11",
+   "ejemplo": {
+    "enunciado": "Una pelota se lanza hacia arriba y su altura es $h(t)=-t^2+4t$ (metros, segundos). Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "h(t)=-t^2+4t",
+      "expr": "-(\\x)^2+4*(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       4
+      ],
+      "var": "t",
+      "sust": "-{x}^2+4\\cdot{x}"
+     }
+    ],
+    "comentario": "La altura máxima es $4$ m a los $2$ s (el vértice) y la pelota vuelve al suelo a los $4$ s."
+   },
+   "practica": {
+    "enunciado": "Un rectángulo de perímetro $12$ cm tiene área $A(x)=x(6-x)$. Construye la gráfica y lee el área máxima.",
+    "curvas": [
+     {
+      "f": "A(x)=x(6-x)",
+      "expr": "(\\x)*(6-(\\x))",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       6
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

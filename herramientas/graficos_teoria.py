@@ -5,7 +5,8 @@ import math, re
 def _py(e):
     e = e.replace(r"(\x)", "(x)").replace(r"\x", "x").replace("^", "**")
     e = re.sub(r"\bsqrt\(", "math.sqrt(", e)
-    return lambda x: eval(e, {"math": math, "x": x})
+    g = {"math": math, "ln": math.log, "log10": math.log10, "log2": math.log2, "exp": math.exp, "abs": abs}
+    return lambda x: eval(e, dict(g, x=x))
 
 def _muestras(fs, x0, x1):
     pts = []
@@ -16,7 +17,7 @@ def _muestras(fs, x0, x1):
             x = a + (b - a) * i / n
             try:
                 pts.append((x, f(x)))
-            except (ValueError, ZeroDivisionError):
+            except (ValueError, ZeroDivisionError, OverflowError, TypeError):
                 pass
     return pts
 

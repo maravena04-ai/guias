@@ -1,0 +1,413 @@
+{
+ "contenido": "4M-ALG-POT",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "4M-ALG-POT-01",
+   "ejemplo": {
+    "enunciado": "Evalúa $f(x)=2x^2$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=2x^2",
+      "expr": "2*(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "2\\cdot{x}^2"
+     }
+    ],
+    "comentario": "$f(-2)=2\\cdot4=8$: el exponente se aplica antes de multiplicar por $a$."
+   },
+   "practica": {
+    "enunciado": "Evalúa $g(x)=\\tfrac{1}{2}x^3$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "g(x)=\\tfrac{1}{2}x^3",
+      "expr": "0.5*((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-02",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^4$.",
+    "curvas": [
+     {
+      "f": "f(x)=x^4",
+      "expr": "((\\x))*((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "{x}^4"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Con exponente par, $f(-x)=f(x)$: la curva es simétrica respecto del eje $Y$ y nunca baja de $0$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x^2$.",
+    "curvas": [
+     {
+      "f": "g(x)=-x^2",
+      "expr": "-(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-03",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=-x^3$.",
+    "curvas": [
+     {
+      "f": "f(x)=-x^3",
+      "expr": "-((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "-{x}^3"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Con exponente impar, $f(-x)=-f(x)$: la curva es simétrica respecto del origen. Con $a<0$ decrece."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=x^3$.",
+    "curvas": [
+     {
+      "f": "g(x)=x^3",
+      "expr": "((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "escala_libre": true
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-04",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^{-1}=\\tfrac{1}{x}$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\tfrac{1}{x}",
+      "expr": "1/(\\x)",
+      "xs": [
+       -2,
+       -1,
+       "-1/2",
+       "1/2",
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "dom": [
+       -4,
+       -0.25
+      ],
+      "sust": "\\dfrac{1}{{x}}"
+     },
+     {
+      "f": "f(x)=\\tfrac{1}{x}",
+      "expr": "1/(\\x)",
+      "xs": [],
+      "trazo": "curva",
+      "dom": [
+       0.25,
+       4
+      ],
+      "tabla": false,
+      "ley": false
+     }
+    ],
+    "xr": [
+     -4,
+     4
+    ],
+    "yr": [
+     -4,
+     4
+    ],
+    "comentario": "$x=0$ no tiene imagen: la gráfica tiene dos ramas y se acerca a los ejes sin tocarlos (asíntotas $x=0$ e $y=0$)."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=x^{-2}=\\tfrac{1}{x^2}$.",
+    "curvas": [
+     {
+      "f": "g(x)=\\tfrac{1}{x^2}",
+      "expr": "1/(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       "-1/2",
+       "1/2",
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "dom": [
+       -4,
+       -0.45
+      ]
+     },
+     {
+      "f": "g(x)=\\tfrac{1}{x^2}",
+      "expr": "1/(\\x)^2",
+      "xs": [],
+      "trazo": "curva",
+      "dom": [
+       0.45,
+       4
+      ],
+      "tabla": false,
+      "ley": false
+     }
+    ],
+    "xr": [
+     -4,
+     4
+    ],
+    "yr": [
+     -1,
+     5
+    ]
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-05",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=2x^3$ y compárala con $y=x^3$.",
+    "curvas": [
+     {
+      "f": "f(x)=2x^3",
+      "expr": "2*((\\x))*((\\x))*((\\x))",
+      "xs": [
+       "-3/2",
+       -1,
+       0,
+       1,
+       "3/2"
+      ],
+      "trazo": "curva",
+      "sust": "2\\cdot{x}^3"
+     },
+     {
+      "f": "y=x^3",
+      "expr": "((\\x))*((\\x))*((\\x))",
+      "xs": [],
+      "trazo": "curva",
+      "tabla": false,
+      "color": "gris"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Multiplicar por $a=2$ \\textbf{estira} la curva verticalmente: cada imagen se duplica."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-\\tfrac{1}{2}x^4$.",
+    "curvas": [
+     {
+      "f": "g(x)=-\\tfrac{1}{2}x^4",
+      "expr": "-0.5*((\\x))*((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "escala_libre": true
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-06",
+   "ejemplo": {
+    "enunciado": "Construye en el mismo plano $f(x)=x^2$ y $g(x)=x^3$ y compara sus simetrías.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2",
+      "expr": "(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     },
+     {
+      "f": "g(x)=x^3",
+      "expr": "((\\x))*((\\x))*((\\x))",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "$f$ es \\textbf{par} (simétrica respecto del eje $Y$) y $g$ es \\textbf{impar} (simétrica respecto del origen). Ambas pasan por $(0,0)$ y $(1,1)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $h(x)=-2x^2$ e indica si es par o impar.",
+    "curvas": [
+     {
+      "f": "h(x)=-2x^2",
+      "expr": "-2*(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-07",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=(x-1)^3+2$.",
+    "curvas": [
+     {
+      "f": "f(x)=(x-1)^3+2",
+      "expr": "((\\x)-1)*((\\x)-1)*((\\x)-1)+2",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "sust": "\\left({x}-1\\right)^3+2"
+     }
+    ],
+    "puntos": [
+     [
+      1,
+      2,
+      "$(1,2)$",
+      "right"
+     ]
+    ],
+    "escala_libre": true,
+    "comentario": "Es $y=x^3$ trasladada $1$ a la derecha y $2$ hacia arriba: el centro de simetría pasa de $(0,0)$ a $(1,2)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=(x+1)^2-3$.",
+    "curvas": [
+     {
+      "f": "g(x)=(x+1)^2-3",
+      "expr": "((\\x)+1)^2-3",
+      "xs": [
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "4M-ALG-POT-08",
+   "ejemplo": {
+    "enunciado": "El área de un cuadrado de lado $\\ell$ es $A(\\ell)=\\ell^2$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "A(\\ell)=\\ell^2",
+      "expr": "(\\x)^2",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       4
+      ],
+      "var": "\\ell",
+      "sust": "{x}^2"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Solo tiene sentido para $\\ell\\ge0$. Al duplicar el lado, el área se multiplica por $2^2=4$."
+   },
+   "practica": {
+    "enunciado": "El volumen de un cubo de arista $a$ es $V(a)=a^3$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "V(a)=a^3",
+      "expr": "((\\x))*((\\x))*((\\x))",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       3
+      ],
+      "var": "a"
+     }
+    ],
+    "escala_libre": true
+   }
+  }
+ ]
+}

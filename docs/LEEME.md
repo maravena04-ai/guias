@@ -35,6 +35,8 @@ python3 herramientas/figuras_svg.py                     # después de agregar o 
 
 Al compilar, `herramientas/ajuste_paginas.py` reduce el blanco al pie en todas las guías con espacio de respuesta: si una pregunta salta de página, achica su cuadrícula (hasta la mitad, mínimo 1 cm) para que quepa; si no alcanza, el hueco pasa a la cuadrícula de la pregunta anterior. `SIN_AJUSTE=1` lo desactiva.
 
+**Gráficas obligatorias.** Un contenido con `"graficos": true` en el catálogo (funciones, rectas, sistemas, cambio exponencial) lleva en cada tema de la guía teórico-práctica el apartado «Construcción de gráficas»: pasos, un ejemplo con tabla de valores y la gráfica dibujada, y un ejercicio con tabla por completar y plano vacío (en la versión docente, el solucionario trae la tabla y la gráfica). Los datos están en `graficas.json` de cada contenido, generados por `herramientas/fabricas/graficas_funciones.py` (los valores de las tablas se calculan desde la regla). Si falta la construcción de un tema, la guía no se arma y `validar.py` marca ERROR (regla 13). Para sumar otro contenido: marcarlo en el catálogo y agregar sus temas a la fábrica.
+
 Para corregir una pregunta: se edita el JSON, se corre `validar.py` y se regenera. Nunca se edita un .tex.
 
 ## Recetas (tipos de guía)

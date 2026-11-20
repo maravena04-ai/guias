@@ -1,0 +1,321 @@
+{
+ "contenido": "3M-ALG-FEXP",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "3M-ALG-FEXP-01",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=2^x$.",
+    "curvas": [
+     {
+      "f": "f(x)=2^x",
+      "expr": "2^(\\x)",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "sust": "2^{{x}}"
+     }
+    ],
+    "comentario": "Para $x$ negativos las imágenes son fracciones ($2^{-1}=\\tfrac{1}{2}$), pero nunca $0$ ni negativas. La curva pasa por $(0,1)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=3^x$.",
+    "curvas": [
+     {
+      "f": "g(x)=3^x",
+      "expr": "3^(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-02",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=\\left(\\tfrac{1}{2}\\right)^x$ y dibuja su asíntota.",
+    "curvas": [
+     {
+      "f": "f(x)=\\left(\\tfrac{1}{2}\\right)^x",
+      "expr": "0.5^(\\x)",
+      "xs": [
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "comentario": "La curva \\textbf{decrece} y se acerca cada vez más al eje $X$ sin tocarlo: la recta $y=0$ es su \\textbf{asíntota}."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=\\left(\\tfrac{1}{3}\\right)^x$. ¿Es creciente o decreciente?",
+    "curvas": [
+     {
+      "f": "g(x)=\\left(\\tfrac{1}{3}\\right)^x",
+      "expr": "(1/3)^(\\x)",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-03",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=2^x+1$ y compárala con $y=2^x$.",
+    "curvas": [
+     {
+      "f": "f(x)=2^x+1",
+      "expr": "2^(\\x)+1",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "2^{{x}}+1"
+     },
+     {
+      "f": "y=2^x",
+      "expr": "2^(\\x)",
+      "xs": [],
+      "trazo": "curva",
+      "tabla": false,
+      "color": "gris"
+     }
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (-3,1)--(3,1);",
+    "comentario": "Sumar $1$ sube toda la curva una unidad: ahora pasa por $(0,2)$ y su asíntota es $y=1$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=2^{x-1}$. ¿Hacia dónde se trasladó respecto de $y=2^x$?",
+    "curvas": [
+     {
+      "f": "g(x)=2^{x-1}",
+      "expr": "2^((\\x)-1)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-04",
+   "ejemplo": {
+    "enunciado": "Resuelve gráficamente $2^x=8$.",
+    "curvas": [
+     {
+      "f": "y=2^x",
+      "expr": "2^(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "col": "y",
+      "sust": "2^{{x}}"
+     },
+     {
+      "f": "y=8",
+      "expr": "8",
+      "xs": [],
+      "tabla": false
+     }
+    ],
+    "puntos": [
+     [
+      3,
+      8,
+      "$(3,8)$",
+      "left"
+     ]
+    ],
+    "escala_libre": true,
+    "comentario": "Las gráficas de $y=2^x$ e $y=8$ se cortan en $(3,8)$: la solución es $x=3$."
+   },
+   "practica": {
+    "enunciado": "Resuelve gráficamente $3^x=9$.",
+    "curvas": [
+     {
+      "f": "y=3^x",
+      "expr": "3^(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "col": "y"
+     },
+     {
+      "f": "y=9",
+      "expr": "9",
+      "xs": [],
+      "tabla": false
+     }
+    ],
+    "escala_libre": true
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-05",
+   "ejemplo": {
+    "enunciado": "Una función exponencial cumple $f(0)=3$ y $f(1)=6$. Reconstruye $f$ y grafícala.",
+    "curvas": [
+     {
+      "f": "f(x)=3\\cdot2^x",
+      "expr": "3*2^(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "3\\cdot2^{{x}}"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "$C=f(0)=3$ y el factor es $\\tfrac{6}{3}=2$: $f(x)=3\\cdot2^x$."
+   },
+   "practica": {
+    "enunciado": "Una función exponencial cumple $f(0)=4$ y $f(1)=2$. Reconstruye $f$ y grafícala.",
+    "curvas": [
+     {
+      "f": "f(x)=4\\cdot\\left(\\tfrac{1}{2}\\right)^x",
+      "expr": "4*0.5^(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-06",
+   "ejemplo": {
+    "enunciado": "Una población de $100$ crece un $20\\%$ anual: $Q(t)=100\\cdot1{,}2^t$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "Q(t)=100\\cdot1{,}2^t",
+      "expr": "100*1.2^(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       3
+      ],
+      "var": "t"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "El factor $a=1{,}2$ es mayor que $1$: crecimiento."
+   },
+   "practica": {
+    "enunciado": "Un medicamento de $200$ mg se elimina un $10\\%$ por hora: $Q(t)=200\\cdot0{,}9^t$. Construye la gráfica.",
+    "curvas": [
+     {
+      "f": "Q(t)=200\\cdot0{,}9^t",
+      "expr": "200*0.9^(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       3
+      ],
+      "var": "t"
+     }
+    ],
+    "escala_libre": true
+   }
+  },
+  {
+   "subtema": "3M-ALG-FEXP-07",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=e^x$ (con $e\\approx2{,}72$).",
+    "curvas": [
+     {
+      "f": "f(x)=e^x",
+      "expr": "exp((\\x))",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ],
+    "escala_libre": true,
+    "comentario": "Los valores se aproximan con calculadora: $e^{-1}\\approx0{,}37$ y $e^2\\approx7{,}39$. La curva queda entre las de $2^x$ y $3^x$."
+   },
+   "practica": {
+    "enunciado": "Una sustancia de $80$ g tiene vida media de $2$ años: $Q(t)=80\\cdot\\left(\\tfrac{1}{2}\\right)^{t/2}$. Construye la gráfica.",
+    "curvas": [
+     {
+      "f": "Q(t)=80\\cdot\\left(\\tfrac{1}{2}\\right)^{t/2}",
+      "expr": "80*0.5^((\\x)/2)",
+      "xs": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "trazo": "curva",
+      "dom": [
+       0,
+       6
+      ],
+      "var": "t"
+     }
+    ],
+    "escala_libre": true
+   }
+  }
+ ]
+}

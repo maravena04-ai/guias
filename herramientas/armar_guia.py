@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import latex as L  # noqa: E402
 import secuencia as S  # noqa: E402
+import graficas as GR  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
 from forma import grupo as _grupo  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
@@ -225,6 +226,9 @@ def datos_receta(r):
             for a in L.cargar(amp)["bloques"]:
                 if a["subtema"] in teo:
                     teo[a["subtema"]] = dict(teo[a["subtema"]], _amp=a)
+        for sub, g in GR.cargar(os.path.join(RAIZ, c["carpeta"])).items():  # gráficas obligatorias (graficas.py)
+            if sub in teo:
+                teo[sub] = dict(teo[sub], _graf=g)
         instr = secciones_de(e)
         # secuencia: un ejercicio que usa un concepto de una temática posterior va en esa temática (secuencia.py)
         temas = sorted((k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod)
@@ -442,6 +446,11 @@ def tex_receta(r, docente):
         for instr, ayuda, grupo in grupos_instruccion(ej, docente):
             secs.append(dict(titulo=nom[s], instruccion=instr, columnas=1, columnas_solucion=1,
                              nota=f"\\textit{{Ayuda: {ayuda}}}" if ayuda else "", ejercicios=grupo, subtema=s))
+    if tipo == "teoria":  # regla del motor: los contenidos con gráficos no se arman sin sus gráficas
+        falta = GR.faltantes(cats, r["subtemas"], {k: v.get("_graf", {}) for k, v in teo.items()})
+        if falta:
+            raise SystemExit("Guía sin gráficas: estos temas necesitan «Construcción de gráficas» en graficas.json "
+                             "de su contenido: " + ", ".join(falta))
     if tipo == "teoria" and r.get("hoja") and r.get("estilo", "editorial") == "editorial":
         import editorial as E
         its = datos_receta(r)[3]
@@ -510,19 +519,28 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=N
         s["_previo"], s["_desde"] = previo, (desde if previo == s["subtema"] else 1)
         desde = s["_desde"] + len(s["ejercicios"])
         previo = s["subtema"]
-    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", "\\begin{document}",
+    t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", GR.COLORES_TEX,
+         "\\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}",
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
         if b["subtema"] != s.get("_previo"):
             t += L.bloque_ampliado(b, b["_amp"]) if hoja and b.get("_amp") else L.bloque_ficha(b, con_ejercicios=False)
+            if b.get("_graf"):  # gráficas obligatorias (graficas.py)
+                t += GR.construccion(b["_graf"], r"\needspace{12\baselineskip}\par\medskip\textbf{Construcción de gráficas:}",
+                                     GR.CAJA_SIMPLE)
             t.append(r"\needspace{6\baselineskip}\textbf{Ejercicios:}")
         if s["instruccion"]:
             t.append(f"\\textit{{{s['instruccion']}}}" + (f"\\par {s['nota']}" if s["nota"] else ""))
         t.append(f"\\begin{{enumerate}}[label=\\alph*),start={s['_desde']}]")
         t += [f"  \\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])}}}{e.get('_espacio_tex', '')}" for e in s["ejercicios"]]
         t.append(r"\end{enumerate}")
+        ult_sub = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
+        if ult_sub and b.get("_graf"):
+            t.append(r"\needspace{14\baselineskip}\textbf{Construcción de gráficas:} \textit{completa la tabla y dibuja la gráfica.}"
+                     r"\par\nopagebreak\smallskip\noindent " + GR.practica_enunciado(b["_graf"])
+                     + (r"\par\textit{Solución:}" + GR.practica_solucion(b["_graf"]) if docente else ""))
         ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
         if con_ficha and ult and b["ejercicios"]["lista"]:  # ejercicios de la ficha del mismo subtema
             fe = b["ejercicios"]

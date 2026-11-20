@@ -1,0 +1,349 @@
+{
+ "contenido": "8B-ALG-AFIN",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "8B-ALG-AFIN-01",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=2x-1$.",
+    "curvas": [
+     {
+      "f": "f(x)=2x-1",
+      "expr": "2*(\\x)-1",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "sust": "2\\cdot{x}-1"
+     }
+    ],
+    "comentario": "La gráfica es una \\textbf{recta}. Corta al eje $Y$ en $(0,-1)$, porque $n=-1$, y cada vez que $x$ aumenta en $1$, $f(x)$ sube $2$, porque $m=2$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-x+3$. ¿Dónde corta al eje $Y$?",
+    "curvas": [
+     {
+      "f": "g(x)=-x+3",
+      "expr": "-(\\x)+3",
+      "xs": [
+       -1,
+       0,
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-02",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=-2x+4$ y marca sus intersecciones con los ejes.",
+    "curvas": [
+     {
+      "f": "f(x)=-2x+4",
+      "expr": "-2*(\\x)+4",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "sust": "-2\\cdot{x}+4"
+     }
+    ],
+    "puntos": [
+     [
+      0,
+      4,
+      "$(0,4)$",
+      "right"
+     ],
+     [
+      2,
+      0,
+      "$(2,0)$",
+      "above right"
+     ]
+    ],
+    "comentario": "Con $x=0$ se obtiene el corte con el eje $Y$, $(0,4)$. Donde $f(x)=0$, es decir $x=2$, está el corte con el eje $X$, $(2,0)$. Con esos dos puntos ya se puede trazar la recta."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $h(x)=x+2$ y marca sus intersecciones con los ejes.",
+    "curvas": [
+     {
+      "f": "h(x)=x+2",
+      "expr": "(\\x)+2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-03",
+   "ejemplo": {
+    "enunciado": "Construye en el mismo plano las gráficas de $f(x)=x+1$ y $g(x)=-x+1$ y compáralas.",
+    "curvas": [
+     {
+      "f": "f(x)=x+1",
+      "expr": "(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "f": "g(x)=-x+1",
+      "expr": "-(\\x)+1",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "comentario": "Leyendo de izquierda a derecha, $f$ sube: es \\textbf{creciente} ($m=1>0$). En cambio $g$ baja: es \\textbf{decreciente} ($m=-1<0$)."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $f(x)=3x-2$. ¿Es creciente o decreciente?",
+    "curvas": [
+     {
+      "f": "f(x)=3x-2",
+      "expr": "3*(\\x)-2",
+      "xs": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-04",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=3x-2$ y úsala para leer la imagen de $2$.",
+    "curvas": [
+     {
+      "f": "f(x)=3x-2",
+      "expr": "3*(\\x)-2",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ],
+      "sust": "3\\cdot{x}-2"
+     }
+    ],
+    "puntos": [
+     [
+      2,
+      4,
+      "$(2,4)$",
+      "right"
+     ]
+    ],
+    "extra": "\\draw[naranjo,dashed,line width=0.8pt] (2,0)--(2,4);\\draw[naranjo,dashed,line width=0.8pt] (0,4)--(2,4);",
+    "comentario": "Desde $x=2$ se sube hasta la recta y se mira la altura: $f(2)=4$. Al revés, desde una altura del eje $Y$ se va hasta la recta y se baja al eje $X$ para hallar la \\textbf{preimagen}."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $f(x)=\\tfrac{1}{2}x+1$ y úsala para encontrar la preimagen de $3$.",
+    "curvas": [
+     {
+      "f": "f(x)=\\tfrac{1}{2}x+1",
+      "expr": "0.5*(\\x)+1",
+      "xs": [
+       -2,
+       0,
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-05",
+   "ejemplo": {
+    "enunciado": "Construye en el mismo plano las gráficas de las funciones lineales $f(x)=2x$ y $g(x)=-\\tfrac{1}{2}x$.",
+    "curvas": [
+     {
+      "f": "f(x)=2x",
+      "expr": "2*(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "f": "g(x)=-\\tfrac{1}{2}x",
+      "expr": "-0.5*(\\x)",
+      "xs": [
+       -2,
+       0,
+       2,
+       4
+      ]
+     }
+    ],
+    "comentario": "Las dos rectas pasan por el \\textbf{origen} $(0,0)$: en una función lineal $n=0$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $f(x)=3x$. ¿Pasa por el origen?",
+    "curvas": [
+     {
+      "f": "f(x)=3x",
+      "expr": "3*(\\x)",
+      "xs": [
+       -1,
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-06",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de la función constante $f(x)=3$.",
+    "curvas": [
+     {
+      "f": "f(x)=3",
+      "expr": "3",
+      "xs": [
+       -2,
+       0,
+       2,
+       4
+      ]
+     }
+    ],
+    "comentario": "Todas las imágenes valen $3$: la gráfica es una recta \\textbf{horizontal} que corta al eje $Y$ en $(0,3)$."
+   },
+   "practica": {
+    "enunciado": "Construye la gráfica de $g(x)=-2$.",
+    "curvas": [
+     {
+      "f": "g(x)=-2",
+      "expr": "-2",
+      "xs": [
+       -3,
+       -1,
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-07",
+   "ejemplo": {
+    "enunciado": "Ubica los puntos $A(1,3)$ y $B(3,7)$, traza la recta que pasa por ellos y verifica que es $f(x)=2x+1$.",
+    "curvas": [
+     {
+      "f": "f(x)=2x+1",
+      "expr": "2*(\\x)+1",
+      "xs": [
+       0,
+       1,
+       3
+      ],
+      "sust": "2\\cdot{x}+1"
+     }
+    ],
+    "puntos": [
+     [
+      1,
+      3,
+      "$A$",
+      "left"
+     ],
+     [
+      3,
+      7,
+      "$B$",
+      "left"
+     ]
+    ],
+    "comentario": "$m=\\dfrac{7-3}{3-1}=2$ y, reemplazando $A$, $3=2\\cdot1+n$, así que $n=1$. La tabla confirma que $A$ y $B$ están en la recta."
+   },
+   "practica": {
+    "enunciado": "Ubica los puntos $(0,-2)$ y $(2,2)$ y traza la recta que pasa por ellos. Completa la tabla de $f(x)=2x-2$ para comprobar.",
+    "curvas": [
+     {
+      "f": "f(x)=2x-2",
+      "expr": "2*(\\x)-2",
+      "xs": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-AFIN-08",
+   "ejemplo": {
+    "enunciado": "Un estanque tiene $8$ litros y pierde $2$ litros por minuto: $V(t)=8-2t$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "V(t)=8-2t",
+      "expr": "8-2*(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "dom": [
+       0,
+       4
+      ],
+      "var": "t",
+      "sust": "8-2\\cdot{x}"
+     }
+    ],
+    "comentario": "Solo tiene sentido entre $t=0$ y $t=4$ (cuando se vacía): la gráfica es un \\textbf{segmento}. El corte con el eje $Y$, $(0,8)$, es la cantidad inicial."
+   },
+   "practica": {
+    "enunciado": "Ana tiene \\$2\\,000 y ahorra \\$1\\,000 por semana: $A(s)=s+2$ (en miles de pesos). Construye la gráfica para las primeras $4$ semanas.",
+    "curvas": [
+     {
+      "f": "A(s)=s+2",
+      "expr": "(\\x)+2",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "dom": [
+       0,
+       4
+      ],
+      "var": "s"
+     }
+    ]
+   }
+  }
+ ]
+}

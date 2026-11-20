@@ -1,0 +1,268 @@
+{
+ "contenido": "8B-ALG-FUN",
+ "nota": "Construcción de gráficas (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_funciones.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "8B-ALG-FUN-01",
+   "ejemplo": {
+    "enunciado": "Representa en el plano cartesiano la relación $R=\\{(1,2),(2,4),(3,1),(4,3)\\}$.",
+    "curvas": [],
+    "pares": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "comentario": "Cada par ordenado es un punto: el primer número se lee en el eje $X$ y el segundo en el eje $Y$."
+   },
+   "practica": {
+    "enunciado": "Representa en el plano la relación $S=\\{(0,1),(1,3),(2,0),(3,2)\\}$.",
+    "curvas": [],
+    "pares": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-FUN-02",
+   "ejemplo": {
+    "enunciado": "Representa el producto cartesiano $A\\times B$ con $A=\\{1,2\\}$ y $B=\\{1,2,3\\}$.",
+    "curvas": [],
+    "pares": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "comentario": "$A\\times B$ tiene $2\\cdot3=6$ pares: los puntos forman una cuadrícula."
+   },
+   "practica": {
+    "enunciado": "Representa $A\\times B$ con $A=\\{0,1,2\\}$ y $B=\\{1,2\\}$.",
+    "curvas": [],
+    "pares": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-FUN-03",
+   "ejemplo": {
+    "enunciado": "La función $f(x)=x+1$ está definida en $A=\\{0,1,2,3\\}$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=x+1",
+      "expr": "(\\x)+1",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "puntos",
+      "sust": "{x}+1"
+     }
+    ],
+    "comentario": "La imagen de $2$ es $3$: el punto $(2,3)$. Como el dominio solo tiene $4$ elementos, la gráfica son $4$ puntos sueltos."
+   },
+   "practica": {
+    "enunciado": "La función $f(x)=2x$ está definida en $A=\\{0,1,2,3\\}$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=2x",
+      "expr": "2*(\\x)",
+      "xs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "trazo": "puntos"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-FUN-04",
+   "ejemplo": {
+    "enunciado": "Construye la gráfica de $f(x)=x^2$ en $\\{-2,-1,0,1,2\\}$ y explica por qué es función.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2",
+      "expr": "(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "puntos",
+      "sust": "{x}^2"
+     }
+    ],
+    "comentario": "Cada valor de $x$ tiene \\textbf{una sola} imagen: una recta vertical toca la gráfica a lo más en un punto. Que $-1$ y $1$ tengan la misma imagen sí está permitido."
+   },
+   "practica": {
+    "enunciado": "La función $g(x)=x-2$ está definida en $\\{0,1,2,3,4\\}$. Construye su gráfica.",
+    "curvas": [
+     {
+      "f": "g(x)=x-2",
+      "expr": "(\\x)-2",
+      "xs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "trazo": "puntos"
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-FUN-05",
+   "ejemplo": {
+    "enunciado": "Evalúa $f(x)=2x+3$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=2x+3",
+      "expr": "2*(\\x)+3",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1
+      ],
+      "sust": "2\\cdot{x}+3"
+     }
+    ],
+    "comentario": "$f(-2)=-1$ significa que el punto $(-2,-1)$ está en la gráfica."
+   },
+   "practica": {
+    "enunciado": "Evalúa $f(x)=4-x$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=4-x",
+      "expr": "4-(\\x)",
+      "xs": [
+       -1,
+       0,
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "subtema": "8B-ALG-FUN-06",
+   "ejemplo": {
+    "enunciado": "Completa la tabla de $f(x)=x^2$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "f(x)=x^2",
+      "expr": "(\\x)^2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva",
+      "sust": "{x}^2"
+     }
+    ],
+    "comentario": "Los puntos no están alineados: se unen con una \\textbf{curva suave} (una parábola), no con trazos rectos."
+   },
+   "practica": {
+    "enunciado": "Completa la tabla de $g(x)=x^2-2$ y construye su gráfica.",
+    "curvas": [
+     {
+      "f": "g(x)=x^2-2",
+      "expr": "(\\x)^2-2",
+      "xs": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "trazo": "curva"
+     }
+    ]
+   }
+  }
+ ]
+}

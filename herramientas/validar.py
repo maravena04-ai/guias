@@ -14,6 +14,10 @@ Cobertura (si falla, es AVISO para el docente):
  10. Las claves de selección múltiple están repartidas en partes iguales entre A, B, C y D.
  11. (6.1) Cada ejercicio tiene instrucción aprobada por el docente (campo instruccion no vacío).
  12. (6.1) Ninguna instrucción depende de la posición ("los primeros", "en los dos últimos", "1 a 6", ...).
+Gráficas obligatorias (ERROR):
+ 13. Un contenido con "graficos": true en el catálogo tiene, en graficas.json, construcción de gráficas (ejemplo con
+     tabla y gráfica, y práctica) en cada uno de sus temas, y cada punto de las tablas cabe en su gráfico. Sin eso la
+     guía teórico-práctica no se arma (herramientas/graficas.py).
 Además informa cuántos ejercicios están con verificado: no.
 
 Uso (desde la raíz):  python3 herramientas/validar.py [--detalle] [--json salida/validacion.json]
@@ -171,6 +175,17 @@ def main():
             n_ej = sum(len(b["ejemplos"]) for b in bl)
             if n_ej < 2:
                 inf.aviso(7, s, f"{n_ej} ejemplo(s) en teoria.json (mínimo 2)")
+
+        # gráficas obligatorias (regla 13)
+        if c.get("graficos"):
+            import graficas as GR
+            gr = GR.cargar(d)
+            for s in subs:
+                if s not in gr:
+                    inf.error(13, s, "contenido con gráficos obligatorios: falta la construcción de gráficas en graficas.json")
+                    continue
+                for m in GR.revisar(gr[s]):
+                    inf.error(13, s, m)
 
         # ejercicios
         dif_cont = collections.Counter()

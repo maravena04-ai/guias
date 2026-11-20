@@ -13,6 +13,7 @@ estilo no es "ficha"."""
 import random
 import re
 
+import graficas as GR
 import latex as L
 import objetivos as O
 
@@ -209,7 +210,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
          f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", r"\estiloplataforma",
          f"\\estiloeditorial{{{color(cats[0])}}}", *L.colores_tex(r), r"\begin{document}",
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}"
-         f" \\textbullet\\ {len(sel['ej'])} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
+         f" \\textbullet\\ {len(sel['ej']) + sum(1 for x in subs if teo[x].get('_graf'))} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
     t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
     varios = len(cats) > 1
     cont = None
@@ -223,6 +224,9 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             banda = ""
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría
         t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
+        grf = b.get("_graf")
+        if grf:  # gráficas obligatorias: construcción con tabla y gráfica (graficas.py)
+            t += GR.construccion(grf, r"\edneed{10cm}\edsub{Construcción de gráficas}")
         t.append(r"\edneed{7cm}\edsub{Ejercicios}")
         for g in (x for x in secs if x["subtema"] == s):
             if g["instruccion"]:
@@ -231,6 +235,11 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             for e in g["ejercicios"]:
                 t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
                          + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
+        if grf:
+            t.append(r"\edneed{9cm}\textit{Construcción de gráficas: completa la tabla y dibuja la gráfica en el plano.}"
+                     r"\par\nopagebreak")
+            t.append(f"\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
+                     r"\end{edpregunta}")
         t.append("")
     if prueba:
         t.append(r"\newpage\markboth{Ponte a prueba}{}\setcounter{edpreg}{0}")
@@ -260,6 +269,8 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             t.append(f"\\edcabsol{{Tema {k} \\textbullet\\ {teo[s]['titulo']}}}")
             t.append(r"\begin{itemize}[leftmargin=1.2cm,itemsep=2pt,labelsep=8pt]")
             t += [f"\\edsol{{{i}}}{{{L.tx(e['solucion'])}}}" for i, e in enumerate(ejs, 1)]
+            if teo[s].get("_graf"):
+                t.append(f"\\edsol{{{len(ejs) + 1}}}{{Construcción de gráficas.{GR.practica_solucion(teo[s]['_graf'])}}}")
             t.append(r"\end{itemize}")
         if prueba:
             t.append(r"\edcabsol{Ponte a prueba}")
