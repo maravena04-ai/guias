@@ -1,0 +1,125 @@
+{
+ "contenido": "8B-GEO-PIT",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "8B-GEO-PIT-01",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $3$ y $4$ con un cuadrado sobre cada lado.",
+    "pasos": [
+     "Dibuja los catetos de $3$ y $4$ cuadros formando un ángulo recto y une sus extremos (hipotenusa).",
+     "Sobre cada cateto dibuja un cuadrado: tienen $9$ y $16$ cuadros.",
+     "Sobre la hipotenusa dibuja otro cuadrado: tiene $25=9+16$. Es el \\textbf{teorema de Pitágoras}."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.42,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(0,3)--cycle;\\draw[naranjo,thick,fill=naranjo!10] (0,0)--(4,0)--(4,-4)--(0,-4)--cycle;\\node at (2,-2) {$16$};\\draw[verde,thick,fill=verde!10] (0,0)--(0,3)--(-3,3)--(-3,0)--cycle;\\node at (-1.5,1.5) {$9$};\\draw[tinta,thick,fill=gray!10] (4,0)--(0,3)--(3,7)--(7,4)--cycle;\\node at (3.5,3.5) {$25$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja en la cuadrícula un triángulo rectángulo de catetos $6$ y $8$ cuadros y comprueba el teorema.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.274,1.866) {$10$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1.5) {$6$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.457) {$8$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.343,-0.257) {$A$};\\node at (4.401,-0.15) {$B$};\\node at (-0.238,3.357) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-02",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $5$ cm y $12$ cm y calcula su hipotenusa.",
+    "pasos": [
+     "Dibuja un cateto, y con la escuadra el otro, perpendicular.",
+     "Une los extremos libres: es la hipotenusa $c$.",
+     "$c^2=5^2+12^2=169$, así que $c=13$ cm (compruébalo midiendo)."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4.8,0);\\coordinate (C) at (0,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.576,1.422) {$c$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.4,-0.457) {$12$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.396,-0.165) {$A$};\\node at (5.22,-0.087) {$B$};\\node at (-0.329,2.274) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $6$ y $8$ cm. Calcula y mide la hipotenusa.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.274,1.866) {$c$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1.5) {$6$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.457) {$8$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.343,-0.257) {$A$};\\node at (4.401,-0.15) {$B$};\\node at (-0.238,3.357) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-03",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo con hipotenusa $10$ y un cateto $6$ y calcula el otro cateto.",
+    "pasos": [
+     "Dibuja el cateto conocido de $6$ y, perpendicular, una recta para el otro cateto.",
+     "Con el compás abierto en $10$ y centro en el extremo del cateto, corta la recta: ahí termina la hipotenusa.",
+     "$b^2=10^2-6^2=64$, $b=8$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.274,1.866) {$10$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1.5) {$6$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.457) {$b$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.343,-0.257) {$A$};\\node at (4.401,-0.15) {$B$};\\node at (-0.238,3.357) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo de hipotenusa $13$ y cateto $5$ (a escala) y calcula el otro cateto.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4.8,0);\\coordinate (C) at (0,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.576,1.422) {$13$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.4,-0.457) {$12$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.396,-0.165) {$A$};\\node at (5.22,-0.087) {$B$};\\node at (-0.329,2.274) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-04",
+   "ejemplo": {
+    "enunciado": "Construye un triángulo de lados $6$, $8$ y $10$ y comprueba que es rectángulo.",
+    "pasos": [
+     "Dibuja el lado de $10$ y traza arcos de radio $6$ y $8$ desde sus extremos.",
+     "Une los extremos con el punto de corte.",
+     "Como $6^2+8^2=100=10^2$, el triángulo es rectángulo (recíproco). Compruébalo con la escuadra."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.656,1.541) {$8$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.559,1.456) {$6$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.5,-0.427) {$10$};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=A--C--B};\\node at (-0.377,-0.133) {$A$};\\node at (5.384,-0.112) {$B$};\\node at (1.688,2.784) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Construye un triángulo de lados $5$, $6$ y $8$ cm. ¿Es rectángulo? Compruébalo.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0.78,1.95);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.611,1.34) {$6$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.006,1.133) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.427) {$8$};\\node at (-0.37,-0.151) {$A$};\\node at (4.386,-0.104) {$B$};\\node at (0.568,2.289) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-05",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo equilátero de lado $4$ y calcula su altura.",
+    "pasos": [
+     "Construye el equilátero con regla y compás.",
+     "Traza la altura: cae en el punto medio de la base y forma dos triángulos rectángulos.",
+     "$h^2=4^2-2^2=12$, $h=2\\sqrt3\\approx3{,}46$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2,3.46);\\draw[uc,line width=1.1pt,fill=uc!6] (A)--(B)--(C)--cycle;\\coordinate (M) at (2,0);\\draw[naranjo,thick] (C)--(M);\\node[font=\\small] at (2.457,1.73) {$h$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=C--M--A};\\draw[uc,thick] (A)--(M);\\node[font=\\small] at (1,-0.457) {$2$};\\draw[uc,line width=1.1pt] (A)--(C);\\node[font=\\small] at (0.604,1.959) {$4$};\\node at (-0.393,-0.17) {$A$};\\node at (4.393,-0.17) {$B$};\\node at (2,3.889) {$C$};\\node[below,inner sep=2pt] at (M) {$M$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cuadrado de lado $3$ y su diagonal. Calcula la diagonal.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (D) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[naranjo,thick] (A)--(C);\\node[font=\\small] at (1.217,1.783) {$d$};\\node at (-0.265,-0.265) {$A$};\\node at (3.265,-0.265) {$B$};\\node at (3.265,3.265) {$C$};\\node at (-0.265,3.265) {$D$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-06",
+   "ejemplo": {
+    "enunciado": "Dibuja un rectángulo de $8\\times6$ y calcula su diagonal.",
+    "pasos": [
+     "Dibuja el rectángulo.",
+     "Traza la diagonal: divide al rectángulo en dos triángulos rectángulos.",
+     "$d^2=8^2+6^2=100$, $d=10$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3);\\coordinate (D) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.4) {$8$};\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (4.4,1.5) {$6$};\\draw[naranjo,thick] (A)--(C);\\node[font=\\small] at (1.76,1.82) {$d$};\\node at (-0.3,-0.225) {$A$};\\node at (4.3,-0.225) {$B$};\\node at (4.3,3.225) {$C$};\\node at (-0.3,3.225) {$D$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cubo de arista $2$ y la diagonal de una de sus caras. Calcula su medida.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (2.5,0);\\coordinate (C) at (2.5,2.5);\\coordinate (Dd) at (0,2.5);\\coordinate (E) at (1.375,0.875);\\coordinate (Ff) at (3.875,0.875);\\coordinate (G) at (3.875,3.375);\\coordinate (H) at (1.375,3.375);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PIT-07",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Una escalera de $5$ m se apoya en una pared con su pie a $3$ m. ¿A qué altura llega?»",
+    "pasos": [
+     "Dibuja la pared (vertical) y el suelo (horizontal): forman un ángulo recto.",
+     "Dibuja la escalera como la hipotenusa y rotula $5$ y $3$.",
+     "$h^2=5^2-3^2=16$, la escalera llega a $4$ m."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[gris,line width=2pt] (0,0)--(0,4.6);\\draw[gris,line width=2pt] (-0.4,0)--(3.6,0);\\draw[naranjo,line width=1.4pt] (3,0)--(0,4) node[midway,above right] {$5$ m};\\node[below] at (1.5,0) {$3$ m};\\node[left] at (0,2) {$h$};\\draw (0,0) rectangle (0.3,0.3);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Un poste de $12$ m se sujeta con un cable atado a $5$ m de su base. ¿Cuánto mide el cable?»",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (2.5,0);\\coordinate (C) at (0,4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (1.638,2.242) {$13$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,2) {$12$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.25,-0.457) {$5$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.227,-0.363) {$A$};\\node at (2.835,-0.268) {$B$};\\node at (-0.128,4.409) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  }
+ ]
+}

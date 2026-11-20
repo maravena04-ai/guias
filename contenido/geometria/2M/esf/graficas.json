@@ -1,0 +1,91 @@
+{
+ "contenido": "2M-GEO-ESF",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "2M-GEO-ESF-01",
+   "ejemplo": {
+    "enunciado": "Dibuja una esfera y señala su centro, radio, diámetro y un círculo máximo.",
+    "pasos": [
+     "Traza una circunferencia (el contorno de la esfera).",
+     "Dibuja el ecuador como una elipse: la mitad de adelante continua y la de atrás punteada (círculo máximo).",
+     "Marca el centro $O$, un radio $r$ y un diámetro."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\draw[uc] (-2,0) arc (180:360:2 and 0.6);\\draw[uc,dashed] (2,0) arc (0:180:2 and 0.6);\\fill (0,0) circle (1.5pt);\\draw[naranjo,thick] (0,0)--(1.4,1.4) node[midway,above left] {$r$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una esfera de radio $3$ cm y un círculo menor (un plano que no pasa por el centro).",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\begin{scope}\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\draw[uc] (-2,0) arc (180:360:2 and 0.6);\\draw[uc,dashed] (2,0) arc (0:180:2 and 0.6);\\fill (0,0) circle (1.5pt);\\end{scope}\\draw[naranjo,thick] (-1.5,1.3) arc (180:360:1.5 and 0.4);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "2M-GEO-ESF-02",
+   "ejemplo": {
+    "enunciado": "Dibuja una esfera de radio $3$ y calcula su área.",
+    "pasos": [
+     "Dibuja la esfera y su radio.",
+     "El área es $4$ veces la de su círculo máximo: $A=4\\pi r^2$.",
+     "$A=4\\pi\\cdot9=36\\pi\\approx113{,}1$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\draw[uc] (-2,0) arc (180:360:2 and 0.6);\\draw[uc,dashed] (2,0) arc (0:180:2 and 0.6);\\fill (0,0) circle (1.5pt);\\draw[naranjo,thick] (0,0)--(1.4,1.4) node[midway,above left] {$3$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una semiesfera de radio $2$ y calcula su área total (casquete más círculo).",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-2,0) arc (180:0:2) arc (0:-180:2 and 0.6);\\draw[uc,line width=1.1pt] (2,0) arc (0:180:2 and 0.6);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-ESF-03",
+   "ejemplo": {
+    "enunciado": "Dibuja una esfera dentro de un cilindro que la contiene justo (teorema de Arquímedes).",
+    "pasos": [
+     "Dibuja un cilindro de radio $r$ y altura $2r$.",
+     "Dibuja la esfera tocando las tapas y el manto.",
+     "Arquímedes: $V_{\\text{esfera}}=\\dfrac{2}{3}V_{\\text{cilindro}}=\\dfrac{4}{3}\\pi r^3$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,thick] (-1.5,-1.5)--(-1.5,1.5) (1.5,-1.5)--(1.5,1.5);\\draw[uc,thick] (0,1.5) ellipse (1.5 and 0.4);\\draw[uc,thick] (-1.5,-1.5) arc (180:360:1.5 and 0.4);\\draw[uc,dashed] (1.5,-1.5) arc (0:180:1.5 and 0.4);\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (0,0) circle (1.5);\\draw[naranjo] (-1.5,0) arc (180:360:1.5 and 0.4);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una esfera de radio $3$ y calcula su volumen.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1.8);\\draw[uc] (-1.8,0) arc (180:360:1.8 and 0.54);\\draw[uc,dashed] (1.8,0) arc (0:180:1.8 and 0.54);\\fill (0,0) circle (1.5pt);\\draw[naranjo,thick] (0,0)--(1.26,1.26) node[midway,above left] {$3$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-ESF-04",
+   "ejemplo": {
+    "enunciado": "Dibuja dos esferas de radios $1$ y $2$ y compara sus volúmenes.",
+    "pasos": [
+     "Dibuja las dos esferas.",
+     "La razón de semejanza es $k=2$.",
+     "Los volúmenes están en razón $k^3=8$: la grande tiene $8$ veces el volumen."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0) circle (1);\\draw[naranjo,line width=1.1pt,fill=naranjo!10] (3.5,0.5) circle (2);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos cubos semejantes de aristas $1$ y $3$ y compara sus volúmenes.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (Dd) at (0,3);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (4.65,1.05);\\coordinate (G) at (4.65,4.05);\\coordinate (H) at (1.65,4.05);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-ESF-05",
+   "ejemplo": {
+    "enunciado": "Dibuja una cápsula: un cilindro con una semiesfera en cada extremo.",
+    "pasos": [
+     "Dibuja el cilindro acostado (rectángulo).",
+     "En cada extremo, dibuja media circunferencia del mismo radio.",
+     "Volumen: cilindro más una esfera completa (las dos mitades)."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,-1)--(4,-1) arc (-90:90:1)--(0,1) arc (90:270:1);\\draw[uc,dashed] (0,-1)--(0,1) (4,-1)--(4,1);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un silo: un cilindro de radio $2$ y altura $6$ con media esfera encima.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-1,0)--(-1,3) arc (180:0:1)--(1,0)--cycle;\\end{tikzpicture}",
+    "alto": 5
+   }
+  }
+ ]
+}

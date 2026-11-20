@@ -1,0 +1,177 @@
+{
+ "contenido": "7B-GEO-AREA",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-AREA-01",
+   "ejemplo": {
+    "enunciado": "Dibuja un paralelogramo $ABCD$ en la cuadrícula.",
+    "pasos": [
+     "Dibuja el lado $\\overline{AB}$ horizontal, de $4$ cuadros.",
+     "Desde $A$ avanza $1$ cuadro a la derecha y $2$ hacia arriba: ahí está $D$.",
+     "Haz el mismo desplazamiento desde $B$ para ubicar $C$ y une los cuatro puntos: los lados opuestos quedan paralelos."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (5,2);\\coordinate (D) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[gray!25,very thin] (-0.5,-0.5) grid (5.5,2.5);\\node at (-0.398,-0.159) {$A$};\\node at (4.357,-0.238) {$B$};\\node at (5.398,2.159) {$C$};\\node at (0.643,2.238) {$D$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja en la cuadrícula un trapecio y un rombo.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(3,2)--(1,2)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (6.5,0)--(7.5,1.5)--(6.5,3)--(5.5,1.5)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-02",
+   "ejemplo": {
+    "enunciado": "Dibuja un rectángulo de $5$ cm por $3$ cm y calcula su perímetro.",
+    "pasos": [
+     "Traza la base de $5$ cm y, con la escuadra, los lados perpendiculares de $3$ cm.",
+     "Une los extremos para cerrar el rectángulo.",
+     "Recorre el borde sumando los lados: $P=5+3+5+3=16$ cm."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (5,3);\\coordinate (D) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.5,-0.533) {$5$ cm};\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (5.533,1.5) {$3$ cm};\\node at (-0.429,-0.257) {$A$};\\node at (5.429,-0.257) {$B$};\\node at (5.429,3.257) {$C$};\\node at (-0.429,3.257) {$D$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cuadrado de lado $4$ cm y un triángulo equilátero de lado $4$ cm. Compara sus perímetros.",
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(4,4)--(0,4)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (5.5,0)--(9.5,0)--(7.5,3.46)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-03",
+   "ejemplo": {
+    "enunciado": "Dibuja un rectángulo de $4\\times3$ cuadros y cuenta su área en cuadrados unidad.",
+    "pasos": [
+     "Dibuja el rectángulo siguiendo las líneas de la cuadrícula.",
+     "Cada cuadrado de $1\\times1$ es una \\textbf{unidad de área}.",
+     "Cuenta: $3$ filas de $4$ cuadrados, $12$ unidades cuadradas."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\fill[uc!12] (0,0) rectangle (4,3);\\draw[gray!60] (0,0) grid (4,3);\\draw[uc,line width=1.1pt] (0,0) rectangle (4,3);\\node[below] at (2,0) {$4$};\\node[left] at (0,1.5) {$3$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos figuras distintas que tengan $10$ cuadrados de área.",
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\fill[uc!12] (0,0) rectangle (5,2);\\draw[gray!60] (0,0) grid (5,2);\\fill[uc!12] (6,0) rectangle (8,4) (8,0) rectangle (9,2);\\draw[gray!60] (6,0) grid (8,4) (8,0) grid (9,2);\\end{tikzpicture}",
+    "alto": 4
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un paralelogramo de base $5$ cm y altura $3$ cm y calcula su área.",
+    "pasos": [
+     "Traza la base de $5$ cm.",
+     "Traza una paralela a la base a $3$ cm de distancia (la altura se mide con la escuadra).",
+     "Marca el lado superior de $5$ cm desplazado y cierra la figura. $A=b\\cdot h=15$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (6.2,3);\\coordinate (D) at (1.2,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[naranjo,thick,dashed] (1.2,3)--(1.2,0) node[midway,left] {$h=3$};\\draw (1.2,0) rectangle (1.45,0.25);\\node[below] at (2.5,0) {$b=5$};\\node at (-0.45,-0.218) {$A$};\\node at (5.392,-0.31) {$B$};\\node at (6.65,3.218) {$C$};\\node at (0.808,3.31) {$D$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cuadrado de $16$ cm$^2$ de área y un rectángulo de igual área pero de base $8$ cm.",
+    "figura": "\\begin{tikzpicture}[scale=0.45,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(4,4)--(0,4)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (5,0)--(13,0)--(13,2)--(5,2)--cycle;\\end{tikzpicture}",
+    "alto": 4
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-05",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo de base $6$ cm y altura $4$ cm y calcula su área.",
+    "pasos": [
+     "Traza la base de $6$ cm.",
+     "Marca el vértice superior a $4$ cm de la base (usa la escuadra para medir la altura).",
+     "Une el vértice con los extremos. $A=\\dfrac{b\\cdot h}{2}=\\dfrac{6\\cdot4}{2}=12$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (6,0);\\coordinate (C) at (2,4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\coordinate (H) at (2,0);\\draw[naranjo,thick,dashed] (C)--(H);\\node[font=\\small] at (1.418,2) {$h=4$};\\pic[draw=naranjo,angle radius=0.509cm] {right angle=C--H--A};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (3,-0.582) {$b=6$};\\node at (-0.506,-0.203) {$A$};\\node at (6.524,-0.15) {$B$};\\node at (1.91,4.538) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos triángulos distintos con base $4$ cm y altura $3$ cm. ¿Tienen la misma área?",
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(1,3)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (5,0)--(9,0)--(10,3)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-06",
+   "ejemplo": {
+    "enunciado": "Dibuja un rombo de diagonales $6$ cm y $4$ cm y calcula su área.",
+    "pasos": [
+     "Traza la diagonal mayor de $6$ cm y marca su punto medio.",
+     "Por el punto medio, traza la otra diagonal de $4$ cm, perpendicular y cortada por la mitad.",
+     "Une los cuatro extremos. $A=\\dfrac{D\\cdot d}{2}=\\dfrac{6\\cdot4}{2}=12$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,-2);\\coordinate (C) at (6,0);\\coordinate (D) at (3,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[naranjo,thick,dashed] (0,0)--(6,0) (3,-2)--(3,2);\\draw (3,0) rectangle (3.25,0.25);\\node[above] at (4.5,0) {\\scriptsize$6$};\\node[right] at (3,-1) {\\scriptsize$4$};\\node at (-0.545,0) {$A$};\\node at (3,-2.545) {$B$};\\node at (6.545,0) {$C$};\\node at (3,2.545) {$D$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un trapecio de bases $6$ cm y $3$ cm y altura $3$ cm. Calcula su área.",
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (6,0);\\coordinate (C) at (4.5,3);\\coordinate (D) at (1.5,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\node at (-0.488,-0.244) {$A$};\\node at (6.488,-0.244) {$B$};\\node at (4.886,3.386) {$C$};\\node at (1.114,3.386) {$D$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-07",
+   "ejemplo": {
+    "enunciado": "Dibuja un hexágono regular de lado $2$ cm y su apotema.",
+    "pasos": [
+     "Traza una circunferencia de radio $2$ cm (en el hexágono regular, el lado mide lo mismo que el radio).",
+     "Con el compás en $2$ cm, marca seis puntos seguidos sobre la circunferencia y únelos.",
+     "Desde el centro, traza la perpendicular a un lado: es la \\textbf{apotema}. $A=\\dfrac{P\\cdot a}{2}$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (2,0);\\coordinate (B) at (1,1.732);\\coordinate (C) at (-1,1.732);\\coordinate (D) at (-2,0);\\coordinate (E) at (-1,-1.732);\\coordinate (F) at (1,-1.732);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--(E)--(F)--cycle;\\coordinate (O) at (0,0);\\coordinate (M) at (1.5,0.866);\\draw[naranjo,thick] (O)--(M);\\node[font=\\small] at (0.979,0.037) {$a$};\\draw[gris,dashed] (0,0) circle (2);\\fill[tinta] (O) circle (0.086);\\node at (2.428,-0.026) {$A$};\\node at (1.192,2.115) {$B$};\\node at (-1.253,2.078) {$C$};\\node at (-2.428,-0.021) {$D$};\\node at (-1.232,-2.092) {$E$};\\node at (1.173,-2.124) {$F$};\\node[left,inner sep=2pt] at (O) {$O$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un hexágono regular de lado $3$ cm inscrito en una circunferencia.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (2,0);\\coordinate (B) at (1,1.732);\\coordinate (C) at (-1,1.732);\\coordinate (D) at (-2,0);\\coordinate (E) at (-1,-1.732);\\coordinate (F) at (1,-1.732);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--(E)--(F)--cycle;\\draw[gris,dashed] (0,0) circle (2);\\node at (2.429,-0) {$A$};\\node at (1.214,2.103) {$B$};\\node at (-1.214,2.103) {$C$};\\node at (-2.429,0) {$D$};\\node at (-1.214,-2.103) {$E$};\\node at (1.214,-2.103) {$F$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-08",
+   "ejemplo": {
+    "enunciado": "Dibuja una figura en forma de L y descomponla en dos rectángulos para calcular su área.",
+    "pasos": [
+     "Dibuja un rectángulo de $6\\times2$ y, encima de su parte izquierda, otro de $2\\times3$.",
+     "Traza una línea punteada que separe las dos partes.",
+     "Suma las áreas: $6\\cdot2+2\\cdot3=12+6=18$ unidades cuadradas."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(6,0)--(6,2)--(2,2)--(2,5)--(0,5)--cycle;\\draw[naranjo,dashed,thick] (0,2)--(2,2);\\node[below] at (3,0) {$6$};\\node[right] at (6,1) {$2$};\\node[left] at (0,3.5) {$3$};\\node[above] at (1,5) {$2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un rectángulo de $8\\times5$ con un cuadrado de $2\\times2$ recortado en una esquina. Calcula el área.",
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(8,0)--(8,3)--(6,3)--(6,5)--(0,5)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-09",
+   "ejemplo": {
+    "enunciado": "Dibuja dos rectángulos con el mismo perímetro ($12$ cm) y distinta área.",
+    "pasos": [
+     "Busca dos números que sumen $6$ (la mitad del perímetro): $5$ y $1$, y $3$ y $3$.",
+     "Dibuja un rectángulo de $5\\times1$ y un cuadrado de $3\\times3$.",
+     "Calcula: el primero tiene área $5$ cm$^2$ y el cuadrado $9$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(5,0)--(5,1)--(0,1)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (6,0)--(9,0)--(9,3)--(6,3)--cycle;\\node at (2.5,0.5) {\\scriptsize$A=5$};\\node at (7.5,1.5) {\\scriptsize$A=9$};\\end{tikzpicture}",
+    "comentario": "Igual perímetro no significa igual área: de todos los rectángulos, el cuadrado tiene la mayor."
+   },
+   "practica": {
+    "enunciado": "Dibuja dos rectángulos de área $12$ cm$^2$ con distinto perímetro.",
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(6,0)--(6,2)--(0,2)--cycle;\\draw[uc,line width=1.1pt,fill=uc!10] (7,0)--(10,0)--(10,4)--(7,4)--cycle;\\end{tikzpicture}",
+    "alto": 4
+   }
+  },
+  {
+   "subtema": "7B-GEO-AREA-10",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Un patio rectangular de $8$ m por $5$ m tiene un pasto cuadrado de $3$ m de lado. ¿Cuánto mide el área sin pasto?»",
+    "pasos": [
+     "Dibuja el rectángulo del patio y rotula sus medidas.",
+     "Dibuja dentro el cuadrado de pasto y sombréalo.",
+     "Resta las áreas: $8\\cdot5-3\\cdot3=40-9=31$ m$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!6] (0,0)--(8,0)--(8,5)--(0,5)--cycle;\\fill[verde!30] (1,1) rectangle (4,4);\\draw[verde,thick] (1,1) rectangle (4,4);\\node[below] at (4,0) {$8$ m};\\node[right] at (8,2.5) {$5$ m};\\node at (2.5,2.5) {\\scriptsize pasto $3$ m};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Una pared de $4$ m por $3$ m tiene una ventana de $1{,}5$ m por $1$ m. ¿Qué área se pinta?»",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!6] (0,0)--(4,0)--(4,3)--(0,3)--cycle;\\draw[thick,fill=white] (1.2,1.2) rectangle (2.7,2.2);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  }
+ ]
+}

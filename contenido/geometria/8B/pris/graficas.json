@@ -1,0 +1,142 @@
+{
+ "contenido": "8B-GEO-PRIS",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "8B-GEO-PRIS-01",
+   "ejemplo": {
+    "enunciado": "Dibuja un prisma de base rectangular en perspectiva y cuenta sus caras, aristas y vértices.",
+    "pasos": [
+     "Dibuja un rectángulo (la cara de adelante).",
+     "Desde cada vértice, traza segmentos iguales y paralelos en diagonal hacia atrás.",
+     "Une los extremos: las aristas que no se ven van \\textbf{punteadas}. $C+V-A=6+8-12=2$ (Euler)."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,2.5);\\coordinate (Dd) at (0,2.5);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (5.65,1.05);\\coordinate (G) at (5.65,3.55);\\coordinate (H) at (1.65,3.55);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un prisma de base triangular en perspectiva y comprueba la fórmula de Euler.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1.5,2.5);\\coordinate (A2) at (1.65,1.05);\\coordinate (B2) at (4.65,1.05);\\coordinate (C2) at (3.15,3.55);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(B2)--(C2)--(C)--cycle;\\draw[uc,dashed] (A)--(A2)--(B2) (A2)--(C2);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-02",
+   "ejemplo": {
+    "enunciado": "Dibuja la red de un cubo de arista $2$ cm.",
+    "pasos": [
+     "Dibuja una tira de cuatro cuadrados de $2$ cm en fila (las caras laterales).",
+     "Agrega un cuadrado arriba y otro abajo de uno de ellos (tapa y base).",
+     "Al doblar por las líneas, se arma el cubo. Área total $=6\\cdot2^2=24$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.9,font=\\small,line join=round,line cap=round]\\fill[uc!8] (0,1) rectangle (4,2) (1,0) rectangle (2,3);\\draw[uc,line width=1.1pt] (0,1) grid (4,2) (1,0) grid (2,3);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja la red de un prisma rectangular de $3\\times2\\times1$ cm.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,1) rectangle (3,3) (3,1) rectangle (4,3) (4,1) rectangle (7,3) (7,1) rectangle (8,3) (0,0) rectangle (3,1) (0,3) rectangle (3,4);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-03",
+   "ejemplo": {
+    "enunciado": "Arma con cubitos un prisma de $3\\times2\\times2$ y cuenta su volumen.",
+    "pasos": [
+     "Dibuja la capa de abajo: $3\\times2=6$ cubitos.",
+     "Dibuja una segunda capa igual encima.",
+     "Cuenta: $2$ capas de $6$, $12$ cubos unidad. $V=3\\cdot2\\cdot2=12$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\foreach \\x in {0,1,2} \\foreach \\y in {0,1} {\\draw[uc,fill=uc!12] (\\x,\\y) rectangle ++(1,1);}\\foreach \\y in {0,1} \\foreach \\z in {0,1} {\\draw[uc,fill=uc!22] (3+0.55*\\z,\\y+0.35*\\z)--++(0.55,0.35)--++(0,1)--++(-0.55,-0.35)--cycle;}\\foreach \\x in {0,1,2} \\foreach \\z in {0,1} {\\draw[uc,fill=uc!5] (\\x+0.55*\\z,2+0.35*\\z)--++(1,0)--++(0.55,0.35)--++(-1,0)--cycle;}\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja con cubitos un prisma de volumen $8$ unidades cúbicas que no sea un cubo.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,1);\\coordinate (Dd) at (0,1);\\coordinate (E) at (1.1,0.7);\\coordinate (Ff) at (5.1,0.7);\\coordinate (G) at (5.1,1.7);\\coordinate (H) at (1.1,1.7);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\node[below] at ($(A)!0.5!(B)$) {$4$};\\node[left] at ($(A)!0.5!(Dd)$) {$1$};\\node[below right] at ($(B)!0.5!(Ff)$) {$2$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un paralelepípedo de $5\\times3\\times2$ cm y calcula su volumen.",
+    "pasos": [
+     "Dibuja la cara frontal de $5\\times3$.",
+     "Traza las aristas de profundidad ($2$ cm, en diagonal y más cortas por la perspectiva).",
+     "Cierra la figura con las aristas ocultas punteadas. $V=5\\cdot3\\cdot2=30$ cm$^3$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (5,3);\\coordinate (Dd) at (0,3);\\coordinate (E) at (1.1,0.7);\\coordinate (Ff) at (6.1,0.7);\\coordinate (G) at (6.1,3.7);\\coordinate (H) at (1.1,3.7);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\node[below] at ($(A)!0.5!(B)$) {$5$};\\node[left] at ($(A)!0.5!(Dd)$) {$3$};\\node[below right] at ($(B)!0.5!(Ff)$) {$2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cubo de arista $3$ cm en perspectiva y calcula su volumen.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (Dd) at (0,3);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (4.65,1.05);\\coordinate (G) at (4.65,4.05);\\coordinate (H) at (1.65,4.05);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\node[below] at ($(A)!0.5!(B)$) {$3$};\\node[left] at ($(A)!0.5!(Dd)$) {$3$};\\node[below right] at ($(B)!0.5!(Ff)$) {$3$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-05",
+   "ejemplo": {
+    "enunciado": "Dibuja un prisma triangular cuya base es un triángulo de base $4$ y altura $3$, con largo $6$.",
+    "pasos": [
+     "Dibuja la base triangular de frente con su altura.",
+     "Desde cada vértice, traza aristas paralelas hacia atrás (largo del prisma).",
+     "Une los extremos. $V=\\text{área basal}\\cdot h=\\dfrac{4\\cdot3}{2}\\cdot6=36$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2.0,3);\\coordinate (A2) at (2.2,1.4);\\coordinate (B2) at (6.2,1.4);\\coordinate (C2) at (4.2,4.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(B2)--(C2)--(C)--cycle;\\draw[uc,dashed] (A)--(A2)--(B2) (A2)--(C2);\\node[below] at ($(A)!0.5!(B)$) {$4$};\\draw[gris,dashed] (C)--(2.0,0) node[midway,left] {$3$};\\node[below right] at ($(B)!0.5!(B2)$) {$6$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un prisma de base triangular equilátera de lado $3$ y largo $5$.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1.5,2.6);\\coordinate (A2) at (1.65,1.05);\\coordinate (B2) at (4.65,1.05);\\coordinate (C2) at (3.15,3.65);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(B2)--(C2)--(C)--cycle;\\draw[uc,dashed] (A)--(A2)--(B2) (A2)--(C2);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-06",
+   "ejemplo": {
+    "enunciado": "Dibuja un cilindro de radio $2$ y altura $4$.",
+    "pasos": [
+     "Dibuja una elipse para la tapa (un círculo visto en perspectiva).",
+     "Baja dos segmentos verticales de largo $4$ desde los extremos de la elipse.",
+     "Dibuja la base: la mitad de adelante continua y la de atrás punteada. $V=\\pi r^2h=16\\pi$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-2,0)--(-2,4) arc (180:360:2 and 0.7)--(2,0) arc (0:-180:2 and 0.7);\\draw[uc,line width=1.1pt,fill=uc!4] (0,4) ellipse (2 and 0.7);\\draw[uc,dashed] (2,0) arc (0:180:2 and 0.7);\\draw[naranjo,thick] (0,0)--(2,0) node[midway,below] {$2$};\\fill (0,0) circle (1.5pt);\\node[right] at (2,2.0) {$4$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cilindro de radio $1$ y altura $3$ y su red (dos círculos y un rectángulo).",
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) rectangle (6.28,3) (3.14,4) circle (1) (3.14,-1) circle (1);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-07",
+   "ejemplo": {
+    "enunciado": "Dibuja un cuerpo formado por un cubo de arista $2$ con un cilindro encima.",
+    "pasos": [
+     "Dibuja el cubo en perspectiva.",
+     "Sobre la cara superior, dibuja la base del cilindro (una elipse).",
+     "Sube las líneas del cilindro y dibuja su tapa. El volumen es la suma de los dos volúmenes."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (2,0);\\coordinate (C) at (2,2);\\coordinate (Dd) at (0,2);\\coordinate (E) at (1.1,0.7);\\coordinate (Ff) at (3.1,0.7);\\coordinate (G) at (3.1,2.7);\\coordinate (H) at (1.1,2.7);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{scope}\\begin{scope}[shift={(1.55,2.35)}]\\draw[uc,line width=1.1pt,fill=naranjo!15] (-0.7,0)--(-0.7,1.6) arc (180:360:0.7 and 0.25)--(0.7,0) arc (0:-180:0.7 and 0.25);\\draw[uc,line width=1.1pt,fill=naranjo!8] (0,1.6) ellipse (0.7 and 0.25);\\end{scope}\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un cuerpo formado por dos paralelepípedos, uno sobre otro, de distinto tamaño.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,1.5);\\coordinate (Dd) at (0,1.5);\\coordinate (E) at (1.1,0.7);\\coordinate (Ff) at (5.1,0.7);\\coordinate (G) at (5.1,2.2);\\coordinate (H) at (1.1,2.2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "8B-GEO-PRIS-08",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Un estanque de $2$ m por $1{,}5$ m por $1$ m, ¿cuántos litros caben?»",
+    "pasos": [
+     "Dibuja el estanque como un paralelepípedo y rotula sus medidas.",
+     "Calcula el volumen: $2\\cdot1{,}5\\cdot1=3$ m$^3$.",
+     "Como $1$ m$^3=1\\,000$ L, caben $3\\,000$ L."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,2);\\coordinate (Dd) at (0,2);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (5.65,1.05);\\coordinate (G) at (5.65,3.05);\\coordinate (H) at (1.65,3.05);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\node[below] at ($(A)!0.5!(B)$) {$2$ m};\\node[left] at ($(A)!0.5!(Dd)$) {$1$ m};\\node[below right] at ($(B)!0.5!(Ff)$) {$1{,}5$ m};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Una lata cilíndrica tiene $8$ cm de diámetro y $12$ cm de alto. ¿Cuál es su volumen?»",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-1.5,0)--(-1.5,3.5) arc (180:360:1.5 and 0.525)--(1.5,0) arc (0:-180:1.5 and 0.525);\\draw[uc,line width=1.1pt,fill=uc!4] (0,3.5) ellipse (1.5 and 0.525);\\draw[uc,dashed] (1.5,0) arc (0:180:1.5 and 0.525);\\draw[naranjo,thick] (0,0)--(1.5,0) node[midway,below] {$4$};\\fill (0,0) circle (1.5pt);\\node[right] at (1.5,1.75) {$12$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  }
+ ]
+}

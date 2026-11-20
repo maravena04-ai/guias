@@ -1,0 +1,127 @@
+{
+ "contenido": "7B-GEO-TRI",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-TRI-01",
+   "ejemplo": {
+    "enunciado": "Dibuja el triángulo $ABC$ y rotula sus elementos primarios.",
+    "pasos": [
+     "Marca tres puntos no alineados $A$, $B$ y $C$ y únelos.",
+     "Nombra cada lado con la letra minúscula del vértice opuesto: $a=\\overline{BC}$, $b=\\overline{CA}$, $c=\\overline{AB}$.",
+     "Marca los ángulos interiores $\\alpha$ en $A$, $\\beta$ en $B$ y $\\gamma$ en $C$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (1.3,2.6);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.927,1.588) {$a$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.292,1.479) {$b$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.4) {$c$};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$\\beta$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$\\gamma$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.337,-0.165) {$A$};\\node at (4.35,-0.136) {$B$};\\node at (1.203,2.962) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo $PQR$ y rotula sus lados $p$, $q$, $r$ y sus ángulos.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (P) at (0,0);\\coordinate (Q) at (4,0.5);\\coordinate (R) at (2.8,2.6);\\draw[uc,line width=1.1pt,fill=uc!8] (P)--(Q)--(R)--cycle;\\draw[uc,line width=1.1pt] (Q)--(R);\\node[font=\\small] at (3.747,1.748) {$p$};\\draw[uc,line width=1.1pt] (R)--(P);\\node[font=\\small] at (1.128,1.593) {$q$};\\draw[uc,line width=1.1pt] (P)--(Q);\\node[font=\\small] at (2.05,-0.147) {$r$};\\node at (-0.341,-0.156) {$P$};\\node at (4.358,0.39) {$Q$};\\node at (2.921,2.955) {$R$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-02",
+   "ejemplo": {
+    "enunciado": "Construye un triángulo isósceles con base de $4$ cm y lados iguales de $3$ cm.",
+    "pasos": [
+     "Traza la base $\\overline{AB}$ de $4$ cm.",
+     "Con el compás abierto en $3$ cm, traza un arco con centro en $A$ y otro con centro en $B$.",
+     "El punto donde se cortan los arcos es $C$; únelo con $A$ y con $B$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2,2.24);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.298,1.386) {\\scriptsize$3$ cm};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.702,1.386) {\\scriptsize$3$ cm};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.4) {\\scriptsize$4$ cm};\\draw[gris] (2.6,2.0) arc (48:70:3);\\draw[gris] (1.4,2.0) arc (132:110:3);\\node at (-0.351,-0.131) {$A$};\\node at (4.351,-0.131) {$B$};\\node at (2,2.615) {$C$};\\end{tikzpicture}",
+    "comentario": "Según sus lados es \\textbf{isósceles}; sus ángulos son todos agudos, así que también es \\textbf{acutángulo}."
+   },
+   "practica": {
+    "enunciado": "Construye un triángulo equilátero de lado $4$ cm con regla y compás.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2,3.46);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.346,1.93) {$4$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.654,1.93) {$4$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.4) {$4$};\\node at (-0.325,-0.187) {$A$};\\node at (4.325,-0.187) {$B$};\\node at (2,3.835) {$C$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-03",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo con ángulos de $50^\\circ$ y $60^\\circ$ y marca el ángulo exterior en $C$.",
+    "pasos": [
+     "Traza la base $\\overline{AB}$ y con el transportador dibuja $50^\\circ$ en $A$ y $60^\\circ$ en $B$.",
+     "Donde se cortan los dos rayos está $C$. El tercer ángulo es $180^\\circ-50^\\circ-60^\\circ=70^\\circ$.",
+     "Prolonga $\\overline{AC}$ más allá de $C$: el ángulo exterior mide $50^\\circ+60^\\circ=110^\\circ$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (1.85,2.21);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$50^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$60^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$70^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\coordinate (X) at (2.6,3.1);\\draw[gris,dashed] (C)--(X);\\pic[draw,naranjo,thick,angle radius=0.625cm,\"{\\scriptsize$110^\\circ$}\",angle eccentricity=1.6] {angle=B--C--X};\\node at (-0.318,-0.2) {$A$};\\node at (4.307,-0.216) {$B$};\\node at (1.743,2.569) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo con ángulos de $40^\\circ$ y $75^\\circ$; calcula el tercero y marca un ángulo exterior.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2.85,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$75^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$65^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.354,-0.124) {$A$};\\node at (4.34,-0.158) {$B$};\\node at (2.975,2.753) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo isósceles con ángulo del vértice de $40^\\circ$ y marca sus ángulos basales.",
+    "pasos": [
+     "Traza la base $\\overline{AB}$.",
+     "Los ángulos basales son iguales: $(180^\\circ-40^\\circ):2=70^\\circ$. Dibuja $70^\\circ$ en $A$ y en $B$.",
+     "Los rayos se cortan en $C$. Marca con una rayita los dos lados iguales."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1.5,4.12);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$70^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$70^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\draw[thick] (0.62,2.1)--(0.88,2.0) (2.12,2.1)--(2.38,2.0);\\node at (-0.277,-0.253) {$A$};\\node at (3.277,-0.253) {$B$};\\node at (1.5,4.495) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo isósceles con ángulos basales de $55^\\circ$. ¿Cuánto mide el ángulo del vértice?",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3.5,0);\\coordinate (C) at (1.75,2.5);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$55^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$55^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$70^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.339,-0.161) {$A$};\\node at (3.839,-0.161) {$B$};\\node at (1.75,2.875) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-05",
+   "ejemplo": {
+    "enunciado": "¿Se puede construir un triángulo con lados de $2$, $3$ y $6$ cm? Compruébalo dibujando.",
+    "pasos": [
+     "Traza el lado mayor, $\\overline{AB}$ de $6$ cm.",
+     "Traza un arco de radio $2$ cm con centro en $A$ y otro de radio $3$ cm con centro en $B$.",
+     "Los arcos no se cortan: no hay vértice $C$. Se cumple que $2+3<6$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0)--(6,0);\\fill (0,0) circle (2pt) node[below] {$A$};\\fill (6,0) circle (2pt) node[below] {$B$};\\draw[gris,thick] (2,0) arc (0:80:2);\\draw[gris,thick] (3,0) arc (180:100:3);\\node[below] at (3,0) {\\scriptsize$6$ cm};\\node at (1.2,1.3) {\\scriptsize$r=2$};\\node at (4.4,1.9) {\\scriptsize$r=3$};\\end{tikzpicture}",
+    "comentario": "Cada lado debe ser menor que la suma de los otros dos (\\textbf{desigualdad triangular})."
+   },
+   "practica": {
+    "enunciado": "Construye, si se puede, un triángulo de lados $3$, $4$ y $5$ cm. ¿Cuál es su ángulo mayor?",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.64,1.52) {$4$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.58,1.44) {$3$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.5,-0.4) {$5$};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=A--C--B};\\node at (-0.354,-0.125) {$A$};\\node at (5.36,-0.105) {$B$};\\node at (1.695,2.76) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-06",
+   "ejemplo": {
+    "enunciado": "Dibuja dos triángulos congruentes por el criterio LAL.",
+    "pasos": [
+     "Dibuja $\\triangle ABC$ con $AB=4$ cm, $\\angle A=40^\\circ$ y $AC=3$ cm.",
+     "Copia las mismas medidas en otro lugar: $DE=4$ cm, $\\angle D=40^\\circ$ y $DF=3$ cm.",
+     "Une $B$ con $C$ y $E$ con $F$: los triángulos coinciden al superponerlos, $\\triangle ABC\\cong\\triangle DEF$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2.3,1.93);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.776,1.411) {$3$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.582) {$4$};\\pic[draw,naranjo,thick,angle radius=1cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.522,-0.16) {$A$};\\node at (4.517,-0.175) {$B$};\\node at (2.384,2.469) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (6,0);\\coordinate (E) at (10,0);\\coordinate (F) at (8.3,1.93);\\draw[uc,line width=1.1pt,fill=uc!8] (D)--(E)--(F)--cycle;\\draw[uc,line width=1.1pt] (F)--(D);\\node[font=\\small] at (6.776,1.411) {$3$};\\draw[uc,line width=1.1pt] (D)--(E);\\node[font=\\small] at (8,-0.582) {$4$};\\pic[draw,naranjo,thick,angle radius=1cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.545] {angle=E--D--F};\\node at (5.478,-0.16) {$D$};\\node at (10.517,-0.175) {$E$};\\node at (8.384,2.469) {$F$};\\end{scope}\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos triángulos congruentes por el criterio LLL con lados de $3$, $4$ y $4$ cm.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1.5,3.71);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.621,2.005) {$4$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.379,2.005) {$4$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.5,-0.4) {$3$};\\node at (-0.289,-0.239) {$A$};\\node at (3.289,-0.239) {$B$};\\node at (1.5,4.085) {$C$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-TRI-07",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «En un triángulo, $\\alpha=2x$, $\\beta=3x$ y $\\gamma=4x$. Calcula sus ángulos».",
+    "pasos": [
+     "Dibuja un triángulo cualquiera y rotula cada ángulo con su expresión.",
+     "Escribe la relación: los ángulos interiores suman $180^\\circ$, $9x=180^\\circ$.",
+     "Resuelve: $x=20^\\circ$, así que miden $40^\\circ$, $60^\\circ$ y $80^\\circ$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (1.6,2.5);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$2x$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$3x$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{$4x$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.342,-0.153) {$A$};\\node at (4.349,-0.136) {$B$};\\node at (1.541,2.87) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Un ángulo exterior de un triángulo mide $130^\\circ$ y uno de los interiores no adyacentes mide $50^\\circ$».",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (1.3,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$50^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$80^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\node at (-0.342,-0.155) {$A$};\\node at (4.353,-0.126) {$B$};\\node at (1.195,2.76) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "contenido": "2M-GEO-VEC",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "2M-GEO-VEC-01",
+   "ejemplo": {
+    "enunciado": "Dibuja la fuerza de $4$ N hacia el este y otra de $3$ N hacia el norte.",
+    "pasos": [
+     "Elige una escala: $1$ cuadro $=1$ N.",
+     "Dibuja una flecha de $4$ cuadros hacia la derecha y otra de $3$ hacia arriba.",
+     "Una magnitud \\textbf{vectorial} necesita módulo, dirección y sentido; una escalar, solo un número."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,4);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,0) node[midway,below,font=\\small] {\\scriptsize$4$ N};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(0,3) node[midway,left,font=\\small] {\\scriptsize$3$ N};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una velocidad de $5$ m/s hacia el noreste ($45^\\circ$).",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3.5,3.5);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-02",
+   "ejemplo": {
+    "enunciado": "Dibuja el vector $\\overrightarrow{AB}$ con $A(1,1)$ y $B(4,5)$ y calcula su módulo.",
+    "pasos": [
+     "Ubica $A$ y $B$ y dibuja la flecha de $A$ a $B$.",
+     "Componentes: $(4-1,\\,5-1)=(3,4)$.",
+     "Módulo: $\\sqrt{3^2+4^2}=5$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,6);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,6+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,6);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (1,1)--(4,5);\\draw[naranjo,dashed] (1,1)--(4,1)--(4,5);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\fill[tinta] (1,1) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (1,1) {$A$};\n\\fill[tinta] (4,5) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (4,5) {$B$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja el vector de $P(-2,3)$ a $Q(4,-5)$ y calcula su módulo.",
+    "figura": "\\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-6) grid (5,4);\n\\draw[-latex] (-3,0)--(5+0.67,0) node[right]{$x$}; \\draw[-latex] (0,-6)--(0,4+0.67) node[above]{$y$};\n\\begin{scope}\\clip (-3,-6) rectangle (5,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (-2,3)--(4,-5);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-5)--(-2pt,-5) node[left,inner sep=1pt,font=\\tiny]{$-5$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-03",
+   "ejemplo": {
+    "enunciado": "Suma gráficamente $\\vec u=(3,1)$ y $\\vec v=(1,3)$.",
+    "pasos": [
+     "Dibuja $\\vec u$ desde el origen.",
+     "Desde la punta de $\\vec u$, dibuja $\\vec v$ (método del triángulo).",
+     "La suma va del origen a la punta de $\\vec v$: $\\vec u+\\vec v=(4,4)$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,1) node[midway,below,font=\\small] {$\\vec u$};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (3,1)--(4,4) node[midway,right,font=\\small] {$\\vec v$};\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,4) node[midway,above left,font=\\small] {$\\vec u+\\vec v$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Suma gráficamente $\\vec a=(2,-1)$ y $\\vec b=(-1,3)$ con el método del paralelogramo.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2,-2) grid (3,3);\n\\draw[-latex] (-2,0)--(3+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-2,-2) rectangle (3,3);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(2,-1);\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(-1,3);\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(1,2);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-04",
+   "ejemplo": {
+    "enunciado": "Dibuja $\\vec u-\\vec v$ con $\\vec u=(4,1)$ y $\\vec v=(1,3)$.",
+    "pasos": [
+     "Dibuja $\\vec u$ y $\\vec v$ desde el origen.",
+     "Restar es sumar el opuesto: dibuja $-\\vec v=(-1,-3)$ desde la punta de $\\vec u$.",
+     "El resultado: $\\vec u-\\vec v=(3,-2)$ (también va de la punta de $\\vec v$ a la de $\\vec u$)."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-3) grid (5,4);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-3)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-3) rectangle (5,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,1) node[midway,above,font=\\small] {$\\vec u$};\\draw[gris,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(1,3) node[midway,left,font=\\small] {$\\vec v$};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (4,1)--(3,-2) node[midway,right,font=\\small] {$-\\vec v$};\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,-2) node[midway,below left,font=\\small] {$\\vec u-\\vec v$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja $\\vec a-\\vec b$ con $\\vec a=(2,3)$ y $\\vec b=(3,-1)$.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2,-2) grid (4,5);\n\\draw[-latex] (-2,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-2,-2) rectangle (4,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(2,3);\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,-1);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-05",
+   "ejemplo": {
+    "enunciado": "Dibuja $\\vec v=(2,1)$, $2\\vec v$ y $-\\vec v$.",
+    "pasos": [
+     "Dibuja $\\vec v$ desde el origen.",
+     "$2\\vec v=(4,2)$: misma dirección y sentido, el doble de largo.",
+     "$-\\vec v=(-2,-1)$: misma dirección, sentido contrario. Todos son paralelos."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-2) grid (5,3);\n\\draw[-latex] (-3,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-3,-2) rectangle (5,3);\n\\end{scope}\n\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,2) node[pos=0.8,above,font=\\small] {$2\\vec v$};\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(2,1) node[midway,below right,font=\\small] {$\\vec v$};\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(-2,-1) node[midway,above left,font=\\small] {$-\\vec v$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja $\\vec u=(1,-2)$, $3\\vec u$ y $-\\dfrac{1}{2}\\vec u$.",
+    "figura": "\\begin{tikzpicture}[x=0.5777777777777778cm,y=0.5777777777777778cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2,-7) grid (4,2);\n\\draw[-latex] (-2,0)--(4+0.61,0) node[right]{$x$}; \\draw[-latex] (0,-7)--(0,2+0.61) node[above]{$y$};\n\\begin{scope}\\clip (-2,-7) rectangle (4,2);\n\\end{scope}\n\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,-6);\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(1,-2);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-6)--(-2pt,-6) node[left,inner sep=1pt,font=\\tiny]{$-6$};\n\\draw (2pt,-5)--(-2pt,-5) node[left,inner sep=1pt,font=\\tiny]{$-5$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\end{tikzpicture}",
+    "alto": 6
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-06",
+   "ejemplo": {
+    "enunciado": "Dibuja $\\vec v=(3,4)$ y su vector unitario.",
+    "pasos": [
+     "Dibuja $\\vec v$; su módulo es $5$.",
+     "El unitario tiene la misma dirección y largo $1$: $\\hat v=\\dfrac{\\vec v}{5}=\\left(\\dfrac{3}{5},\\dfrac{4}{5}\\right)$.",
+     "Dibújalo sobre $\\vec v$ y comprueba que mide $1$ con la escala del plano."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (4,5);\n\\draw[-latex] (-1,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (4,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,4) node[midway,right,font=\\small] {$\\vec v$};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(0.6,0.8) node[midway,left,font=\\small] {$\\hat v$};\\draw[gris,dashed] (0,0) circle (1);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja $\\vec w=(-6,8)$ y su vector unitario.",
+    "figura": "\\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-7,-1) grid (2,9);\n\\draw[-latex] (-7,0)--(2+0.67,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,9+0.67) node[above]{$y$};\n\\begin{scope}\\clip (-7,-1) rectangle (2,9);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(-6,8);\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(-0.6,0.8);\n\\draw (-6,2pt)--(-6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-6$};\n\\draw (-5,2pt)--(-5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-5$};\n\\draw (-4,2pt)--(-4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,6)--(-2pt,6) node[left,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,7)--(-2pt,7) node[left,inner sep=1pt,font=\\tiny]{$7$};\n\\draw (2pt,8)--(-2pt,8) node[left,inner sep=1pt,font=\\tiny]{$8$};\n\\end{tikzpicture}",
+    "alto": 6
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-07",
+   "ejemplo": {
+    "enunciado": "Escribe $\\vec w=(5,4)$ como combinación lineal de $\\vec a=(1,0)$ y $\\vec b=(1,2)$ con un dibujo.",
+    "pasos": [
+     "Dibuja $\\vec a$, $\\vec b$ y $\\vec w$.",
+     "Busca $s$ y $t$ con $s\\vec a+t\\vec b=\\vec w$: $t=2$ (por la segunda componente) y $s=3$.",
+     "Dibuja $3\\vec a$ y luego $2\\vec b$ desde su punta: llegas a $\\vec w$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (6,5);\n\\draw[-latex] (-1,0)--(6+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (6,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,0) node[midway,below,font=\\small] {$3\\vec a$};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (3,0)--(5,4) node[midway,right,font=\\small] {$2\\vec b$};\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(5,4) node[midway,above left,font=\\small] {$\\vec w$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja $\\vec w=(1,5)$ como combinación lineal de $\\vec a=(1,1)$ y $\\vec b=(0,1)$.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (3,6);\n\\draw[-latex] (-1,0)--(3+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,6+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (3,6);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(1,1);\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (1,1)--(1,5);\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(1,5);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-VEC-08",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Un avión vuela a $(4,0)$ y el viento lo empuja $(0,3)$. ¿Cuál es su velocidad real?»",
+    "pasos": [
+     "Dibuja la velocidad del avión y desde su punta la del viento.",
+     "La velocidad real es la suma: $(4,3)$.",
+     "Su módulo: $\\sqrt{4^2+3^2}=5$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,4);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,0) node[midway,below,font=\\small] {\\scriptsize avión};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (4,0)--(4,3) node[midway,right,font=\\small] {\\scriptsize viento};\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,3) node[midway,above left,font=\\small] {\\scriptsize real};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema: «Un bote cruza un río a $(0,3)$ y la corriente lo arrastra $(2,0)$». ¿Hacia dónde va?",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (3,4);\n\\draw[-latex] (-1,0)--(3+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (3,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(0,3);\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,3)--(2,3);\\draw[verde,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(2,3);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "contenido": "7B-GEO-CART",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-CART-01",
+   "ejemplo": {
+    "enunciado": "Ubica los pares ordenados $(3,2)$ y $(2,3)$ en el plano y compáralos.",
+    "pasos": [
+     "Dibuja los ejes: el $X$ horizontal y el $Y$ vertical, con la misma escala.",
+     "Para $(3,2)$: avanza $3$ en el eje $X$ y sube $2$. Para $(2,3)$: avanza $2$ y sube $3$.",
+     "Marca cada punto: no son el mismo, el orden importa."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[naranjo,dashed] (3,0)--(3,2)--(0,2);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (3,2) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (3,2) {$(3,2)$};\n\\fill[tinta] (2,3) circle (2.1pt);\n\\node[above,inner sep=1.5pt] at (2,3) {$(2,3)$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Ubica en el plano los puntos $(4,1)$, $(1,4)$, $(0,3)$ y $(2,0)$.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt);\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3);\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (4,1) circle (2.1pt);\n\\fill[tinta] (1,4) circle (2.1pt);\n\\fill[tinta] (0,3) circle (2.1pt);\n\\fill[tinta] (2,0) circle (2.1pt);\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CART-02",
+   "ejemplo": {
+    "enunciado": "Ubica $A(2,3)$, $B(-3,2)$, $C(-2,-3)$ y $D(3,-1)$ y di en qué cuadrante está cada uno.",
+    "pasos": [
+     "Dibuja los ejes con números negativos a la izquierda y abajo.",
+     "Ubica cada punto avanzando primero en $X$ (derecha si es positivo, izquierda si es negativo) y luego en $Y$.",
+     "Los cuadrantes se numeran I, II, III, IV en sentido antihorario desde arriba a la derecha."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-4,-4) grid (4,4);\n\\draw[-latex] (-4,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-4)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-4,-4) rectangle (4,4);\n\\end{scope}\n\\node[gris] at (3,3.3) {\\scriptsize I};\\node[gris] at (-3,3.3) {\\scriptsize II};\\node[gris] at (-3,-3.3) {\\scriptsize III};\\node[gris] at (3,-3.3) {\\scriptsize IV};\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (2,3) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (2,3) {$A$};\n\\fill[tinta] (-3,2) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-3,2) {$B$};\n\\fill[tinta] (-2,-3) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-2,-3) {$C$};\n\\fill[tinta] (3,-1) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (3,-1) {$D$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Ubica $P(-4,1)$, $Q(0,-2)$, $R(3,3)$ y $S(-1,-4)$ y escribe su cuadrante o eje.",
+    "figura": "\\begin{tikzpicture}[x=0.5777777777777778cm,y=0.5777777777777778cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-5,-5) grid (4,4);\n\\draw[-latex] (-5,0)--(4+0.61,0) node[right]{$x$}; \\draw[-latex] (0,-5)--(0,4+0.61) node[above]{$y$};\n\\begin{scope}\\clip (-5,-5) rectangle (4,4);\n\\end{scope}\n\n\\draw (-4,2pt)--(-4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2);\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (-4,1) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-4,1) {$P$};\n\\fill[tinta] (0,-2) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (0,-2) {$Q$};\n\\fill[tinta] (3,3) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (3,3) {$R$};\n\\fill[tinta] (-1,-4) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-1,-4) {$S$};\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CART-03",
+   "ejemplo": {
+    "enunciado": "Dibuja el punto $P(3,2)$ y sus simétricos respecto del eje $X$, del eje $Y$ y del origen.",
+    "pasos": [
+     "Ubica $P(3,2)$.",
+     "Respecto del eje $X$ cambia el signo de $y$: $(3,-2)$. Respecto del eje $Y$ cambia el de $x$: $(-3,2)$.",
+     "Respecto del origen cambian los dos: $(-3,-2)$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-4,-3) grid (4,3);\n\\draw[-latex] (-4,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-3)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-4,-3) rectangle (4,3);\n\\end{scope}\n\\draw[gris,dashed] (3,2)--(3,-2) (3,2)--(-3,2) (3,2)--(-3,-2);\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\fill[tinta] (3,2) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (3,2) {$P$};\n\\fill[tinta] (3,-2) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (3,-2) {$P_X$};\n\\fill[tinta] (-3,2) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-3,2) {$P_Y$};\n\\fill[tinta] (-3,-2) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-3,-2) {$P_O$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja $Q(-2,3)$ y sus simétricos respecto de ambos ejes y del origen.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-4,-4) grid (4,4);\n\\draw[-latex] (-4,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-4)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-4,-4) rectangle (4,4);\n\\end{scope}\n\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (-2,3) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-2,3) {$Q$};\n\\fill[tinta] (-2,-3) circle (2.1pt);\n\\fill[tinta] (2,3) circle (2.1pt);\n\\fill[tinta] (2,-3) circle (2.1pt);\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CART-04",
+   "ejemplo": {
+    "enunciado": "Dibuja el vector $\\vec v=(4,2)$ desde el origen y desde el punto $(-3,-1)$.",
+    "pasos": [
+     "Desde el origen, avanza $4$ en $X$ y sube $2$ en $Y$: ahí va la punta de la flecha.",
+     "Desde $(-3,-1)$ haz el mismo desplazamiento: llegas a $(1,1)$.",
+     "Las dos flechas son el mismo vector: igual largo, dirección y sentido."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.5777777777777778cm,y=0.5777777777777778cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-4,-2) grid (5,3);\n\\draw[-latex] (-4,0)--(5+0.61,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,3+0.61) node[above]{$y$};\n\\begin{scope}\\clip (-4,-2) rectangle (5,3);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(4,2) node[midway,above,font=\\small] {$\\vec v$};\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (-3,-1)--(1,1) node[midway,above left,font=\\small] {$\\vec v$};\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja los vectores $\\vec u=(3,-2)$ y $\\vec w=(-1,4)$ desde el origen.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-3) grid (4,5);\n\\draw[-latex] (-3,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-3)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-3,-3) rectangle (4,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,-2) node[midway,below,font=\\small] {$\\vec u$};\\draw[naranjo,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(-1,4) node[midway,left,font=\\small] {$\\vec w$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CART-05",
+   "ejemplo": {
+    "enunciado": "Dibuja el triángulo de vértices $A(1,1)$, $B(5,1)$ y $C(3,4)$ y calcula su área.",
+    "pasos": [
+     "Ubica los tres vértices en el plano.",
+     "Únelos en orden con la regla.",
+     "La base $\\overline{AB}$ mide $4$ y la altura (de $C$ a la base) $3$: $A=\\dfrac{4\\cdot3}{2}=6$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (6,5);\n\\draw[-latex] (-1,0)--(6+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (6,5);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(5,1)--(3,4)--cycle;\\draw[naranjo,dashed] (3,4)--(3,1);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (1,1) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (1,1) {$A$};\n\\fill[tinta] (5,1) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (5,1) {$B$};\n\\fill[tinta] (3,4) circle (2.1pt);\n\\node[above,inner sep=1.5pt] at (3,4) {$C$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja el rectángulo de vértices $(-2,-1)$, $(3,-1)$, $(3,2)$ y $(-2,2)$ y calcula su perímetro y área.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-2) grid (4,3);\n\\draw[-latex] (-3,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-3,-2) rectangle (4,3);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!10] (-2,-1)--(3,-1)--(3,2)--(-2,2)--cycle;\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CART-06",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Un robot parte de $(0,0)$, avanza $3$ a la derecha y $4$ hacia arriba. ¿A qué distancia en línea recta queda?»",
+    "pasos": [
+     "Dibuja el recorrido en el plano con dos flechas.",
+     "Une el inicio con el final: se forma un triángulo rectángulo de catetos $3$ y $4$.",
+     "La distancia es la hipotenusa: $5$."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,0) node[midway,below,font=\\small] {$3$};\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (3,0)--(3,4) node[midway,right,font=\\small] {$4$};\\draw[naranjo,thick,dashed] (0,0)--(3,4) node[midway,above left] {$5$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Un barco parte de $(1,-2)$ y se desplaza según el vector $(-3,5)$. Dibuja el recorrido y el punto de llegada.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-3) grid (3,4);\n\\draw[-latex] (-3,0)--(3+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-3)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-3,-3) rectangle (3,4);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (1,-2)--(-2,3);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (1,-2) circle (2.1pt);\n\\fill[tinta] (-2,3) circle (2.1pt);\n\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  }
+ ]
+}

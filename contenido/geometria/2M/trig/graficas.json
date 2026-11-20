@@ -1,0 +1,125 @@
+{
+ "contenido": "2M-GEO-TRIG",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "2M-GEO-TRIG-01",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo y rotula, respecto de $\\alpha$, el cateto opuesto, el adyacente y la hipotenusa.",
+    "pasos": [
+     "Dibuja el triángulo rectángulo en $B$ y marca el ángulo agudo $\\alpha$ en $A$.",
+     "La \\textbf{hipotenusa} está frente al ángulo recto.",
+     "El cateto \\textbf{opuesto} está frente a $\\alpha$; el \\textbf{adyacente} lo forma junto a la hipotenusa."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (4.427,1.5) {\\scriptsize op.};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (1.744,1.841) {\\scriptsize hip.};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.427) {\\scriptsize ady.};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.375,-0.14) {$A$};\\node at (4.32,-0.24) {$B$};\\node at (4.222,3.333) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo y rotula los catetos opuesto y adyacente respecto del otro ángulo agudo.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.375,-0.14) {$A$};\\node at (4.32,-0.24) {$B$};\\node at (4.222,3.333) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-02",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $3$ y $4$ y calcula $\\operatorname{sen}\\alpha$, $\\cos\\alpha$ y $\\tan\\alpha$.",
+    "pasos": [
+     "Dibuja los catetos de $4$ (adyacente) y $3$ (opuesto) y la hipotenusa: $5$.",
+     "$\\operatorname{sen}\\alpha=\\dfrac{3}{5}$, $\\cos\\alpha=\\dfrac{4}{5}$, $\\tan\\alpha=\\dfrac{3}{4}$.",
+     "Mide $\\alpha$ con el transportador: unos $37^\\circ$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (4.427,1.5) {$3$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (1.744,1.841) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.427) {$4$};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.375,-0.14) {$A$};\\node at (4.32,-0.24) {$B$};\\node at (4.222,3.333) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $5$ y $12$ y calcula las razones del ángulo menor.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4.8,0);\\coordinate (C) at (4.8,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.392,-0.082) {$A$};\\node at (5.169,-0.154) {$B$};\\node at (5.107,2.256) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-03",
+   "ejemplo": {
+    "enunciado": "Dibuja la mitad de un triángulo equilátero de lado $2$ para obtener las razones de $30^\\circ$ y $60^\\circ$.",
+    "pasos": [
+     "Dibuja un equilátero de lado $2$ y traza su altura: queda un triángulo rectángulo.",
+     "Sus lados miden $1$, $\\sqrt3$ y $2$; sus ángulos $30^\\circ$, $60^\\circ$ y $90^\\circ$.",
+     "$\\operatorname{sen}30^\\circ=\\dfrac{1}{2}$, $\\cos30^\\circ=\\dfrac{\\sqrt3}{2}$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (2,0);\\coordinate (C) at (2,3.46);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.4,1.73) {$\\sqrt3$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.654,1.93) {$2$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1,-0.4) {$1$};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$60^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$30^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=C--B--A};\\node at (-0.284,-0.245) {$A$};\\node at (2.188,-0.325) {$B$};\\node at (2.104,3.82) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja la mitad de un cuadrado de lado $1$ (cortado por la diagonal) y obtén las razones de $45^\\circ$.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.4,1.5) {$1$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (1.217,1.783) {$\\sqrt2$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.5,-0.4) {$1$};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=C--B--A};\\node at (-0.335,-0.168) {$A$};\\node at (3.265,-0.265) {$B$};\\node at (3.168,3.335) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo con $\\alpha=30^\\circ$ e hipotenusa $10$; calcula el cateto opuesto.",
+    "pasos": [
+     "Dibuja el triángulo y rotula los datos.",
+     "El cateto opuesto se relaciona con la hipotenusa por el seno.",
+     "$x=10\\cdot\\operatorname{sen}30^\\circ=5$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4.33,0);\\coordinate (C) at (4.33,2.5);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (4.73,1.25) {$x$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (1.965,1.596) {$10$};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$30^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=C--B--A};\\node at (-0.36,-0.104) {$A$};\\node at (4.655,-0.188) {$B$};\\node at (4.575,2.783) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo con $\\alpha=40^\\circ$ y cateto adyacente $8$. Calcula el opuesto.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3.36);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.369,-0.155) {$A$};\\node at (4.306,-0.257) {$B$};\\node at (4.205,3.704) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-05",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $5$ y $5$ y calcula su ángulo $\\alpha$.",
+    "pasos": [
+     "Dibuja los catetos iguales y la hipotenusa.",
+     "$\\tan\\alpha=\\dfrac{5}{5}=1$.",
+     "$\\alpha=\\tan^{-1}(1)=45^\\circ$. Compruébalo con el transportador."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.427,1.5) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.5,-0.427) {$5$};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.358,-0.179) {$A$};\\node at (3.283,-0.283) {$B$};\\node at (3.179,3.358) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo de catetos $2$ y $5$ y calcula sus ángulos agudos.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,1.6);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.392,-0.078) {$A$};\\node at (4.371,-0.149) {$B$};\\node at (4.312,1.85) {$C$};\\end{tikzpicture}",
+    "alto": 4
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-06",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo de hipotenusa $1$ y comprueba que $\\operatorname{sen}^2\\alpha+\\cos^2\\alpha=1$.",
+    "pasos": [
+     "Dibuja el triángulo con hipotenusa $1$.",
+     "Los catetos miden $\\operatorname{sen}\\alpha$ (opuesto) y $\\cos\\alpha$ (adyacente).",
+     "Por Pitágoras, $\\operatorname{sen}^2\\alpha+\\cos^2\\alpha=1^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3.2,0);\\coordinate (C) at (3.2,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.627,1.2) {$\\operatorname{sen}\\alpha$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (1.344,1.541) {$1$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.6,-0.427) {$\\cos\\alpha$};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.375,-0.14) {$A$};\\node at (3.52,-0.24) {$B$};\\node at (3.422,2.733) {$C$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo y muestra que $\\tan\\alpha=\\dfrac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (4,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.733cm,\"{$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\node at (-0.375,-0.14) {$A$};\\node at (4.32,-0.24) {$B$};\\node at (4.222,3.333) {$C$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "2M-GEO-TRIG-07",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Desde $20$ m de un edificio se ve su techo con un ángulo de elevación de $35^\\circ$».",
+    "pasos": [
+     "Dibuja el suelo, el edificio vertical y la línea de visión.",
+     "El ángulo de elevación se mide desde la horizontal hacia arriba.",
+     "$h=20\\cdot\\tan35^\\circ\\approx14$ m."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[gris,thick] (-0.5,0)--(5,0);\\draw[uc,line width=2pt] (4,0)--(4,2.8) node[midway,right] {$h$};\\draw[naranjo,thick,dashed] (0,0)--(4,2.8);\\draw[naranjo] (0.9,0) arc (0:35:0.9) node[midway,right] {\\scriptsize$35^\\circ$};\\node[below] at (2,0) {$20$ m};\\draw (4,0) rectangle (3.75,0.25);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Desde un faro de $30$ m se ve un bote con ángulo de depresión de $20^\\circ$».",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[gris,thick] (-0.5,0)--(6,0);\\draw[uc,line width=2pt] (0,0)--(0,2.5);\\draw[gris,dashed] (0,2.5)--(5,2.5);\\draw[naranjo,thick,dashed] (0,2.5)--(5,0);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  }
+ ]
+}

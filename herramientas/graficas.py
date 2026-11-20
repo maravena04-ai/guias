@@ -224,27 +224,58 @@ CAJA_SIMPLE = (r"\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.5pt
                r"\end{tcolorbox}")
 
 
+def es_figura(g):
+    """Tema de geometría: se construye una figura (pasos y dibujo), no una gráfica con tabla de valores."""
+    return bool(g["ejemplo"].get("figura"))
+
+
+def titulo(g):
+    return "Construcción de figuras" if es_figura(g) else "Construcción de gráficas"
+
+
+def instruccion(g):
+    return ("Construcción de figuras: dibuja la figura en la cuadrícula siguiendo los pasos del ejemplo."
+            if es_figura(g) else "Construcción de gráficas: completa la tabla y dibuja la gráfica en el plano.")
+
+
+def _pasos_tex(ps):
+    return (r"\begin{enumerate}[label=\textcolor{uc}{\textbf{\arabic*)}},itemsep=1pt,topsep=2pt,leftmargin=1.6em]"
+            + "".join(f"\\item {p}" for p in ps) + r"\end{enumerate}")
+
+
 def construccion(g, titulo_tex, caja=None):
-    """Apartado «Construcción de gráficas» de un tema: pasos, ejemplo con tabla y la gráfica dibujada."""
+    """Apartado «Construcción de gráficas» (o «de figuras») de un tema: pasos, ejemplo y el dibujo terminado."""
     e = g["ejemplo"]
-    t = [titulo_tex,
-         r"\begin{enumerate}[label=\textcolor{uc}{\textbf{\arabic*)}},itemsep=1pt,topsep=2pt]"
-         + "".join(f"\\item {p}" for p in pasos(e)) + r"\end{enumerate}"]
+    titulo_tex = titulo_tex.replace("Construcción de gráficas", titulo(g))
     ini, fin = caja or (r"\begin{edejemplo}{#}", r"\end{edejemplo}")
-    t.append(ini.replace("#", "Ejemplo: construcción de la gráfica") + e["enunciado"] + r"\par\medskip"
-             + _lado(_tablas(e), grafico(e))
-             + (r"\par\smallskip " + e["comentario"] if e.get("comentario") else "") + fin)
-    return t
+    coment = (r"\par\smallskip " + e["comentario"] if e.get("comentario") else "")
+    if es_figura(g):
+        return [titulo_tex,
+                ini.replace("#", "Ejemplo: construcción de la figura") + e["enunciado"] + r"\par\medskip"
+                + _lado(r"\raggedright " + _pasos_tex(e["pasos"]), e["figura"], wi=0.5) + coment + fin]
+    return [titulo_tex, _pasos_tex(pasos(e)),
+            ini.replace("#", "Ejemplo: construcción de la gráfica") + e["enunciado"] + r"\par\medskip"
+            + _lado(_tablas(e), grafico(e)) + coment + fin]
+
+
+def _cuadricula(alto):
+    return (r"\par\smallskip\noindent\begin{tikzpicture}\draw[gray!28,very thin,step=0.5cm] (0,0) grid "
+            f"(\\linewidth-1pt,{alto}cm);\\end{{tikzpicture}}")
 
 
 def practica_enunciado(g):
     p = g["practica"]
+    if es_figura(g):
+        return p["enunciado"] + _cuadricula(p.get("alto", 6))
     return (p["enunciado"] + r"\par\smallskip"
             + _lado(_tablas(p, completa=False), grafico(p, vacio=True, ancho=7.5, alto=7.5)))
 
 
 def practica_solucion(g):
     p = g["practica"]
+    if es_figura(g):
+        return (r"\par\nopagebreak\begin{center}" + p["figura"] + r"\end{center}"
+                + (p["comentario"] if p.get("comentario") else ""))
     return (r"\par\nopagebreak" + _lado(_tablas(p), grafico(p, ancho=5, alto=5), wi=0.5)
             + (p["comentario"] if p.get("comentario") else ""))
 
@@ -267,6 +298,12 @@ def revisar(g):
             continue
         if not x.get("enunciado"):
             errs.append(f"{k}: falta enunciado")
+        if x.get("figura") or (k == "practica" and g["ejemplo"].get("figura")):
+            if not x.get("figura") or "tikzpicture" not in x["figura"]:
+                errs.append(f"{k}: falta la figura (TikZ)")
+            if k == "ejemplo" and len(x.get("pasos", [])) < 2:
+                errs.append("ejemplo: la construcción necesita al menos 2 pasos")
+            continue
         if not x.get("curvas") and not x.get("pares"):
             errs.append(f"{k}: sin curvas ni pares")
         xr, yr = rango(x)

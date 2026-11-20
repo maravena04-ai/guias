@@ -1,0 +1,143 @@
+{
+ "contenido": "7B-GEO-CIRC",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-CIRC-01",
+   "ejemplo": {
+    "enunciado": "Construye con el compás una circunferencia de centro $O$ y radio $2$ cm.",
+    "pasos": [
+     "Abre el compás en $2$ cm usando la regla.",
+     "Apoya la punta en $O$ y gira el compás sin cambiar la abertura.",
+     "La línea es la \\textbf{circunferencia}; la región que encierra (sombreada) es el \\textbf{círculo}."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\draw[naranjo,thick] (0,0)--(2,0) node[midway,above] {$r=2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos circunferencias con el mismo centro y radios $1$ cm y $2{,}5$ cm.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0) circle (1) (0,0) circle (2.5);\\fill (0,0) circle (1.5pt);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-02",
+   "ejemplo": {
+    "enunciado": "Dibuja una circunferencia y traza un radio, un diámetro, una cuerda y una tangente.",
+    "pasos": [
+     "Traza la circunferencia de centro $O$.",
+     "Radio: de $O$ a la circunferencia. Diámetro: una cuerda que pasa por $O$. Cuerda: une dos puntos de la circunferencia.",
+     "Tangente: traza el radio a un punto $T$ y, con la escuadra, la perpendicular en $T$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1.8);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\draw[naranjo,thick] (0,0)--(60:1.8) node[midway,left] {\\scriptsize $r$};\\draw[verde,thick] (-1.8,0)--(1.8,0) node[pos=0.8,below] {\\scriptsize $d$};\\draw[tinta,thick] (200:1.8)--(290:1.8) node[midway,above right] {\\scriptsize cuerda};\\draw[gris,thick] (1.8,-1.2)--(1.8,1.4);\\node[right] at (1.8,0.9) {\\scriptsize tangente};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una circunferencia de radio $2$ cm, una cuerda de $3$ cm y la tangente en un punto $P$.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\draw[tinta,thick] (210:2)--(300:2);\\draw[gris,thick] (2,-1.3)--(2,1.3);\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-03",
+   "ejemplo": {
+    "enunciado": "Mide la vuelta de un círculo de diámetro $4$ cm «desenrollándola».",
+    "pasos": [
+     "Dibuja una circunferencia de diámetro $4$ cm.",
+     "Imagina que la desenrollas sobre una recta: mide un poco más de $3$ diámetros.",
+     "Eso es $\\pi\\approx3{,}14$: $P=\\pi\\cdot d\\approx3{,}14\\cdot4=12{,}56$ cm."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1);\\draw[naranjo,thick] (-1,0)--(1,0) node[midway,above] {\\scriptsize$d$};\\draw[uc,line width=1.1pt] (-1,-1.6)--(5.28,-1.6);\\foreach \\k in {0,1,2} {\\draw[naranjo,thick] (-1+2*\\k,-1.45)--(1+2*\\k,-1.45);}\\node[below] at (2.1,-1.6) {\\scriptsize$\\pi\\cdot d\\approx3{,}14\\,d$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja una circunferencia de radio $3$ cm y calcula su longitud (usa $\\pi\\approx3{,}14$).",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1.5);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\draw[naranjo,thick] (0,0)--(1.5,0) node[midway,above] {\\scriptsize$3$};\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un círculo de radio $2$ cm y calcula su área.",
+    "pasos": [
+     "Traza el círculo con el compás abierto en $2$ cm y sombréalo.",
+     "Marca el radio.",
+     "$A=\\pi r^2\\approx3{,}14\\cdot2^2=12{,}56$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (2);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\draw[naranjo,thick] (0,0)--(2,0) node[midway,above] {$2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos círculos, de radio $1$ cm y $2$ cm. ¿Cuántas veces cabe el área del pequeño en el grande?",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1) (3.5,0) circle (2);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-05",
+   "ejemplo": {
+    "enunciado": "Dibuja un sector circular de $90^\\circ$ en un círculo de radio $2$ cm.",
+    "pasos": [
+     "Traza el círculo y un radio $\\overline{OA}$.",
+     "Con el transportador, marca $90^\\circ$ desde $\\overline{OA}$ y traza el radio $\\overline{OB}$.",
+     "La región entre los radios es el \\textbf{sector}; su borde curvo es el \\textbf{arco} $\\widehat{AB}$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1pt] (0,0) circle (2);\\fill[naranjo!30] (0,0)--(2,0) arc (0:90:2)--cycle;\\draw[naranjo,line width=1.2pt] (0,0)--(2,0) arc (0:90:2)--cycle;\\node[right] at (2,0) {$A$};\\node[above] at (0,2) {$B$};\\draw (0.3,0)--(0.3,0.3)--(0,0.3);\\fill (0,0) circle (1.5pt) node[below left] {$O$};\\end{tikzpicture}",
+    "comentario": "Es la cuarta parte del círculo: $A=\\dfrac{90}{360}\\pi r^2=\\pi$ cm$^2$."
+   },
+   "practica": {
+    "enunciado": "Dibuja un sector de $120^\\circ$ en un círculo de radio $2$ cm y sombréalo.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1pt] (0,0) circle (2);\\fill[naranjo!30] (0,0)--(2,0) arc (0:120:2)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-06",
+   "ejemplo": {
+    "enunciado": "Dibuja una corona circular entre radios de $1$ cm y $2$ cm.",
+    "pasos": [
+     "Con el mismo centro, traza circunferencias de radio $2$ cm y $1$ cm.",
+     "Sombrea la región entre ellas: es la \\textbf{corona}.",
+     "$A=\\pi(2^2-1^2)=3\\pi$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\fill[uc!25,even odd rule] (0,0) circle (2) (0,0) circle (1);\\draw[uc,line width=1.1pt] (0,0) circle (2) (0,0) circle (1);\\draw[naranjo,thick] (0,0)--(1,0) node[midway,above] {\\scriptsize$1$};\\draw[verde,thick] (0,0)--(-2,0) node[pos=0.75,above] {\\scriptsize$2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un segmento circular: un círculo, una cuerda y la región entre la cuerda y el arco menor.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1pt] (0,0) circle (2);\\fill[naranjo!30] (30:2) arc (30:150:2)--cycle;\\draw[naranjo,thick] (30:2)--(150:2);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-07",
+   "ejemplo": {
+    "enunciado": "Dibuja un cuadrado de lado $4$ cm con un círculo inscrito y sombrea la región fuera del círculo.",
+    "pasos": [
+     "Dibuja el cuadrado y traza sus diagonales para hallar el centro.",
+     "Con centro allí y radio $2$ cm (la mitad del lado), traza el círculo.",
+     "Sombrea las esquinas: $A=4^2-\\pi\\cdot2^2=16-4\\pi\\approx3{,}44$ cm$^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\fill[naranjo!30,even odd rule] (0,0) rectangle (4,4) (2,2) circle (2);\\draw[uc,line width=1.1pt] (0,0) rectangle (4,4) (2,2) circle (2);\\node[below] at (2,0) {$4$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un círculo de radio $2$ cm con un cuadrado inscrito y sombrea la región entre ellos.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\fill[naranjo!30,even odd rule] (0,0) circle (2) (45:2)--(135:2)--(225:2)--(315:2)--cycle;\\draw[uc,line width=1.1pt] (0,0) circle (2) (45:2)--(135:2)--(225:2)--(315:2)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-CIRC-08",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Una rueda de radio $30$ cm da $10$ vueltas. ¿Cuánto avanza?»",
+    "pasos": [
+     "Dibuja la rueda y su radio.",
+     "Dibuja una recta debajo: una vuelta recorre la longitud de la circunferencia, $2\\pi r\\approx188{,}4$ cm.",
+     "Diez vueltas: $\\approx1\\,884$ cm $\\approx18{,}8$ m."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,1) circle (1);\\draw[naranjo,thick] (0,1)--(1,1) node[midway,above] {\\scriptsize$30$};\\draw[thick] (-1.5,0)--(6,0);\\draw[gris,dashed,->] (0,-0.3)--(5.5,-0.3) node[midway,below] {\\scriptsize $1$ vuelta $=2\\pi r$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Una piscina circular de $4$ m de diámetro tiene alrededor un pasillo de $1$ m. ¿Cuál es el área del pasillo?»",
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\fill[uc!25,even odd rule] (0,0) circle (3) (0,0) circle (2);\\draw[uc,line width=1.1pt] (0,0) circle (3) (0,0) circle (2);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  }
+ ]
+}

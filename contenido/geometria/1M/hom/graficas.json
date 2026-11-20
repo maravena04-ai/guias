@@ -1,0 +1,108 @@
+{
+ "contenido": "1M-GEO-HOM",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "1M-GEO-HOM-01",
+   "ejemplo": {
+    "enunciado": "Dibuja dos rectángulos proporcionales: $2\\times1$ y $6\\times3$.",
+    "pasos": [
+     "Dibuja el rectángulo de $2\\times1$.",
+     "Multiplica cada medida por $3$ y dibuja el de $6\\times3$.",
+     "Las razones son iguales: $\\dfrac{6}{2}=\\dfrac{3}{1}=3$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.55,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(2,0)--(2,1)--(0,1)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (3,0)--(9,0)--(9,3)--(3,3)--cycle;\\node[below] at (1,0) {\\scriptsize$2$};\\node[below] at (6,0) {\\scriptsize$6$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un rectángulo de $3\\times2$ y otro proporcional a él con razón $2$.",
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(3,0)--(3,2)--(0,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (4,0)--(10,0)--(10,4)--(4,4)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "1M-GEO-HOM-02",
+   "ejemplo": {
+    "enunciado": "Aplica una homotecia de centro $O$ y razón $k=2$ al triángulo $ABC$.",
+    "pasos": [
+     "Traza rayos desde $O$ que pasen por cada vértice.",
+     "Sobre cada rayo, mide el doble de la distancia: $OA'=2\\cdot OA$, etc.",
+     "Une $A'$, $B'$ y $C'$: la figura es semejante, con lados el doble de largos."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (6,6);\n\\draw[-latex] (-1,0)--(6+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,6+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (6,6);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(2,2);\\draw[gris,dashed] (0,0)--(4,2);\\draw[gris,dashed] (0,0)--(2,4);\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(2,1)--(1,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (2,2)--(4,2)--(2,4)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Aplica una homotecia de centro $O(0,0)$ y razón $k=3$ al segmento de $(1,0)$ a $(1,1)$.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,4);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,4+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,4);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(3,0);\\draw[gris,dashed] (0,0)--(6,0);\\draw[gris,dashed] (0,0)--(6,3);\\draw[gris,dashed] (0,0)--(3,3);\\draw[uc,line width=1.1pt,fill=uc!10] (1,0)--(2,0)--(2,1)--(1,1)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (3,0)--(6,0)--(6,3)--(3,3)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-HOM-03",
+   "ejemplo": {
+    "enunciado": "Aplica la homotecia de centro $(0,0)$ y razón $\\dfrac{1}{2}$ al triángulo $(2,2)$, $(6,2)$, $(2,4)$.",
+    "pasos": [
+     "Multiplica cada coordenada por $\\dfrac{1}{2}$: $(1,1)$, $(3,1)$, $(1,2)$.",
+     "Ubica los puntos imagen.",
+     "Únelos: la imagen es la mitad y está entre $O$ y la figura original."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,5);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,5);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(1.0,1.0);\\draw[gris,dashed] (0,0)--(3.0,1.0);\\draw[gris,dashed] (0,0)--(1.0,2.0);\\draw[uc,line width=1.1pt,fill=uc!10] (2,2)--(6,2)--(2,4)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (1.0,1.0)--(3.0,1.0)--(1.0,2.0)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Aplica la homotecia de centro $(0,0)$ y razón $-1$ al triángulo $(1,1)$, $(3,1)$, $(1,2)$.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-4,-3) grid (4,3);\n\\draw[-latex] (-4,0)--(4+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-3)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-4,-3) rectangle (4,3);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(-1,-1);\\draw[gris,dashed] (0,0)--(-2,-1);\\draw[gris,dashed] (0,0)--(-1,-2);\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(2,1)--(1,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (-1,-1)--(-2,-1)--(-1,-2)--cycle;\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-HOM-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un cuadrado de lado $1$ y su homotético de razón $3$. Compara perímetros y áreas.",
+    "pasos": [
+     "Dibuja ambos cuadrados con el mismo centro de homotecia en una esquina.",
+     "El perímetro se multiplica por $k=3$: de $4$ pasa a $12$.",
+     "El área se multiplica por $k^2=9$: cuenta los $9$ cuadraditos."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\fill[naranjo!12] (0,0) rectangle (3,3);\\draw[gray!50] (0,0) grid (3,3);\\draw[naranjo,line width=1.1pt] (0,0) rectangle (3,3);\\fill[uc!30] (0,0) rectangle (1,1);\\draw[uc,line width=1.1pt] (0,0) rectangle (1,1);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo y su homotético de razón $2$. ¿Cuántas veces cabe el pequeño en el grande?",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (6,6);\n\\draw[-latex] (-1,0)--(6+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,6+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (6,6);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(2,2);\\draw[gris,dashed] (0,0)--(4,2);\\draw[gris,dashed] (0,0)--(2,4);\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(2,1)--(1,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (2,2)--(4,2)--(2,4)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-HOM-05",
+   "ejemplo": {
+    "enunciado": "Encuentra el centro de homotecia entre dos triángulos homotéticos.",
+    "pasos": [
+     "Une cada vértice con su imagen ($A$ con $A'$, $B$ con $B'$...) con una recta.",
+     "Las rectas se cortan en un punto: el \\textbf{centro} $O$.",
+     "La razón es $k=\\dfrac{OA'}{OA}$, midiendo con la regla."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,5);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,5);\n\\end{scope}\n\\draw[gris,dashed] (1,0)--(3,2);\\draw[gris,dashed] (1,0)--(5,2);\\draw[gris,dashed] (1,0)--(3,4);\\draw[uc,line width=1.1pt,fill=uc!10] (2,1)--(3,1)--(2,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (3,2)--(5,2)--(3,4)--cycle;\n\\draw (1,2pt)--(1,-2pt);\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (1,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (1,0) {$O$};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos segmentos paralelos de $2$ y $4$ cm y encuentra un centro de homotecia entre ellos.",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,3);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,3+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,3);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(2,2);\\draw[gris,dashed] (0,0)--(4,2);\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(2,1)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (2,2)--(4,2)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "1M-GEO-HOM-06",
+   "ejemplo": {
+    "enunciado": "Dibuja a escala $1:100$ una pieza de $4$ m por $3$ m.",
+    "pasos": [
+     "Escala $1:100$: $1$ cm del dibujo son $100$ cm $=1$ m reales.",
+     "La pieza mide $4$ cm por $3$ cm en el dibujo.",
+     "Dibuja el rectángulo y escribe la escala."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(4,0)--(4,3)--(0,3)--cycle;\\node[below] at (2,0) {\\scriptsize$4$ cm $\\to4$ m};\\node[left] at (0,1.5) {\\scriptsize$3$ cm};\\node at (2,1.5) {\\scriptsize escala $1:100$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja a escala $1:50$ una mesa de $1{,}5$ m por $1$ m.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(3,0)--(3,2)--(0,2)--cycle;\\node[below] at (1.5,0) {\\scriptsize$3$ cm};\\end{tikzpicture}",
+    "alto": 4
+   }
+  }
+ ]
+}

@@ -236,8 +236,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
                 t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
                          + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
         if grf:
-            t.append(r"\edneed{9cm}\textit{Construcción de gráficas: completa la tabla y dibuja la gráfica en el plano.}"
-                     r"\par\nopagebreak")
+            t.append(r"\edneed{9cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
             t.append(f"\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
                      r"\end{edpregunta}")
         t.append("")
@@ -270,7 +269,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             t.append(r"\begin{itemize}[leftmargin=1.2cm,itemsep=2pt,labelsep=8pt]")
             t += [f"\\edsol{{{i}}}{{{L.tx(e['solucion'])}}}" for i, e in enumerate(ejs, 1)]
             if teo[s].get("_graf"):
-                t.append(f"\\edsol{{{len(ejs) + 1}}}{{Construcción de gráficas.{GR.practica_solucion(teo[s]['_graf'])}}}")
+                t.append(f"\\edsol{{{len(ejs) + 1}}}{{{GR.titulo(teo[s]['_graf'])}.{GR.practica_solucion(teo[s]['_graf'])}}}")
             t.append(r"\end{itemize}")
         if prueba:
             t.append(r"\edcabsol{Ponte a prueba}")

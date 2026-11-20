@@ -1,0 +1,125 @@
+{
+ "contenido": "1M-GEO-SEM",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "1M-GEO-SEM-01",
+   "ejemplo": {
+    "enunciado": "Dibuja dos triángulos semejantes con razón $\\dfrac{3}{2}$.",
+    "pasos": [
+     "Dibuja $\\triangle ABC$.",
+     "Copia sus ángulos y multiplica cada lado por $1{,}5$ para dibujar $\\triangle DEF$.",
+     "Los ángulos correspondientes son iguales y los lados proporcionales: $\\triangle ABC\\sim\\triangle DEF$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\beta$}\",angle eccentricity=1.545] {angle=C--B--A};\\node at (-0.447,-0.224) {$A$};\\node at (3.464,-0.186) {$B$};\\node at (0.879,2.485) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (9.3,0);\\coordinate (F) at (6.3,3);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\alpha$}\",angle eccentricity=1.545] {angle=E--D--F};\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\beta$}\",angle eccentricity=1.545] {angle=F--E--D};\\node at (4.353,-0.224) {$D$};\\node at (9.764,-0.186) {$E$};\\node at (6.179,3.485) {$F$};\\end{scope}\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un rectángulo de $2\\times3$ y otro semejante de razón $2$.",
+    "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(3,0)--(3,2)--(0,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (4,0)--(10,0)--(10,4)--(4,4)--cycle;\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-02",
+   "ejemplo": {
+    "enunciado": "Dibuja dos cuadrados de lados $2$ y $4$ y compara sus áreas.",
+    "pasos": [
+     "Dibuja los dos cuadrados.",
+     "La razón entre lados es $k=2$; entre perímetros también es $2$.",
+     "Divide el grande en cuadrados del tamaño del pequeño: caben $4=k^2$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!12] (0,0) rectangle (2,2);\\draw[naranjo,line width=1.1pt,fill=naranjo!12] (3,0) rectangle (7,4);\\draw[naranjo,dashed] (5,0)--(5,4) (3,2)--(7,2);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos triángulos semejantes de razón $3$ y muestra cuántas veces cabe el pequeño en el grande.",
+    "figura": "\\begin{tikzpicture}[scale=0.45,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\node at (-0.596,-0.298) {$A$};\\node at (3.619,-0.248) {$B$};\\node at (0.838,2.647) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (13.8,0);\\coordinate (F) at (7.8,6);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\node at (4.204,-0.298) {$D$};\\node at (14.419,-0.248) {$E$};\\node at (7.638,6.647) {$F$};\\end{scope}\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-03",
+   "ejemplo": {
+    "enunciado": "Dibuja dos triángulos semejantes por el criterio AA.",
+    "pasos": [
+     "Dibuja $\\triangle ABC$ con ángulos de $50^\\circ$ y $60^\\circ$.",
+     "Dibuja otro triángulo de distinto tamaño con los mismos dos ángulos.",
+     "El tercer ángulo también coincide ($70^\\circ$): los triángulos son semejantes."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\alpha$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\beta$}\",angle eccentricity=1.545] {angle=C--B--A};\\node at (-0.447,-0.224) {$A$};\\node at (3.464,-0.186) {$B$};\\node at (0.879,2.485) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (9.6,0);\\coordinate (F) at (6.4,3.2);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\alpha$}\",angle eccentricity=1.545] {angle=E--D--F};\\pic[draw,naranjo,thick,angle radius=0.917cm,\"{\\scriptsize$\\beta$}\",angle eccentricity=1.545] {angle=F--E--D};\\node at (4.353,-0.224) {$D$};\\node at (10.064,-0.186) {$E$};\\node at (6.279,3.685) {$F$};\\end{scope}\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja dos triángulos con lados $3$, $4$, $5$ y $6$, $8$, $10$. ¿Son semejantes? ¿Por qué criterio?",
+    "figura": "\\begin{tikzpicture}[scale=0.45,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\node at (-0.596,-0.298) {$A$};\\node at (3.619,-0.248) {$B$};\\node at (0.838,2.647) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (10.8,0);\\coordinate (F) at (6.8,4);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\node at (4.204,-0.298) {$D$};\\node at (11.419,-0.248) {$E$};\\node at (6.638,4.647) {$F$};\\end{scope}\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-04",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo y una paralela a un lado: muestra el triángulo semejante que se forma.",
+    "pasos": [
+     "Dibuja $\\triangle ABC$.",
+     "Traza una recta paralela a $\\overline{AB}$ que corte los otros lados en $D$ y $E$.",
+     "$\\triangle DEC\\sim\\triangle ABC$, porque tienen los mismos ángulos (correspondientes)."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (2,3.5);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\coordinate (D) at (1.2,2.1);\\coordinate (E) at (3.8,2.1);\\draw[naranjo,thick] (D)--(E);\\coordinate (Ee) at (3.8,2.1);\\node at (-0.364,-0.226) {$A$};\\node at (5.353,-0.243) {$B$};\\node at (1.862,3.906) {$C$};\\node[left,inner sep=2pt] at (D) {$D$};\\node[right,inner sep=2pt] at (Ee) {$E$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo y la altura a la hipotenusa. Señala los tres triángulos semejantes.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.4cm] {right angle=A--C--B};\\coordinate (H) at (1.8,0);\\draw[naranjo,thick] (C)--(H);\\node at (-0.413,-0.115) {$A$};\\node at (5.419,-0.088) {$B$};\\node at (1.718,2.821) {$C$};\\node[below,inner sep=2pt] at (H) {$H$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-05",
+   "ejemplo": {
+    "enunciado": "Divide un segmento $\\overline{AB}$ de $7$ cm en $3$ partes iguales usando el teorema de Tales.",
+    "pasos": [
+     "Desde $A$ traza una semirrecta auxiliar y marca en ella $3$ segmentos iguales con el compás.",
+     "Une la última marca con $B$.",
+     "Por las otras marcas traza paralelas a ese segmento: cortan $\\overline{AB}$ en partes iguales."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0)--(6,0);\\fill (0,0) circle (1.5pt) node[below] {$A$};\\fill (6,0) circle (1.5pt) node[below] {$B$};\\draw[gris] (0,0)--(5,2.5);\\foreach \\k in {1,2,3} {\\fill ({1.5*\\k},{0.75*\\k}) circle (1.5pt);}\\draw[naranjo,thick] (4.5,2.25)--(6,0) (3,1.5)--(4,0) (1.5,0.75)--(2,0);\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Divide un segmento de $8$ cm en la razón $2:3$ usando el teorema de Tales.",
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0)--(6,0);\\draw[gris] (0,0)--(5,2.5);\\draw[naranjo,thick] (5,2.5)--(6,0) (2,1)--(2.4,0);\\end{tikzpicture}",
+    "alto": 4
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-06",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo rectángulo, la altura a la hipotenusa y rotula las proyecciones $p$ y $q$.",
+    "pasos": [
+     "Dibuja el triángulo rectángulo en $C$.",
+     "Traza la altura $h_c$ desde $C$ a la hipotenusa: cae en $H$.",
+     "La hipotenusa queda dividida en $p$ y $q$. Euclides: $h_c^2=p\\cdot q$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!6] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.373cm] {right angle=A--C--B};\\coordinate (H) at (1.8,0);\\draw[naranjo,thick] (C)--(H);\\node[font=\\small] at (1.373,1.2) {$h$};\\pic[draw=naranjo,angle radius=0.373cm] {right angle=C--H--A};\\node[below] at (0.9,-0.35) {$p$};\\node[below] at (3.4,-0.35) {$q$};\\node at (-0.385,-0.108) {$A$};\\node at (5.391,-0.082) {$B$};\\node at (1.724,2.793) {$C$};\\node[below,inner sep=2pt] at (H) {$H$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo rectángulo con proyecciones $p=4$ y $q=9$. Calcula la altura.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (6.5,0);\\coordinate (C) at (2,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.467cm] {right angle=A--C--B};\\node at (-0.471,-0.166) {$A$};\\node at (6.982,-0.132) {$B$};\\node at (1.808,3.462) {$C$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "1M-GEO-SEM-07",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Un poste proyecta una sombra de $6$ m cuando una persona de $1{,}6$ m proyecta $1{,}2$ m».",
+    "pasos": [
+     "Dibuja el poste y su sombra, y al lado la persona y su sombra.",
+     "Los rayos del sol son paralelos: los triángulos son semejantes.",
+     "$\\dfrac{h}{6}=\\dfrac{1{,}6}{1{,}2}$, así que $h=8$ m."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[gris,thick] (-0.3,0)--(7.5,0);\\draw[uc,line width=2pt] (0,0)--(0,4) node[midway,left] {$h$};\\draw[naranjo,dashed,thick] (0,4)--(3,0);\\node[below] at (1.5,0) {$6$ m};\\draw[uc,line width=2pt] (5,0)--(5,1.07) node[midway,left] {\\scriptsize$1{,}6$};\\draw[naranjo,dashed,thick] (5,1.07)--(5.8,0);\\node[below] at (5.4,0) {\\scriptsize$1{,}2$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema y resuelve: «Un árbol da una sombra de $10$ m y un palo de $2$ m da una de $2{,}5$ m».",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[gris,thick] (-0.3,0)--(8,0);\\draw[verde,line width=2pt] (0,0)--(0,4);\\draw[naranjo,dashed] (0,4)--(5,0);\\draw[uc,line width=2pt] (6.5,0)--(6.5,1);\\draw[naranjo,dashed] (6.5,1)--(7.75,0);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  }
+ ]
+}

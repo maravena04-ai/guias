@@ -1,0 +1,159 @@
+{
+ "contenido": "7B-GEO-SEC",
+ "nota": "Construcción de figuras (herramientas/graficas.py). Generado por herramientas/fabricas/graficas_geometria.py: editar allí.",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-SEC-01",
+   "ejemplo": {
+    "enunciado": "Traza la simetral de $\\overline{AB}$ y marca su punto medio $M$.",
+    "pasos": [
+     "Dibuja $\\overline{AB}$ y, con el compás abierto más que la mitad del segmento, traza arcos desde $A$ (arriba y abajo).",
+     "Con la misma abertura, traza arcos desde $B$. Los arcos se cortan en dos puntos.",
+     "La recta que une esos puntos es la \\textbf{simetral}: corta a $\\overline{AB}$ en su punto medio $M$, en ángulo recto."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (M) at (2,0);\\coordinate (S) at (2,2);\\draw[uc,line width=1.1pt] (A)--(B);\\draw[naranjo,thick] (M)--(S);\\draw[naranjo,thick] (2,0)--(2,-1.6);\\draw[gris] (1.7,1.75) arc (50:62:2.7) (2.3,1.75) arc (130:118:2.7);\\draw[gris] (1.7,-1.4) arc (-50:-62:2.7) (2.3,-1.4) arc (-130:-118:2.7);\\pic[draw=naranjo,angle radius=0.35cm] {right angle=S--M--A};\\fill[tinta] (A) circle (0.075);\\fill[tinta] (B) circle (0.075);\\fill[tinta] (M) circle (0.075);\\node at (-0.364,-0.091) {$A$};\\node at (4.364,-0.091) {$B$};\\node[below right,inner sep=2pt] at (M) {$M$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un segmento de $6$ cm y traza su simetral con regla y compás.",
+    "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0)--(6,0);\\draw[naranjo,thick] (3,-1.6)--(3,1.6);\\draw (3,0) rectangle (3.25,0.25);\\end{tikzpicture}",
+    "alto": 4.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-02",
+   "ejemplo": {
+    "enunciado": "Traza con regla y compás la bisectriz del ángulo $\\angle AOB$.",
+    "pasos": [
+     "Con centro en $O$, traza un arco que corte los dos lados del ángulo en $P$ y $Q$.",
+     "Con centro en $P$ y luego en $Q$, y la misma abertura, traza dos arcos que se corten en $R$.",
+     "La semirrecta $\\overrightarrow{OR}$ es la \\textbf{bisectriz}: divide el ángulo en dos ángulos iguales."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (O) at (0,0);\\coordinate (A) at (3.5,0);\\coordinate (B) at (2.47,2.47);\\coordinate (R) at (3.4,1.41);\\draw[uc,line width=1.1pt] (O)--(A);\\draw[uc,line width=1.1pt] (O)--(B);\\draw[naranjo,thick] (O)--(R);\\draw[gris] (1.6,-0.25) arc (-9:54:1.6);\\draw[gris] (2.4,1.35) arc (100:135:0.9);\\pic[draw,naranjo,thick,angle radius=1.25cm,\"{\\scriptsize$\\theta$}\",angle eccentricity=1.3] {angle=A--O--R};\\pic[draw,naranjo,thick,angle radius=1.5cm,\"{\\scriptsize$\\theta$}\",angle eccentricity=1.25] {angle=R--O--B};\\node at (-0.346,-0.143) {$O$};\\node at (3.787,-0.241) {$A$};\\node at (2.502,2.844) {$B$};\\node at (3.746,1.554) {$R$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un ángulo de $80^\\circ$ y traza su bisectriz con regla y compás.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (O) at (0,0);\\coordinate (A) at (3,0);\\coordinate (B) at (0.52,2.95);\\coordinate (R) at (2.3,1.93);\\draw[uc,line width=1.1pt] (O)--(A);\\draw[uc,line width=1.1pt] (O)--(B);\\draw[naranjo,thick] (O)--(R);\\pic[draw,naranjo,thick,angle radius=1.25cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.3] {angle=A--O--R};\\node at (-0.287,-0.241) {$O$};\\node at (3.294,-0.232) {$A$};\\node at (0.342,3.28) {$B$};\\end{tikzpicture}",
+    "alto": 5
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-03",
+   "ejemplo": {
+    "enunciado": "Traza la altura $h_c$ del triángulo $ABC$.",
+    "pasos": [
+     "Apoya un cateto de la escuadra sobre el lado $\\overline{AB}$ (opuesto a $C$).",
+     "Desliza la escuadra hasta que el otro cateto pase por $C$.",
+     "Traza el segmento desde $C$ hasta $\\overline{AB}$: es la altura $h_c$, perpendicular a $\\overline{AB}$."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (H) at (1.6,0);\\draw[naranjo,thick] (C)--(H);\\node[font=\\small] at (1.2,1.6) {$h_c$};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=C--H--A};\\node at (-0.349,-0.136) {$A$};\\node at (5.362,-0.098) {$B$};\\node at (1.531,3.569) {$C$};\\node[below,inner sep=2pt] at (H) {$H$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo y traza sus tres alturas. Marca el ortocentro $H$.",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (Hc) at (1.6,0);\\draw[naranjo,thick] (C)--(Hc);\\node at (-0.349,-0.136) {$A$};\\node at (5.362,-0.098) {$B$};\\node at (1.531,3.569) {$C$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-04",
+   "ejemplo": {
+    "enunciado": "Traza las simetrales de un triángulo y la circunferencia circunscrita.",
+    "pasos": [
+     "Traza la simetral de dos lados del triángulo (como en el tema de construcciones).",
+     "Su punto de corte es el \\textbf{circuncentro} $O$ (la tercera simetral también pasa por él).",
+     "Con centro en $O$ y radio $\\overline{OA}$, traza la circunferencia: pasa por los tres vértices."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (O) at (2.5,0.75);\\fill[tinta] (O) circle (0.086);\\draw[naranjo,thick] (2.5,-0.6)--(2.5,2.4);\\draw[naranjo,thick] (0.8,1.6)--(1.9,1.05) (0.8,1.6)--(-0.4,2.2);\\draw[verde,thick] (2.5,0.75) circle (2.61);\\node at (-0.393,-0.171) {$A$};\\node at (5.403,-0.146) {$B$};\\node at (1.475,3.61) {$C$};\\node[below,inner sep=2pt] at (O) {$O$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo acutángulo, traza dos simetrales y la circunferencia circunscrita.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[verde,thick] (2.5,0.75) circle (2.61);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\end{tikzpicture}",
+    "alto": 6
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-05",
+   "ejemplo": {
+    "enunciado": "Traza las bisectrices de un triángulo y la circunferencia inscrita.",
+    "pasos": [
+     "Traza la bisectriz de dos ángulos del triángulo con regla y compás.",
+     "Su punto de corte es el \\textbf{incentro} $I$.",
+     "Traza la perpendicular desde $I$ a un lado: ese es el radio. Con él, dibuja la circunferencia inscrita."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (I) at (1.954,1.208);\\fill[tinta] (I) circle (0.086);\\draw[naranjo,thick] (0,0)--(1.954,1.208) (5,0)--(1.954,1.208);\\draw[verde,thick] (1.954,1.208) circle (1.208);\\node at (-0.381,-0.196) {$A$};\\node at (5.4,-0.154) {$B$};\\node at (1.493,3.615) {$C$};\\node[above right,inner sep=2pt] at (I) {$I$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo, traza sus bisectrices y la circunferencia inscrita.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[verde,thick] (1.954,1.208) circle (1.208);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\end{tikzpicture}",
+    "alto": 6
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-06",
+   "ejemplo": {
+    "enunciado": "Traza las transversales de gravedad de un triángulo y marca el baricentro $G$.",
+    "pasos": [
+     "Marca el punto medio de cada lado (midiendo con la regla o con la simetral).",
+     "Une cada vértice con el punto medio del lado opuesto: son las \\textbf{transversales de gravedad}.",
+     "Se cortan en el \\textbf{baricentro} $G$, que divide a cada una en la razón $2:1$ desde el vértice."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (G) at (2.2,1.07);\\fill[tinta] (G) circle (0.086);\\draw[naranjo,thick] (0,0)--(3.3,1.6) (5,0)--(0.8,1.6) (1.6,3.2)--(2.5,0);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\node[below right,inner sep=2pt] at (G) {$G$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo y traza sus tres transversales de gravedad. Marca el baricentro.",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[naranjo,thick] (0,0)--(3.3,1.6) (5,0)--(0.8,1.6) (1.6,3.2)--(2.5,0);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\end{tikzpicture}",
+    "alto": 6
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-07",
+   "ejemplo": {
+    "enunciado": "Dibuja las tres medianas de un triángulo (el triángulo medial).",
+    "pasos": [
+     "Marca los puntos medios $M$, $N$ y $P$ de los tres lados.",
+     "Únelos de a dos: cada segmento es una \\textbf{mediana}, paralela al lado que no toca.",
+     "Comprueba con la regla que cada mediana mide la mitad del lado paralelo."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (M) at (2.5,0);\\coordinate (N) at (3.3,1.6);\\coordinate (P) at (0.8,1.6);\\draw[naranjo,thick,fill=naranjo!15] (M)--(N)--(P)--cycle;\\fill[tinta] (M) circle (0.086);\\fill[tinta] (N) circle (0.086);\\fill[tinta] (P) circle (0.086);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\node[below,inner sep=2pt] at (M) {$M$};\\node[right,inner sep=2pt] at (N) {$N$};\\node[left,inner sep=2pt] at (P) {$P$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo de lados $6$, $5$ y $4$ cm y su triángulo medial. ¿Cuánto miden sus lados?",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (A)--(B)--(C)--cycle;\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-08",
+   "ejemplo": {
+    "enunciado": "Dibuja un triángulo isósceles y muestra que su altura, bisectriz y transversal desde el vértice coinciden.",
+    "pasos": [
+     "Dibuja un triángulo isósceles $ABC$ con $AC=BC$.",
+     "Desde $C$, traza la altura (perpendicular a la base).",
+     "Observa que llega al punto medio de $\\overline{AB}$ y divide el ángulo en $C$ en dos partes iguales."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (M) at (2,0);\\draw[naranjo,thick] (C)--(M);\\pic[draw=naranjo,angle radius=0.35cm] {right angle=C--M--A};\\pic[draw,naranjo,thick,angle radius=1.125cm,\"{\\scriptsize$\\theta$}\",angle eccentricity=1.333] {angle=A--C--M};\\pic[draw,naranjo,thick,angle radius=1.375cm,\"{\\scriptsize$\\theta$}\",angle eccentricity=1.273] {angle=M--C--B};\\node at (-0.348,-0.139) {$A$};\\node at (4.348,-0.139) {$B$};\\node at (2,3.575) {$C$};\\node[below,inner sep=2pt] at (M) {$M$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Dibuja un triángulo equilátero y traza sus tres alturas. ¿Qué otros elementos coinciden con ellas?",
+    "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2,3.46);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[naranjo,thick] (2,3.46)--(2,0) (0,0)--(3,1.73) (4,0)--(1,1.73);\\node at (-0.325,-0.187) {$A$};\\node at (4.325,-0.187) {$B$};\\node at (2,3.835) {$C$};\\end{tikzpicture}",
+    "alto": 5.5
+   }
+  },
+  {
+   "subtema": "7B-GEO-SEC-09",
+   "ejemplo": {
+    "enunciado": "Tres casas $A$, $B$ y $C$ quieren un pozo a igual distancia de las tres. Ubícalo con un dibujo.",
+    "pasos": [
+     "Ubica las tres casas como vértices de un triángulo.",
+     "Igual distancia a tres \\textbf{puntos}: traza las simetrales de dos lados.",
+     "El pozo va en el circuncentro $O$, donde se cortan."
+    ],
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\coordinate (O) at (2.5,0.75);\\fill[tinta] (O) circle (0.086);\\draw[naranjo,thick] (2.5,-0.4)--(2.5,2.4) (0.8,1.6)--(2.3,0.85);\\draw[gris,dashed] (2.5,0.75)--(0,0) (2.5,0.75)--(5,0) (2.5,0.75)--(1.6,3.2);\\node at (-0.393,-0.171) {$A$};\\node at (5.403,-0.146) {$B$};\\node at (1.475,3.61) {$C$};\\node[below,inner sep=2pt] at (O) {$O$};\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Un parque tiene forma triangular. Dibuja dónde poner una fuente que quede a igual distancia de los tres bordes (lados).",
+    "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.6,3.2);\\draw[uc,line width=1.1pt,fill=uc!5] (A)--(B)--(C)--cycle;\\draw[verde,thick] (1.954,1.208) circle (1.208);\\fill (1.954,1.208) circle (2pt);\\node at (-0.386,-0.187) {$A$};\\node at (5.4,-0.153) {$B$};\\node at (1.484,3.613) {$C$};\\end{tikzpicture}",
+    "alto": 6
+   }
+  }
+ ]
+}

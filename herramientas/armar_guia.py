@@ -538,7 +538,7 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=N
         t.append(r"\end{enumerate}")
         ult_sub = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
         if ult_sub and b.get("_graf"):
-            t.append(r"\needspace{14\baselineskip}\textbf{Construcción de gráficas:} \textit{completa la tabla y dibuja la gráfica.}"
+            t.append(r"\needspace{14\baselineskip}\textit{" + GR.instruccion(b["_graf"]) + "}"
                      r"\par\nopagebreak\smallskip\noindent " + GR.practica_enunciado(b["_graf"])
                      + (r"\par\textit{Solución:}" + GR.practica_solucion(b["_graf"]) if docente else ""))
         ult = s is secs[-1] or secs[secs.index(s) + 1]["subtema"] != s["subtema"]
