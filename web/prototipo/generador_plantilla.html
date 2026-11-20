@@ -552,6 +552,7 @@ const TIPOS=[
  {k:"al",n:"Alternativas",d:"Selección múltiple con hoja de respuestas"},
  {k:"ti",n:"Ticket de salida",d:"3 a 5 preguntas para cerrar la clase"},
  {k:"ev",n:"Evaluación",d:"Elige las secciones de la prueba"}];
+const AB_TIPOS=[["problemas","Problemas","Problemas en contexto, rutinarios y no rutinarios: el estudiante plantea y resuelve."],["ejercicios","Ejercicios","Cálculo, representación, número que falta y detecta el error."],["mixto","Mixto","Problemas y ejercicios, según lo que haya en cada temática."]];
 const EVAL=[{k:"sm",n:"Alternativas",v:10},{k:"vf",n:"Verdadero o falso",v:5},{k:"tp",n:"Términos pareados",v:1},{k:"ab",n:"Preguntas abiertas",v:3}];
 const DIFS=[["B","Básica","Aplicación directa y procedimientos fundamentales."],["M","Media","Integra procedimientos y elige estrategias."],["A","Avanzada","Razonamiento no inmediato, transferencia y modelación."],["P","Progresiva","Parte en básica y sube a avanzada a lo largo de la guía o de las clases."]];
 const $=id=>document.getElementById(id);
@@ -561,7 +562,7 @@ const EJE_IC={"Números":"½","Álgebra y funciones":"x²","Geometría":"△","P
 const TIPO_IC={tp:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 1",al:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",ti:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10",ev:"M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12l3 3 5-6"};
 function ico(d){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
 
-const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4};
+const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},abTipo:"problemas",subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4};
 function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let usados=lee("mpm_usados",{});
@@ -572,7 +573,7 @@ function btn(el,attrs,txt){const b=document.createElement("button");b.type="butt
 // Selector de cantidad de preguntas: alternativas, ticket de salida y evaluación (cuántas y de qué tipo)
 function cantidades(){
   const sel=seleccion(),plan=st.modo==="plan";
-  const disp={sm:0,vf:0,tp:0,ab:0};sel.forEach(s=>{const l=libres(s);disp.sm+=l.sm;disp.vf+=l.vf;disp.tp+=l.tp;disp.ab+=l.B+l.M+l.A});
+  const disp={sm:0,vf:0,tp:0,ab:0};sel.forEach(s=>{const l=libres(s);disp.sm+=l.sm;disp.vf+=l.vf;disp.tp+=l.tp;disp.ab+=st.abTipo==="problemas"?l.pr:st.abTipo==="ejercicios"?Math.max(0,l.B+l.M+l.A-l.pr):l.B+l.M+l.A});
   const box=$(plan?"cantPlan":"cantUna"),otro=$(plan?"cantUna":"cantPlan");otro.hidden=true;otro.innerHTML="";
   const ver={al:plan||st.tipo==="al",ti:plan||st.tipo==="ti",ev:plan||st.tipo==="ev"};
   box.hidden=!(ver.al||ver.ti||ver.ev);box.innerHTML="";if(box.hidden)return;
@@ -584,12 +585,14 @@ function cantidades(){
     if(ver.ti)h+=fila("ti",plan?"Preguntas por ticket de salida":"Preguntas del ticket",st.tiN,3,5,null);
     h+=`</div>`}
   if(ver.ev){h+=`<div class="h">${plan?"Evaluación final: tipos y cantidad":"Tipos de pregunta y cantidad"}</div><div class="cantg">`;
-    EVAL.forEach(o=>{h+=fila("ev_"+o.k,o.n,st.evn[o.k],1,o.k==="tp"?3:30,disp[o.k],!!st.ev[o.k])});h+=`</div>`}
+    EVAL.forEach(o=>{h+=fila("ev_"+o.k,o.n,st.evn[o.k],1,o.k==="tp"?3:30,disp[o.k],!!st.ev[o.k])});h+=`</div>`;
+    if(st.ev.ab)h+=`<div class="h">Preguntas abiertas: tipo</div><div class="seg" id="abTipo" role="group" aria-label="Tipo de preguntas abiertas">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ab="${k}" aria-pressed="${st.abTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.abTipo)[2]}</p>`}
   box.innerHTML=h;
   box.querySelectorAll("input[type=number]").forEach(i=>i.oninput=()=>{const k=i.dataset.n,v=Math.max(+i.min,Math.min(+i.max,+i.value||+i.min));
     if(k==="al")st.alN=v;else if(k==="ti")st.tiN=v;else st.evn[k.slice(3)]=v;
     const c=i.parentElement.querySelector(".c");if(c){const d=+c.textContent.split(" ")[0];c.classList.toggle("poco",v>d)}resumen()});
-  box.querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{st.ev[i.dataset.k.slice(3)]=i.checked;resumen()});
+  box.querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{st.ev[i.dataset.k.slice(3)]=i.checked;if(i.dataset.k==="ev_ab")cantidades();resumen()});
+  box.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{st.abTipo=b.dataset.ab;cantidades();resumen()});
 }
 function render(){
   // cursos y ejes
@@ -612,7 +615,7 @@ function render(){
   $("pCarta").setAttribute("aria-pressed",st.papel==="carta");$("pOficio").setAttribute("aria-pressed",st.papel==="oficio");
   resumen();
 }
-function libres(s){const u=usados[s.id]||{};return{B:s.B-(u.B||0),M:s.M-(u.M||0),A:s.A-(u.A||0),sm:s.sm-(u.sm||0),vf:s.vf-(u.vf||0),tp:s.tp-(u.tp||0)}}
+function libres(s){const u=usados[s.id]||{};return{B:s.B-(u.B||0),M:s.M-(u.M||0),A:s.A-(u.A||0),sm:s.sm-(u.sm||0),vf:s.vf-(u.vf||0),tp:s.tp-(u.tp||0),pr:(s.pr||0)-(u.pr||0)}}
 function opSub(s,set){const d=document.createElement("label");d.className="op";
   d.innerHTML=`<input type="checkbox" ${set.has(s.id)?"checked":""}><span class="t">${s.n}</span>`;
   d.querySelector("input").onchange=e=>{e.target.checked?set.add(s.id):set.delete(s.id);render()};return d}
@@ -678,13 +681,13 @@ function receta(cl,idx){
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:st.tiN,dificultad:null,completar:true});
-  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab)q.desarrollo=st.evn.ab;base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
+  if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab){q.desarrollo=st.evn.ab;base.desarrollo_tipo=st.abTipo}base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
 function usar(cl){// registra lo usado para que no se repita en la cuenta
   cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
     if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
     if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?st.alN:st.tiN)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
-    if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab)u.A=(u.A||0)+Math.min(l.A,Math.ceil(st.evn.ab/f))}})}
+    if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab){const n=Math.ceil(st.evn.ab/f);if(st.abTipo==="problemas")u.pr=(u.pr||0)+Math.min(l.pr,n);else u.A=(u.A||0)+Math.min(l.A,n)}}})}
 const PREV = __PREVIAS__;
 const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
 function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];

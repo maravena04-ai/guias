@@ -44,8 +44,10 @@ Una receta es un JSON con `tipo`, `titulo`, `subtemas`, `semilla` y lo propio de
 | `alternativas` | `cantidad`, `dificultad` (lista `["B","M"]` o cantidades `{"B":3,"M":5,"A":2}`) |
 | `teoria` | `ejercicios_por_subtema`, `dificultad` |
 | `taller` | `actividades`, `cantidad`, `items_sm` (opcional) |
-| `prueba` | `cantidad_por_tipo`: `seleccion_multiple`, `verdadero_falso`, `terminos_pareados`, `desarrollo`; `dificultad` |
+| `prueba` | `cantidad_por_tipo`: `seleccion_multiple`, `verdadero_falso`, `terminos_pareados`, `desarrollo`; `dificultad`; `desarrollo_tipo`: `problemas` (por defecto: problemas rutinarios, no rutinarios y desafíos), `ejercicios` o `mixto` |
 | `ticket` | un solo subtema, `cantidad` de 3 a 5, `tipos` (`SM`, `VF`) |
+
+En alternativas, ticket y prueba las preguntas van de la primera temática a la última, según la temática del banco; el desarrollo de la prueba también.
 
 Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que no). `cambiar` lista los reemplazos de una pregunta: mismo subtema, tipo y dificultad, que no estén en la guía; si no hay, ofrece el mismo subtema con otra dificultad.
 

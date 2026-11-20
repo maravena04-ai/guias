@@ -1,7 +1,8 @@
 """Actualiza los conteos del diseñador de guías (web/prototipo) a partir de los datos de contenido/.
 
-Por cada subtema recalcula B, M, A (ejercicios.json) y sm, vf, tp (items.json) en catalogo.json, y vuelve a
-incrustar el catálogo en generador.html (la plantilla con __CATALOGO__ ya reemplazado). No toca nada más.
+Por cada subtema recalcula B, M, A y pr (problemas: rutinarios, no rutinarios y desafíos) de ejercicios.json y
+sm, vf, tp de items.json en catalogo.json. Luego arma generador.html desde generador_plantilla.html: reemplaza
+__CATALOGO__ por el catálogo y __PREVIAS__ por las imágenes de muestra que ya tenía generador.html.
 
 Uso (desde la raíz): python3 herramientas/web/actualizar_conteos_generador.py
 """
@@ -13,6 +14,7 @@ import re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PROTO = os.path.join(RAIZ, "web", "prototipo")
+PROBLEMAS = {"problema_rutinario", "problema_no_rutinario", "desafio"}
 SIGLA = {"seleccion_multiple": "sm", "verdadero_falso": "vf", "terminos_pareados": "tp"}
 
 
@@ -24,6 +26,7 @@ def conteos():
     for f in glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "ejercicios.json")):
         for e in json.load(open(f, encoding="utf-8"))["ejercicios"]:
             cnt[e["subtema"]][e["dificultad"]] += 1
+            cnt[e["subtema"]]["pr"] += e.get("actividad") in PROBLEMAS
     return cnt
 
 
@@ -34,7 +37,7 @@ def main():
     cambios = []
     for c in cat:
         for s in c["s"]:
-            for k in ("B", "M", "A", "sm", "vf", "tp"):
+            for k in ("B", "M", "A", "pr", "sm", "vf", "tp"):
                 nuevo = cnt[s["id"]][k]
                 if s.get(k) != nuevo:
                     cambios.append(f"{s['id']} {k}: {s.get(k)} -> {nuevo}")
@@ -43,9 +46,12 @@ def main():
     with open(ruta_cat, "w", encoding="utf-8") as f:
         f.write(texto)
     ruta_html = os.path.join(PROTO, "generador.html")
-    html = open(ruta_html, encoding="utf-8").read()
-    html, n = re.subn(r"^const CAT = .*;$", lambda m: f"const CAT = {texto};", html, count=1, flags=re.M)
-    assert n == 1, "no se encontró la línea const CAT en generador.html"
+    previo = open(ruta_html, encoding="utf-8").read()
+    m = re.search(r"^const PREV = (.*);$", previo, flags=re.M)
+    assert m, "no se encontró const PREV en generador.html"
+    plantilla = open(os.path.join(PROTO, "generador_plantilla.html"), encoding="utf-8").read()
+    assert plantilla.count("__CATALOGO__") == 1 and plantilla.count("__PREVIAS__") == 1
+    html = plantilla.replace("__CATALOGO__", texto).replace("__PREVIAS__", m.group(1))
     with open(ruta_html, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"{len(cambios)} conteos actualizados")

@@ -236,6 +236,27 @@ def datos_receta(r):
     return cats, teo, ejs, its, orden
 
 
+# Tipo de las preguntas de desarrollo de una evaluación (campo desarrollo_tipo de la receta)
+DESARROLLO_TIPOS = {
+    "problemas": {"problema_rutinario", "problema_no_rutinario", "desafio"},
+    "ejercicios": {"practica", "representacion", "calculo_mental", "numero_que_falta", "detecta_el_error"},
+    "mixto": None,
+}
+
+
+def elegir_desarrollo(ejs, n, dif, rng, fijos, excl, vistos, tipo="problemas"):
+    """Preguntas de desarrollo de la evaluación según su tipo: problemas (por defecto), ejercicios o mixto.
+    Si no alcanzan las del tipo pedido, se completa con las demás para no dejar la evaluación corta."""
+    acts = DESARROLLO_TIPOS.get(tipo or "problemas", DESARROLLO_TIPOS["problemas"])
+    if acts is None:
+        return elegir(ejs, n, dif, rng, fijos, excl, vistos)
+    el = elegir([x for x in ejs if x.get("actividad") in acts or x["id"] in fijos], n, dif, rng, fijos, excl, vistos)
+    if len(el) < n:
+        ya = {x["id"] for x in el}
+        el += elegir([x for x in ejs if x["id"] not in ya], n - len(el), dif, rng, (), excl, vistos)
+    return el
+
+
 def armar(r):
     """Devuelve (registros elegidos por tipo) para una receta. Determinista según la semilla."""
     rng = random.Random(r.get("semilla", 1))
@@ -278,7 +299,7 @@ def armar(r):
         falta = (cant.get("seleccion_multiple", 0) - len(sel["sm"])) + (cant.get("verdadero_falso", 0) - len(sel["vf"]))
         extra = -(-falta // 3) if r.get("completar") and falta > 0 else 0  # cada desarrollo reemplaza ~3 ítems
         n_des = cant.get("desarrollo", 0) + extra
-        sel["ej"] = elegir(ejs, n_des, dif, rng, fijos, excl, vistos) if n_des else []
+        sel["ej"] = elegir_desarrollo(ejs, n_des, dif, rng, fijos, excl, vistos, r.get("desarrollo_tipo", "problemas")) if n_des else []
     else:
         sys.exit("tipo de guía desconocido: " + tipo)
     if r.get("version", "A") == "B":
