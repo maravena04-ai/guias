@@ -116,10 +116,13 @@ def doc_nivel(nivel, pdf):
 
 
 # =============================================================================== recetas
-def _orden(nom_orden):
+def _orden(nom_orden, banco=False):
     """Orden de la guía: por subtema (el de la receta) y, dentro de cada subtema, de lo básico a lo avanzado,
-    aunque los ejercicios vengan de secciones distintas del banco (muchas secciones traen un solo nivel)."""
-    return lambda r: (nom_orden.get(r["subtema"], 999), "BMA".index(r.get("dificultad", "M")), r["id"])
+    aunque los ejercicios vengan de secciones distintas del banco (muchas secciones traen un solo nivel).
+    banco=True (alternativas, ticket y evaluación, que no llevan teoría): manda el subtema del banco, de la primera
+    temática a la última, aunque secuencia.py haya asignado el registro a una temática posterior."""
+    return lambda r: (nom_orden.get(r.get("_subtema_banco", r["subtema"]) if banco else r["subtema"], 999),
+                      "BMA".index(r.get("dificultad", "M")), r["id"])
 
 
 def grupo(r):
@@ -222,8 +225,8 @@ def datos_receta(r):
         # secuencia: un ejercicio que usa un concepto de una temática posterior va en esa temática (secuencia.py)
         temas = sorted((k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod)
         intro = S.introduce(temas)
-        e = dict(e, ejercicios=[dict(x, subtema=S.requerida(x, temas, intro)) for x in e["ejercicios"]])
-        i = dict(i, items=[dict(x, subtema=S.requerida(x, temas, intro)) for x in i["items"]])
+        e = dict(e, ejercicios=[dict(x, subtema=S.requerida(x, temas, intro), _subtema_banco=x["subtema"]) for x in e["ejercicios"]])
+        i = dict(i, items=[dict(x, subtema=S.requerida(x, temas, intro), _subtema_banco=x["subtema"]) for x in i["items"]])
         for x in e["ejercicios"]:
             if x["subtema"] in subtemas:
                 est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
@@ -286,8 +289,11 @@ def armar(r):
         acts = r.get("actividades")
         pools = {"sm": sm, "vf": vf, "tp": tp, "ej": [x for x in ejs if not acts or x["actividad"] in acts]}
         sel = aplicar_cambios(sel, pools, r["cambiar"], excl)
-    k = _orden(orden)
+    banco = tipo in ("alternativas", "ticket", "prueba")
+    k = _orden(orden, banco=banco)
     for t in sel:
+        if banco:  # sin teoría: etiqueta y tabla de especificaciones con la temática del banco
+            sel[t] = [dict(x, subtema=x.get("_subtema_banco", x["subtema"])) for x in sel[t]]
         sel[t].sort(key=k)
     return cats, teo, sel
 
@@ -334,7 +340,7 @@ def aplicar_cambios(sel, pools, cambios, excl=()):
     return sel
 
 
-def grupos_instruccion(ejs, docente):
+def grupos_instruccion(ejs, docente, por_tema=False):
     """6.1: agrupa ejercicios por instrucción (en orden de aparición). Mientras instruccion esté vacía se usa
     instruccion_original y, en la versión docente, el grupo se marca [instrucción pendiente].
     Devuelve [(texto LaTeX de la instrucción, ayuda, ejercicios)]."""
@@ -345,6 +351,20 @@ def grupos_instruccion(ejs, docente):
         k = (texto, pend, e.get("ayuda", ""))
         out.setdefault(k, []).append(e)
     res = []
+    if por_tema:  # evaluación y ticket: se respeta el orden de la guía (de la primera temática a la última);
+        grupos = []  # solo se juntan ejercicios seguidos que comparten instrucción
+        for e in ejs:
+            texto = e.get("instruccion") or e.get("instruccion_original", "")
+            k = (texto, not e.get("instruccion"), e.get("ayuda", ""))
+            if grupos and grupos[-1][0] == k:
+                grupos[-1][1].append(e)
+            else:
+                grupos.append((k, [e]))
+        for (texto, pend, ayuda), lista in grupos:
+            if pend and docente:
+                texto = (texto + " " if texto else "") + r"\textcolor{red}{[instrucción pendiente]}"
+            res.append((L.tx(texto), L.tx(ayuda), lista))
+        return res
     # de lo básico a lo avanzado: primero los grupos más fáciles (promedio de dificultad), cada uno ordenado por dificultad
     nivel = lambda e: "BMA".index(e.get("dificultad", "M"))  # noqa: E731
     grupos = sorted(out.items(), key=lambda kv: sum(map(nivel, kv[1])) / len(kv[1]))
@@ -514,7 +534,7 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
     rom = ["I", "II", "III", "IV"][sum(bool(sel[k]) for k in ("sm", "vf", "tp"))]
     parte = [f"\\parte{{{rom}. Desarrollo}}{{Resuelve mostrando tu procedimiento.}}"]
     n, orden = 1, []
-    for instr, ayuda, grupo in grupos_instruccion(sel["ej"], docente):
+    for instr, ayuda, grupo in grupos_instruccion(sel["ej"], docente, por_tema=True):
         if instr:
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
