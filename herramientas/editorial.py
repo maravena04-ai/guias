@@ -236,7 +236,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
                 t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
                          + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
         if grf:
-            t.append(r"\edneed{9cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
+            t.append(r"\edneed{4cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
             t.append(f"\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
                      r"\end{edpregunta}")
         t.append("")

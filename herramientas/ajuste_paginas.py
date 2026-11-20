@@ -9,6 +9,11 @@ y corrige (todas las de una pasada a la vez, hasta que no quede nada que achicar
 2. Si no, el hueco se entrega a la pregunta anterior: su espacio de respuesta crece hasta el pie de la página, así
    no queda blanco sin uso.
 
+3. Si lo que saltó no es una pregunta sino un bloque que no se achica (un título de tema, el apartado de
+   construcción, un ejercicio de dibujo), se achican los espacios de respuesta de todas las preguntas de la página
+   anterior (repartido según lo que cada una puede ceder, sin bajar de la mitad ni de 1 cm) hasta que el bloque
+   suba. Si ni así cabe, el hueco pasa a la última pregunta de la página.
+
 Se aplica en armar_guia.compilar a todo documento que tenga \\espacioresp (teórico-prácticas, evaluaciones, tickets
 y talleres). Las versiones docentes no llevan espacio de respuesta y no cambian.
 """
@@ -34,6 +39,7 @@ MACROS = r"""
   \immediate\write\edposf{T \number\dimexpr\paperheight-1in-\voffset-\topmargin-\headheight-\headsep\relax}%
   \immediate\write\edposf{B \number\dimexpr\paperheight-1in-\voffset-\topmargin-\headheight-\headsep-\textheight\relax}}
 \newcommand{\edini}[1]{\pdfsavepos\write\edposf{I #1 \number\count0 \space\number\pdflastypos}\nobreak}
+\newcommand{\edlin}[1]{\pdfsavepos\write\edposf{L #1 \number\count0 \space\number\pdflastypos}}
 \newcommand{\edfin}[1]{\pdfsavepos\write\edposf{F #1 \number\count0 \space\number\pdflastypos}}
 """
 
@@ -60,6 +66,34 @@ def _marcar(tex, esp):
     return "\n".join(out)
 
 
+BLOQUE = re.compile(r"^(\\edneed\{[^}]*\}|(?:\\edbanda\{[^\n]*?\}\{[^\n]*?\})?\\edtema\{[^}]*\}\{[^}]*\})")
+NEED = re.compile(r"^\\edneed\{([\d.]+)(cm|\\baselineskip)\}")
+
+
+def _bloques(tex):
+    """Marca \\edlin{j} justo después del comienzo de cada bloque que no se achica (título de tema, apartado,
+    ejercicio de dibujo) que sigue a una pregunta con espacio de respuesta. Devuelve el tex y, por bloque, la
+    pregunta que lo antecede y cuánto espacio pide (cm, de su \\edneed; 3 cm si no dice)."""
+    lineas = tex.split("\n")
+    out, info, k, j = [], [], -1, 0
+    for l in lineas:
+        n = len(ESP.findall(l))
+        m = BLOQUE.match(l)
+        if m and k >= 0 and not n:
+            nd = NEED.match(l)
+            pide = (float(nd.group(1)) * (1 if nd.group(2) == "cm" else 0.48)) if nd else 3.0
+            resto = l[m.end():]
+            # una marca suelta entre párrafos puede quedar al pie mientras el texto salta: va dentro del párrafo
+            marca = ("\\leavevmode" if resto.startswith("\\textit") else "") + f"\\edlin{{{j}}}"
+            out.append(l[:m.end()] + marca + resto)
+            info.append((k, pide, not info or info[-1][0] != k))  # primero: el bloque va justo tras la pregunta
+            j += 1
+        else:
+            out.append(l)
+        k += n
+    return "\n".join(out), info
+
+
 def _contiguas(tex):
     """seguida[k]: True si entre la pregunta k-1 y la k solo hay instrucciones o cambios de lista."""
     lineas = tex.split("\n")
@@ -73,7 +107,7 @@ def _contiguas(tex):
 
 def _leer(pos):
     T = B = None
-    ini, fin = {}, {}
+    ini, fin, lin = {}, {}, {}
     for l in open(pos, encoding="utf-8", errors="ignore"):
         p = l.split()
         if not p:
@@ -84,13 +118,105 @@ def _leer(pos):
             B = int(p[1]) / CM
         elif p[0] in ("I", "F") and len(p) == 4:
             (ini if p[0] == "I" else fin)[int(p[1])] = (int(p[2]), int(p[3]) / CM)
-    return T, B, ini, fin
+        elif p[0] == "L" and len(p) == 4:
+            lin[int(p[1])] = (int(p[2]), int(p[3]) / CM)
+    return T, B, ini, fin, lin
 
 
 def _compilar(d, n, env):
     r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-draftmode", n], cwd=d, env=env,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return r.returncode == 0
+
+
+def _bloques_arriba(d, trabajo, pre, esp, orig, env):
+    """Fase 2: un bloque que no se achica saltó a la página siguiente dejando un hueco: se achican las preguntas de
+    la página anterior hasta que suba; si no alcanza, el hueco pasa a la última pregunta. Cambia esp en el lugar."""
+    con_marcas, info = _bloques(pre)
+    if not info:
+        return 0
+    base = list(esp)
+    pedido = {}  # bloque j -> cm que se quitan a su página
+    fallidos = {}  # bloque j -> (pregunta k, hueco)
+    hueco0 = {}  # hueco medido antes de achicar nada
+    hechos = 0
+    for _ in range(VUELTAS):
+        esp[:] = base
+        for j, D in pedido.items():
+            _repartir(esp, orig, D, _pagina_de(j, info, fin_ref))
+        open(os.path.join(d, trabajo + ".tex"), "w", encoding="utf-8").write(_marcar(con_marcas, esp))
+        if not _compilar(d, trabajo + ".tex", env):
+            break
+        T, B, ini, fin, lin = _leer(os.path.join(d, trabajo + ".pos"))
+        if T is None:
+            break
+        fin_ref.clear()
+        fin_ref.update(fin)
+        cambio = False
+        for j, (k, pide, primero) in enumerate(info):
+            if j not in lin or k not in fin:
+                continue
+            pl, yl = lin[j]
+            pk, yk = fin[k]
+            if pl != pk + 1 or yl < T - 3.5:
+                continue  # el bloque no saltó (o ya subió)
+            if primero and j not in hueco0 and j not in pedido:
+                hueco0[j] = (yk - PAD) - B
+            if primero:
+                hueco = (yk - PAD) - B
+                if hueco < HUECO_MIN and j not in pedido:
+                    continue
+            else:
+                # tras otro bloque (p. ej. el ejercicio de dibujo): ese bloque debe haber quedado en la página anterior
+                if j - 1 not in lin or lin[j - 1][0] != pk:
+                    continue
+                hueco = None
+            paginas = [q for q, (pq, _) in fin.items() if pq == pk]
+            capacidad = sum(esp[q] - max(MIN_CM, MIN_FRAC * orig[q]) for q in paginas) + pedido.get(j, 0)
+            D = pedido.get(j, max(0.5, pide - hueco + 0.3) if hueco is not None else 1.0) + (1.0 if j in pedido else 0)
+            if D <= capacidad and D < 15:
+                pedido[j] = D
+                cambio = True
+            elif j not in fallidos:
+                pedido.pop(j, None)
+                fallidos[j] = (k, hueco0.get(j) if primero else None)
+                cambio = True
+        if os.environ.get("AJUSTE_DEBUG"):
+            print("fase2", dict(pedido), fallidos, {j: lin.get(j) for j in list(pedido)[:5]})
+        if not cambio:
+            break
+    esp[:] = base
+    for j, D in pedido.items():
+        hechos += _repartir(esp, orig, D, _pagina_de(j, info, fin_ref))
+    for j, (k, hueco) in fallidos.items():
+        if hueco is not None and hueco >= HUECO_MIN:
+            esp[k] = round(esp[k] + hueco - 0.3, 2)
+            hechos += 1
+    return hechos
+
+
+fin_ref = {}
+
+
+def _pagina_de(j, info, fin):
+    """Preguntas de la página donde quedó la pregunta que antecede al bloque j."""
+    k = info[j][0]
+    if k not in fin:
+        return [k]
+    p = fin[k][0]
+    return [q for q, (pq, _) in fin.items() if pq == p]
+
+
+def _repartir(esp, orig, D, preguntas):
+    """Quita D cm entre las preguntas, en proporción a lo que cada una puede ceder."""
+    holg = {q: max(0.0, esp[q] - max(MIN_CM, MIN_FRAC * orig[q])) for q in preguntas}
+    tot = sum(holg.values())
+    if tot <= 0:
+        return 0
+    f = min(1.0, D / tot)
+    for q, h in holg.items():
+        esp[q] = round(esp[q] - h * f, 2)
+    return len([h for h in holg.values() if h > 0])
 
 
 def ajustar(ruta, env):
@@ -114,7 +240,7 @@ def ajustar(ruta, env):
         open(os.path.join(d, trabajo + ".tex"), "w", encoding="utf-8").write(_marcar(pre, esp))
         if not _compilar(d, trabajo + ".tex", env):
             break
-        T, B, ini, fin = _leer(os.path.join(d, trabajo + ".pos"))
+        T, B, ini, fin, _ = _leer(os.path.join(d, trabajo + ".pos"))
         if T is None or not fin:
             break
         achicar, extender = [], []
@@ -132,23 +258,30 @@ def ajustar(ruta, env):
             if hueco < HUECO_MIN:
                 continue
             falta = (T - yk + PAD) - hueco + 0.25
-            if falta <= esp[k] - max(MIN_CM, MIN_FRAC * orig[k]):
-                achicar.append((k, falta))
+            propia = esp[k] - max(MIN_CM, MIN_FRAC * orig[k])
+            if falta <= propia:
+                achicar.append((k, falta, []))
+                continue
+            # no basta con achicar la que saltó: también ceden las preguntas de la página anterior
+            antes = [q for q, (pq, _) in fin.items() if pq == p - 1 and q not in extendidos]
+            cap = sum(max(0.0, esp[q] - max(MIN_CM, MIN_FRAC * orig[q])) for q in antes)
+            if falta <= propia + cap and propia + cap > 0.05:
+                achicar.append((k, propia, [(antes, falta - propia)]))
             elif k - 1 not in extendidos:
                 extender.append((k - 1, hueco))
-        if achicar:  # todas a la vez: si una ya no hacía falta, solo queda un poco más chica
-            for k, falta in achicar:
-                esp[k] = round(esp[k] - falta - 0.05, 2)
-            hechos += len(achicar)
-            continue
-        if not extender:
-            break
-        # sin nada más que achicar, la página ya no se mueve: los huecos pasan a la pregunta anterior
+        # los huecos que no se pueden cerrar pasan a la pregunta anterior (no mueve nada más)
         for k, hueco in extender:
             esp[k] = round(esp[k] + hueco - 0.3, 2)
             extendidos.add(k)
         hechos += len(extender)
-        break
+        if not achicar:
+            break
+        for k, falta, grupos in achicar:  # todas a la vez: si una ya no hacía falta, solo queda un poco más chica
+            esp[k] = round(esp[k] - falta - 0.05, 2)
+            for qs, D in grupos:
+                _repartir(esp, orig, D + 0.05, qs)
+        hechos += len(achicar)
+    hechos += _bloques_arriba(d, trabajo, pre, esp, orig, env)
     for ext in (".tex", ".aux", ".log", ".out", ".pos", ".pdf"):
         p = os.path.join(d, trabajo + ext)
         if os.path.exists(p):
