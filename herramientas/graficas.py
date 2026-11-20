@@ -270,7 +270,7 @@ def practica_enunciado(g):
     if es_figura(g):
         return p["enunciado"] + _cuadricula(p.get("alto", 6))
     return (p["enunciado"] + r"\par\smallskip"
-            + _lado(_tablas(p, completa=False), grafico(p, vacio=True, ancho=7.5, alto=7.5)))
+            + _lado(_tablas(p, completa=False), grafico(p, vacio=True, ancho=7.5, alto=7.5), adapta=True))
 
 
 def practica_solucion(g):

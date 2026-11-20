@@ -78,7 +78,7 @@
 \providecommand{\edgrafmax}{30cm}
 \newsavebox{\edcabebox}
 \makeatletter
-\newcommand{\edcabe}[1]{\par\begingroup
+\newcommand{\edcabe}[1]{\par\begingroup\edef\edcabecont{\the\c@edpreg}%
   \def\edgrafmax{30cm}\sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}%
   \ifdim\pagegoal<\maxdimen
     \dimen@=\pagegoal\advance\dimen@-\pagetotal\advance\dimen@-6pt
@@ -86,11 +86,11 @@
     \ifdim\dimen@ii>\dimen@
       \@tempdima=7cm
       \loop\ifdim\dimen@ii>\dimen@\ifdim\@tempdima>4cm
-        \advance\@tempdima-0.5cm\edef\edgrafmax{\the\@tempdima}%
+        \advance\@tempdima-0.5cm\edef\edgrafmax{\the\@tempdima}\setcounter{edpreg}{\edcabecont}%
         \sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}%
         \dimen@ii=\ht\edcabebox\advance\dimen@ii\dp\edcabebox
       \repeat
-      \ifdim\dimen@ii>\dimen@\def\edgrafmax{30cm}\sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}\fi
+      \ifdim\dimen@ii>\dimen@\def\edgrafmax{30cm}\setcounter{edpreg}{\edcabecont}\sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}\fi
     \fi
   \fi
   \noindent\usebox\edcabebox\par\endgroup}

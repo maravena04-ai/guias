@@ -129,7 +129,7 @@ def _compilar(d, n, env):
     return r.returncode == 0
 
 
-def _bloques_arriba(d, trabajo, pre, esp, orig, env):
+def _bloques_arriba(d, trabajo, pre, esp, orig, env, ampliadas):
     """Fase 2: un bloque que no se achica saltó a la página siguiente dejando un hueco: se achican las preguntas de
     la página anterior hasta que suba; si no alcanza, el hueco pasa a la última pregunta. Cambia esp en el lugar."""
     con_marcas, info = _bloques(pre)
@@ -180,6 +180,7 @@ def _bloques_arriba(d, trabajo, pre, esp, orig, env):
             elif j not in fallidos:
                 pedido.pop(j, None)
                 fallidos[j] = (k, hueco0.get(j) if primero else None)
+                ampliadas.setdefault(k, (pk, None))
                 cambio = True
         if os.environ.get("AJUSTE_DEBUG"):
             print("fase2", dict(pedido), fallidos, {j: lin.get(j) for j in list(pedido)[:5]})
@@ -190,12 +191,36 @@ def _bloques_arriba(d, trabajo, pre, esp, orig, env):
         hechos += _repartir(esp, orig, D, _pagina_de(j, info, fin_ref))
     for j, (k, hueco) in fallidos.items():
         if hueco is not None and hueco >= HUECO_MIN:
+            ampliadas[k] = (ampliadas.get(k, (None,))[0], esp[k])
             esp[k] = round(esp[k] + hueco - 0.3, 2)
             hechos += 1
     return hechos
 
 
 fin_ref = {}
+
+
+def _verificar(d, trabajo, pre, esp, ampliadas, env):
+    """Comprobación final: una pregunta agrandada para llenar un hueco no puede terminar empujada a la página
+    siguiente (los demás ajustes mueven el contenido de arriba). Si pasó, vuelve a su espacio anterior."""
+    deshechas = 0
+    for _ in range(3):
+        cand = {k: v for k, v in ampliadas.items() if v[0] is not None and v[1] is not None}
+        if not cand:
+            break
+        open(os.path.join(d, trabajo + ".tex"), "w", encoding="utf-8").write(_marcar(pre, esp))
+        if not _compilar(d, trabajo + ".tex", env):
+            break
+        _, _, ini, fin, _ = _leer(os.path.join(d, trabajo + ".pos"))
+        malas = [k for k, (pag, _) in cand.items() if k in ini and ini[k][0] > pag]
+        if os.environ.get("AJUSTE_DEBUG"):
+            print("verificar", malas)
+        if not malas:
+            break
+        for k in malas:
+            esp[k] = ampliadas.pop(k)[1]
+            deshechas += 1
+    return deshechas
 
 
 def _pagina_de(j, info, fin):
@@ -236,6 +261,7 @@ def ajustar(ruta, env):
     trabajo = base + "_ajuste"
     pre = tex.replace("\\begin{document}", MACROS + "\\begin{document}", 1)
     hechos, extendidos = 0, set()
+    ampliadas = {}  # pregunta -> (página donde estaba, espacio antes de agrandarla)
     for _ in range(VUELTAS):
         open(os.path.join(d, trabajo + ".tex"), "w", encoding="utf-8").write(_marcar(pre, esp))
         if not _compilar(d, trabajo + ".tex", env):
@@ -271,6 +297,7 @@ def ajustar(ruta, env):
                 extender.append((k - 1, hueco))
         # los huecos que no se pueden cerrar pasan a la pregunta anterior (no mueve nada más)
         for k, hueco in extender:
+            ampliadas.setdefault(k, (fin[k][0], esp[k]))
             esp[k] = round(esp[k] + hueco - 0.3, 2)
             extendidos.add(k)
         hechos += len(extender)
@@ -281,7 +308,8 @@ def ajustar(ruta, env):
             for qs, D in grupos:
                 _repartir(esp, orig, D + 0.05, qs)
         hechos += len(achicar)
-    hechos += _bloques_arriba(d, trabajo, pre, esp, orig, env)
+    hechos += _bloques_arriba(d, trabajo, pre, esp, orig, env, ampliadas)
+    hechos += _verificar(d, trabajo, pre, esp, ampliadas, env)
     for ext in (".tex", ".aux", ".log", ".out", ".pos", ".pdf"):
         p = os.path.join(d, trabajo + ext)
         if os.path.exists(p):

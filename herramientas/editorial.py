@@ -169,6 +169,9 @@ _FIG = re.compile(r"^((?:(?!\\begin\{center\}).)*?)\\\\\s*\\begin\{center\}(\\be
                   r"(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\}(?:\\noescala)?)\\end\{center\}(.*)$", re.S)
 
 
+_FIG_CENTRO = re.compile(r"\\begin\{center\}\s*(\\begin\{tikzpicture\}(?:(?!\\end\{tikzpicture\}).)*\\end\{tikzpicture\})", re.S)
+
+
 def _enunciado(txt):
     """Si el enunciado trae una figura al final, la pone al lado del texto (\\ejfig)."""
     m = _FIG.match(txt)
@@ -233,12 +236,16 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
                 t.append(f"\\edneed{{2cm}}\\textit{{{g['instruccion']}}}"
                          + (f" {g['nota']}" if g["nota"] else "") + r"\par\nopagebreak")
             for e in g["ejercicios"]:
-                t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
-                         + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
+                r = "" if docente else _respuesta(e)
+                en = _FIG_CENTRO.sub(lambda m: r"\begin{center}\adjustbox{max totalheight=\edgrafmax}{" + m.group(1) + "}",
+                                     _enunciado(L.tx(e['enunciado'])))
+                q = f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{en}" + r + r"\end{edpregunta}"
+                # con plano o figura grande: el dibujo se achica (hasta 4 cm) antes de que la pregunta salte de página
+                t.append("\\edcabe{" + q + "}" if "edgrafmax" in r + en else q)
         if grf:
             t.append(r"\edneed{2cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
-            t.append(f"\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
-                     r"\end{edpregunta}")
+            t.append(f"\\edcabe{{\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
+                     r"\end{edpregunta}}")
         t.append("")
     if prueba:
         t.append(r"\newpage\markboth{Ponte a prueba}{}\setcounter{edpreg}{0}")

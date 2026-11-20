@@ -79,3 +79,17 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 ## Campos de teoría en modo matemático (teoria.json)
 
 `definicion`, `recordemos` y `recuadro.contenido` son **fórmulas destacadas, siempre en modo matemático**: se guardan sin `$` (por ejemplo `\dfrac{a}{b}=\dfrac{a:c}{b:c}`), el PDF las pone en un recuadro en modo display y la web debe mostrarlas con KaTeX en `displayMode`. Para escribir texto dentro de ellas se usa `\text{...}`. El resto de los campos es texto con fórmulas entre `$...$`. La misma regla está en `curriculo/listas.json` (`formato_campos`).
+
+
+### Saltos de página: reglas generales del motor (editorial.sty, ajuste_paginas.py)
+
+- `\edneed` primero resuelve un salto pendiente (si lo anterior ya se pasó del pie) y recién después mide: antes,
+  tras una caja grande que no cabía, se forzaba un segundo salto y quedaba una página casi vacía.
+- Los títulos («Construcción de…», «Ejercicios», instrucciones) piden solo 2-3 cm; la caja que sigue va pegada al
+  título y se mueve con él solo si de verdad no cabe.
+- `\edcabe{...}`: ejemplos de construcción, prácticas de gráficas y preguntas con plano o figura grande achican su
+  dibujo de a 0,5 cm (hasta 4 cm) antes de saltar de página.
+- Un cuadro de respuesta agrandado para llenar un hueco se vuelve a medir al final; si quedó empujado a la página
+  siguiente, recupera su tamaño anterior.
+- `python3 herramientas/huecos.py guia.pdf [...] --min 4` lista las páginas con blanco al pie sin explicación
+  (las que van antes de «Ponte a prueba», hoja de respuestas o solucionario se marcan como esperadas).

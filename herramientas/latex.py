@@ -137,9 +137,11 @@ def espacio_tex(esp):
         return (r"\par\smallskip{\centering\begin{tikzpicture}\draw[{Stealth}-{Stealth}] (-7.3,0)--(7.3,0);"
                 r"\foreach \x in {-7,...,7} \draw (\x*0.95,0.12)--(\x*0.95,-0.12);\end{tikzpicture}\par}")
     if esp == "grafico":
-        return (r"\par\smallskip{\centering\begin{tikzpicture}[scale=0.45]\draw[gray!35,very thin] (-6,-5) grid (6,5);"
+        # \edgrafmax: en las guías editoriales el plano se achica si la pregunta no cabe al pie (\edcabe)
+        return (r"\par\smallskip{\centering\providecommand{\edgrafmax}{30cm}\adjustbox{max totalheight=\edgrafmax}{"
+                r"\begin{tikzpicture}[scale=0.45]\draw[gray!35,very thin] (-6,-5) grid (6,5);"
                 r"\draw[-{Stealth}] (-6.3,0)--(6.4,0) node[right]{\small $x$};\draw[-{Stealth}] (0,-5.3)--(0,5.4) "
-                r"node[above]{\small $y$};\end{tikzpicture}\par}")
+                r"node[above]{\small $y$};\end{tikzpicture}}\par}")
     return f"\\par\\vspace{{{ESPACIO_CM.get(esp, 2)}cm}}"
 
 
