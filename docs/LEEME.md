@@ -33,6 +33,8 @@ python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-E120 recetas/ejemplo_prue
 python3 herramientas/figuras_svg.py                     # después de agregar o cambiar una figura
 ```
 
+Al compilar, `herramientas/ajuste_paginas.py` reduce el blanco al pie en todas las guías con espacio de respuesta: si una pregunta salta de página, achica su cuadrícula (hasta la mitad, mínimo 1 cm) para que quepa; si no alcanza, el hueco pasa a la cuadrícula de la pregunta anterior. `SIN_AJUSTE=1` lo desactiva.
+
 Para corregir una pregunta: se edita el JSON, se corre `validar.py` y se regenera. Nunca se edita un .tex.
 
 ## Recetas (tipos de guía)

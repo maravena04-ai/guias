@@ -72,6 +72,10 @@ def escribir(nombre, tex, pdf=False, carpeta=None):
 def compilar(ruta):
     d, n = os.path.split(ruta)
     env = dict(os.environ, TEXINPUTS=os.path.join(RAIZ, "plantillas") + os.pathsep + os.environ.get("TEXINPUTS", ""))
+    import ajuste_paginas  # menos blanco al pie: ajusta los espacios de respuesta (igual en todas las guías)
+    n_aj = ajuste_paginas.ajustar(ruta, env)
+    if n_aj:
+        print(f"  ajuste de páginas: {n_aj} espacios de respuesta ajustados en {n}")
     for _ in range(2):
         r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", n], cwd=d, env=env,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
