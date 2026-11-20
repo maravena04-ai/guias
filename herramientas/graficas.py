@@ -213,12 +213,14 @@ def pasos(g):
             f"Para trazar la gráfica, {trazo}. Rotúlala con el nombre de la función."]
 
 
-def _lado(izq, der, wi=0.44):
+def _lado(izq, der, wi=0.44, adapta=False):
+    if adapta:  # el dibujo se achica si el bloque no cabe al pie (\edcabe en editorial.sty)
+        der = r"\adjustbox{max totalheight=\edgrafmax}{" + der + "}"
     return (r"\par\noindent\begin{minipage}[c]{" + f"{wi}" + r"\linewidth}\centering " + izq + r"\end{minipage}\hfill"
             r"\begin{minipage}[c]{" + f"{0.98 - wi:.2f}" + r"\linewidth}\centering " + der + r"\end{minipage}\par")
 
 
-COLORES_TEX = (r"\providecolor{uc}{HTML}{1F4E79}\providecolor{tinta}{HTML}{1F2937}\providecolor{gris}{HTML}{6B7280}"
+COLORES_TEX = (r"\providecommand{\edgrafmax}{30cm}\providecolor{uc}{HTML}{1F4E79}\providecolor{tinta}{HTML}{1F2937}\providecolor{gris}{HTML}{6B7280}"
                r"\providecolor{naranjo}{HTML}{C2410C}\providecolor{verde}{HTML}{15803D}")
 CAJA_SIMPLE = (r"\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.5pt,arc=2pt,title={#},fonttitle=\bfseries\small]",
                r"\end{tcolorbox}")
@@ -247,15 +249,15 @@ def construccion(g, titulo_tex, caja=None):
     """Apartado «Construcción de gráficas» (o «de figuras») de un tema: pasos, ejemplo y el dibujo terminado."""
     e = g["ejemplo"]
     titulo_tex = titulo_tex.replace("Construcción de gráficas", titulo(g))
-    ini, fin = caja or (r"\begin{edejemplo}{#}", r"\end{edejemplo}")
+    ini, fin = caja or (r"\edcabe{\begin{edejemplo}{#}", r"\end{edejemplo}}")
     coment = (r"\par\smallskip " + e["comentario"] if e.get("comentario") else "")
     if es_figura(g):
         return [titulo_tex,
                 ini.replace("#", "Ejemplo: construcción de la figura") + e["enunciado"] + r"\par\medskip"
-                + _lado(r"\raggedright " + _pasos_tex(e["pasos"]), e["figura"], wi=0.5) + coment + fin]
+                + _lado(r"\raggedright " + _pasos_tex(e["pasos"]), e["figura"], wi=0.5, adapta=True) + coment + fin]
     return [titulo_tex, _pasos_tex(pasos(e)),
             ini.replace("#", "Ejemplo: construcción de la gráfica") + e["enunciado"] + r"\par\medskip"
-            + _lado(_tablas(e), grafico(e)) + coment + fin]
+            + _lado(_tablas(e), grafico(e), adapta=True) + coment + fin]
 
 
 def _cuadricula(alto):

@@ -226,17 +226,17 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
         grf = b.get("_graf")
         if grf:  # gráficas obligatorias: construcción con tabla y gráfica (graficas.py)
-            t += GR.construccion(grf, r"\edneed{10cm}\edsub{Construcción de gráficas}")
-        t.append(r"\edneed{7cm}\edsub{Ejercicios}")
+            t += GR.construccion(grf, r"\edneed{3cm}\edsub{Construcción de gráficas}")
+        t.append(r"\edneed{3cm}\edsub{Ejercicios}")
         for g in (x for x in secs if x["subtema"] == s):
             if g["instruccion"]:
-                t.append(f"\\edneed{{6cm}}\\textit{{{g['instruccion']}}}"
+                t.append(f"\\edneed{{2cm}}\\textit{{{g['instruccion']}}}"
                          + (f" {g['nota']}" if g["nota"] else "") + r"\par\nopagebreak")
             for e in g["ejercicios"]:
                 t.append(f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{_enunciado(L.tx(e['enunciado']))}"
                          + ("" if docente else _respuesta(e)) + r"\end{edpregunta}")
         if grf:
-            t.append(r"\edneed{4cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
+            t.append(r"\edneed{2cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
             t.append(f"\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"
                      r"\end{edpregunta}")
         t.append("")

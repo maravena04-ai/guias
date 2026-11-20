@@ -66,9 +66,34 @@
 % ---------- Títulos ----------
 % \edneed{alto}: salta de página solo si no cabe "alto" (como \needspace, pero sin el \penalty-100 que, con cajas
 % que no se cortan, hacía saltar antes de tiempo y dejaba media página en blanco).
+% Si lo anterior ya se pasó del pie (una caja que no cabe y que TeX aún no ha llevado a la página siguiente), primero
+% se resuelve ese salto (\penalty0) y recién después se mide; si no, se forzaba otro salto y quedaba una página casi vacía.
 \makeatletter
-\newcommand{\edneed}[1]{\par\begingroup\dimen@=#1\relax\dimen@ii=\pagegoal\advance\dimen@ii-\pagetotal
+\newcommand{\edneed}[1]{\par\ifdim\pagetotal>\pagegoal\penalty\z@\fi\begingroup\dimen@=#1\relax\dimen@ii=\pagegoal\advance\dimen@ii-\pagetotal
   \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\penalty-10000\fi\endgroup}
+\makeatother
+% \edcabe{bloque}: caja que no se corta y que trae un dibujo o gráfico (\edgrafmax limita su alto). Si al pie de
+% la página no cabe, achica el dibujo de a 0,5 cm (hasta 4 cm) antes de mandar el bloque a la página siguiente:
+% así un ejemplo con gráfica nunca deja media página en blanco por pocos centímetros.
+\providecommand{\edgrafmax}{30cm}
+\newsavebox{\edcabebox}
+\makeatletter
+\newcommand{\edcabe}[1]{\par\begingroup
+  \def\edgrafmax{30cm}\sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}%
+  \ifdim\pagegoal<\maxdimen
+    \dimen@=\pagegoal\advance\dimen@-\pagetotal\advance\dimen@-6pt
+    \dimen@ii=\ht\edcabebox\advance\dimen@ii\dp\edcabebox
+    \ifdim\dimen@ii>\dimen@
+      \@tempdima=7cm
+      \loop\ifdim\dimen@ii>\dimen@\ifdim\@tempdima>4cm
+        \advance\@tempdima-0.5cm\edef\edgrafmax{\the\@tempdima}%
+        \sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}%
+        \dimen@ii=\ht\edcabebox\advance\dimen@ii\dp\edcabebox
+      \repeat
+      \ifdim\dimen@ii>\dimen@\def\edgrafmax{30cm}\sbox\edcabebox{\begin{minipage}[b]{\linewidth}#1\end{minipage}}\fi
+    \fi
+  \fi
+  \noindent\usebox\edcabebox\par\endgroup}
 \makeatother
 % \edtema{n}{título}: banda "Tema n" y título del subtema, con línea; el título va al encabezado de la página.
 \newcommand{\edtema}[2]{\edneed{12\baselineskip}\par\bigskip\markboth{#2}{}\setcounter{edpreg}{0}\noindent
