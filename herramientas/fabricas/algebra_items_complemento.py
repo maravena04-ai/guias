@@ -143,7 +143,9 @@ def main():
     for c in cat["contenidos"]:
         ruta = os.path.join(RAIZ, c["carpeta"], "items.json")
         doc = json.load(open(ruta, encoding="utf-8"))
-        doc["items"] = [i for i in doc["items"] if i.get("origen") != ORIGEN]
+        # lo de algebra_graficos.py (origen "graficos") se aparta y vuelve al final, para no cambiar su numeración
+        post = [i for i in doc["items"] if i.get("origen") == "graficos"]
+        doc["items"] = [i for i in doc["items"] if i.get("origen") not in (ORIGEN, "graficos")]
         nuevos = I.get(c["id"], [])
         if nuevos:
             n = max(int(m.group(1)) for i in doc["items"] if (m := re.search(r"-SM(\d+)$", i["id"])))
@@ -163,6 +165,7 @@ def main():
                                      "errores": errores, "habilidad": HAB[dif], "habilidad_verificada": False,
                                      "origen": ORIGEN})
             total += len(nuevos)
+        doc["items"] += post
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
     print(f"ítems agregados: {total}")
