@@ -1,0 +1,382 @@
+{
+ "contenido": "1M-ALG-PNOT",
+ "bloques": [
+  {
+   "subtema": "1M-ALG-PNOT-01",
+   "objetivo": "Multiplicar monomios.",
+   "explicacion": [
+    "Un \\textbf{monomio} es un término algebraico formado por un coeficiente numérico y una parte literal, como $3x^4y^5$. Al multiplicar monomios, el resultado es otro monomio.",
+    "Se multiplican por separado los \\textbf{coeficientes} (con la regla de los signos) y las \\textbf{partes literales}. En las letras, las potencias de igual base \\textbf{suman} sus exponentes; las letras que aparecen en un solo factor se copian igual.",
+    "Como la multiplicación es conmutativa, se pueden reordenar los factores como convenga."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación de potencias",
+     "contenido": "a^m\\cdot a^n=a^{m+n}"
+    }
+   ],
+   "pasos": [
+    "Multiplica los coeficientes, cuidando el signo.",
+    "Para cada letra, suma los exponentes.",
+    "Escribe el monomio resultante, con las letras en orden alfabético."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Multiplica $3x^4y^5\\cdot(-2xy^3z)$.",
+     "pasos": [
+      "Coeficientes: $3\\cdot(-2)=-6$.",
+      "$x^{4+1}=x^5$, $y^{5+3}=y^8$, y $z$ se copia."
+     ],
+     "resultado": "$\\ro{-6x^5y^8z}$"
+    },
+    {
+     "enunciado": "Multiplica $\\dfrac{2}{5}xb\\cdot\\dfrac{7}{2}ab^2$.",
+     "pasos": [
+      "Coeficientes: $\\dfrac25\\cdot\\dfrac72=\\dfrac{7}{5}$.",
+      "Letras: $a$, $b^{1+2}=b^3$ y $x$."
+     ],
+     "resultado": "$\\ro{\\dfrac{7}{5}ab^3x}$"
+    },
+    {
+     "enunciado": "Multiplica $(-a^2b)\\cdot(-4ab^3)\\cdot(2a)$.",
+     "pasos": [
+      "Coeficientes: $(-1)(-4)(2)=8$.",
+      "$a^{2+1+1}=a^4$ y $b^{1+3}=b^4$."
+     ],
+     "resultado": "$\\ro{8a^4b^4}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar los exponentes: $x^4\\cdot x=x^5$, no $x^4$.",
+   "consejo": "Una letra sin exponente visible tiene exponente $1$."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-02",
+   "objetivo": "Multiplicar un monomio por un polinomio.",
+   "explicacion": [
+    "Para multiplicar un monomio por un polinomio se aplica la \\textbf{propiedad distributiva}: el monomio multiplica a \\textbf{cada uno} de los términos del polinomio, y los productos se suman.",
+    "Cada producto es una multiplicación de monomios, así que hay que cuidar el signo de cada término: si el monomio es negativo, todos los signos del polinomio cambian.",
+    "El resultado tiene tantos términos como el polinomio original."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedad distributiva",
+     "contenido": "a(b+c)=ab+ac"
+    }
+   ],
+   "pasos": [
+    "Multiplica el monomio por el primer término.",
+    "Repite con cada término, respetando los signos.",
+    "Escribe todos los productos ordenados."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Multiplica $-3x^2(x^2-2x+5)$.",
+     "pasos": [
+      "$-3x^2\\cdot x^2=-3x^4$.",
+      "$-3x^2\\cdot(-2x)=6x^3$.",
+      "$-3x^2\\cdot5=-15x^2$."
+     ],
+     "resultado": "$\\ro{-3x^4+6x^3-15x^2}$"
+    },
+    {
+     "enunciado": "Multiplica $2ab(3a-b+4)$.",
+     "pasos": [
+      "$2ab\\cdot3a=6a^2b$; $2ab\\cdot(-b)=-2ab^2$; $2ab\\cdot4=8ab$."
+     ],
+     "resultado": "$\\ro{6a^2b-2ab^2+8ab}$"
+    },
+    {
+     "enunciado": "Reduce $x(x+3)-2(x-1)$.",
+     "pasos": [
+      "$x^2+3x-2x+2$.",
+      "Términos semejantes: $3x-2x=x$."
+     ],
+     "resultado": "$\\ro{x^2+x+2}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo el primer término: $-3x^2(x^2-2x+5)\\neq-3x^4-2x+5$.",
+   "consejo": "Dibuja una flecha desde el monomio hacia cada término para no olvidar ninguno."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-03",
+   "objetivo": "Multiplicar binomios y reducir términos semejantes.",
+   "explicacion": [
+    "Para multiplicar dos binomios, cada término del primero multiplica a cada término del segundo: se obtienen $2\\cdot2=4$ productos. Luego se reducen los términos semejantes.",
+    "Geométricamente, $(a+b)(c+d)$ es el área de un rectángulo de lados $a+b$ y $c+d$, que se puede dividir en cuatro rectángulos más pequeños de áreas $ac$, $ad$, $bc$ y $bd$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto de binomios",
+     "contenido": "(a+b)(c+d)=ac+ad+bc+bd"
+    }
+   ],
+   "pasos": [
+    "Multiplica el primer término del primer binomio por ambos del segundo.",
+    "Multiplica el segundo término del primer binomio por ambos del segundo.",
+    "Reduce los términos semejantes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Multiplica $(2x+1)(x-4)$.",
+     "pasos": [
+      "$2x\\cdot x=2x^2$ y $2x\\cdot(-4)=-8x$.",
+      "$1\\cdot x=x$ y $1\\cdot(-4)=-4$.",
+      "$-8x+x=-7x$."
+     ],
+     "resultado": "$\\ro{2x^2-7x-4}$"
+    },
+    {
+     "enunciado": "Multiplica $(3a-2b)(a+4b)$.",
+     "pasos": [
+      "$3a^2+12ab-2ab-8b^2$.",
+      "$12ab-2ab=10ab$."
+     ],
+     "resultado": "$\\ro{3a^2+10ab-8b^2}$"
+    },
+    {
+     "enunciado": "Un rectángulo mide $(x+5)$ cm de largo y $(x+2)$ cm de ancho. Escribe su área.",
+     "pasos": [
+      "$(x+5)(x+2)=x^2+2x+5x+10$."
+     ],
+     "resultado": "$\\ro{x^2+7x+10}$ cm$^2$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo «primeros con primeros y segundos con segundos»: $(2x+1)(x-4)\\neq2x^2-4$.",
+   "consejo": "Cuenta los productos: con dos binomios deben ser cuatro antes de reducir."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-04",
+   "objetivo": "Desarrollar el cuadrado de un binomio.",
+   "explicacion": [
+    "El \\textbf{cuadrado de un binomio} es un producto notable: $(a+b)^2=(a+b)(a+b)=a^2+ab+ab+b^2=a^2+2ab+b^2$.",
+    "Se lee: «el cuadrado del primer término, más el doble del producto de ambos, más el cuadrado del segundo». Si el binomio es una resta, el término central es negativo: $(a-b)^2=a^2-2ab+b^2$.",
+    "Geométricamente, un cuadrado de lado $a+b$ se divide en un cuadrado $a^2$, un cuadrado $b^2$ y dos rectángulos $ab$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cuadrado de binomio",
+     "contenido": "(a\\pm b)^2=a^2\\pm2ab+b^2"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$ y $b$ (con sus coeficientes).",
+    "Calcula $a^2$, $2ab$ y $b^2$.",
+    "Escribe el resultado con el signo del binomio en el término central."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $(2x+1)^2$.",
+     "pasos": [
+      "$a=2x$, $b=1$.",
+      "$a^2=4x^2$; $2ab=2\\cdot2x\\cdot1=4x$; $b^2=1$."
+     ],
+     "resultado": "$\\ro{4x^2+4x+1}$"
+    },
+    {
+     "enunciado": "Desarrolla $(3a-2)^2$.",
+     "pasos": [
+      "$a^2=9a^2$; $2ab=2\\cdot3a\\cdot2=12a$ (con signo menos); $b^2=4$."
+     ],
+     "resultado": "$\\ro{9a^2-12a+4}$"
+    },
+    {
+     "enunciado": "Calcula $31^2$ usando un cuadrado de binomio.",
+     "pasos": [
+      "$31^2=(30+1)^2=900+60+1$."
+     ],
+     "resultado": "$\\ro{961}$"
+    }
+   ],
+   "error_frecuente": "Olvidar el término central: $(2x+1)^2\\neq4x^2+1$.",
+   "consejo": "El resultado siempre tiene tres términos; los extremos son siempre positivos."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-05",
+   "objetivo": "Desarrollar el producto de una suma por su diferencia.",
+   "explicacion": [
+    "Al multiplicar la suma de dos términos por su diferencia, los términos centrales se cancelan: $(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2$.",
+    "El resultado es la \\textbf{diferencia de los cuadrados}: el cuadrado del término que tiene el mismo signo en ambos factores menos el cuadrado del que cambia de signo.",
+    "Este producto también sirve para hacer cálculos mentales, como $102\\cdot98$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Suma por diferencia",
+     "contenido": "(a+b)(a-b)=a^2-b^2"
+    }
+   ],
+   "pasos": [
+    "Verifica que los dos factores tengan los mismos términos y difieran solo en un signo.",
+    "Eleva al cuadrado cada término.",
+    "Resta: primero menos segundo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $(3m+5)(3m-5)$.",
+     "pasos": [
+      "$(3m)^2=9m^2$ y $5^2=25$."
+     ],
+     "resultado": "$\\ro{9m^2-25}$"
+    },
+    {
+     "enunciado": "Calcula $102\\cdot98$ mentalmente.",
+     "pasos": [
+      "$(100+2)(100-2)=100^2-2^2=10{.}000-4$."
+     ],
+     "resultado": "$\\ro{9{.}996}$"
+    },
+    {
+     "enunciado": "Desarrolla $(x^2-y)(x^2+y)$.",
+     "pasos": [
+      "$(x^2)^2-y^2$."
+     ],
+     "resultado": "$\\ro{x^4-y^2}$"
+    }
+   ],
+   "error_frecuente": "Escribir $a^2+b^2$ o agregar un término $2ab$: los términos centrales se cancelan.",
+   "consejo": "Solo funciona si los factores son «gemelos» salvo un signo."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-06",
+   "objetivo": "Desarrollar el producto de binomios con un término común.",
+   "explicacion": [
+    "Cuando dos binomios comparten un término, como $(x+a)(x+b)$, el producto es: el cuadrado del término común, más la \\textbf{suma} de los no comunes multiplicada por el término común, más el \\textbf{producto} de los no comunes.",
+    "Se obtiene al reducir el producto de binomios: $x^2+bx+ax+ab=x^2+(a+b)x+ab$.",
+    "Los signos de $a$ y $b$ se incluyen en la suma y el producto: en $(x-2)(x+7)$, la suma es $5$ y el producto, $-14$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Binomios con término común",
+     "contenido": "(x+a)(x+b)=x^2+(a+b)x+ab"
+    }
+   ],
+   "pasos": [
+    "Identifica el término común $x$ y los no comunes $a$ y $b$, con su signo.",
+    "Calcula $a+b$ y $a\\cdot b$.",
+    "Escribe $x^2+(a+b)x+ab$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $(x-2)(x+7)$.",
+     "pasos": [
+      "$a=-2$ y $b=7$.",
+      "Suma: $5$; producto: $-14$."
+     ],
+     "resultado": "$\\ro{x^2+5x-14}$"
+    },
+    {
+     "enunciado": "Desarrolla $(y+4)(y+5)$.",
+     "pasos": [
+      "Suma: $9$; producto: $20$."
+     ],
+     "resultado": "$\\ro{y^2+9y+20}$"
+    },
+    {
+     "enunciado": "Desarrolla $(2m-3)(2m-1)$.",
+     "pasos": [
+      "Término común $2m$: $(2m)^2=4m^2$.",
+      "Suma: $-4$, por el común: $-8m$.",
+      "Producto: $3$."
+     ],
+     "resultado": "$\\ro{4m^2-8m+3}$"
+    }
+   ],
+   "error_frecuente": "Olvidar el signo de los no comunes: en $(x-2)(x+7)$ la suma es $5$, no $9$.",
+   "consejo": "Este producto es la base para factorizar trinomios $x^2+bx+c$."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-07",
+   "objetivo": "Desarrollar el cubo de un binomio.",
+   "explicacion": [
+    "El cubo de un binomio se obtiene multiplicando el cuadrado por el binomio una vez más: $(a+b)^3=(a^2+2ab+b^2)(a+b)=a^3+3a^2b+3ab^2+b^3$.",
+    "El resultado tiene \\textbf{cuatro términos} con coeficientes $1$, $3$, $3$, $1$. Los exponentes de $a$ bajan de $3$ a $0$ y los de $b$ suben de $0$ a $3$.",
+    "Si el binomio es una resta, los signos se alternan: $(a-b)^3=a^3-3a^2b+3ab^2-b^3$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cubo de binomio",
+     "contenido": "(a\\pm b)^3=a^3\\pm3a^2b+3ab^2\\pm b^3"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$ y $b$.",
+    "Calcula $a^3$, $3a^2b$, $3ab^2$ y $b^3$.",
+    "Asigna los signos (alternados si es resta)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $(2x-1)^3$.",
+     "pasos": [
+      "$a^3=8x^3$; $3a^2b=3\\cdot4x^2\\cdot1=12x^2$.",
+      "$3ab^2=3\\cdot2x\\cdot1=6x$; $b^3=1$.",
+      "Signos alternados."
+     ],
+     "resultado": "$\\ro{8x^3-12x^2+6x-1}$"
+    },
+    {
+     "enunciado": "Desarrolla $(x+3)^3$.",
+     "pasos": [
+      "$x^3+3\\cdot x^2\\cdot3+3\\cdot x\\cdot9+27$."
+     ],
+     "resultado": "$\\ro{x^3+9x^2+27x+27}$"
+    },
+    {
+     "enunciado": "Calcula $11^3$ con el cubo de binomio.",
+     "pasos": [
+      "$(10+1)^3=1{.}000+300+30+1$."
+     ],
+     "resultado": "$\\ro{1{.}331}$"
+    }
+   ],
+   "error_frecuente": "Escribir $(a+b)^3=a^3+b^3$: faltan los dos términos centrales.",
+   "consejo": "Recuerda los coeficientes $1$, $3$, $3$, $1$: es la fila $3$ del triángulo de Pascal."
+  },
+  {
+   "subtema": "1M-ALG-PNOT-08",
+   "objetivo": "Usar el triángulo de Pascal para desarrollar potencias de binomios.",
+   "explicacion": [
+    "El \\textbf{triángulo de Pascal} se construye empezando con $1$; cada fila comienza y termina con $1$, y cada número interior es la suma de los dos que están sobre él. Las filas $0$ a $5$ son: $1$; $1\\ 1$; $1\\ 2\\ 1$; $1\\ 3\\ 3\\ 1$; $1\\ 4\\ 6\\ 4\\ 1$; $1\\ 5\\ 10\\ 10\\ 5\\ 1$.",
+    "Los números de la fila $n$ son los \\textbf{coeficientes} del desarrollo de $(a+b)^n$. Los exponentes de $a$ bajan de $n$ a $0$ y los de $b$ suben de $0$ a $n$; en cada término, los exponentes suman $n$.",
+    "Si el binomio es una resta, los signos se alternan empezando con $+$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fila 4",
+     "contenido": "(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4"
+    }
+   ],
+   "pasos": [
+    "Escribe la fila $n$ del triángulo.",
+    "Arma cada término: coeficiente, potencia de $a$ que baja y potencia de $b$ que sube.",
+    "Calcula los coeficientes finales si $a$ o $b$ tienen números."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $(x-1)^4$.",
+     "pasos": [
+      "Fila $4$: $1,4,6,4,1$.",
+      "Como $b=-1$, los signos se alternan."
+     ],
+     "resultado": "$\\ro{x^4-4x^3+6x^2-4x+1}$"
+    },
+    {
+     "enunciado": "Desarrolla $(x+1)^5$.",
+     "pasos": [
+      "Fila $5$: $1,5,10,10,5,1$."
+     ],
+     "resultado": "$\\ro{x^5+5x^4+10x^3+10x^2+5x+1}$"
+    },
+    {
+     "enunciado": "¿Cuál es el coeficiente de $x^2$ en $(x+2)^4$?",
+     "pasos": [
+      "El término con $x^2$ es $6\\cdot x^2\\cdot2^2$.",
+      "$6\\cdot4=24$."
+     ],
+     "resultado": "\\ro{$24$}"
+    }
+   ],
+   "error_frecuente": "Olvidar elevar $b$ cuando tiene número: en $(x+2)^4$ el término central es $6x^2\\cdot4$, no $6x^2\\cdot2$.",
+   "consejo": "La suma de los números de la fila $n$ es $2^n$: úsala para comprobar la fila."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
