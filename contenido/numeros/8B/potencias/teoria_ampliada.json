@@ -1,0 +1,516 @@
+{
+ "contenido": "8B-NUM-POT",
+ "bloques": [
+  {
+   "subtema": "8B-NUM-POT-01",
+   "objetivo": "Escribir multiplicaciones de factores iguales como potencias y calcular su valor.",
+   "explicacion": [
+    "Cuando un mismo factor se repite varias veces, la multiplicación se puede abreviar como \\textbf{potencia}: $6\\cdot6\\cdot6=6^3$. La \\textbf{base} ($6$) es el factor que se repite y el \\textbf{exponente} ($3$) indica cuántas veces se repite.",
+    "El exponente \\textbf{cuenta factores}, no multiplica a la base: $5^2=5\\cdot5=25$, no $5\\cdot2=10$.",
+    "Si el exponente es $1$, hay un solo factor y la potencia es igual a la base: $3^1=3$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Potencia",
+     "contenido": "\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ factores}}=a^n"
+    }
+   ],
+   "pasos": [
+    "Cuenta cuántas veces se repite el factor: ese es el exponente.",
+    "Escribe la base con el exponente.",
+    "Para calcular, multiplica la base por sí misma esa cantidad de veces."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $6\\cdot6\\cdot6$ como potencia y calcula su valor.",
+     "pasos": [
+      "El $6$ se repite $3$ veces: $6^3$.",
+      "$6\\cdot6=36$; $36\\cdot6=216$."
+     ],
+     "resultado": "$\\ro{6^3}=216$"
+    },
+    {
+     "enunciado": "Calcula $5^2$ y explica por qué no es $10$.",
+     "pasos": [
+      "$5^2$ son dos factores iguales a $5$: $5\\cdot5=25$.",
+      "$10$ sería $5\\cdot2$, que es multiplicar la base por el exponente."
+     ],
+     "resultado": "$5^2=\\ro{25}$"
+    },
+    {
+     "enunciado": "Calcula $3^1$ y $1^{20}$.",
+     "pasos": [
+      "$3^1$ tiene un solo factor: $3$.",
+      "$1^{20}$ es $1$ multiplicado $20$ veces por sí mismo: siempre $1$."
+     ],
+     "resultado": "$3^1=\\ro{3}$ y $1^{20}=\\ro{1}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar la base por el exponente: $2^5\\neq10$. En realidad $2^5=2\\cdot2\\cdot2\\cdot2\\cdot2=32$.",
+   "consejo": "Escribe la potencia desarrollada cuando el exponente sea pequeño: evita errores y ayuda a ver las propiedades."
+  },
+  {
+   "subtema": "8B-NUM-POT-02",
+   "objetivo": "Calcular cuadrados de números naturales e interpretarlos como áreas.",
+   "explicacion": [
+    "Un número elevado a $2$ se llama \\textbf{cuadrado} porque representa el \\textbf{área} de un cuadrado cuyo lado mide lo que la base: un cuadrado de lado $a$ tiene $a\\cdot a=a^2$ unidades cuadradas.",
+    "Los números que son el cuadrado de un número natural se llaman \\textbf{cuadrados perfectos}: $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, \\ldots$ Conocerlos facilita el cálculo mental y, más adelante, las raíces cuadradas.",
+    "Para cuadrados de múltiplos de $10$ se eleva el número sin ceros y se agregan el doble de ceros: $20^2=400$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cuadrado",
+     "contenido": "a^2=a\\cdot a=\\text{área de un cuadrado de lado }a"
+    }
+   ],
+   "pasos": [
+    "Multiplica la base por sí misma.",
+    "Si la base termina en ceros, eleva la parte sin ceros y agrega el doble de ceros.",
+    "Interpreta el resultado como un área si el contexto lo pide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cuadrado tiene $7$ cm de lado. ¿Cuál es su área?",
+     "pasos": [
+      "$A=7^2=7\\cdot7=49$."
+     ],
+     "resultado": "\\ro{$49$ cm$^2$}"
+    },
+    {
+     "enunciado": "Calcula $20^2$.",
+     "pasos": [
+      "$2^2=4$ y hay un cero en la base: se agregan dos ceros.",
+      "$20\\cdot20=400$."
+     ],
+     "resultado": "\\ro{$400$}"
+    },
+    {
+     "enunciado": "¿Es $144$ un cuadrado perfecto? ¿Y $150$?",
+     "pasos": [
+      "$12^2=144$: sí.",
+      "$12^2=144$ y $13^2=169$; $150$ está entre ellos, así que no es cuadrado de un natural."
+     ],
+     "resultado": "$144=\\ro{12^2}$ sí; $150$ \\ro{no}"
+    }
+   ],
+   "error_frecuente": "Calcular el cuadrado como el doble: $7^2\\neq14$. El cuadrado es $7\\cdot7$, no $7\\cdot2$.",
+   "consejo": "Aprende de memoria los cuadrados hasta $15^2=225$: los usarás muchísimo."
+  },
+  {
+   "subtema": "8B-NUM-POT-03",
+   "objetivo": "Calcular cubos de números naturales e interpretarlos como volúmenes.",
+   "explicacion": [
+    "Un número elevado a $3$ se llama \\textbf{cubo} porque representa el \\textbf{volumen} de un cubo cuya arista mide lo que la base: un cubo de arista $a$ se arma con $a$ capas de $a\\cdot a$ cubitos, en total $a^3$.",
+    "Los \\textbf{cubos perfectos} son $1, 8, 27, 64, 125, 216, \\ldots, 1{.}000$. Crecen mucho más rápido que los cuadrados.",
+    "Para calcular un cubo conviene multiplicar en dos pasos: primero el cuadrado y luego por la base otra vez."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cubo",
+     "contenido": "a^3=a\\cdot a\\cdot a=\\text{volumen de un cubo de arista }a"
+    }
+   ],
+   "pasos": [
+    "Calcula $a\\cdot a$.",
+    "Multiplica el resultado otra vez por $a$.",
+    "Interpreta el resultado como un volumen (unidades cúbicas) si el contexto lo pide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $4^3$.",
+     "pasos": [
+      "$4\\cdot4=16$.",
+      "$16\\cdot4=64$."
+     ],
+     "resultado": "\\ro{$64$}"
+    },
+    {
+     "enunciado": "Un cubo tiene $5$ cm de arista. ¿Cuál es su volumen?",
+     "pasos": [
+      "$V=5^3=5\\cdot5\\cdot5$.",
+      "$25\\cdot5=125$."
+     ],
+     "resultado": "\\ro{$125$ cm$^3$}"
+    },
+    {
+     "enunciado": "Escribe $1{.}000$ como cubo de un número natural.",
+     "pasos": [
+      "$10\\cdot10\\cdot10=1{.}000$."
+     ],
+     "resultado": "$1{.}000=\\ro{10^3}$"
+    }
+   ],
+   "error_frecuente": "Calcular el cubo como el triple: $4^3\\neq12$. El cubo es $4\\cdot4\\cdot4=64$.",
+   "consejo": "Para comprobar un volumen, piensa en capas: un cubo de arista $5$ tiene $5$ capas de $25$ cubitos."
+  },
+  {
+   "subtema": "8B-NUM-POT-04",
+   "objetivo": "Comparar potencias calculándolas o razonando con sus bases y exponentes.",
+   "explicacion": [
+    "Para comparar potencias se pueden calcular sus valores, pero muchas veces basta razonar.",
+    "Con \\textbf{igual exponente}, es mayor la potencia de \\textbf{mayor base}: $5^3<6^3$ porque se multiplican tres factores más grandes. Con \\textbf{igual base} mayor que $1$, es mayor la de \\textbf{mayor exponente}: $2^5>2^3$, porque se multiplican más factores.",
+    "Si cambian la base y el exponente a la vez, no hay regla general: hay que calcular. Por ejemplo, $2^3<3^2$, pero $4^2=2^4$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Comparación",
+     "contenido": "\\text{igual exponente: }a<b\\Rightarrow a^n<b^n\\qquad\\text{igual base }a>1:\\ m<n\\Rightarrow a^m<a^n"
+    }
+   ],
+   "pasos": [
+    "Mira si tienen igual base o igual exponente y aplica la regla correspondiente.",
+    "Si no, calcula el valor de cada potencia.",
+    "Escribe la relación con $<$, $>$ o $=$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara $5^3$ y $6^3$ sin calcular.",
+     "pasos": [
+      "Igual exponente; $5<6$."
+     ],
+     "resultado": "\\ro{$5^3<6^3$}"
+    },
+    {
+     "enunciado": "Compara $2^3$ y $3^2$.",
+     "pasos": [
+      "Bases y exponentes distintos: se calcula.",
+      "$2^3=8$ y $3^2=9$."
+     ],
+     "resultado": "\\ro{$2^3<3^2$}"
+    },
+    {
+     "enunciado": "Compara $4^2$ y $2^4$.",
+     "pasos": [
+      "$4^2=16$ y $2^4=16$."
+     ],
+     "resultado": "\\ro{$4^2=2^4$}, aunque bases y exponentes sean distintos"
+    }
+   ],
+   "error_frecuente": "Creer que la potencia con el exponente más grande siempre es mayor: $2^4=16$ es menor que $5^2=25$.",
+   "consejo": "Con bases distintas y exponentes distintos, no adivines: calcula."
+  },
+  {
+   "subtema": "8B-NUM-POT-05",
+   "objetivo": "Multiplicar potencias de igual base sumando los exponentes y justificar la propiedad.",
+   "explicacion": [
+    "Al multiplicar $2^3\\cdot2^2$ se juntan $3$ factores $2$ con otros $2$ factores $2$: en total hay $5$ factores iguales, es decir, $2^5$. Por eso, al multiplicar potencias de \\textbf{igual base}, se conserva la base y se \\textbf{suman los exponentes}.",
+    "Un número sin exponente escrito tiene exponente $1$: $5=5^1$. Así, $5\\cdot5^2=5^{1+2}=5^3$.",
+    "La propiedad solo funciona si las bases son iguales: $2^3\\cdot3^2$ no se puede escribir como una sola potencia."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto de igual base",
+     "contenido": "a^m\\cdot a^n=a^{m+n}"
+    }
+   ],
+   "pasos": [
+    "Verifica que las bases sean iguales.",
+    "Conserva la base y suma los exponentes (los que no se escriben valen $1$).",
+    "Calcula el valor si se pide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2^3\\cdot2^2$ y justifica.",
+     "pasos": [
+      "$(2\\cdot2\\cdot2)\\cdot(2\\cdot2)$ son $5$ factores $2$.",
+      "$2^{3+2}=2^5=32$."
+     ],
+     "resultado": "$\\ro{2^5}=32$"
+    },
+    {
+     "enunciado": "Escribe $5\\cdot5^2$ como una potencia.",
+     "pasos": [
+      "$5=5^1$.",
+      "$5^{1+2}=5^3=125$."
+     ],
+     "resultado": "$\\ro{5^3}=125$"
+    },
+    {
+     "enunciado": "Escribe $3^2\\cdot3^4\\cdot3$ como una potencia.",
+     "pasos": [
+      "Exponentes: $2+4+1=7$."
+     ],
+     "resultado": "\\ro{$3^7$}"
+    }
+   ],
+   "error_frecuente": "Multiplicar los exponentes: $2^3\\cdot2^2\\neq2^6$. Al desarrollar se ven $5$ factores, no $6$.",
+   "consejo": "Si dudas, desarrolla las potencias y cuenta los factores."
+  },
+  {
+   "subtema": "8B-NUM-POT-06",
+   "objetivo": "Multiplicar potencias de igual exponente multiplicando las bases.",
+   "explicacion": [
+    "Si dos potencias tienen el \\textbf{mismo exponente}, se pueden reagrupar sus factores en pares (o tríos): $2^3\\cdot5^3=(2\\cdot2\\cdot2)\\cdot(5\\cdot5\\cdot5)=(2\\cdot5)\\cdot(2\\cdot5)\\cdot(2\\cdot5)=10^3$.",
+    "Por eso, al multiplicar potencias de \\textbf{igual exponente}, se multiplican las bases y se conserva el exponente. Esta propiedad es muy útil para el cálculo mental cuando el producto de las bases es un número redondo, como $2\\cdot5=10$ o $25\\cdot4=100$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto de igual exponente",
+     "contenido": "a^n\\cdot b^n=(a\\cdot b)^n"
+    }
+   ],
+   "pasos": [
+    "Verifica que los exponentes sean iguales.",
+    "Multiplica las bases y conserva el exponente.",
+    "Calcula el valor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2^3\\cdot5^3$.",
+     "pasos": [
+      "Igual exponente: $(2\\cdot5)^3$.",
+      "$10^3=1{.}000$."
+     ],
+     "resultado": "$\\ro{10^3}=1{.}000$"
+    },
+    {
+     "enunciado": "Calcula $4^2\\cdot3^2$.",
+     "pasos": [
+      "$(4\\cdot3)^2=12^2$.",
+      "$=144$. (Comprobación: $16\\cdot9=144$.)"
+     ],
+     "resultado": "$\\ro{12^2}=144$"
+    },
+    {
+     "enunciado": "Calcula $25^2\\cdot4^2$ mentalmente.",
+     "pasos": [
+      "$(25\\cdot4)^2=100^2$.",
+      "$=10{.}000$, más fácil que calcular $625\\cdot16$."
+     ],
+     "resultado": "$\\ro{100^2}=10{.}000$"
+    }
+   ],
+   "error_frecuente": "Sumar los exponentes cuando las bases son distintas: $2^3\\cdot5^3\\neq10^6$. Con bases distintas e igual exponente, se conserva el exponente.",
+   "consejo": "Distingue los dos casos: igual base $\\to$ suma exponentes; igual exponente $\\to$ multiplica bases."
+  },
+  {
+   "subtema": "8B-NUM-POT-07",
+   "objetivo": "Dividir potencias de igual base restando los exponentes y justificar que $a^0=1$.",
+   "explicacion": [
+    "Al dividir $5^3:5^2$ se puede escribir como fracción y simplificar: $\\dfrac{5\\cdot5\\cdot5}{5\\cdot5}$; se cancelan dos factores $5$ y queda uno: $5^1$. Por eso, al dividir potencias de \\textbf{igual base}, se conserva la base y se \\textbf{restan los exponentes}.",
+    "Si los exponentes son iguales, por ejemplo $7^3:7^3$, el resultado es $1$ (todo número dividido por sí mismo). Pero la regla da $7^{3-3}=7^0$. Para que ambos resultados coincidan se define $a^0=1$ para todo $a\\neq0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cociente de igual base",
+     "contenido": "a^m:a^n=a^{m-n}\\qquad a^0=1\\quad(a\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Verifica que las bases sean iguales.",
+    "Conserva la base y resta los exponentes (dividendo menos divisor).",
+    "Calcula el valor si se pide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $5^3:5^2$ y justifica simplificando.",
+     "pasos": [
+      "$\\dfrac{5\\cdot5\\cdot5}{5\\cdot5}$: se cancelan dos factores.",
+      "$5^{3-2}=5^1=5$."
+     ],
+     "resultado": "$\\ro{5^1}=5$"
+    },
+    {
+     "enunciado": "Calcula $2^6:2^2$.",
+     "pasos": [
+      "$2^{6-2}=2^4$.",
+      "$=16$. (Comprobación: $64:4=16$.)"
+     ],
+     "resultado": "$\\ro{2^4}=16$"
+    },
+    {
+     "enunciado": "Explica por qué $7^0=1$.",
+     "pasos": [
+      "$7^3:7^3=343:343=1$.",
+      "Por la regla, $7^3:7^3=7^{3-3}=7^0$.",
+      "Ambos resultados deben coincidir."
+     ],
+     "resultado": "$\\ro{7^0=1}$"
+    }
+   ],
+   "error_frecuente": "Dividir los exponentes: $2^6:2^2\\neq2^3$. Se cancelan $2$ de los $6$ factores, y quedan $4$.",
+   "consejo": "Escribe la división como fracción y tacha factores iguales: verás cuántos quedan."
+  },
+  {
+   "subtema": "8B-NUM-POT-08",
+   "objetivo": "Dividir potencias de igual exponente dividiendo las bases.",
+   "explicacion": [
+    "Si dos potencias tienen el \\textbf{mismo exponente}, la división se puede escribir como un producto de fracciones iguales: $\\dfrac{6^3}{2^3}=\\dfrac{6\\cdot6\\cdot6}{2\\cdot2\\cdot2}=\\dfrac{6}{2}\\cdot\\dfrac{6}{2}\\cdot\\dfrac{6}{2}=3^3$.",
+    "Por eso, al dividir potencias de \\textbf{igual exponente}, se dividen las bases y se conserva el exponente. Conviene usarla cuando una base es múltiplo de la otra."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cociente de igual exponente",
+     "contenido": "a^n:b^n=(a:b)^n"
+    }
+   ],
+   "pasos": [
+    "Verifica que los exponentes sean iguales.",
+    "Divide las bases y conserva el exponente.",
+    "Calcula el valor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $12^2:4^2$.",
+     "pasos": [
+      "$(12:4)^2=3^2$.",
+      "$=9$. (Comprobación: $144:16=9$.)"
+     ],
+     "resultado": "$\\ro{3^2}=9$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{6^3}{2^3}$.",
+     "pasos": [
+      "$\\left(\\dfrac{6}{2}\\right)^3=3^3$.",
+      "$=27$."
+     ],
+     "resultado": "$\\ro{3^3}=27$"
+    },
+    {
+     "enunciado": "Calcula $100^3:50^3$.",
+     "pasos": [
+      "$(100:50)^3=2^3$.",
+      "$=8$."
+     ],
+     "resultado": "$\\ro{2^3}=8$"
+    }
+   ],
+   "error_frecuente": "Restar los exponentes cuando las bases son distintas: $12^2:4^2\\neq3^0$. Con igual exponente se dividen las bases.",
+   "consejo": "Antes de aplicar una propiedad, pregúntate qué es igual: ¿la base o el exponente?"
+  },
+  {
+   "subtema": "8B-NUM-POT-09",
+   "objetivo": "Resolver operaciones combinadas con potencias respetando la prioridad.",
+   "explicacion": [
+    "En las operaciones combinadas con potencias se respeta la prioridad: \\textbf{1)} paréntesis, \\textbf{2)} potencias, \\textbf{3)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{4)} sumas y restas de izquierda a derecha.",
+    "Las potencias se calculan antes que las multiplicaciones porque son, en sí mismas, una multiplicación abreviada. Además, la potencia afecta solo a lo que está inmediatamente debajo del exponente: en $2\\cdot3^2$ solo el $3$ está al cuadrado, mientras que en $(2\\cdot3)^2$ lo está todo el paréntesis."
+   ],
+   "pasos": [
+    "Resuelve los paréntesis.",
+    "Calcula las potencias.",
+    "Multiplica y divide; luego suma y resta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $5^2-2^3\\cdot2$.",
+     "pasos": [
+      "Potencias: $25-8\\cdot2$.",
+      "Multiplicación: $25-16$.",
+      "$=9$."
+     ],
+     "resultado": "\\ro{$9$}"
+    },
+    {
+     "enunciado": "Calcula $(2+3)^2-2^2-3^2$.",
+     "pasos": [
+      "Paréntesis: $5^2-2^2-3^2$.",
+      "Potencias: $25-4-9$.",
+      "$=12$."
+     ],
+     "resultado": "\\ro{$12$}"
+    },
+    {
+     "enunciado": "Compara $2\\cdot3^2$ con $(2\\cdot3)^2$.",
+     "pasos": [
+      "$2\\cdot3^2=2\\cdot9=18$.",
+      "$(2\\cdot3)^2=6^2=36$."
+     ],
+     "resultado": "\\ro{$18\\neq36$}: el paréntesis cambia el resultado"
+    }
+   ],
+   "error_frecuente": "Pensar que $(2+3)^2=2^2+3^2$. El cuadrado de una suma no es la suma de los cuadrados: $25\\neq13$.",
+   "consejo": "Escribe un paso por línea y resuelve un solo tipo de operación por vez."
+  },
+  {
+   "subtema": "8B-NUM-POT-10",
+   "objetivo": "Modelar situaciones de crecimiento multiplicativo con potencias.",
+   "explicacion": [
+    "Cuando una cantidad se \\textbf{multiplica por el mismo número en cada etapa}, después de $n$ etapas se ha multiplicado $n$ veces por ese número: si parte de $1$ y se multiplica por $a$ en cada etapa, en la etapa $n$ hay $a^n$.",
+    "Un \\textbf{diagrama de árbol} ayuda a verlo: si cada rama se divide en $3$, en la primera etapa hay $3$ ramas, en la segunda $3\\cdot3=9$, en la tercera $27$. Este crecimiento es muy rápido: se llama crecimiento exponencial.",
+    "Si se parte de una cantidad inicial $C$ distinta de $1$, en la etapa $n$ hay $C\\cdot a^n$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Crecimiento por etapas",
+     "contenido": "\\text{etapa }n:\\ C\\cdot a^n\\qquad(C\\text{: cantidad inicial})"
+    }
+   ],
+   "pasos": [
+    "Identifica la cantidad inicial y por cuánto se multiplica en cada etapa.",
+    "Cuenta el número de etapas: es el exponente.",
+    "Calcula $C\\cdot a^n$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En un árbol, cada rama se divide en $3$. ¿Cuántas ramas hay en la etapa $2$ y en la $3$?",
+     "pasos": [
+      "Etapa $2$: $3^2=9$.",
+      "Etapa $3$: $3^3=27$."
+     ],
+     "resultado": "\\ro{$9$} y \\ro{$27$} ramas"
+    },
+    {
+     "enunciado": "Una bacteria se duplica cada hora. ¿Cuántas hay después de $5$ horas?",
+     "pasos": [
+      "Se multiplica por $2$ cada hora, $5$ veces: $2^5$.",
+      "$=32$."
+     ],
+     "resultado": "\\ro{$32$ bacterias}"
+    },
+    {
+     "enunciado": "En una cadena de mensajes, cada persona envía a $5$ personas nuevas. Si empieza $1$ persona, ¿cuántas reciben el mensaje en la tercera ronda?",
+     "pasos": [
+      "Ronda $1$: $5$; ronda $2$: $5^2=25$; ronda $3$: $5^3$.",
+      "$=125$."
+     ],
+     "resultado": "\\ro{$125$ personas}"
+    }
+   ],
+   "error_frecuente": "Confundir crecimiento multiplicativo con aditivo: duplicar $5$ veces no es $2\\cdot5=10$, sino $2^5=32$.",
+   "consejo": "Haz una tabla etapa por etapa al comienzo: verás el patrón y el exponente."
+  },
+  {
+   "subtema": "8B-NUM-POT-11",
+   "objetivo": "Resolver problemas con potencias siguiendo cuatro pasos.",
+   "explicacion": [
+    "Para resolver un problema conviene seguir cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, y \\textbf{4)} comprobar la solución.",
+    "Las potencias aparecen cuando hay \\textbf{multiplicaciones repetidas}: un cuadrado o un cubo armado con piezas iguales, una cantidad que se duplica o triplica por etapas. Para comprobar, se puede contar de otra forma (por capas o etapa por etapa)."
+   ],
+   "pasos": [
+    "Identifica qué se pregunta.",
+    "Reconoce la multiplicación repetida y escríbela como potencia.",
+    "Calcula.",
+    "Comprueba contando de otra manera y responde."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una bacteria se divide en dos cada hora. Si al inicio hay $1$ bacteria, ¿cuántas hay después de $3$ horas?",
+     "pasos": [
+      "Cada hora se multiplica por $2$: $1\\cdot2\\cdot2\\cdot2=2^3=8$. [[fig:8B-NUM-POT-F004]]",
+      "Comprobación etapa por etapa: $1\\to2\\to4\\to8$ \\checkmark"
+     ],
+     "resultado": "\\ro{$8$ bacterias}"
+    },
+    {
+     "enunciado": "Un cubo grande está armado con cubitos iguales, con $5$ cubitos en cada arista. ¿Cuántos cubitos tiene en total?",
+     "pasos": [
+      "Largo, ancho y alto tienen $5$ cubitos: $5\\cdot5\\cdot5=5^3=125$.",
+      "Comprobación por capas: cada capa tiene $5^2=25$ y hay $5$ capas: $25\\cdot5=125$ \\checkmark"
+     ],
+     "resultado": "\\ro{$125$ cubitos}"
+    },
+    {
+     "enunciado": "Un piso cuadrado se cubre con $15$ baldosas por lado. Si cada caja trae $10$ baldosas, ¿cuántas cajas se necesitan?",
+     "pasos": [
+      "Baldosas: $15^2=225$.",
+      "Cajas: $225:10=22{,}5$; como no se venden medias cajas, se necesitan $23$."
+     ],
+     "resultado": "\\ro{$23$ cajas}"
+    }
+   ],
+   "error_frecuente": "Responder solo la potencia sin interpretarla: en el problema de las cajas, $22{,}5$ no es una respuesta válida; hay que redondear hacia arriba.",
+   "consejo": "Siempre que puedas, comprueba contando por capas o etapas: es otra forma de calcular la misma potencia."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
