@@ -1,0 +1,363 @@
+{
+ "contenido": "4M-EST-NORM",
+ "bloques": [
+  {
+   "subtema": "4M-EST-NORM-01",
+   "objetivo": "Comprender las variables aleatorias continuas y la función de densidad.",
+   "explicacion": [
+    "Una variable \\textbf{continua} puede tomar cualquier valor de un intervalo: estatura, tiempo, masa. No se pueden listar sus valores uno por uno.",
+    "Se describe con una \\textbf{función de densidad} $f(x)\\ge0$: la probabilidad de un intervalo es el \\textbf{área} bajo la curva sobre ese intervalo, y el área total es $1$.",
+    "Como un punto no tiene ancho, la probabilidad de un valor exacto es $0$; por eso da lo mismo usar $<$ o $\\le$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Densidad",
+     "contenido": "P(a\\le X\\le b)=\\text{área bajo }f\\text{ entre }a\\text{ y }b\\qquad P(X=a)=0"
+    }
+   ],
+   "pasos": [
+    "Identifica la forma de la densidad.",
+    "Ubica el intervalo pedido.",
+    "Calcula el área correspondiente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$X$ es uniforme entre $0$ y $10$ (densidad constante $\\dfrac1{10}$). Calcula $P(2\\le X\\le5)$.",
+     "pasos": [
+      "Rectángulo de base $3$ y altura $\\dfrac1{10}$."
+     ],
+     "resultado": "$\\ro{0{,}3}$"
+    },
+    {
+     "enunciado": "Con la misma variable, calcula $P(X=4)$.",
+     "pasos": [
+      "Un punto tiene área $0$."
+     ],
+     "resultado": "$\\ro{0}$"
+    },
+    {
+     "enunciado": "¿Qué altura debe tener la densidad uniforme entre $0$ y $4$?",
+     "pasos": [
+      "El área total es $1$: $4\\cdot h=1$."
+     ],
+     "resultado": "$h=\\ro{\\dfrac14}$"
+    }
+   ],
+   "error_frecuente": "Leer la altura de la curva como probabilidad: la probabilidad es el área.",
+   "consejo": "En variables continuas, piensa siempre en áreas."
+  },
+  {
+   "subtema": "4M-EST-NORM-02",
+   "objetivo": "Describir la distribución normal y el efecto de sus parámetros.",
+   "explicacion": [
+    "La \\textbf{distribución normal} $N(\\mu;\\sigma)$ tiene forma de campana, es simétrica respecto de la media $\\mu$ y en ella coinciden media, mediana y moda. Modela muchas mediciones naturales: estaturas, errores de medición, puntajes.",
+    "$\\mu$ indica dónde está el centro. $\\sigma$ indica el ancho: con mayor $\\sigma$ la curva es más ancha y más baja (el área total sigue siendo $1$)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Normal",
+     "contenido": "X\\sim N(\\mu;\\sigma)"
+    }
+   ],
+   "pasos": [
+    "Identifica $\\mu$ y $\\sigma$.",
+    "Ubica el centro en $\\mu$.",
+    "Usa $\\sigma$ para describir el ancho."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las estaturas de un grupo siguen $N(165;\\,8)$ cm. ¿Dónde está el centro de la curva?",
+     "pasos": [
+      "El centro es la media."
+     ],
+     "resultado": "en $\\ro{165}$ cm"
+    },
+    {
+     "enunciado": "¿Qué le pasa a la curva normal si aumenta $\\sigma$?",
+     "pasos": [
+      "Los datos se dispersan más; el área sigue siendo $1$."
+     ],
+     "resultado": "se vuelve \\ro{más ancha y baja}"
+    },
+    {
+     "enunciado": "Las curvas $N(50;\\,5)$ y $N(60;\\,5)$, ¿en qué se diferencian?",
+     "pasos": [
+      "Igual $\\sigma$, distinta $\\mu$."
+     ],
+     "resultado": "tienen la misma forma; la segunda está \\ro{trasladada $10$ unidades a la derecha}"
+    }
+   ],
+   "error_frecuente": "Pensar que una mayor $\\sigma$ hace la curva más alta.",
+   "consejo": "$\\mu$ mueve la campana; $\\sigma$ la ensancha."
+  },
+  {
+   "subtema": "4M-EST-NORM-03",
+   "objetivo": "Aplicar la regla 68-95-99,7.",
+   "explicacion": [
+    "En toda distribución normal, aproximadamente el $68\\%$ de los datos está a menos de $1\\sigma$ de la media, el $95\\%$ a menos de $2\\sigma$ y el $99{,}7\\%$ a menos de $3\\sigma$.",
+    "Por la simetría, lo que queda fuera de cada intervalo se reparte en partes iguales en las dos colas. Por ejemplo, sobre $\\mu+\\sigma$ queda $\\dfrac{100\\%-68\\%}{2}=16\\%$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla empírica",
+     "contenido": "\\mu\\pm\\sigma:\\ 68\\%\\qquad\\mu\\pm2\\sigma:\\ 95\\%\\qquad\\mu\\pm3\\sigma:\\ 99{,}7\\%"
+    }
+   ],
+   "pasos": [
+    "Calcula a cuántas $\\sigma$ de la media está el valor.",
+    "Usa el porcentaje del intervalo central.",
+    "Para colas, resta de $100\\%$ y divide por $2$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las estaturas siguen $N(165;\\,8)$ cm. ¿Entre qué valores está el $95\\%$ central?",
+     "pasos": [
+      "$165\\pm2\\cdot8$."
+     ],
+     "resultado": "entre $\\ro{149}$ y $\\ro{181}$ cm"
+    },
+    {
+     "enunciado": "Con la misma distribución, ¿qué porcentaje mide más de $173$ cm?",
+     "pasos": [
+      "$173=\\mu+\\sigma$.",
+      "$\\dfrac{100\\%-68\\%}{2}$."
+     ],
+     "resultado": "$\\ro{16\\%}$"
+    },
+    {
+     "enunciado": "Con la misma distribución, ¿qué porcentaje mide entre $157$ y $181$ cm?",
+     "pasos": [
+      "De $\\mu-\\sigma$ a $\\mu$: $34\\%$.",
+      "De $\\mu$ a $\\mu+2\\sigma$: $47{,}5\\%$."
+     ],
+     "resultado": "$\\ro{81{,}5\\%}$"
+    }
+   ],
+   "error_frecuente": "Asignar el $68\\%$ a un solo lado de la media: es el total de ambos lados.",
+   "consejo": "Dibuja la campana y marca $\\mu\\pm\\sigma$, $\\mu\\pm2\\sigma$, $\\mu\\pm3\\sigma$."
+  },
+  {
+   "subtema": "4M-EST-NORM-04",
+   "objetivo": "Calcular probabilidades con la normal estándar y la tabla Z.",
+   "explicacion": [
+    "La \\textbf{normal estándar} $Z\\sim N(0;1)$ tiene media $0$ y desviación $1$. La tabla Z entrega el área a la izquierda de $z$: $P(Z\\le z)$.",
+    "Para otras áreas se usan el \\textbf{complemento} (el área total es $1$) y la \\textbf{simetría} respecto de $0$: el área a la izquierda de $-z$ es igual al área a la derecha de $z$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Tabla Z",
+     "contenido": "P(Z>z)=1-P(Z\\le z)\\qquad P(Z\\le-z)=1-P(Z\\le z)"
+    }
+   ],
+   "pasos": [
+    "Dibuja la campana y sombrea el área pedida.",
+    "Expresa esa área con valores $P(Z\\le z)$ de la tabla.",
+    "Usa complemento y simetría."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $P(Z\\le1)=0{,}8413$, calcula $P(Z>1)$.",
+     "pasos": [
+      "$1-0{,}8413$."
+     ],
+     "resultado": "$\\ro{0{,}1587}$"
+    },
+    {
+     "enunciado": "Con el mismo dato, calcula $P(-1\\le Z\\le1)$.",
+     "pasos": [
+      "$P(Z\\le1)-P(Z\\le-1)=0{,}8413-0{,}1587$."
+     ],
+     "resultado": "$\\ro{0{,}6826}$, que es el $68\\%$ de la regla"
+    },
+    {
+     "enunciado": "Con el mismo dato, calcula $P(Z\\le-1)$.",
+     "pasos": [
+      "Por simetría, es igual a $P(Z>1)$."
+     ],
+     "resultado": "$\\ro{0{,}1587}$"
+    }
+   ],
+   "error_frecuente": "Leer en la tabla el área a la derecha cuando entrega el área a la izquierda.",
+   "consejo": "Siempre dibuja: el dibujo dice si el área debe ser mayor o menor que $0{,}5$."
+  },
+  {
+   "subtema": "4M-EST-NORM-05",
+   "objetivo": "Estandarizar valores de una distribución normal.",
+   "explicacion": [
+    "Para calcular probabilidades en cualquier normal $N(\\mu;\\sigma)$ se transforma cada valor $x$ en su \\textbf{puntaje} $z$, que indica a cuántas desviaciones estándar está de la media. Un $z$ positivo está sobre la media; uno negativo, bajo ella.",
+    "Después de estandarizar, se usa la tabla de la normal estándar. Los puntajes $z$ también permiten comparar datos de distribuciones distintas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Estandarización",
+     "contenido": "z=\\dfrac{x-\\mu}{\\sigma}"
+    }
+   ],
+   "pasos": [
+    "Resta la media.",
+    "Divide por la desviación estándar.",
+    "Busca el $z$ en la tabla."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Los puntajes de una prueba siguen $N(500;\\,100)$. ¿Qué puntaje $z$ corresponde a $650$?",
+     "pasos": [
+      "$\\dfrac{650-500}{100}$."
+     ],
+     "resultado": "$z=\\ro{1{,}5}$"
+    },
+    {
+     "enunciado": "Con la misma prueba, calcula $P(X<650)$ si $P(Z\\le1{,}5)=0{,}9332$.",
+     "pasos": [
+      "$P(X<650)=P(Z<1{,}5)$."
+     ],
+     "resultado": "$\\ro{0{,}9332}$"
+    },
+    {
+     "enunciado": "Ana obtuvo $70$ en una prueba $N(60;\\,5)$ y Luis $80$ en otra $N(70;\\,10)$. ¿Quién tuvo mejor desempeño relativo?",
+     "pasos": [
+      "$z_A=\\dfrac{10}{5}=2$; $z_L=\\dfrac{10}{10}=1$."
+     ],
+     "resultado": "\\ro{Ana}"
+    }
+   ],
+   "error_frecuente": "Dividir por la varianza en lugar de la desviación estándar.",
+   "consejo": "El puntaje $z$ no tiene unidades: sirve para comparar."
+  },
+  {
+   "subtema": "4M-EST-NORM-06",
+   "objetivo": "Aproximar la distribución binomial por la normal.",
+   "explicacion": [
+    "Si $n$ es grande, el gráfico de bastones de $B(n;p)$ toma forma de campana. Por eso se puede aproximar por una normal con la misma media $np$ y la misma desviación $\\sqrt{npq}$.",
+    "La aproximación es aceptable cuando $np\\ge5$ y $nq\\ge5$; si $p$ es muy pequeño o muy grande, la binomial es muy asimétrica y la aproximación falla."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Aproximación",
+     "contenido": "B(n;p)\\approx N\\left(np;\\ \\sqrt{npq}\\right)\\qquad np\\ge5,\\ nq\\ge5"
+    }
+   ],
+   "pasos": [
+    "Verifica $np\\ge5$ y $nq\\ge5$.",
+    "Calcula $\\mu=np$ y $\\sigma=\\sqrt{npq}$.",
+    "Estandariza y usa la tabla."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Con qué normal se aproxima $B(100;\\,0{,}5)$?",
+     "pasos": [
+      "$np=50$; $\\sqrt{100\\cdot0{,}25}=5$."
+     ],
+     "resultado": "$N(\\ro{50};\\ \\ro{5})$"
+    },
+    {
+     "enunciado": "¿Es adecuado aproximar $B(10;\\,0{,}1)$ por una normal?",
+     "pasos": [
+      "$np=1<5$."
+     ],
+     "resultado": "\\ro{no es adecuado}"
+    },
+    {
+     "enunciado": "Se lanza una moneda $100$ veces. Usando la normal, ¿qué probabilidad aproximada hay de obtener más de $60$ caras?",
+     "pasos": [
+      "$N(50;\\,5)$: $60=\\mu+2\\sigma$.",
+      "$\\dfrac{100\\%-95\\%}{2}$."
+     ],
+     "resultado": "$\\approx\\ro{2{,}5\\%}$"
+    }
+   ],
+   "error_frecuente": "Aplicar la aproximación sin verificar $np\\ge5$ y $nq\\ge5$.",
+   "consejo": "Mientras más cerca de $0{,}5$ está $p$, mejor funciona la aproximación."
+  },
+  {
+   "subtema": "4M-EST-NORM-07",
+   "objetivo": "Construir e interpretar intervalos de confianza para la media.",
+   "explicacion": [
+    "Con una muestra de tamaño $n$ y media $\\bar x$, el \\textbf{intervalo de confianza} estima entre qué valores está la media poblacional $\\mu$, con cierto nivel de confianza.",
+    "El margen de error es $E=z\\cdot\\dfrac{\\sigma}{\\sqrt n}$, donde $z$ depende del nivel: $1{,}64$ ($90\\%$), $1{,}96$ ($95\\%$), $2{,}58$ ($99\\%$). A mayor confianza, intervalo más ancho; a mayor muestra, intervalo más angosto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Intervalo de confianza",
+     "contenido": "\\left[\\bar x-z\\cdot\\dfrac{\\sigma}{\\sqrt n};\\ \\bar x+z\\cdot\\dfrac{\\sigma}{\\sqrt n}\\right]"
+    }
+   ],
+   "pasos": [
+    "Elige $z$ según el nivel de confianza.",
+    "Calcula el margen de error $E$.",
+    "Escribe $[\\bar x-E;\\ \\bar x+E]$ e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una muestra de $100$ datos tiene $\\bar x=52$; se sabe que $\\sigma=10$. Construye el intervalo del $95\\%$.",
+     "pasos": [
+      "$E=1{,}96\\cdot\\dfrac{10}{10}=1{,}96$."
+     ],
+     "resultado": "$\\ro{[50{,}04;\\ 53{,}96]}$"
+    },
+    {
+     "enunciado": "¿Qué pasa con el margen de error si el tamaño de la muestra se cuadruplica?",
+     "pasos": [
+      "$\\sqrt{4n}=2\\sqrt n$."
+     ],
+     "resultado": "el error \\ro{se reduce a la mitad}"
+    },
+    {
+     "enunciado": "Con los mismos datos, ¿el intervalo del $99\\%$ es más ancho o más angosto que el del $95\\%$?",
+     "pasos": [
+      "$E=2{,}58$ en lugar de $1{,}96$."
+     ],
+     "resultado": "\\ro{más ancho}: $[49{,}42;\\ 54{,}58]$"
+    }
+   ],
+   "error_frecuente": "Decir que el $95\\%$ de los datos está en el intervalo: el intervalo estima la media, no los datos.",
+   "consejo": "Más confianza exige un intervalo más ancho; más datos lo angostan."
+  },
+  {
+   "subtema": "4M-EST-NORM-08",
+   "objetivo": "Resolver problemas de aplicación con la distribución normal.",
+   "explicacion": [
+    "Para resolver un problema con la normal: identifica $\\mu$ y $\\sigma$, dibuja la curva y sombrea el área pedida, estandariza, usa la tabla y responde en el contexto (porcentaje, cantidad esperada o valor límite).",
+    "Si se pide un valor límite (por ejemplo, el puntaje del $5\\%$ superior), se hace el camino inverso: se busca el $z$ en la tabla y se despeja $x=\\mu+z\\sigma$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Camino",
+     "contenido": "x\\ \\to\\ z\\ \\to\\ \\text{tabla}\\ \\to\\ \\text{respuesta}\\qquad x=\\mu+z\\sigma"
+    }
+   ],
+   "pasos": [
+    "Identifica $\\mu$, $\\sigma$ y lo que se pide.",
+    "Estandariza o busca $z$ en la tabla.",
+    "Responde en el contexto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La duración de unas baterías sigue $N(40;\\,4)$ horas. ¿Qué porcentaje dura menos de $36$ horas?",
+     "pasos": [
+      "$z=\\dfrac{36-40}{4}=-1$.",
+      "$P(Z<-1)=0{,}1587$."
+     ],
+     "resultado": "$\\ro{15{,}87\\%}$"
+    },
+    {
+     "enunciado": "Los puntajes siguen $N(500;\\,100)$. ¿Desde qué puntaje se está en el $5\\%$ superior? ($P(Z\\le1{,}64)\\approx0{,}95$)",
+     "pasos": [
+      "$x=500+1{,}64\\cdot100$."
+     ],
+     "resultado": "sobre $\\ro{664}$ puntos"
+    },
+    {
+     "enunciado": "Con las baterías anteriores, en un lote de $500$, ¿cuántas se espera que duren menos de $36$ horas?",
+     "pasos": [
+      "$500\\cdot0{,}1587\\approx79$."
+     ],
+     "resultado": "unas $\\ro{79}$ baterías"
+    }
+   ],
+   "error_frecuente": "Usar el $z$ sin interpretar el resultado en el contexto del problema.",
+   "consejo": "Un dibujo de la campana evita errores de complemento."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
