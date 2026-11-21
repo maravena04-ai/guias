@@ -1,12 +1,206 @@
 {
  "contenido": "7B-EST-TABL",
- "nota": "Teoría ampliada para la guía teórico-práctica: agrega a teoria.json un gráfico de cada tipo (datos_graficos_7b.py). Se suma a teoria.json, no lo reemplaza.",
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza.",
  "bloques": [
+  {
+   "subtema": "7B-EST-TABL-01",
+   "objetivo": "Distinguir población y muestra, y clasificar variables según el tipo de dato que entregan.",
+   "explicacion": [
+    "La \\textbf{estadística} estudia cómo recolectar, organizar, analizar e interpretar datos para tomar decisiones. Antes de recoger cualquier dato hay que tener claro \\textbf{a quiénes} se quiere estudiar y \\textbf{qué} característica se va a observar.",
+    "La \\textbf{población} es el conjunto completo de personas, objetos o hechos que interesa estudiar. Muchas veces es imposible o muy caro observarla entera, por eso se elige una \\textbf{muestra}: una parte de la población que sí se observa. Si la muestra se elige \\textbf{al azar} y es suficientemente grande, sus resultados se parecen a los de la población.",
+    "La característica que se observa se llama \\textbf{variable}. Es \\textbf{cualitativa} cuando sus valores son palabras o categorías (color favorito, medio de transporte) y \\textbf{cuantitativa} cuando sus valores son números con los que tiene sentido calcular (edad, estatura). Las cualitativas son \\textbf{nominales} si sus categorías no tienen orden y \\textbf{ordinales} si lo tienen; las cuantitativas son \\textbf{discretas} si se \\textbf{cuentan} (número de hermanos) y \\textbf{continuas} si se \\textbf{miden} y pueden tomar valores decimales (masa, tiempo)."
+   ],
+   "pasos": [
+    "Para población y muestra, pregúntate: ¿sobre quiénes se quiere concluir? (población) y ¿a quiénes se observó realmente? (muestra).",
+    "Para la variable, mira sus posibles respuestas: si son palabras o categorías es cualitativa; si son números con los que se puede calcular, es cuantitativa.",
+    "Si es cualitativa, revisa si sus categorías se pueden ordenar (ordinal) o no (nominal). Si es cuantitativa, decide si se cuenta (discreta) o se mide (continua)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para conocer el deporte favorito de los ${1.200}$ estudiantes de un liceo, se encuesta a $80$ estudiantes elegidos al azar. Identifica la población, la muestra y la variable.",
+     "pasos": [
+      "Se quiere concluir sobre todos los estudiantes del liceo: la población son los ${1.200}$ estudiantes.",
+      "Solo se preguntó a $80$ de ellos: esa es la muestra, una parte de la población.",
+      "Se observa el deporte favorito, cuyas respuestas son nombres de deportes: es una variable cualitativa nominal, porque los deportes no tienen un orden natural."
+     ],
+     "resultado": "población: \\ro{${1.200}$ estudiantes}; muestra: \\ro{$80$ estudiantes}; variable: \\ro{cualitativa nominal}"
+    },
+    {
+     "enunciado": "Clasifica la variable «talla de polera (S, M, L, XL)».",
+     "pasos": [
+      "Sus valores son letras que representan categorías, no números para calcular: es cualitativa.",
+      "Las tallas tienen un orden claro de menor a mayor (S, M, L, XL): es ordinal."
+     ],
+     "resultado": "\\ro{cualitativa ordinal}"
+    },
+    {
+     "enunciado": "Clasifica las variables «número de hermanos» y «tiempo que demora un estudiante en llegar al colegio».",
+     "pasos": [
+      "El número de hermanos es un número que se obtiene \\textbf{contando} ($0, 1, 2, \\ldots$); no puede valer $1{,}5$: es cuantitativa discreta.",
+      "El tiempo se obtiene \\textbf{midiendo} y puede tomar cualquier valor decimal ($12{,}5$ minutos, por ejemplo): es cuantitativa continua."
+     ],
+     "resultado": "número de hermanos: \\ro{cuantitativa discreta}; tiempo: \\ro{cuantitativa continua}"
+    }
+   ],
+   "error_frecuente": "Creer que toda variable escrita con números es cuantitativa. El número de la camiseta de un jugador o un número de teléfono son \\textbf{cualitativos}: son etiquetas, no tiene sentido sumarlos ni sacar su promedio.",
+   "consejo": "Para decidir si una variable cuantitativa es discreta o continua, pregúntate «¿esto se cuenta o se mide?». Lo que se cuenta es discreto; lo que se mide con un instrumento (regla, balanza, reloj) es continuo."
+  },
+  {
+   "subtema": "7B-EST-TABL-02",
+   "objetivo": "Estimar porcentajes de una población a partir de una muestra aleatoria y reconocer que es una estimación.",
+   "explicacion": [
+    "Cuando no se puede preguntar a toda la población, se usa una \\textbf{muestra aleatoria}: cada integrante de la población tiene la misma posibilidad de ser elegido. Así la muestra no favorece a ningún grupo y sus resultados representan razonablemente a la población.",
+    "Con la muestra se calcula el \\textbf{porcentaje} de casos que cumplen la característica, y se supone que en la población el porcentaje es parecido. Para estimar \\textbf{cuántos} casos hay en la población, se aplica ese porcentaje al total de la población.",
+    "El resultado es una \\textbf{estimación}, no un valor exacto: otra muestra podría dar un porcentaje algo distinto. En general, las muestras más grandes y bien elegidas al azar estiman mejor que las pequeñas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Estimación a partir de una muestra",
+     "contenido": "\\%\\ \\text{en la muestra}=\\dfrac{\\text{casos que cumplen}}{\\text{tamaño de la muestra}}\\cdot100\\qquad \\text{estimación}=\\dfrac{\\%}{100}\\cdot\\text{población}"
+    }
+   ],
+   "pasos": [
+    "Divide los casos que cumplen la característica por el tamaño de la muestra y multiplica por $100$: es el porcentaje en la muestra.",
+    "Expresa ese porcentaje como decimal y multiplícalo por el tamaño de la población.",
+    "Redacta la respuesta como estimación («se estima que aproximadamente…»), no como un dato exacto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una muestra al azar de $40$ estudiantes de un colegio de $600$, $14$ viajan en micro. Estima cuántos estudiantes del colegio viajan en micro.",
+     "pasos": [
+      "Porcentaje en la muestra: $\\dfrac{14}{40}\\cdot100=35\\%$.",
+      "Se supone que en el colegio el porcentaje es parecido: $0{,}35\\cdot600=210$.",
+      "Como viene de una muestra, el resultado es una estimación."
+     ],
+     "resultado": "se estima que \\ro{alrededor de $210$ estudiantes} viajan en micro"
+    },
+    {
+     "enunciado": "Para estimar cuántos vecinos de una comuna reciclan, se hacen dos encuestas al azar: una a $20$ personas da $40\\%$ y otra a $200$ personas da $47\\%$. ¿Cuál estimación es más confiable? Justifica.",
+     "pasos": [
+      "Ambas muestras son aleatorias, así que la diferencia está en su tamaño.",
+      "Una muestra de $20$ personas puede variar mucho por azar: basta que cambien $2$ respuestas para mover el porcentaje en $10$ puntos.",
+      "Con $200$ personas cada respuesta pesa mucho menos, así que el porcentaje es más estable."
+     ],
+     "resultado": "es más confiable la de \\ro{$200$ personas ($47\\%$)}, por ser una muestra aleatoria más grande"
+    },
+    {
+     "enunciado": "Para saber si los estudiantes de un liceo quieren más talleres deportivos, se encuesta solo a los integrantes del equipo de fútbol. ¿Es una buena muestra? Explica.",
+     "pasos": [
+      "La muestra no se eligió al azar: todos sus integrantes ya practican un deporte.",
+      "Es probable que ese grupo apoye los talleres deportivos más que el resto del liceo.",
+      "Por eso sus resultados no representan a toda la población: la muestra está \\textbf{sesgada}."
+     ],
+     "resultado": "\\ro{no es una buena muestra}: favorece a quienes ya hacen deporte"
+    }
+   ],
+   "error_frecuente": "Presentar la estimación como un dato exacto («en el colegio hay exactamente $210$ estudiantes que viajan en micro»). Una muestra solo permite decir que hay \\textbf{aproximadamente} esa cantidad.",
+   "consejo": "Antes de calcular, revisa cómo se eligió la muestra. Si no fue al azar o es muy pequeña, el cálculo puede estar bien hecho y aun así la estimación ser mala."
+  },
+  {
+   "subtema": "7B-EST-TABL-03",
+   "objetivo": "Construir tablas de frecuencias absolutas y relativas a partir de datos y comprobar sus totales.",
+   "explicacion": [
+    "Cuando hay muchos datos, conviene ordenarlos en una \\textbf{tabla de frecuencias}. En la primera columna se anotan los valores distintos de la variable ($x_i$) y en las siguientes cuántas veces aparece cada uno.",
+    "La \\textbf{frecuencia absoluta} $f_i$ es la cantidad de veces que aparece un valor. Si se suman todas las frecuencias absolutas se obtiene el total de datos $n$, lo que sirve para comprobar que no se olvidó ninguno.",
+    "La \\textbf{frecuencia relativa} $fr_i$ indica qué parte del total representa cada valor: se calcula dividiendo la frecuencia absoluta por $n$. Puede escribirse como fracción o decimal, y todas juntas suman $1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Frecuencias",
+     "contenido": "fr_i=\\dfrac{f_i}{n}\\qquad f_1+f_2+\\cdots=n\\qquad fr_1+fr_2+\\cdots=1"
+    }
+   ],
+   "pasos": [
+    "Escribe en la primera columna los valores distintos, ordenados de menor a mayor (o las categorías).",
+    "Cuenta cuántas veces aparece cada valor (puedes marcar cada dato al contarlo) y anótalo en $f_i$.",
+    "Suma la columna $f_i$ y comprueba que da el total de datos $n$.",
+    "Divide cada $f_i$ por $n$ para obtener $fr_i$, y comprueba que la columna suma $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se preguntó a $20$ estudiantes cuántos hermanos tienen: $0$ respondieron $4$, $1$ respondieron $7$, $2$ respondieron $6$ y $3$ respondieron $3$. Construye la tabla de frecuencias absolutas y relativas.",
+     "pasos": [
+      "Valores $x_i$: $0$, $1$, $2$ y $3$, con frecuencias absolutas $f_i$: $4$, $7$, $6$ y $3$.",
+      "Comprobación: $4+7+6+3=20=n$.",
+      "Frecuencias relativas: $\\dfrac{4}{20}=0{,}2$; $\\dfrac{7}{20}=0{,}35$; $\\dfrac{6}{20}=0{,}3$; $\\dfrac{3}{20}=0{,}15$.",
+      "Comprobación: $0{,}2+0{,}35+0{,}3+0{,}15=1$."
+     ],
+     "resultado": "$fr_i$: \\ro{$0{,}2$; $0{,}35$; $0{,}3$; $0{,}15$}"
+    },
+    {
+     "enunciado": "En un curso de $36$ estudiantes, $9$ prefieren el básquetbol. ¿Cuál es la frecuencia relativa de esa preferencia? Interprétala.",
+     "pasos": [
+      "$fr=\\dfrac{f}{n}=\\dfrac{9}{36}=\\dfrac{1}{4}=0{,}25$.",
+      "Significa que la cuarta parte del curso prefiere el básquetbol."
+     ],
+     "resultado": "\\ro{$0{,}25$}: uno de cada cuatro estudiantes prefiere el básquetbol"
+    },
+    {
+     "enunciado": "En una tabla con $n=50$ datos faltan dos frecuencias: los valores $1$, $2$ y $3$ tienen $f=12$, $f=18$ y $f=8$, y el valor $4$ no aparece anotado. ¿Cuál es su frecuencia absoluta?",
+     "pasos": [
+      "Las frecuencias absolutas deben sumar $n=50$.",
+      "Suma de las conocidas: $12+18+8=38$.",
+      "La que falta es la diferencia: $50-38=12$."
+     ],
+     "resultado": "$f_4=\\ro{12}$"
+    }
+   ],
+   "error_frecuente": "Dividir por la cantidad de valores distintos en lugar del total de datos. Con los valores $0$, $1$, $2$ y $3$ y $n=20$, la frecuencia relativa de $1$ es $\\dfrac{7}{20}$, no $\\dfrac{7}{4}$.",
+   "consejo": "Cierra siempre la tabla con una fila de totales: si $f_i$ no suma $n$ o $fr_i$ no suma $1$, hay un error de conteo o de cálculo antes de seguir."
+  },
   {
    "subtema": "7B-EST-TABL-04",
    "figuras": [
     "[[fig:7B-EST-TABL-H080]]"
-   ]
+   ],
+   "objetivo": "Calcular frecuencias acumuladas y porcentuales, y usarlas para responder preguntas del tipo «hasta» o «más de».",
+   "explicacion": [
+    "La \\textbf{frecuencia absoluta acumulada} $F_i$ de un valor es la suma de su frecuencia y la de todos los valores menores. Responde preguntas como «¿cuántos datos hay \\textbf{hasta} este valor?» o «¿cuántos tienen \\textbf{a lo más}…?». La última frecuencia acumulada siempre es el total $n$.",
+    "La \\textbf{frecuencia relativa porcentual} es la frecuencia relativa multiplicada por $100$: dice qué porcentaje del total corresponde a cada valor. La \\textbf{acumulada porcentual} suma esos porcentajes y termina en $100\\%$.",
+    "Para preguntas del tipo «\\textbf{más de}» un valor se usa el complemento: total menos los acumulados hasta ese valor."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Frecuencias acumuladas y porcentuales",
+     "contenido": "F_i=f_1+f_2+\\cdots+f_i\\qquad fr_i\\%=\\dfrac{f_i}{n}\\cdot100"
+    }
+   ],
+   "pasos": [
+    "Copia la columna $f_i$ y, fila por fila, suma la frecuencia de esa fila con la acumulada anterior.",
+    "Comprueba que la última $F_i$ es igual a $n$.",
+    "«Hasta» o «a lo más» un valor: lee directamente $F_i$ de ese valor. «Más de» un valor: calcula $n-F_i$.",
+    "Para expresarlo en porcentaje, divide por $n$ y multiplica por $100$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En $20$ estudiantes, el número de hermanos $0$, $1$, $2$ y $3$ tiene frecuencias $4$, $7$, $6$ y $3$. Calcula la columna de frecuencias acumuladas.",
+     "pasos": [
+      "$F_1=4$.",
+      "$F_2=4+7=11$.",
+      "$F_3=11+6=17$.",
+      "$F_4=17+3=20$, que coincide con $n$."
+     ],
+     "resultado": "$F_i$: \\ro{$4$; $11$; $17$; $20$}"
+    },
+    {
+     "enunciado": "Con la tabla anterior, ¿cuántos estudiantes tienen a lo más $1$ hermano?",
+     "pasos": [
+      "«A lo más $1$» incluye a los que tienen $0$ o $1$ hermano.",
+      "Eso es justamente la frecuencia acumulada hasta $1$: $F_2=4+7=11$."
+     ],
+     "resultado": "\\ro{$11$ estudiantes}"
+    },
+    {
+     "enunciado": "Con la misma tabla, ¿qué porcentaje de los estudiantes tiene más de $1$ hermano?",
+     "pasos": [
+      "«Más de $1$» son los que tienen $2$ o $3$: $n-F_2=20-11=9$ estudiantes.",
+      "En porcentaje: $\\dfrac{9}{20}\\cdot100=45\\%$."
+     ],
+     "resultado": "\\ro{$45\\%$}"
+    }
+   ],
+   "error_frecuente": "Leer la frecuencia absoluta cuando se pregunta «hasta» un valor. «¿Cuántos tienen a lo más $1$ hermano?» no es $f_2=7$, sino $F_2=11$: hay que incluir también a los que tienen $0$.",
+   "consejo": "Subraya en la pregunta las palabras «hasta», «a lo más», «como máximo» (usa $F_i$) o «más de», «al menos» (usa el complemento o suma desde ese valor): deciden qué columna leer."
   },
   {
    "subtema": "7B-EST-TABL-05",
@@ -14,31 +208,252 @@
     "[[fig:7B-EST-TABL-H081]]",
     "[[fig:7B-EST-TABL-H082]]",
     "[[fig:7B-EST-TABL-H083]]"
-   ]
+   ],
+   "objetivo": "Leer, construir e interpretar gráficos de barras simples y dobles.",
+   "explicacion": [
+    "El \\textbf{gráfico de barras} representa cada categoría o valor con una barra. La \\textbf{altura} de la barra es la frecuencia, que se lee en el eje vertical; en el eje horizontal van las categorías. Todas las barras tienen el mismo ancho y van separadas, porque las categorías no son continuas.",
+    "Sirve para \\textbf{comparar} frecuencias de variables cualitativas o cuantitativas discretas: de un vistazo se ve cuál es la categoría más frecuente y cuál la menos frecuente.",
+    "En un \\textbf{gráfico de barras doble} cada categoría tiene dos barras de colores distintos (por ejemplo, dos cursos), y la leyenda indica qué representa cada color. Permite comparar los dos grupos categoría por categoría."
+   ],
+   "pasos": [
+    "Lee el título y los nombres de los ejes: qué se representa y en qué unidad.",
+    "Revisa la escala del eje vertical (de cuánto en cuánto avanza) antes de leer cualquier altura.",
+    "Lee la altura de cada barra siguiendo con la vista una línea horizontal hasta el eje.",
+    "Responde con las frecuencias leídas: compara, suma o resta según lo que pide la pregunta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En un gráfico de barras sobre el deporte favorito de un curso, las barras miden: Fútbol $12$, Tenis $5$ y Vóleibol $8$. ¿Cuál es el deporte más elegido y cuántos estudiantes respondieron?",
+     "pasos": [
+      "La barra más alta es la de Fútbol, con $12$: es la categoría más frecuente.",
+      "Cada estudiante elige un deporte, así que el total es la suma de las alturas: $12+5+8=25$."
+     ],
+     "resultado": "\\ro{Fútbol}, y respondieron \\ro{$25$ estudiantes}"
+    },
+    {
+     "enunciado": "Con el mismo gráfico, ¿cuántos estudiantes más prefieren fútbol que tenis? ¿Qué porcentaje del curso prefiere vóleibol?",
+     "pasos": [
+      "Diferencia de alturas: $12-5=7$.",
+      "Vóleibol: $\\dfrac{8}{25}\\cdot100=32\\%$."
+     ],
+     "resultado": "\\ro{$7$ estudiantes más}; vóleibol: \\ro{$32\\%$}"
+    },
+    {
+     "enunciado": "Construye un gráfico de barras para la tabla de transporte de un curso: Micro $10$, Auto $6$, Caminando $8$, Bicicleta $4$.",
+     "pasos": [
+      "Eje horizontal: las cuatro categorías, separadas y con el mismo ancho.",
+      "Eje vertical: la frecuencia, de $0$ a $10$ (la mayor), con una escala de $2$ en $2$.",
+      "Se dibuja cada barra hasta su frecuencia y se agrega un título: «Medio de transporte de un curso»."
+     ],
+     "resultado": "\\ro{cuatro barras de alturas $10$, $6$, $8$ y $4$}, con título y ejes rotulados"
+    }
+   ],
+   "error_frecuente": "Leer las alturas sin mirar la escala. Si el eje vertical avanza de $5$ en $5$, una barra que llega a la cuarta línea vale $20$, no $4$.",
+   "consejo": "En un gráfico de barras doble, antes de comparar mira la leyenda: confundir los colores invierte toda la conclusión."
   },
   {
    "subtema": "7B-EST-TABL-06",
    "figuras": [
     "[[fig:7B-EST-TABL-H084]]"
-   ]
+   ],
+   "objetivo": "Calcular los ángulos de un gráfico circular y leer frecuencias y porcentajes a partir de él.",
+   "explicacion": [
+    "El \\textbf{gráfico circular} muestra cómo se reparte un total entre sus partes. El círculo completo representa el $100\\%$ de los datos y cada \\textbf{sector} representa una categoría.",
+    "El tamaño de cada sector es \\textbf{proporcional} a su frecuencia: si una categoría tiene la cuarta parte de los datos, su sector ocupa la cuarta parte del círculo. Como el círculo completo mide $360^\\circ$, el ángulo de cada sector es su frecuencia relativa multiplicada por $360^\\circ$.",
+    "Es el gráfico adecuado para mostrar \\textbf{partes de un todo}; los porcentajes de todos los sectores suman $100\\%$ y los ángulos suman $360^\\circ$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ángulo de un sector",
+     "contenido": "\\text{ángulo}=\\dfrac{f_i}{n}\\cdot360^\\circ=\\dfrac{\\%}{100}\\cdot360^\\circ"
+    }
+   ],
+   "pasos": [
+    "Calcula la frecuencia relativa de cada categoría: $\\dfrac{f_i}{n}$.",
+    "Multiplícala por $360^\\circ$ para obtener el ángulo del sector (o por $100$ para el porcentaje).",
+    "Comprueba que los ángulos suman $360^\\circ$ (o los porcentajes $100\\%$).",
+    "Para pasar de un porcentaje a personas, multiplica el porcentaje (como decimal) por el total."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una encuesta a $36$ personas, $9$ prefieren el gato como mascota. ¿Cuánto mide el ángulo de ese sector en un gráfico circular?",
+     "pasos": [
+      "Frecuencia relativa: $\\dfrac{9}{36}=\\dfrac{1}{4}$.",
+      "Ángulo: $\\dfrac{1}{4}\\cdot360^\\circ=90^\\circ$, es decir, un cuarto del círculo."
+     ],
+     "resultado": "\\ro{$90^\\circ$}"
+    },
+    {
+     "enunciado": "En un gráfico circular de una encuesta a $400$ personas, el sector «Playa» corresponde al $25\\%$. ¿Cuántas personas eligieron playa y cuánto mide su ángulo?",
+     "pasos": [
+      "Personas: $0{,}25\\cdot400=100$.",
+      "Ángulo: $0{,}25\\cdot360^\\circ=90^\\circ$."
+     ],
+     "resultado": "\\ro{$100$ personas} y un ángulo de \\ro{$90^\\circ$}"
+    },
+    {
+     "enunciado": "Un sector de un gráfico circular mide $72^\\circ$ y representa a $30$ personas. ¿Cuántas personas respondieron la encuesta?",
+     "pasos": [
+      "El sector es $\\dfrac{72^\\circ}{360^\\circ}=\\dfrac{1}{5}$ del círculo, o sea, el $20\\%$ del total.",
+      "Si la quinta parte son $30$ personas, el total es $5\\cdot30=150$."
+     ],
+     "resultado": "\\ro{$150$ personas}"
+    }
+   ],
+   "error_frecuente": "Usar la frecuencia absoluta como si fueran grados: $9$ personas no son $9^\\circ$. Primero se divide por el total y luego se multiplica por $360^\\circ$.",
+   "consejo": "Usa las fracciones conocidas del círculo para revisar tus cálculos: la mitad son $180^\\circ$, un cuarto $90^\\circ$, un tercio $120^\\circ$ y un quinto $72^\\circ$."
   },
   {
    "subtema": "7B-EST-TABL-07",
    "figuras": [
     "[[fig:7B-EST-TABL-H085]]"
-   ]
+   ],
+   "objetivo": "Agrupar datos continuos en intervalos, calcular marcas de clase y leer histogramas y polígonos de frecuencias.",
+   "explicacion": [
+    "Cuando la variable es \\textbf{continua} (estatura, tiempo, puntaje) casi no hay datos repetidos, así que se agrupan en \\textbf{intervalos} de igual \\textbf{amplitud}. El intervalo $[150,155)$ incluye el $150$ pero no el $155$, que pertenece al intervalo siguiente; así ningún dato se cuenta dos veces.",
+    "El \\textbf{histograma} dibuja un rectángulo por intervalo: la base es el intervalo y la altura es su frecuencia. A diferencia del gráfico de barras, los rectángulos van \\textbf{juntos}, sin espacios, porque los intervalos son consecutivos.",
+    "La \\textbf{marca de clase} es el punto medio de un intervalo y lo representa en los cálculos. El \\textbf{polígono de frecuencias} se obtiene uniendo con segmentos los puntos (marca de clase, frecuencia), que están en el centro del borde superior de cada rectángulo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Marca de clase y amplitud",
+     "contenido": "\\text{marca de clase}=\\dfrac{\\text{límite inferior}+\\text{límite superior}}{2}\\qquad \\text{amplitud}=\\text{límite superior}-\\text{límite inferior}"
+    }
+   ],
+   "pasos": [
+    "Identifica los intervalos en el eje horizontal y su amplitud.",
+    "Lee la frecuencia de cada intervalo en el eje vertical (altura del rectángulo).",
+    "Calcula la marca de clase de cada intervalo con el promedio de sus límites.",
+    "Para el polígono, ubica los puntos (marca de clase, frecuencia) y únelos en orden."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la amplitud y la marca de clase del intervalo $[150,155)$ de estaturas en cm.",
+     "pasos": [
+      "Amplitud: $155-150=5$ cm.",
+      "Marca de clase: $\\dfrac{150+155}{2}=\\dfrac{305}{2}=152{,}5$ cm."
+     ],
+     "resultado": "amplitud \\ro{$5$ cm}; marca de clase \\ro{$152{,}5$ cm}"
+    },
+    {
+     "enunciado": "Un histograma de estaturas tiene los intervalos $[145,150)$, $[150,155)$, $[155,160)$ y $[160,165)$ con alturas $3$, $8$, $12$ y $5$. ¿Cuántas personas se midieron y cuántas miden menos de $155$ cm?",
+     "pasos": [
+      "Total: suma de las alturas, $3+8+12+5=28$ personas.",
+      "Menos de $155$ cm son los dos primeros intervalos (el $155$ ya está en el tercero): $3+8=11$."
+     ],
+     "resultado": "\\ro{$28$ personas}; \\ro{$11$} miden menos de $155$ cm"
+    },
+    {
+     "enunciado": "Con el histograma anterior, ¿qué puntos se unen para dibujar el polígono de frecuencias?",
+     "pasos": [
+      "Marcas de clase: $147{,}5$; $152{,}5$; $157{,}5$ y $162{,}5$.",
+      "Cada una se acompaña de la frecuencia de su intervalo."
+     ],
+     "resultado": "\\ro{$(147{,}5;\\,3)$, $(152{,}5;\\,8)$, $(157{,}5;\\,12)$ y $(162{,}5;\\,5)$}"
+    }
+   ],
+   "error_frecuente": "Contar un dato que coincide con un límite en los dos intervalos. Una persona de $155$ cm va solo en $[155,160)$, porque el corchete $[$ incluye el límite y el paréntesis $)$ lo excluye.",
+   "consejo": "Si los rectángulos tienen espacios entre ellos, no es un histograma sino un gráfico de barras: el histograma se usa solo con intervalos consecutivos de una variable continua."
   },
   {
    "subtema": "7B-EST-TABL-08",
    "figuras": [
     "[[fig:7B-EST-TABL-H086]]"
-   ]
+   ],
+   "objetivo": "Leer gráficos de líneas, calcular variaciones entre períodos y describir tendencias.",
+   "explicacion": [
+    "El \\textbf{gráfico de líneas} muestra cómo cambia una variable a lo largo del \\textbf{tiempo}. En el eje horizontal van los períodos (días, meses, años) en orden, y en el vertical los valores; cada punto se une con el siguiente mediante un segmento.",
+    "La inclinación de cada segmento indica qué ocurrió entre dos períodos: si sube, la variable \\textbf{aumentó}; si baja, \\textbf{disminuyó}; si es horizontal, se \\textbf{mantuvo}. Mientras más inclinado, mayor fue el cambio.",
+    "La \\textbf{variación} entre dos períodos es el valor final menos el inicial: si es positiva hubo un aumento y si es negativa, una disminución."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Variación",
+     "contenido": "\\text{variación}=\\text{valor final}-\\text{valor inicial}"
+    }
+   ],
+   "pasos": [
+    "Lee el título, la unidad del eje vertical y los períodos del eje horizontal.",
+    "Lee el valor de cada punto que necesitas.",
+    "Calcula la variación restando valor final menos valor inicial, y di si fue aumento o disminución.",
+    "Para describir la tendencia, mira si la línea en general sube, baja o se mantiene."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un gráfico de líneas muestra la temperatura media de Temuco: $12^\\circ$C en marzo y $9^\\circ$C en abril. ¿Cuál fue la variación?",
+     "pasos": [
+      "Variación: $9-12=-3$.",
+      "Es negativa, así que la temperatura disminuyó."
+     ],
+     "resultado": "la temperatura \\ro{bajó $3^\\circ$C}"
+    },
+    {
+     "enunciado": "Las ventas de un almacén fueron $40$, $55$ y $70$ unidades en enero, febrero y marzo. Describe la tendencia y estima las ventas de abril si se mantiene.",
+     "pasos": [
+      "De enero a febrero: $55-40=15$; de febrero a marzo: $70-55=15$.",
+      "Aumentan $15$ unidades cada mes, así que la línea sube de forma constante.",
+      "Si la tendencia se mantiene, en abril serían $70+15=85$."
+     ],
+     "resultado": "tendencia creciente de \\ro{$15$ por mes}; abril: \\ro{alrededor de $85$}"
+    },
+    {
+     "enunciado": "La asistencia a un taller fue $18$, $22$, $22$ y $16$ estudiantes en cuatro semanas. ¿Entre qué semanas hubo el mayor cambio?",
+     "pasos": [
+      "Variaciones: $22-18=4$; $22-22=0$; $16-22=-6$.",
+      "El mayor cambio es el de mayor valor sin importar el signo: $6$, una disminución."
+     ],
+     "resultado": "entre \\ro{la tercera y la cuarta semana}, con una baja de $6$"
+    }
+   ],
+   "error_frecuente": "Restar en el orden inverso y perder el sentido del cambio: de $12^\\circ$ a $9^\\circ$ la variación es $9-12=-3$ (bajó), no $+3$.",
+   "consejo": "Usa el gráfico de líneas solo cuando el eje horizontal sea el tiempo: unir con líneas categorías como «fútbol» y «tenis» no tiene sentido."
   },
   {
    "subtema": "7B-EST-TABL-09",
    "figuras": [
     "[[fig:7B-EST-TABL-H087]]"
-   ]
+   ],
+   "objetivo": "Elegir el gráfico adecuado para un conjunto de datos y detectar gráficos que pueden inducir a error.",
+   "explicacion": [
+    "Cada gráfico responde mejor a una pregunta distinta. El de \\textbf{barras} sirve para \\textbf{comparar} categorías; el \\textbf{circular}, para mostrar \\textbf{partes de un todo}; el \\textbf{histograma}, para una variable \\textbf{continua} agrupada en intervalos; y el de \\textbf{líneas}, para ver la \\textbf{variación en el tiempo}.",
+    "Para elegir, primero identifica el tipo de variable y luego qué se quiere mostrar: una comparación, un reparto o un cambio. Un buen gráfico tiene título, ejes rotulados con su unidad y una escala pareja.",
+    "Al leer gráficos de medios de comunicación, revisa si el eje vertical \\textbf{parte en $0$}: si parte en un valor mayor, las diferencias se ven mucho más grandes de lo que son."
+   ],
+   "pasos": [
+    "Identifica la variable: ¿es cualitativa, cuantitativa discreta o continua?",
+    "Decide qué se quiere mostrar: comparar categorías, partes de un total o cambios en el tiempo.",
+    "Elige el gráfico que corresponde y justifica con esas dos razones.",
+    "Si analizas un gráfico ya hecho, revisa título, ejes, escala y si el eje vertical parte en $0$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una familia quiere mostrar qué porcentaje de su presupuesto mensual destina a alimentación, arriendo, transporte y otros. ¿Qué gráfico conviene? Justifica.",
+     "pasos": [
+      "Los gastos son las partes de un total: el presupuesto completo.",
+      "El gráfico que muestra cómo se reparte un todo es el circular, y sus porcentajes suman $100\\%$."
+     ],
+     "resultado": "un \\ro{gráfico circular}"
+    },
+    {
+     "enunciado": "Se registró la temperatura máxima de una ciudad cada día de una semana. ¿Qué gráfico conviene? Justifica.",
+     "pasos": [
+      "La variable cambia a lo largo del tiempo (los días de la semana, en orden).",
+      "Para ver si sube, baja o se mantiene de un día a otro se usa el gráfico de líneas."
+     ],
+     "resultado": "un \\ro{gráfico de líneas}"
+    },
+    {
+     "enunciado": "Un gráfico de barras compara las ventas de dos marcas: $102$ y $108$ unidades. Su eje vertical empieza en $100$, y la barra de la segunda marca se ve cuatro veces más alta. ¿Es correcta esa impresión?",
+     "pasos": [
+      "Como el eje parte en $100$, las barras muestran solo $2$ y $8$ unidades sobre ese valor.",
+      "La diferencia real es $108-102=6$ unidades, cerca de un $6\\%$ de $102$.",
+      "El gráfico exagera la diferencia porque su eje vertical no parte en $0$."
+     ],
+     "resultado": "\\ro{no}: la diferencia real es de solo $6$ unidades"
+    }
+   ],
+   "error_frecuente": "Elegir el gráfico circular para datos que no forman un total (por ejemplo, la temperatura de cada día): sumar temperaturas no tiene sentido, así que no hay un «todo» que repartir.",
+   "consejo": "Justifica tu elección con dos razones: el tipo de variable y lo que se quiere mostrar. Con eso la elección del gráfico deja de ser una adivinanza."
   }
  ]
 }
