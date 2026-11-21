@@ -1,0 +1,613 @@
+{
+ "contenido": "7B-NUM-ENT",
+ "bloques": [
+  {
+   "subtema": "7B-NUM-ENT-01",
+   "objetivo": "Representar con números enteros situaciones con sentidos opuestos respecto de un punto de referencia.",
+   "explicacion": [
+    "Muchas situaciones tienen dos \\textbf{sentidos opuestos} respecto de un punto de referencia: temperaturas sobre o bajo cero, alturas sobre o bajo el nivel del mar, ganancias o pérdidas, pisos sobre o bajo la calle, años después o antes de Cristo.",
+    "Para representarlas se usan los \\textbf{números enteros}: el punto de referencia es el $0$, un sentido se indica con números \\textbf{positivos} ($+5$ o simplemente $5$) y el otro con números \\textbf{negativos} ($-5$).",
+    "Los enteros son los naturales, sus opuestos y el cero: $\\ldots,-3,-2,-1,0,1,2,3,\\ldots$ El cero no es positivo ni negativo."
+   ],
+   "pasos": [
+    "Identifica el punto de referencia de la situación: ese valor será el $0$.",
+    "Decide qué sentido es positivo (sobre, ganar, subir, después) y cuál negativo (bajo, perder, bajar, antes).",
+    "Escribe el número con su signo y su unidad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Representa con un número entero: un buzo se encuentra a $15$ m de profundidad.",
+     "pasos": [
+      "El punto de referencia es el nivel del mar ($0$ m).",
+      "El buzo está bajo ese nivel, que es el sentido negativo."
+     ],
+     "resultado": "\\ro{$-15$ m}"
+    },
+    {
+     "enunciado": "En una cuenta bancaria se registra un depósito de $\\$\\,8{.}000$ y un cargo de $\\$\\,2{.}500$. Represéntalos con números enteros.",
+     "pasos": [
+      "El depósito aumenta el saldo: es positivo.",
+      "El cargo disminuye el saldo: es negativo."
+     ],
+     "resultado": "depósito \\ro{$+8{.}000$}; cargo \\ro{$-2{.}500$}"
+    },
+    {
+     "enunciado": "Un ascensor sube $4$ pisos y luego baja $4$ pisos. Representa el movimiento y di dónde queda.",
+     "pasos": [
+      "Subir $4$ pisos es $+4$ y bajar $4$ pisos es $-4$.",
+      "Los dos movimientos tienen igual tamaño y sentidos opuestos: se anulan, $(+4)+(-4)=0$."
+     ],
+     "resultado": "$(+4)+(-4)=\\ro{0}$: queda en el mismo piso donde partió"
+    }
+   ],
+   "error_frecuente": "Elegir el signo por la palabra y no por el sentido. «Perdió $3$ kg» es $-3$, pero «la deuda bajó en $\\$\\,1{.}000$» mejora el saldo, así que es $+1{.}000$.",
+   "consejo": "Dibuja una recta vertical con el $0$ en el punto de referencia (el nivel del mar, la planta baja): ayuda a ver qué queda arriba (positivo) y qué abajo (negativo)."
+  },
+  {
+   "subtema": "7B-NUM-ENT-02",
+   "objetivo": "Ubicar números enteros en la recta numérica y compararlos.",
+   "explicacion": [
+    "En la recta numérica el $0$ está al centro, los enteros positivos a su derecha y los negativos a su izquierda, todos separados por la misma distancia.",
+    "Un número es \\textbf{mayor} que otro si está \\textbf{más a la derecha}. Por eso todo positivo es mayor que el cero, y el cero es mayor que todo negativo.",
+    "Entre dos negativos, es mayor el que está \\textbf{más cerca del cero}: $-3$ es mayor que $-7$, aunque $7$ sea mayor que $3$. Piensa en temperaturas: $-3^\\circ$C es menos frío que $-7^\\circ$C."
+   ],
+   "pasos": [
+    "Ubica los números en la recta (o imagínala).",
+    "El que está más a la derecha es el mayor.",
+    "Para ordenar de menor a mayor, escríbelos de izquierda a derecha según su posición."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara $-4$ y $2$ usando los símbolos $<$ o $>$.",
+     "pasos": [
+      "$-4$ está a la izquierda del cero y $2$ a la derecha.",
+      "El que está más a la izquierda es el menor."
+     ],
+     "resultado": "\\ro{$-4<2$}"
+    },
+    {
+     "enunciado": "Compara $-7$ y $-3$.",
+     "pasos": [
+      "Ambos son negativos; $-3$ está a $3$ unidades del cero y $-7$ a $7$ unidades.",
+      "$-3$ está más cerca del cero, es decir, más a la derecha: es el mayor."
+     ],
+     "resultado": "\\ro{$-7<-3$}"
+    },
+    {
+     "enunciado": "Ordena de menor a mayor: $3$, $-8$, $0$, $-1$.",
+     "pasos": [
+      "Negativos primero, del más lejano al más cercano al cero: $-8$, luego $-1$.",
+      "Después el $0$ y al final el positivo $3$."
+     ],
+     "resultado": "\\ro{$-8<-1<0<3$}"
+    }
+   ],
+   "error_frecuente": "Comparar los negativos como si fueran naturales y decir que $-7>-3$ «porque $7$ es mayor que $3$». En los negativos es al revés: el que tiene mayor valor absoluto es el menor.",
+   "consejo": "Cuando dudes, piensa en el termómetro: la temperatura más alta es la mayor, y $-2^\\circ$C es más alta que $-10^\\circ$C."
+  },
+  {
+   "subtema": "7B-NUM-ENT-03",
+   "objetivo": "Determinar el opuesto y el valor absoluto de un número entero.",
+   "explicacion": [
+    "Dos números son \\textbf{opuestos} si están a la misma distancia del cero pero en lados distintos de la recta: $5$ y $-5$ son opuestos. El opuesto de $a$ se escribe $-a$, así que el opuesto de un negativo es positivo: $-(-5)=5$. El opuesto de $0$ es $0$.",
+    "El \\textbf{valor absoluto} de un número, que se escribe $|a|$, es su \\textbf{distancia al cero}. Como una distancia nunca es negativa, el valor absoluto es siempre positivo o cero: $|-5|=5$ y $|5|=5$.",
+    "Dos números opuestos tienen el mismo valor absoluto, y su suma es cero."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Opuesto y valor absoluto",
+     "contenido": "\\text{opuesto de }a=-a\\qquad |a|=\\text{distancia de }a\\text{ al }0"
+    }
+   ],
+   "pasos": [
+    "Para el opuesto, cambia el signo del número.",
+    "Para el valor absoluto, cuenta cuántas unidades separan al número del cero (quita el signo)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe el opuesto de $8$ y el opuesto de $-13$.",
+     "pasos": [
+      "$8$ está a $8$ unidades a la derecha del cero; su opuesto está a $8$ unidades a la izquierda: $-8$.",
+      "$-13$ está a $13$ unidades a la izquierda; su opuesto está a la derecha: $13$."
+     ],
+     "resultado": "opuesto de $8$: \\ro{$-8$}; opuesto de $-13$: \\ro{$13$}"
+    },
+    {
+     "enunciado": "Calcula $|-9|$, $|14|$ y $|0|$.",
+     "pasos": [
+      "$-9$ está a $9$ unidades del cero: $|-9|=9$.",
+      "$14$ está a $14$ unidades: $|14|=14$.",
+      "El cero está a distancia $0$ de sí mismo: $|0|=0$."
+     ],
+     "resultado": "\\ro{$9$}, \\ro{$14$} y \\ro{$0$}"
+    },
+    {
+     "enunciado": "¿Qué números enteros tienen valor absoluto $6$?",
+     "pasos": [
+      "Se buscan los números que están a $6$ unidades del cero.",
+      "Hay uno a cada lado: $6$ y $-6$."
+     ],
+     "resultado": "\\ro{$6$ y $-6$}"
+    }
+   ],
+   "error_frecuente": "Pensar que el valor absoluto «cambia el signo». $|-9|=9$, pero $|9|$ no es $-9$: el valor absoluto nunca da un número negativo.",
+   "consejo": "Lee $|a|$ como «a qué distancia está $a$ del cero»: así nunca te equivocarás de signo."
+  },
+  {
+   "subtema": "7B-NUM-ENT-04",
+   "objetivo": "Calcular la distancia entre dos números enteros en la recta numérica.",
+   "explicacion": [
+    "La \\textbf{distancia} entre dos enteros es la cantidad de unidades que los separan en la recta numérica. Como es una distancia, nunca es negativa.",
+    "Se calcula restando el menor al mayor. Si los números tienen distinto signo, la distancia es la suma de sus distancias al cero; por ejemplo, entre $-4$ y $3$ hay $4+3=7$ unidades.",
+    "También se puede escribir con el valor absoluto de la diferencia, $|a-b|$, que da lo mismo sin importar el orden."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Distancia entre enteros",
+     "contenido": "d(a,b)=|a-b|=\\text{mayor}-\\text{menor}"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál de los dos números es mayor.",
+    "Resta: mayor menos menor (recuerda que restar un negativo es sumar).",
+    "Si buscas los números a cierta distancia de otro, avanza esa cantidad hacia la derecha y hacia la izquierda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuál es la distancia entre $-4$ y $3$?",
+     "pasos": [
+      "El mayor es $3$ y el menor $-4$.",
+      "$3-(-4)=3+4=7$: hay $4$ unidades de $-4$ al $0$ y $3$ más hasta el $3$."
+     ],
+     "resultado": "\\ro{$7$ unidades}"
+    },
+    {
+     "enunciado": "¿Cuál es la distancia entre $-9$ y $-2$?",
+     "pasos": [
+      "El mayor es $-2$ (está más cerca del cero).",
+      "$-2-(-9)=-2+9=7$."
+     ],
+     "resultado": "\\ro{$7$ unidades}"
+    },
+    {
+     "enunciado": "¿Qué enteros están a $5$ unidades de $-1$?",
+     "pasos": [
+      "Hacia la derecha: $-1+5=4$.",
+      "Hacia la izquierda: $-1-5=-6$."
+     ],
+     "resultado": "\\ro{$4$ y $-6$}"
+    }
+   ],
+   "error_frecuente": "Restar solo los números sin signo: entre $-4$ y $3$ no hay $4-3=1$ unidad, sino $7$. Cuando están a distintos lados del cero, las distancias se suman.",
+   "consejo": "Si dudas, dibuja la recta y cuenta los saltos de uno en uno: es la forma más segura de comprobar."
+  },
+  {
+   "subtema": "7B-NUM-ENT-05",
+   "objetivo": "Sumar números enteros con fichas y con la regla de los signos.",
+   "explicacion": [
+    "Para sumar enteros se pueden usar \\textbf{fichas}: [[fig:7B-NUM-ENT-F003]]\\ vale $+1$ y [[fig:7B-NUM-ENT-F004]]\\ vale $-1$. Un par [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F004]]\\ es un \\textbf{par nulo} y vale $0$, porque $(+1)+(-1)=0$. Para sumar se juntan las fichas de ambos números, se eliminan los pares nulos y se cuenta lo que queda.",
+    "De las fichas sale la \\textbf{regla}: si los números tienen el \\textbf{mismo signo}, se suman sus valores absolutos y se conserva el signo. Si tienen \\textbf{distinto signo}, se restan sus valores absolutos (mayor menos menor) y el resultado lleva el signo del que tiene mayor valor absoluto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla de la adición",
+     "contenido": "\\text{igual signo: se suman y se conserva el signo}\\\\\\text{distinto signo: se restan y gana el signo del mayor valor absoluto}"
+    }
+   ],
+   "pasos": [
+    "Mira los signos de los dos sumandos.",
+    "Si son iguales, suma los valores absolutos y deja el signo común.",
+    "Si son distintos, resta el menor valor absoluto al mayor y pon el signo del número con mayor valor absoluto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-3)+5$ con fichas.",
+     "pasos": [
+      "$-3$ son [[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]][[fig:7B-NUM-ENT-F004]]\\ y $5$ son [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]].",
+      "Se forman $3$ pares nulos, que valen $0$, y quedan [[fig:7B-NUM-ENT-F003]][[fig:7B-NUM-ENT-F003]]."
+     ],
+     "resultado": "$(-3)+5=\\ro{2}$"
+    },
+    {
+     "enunciado": "Calcula $(-7)+(-5)$.",
+     "pasos": [
+      "Ambos son negativos (igual signo): se suman los valores absolutos, $7+5=12$.",
+      "Se conserva el signo negativo: es como juntar $7$ y $5$ fichas negativas."
+     ],
+     "resultado": "$(-7)+(-5)=\\ro{-12}$"
+    },
+    {
+     "enunciado": "Calcula $15+(-22)$.",
+     "pasos": [
+      "Distinto signo: se restan los valores absolutos, $22-15=7$.",
+      "Gana el signo de $-22$, que tiene mayor valor absoluto: hay más fichas negativas."
+     ],
+     "resultado": "$15+(-22)=\\ro{-7}$"
+    }
+   ],
+   "error_frecuente": "Sumar siempre los valores absolutos: $15+(-22)$ no es $37$ ni $-37$. Con signos distintos, los números se «compensan» y se restan.",
+   "consejo": "Antes de calcular, anticipa el signo del resultado: ¿hay más «positivo» o más «negativo»? Así detectas errores de inmediato."
+  },
+  {
+   "subtema": "7B-NUM-ENT-06",
+   "objetivo": "Representar la adición de enteros como desplazamientos en la recta numérica.",
+   "explicacion": [
+    "La adición también se puede ver como un \\textbf{desplazamiento} en la recta numérica. Se parte en el \\textbf{primer sumando} y el segundo sumando indica cuánto y hacia dónde moverse.",
+    "Si el segundo sumando es \\textbf{positivo} se avanza hacia la \\textbf{derecha}; si es \\textbf{negativo}, hacia la \\textbf{izquierda}. La cantidad de unidades es su valor absoluto. El punto de llegada es el resultado."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Adición en la recta",
+     "contenido": "a+b:\\ \\text{desde }a\\text{ se avanzan }|b|\\text{ unidades}\\\\\\text{a la derecha si }b>0\\text{, a la izquierda si }b<0"
+    }
+   ],
+   "pasos": [
+    "Marca el primer sumando en la recta.",
+    "Mira el signo del segundo sumando para saber la dirección.",
+    "Avanza tantas unidades como indica su valor absoluto y lee dónde llegas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $3+(-7)$ en la recta numérica.",
+     "pasos": [
+      "Se parte en $3$.",
+      "El segundo sumando es $-7$: se avanzan $7$ unidades hacia la izquierda.",
+      "$3\\to2\\to1\\to0\\to-1\\to-2\\to-3\\to-4$."
+     ],
+     "resultado": "$3+(-7)=\\ro{-4}$"
+    },
+    {
+     "enunciado": "Calcula $(-1)+(-4)$ en la recta numérica.",
+     "pasos": [
+      "Se parte en $-1$.",
+      "Se avanzan $4$ unidades hacia la izquierda: se llega a $-5$."
+     ],
+     "resultado": "$(-1)+(-4)=\\ro{-5}$"
+    },
+    {
+     "enunciado": "Calcula $(-6)+6$ y explica el resultado.",
+     "pasos": [
+      "Se parte en $-6$ y se avanzan $6$ unidades hacia la derecha.",
+      "Se llega exactamente al $0$, porque $-6$ y $6$ son opuestos."
+     ],
+     "resultado": "$(-6)+6=\\ro{0}$"
+    }
+   ],
+   "error_frecuente": "Partir desde el cero en vez del primer sumando. En $3+(-7)$ hay que comenzar en $3$; si se parte en $0$ se obtiene $-7$, que es incorrecto.",
+   "consejo": "Dibuja flechas: una desde el $0$ hasta el primer sumando y otra, a continuación, del largo del segundo. La punta de la segunda flecha es el resultado."
+  },
+  {
+   "subtema": "7B-NUM-ENT-07",
+   "objetivo": "Aplicar las propiedades de la adición de enteros para calcular de forma más simple.",
+   "explicacion": [
+    "La adición de enteros cumple las mismas propiedades que la de los naturales, y además una nueva. \\textbf{Conmutativa}: el orden de los sumandos no altera la suma, $a+b=b+a$. \\textbf{Asociativa}: se pueden agrupar de distintas formas, $(a+b)+c=a+(b+c)$. \\textbf{Elemento neutro}: sumar $0$ no cambia el número.",
+    "La nueva es el \\textbf{elemento inverso}: todo entero tiene un opuesto, y la suma de ambos es cero, $a+(-a)=0$.",
+    "Gracias a estas propiedades se pueden \\textbf{reordenar y agrupar} los sumandos para formar ceros o números redondos, y así calcular mentalmente."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades de la adición",
+     "contenido": "a+b=b+a\\qquad (a+b)+c=a+(b+c)\\qquad a+0=a\\qquad a+(-a)=0"
+    }
+   ],
+   "pasos": [
+    "Busca pares de opuestos (suman $0$) o números que juntos den una cantidad redonda.",
+    "Reordena los sumandos (conmutativa) y agrúpalos con paréntesis (asociativa).",
+    "Suma los grupos y luego los resultados."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-8)+15+8$ usando las propiedades.",
+     "pasos": [
+      "$-8$ y $8$ son opuestos: conviene juntarlos.",
+      "$(-8)+15+8=\\az{[(-8)+8]}+15$ (conmutativa y asociativa).",
+      "$=\\az{0}+15=15$ (inverso y neutro)."
+     ],
+     "resultado": "\\ro{$15$}"
+    },
+    {
+     "enunciado": "Calcula $(-13)+27+(-7)+3$.",
+     "pasos": [
+      "Se agrupan los negativos y los positivos: $\\az{[(-13)+(-7)]}+\\az{[27+3]}$.",
+      "$(-13)+(-7)=-20$ y $27+3=30$.",
+      "$(-20)+30=10$."
+     ],
+     "resultado": "\\ro{$10$}"
+    },
+    {
+     "enunciado": "Calcula $(-25)+17+(-75)+83$.",
+     "pasos": [
+      "$(-25)+(-75)=-100$ y $17+83=100$ forman números redondos.",
+      "$(-100)+100=0$."
+     ],
+     "resultado": "\\ro{$0$}"
+    }
+   ],
+   "error_frecuente": "Cambiar el signo de un número al moverlo de lugar. Al reordenar, cada número viaja con su signo: el $-7$ sigue siendo $-7$ en su nueva posición.",
+   "consejo": "Antes de sumar de izquierda a derecha, mira toda la expresión buscando opuestos o complementos a $10$ o $100$: el cálculo se vuelve mental."
+  },
+  {
+   "subtema": "7B-NUM-ENT-08",
+   "objetivo": "Restar números enteros transformando la sustracción en una adición del opuesto.",
+   "explicacion": [
+    "En los enteros, \\textbf{restar un número es lo mismo que sumar su opuesto}. Así, toda sustracción se transforma en una adición y se resuelve con la regla de la suma.",
+    "Restar un positivo equivale a sumar un negativo: $5-8=5+(-8)$. Y restar un negativo equivale a sumar un positivo: $9-(-5)=9+5$.",
+    "Con fichas se entiende por qué: quitar fichas negativas deja el número más «positivo», igual que agregar fichas positivas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Sustracción de enteros",
+     "contenido": "a-b=a+(-b)\\qquad a-(-b)=a+b"
+    }
+   ],
+   "pasos": [
+    "Mantén el primer número (minuendo) tal como está.",
+    "Cambia la resta por suma y el segundo número (sustraendo) por su opuesto.",
+    "Resuelve la adición con la regla de los signos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $5-8$.",
+     "pasos": [
+      "Restar $8$ es sumar $-8$: $5-8=5+(-8)$.",
+      "Distinto signo: $8-5=3$, y gana el signo negativo."
+     ],
+     "resultado": "$5-8=\\ro{-3}$"
+    },
+    {
+     "enunciado": "Calcula $(-7)-(-3)$.",
+     "pasos": [
+      "Restar $-3$ es sumar su opuesto, $3$: $(-7)+3$.",
+      "Distinto signo: $7-3=4$, y gana el negativo."
+     ],
+     "resultado": "$(-7)-(-3)=\\ro{-4}$"
+    },
+    {
+     "enunciado": "Calcula $9-(-5)$.",
+     "pasos": [
+      "Restar $-5$ es sumar $5$: $9+5$.",
+      "$9+5=14$."
+     ],
+     "resultado": "$9-(-5)=\\ro{14}$"
+    }
+   ],
+   "error_frecuente": "Cambiar el signo de los dos números. En $(-7)-(-3)$ solo cambia el sustraendo: queda $(-7)+3$, no $7+3$.",
+   "consejo": "Escribe siempre el paso intermedio $a+(-b)$ antes de calcular: es la línea que evita casi todos los errores de signo."
+  },
+  {
+   "subtema": "7B-NUM-ENT-09",
+   "objetivo": "Usar la sustracción para calcular variaciones y diferencias en contextos.",
+   "explicacion": [
+    "Para saber \\textbf{cuánto cambió} una cantidad (temperatura, altura, saldo) se calcula la \\textbf{variación}: valor final menos valor inicial.",
+    "El signo del resultado tiene significado: si la variación es \\textbf{positiva}, la cantidad \\textbf{aumentó}; si es \\textbf{negativa}, \\textbf{disminuyó}; y si es cero, no cambió.",
+    "Cuando solo interesa \\textbf{cuánto} se diferencian dos valores (sin importar si subió o bajó), se usa la distancia: el mayor menos el menor."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Variación",
+     "contenido": "\\text{variación}=\\text{valor final}-\\text{valor inicial}"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál es el valor inicial y cuál el final.",
+    "Calcula final menos inicial, transformando la resta en suma del opuesto si hace falta.",
+    "Interpreta el signo: positivo es aumento, negativo es disminución."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En la mañana la temperatura era $-5^\\circ$C y en la tarde $7^\\circ$C. ¿Cuánto varió?",
+     "pasos": [
+      "Inicial: $-5$; final: $7$.",
+      "Variación: $7-(-5)=7+5=12$.",
+      "Es positiva: la temperatura subió."
+     ],
+     "resultado": "la temperatura \\ro{subió $12^\\circ$C}"
+    },
+    {
+     "enunciado": "La temperatura pasó de $4^\\circ$C a $-9^\\circ$C. ¿Cuánto varió?",
+     "pasos": [
+      "Variación: $-9-4=-9+(-4)=-13$.",
+      "Es negativa: la temperatura bajó."
+     ],
+     "resultado": "la temperatura \\ro{bajó $13^\\circ$C}"
+    },
+    {
+     "enunciado": "Un ascensor va del piso $-2$ (subterráneo) al piso $6$. ¿Cuántos pisos recorrió y en qué sentido?",
+     "pasos": [
+      "Variación: $6-(-2)=6+2=8$.",
+      "Es positiva: subió."
+     ],
+     "resultado": "\\ro{subió $8$ pisos}"
+    }
+   ],
+   "error_frecuente": "Restar en el orden en que aparecen los datos en el texto y no «final menos inicial». Si se hace $-5-7$ en el primer ejemplo, se obtiene $-12$ y se concluye que bajó, lo que es falso.",
+   "consejo": "Comprueba con la recta numérica o el termómetro: de $-5$ a $7$ se sube, así que la variación tiene que ser positiva."
+  },
+  {
+   "subtema": "7B-NUM-ENT-10",
+   "objetivo": "Calcular expresiones con varias adiciones y sustracciones de números enteros.",
+   "explicacion": [
+    "Cuando una expresión tiene varias sumas y restas, conviene transformarla en una \\textbf{suma de enteros}: cada sustracción se cambia por la suma del opuesto.",
+    "Luego, gracias a las propiedades conmutativa y asociativa, se \\textbf{agrupan} todos los positivos por un lado y todos los negativos por otro. Se suma cada grupo y, al final, se suman los dos resultados.",
+    "Este método evita ir calculando de a dos números con cambios de signo en cada paso."
+   ],
+   "pasos": [
+    "Transforma cada sustracción en suma del opuesto.",
+    "Agrupa los positivos y suma; agrupa los negativos y suma.",
+    "Suma ambos resultados con la regla de los signos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $8-12+5-(-3)-9$.",
+     "pasos": [
+      "Como suma: $8+(-12)+5+3+(-9)$.",
+      "Positivos: $8+5+3=16$. Negativos: $(-12)+(-9)=-21$.",
+      "$16+(-21)=-5$."
+     ],
+     "resultado": "\\ro{$-5$}"
+    },
+    {
+     "enunciado": "Calcula $-7+4-10+13$.",
+     "pasos": [
+      "Positivos: $4+13=17$. Negativos: $(-7)+(-10)=-17$.",
+      "$17+(-17)=0$."
+     ],
+     "resultado": "\\ro{$0$}"
+    },
+    {
+     "enunciado": "Una cuenta tiene $\\$\\,20{.}000$. Se gastan $\\$\\,35{.}000$, se depositan $\\$\\,10{.}000$ y se gastan $\\$\\,5{.}000$. ¿Cuál es el saldo final?",
+     "pasos": [
+      "Como suma de enteros (en miles): $20+(-35)+10+(-5)$.",
+      "Positivos: $20+10=30$. Negativos: $(-35)+(-5)=-40$.",
+      "$30+(-40)=-10$: el saldo es negativo, la cuenta queda sobregirada."
+     ],
+     "resultado": "saldo \\ro{$-\\$\\,10{.}000$}"
+    }
+   ],
+   "error_frecuente": "Perder el signo de un número al agruparlo. Conviene subrayar o encerrar cada número junto con el signo que tiene adelante antes de reordenar.",
+   "consejo": "Cuenta cuántos números había en la expresión original y cuántos agrupaste: si no coinciden, olvidaste uno."
+  },
+  {
+   "subtema": "7B-NUM-ENT-11",
+   "objetivo": "Resolver operaciones combinadas de adición y sustracción con paréntesis.",
+   "explicacion": [
+    "Cuando una expresión tiene paréntesis $(\\ )$ o corchetes $[\\ ]$, primero se resuelve lo que está \\textbf{dentro}, comenzando por los más interiores. Después se hacen las adiciones y sustracciones de izquierda a derecha.",
+    "Un signo $-$ delante de un paréntesis indica que se resta todo su resultado: por eso cambia el signo de cada término de su interior. Un signo $+$ delante del paréntesis no cambia nada."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signo delante de un paréntesis",
+     "contenido": "-(a-b)=-a+b\\qquad -(-a)=a\\qquad +(a-b)=a-b"
+    }
+   ],
+   "pasos": [
+    "Resuelve el paréntesis más interior y escribe su resultado.",
+    "Repite con los corchetes u otros paréntesis.",
+    "Con la expresión sin paréntesis, transforma las restas en sumas del opuesto y calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $10-(4-9)$.",
+     "pasos": [
+      "Paréntesis: $4-9=-5$.",
+      "Queda $10-(-5)=10+5$.",
+      "$10+5=15$."
+     ],
+     "resultado": "\\ro{$15$}"
+    },
+    {
+     "enunciado": "Calcula $15-[8-(-3)]$.",
+     "pasos": [
+      "Dentro del corchete: $8-(-3)=8+3=11$.",
+      "Queda $15-11=4$."
+     ],
+     "resultado": "\\ro{$4$}"
+    },
+    {
+     "enunciado": "Calcula $-6-[(-2)+(7-12)]$.",
+     "pasos": [
+      "Paréntesis interior: $7-12=-5$.",
+      "Corchete: $(-2)+(-5)=-7$.",
+      "Queda $-6-(-7)=-6+7=1$."
+     ],
+     "resultado": "\\ro{$1$}"
+    }
+   ],
+   "error_frecuente": "Cambiar solo el signo del primer término del paréntesis: $-(4-9)$ es $-4+9$, no $-4-9$. El $-$ de afuera afecta a todos los términos.",
+   "consejo": "Resolver primero el interior del paréntesis, como en los ejemplos, suele ser más seguro que eliminar paréntesis cambiando signos."
+  },
+  {
+   "subtema": "7B-NUM-ENT-12",
+   "objetivo": "Encontrar el término desconocido en adiciones y sustracciones de enteros usando operaciones inversas.",
+   "explicacion": [
+    "En una igualdad como $\\square+(-8)=-3$ falta un número. Para encontrarlo se usan las \\textbf{operaciones inversas}: la adición y la sustracción se «deshacen» entre sí.",
+    "Si falta un \\textbf{sumando}, se resta al resultado el sumando conocido. Si falta el \\textbf{minuendo} (el primer número de una resta), se suma el sustraendo al resultado. Si falta el \\textbf{sustraendo}, se resta el resultado al minuendo.",
+    "Siempre se puede \\textbf{comprobar} reemplazando el número encontrado en la igualdad original."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Término desconocido",
+     "contenido": "\\square+a=b\\Rightarrow\\square=b-a\\qquad \\square-a=b\\Rightarrow\\square=b+a\\qquad a-\\square=b\\Rightarrow\\square=a-b"
+    }
+   ],
+   "pasos": [
+    "Identifica qué término falta: sumando, minuendo o sustraendo.",
+    "Aplica la operación inversa correspondiente.",
+    "Comprueba reemplazando en la igualdad original."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra el número que falta: $\\square+(-8)=-3$.",
+     "pasos": [
+      "Falta un sumando: $\\square=-3-(-8)=-3+8=5$.",
+      "Comprobación: $5+(-8)=-3$ \\checkmark"
+     ],
+     "resultado": "$\\square=\\ro{5}$"
+    },
+    {
+     "enunciado": "Encuentra el número que falta: $\\square-6=-10$.",
+     "pasos": [
+      "Falta el minuendo: se suma el sustraendo al resultado, $\\square=-10+6=-4$.",
+      "Comprobación: $-4-6=-10$ \\checkmark"
+     ],
+     "resultado": "$\\square=\\ro{-4}$"
+    },
+    {
+     "enunciado": "Encuentra el número que falta: $-4-\\square=7$.",
+     "pasos": [
+      "Falta el sustraendo: $\\square=-4-7=-11$.",
+      "Comprobación: $-4-(-11)=-4+11=7$ \\checkmark"
+     ],
+     "resultado": "$\\square=\\ro{-11}$"
+    }
+   ],
+   "error_frecuente": "Aplicar la misma regla para el minuendo y el sustraendo. En $-4-\\square=7$ no se suma: el número que falta es $-4-7$. La comprobación muestra de inmediato si la regla fue la correcta.",
+   "consejo": "Haz siempre la comprobación: toma segundos y te asegura el resultado."
+  },
+  {
+   "subtema": "7B-NUM-ENT-13",
+   "objetivo": "Resolver problemas con adiciones y sustracciones de números enteros siguiendo cuatro pasos.",
+   "explicacion": [
+    "Para resolver un problema con enteros conviene seguir cuatro pasos: \\textbf{1)} entender qué se pregunta, \\textbf{2)} identificar los datos y representarlos con su signo, \\textbf{3)} plantear y resolver la operación, y \\textbf{4)} comprobar que la respuesta tiene sentido en la situación.",
+    "Representar los datos con signo es la clave: subir, ganar o depositar son positivos; bajar, perder o gastar son negativos. Así el problema se convierte en una suma de enteros."
+   ],
+   "pasos": [
+    "Lee el problema y escribe con tus palabras qué se pregunta.",
+    "Representa cada dato con un entero: valor inicial y cada cambio con su signo.",
+    "Suma todos los enteros (o calcula la variación) y resuelve.",
+    "Responde con una oración completa y revisa si el resultado es razonable."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un buzo está a $18$ m bajo el nivel del mar. Sube $7$ m y luego baja $12$ m. ¿A qué profundidad queda?",
+     "pasos": [
+      "Posición inicial: $-18$; sube $7$: $+7$; baja $12$: $-12$.",
+      "$-18+7+(-12)=-11+(-12)=-23$.",
+      "Comprobación: bajó más de lo que subió, así que debe quedar más abajo que al inicio."
+     ],
+     "resultado": "queda a \\ro{$23$ m bajo el nivel del mar} ($-23$ m)"
+    },
+    {
+     "enunciado": "A las 6:00 en Calama la temperatura era $-4^\\circ$C. Al mediodía había subido $15^\\circ$C y a las 22:00 había bajado $9^\\circ$C respecto del mediodía. ¿Qué temperatura marcaba a las 22:00?",
+     "pasos": [
+      "Mediodía: $-4+15=11^\\circ$C.",
+      "22:00: $11-9=2^\\circ$C.",
+      "Comprobación: en total subió $15$ y bajó $9$, es decir, $6$ grados más que a las 6:00: $-4+6=2$."
+     ],
+     "resultado": "marcaba \\ro{$2^\\circ$C}"
+    },
+    {
+     "enunciado": "Arquímedes nació el año $287$ a. C. y murió el año $212$ a. C. ¿Cuántos años vivió?",
+     "pasos": [
+      "Antes de Cristo es negativo: nació en $-287$ y murió en $-212$.",
+      "Años vividos = año de muerte menos año de nacimiento: $-212-(-287)=-212+287=75$."
+     ],
+     "resultado": "vivió \\ro{$75$ años}"
+    }
+   ],
+   "error_frecuente": "En fechas antes de Cristo, restar los números como si fueran positivos y obtener un resultado negativo de años vividos. Representar los años con signo negativo evita la confusión.",
+   "consejo": "Termina siempre con una oración que responda la pregunta e incluya la unidad (metros, grados, años): así revisas que respondiste lo que se pedía."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
