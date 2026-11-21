@@ -1,0 +1,330 @@
+{
+ "contenido": "3M-ALG-FEXP",
+ "bloques": [
+  {
+   "subtema": "3M-ALG-FEXP-01",
+   "objetivo": "Reconocer y evaluar funciones exponenciales.",
+   "explicacion": [
+    "Una \\textbf{función exponencial} básica tiene la forma $f(x)=b^x$, con $b>0$ y $b\\neq1$: la variable está en el \\textbf{exponente}, no en la base. Por eso es distinta de una función potencia como $x^2$.",
+    "Se excluyen las bases negativas, porque no dan valores reales para todo exponente (por ejemplo, $(-4)^{1/2}$), y la base $1$, porque $1^x=1$ es constante.",
+    "Para evaluarla se usan las propiedades de las potencias: exponentes negativos invierten la base y exponentes fraccionarios son raíces."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función exponencial",
+     "contenido": "f(x)=b^x,\\quad b>0,\\ b\\ne1"
+    }
+   ],
+   "pasos": [
+    "Reemplaza $x$ por el valor dado.",
+    "Si el exponente es negativo, invierte la base.",
+    "Si es fraccionario, calcula la raíz."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2^{-2}$, $9^{1/2}$ y $4^{0{,}5}$.",
+     "pasos": [
+      "$2^{-2}=\\dfrac1{2^2}$; $9^{1/2}=\\sqrt9$; $4^{0{,}5}=\\sqrt4$."
+     ],
+     "resultado": "$\\ro{\\dfrac{1}{4}}$, $\\ro{3}$ y $\\ro{2}$"
+    },
+    {
+     "enunciado": "Si $f(x)=\\left(\\dfrac{1}{2}\\right)^x$, calcula $f(3)$ y $f(-2)$.",
+     "pasos": [
+      "$f(3)=\\dfrac18$.",
+      "$f(-2)=2^2$."
+     ],
+     "resultado": "$f(3)=\\ro{\\dfrac{1}{8}}$; $f(-2)=\\ro{4}$"
+    },
+    {
+     "enunciado": "¿Cuáles son funciones exponenciales: $f(x)=x^3$, $g(x)=3^x$, $h(x)=1^x$?",
+     "pasos": [
+      "$f$ tiene la variable en la base; $h$ es constante."
+     ],
+     "resultado": "solo \\ro{$g$}"
+    }
+   ],
+   "error_frecuente": "Calcular $2^{-2}$ como $-4$: el exponente negativo invierte, no cambia el signo.",
+   "consejo": "Una exponencial nunca toma valores negativos ni cero."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-02",
+   "objetivo": "Graficar la función exponencial y analizar su asíntota y monotonía.",
+   "explicacion": [
+    "Toda función $f(x)=b^x$ tiene dominio $\\mathbb R$ y recorrido $\\left]0,+\\infty\\right[$: siempre es positiva. Pasa por $(0,1)$, porque $b^0=1$, y no corta al eje $X$.",
+    "La recta $y=0$ es una \\textbf{asíntota horizontal}: la gráfica se acerca a ella tanto como se quiera sin tocarla.",
+    "Si $b>1$, la función es \\textbf{creciente}; si $0<b<1$, es \\textbf{decreciente}. Los puntos $\\left(-1,\\dfrac1b\\right)$, $(0,1)$ y $(1,b)$ sirven de referencia para graficar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades de $b^x$",
+     "contenido": "\\mathrm{Dom}=\\mathbb{R},\\ \\ \\mathrm{Rec}=\\left]0,+\\infty\\right[,\\ \\ \\text{asíntota }y=0,\\ \\ (0,1)"
+    }
+   ],
+   "pasos": [
+    "Compara la base con $1$ para la monotonía.",
+    "Calcula los puntos en $x=-1$, $0$ y $1$.",
+    "Traza la curva acercándose a $y=0$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe la gráfica de $f(x)=3^x$.",
+     "pasos": [
+      "Puntos $\\left(-1,\\dfrac13\\right)$, $(0,1)$, $(1,3)$.",
+      "$3>1$."
+     ],
+     "resultado": "\\ro{creciente}, asíntota $y=0$"
+    },
+    {
+     "enunciado": "Describe la gráfica de $f(x)=\\left(\\dfrac{1}{2}\\right)^x$.",
+     "pasos": [
+      "Puntos $(-1,2)$, $(0,1)$, $\\left(1,\\dfrac12\\right)$.",
+      "Base entre $0$ y $1$."
+     ],
+     "resultado": "\\ro{decreciente}, asíntota $y=0$"
+    },
+    {
+     "enunciado": "¿Tiene solución $5^x=-2$?",
+     "pasos": [
+      "El recorrido de $5^x$ es $\\left]0,+\\infty\\right[$."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Dibujar la curva cortando el eje $X$.",
+   "consejo": "$b^x$ y $\\left(\\dfrac1b\\right)^x$ son simétricas respecto del eje $Y$."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-03",
+   "objetivo": "Analizar el efecto de los parámetros en $f(x)=A\\cdot b^{x-h}+k$.",
+   "explicacion": [
+    "En $f(x)=A\\cdot b^{x-h}+k$: $h$ traslada la gráfica horizontalmente ($h>0$, a la derecha) y $k$ la traslada verticalmente, por lo que la asíntota pasa a ser $y=k$.",
+    "$|A|$ estira o comprime verticalmente, y si $A<0$ la gráfica se refleja respecto de la asíntota: el recorrido queda bajo ella, $\\left]-\\infty,k\\right[$. El dominio sigue siendo $\\mathbb R$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Forma general",
+     "contenido": "f(x)=A\\cdot b^{x-h}+k\\qquad\\text{asíntota }y=k"
+    }
+   ],
+   "pasos": [
+    "Identifica $A$, $h$ y $k$.",
+    "Escribe la asíntota $y=k$.",
+    "Según el signo de $A$, el recorrido está sobre o bajo la asíntota."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para $f(x)=2^{x-3}+4$, determina asíntota, recorrido y $f(0)$.",
+     "pasos": [
+      "$k=4$ y $A=1>0$.",
+      "$f(0)=2^{-3}+4=\\dfrac18+4$."
+     ],
+     "resultado": "asíntota $y=4$; recorrido $\\left]4,+\\infty\\right[$; $f(0)=\\ro{\\dfrac{33}{8}}$"
+    },
+    {
+     "enunciado": "Para $f(x)=-3^x+2$, determina recorrido y $f(0)$.",
+     "pasos": [
+      "$A=-1$ refleja: la gráfica queda bajo $y=2$.",
+      "$f(0)=-1+2$."
+     ],
+     "resultado": "recorrido $\\ro{\\left]-\\infty,2\\right[}$; $f(0)=\\ro{1}$"
+    },
+    {
+     "enunciado": "Escribe la función que resulta de trasladar $y=2^x$ dos unidades a la izquierda y una hacia abajo.",
+     "pasos": [
+      "$h=-2$ y $k=-1$."
+     ],
+     "resultado": "$\\ro{f(x)=2^{x+2}-1}$"
+    }
+   ],
+   "error_frecuente": "Leer $2^{x-3}$ como traslación a la izquierda: el signo interior se lee al revés.",
+   "consejo": "Dibuja primero la asíntota $y=k$ con línea punteada."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-04",
+   "objetivo": "Resolver ecuaciones exponenciales.",
+   "explicacion": [
+    "Como la función exponencial es inyectiva (no repite valores), si dos potencias de igual base son iguales, sus exponentes también lo son: $b^u=b^v\\Rightarrow u=v$.",
+    "Por eso, si ambos lados se pueden escribir con la \\textbf{misma base}, se igualan los exponentes. Si la potencia aparece varias veces, se factoriza o se sustituye $u=b^x$. Si no hay base común, se usan logaritmos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Igualdad de potencias",
+     "contenido": "b^u=b^v\\Rightarrow u=v"
+    }
+   ],
+   "pasos": [
+    "Escribe ambos lados con la misma base.",
+    "Iguala los exponentes.",
+    "Resuelve y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $4^x=8$.",
+     "pasos": [
+      "$2^{2x}=2^3\\Rightarrow2x=3$."
+     ],
+     "resultado": "$\\ro{x=\\dfrac32}$"
+    },
+    {
+     "enunciado": "Resuelve $2^x+2^{x+1}=24$.",
+     "pasos": [
+      "$2^x+2\\cdot2^x=3\\cdot2^x=24$.",
+      "$2^x=8$."
+     ],
+     "resultado": "$\\ro{x=3}$"
+    },
+    {
+     "enunciado": "Resuelve $9^{x-1}=27^x$.",
+     "pasos": [
+      "$3^{2x-2}=3^{3x}$.",
+      "$2x-2=3x$."
+     ],
+     "resultado": "$\\ro{x=-2}$"
+    }
+   ],
+   "error_frecuente": "Igualar exponentes cuando las bases son distintas.",
+   "consejo": "Busca la base común más pequeña: $4$, $8$, $16$ son potencias de $2$."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-05",
+   "objetivo": "Determinar un modelo exponencial a partir de datos.",
+   "explicacion": [
+    "En $f(x)=C\\cdot a^x$, el valor inicial es $C=f(0)$, porque $a^0=1$.",
+    "El factor $a$ se obtiene comparando dos valores: al dividir $f(x_2)$ por $f(x_1)$ se cancela $C$ y queda una potencia de $a$. En una tabla con $x$ consecutivos, el cociente entre valores sucesivos es constante e igual a $a$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Modelo exponencial",
+     "contenido": "f(x)=C\\cdot a^x\\qquad C=f(0)\\qquad a=\\dfrac{f(x+1)}{f(x)}"
+    }
+   ],
+   "pasos": [
+    "Lee $C=f(0)$.",
+    "Plantea $C\\cdot a^{x}=f(x)$ con otro dato.",
+    "Despeja $a$ (positivo)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra $f(x)=C\\cdot a^x$ si $f(0)=4$ y $f(2)=36$.",
+     "pasos": [
+      "$C=4$; $4a^2=36\\Rightarrow a^2=9$."
+     ],
+     "resultado": "$\\ro{f(x)=4\\cdot3^x}$"
+    },
+    {
+     "enunciado": "Encuentra $f(x)=C\\cdot a^x$ si $f(0)=80$ y $f(2)=20$.",
+     "pasos": [
+      "$C=80$; $80a^2=20\\Rightarrow a^2=\\dfrac14$."
+     ],
+     "resultado": "$\\ro{f(x)=80\\cdot\\left(\\dfrac{1}{2}\\right)^x}$"
+    },
+    {
+     "enunciado": "Una tabla muestra $f(1)=6$, $f(2)=18$ y $f(3)=54$. Encuentra el modelo.",
+     "pasos": [
+      "$a=\\dfrac{18}{6}=3$.",
+      "$C=\\dfrac{f(1)}{a}=2$."
+     ],
+     "resultado": "$\\ro{f(x)=2\\cdot3^x}$"
+    }
+   ],
+   "error_frecuente": "Calcular $a$ como diferencia entre valores: en lo exponencial se divide.",
+   "consejo": "Cociente constante: exponencial; diferencia constante: lineal."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-06",
+   "objetivo": "Modelar crecimiento y decrecimiento porcentual con funciones exponenciales.",
+   "explicacion": [
+    "Si una cantidad cambia en un porcentaje fijo en cada periodo, se multiplica siempre por el mismo factor $a$: $Q(t)=Q_0\\cdot a^t$, donde $Q_0$ es el valor inicial.",
+    "Si aumenta $r\\%$, $a=1+\\dfrac{r}{100}$; si disminuye $r\\%$, $a=1-\\dfrac{r}{100}$. Como el porcentaje se aplica sobre el valor ya cambiado, el crecimiento no es lineal."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cambio porcentual",
+     "contenido": "Q(t)=Q_0\\cdot a^t\\qquad a=1\\pm\\dfrac{r}{100}"
+    }
+   ],
+   "pasos": [
+    "Identifica el valor inicial.",
+    "Calcula el factor $a$.",
+    "Escribe el modelo y evalúa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cultivo de $400$ bacterias aumenta un $25\\%$ por hora. ¿Cuántas hay a las $3$ horas?",
+     "pasos": [
+      "$Q(t)=400\\cdot1{,}25^t$.",
+      "$400\\cdot1{,}953125$."
+     ],
+     "resultado": "$Q(3)=\\ro{781{,}25}$, es decir, unas $781$"
+    },
+    {
+     "enunciado": "Un auto de $\\$\\,10{.}000{.}000$ pierde un $20\\%$ de su valor cada año. ¿Cuánto vale a los $2$ años?",
+     "pasos": [
+      "$V(t)=10{.}000{.}000\\cdot0{,}8^t$.",
+      "$10{.}000{.}000\\cdot0{,}64$."
+     ],
+     "resultado": "$\\ro{\\$\\,6{.}400{.}000}$"
+    },
+    {
+     "enunciado": "Un precio sube $10\\%$ y luego baja $10\\%$. ¿Vuelve al valor original?",
+     "pasos": [
+      "$1{,}1\\cdot0{,}9=0{,}99$."
+     ],
+     "resultado": "\\ro{no}: queda en el $99\\%$"
+    }
+   ],
+   "error_frecuente": "Usar $a=0{,}2$ para una disminución del $20\\%$: el factor es $0{,}8$.",
+   "consejo": "El factor responde a «¿qué porcentaje queda?»."
+  },
+  {
+   "subtema": "3M-ALG-FEXP-07",
+   "objetivo": "Modelar duplicación, vida media y crecimiento continuo.",
+   "explicacion": [
+    "Si una cantidad se \\textbf{duplica} cada $T$ unidades de tiempo, después de $t$ unidades se ha duplicado $\\dfrac tT$ veces: $Q(t)=Q_0\\cdot2^{t/T}$.",
+    "Si se reduce a la mitad cada $T$ (la \\textbf{vida media}), $Q(t)=Q_0\\cdot\\left(\\dfrac12\\right)^{t/T}$.",
+    "Con la base $e\\approx2{,}718$, el modelo $Q(t)=Q_0e^{kt}$ describe un crecimiento continuo si $k>0$ y un decrecimiento continuo si $k<0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Modelos",
+     "contenido": "Q_0\\cdot2^{t/T}\\qquad Q_0\\cdot\\left(\\dfrac12\\right)^{t/T}\\qquad Q_0e^{kt}"
+    }
+   ],
+   "pasos": [
+    "Identifica $Q_0$ y el periodo $T$.",
+    "Elige base $2$ o $\\dfrac12$.",
+    "Calcula $\\dfrac tT$ y evalúa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una población de $120$ bacterias se duplica cada $4$ horas. Escribe el modelo y calcula la población a las $12$ horas.",
+     "pasos": [
+      "$Q(t)=120\\cdot2^{t/4}$.",
+      "$Q(12)=120\\cdot2^3$."
+     ],
+     "resultado": "$\\ro{960}$ bacterias"
+    },
+    {
+     "enunciado": "Una sustancia de $80$ g tiene una vida media de $5$ años. ¿Cuánto queda a los $15$ años?",
+     "pasos": [
+      "$\\dfrac{15}{5}=3$ vidas medias.",
+      "$80\\cdot\\dfrac18$."
+     ],
+     "resultado": "$\\ro{10}$ g"
+    },
+    {
+     "enunciado": "Una inversión crece según $Q(t)=1{.}000e^{0{,}05t}$. ¿Crece o decrece? ¿Cuánto vale al inicio?",
+     "pasos": [
+      "$k=0{,}05>0$.",
+      "$Q(0)=1{.}000e^0$."
+     ],
+     "resultado": "\\ro{crece}; vale $\\ro{1{.}000}$ al inicio"
+    }
+   ],
+   "error_frecuente": "Usar $2^t$ en lugar de $2^{t/T}$: eso duplicaría en cada unidad de tiempo.",
+   "consejo": "Cuenta cuántos periodos completos pasaron."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

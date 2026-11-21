@@ -1,0 +1,640 @@
+{
+ "contenido": "3M-NUM-COMP",
+ "bloques": [
+  {
+   "subtema": "3M-NUM-COMP-01",
+   "objetivo": "Comprender la unidad imaginaria y escribir raíces cuadradas de números negativos.",
+   "explicacion": [
+    "La ecuación $x^2+1=0$ no tiene solución real, porque el cuadrado de un número real nunca es negativo. Para resolverla se amplía el sistema numérico definiendo la \\textbf{unidad imaginaria} $i$, con $i^2=-1$.",
+    "Así, toda raíz cuadrada de un número negativo se escribe con $i$: $\\sqrt{-a}=\\sqrt a\\cdot i$, para $a>0$.",
+    "Atención: la propiedad $\\sqrt a\\cdot\\sqrt b=\\sqrt{ab}$ \\textbf{no} vale si ambos son negativos. Primero se escribe cada raíz con $i$ y después se multiplica."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Unidad imaginaria",
+     "contenido": "i^2=-1\\qquad\\sqrt{-a}=\\sqrt{a}\\cdot i\\quad(a>0)"
+    }
+   ],
+   "pasos": [
+    "Separa el signo: $\\sqrt{-a}=\\sqrt a\\cdot\\sqrt{-1}$.",
+    "Reemplaza $\\sqrt{-1}$ por $i$.",
+    "Simplifica la raíz real."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $\\sqrt{-49}$ usando $i$.",
+     "pasos": [
+      "$\\sqrt{49}\\cdot i$."
+     ],
+     "resultado": "$\\ro{7i}$"
+    },
+    {
+     "enunciado": "Escribe $\\sqrt{-12}$ usando $i$.",
+     "pasos": [
+      "$\\sqrt{4\\cdot3}\\,i=2\\sqrt3\\,i$."
+     ],
+     "resultado": "$\\ro{2\\sqrt3\\,i}$"
+    },
+    {
+     "enunciado": "Calcula $\\sqrt{-4}\\cdot\\sqrt{-9}$.",
+     "pasos": [
+      "$2i\\cdot3i=6i^2=6\\cdot(-1)$.",
+      "No se puede escribir $\\sqrt{36}=6$: el signo sería incorrecto."
+     ],
+     "resultado": "$\\ro{-6}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar $\\sqrt{-4}\\cdot\\sqrt{-9}=\\sqrt{36}=6$: se pierde el signo.",
+   "consejo": "Saca siempre la $i$ antes de operar."
+  },
+  {
+   "subtema": "3M-NUM-COMP-02",
+   "objetivo": "Calcular potencias de la unidad imaginaria.",
+   "explicacion": [
+    "Las potencias de $i$ se repiten cada cuatro: $i^1=i$, $i^2=-1$, $i^3=i^2\\cdot i=-i$ e $i^4=(i^2)^2=1$. Desde $i^5$ el ciclo vuelve a empezar.",
+    "Por eso, para calcular $i^n$ se divide $n$ por $4$ y solo importa el \\textbf{resto}: $i^n=i^r$. Para exponentes negativos se usa $i^{-1}=\\dfrac1i=-i$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ciclo de potencias",
+     "contenido": "i^1=i\\qquad i^2=-1\\qquad i^3=-i\\qquad i^4=1\\qquad i^n=i^{\\,r},\\ r=n\\bmod4"
+    }
+   ],
+   "pasos": [
+    "Divide el exponente por $4$.",
+    "Toma el resto $r$.",
+    "Reemplaza por $i^r$ (si $r=0$, vale $1$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $i^{23}$.",
+     "pasos": [
+      "$23=4\\cdot5+3$: resto $3$."
+     ],
+     "resultado": "$i^{23}=i^3=\\ro{-i}$"
+    },
+    {
+     "enunciado": "Calcula $i^{100}$.",
+     "pasos": [
+      "$100=4\\cdot25$: resto $0$; $(i^4)^{25}=1$."
+     ],
+     "resultado": "$\\ro{1}$"
+    },
+    {
+     "enunciado": "Calcula $i^{-1}$ e $i^{10}+i^{11}$.",
+     "pasos": [
+      "$\\dfrac1i=\\dfrac{i}{i^2}=-i$.",
+      "$i^{10}=i^2=-1$; $i^{11}=i^3=-i$."
+     ],
+     "resultado": "$\\ro{-i}$ y $\\ro{-1-i}$"
+    }
+   ],
+   "error_frecuente": "Dividir el exponente por $2$ en lugar de por $4$.",
+   "consejo": "Cuatro potencias seguidas de $i$ siempre suman $0$."
+  },
+  {
+   "subtema": "3M-NUM-COMP-03",
+   "objetivo": "Reconocer la forma binomial de un complejo y aplicar la igualdad de complejos.",
+   "explicacion": [
+    "Un número complejo en \\textbf{forma binomial} es $z=a+bi$, con $a,b$ reales: $a=\\mathrm{Re}(z)$ es la parte real y $b=\\mathrm{Im}(z)$ es la parte imaginaria (el número que acompaña a $i$, sin la $i$).",
+    "Si $b=0$, $z$ es real; si $a=0$ y $b\\neq0$, es \\textbf{imaginario puro}.",
+    "Dos complejos son \\textbf{iguales} solo si tienen igual parte real e igual parte imaginaria. Una igualdad entre complejos da, por lo tanto, dos ecuaciones reales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Igualdad",
+     "contenido": "a+bi=c+di\\quad\\Longleftrightarrow\\quad a=c\\ \\text{ y }\\ b=d"
+    }
+   ],
+   "pasos": [
+    "Ordena cada lado en la forma $a+bi$.",
+    "Iguala partes reales y partes imaginarias.",
+    "Resuelve las ecuaciones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Identifica las partes de $z=-2+5i$.",
+     "pasos": [
+      "La parte imaginaria es el coeficiente de $i$."
+     ],
+     "resultado": "$\\mathrm{Re}(z)=\\ro{-2}$, $\\mathrm{Im}(z)=\\ro{5}$"
+    },
+    {
+     "enunciado": "Encuentra $x$ e $y$ reales si $(x+2)+(y-1)i=5+3i$.",
+     "pasos": [
+      "$x+2=5$ y $y-1=3$."
+     ],
+     "resultado": "$\\ro{x=3,\\ y=4}$"
+    },
+    {
+     "enunciado": "¿Para qué valor de $k$ es imaginario puro $z=(k-4)+7i$?",
+     "pasos": [
+      "La parte real debe ser $0$: $k-4=0$."
+     ],
+     "resultado": "$\\ro{k=4}$"
+    }
+   ],
+   "error_frecuente": "Decir que $\\mathrm{Im}(-2+5i)=5i$: la parte imaginaria es el número real $5$.",
+   "consejo": "Una igualdad de complejos equivale a dos ecuaciones."
+  },
+  {
+   "subtema": "3M-NUM-COMP-04",
+   "objetivo": "Representar números complejos en el plano complejo.",
+   "explicacion": [
+    "El complejo $z=a+bi$ se representa como el punto $(a,b)$, o como el vector que va del origen a ese punto, en el \\textbf{plano complejo} (plano de Argand).",
+    "El eje horizontal es el \\textbf{eje real} y el vertical el \\textbf{eje imaginario}. Los números reales están sobre el eje horizontal y los imaginarios puros sobre el vertical."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Plano complejo",
+     "contenido": "z=a+bi\\ \\Leftrightarrow\\ (a,b)"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$ y $b$.",
+    "Ubica $a$ en el eje real y $b$ en el imaginario.",
+    "Marca el punto o dibuja el vector."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿En qué cuadrante está $-2+5i$?",
+     "pasos": [
+      "Es el punto $(-2,5)$: $x<0$, $y>0$."
+     ],
+     "resultado": "en el \\ro{II cuadrante}"
+    },
+    {
+     "enunciado": "¿Dónde se ubican $4i$ y $-3$?",
+     "pasos": [
+      "$4i=(0,4)$ y $-3=(-3,0)$."
+     ],
+     "resultado": "$4i$ en el \\ro{eje imaginario}; $-3$ en el \\ro{eje real}"
+    },
+    {
+     "enunciado": "¿Qué complejo representa el punto $(1,-6)$?",
+     "pasos": [
+      "Primera coordenada: parte real; segunda: parte imaginaria."
+     ],
+     "resultado": "$\\ro{1-6i}$"
+    }
+   ],
+   "error_frecuente": "Ubicar la parte imaginaria en el eje horizontal.",
+   "consejo": "Real a lo ancho, imaginario a lo alto."
+  },
+  {
+   "subtema": "3M-NUM-COMP-05",
+   "objetivo": "Sumar y restar números complejos.",
+   "explicacion": [
+    "Para sumar o restar complejos se operan las partes reales entre sí y las imaginarias entre sí, como al reducir términos semejantes en álgebra.",
+    "Gráficamente, la suma corresponde a la \\textbf{regla del paralelogramo}, igual que la suma de vectores. Al restar, el signo menos afecta a ambas partes del sustraendo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Adición y sustracción",
+     "contenido": "(a+bi)\\pm(c+di)=(a\\pm c)+(b\\pm d)i"
+    }
+   ],
+   "pasos": [
+    "Elimina paréntesis, cambiando signos si hay una resta.",
+    "Agrupa partes reales e imaginarias.",
+    "Reduce."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(3+i)+(1+3i)$.",
+     "pasos": [
+      "$(3+1)+(1+3)i$."
+     ],
+     "resultado": "$\\ro{4+4i}$"
+    },
+    {
+     "enunciado": "Calcula $(-4+7i)-(6-3i)$.",
+     "pasos": [
+      "$-4-6+(7+3)i$."
+     ],
+     "resultado": "$\\ro{-10+10i}$"
+    },
+    {
+     "enunciado": "Calcula $(2+3i)+(1-i)-(4+5i)$.",
+     "pasos": [
+      "Reales: $2+1-4=-1$.",
+      "Imaginarias: $3-1-5=-3$."
+     ],
+     "resultado": "$\\ro{-1-3i}$"
+    }
+   ],
+   "error_frecuente": "Cambiar el signo solo de la parte real del sustraendo.",
+   "consejo": "Trata $i$ como una letra al sumar."
+  },
+  {
+   "subtema": "3M-NUM-COMP-06",
+   "objetivo": "Multiplicar un complejo por un real y por $i$, e interpretar el efecto en el plano.",
+   "explicacion": [
+    "Multiplicar por un real $k$ multiplica ambas partes: el vector se \\textbf{estira o encoge} por $|k|$, y si $k<0$ además cambia de sentido.",
+    "Multiplicar por $i$ da $i(a+bi)=ai+bi^2=-b+ai$: el punto $(a,b)$ pasa a $(-b,a)$, lo que corresponde a una \\textbf{rotación de $90^\\circ$} en sentido antihorario. Multiplicar por $i^2=-1$ rota $180^\\circ$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto por real y por $i$",
+     "contenido": "k(a+bi)=ka+kbi\\qquad i(a+bi)=-b+ai"
+    }
+   ],
+   "pasos": [
+    "Distribuye el factor.",
+    "Reemplaza $i^2=-1$ si aparece.",
+    "Ordena en forma $a+bi$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $3(1-2i)-2(4+i)$.",
+     "pasos": [
+      "$3-6i-8-2i$."
+     ],
+     "resultado": "$\\ro{-5-8i}$"
+    },
+    {
+     "enunciado": "Calcula $i(2+i)$ e interpreta el resultado.",
+     "pasos": [
+      "$2i+i^2=-1+2i$.",
+      "$(2,1)$ pasó a $(-1,2)$."
+     ],
+     "resultado": "$\\ro{-1+2i}$: rotó $90^\\circ$"
+    },
+    {
+     "enunciado": "Calcula $-1\\cdot(2+i)$ e interpreta.",
+     "pasos": [
+      "$(2,1)$ pasa a $(-2,-1)$."
+     ],
+     "resultado": "$\\ro{-2-i}$: rotó $180^\\circ$, como multiplicar por $i^2$"
+    }
+   ],
+   "error_frecuente": "Escribir $i(a+bi)=ai+bi$, olvidando que $i\\cdot i=-1$.",
+   "consejo": "Multiplicar por $i$: intercambia las partes y cambia el signo de la nueva parte real."
+  },
+  {
+   "subtema": "3M-NUM-COMP-07",
+   "objetivo": "Multiplicar números complejos en forma binomial.",
+   "explicacion": [
+    "Para multiplicar complejos se aplica la propiedad distributiva, como en un producto de binomios, y luego se reemplaza $i^2=-1$. El término $bd\\,i^2$ pasa a ser real y negativo.",
+    "Los productos notables siguen valiendo: $(a+bi)^2=a^2-b^2+2abi$ y $(a+bi)(a-bi)=a^2+b^2$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación",
+     "contenido": "(a+bi)(c+di)=(ac-bd)+(ad+bc)i"
+    }
+   ],
+   "pasos": [
+    "Multiplica cada término por cada término.",
+    "Reemplaza $i^2$ por $-1$.",
+    "Agrupa partes reales e imaginarias."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(2+3i)(1+4i)$.",
+     "pasos": [
+      "$2+8i+3i+12\\az{i^2}$.",
+      "$2+11i\\az{-12}$."
+     ],
+     "resultado": "$\\ro{-10+11i}$"
+    },
+    {
+     "enunciado": "Calcula $(1+i)^2$.",
+     "pasos": [
+      "$1+2i+i^2=1+2i-1$."
+     ],
+     "resultado": "$\\ro{2i}$"
+    },
+    {
+     "enunciado": "Calcula $(3+4i)(3-4i)$.",
+     "pasos": [
+      "Suma por diferencia: $9-16i^2=9+16$."
+     ],
+     "resultado": "$\\ro{25}$, un número real"
+    }
+   ],
+   "error_frecuente": "Multiplicar parte real con real e imaginaria con imaginaria, como en la suma.",
+   "consejo": "Al final, revisa que no quede ningún $i^2$."
+  },
+  {
+   "subtema": "3M-NUM-COMP-08",
+   "objetivo": "Calcular el conjugado de un complejo y usar sus propiedades.",
+   "explicacion": [
+    "El \\textbf{conjugado} de $z=a+bi$ es $\\bar z=a-bi$: se cambia el signo de la parte imaginaria. En el plano es el reflejo de $z$ respecto del eje real.",
+    "La suma y el producto de un complejo con su conjugado son reales: $z+\\bar z=2a$ y $z\\cdot\\bar z=a^2+b^2$. Además, el conjugado de un producto es el producto de los conjugados."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conjugado",
+     "contenido": "\\bar z=a-bi\\qquad z+\\bar z=2a\\qquad z\\cdot\\bar z=a^2+b^2"
+    }
+   ],
+   "pasos": [
+    "Cambia el signo de la parte imaginaria.",
+    "Si se pide, suma o multiplica con $z$.",
+    "Verifica que el resultado sea real."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe el conjugado de $z=-5+2i$.",
+     "pasos": [
+      "Solo cambia el signo de la parte imaginaria."
+     ],
+     "resultado": "$\\bar z=\\ro{-5-2i}$"
+    },
+    {
+     "enunciado": "Si $z=2-3i$, calcula $z+\\bar z$ y $z\\cdot\\bar z$.",
+     "pasos": [
+      "$z+\\bar z=2\\cdot2$.",
+      "$z\\cdot\\bar z=2^2+3^2$."
+     ],
+     "resultado": "$\\ro{4}$ y $\\ro{13}$"
+    },
+    {
+     "enunciado": "Calcula $\\overline{(1+i)(2-i)}$ y compáralo con $(1-i)(2+i)$.",
+     "pasos": [
+      "$(1+i)(2-i)=2-i+2i-i^2=3+i$; su conjugado es $3-i$.",
+      "$(1-i)(2+i)=2+i-2i-i^2=3-i$."
+     ],
+     "resultado": "ambos dan $\\ro{3-i}$"
+    }
+   ],
+   "error_frecuente": "Cambiar también el signo de la parte real.",
+   "consejo": "$z\\cdot\\bar z$ es siempre real y no negativo: es el módulo al cuadrado."
+  },
+  {
+   "subtema": "3M-NUM-COMP-09",
+   "objetivo": "Calcular el módulo de un complejo y la distancia entre dos complejos.",
+   "explicacion": [
+    "El \\textbf{módulo} $|z|$ es la distancia de $z$ al origen del plano complejo. Como $a$ y $b$ son los catetos de un triángulo rectángulo, se calcula con el teorema de Pitágoras.",
+    "La distancia entre dos complejos $z$ y $w$ es el módulo de su diferencia, $|z-w|$, igual que la distancia entre dos puntos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Módulo",
+     "contenido": "|z|=\\sqrt{a^2+b^2}=\\sqrt{z\\cdot\\bar z}\\qquad d(z,w)=|z-w|"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$ y $b$ (o resta los complejos para una distancia).",
+    "Calcula $a^2+b^2$.",
+    "Saca la raíz y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el módulo de $z=3+4i$.",
+     "pasos": [
+      "$\\sqrt{9+16}$."
+     ],
+     "resultado": "$|z|=\\ro{5}$"
+    },
+    {
+     "enunciado": "Calcula $|-2+2i|$.",
+     "pasos": [
+      "$\\sqrt{4+4}=\\sqrt8$."
+     ],
+     "resultado": "$\\ro{2\\sqrt2}$"
+    },
+    {
+     "enunciado": "Calcula la distancia entre $1+2i$ y $4+6i$.",
+     "pasos": [
+      "$(4+6i)-(1+2i)=3+4i$.",
+      "$|3+4i|=5$."
+     ],
+     "resultado": "$\\ro{5}$"
+    }
+   ],
+   "error_frecuente": "Incluir la $i$ al elevar: $|3+4i|\\neq\\sqrt{9+16i^2}$.",
+   "consejo": "El módulo nunca es negativo."
+  },
+  {
+   "subtema": "3M-NUM-COMP-10",
+   "objetivo": "Dividir números complejos.",
+   "explicacion": [
+    "Para dividir complejos se amplifica la fracción por el \\textbf{conjugado del denominador}. Como $(c+di)(c-di)=c^2+d^2$, el denominador se vuelve real y se puede separar el resultado en parte real e imaginaria.",
+    "Es la misma idea que racionalizar un denominador con raíces."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "\\dfrac{a+bi}{c+di}=\\dfrac{(a+bi)(c-di)}{c^2+d^2}"
+    }
+   ],
+   "pasos": [
+    "Multiplica numerador y denominador por el conjugado del denominador.",
+    "Calcula el denominador: $c^2+d^2$.",
+    "Desarrolla el numerador y separa en $a+bi$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{5}{1+2i}$.",
+     "pasos": [
+      "$\\dfrac{5(1-2i)}{(1+2i)(1-2i)}=\\dfrac{5-10i}{5}$."
+     ],
+     "resultado": "$\\ro{1-2i}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{3+4i}{1-i}$.",
+     "pasos": [
+      "$\\dfrac{(3+4i)(1+i)}{2}=\\dfrac{3+3i+4i-4}{2}=\\dfrac{-1+7i}{2}$."
+     ],
+     "resultado": "$\\ro{-\\dfrac12+\\dfrac72i}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{2+3i}{i}$.",
+     "pasos": [
+      "Conjugado de $i$: $-i$.",
+      "$\\dfrac{(2+3i)(-i)}{1}=-2i-3i^2=3-2i$."
+     ],
+     "resultado": "$\\ro{3-2i}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo el denominador por el conjugado.",
+   "consejo": "Comprueba multiplicando el resultado por el denominador."
+  },
+  {
+   "subtema": "3M-NUM-COMP-11",
+   "objetivo": "Calcular el inverso multiplicativo de un complejo.",
+   "explicacion": [
+    "Todo complejo distinto de $0$ tiene \\textbf{inverso multiplicativo}: el número que multiplicado por él da $1$.",
+    "Como $z\\cdot\\bar z=|z|^2$, se cumple $z\\cdot\\dfrac{\\bar z}{|z|^2}=1$. Por eso el inverso es el conjugado dividido por el cuadrado del módulo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Inverso",
+     "contenido": "z^{-1}=\\dfrac{1}{z}=\\dfrac{\\bar z}{|z|^2}=\\dfrac{a-bi}{a^2+b^2}"
+    }
+   ],
+   "pasos": [
+    "Escribe el conjugado.",
+    "Calcula $|z|^2=a^2+b^2$.",
+    "Divide y comprueba que $z\\cdot z^{-1}=1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el inverso de $3+4i$.",
+     "pasos": [
+      "$|z|^2=25$; $\\bar z=3-4i$."
+     ],
+     "resultado": "$\\ro{\\dfrac{3}{25}-\\dfrac{4}{25}i}$"
+    },
+    {
+     "enunciado": "Calcula el inverso de $i$.",
+     "pasos": [
+      "$\\bar z=-i$; $|i|^2=1$."
+     ],
+     "resultado": "$i^{-1}=\\ro{-i}$"
+    },
+    {
+     "enunciado": "Calcula el inverso de $1-i$ y comprueba.",
+     "pasos": [
+      "$\\dfrac{1+i}{2}$.",
+      "$(1-i)\\cdot\\dfrac{1+i}{2}=\\dfrac22=1$ \\checkmark"
+     ],
+     "resultado": "$\\ro{\\dfrac12+\\dfrac12i}$"
+    }
+   ],
+   "error_frecuente": "Pensar que el inverso de $a+bi$ es $\\dfrac1a+\\dfrac1bi$.",
+   "consejo": "El inverso apunta en la dirección del conjugado."
+  },
+  {
+   "subtema": "3M-NUM-COMP-12",
+   "objetivo": "Resolver ecuaciones de primer grado con números complejos.",
+   "explicacion": [
+    "Las ecuaciones de primer grado se resuelven como en $\\mathbb R$: se agrupan los términos con $z$, se factoriza y se divide, usando la división de complejos.",
+    "Si aparece $\\bar z$, conviene plantear $z=x+yi$, reemplazar e igualar partes reales e imaginarias: se obtiene un sistema de ecuaciones reales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Estrategias",
+     "contenido": "az=b\\Rightarrow z=\\dfrac ba\\qquad z=x+yi\\ \\Rightarrow\\ \\text{igualar partes}"
+    }
+   ],
+   "pasos": [
+    "Agrupa los términos con $z$ y factoriza.",
+    "Despeja dividiendo por el complejo que acompaña a $z$.",
+    "Si aparece $\\bar z$, usa $z=x+yi$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $(2+i)z=5$.",
+     "pasos": [
+      "$z=\\dfrac{5}{2+i}=\\dfrac{5(2-i)}{5}$."
+     ],
+     "resultado": "$\\ro{z=2-i}$"
+    },
+    {
+     "enunciado": "Resuelve $z+3i=2-iz$.",
+     "pasos": [
+      "$z+iz=2-3i\\Rightarrow z(1+i)=2-3i$.",
+      "$z=\\dfrac{(2-3i)(1-i)}{2}=\\dfrac{-1-5i}{2}$."
+     ],
+     "resultado": "$\\ro{z=-\\dfrac12-\\dfrac52i}$"
+    },
+    {
+     "enunciado": "Resuelve $z+2\\bar z=6-i$.",
+     "pasos": [
+      "Con $z=x+yi$: $x+yi+2x-2yi=3x-yi$.",
+      "$3x=6$ y $-y=-1$."
+     ],
+     "resultado": "$\\ro{z=2+i}$"
+    }
+   ],
+   "error_frecuente": "Dividir parte real por parte real e imaginaria por imaginaria.",
+   "consejo": "Comprueba reemplazando $z$ en la ecuación original."
+  },
+  {
+   "subtema": "3M-NUM-COMP-13",
+   "objetivo": "Resolver ecuaciones cuadráticas con soluciones complejas.",
+   "explicacion": [
+    "En los reales, una ecuación cuadrática con $\\Delta=b^2-4ac<0$ no tiene solución. En los complejos sí: $\\sqrt\\Delta=i\\sqrt{|\\Delta|}$, y la fórmula general entrega dos soluciones.",
+    "Esas soluciones son siempre \\textbf{conjugadas}: $p+qi$ y $p-qi$. Así, toda ecuación cuadrática tiene dos soluciones en $\\mathbb C$ (contando repeticiones)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fórmula general con $\\Delta<0$",
+     "contenido": "x=\\dfrac{-b\\pm i\\sqrt{|\\Delta|}}{2a}"
+    }
+   ],
+   "pasos": [
+    "Calcula $\\Delta$.",
+    "Si es negativo, escribe $\\sqrt\\Delta=i\\sqrt{|\\Delta|}$.",
+    "Aplica la fórmula y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $x^2-2x+5=0$.",
+     "pasos": [
+      "$\\Delta=4-20=-16$; $\\sqrt\\Delta=4i$.",
+      "$x=\\dfrac{2\\pm4i}{2}$."
+     ],
+     "resultado": "$\\ro{x=1\\pm2i}$"
+    },
+    {
+     "enunciado": "Resuelve $x^2+9=0$.",
+     "pasos": [
+      "$x^2=-9\\Rightarrow x=\\pm\\sqrt{-9}$."
+     ],
+     "resultado": "$\\ro{x=\\pm3i}$"
+    },
+    {
+     "enunciado": "Comprueba que $1+2i$ es solución de $x^2-2x+5=0$.",
+     "pasos": [
+      "$(1+2i)^2=-3+4i$.",
+      "$-3+4i-2-4i+5=0$ \\checkmark"
+     ],
+     "resultado": "\\ro{sí es solución}"
+    }
+   ],
+   "error_frecuente": "Concluir «no tiene solución» cuando se trabaja en $\\mathbb C$.",
+   "consejo": "Si una solución es $p+qi$, la otra es su conjugado."
+  },
+  {
+   "subtema": "3M-NUM-COMP-14",
+   "objetivo": "Resolver problemas usando números complejos.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "Los complejos se usan en electricidad (impedancias, que se suman en serie), en física (fuerzas y desplazamientos en el plano) y en geometría (rotaciones al multiplicar por $i$)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Pasos",
+     "contenido": "\\text{1) Pregunta.}\\ \\ \\text{2) Datos.}\\ \\ \\text{3) Estrategia.}\\ \\ \\text{4) Comprobación.}"
+    }
+   ],
+   "pasos": [
+    "Traduce los datos a números complejos.",
+    "Elige la operación (suma, producto, módulo).",
+    "Calcula, comprueba e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos impedancias de un circuito, $Z_1=3+4i$ y $Z_2=1-2i$ (en ohm), están en serie. ¿Cuál es la impedancia total y su módulo?",
+     "pasos": [
+      "En serie se suman: $Z=4+2i$.",
+      "$|Z|=\\sqrt{16+4}=2\\sqrt5\\approx4{,}47$."
+     ],
+     "resultado": "$\\ro{4+2i}$, con módulo $\\ro{2\\sqrt5}\\ \\Omega$"
+    },
+    {
+     "enunciado": "Dos fuerzas se representan con $z_1=2+3i$ y $z_2=4-i$. ¿Qué complejo representa la resultante y cuál es su módulo?",
+     "pasos": [
+      "$z=6+2i$.",
+      "$|z|=\\sqrt{40}=2\\sqrt{10}\\approx6{,}32$."
+     ],
+     "resultado": "$\\ro{6+2i}$, con módulo $\\ro{2\\sqrt{10}}$"
+    },
+    {
+     "enunciado": "Un robot está en $3+i$ y gira $90^\\circ$ en sentido antihorario en torno al origen. ¿Dónde queda?",
+     "pasos": [
+      "Girar $90^\\circ$ es multiplicar por $i$: $i(3+i)=3i+i^2$."
+     ],
+     "resultado": "en $\\ro{-1+3i}$"
+    }
+   ],
+   "error_frecuente": "Sumar los módulos en lugar de los complejos.",
+   "consejo": "Dibuja los complejos en el plano para verificar el resultado."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

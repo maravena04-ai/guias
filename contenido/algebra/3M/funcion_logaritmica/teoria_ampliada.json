@@ -1,0 +1,366 @@
+{
+ "contenido": "3M-ALG-LOG",
+ "bloques": [
+  {
+   "subtema": "3M-ALG-LOG-01",
+   "objetivo": "Comprender el concepto de logaritmo y sus condiciones de existencia.",
+   "explicacion": [
+    "Los logaritmos aparecen cuando se conoce el resultado de una potencia y se busca el \\textbf{exponente}. $\\log_a b=c$ significa que $a^c=b$: el logaritmo es el exponente al que hay que elevar la base para obtener el argumento.",
+    "La base debe cumplir $a>0$ y $a\\neq1$, y el argumento debe ser estrictamente positivo, porque una potencia de base positiva nunca da $0$ ni un número negativo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Logaritmo",
+     "contenido": "\\log_a b=c\\ \\Leftrightarrow\\ a^c=b\\qquad a>0,\\ a\\neq1,\\ b>0"
+    }
+   ],
+   "pasos": [
+    "Pregúntate: ¿a qué exponente elevo la base para obtener el argumento?",
+    "Escribe el argumento como potencia de la base.",
+    "El exponente es el logaritmo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $5^3=125$ en forma logarítmica.",
+     "pasos": [
+      "Base $5$, exponente $3$, resultado $125$."
+     ],
+     "resultado": "$\\ro{\\log_5 125=3}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_3\\left(\\dfrac{1}{27}\\right)$.",
+     "pasos": [
+      "$\\dfrac1{27}=3^{-3}$."
+     ],
+     "resultado": "$\\ro{-3}$"
+    },
+    {
+     "enunciado": "¿Existe $\\log_2(-8)$?",
+     "pasos": [
+      "Ninguna potencia de $2$ es negativa."
+     ],
+     "resultado": "\\ro{no existe}"
+    }
+   ],
+   "error_frecuente": "Pensar que un logaritmo no puede ser negativo: el resultado puede ser negativo; el argumento no.",
+   "consejo": "Lee $\\log_a b$ como «exponente de $a$ que da $b$»."
+  },
+  {
+   "subtema": "3M-ALG-LOG-02",
+   "objetivo": "Graficar y describir la función logarítmica básica.",
+   "explicacion": [
+    "La función $f(x)=\\log_a x$ es la \\textbf{inversa} de $y=a^x$: su gráfica es la reflexión de la exponencial en la recta $y=x$.",
+    "Por eso intercambia dominio y recorrido: dominio $\\left]0,+\\infty\\right[$ y recorrido $\\mathbb R$. Pasa por $(1,0)$, tiene asíntota vertical $x=0$ y no corta al eje $Y$.",
+    "Es creciente si $a>1$ y decreciente si $0<a<1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función logarítmica",
+     "contenido": "f(x)=\\log_a x:\\ \\ \\mathrm{Dom}=\\left]0,+\\infty\\right[,\\ \\ \\mathrm{Rec}=\\mathbb{R},\\ \\ (1,0)"
+    }
+   ],
+   "pasos": [
+    "Compara la base con $1$.",
+    "Calcula puntos en $x=\\dfrac1a$, $1$ y $a$.",
+    "Traza la curva acercándose a $x=0$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe $f(x)=\\log_{1/3}x$.",
+     "pasos": [
+      "Base entre $0$ y $1$; $f(1)=0$."
+     ],
+     "resultado": "\\ro{decreciente}; pasa por $(1,0)$"
+    },
+    {
+     "enunciado": "Ubica puntos de $f(x)=\\log_2x$ y describe su monotonía.",
+     "pasos": [
+      "$\\left(\\dfrac12,-1\\right)$, $(1,0)$, $(2,1)$, $(8,3)$."
+     ],
+     "resultado": "\\ro{creciente}"
+    },
+    {
+     "enunciado": "Si $(3,81)$ está en la gráfica de $y=a^x$, ¿qué punto está en la de $y=\\log_ax$?",
+     "pasos": [
+      "La inversa intercambia coordenadas."
+     ],
+     "resultado": "$\\ro{(81,3)}$"
+    }
+   ],
+   "error_frecuente": "Evaluar el logaritmo en $0$ o en negativos.",
+   "consejo": "La asíntota de la exponencial ($y=0$) pasa a ser la del logaritmo ($x=0$)."
+  },
+  {
+   "subtema": "3M-ALG-LOG-03",
+   "objetivo": "Aplicar las propiedades de los logaritmos para desarrollar y condensar expresiones.",
+   "explicacion": [
+    "Como los logaritmos son exponentes, las propiedades de las potencias se traducen en propiedades de los logaritmos: al multiplicar potencias se suman exponentes, por eso el logaritmo de un producto es la suma de los logaritmos.",
+    "Del mismo modo, el logaritmo de un cociente es la diferencia, y el de una potencia baja el exponente como factor.",
+    "Estas propiedades permiten \\textbf{desarrollar} una expresión (separarla) o \\textbf{condensarla} (juntarla en un solo logaritmo)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades",
+     "contenido": "\\log_a(MN)=\\log_aM+\\log_aN\\qquad \\log_a\\dfrac{M}{N}=\\log_aM-\\log_aN\\qquad \\log_a(M^k)=k\\log_aM"
+    }
+   ],
+   "pasos": [
+    "Identifica productos, cocientes y potencias.",
+    "Aplica la propiedad correspondiente.",
+    "Calcula los logaritmos exactos que aparezcan."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $\\log_2\\left(\\dfrac{8x^3}{y}\\right)$.",
+     "pasos": [
+      "$\\log_28+\\log_2x^3-\\log_2y$."
+     ],
+     "resultado": "$\\ro{3+3\\log_2x-\\log_2y}$"
+    },
+    {
+     "enunciado": "Condensa $2\\log_3x+\\log_3y-\\log_3z$.",
+     "pasos": [
+      "$\\log_3x^2+\\log_3y-\\log_3z$."
+     ],
+     "resultado": "$\\ro{\\log_3\\left(\\dfrac{x^2y}{z}\\right)}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_612+\\log_63$.",
+     "pasos": [
+      "$\\log_6(12\\cdot3)=\\log_636$."
+     ],
+     "resultado": "$\\ro{2}$"
+    }
+   ],
+   "error_frecuente": "Escribir $\\log(M+N)=\\log M+\\log N$: no hay propiedad para la suma.",
+   "consejo": "Producto se vuelve suma; cociente, resta; potencia, factor."
+  },
+  {
+   "subtema": "3M-ALG-LOG-04",
+   "objetivo": "Usar el cambio de base y los logaritmos decimal y natural.",
+   "explicacion": [
+    "$\\log x$ (sin base escrita) es el logaritmo \\textbf{decimal}, de base $10$, y $\\ln x$ es el logaritmo \\textbf{natural}, de base $e\\approx2{,}71828$. Son los que tiene la calculadora.",
+    "Con la fórmula de \\textbf{cambio de base} se puede calcular un logaritmo de cualquier base dividiendo dos logaritmos de una base conocida."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cambio de base",
+     "contenido": "\\log_a b=\\dfrac{\\log_c b}{\\log_c a}"
+    }
+   ],
+   "pasos": [
+    "Elige una base conveniente ($10$ o $e$).",
+    "Divide el logaritmo del argumento por el de la base.",
+    "Calcula o simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Expresa $\\log_2 7$ con logaritmos decimales y aproxímalo.",
+     "pasos": [
+      "$\\dfrac{\\log7}{\\log2}\\approx\\dfrac{0{,}845}{0{,}301}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{\\log 7}{\\log 2}}\\approx2{,}81$"
+    },
+    {
+     "enunciado": "Calcula $\\log_5125$ con cambio de base.",
+     "pasos": [
+      "$\\dfrac{\\log125}{\\log5}=\\dfrac{3\\log5}{\\log5}$."
+     ],
+     "resultado": "$\\ro{3}$; en efecto, $5^3=125$"
+    },
+    {
+     "enunciado": "Calcula $\\log1{.}000$ y $\\ln e^4$.",
+     "pasos": [
+      "$10^3=1{.}000$ y $e^4=e^4$."
+     ],
+     "resultado": "$\\ro{3}$ y $\\ro{4}$"
+    }
+   ],
+   "error_frecuente": "Simplificar $\\dfrac{\\log7}{\\log2}$ como $\\log\\dfrac72$.",
+   "consejo": "Arriba el argumento, abajo la base."
+  },
+  {
+   "subtema": "3M-ALG-LOG-05",
+   "objetivo": "Analizar las transformaciones de la función logarítmica.",
+   "explicacion": [
+    "En $f(x)=A\\log_b(x-h)+k$: $h$ traslada horizontalmente (el signo interior se lee al revés) y mueve la asíntota vertical a $x=h$; $k$ traslada verticalmente.",
+    "$|A|$ estira o comprime verticalmente, y $A<0$ refleja la gráfica respecto de una recta horizontal, invirtiendo la monotonía."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Forma general",
+     "contenido": "f(x)=A\\log_b(x-h)+k\\qquad\\text{asíntota }x=h"
+    }
+   ],
+   "pasos": [
+    "Identifica $A$, $h$ y $k$.",
+    "Escribe la asíntota $x=h$.",
+    "Determina la monotonía con la base y el signo de $A$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe las transformaciones de $g(x)=-2\\log_3(x+1)+4$.",
+     "pasos": [
+      "$h=-1$, $A=-2$, $k=4$.",
+      "Base $3>1$, pero $A<0$ invierte."
+     ],
+     "resultado": "izquierda $1$, reflexión y estiramiento por $2$, arriba $4$; asíntota $x=-1$; \\ro{decreciente}"
+    },
+    {
+     "enunciado": "Describe $f(x)=\\log_2(x-3)+1$.",
+     "pasos": [
+      "$h=3$, $k=1$, $A=1$."
+     ],
+     "resultado": "derecha $3$, arriba $1$; dominio $\\left]3,+\\infty\\right[$; \\ro{creciente}"
+    },
+    {
+     "enunciado": "Escribe la función que resulta de trasladar $y=\\log x$ cuatro unidades a la derecha.",
+     "pasos": [
+      "$h=4$."
+     ],
+     "resultado": "$\\ro{y=\\log(x-4)}$, con asíntota $x=4$"
+    }
+   ],
+   "error_frecuente": "Trasladar a la derecha cuando dice $x+1$.",
+   "consejo": "La asíntota está donde el argumento vale $0$."
+  },
+  {
+   "subtema": "3M-ALG-LOG-06",
+   "objetivo": "Determinar dominio, asíntota e intersecciones de una función logarítmica.",
+   "explicacion": [
+    "El argumento del logaritmo debe ser positivo. En $A\\log_b(x-h)+k$, eso exige $x>h$: el dominio es $\\left]h,+\\infty\\right[$ y la asíntota es $x=h$.",
+    "El corte con el eje $X$ se obtiene igualando la función a cero y pasando a forma exponencial. El corte con el eje $Y$ existe solo si $0$ pertenece al dominio."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Dominio y asíntota",
+     "contenido": "f(x)=A\\log_b(x-h)+k:\\ \\ \\mathrm{Dom}=\\left]h,+\\infty\\right[,\\ \\ \\text{asíntota }x=h"
+    }
+   ],
+   "pasos": [
+    "Plantea argumento $>0$ para el dominio.",
+    "Iguala a cero para el corte con el eje $X$.",
+    "Evalúa en $0$ si está en el dominio."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Determina los cortes con los ejes de $f(x)=\\log_2(x-1)-3$.",
+     "pasos": [
+      "$\\log_2(x-1)=3\\Rightarrow x-1=8$.",
+      "Dominio $x>1$: $0$ no pertenece."
+     ],
+     "resultado": "corta al eje $X$ en $\\ro{(9,0)}$; no corta al eje $Y$"
+    },
+    {
+     "enunciado": "Analiza $f(x)=\\log_3(x+9)-2$.",
+     "pasos": [
+      "Dominio $x>-9$; asíntota $x=-9$.",
+      "$\\log_3(x+9)=2\\Rightarrow x=0$; y $f(0)=0$."
+     ],
+     "resultado": "corta a ambos ejes en el \\ro{origen}"
+    },
+    {
+     "enunciado": "Determina el dominio de $f(x)=\\log(6-2x)$.",
+     "pasos": [
+      "$6-2x>0\\Rightarrow x<3$."
+     ],
+     "resultado": "$\\ro{\\left]-\\infty,3\\right[}$"
+    }
+   ],
+   "error_frecuente": "Incluir el valor de la asíntota en el dominio.",
+   "consejo": "Siempre empieza por el dominio."
+  },
+  {
+   "subtema": "3M-ALG-LOG-07",
+   "objetivo": "Resolver ecuaciones logarítmicas.",
+   "explicacion": [
+    "Hay dos estrategias. Si queda un solo logaritmo igual a un número, se pasa a forma exponencial: $\\log_aM=c\\Leftrightarrow M=a^c$. Si queda un logaritmo a cada lado con la misma base, se igualan los argumentos.",
+    "Las propiedades permiten juntar varios logaritmos en uno. Al final \\textbf{siempre} se verifica que los argumentos originales queden positivos, porque pueden aparecer soluciones falsas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuaciones logarítmicas",
+     "contenido": "\\log_aM=c\\Leftrightarrow M=a^c\\qquad \\log_aM=\\log_aN\\Rightarrow M=N"
+    }
+   ],
+   "pasos": [
+    "Junta los logaritmos con las propiedades.",
+    "Pasa a forma exponencial o iguala argumentos.",
+    "Resuelve y descarta soluciones con argumentos no positivos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $\\log_3(2x+1)=2$.",
+     "pasos": [
+      "$2x+1=3^2=9$.",
+      "Argumento $9>0$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x=4}$"
+    },
+    {
+     "enunciado": "Resuelve $\\log_2x+\\log_2(x-2)=3$.",
+     "pasos": [
+      "$\\log_2[x(x-2)]=3\\Rightarrow x^2-2x-8=0$.",
+      "$x=4$ o $x=-2$; con $-2$, $\\log_2(-2)$ no existe."
+     ],
+     "resultado": "$\\ro{x=4}$"
+    },
+    {
+     "enunciado": "Resuelve $\\log(x+3)=\\log(2x-1)$.",
+     "pasos": [
+      "$x+3=2x-1\\Rightarrow x=4$.",
+      "Argumentos $7$ y $7$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x=4}$"
+    }
+   ],
+   "error_frecuente": "No verificar: se aceptan soluciones que hacen negativo un argumento.",
+   "consejo": "Reemplaza cada solución en la ecuación original."
+  },
+  {
+   "subtema": "3M-ALG-LOG-08",
+   "objetivo": "Aplicar logaritmos en escalas logarítmicas y en modelos exponenciales.",
+   "explicacion": [
+    "Las \\textbf{escalas logarítmicas} comprimen rangos muy amplios en números manejables: el pH, los decibeles y la escala de Richter. Aumentar una unidad en la escala significa multiplicar la magnitud por $10$.",
+    "Además, al despejar el tiempo en un modelo exponencial $Q_0a^t=Q$, aparece un logaritmo: $t=\\log_a\\dfrac{Q}{Q_0}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Escalas",
+     "contenido": "\\mathrm{pH}=-\\log[H^+]\\qquad L=10\\log\\left(\\dfrac{I}{I_0}\\right)"
+    }
+   ],
+   "pasos": [
+    "Identifica la fórmula del contexto.",
+    "Reemplaza los datos.",
+    "Calcula usando propiedades de logaritmos e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una solución tiene $[H^+]=10^{-4}$ mol/L. ¿Cuál es su pH?",
+     "pasos": [
+      "$-\\log10^{-4}=-(-4)$."
+     ],
+     "resultado": "$\\mathrm{pH}=\\ro{4}$: ácida"
+    },
+    {
+     "enunciado": "Un sonido tiene intensidad $I=10^6I_0$. ¿Cuál es su nivel en decibeles?",
+     "pasos": [
+      "$L=10\\log10^6=10\\cdot6$."
+     ],
+     "resultado": "$\\ro{60}$ dB"
+    },
+    {
+     "enunciado": "Un capital se duplica cada año. ¿En cuántos años se multiplica por $32$?",
+     "pasos": [
+      "$2^t=32\\Rightarrow t=\\log_232$."
+     ],
+     "resultado": "$\\ro{5}$ años"
+    }
+   ],
+   "error_frecuente": "Pensar que un pH $3$ es apenas más ácido que un pH $4$: es $10$ veces más ácido.",
+   "consejo": "En escala logarítmica, sumar $1$ es multiplicar por $10$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
