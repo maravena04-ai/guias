@@ -1,12 +1,379 @@
 {
  "contenido": "2M-ALG-INV",
- "nota": "Complementos a teoria.json (gráficos).",
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza.",
  "bloques": [
+  {
+   "subtema": "2M-ALG-INV-01",
+   "objetivo": "Comprender la función inversa como el proceso que deshace lo que hace una función.",
+   "explicacion": [
+    "Una función se puede imaginar como una \\textbf{máquina}: a cada número que entra le asigna un único número que sale.",
+    "La \\textbf{función inversa} $f^{-1}$ es la máquina que hace el camino de vuelta: recibe la salida de $f$ y devuelve la entrada original.",
+    "Para construirla se deshacen las operaciones de $f$ en \\textbf{orden inverso}, usando la operación contraria: si $f$ multiplica por $2$ y luego suma $3$, $f^{-1}$ primero resta $3$ y luego divide por $2$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Idea de inversa",
+     "contenido": "x\\ \\overset{f}{\\rightarrow}\\ y\\qquad y\\ \\overset{f^{-1}}{\\rightarrow}\\ x"
+    }
+   ],
+   "pasos": [
+    "Escribe las operaciones de $f$ en orden.",
+    "Invierte el orden.",
+    "Reemplaza cada operación por su contraria."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$f$ multiplica por $2$ y suma $3$. Describe $f^{-1}$ y aplícala a $13$.",
+     "pasos": [
+      "$f^{-1}$: resta $3$ y divide por $2$.",
+      "$(13-3):2=5$; y en efecto $f(5)=13$."
+     ],
+     "resultado": "$f^{-1}(13)=\\ro{5}$"
+    },
+    {
+     "enunciado": "$f$ suma $4$ y divide por $3$. Describe $f^{-1}$.",
+     "pasos": [
+      "Orden inverso con operaciones contrarias."
+     ],
+     "resultado": "\\ro{multiplica por $3$ y resta $4$}"
+    },
+    {
+     "enunciado": "$f$ eleva al cubo y resta $1$. ¿Cuánto vale $f^{-1}(7)$?",
+     "pasos": [
+      "$f^{-1}$: suma $1$ y saca raíz cúbica.",
+      "$\\sqrt[3]{7+1}=2$."
+     ],
+     "resultado": "$\\ro{2}$"
+    }
+   ],
+   "error_frecuente": "Deshacer las operaciones en el mismo orden: primero se deshace la última.",
+   "consejo": "Piensa en ponerte y quitarte calcetines y zapatos: lo último que se pone es lo primero que se saca."
+  },
+  {
+   "subtema": "2M-ALG-INV-08",
+   "objetivo": "Calcular imágenes y preimágenes, y relacionarlas con la función inversa.",
+   "explicacion": [
+    "Evaluar una función es reemplazar $x$ por un número: el resultado es la \\textbf{imagen} de ese número.",
+    "Buscar la \\textbf{preimagen} de $k$ es el camino contrario: encontrar el $x$ que cumple $f(x)=k$. Se resuelve una ecuación.",
+    "Calcular preimágenes es justamente lo que hace la función inversa: la preimagen de $k$ es $f^{-1}(k)$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Imagen y preimagen",
+     "contenido": "f(a)=b\\qquad b\\ \\text{es la imagen de}\\ a\\qquad a\\ \\text{es la preimagen de}\\ b"
+    }
+   ],
+   "pasos": [
+    "Para la imagen, reemplaza y calcula.",
+    "Para la preimagen, plantea $f(x)=k$ y despeja.",
+    "Comprueba evaluando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $f(x)=3x-7$, calcula la imagen de $2$.",
+     "pasos": [
+      "$f(2)=6-7$."
+     ],
+     "resultado": "$\\ro{-1}$"
+    },
+    {
+     "enunciado": "Si $g(x)=3x-5$, calcula la preimagen de $7$.",
+     "pasos": [
+      "$3x-5=7\\Rightarrow x=4$.",
+      "Comprobación: $g(4)=7$ \\checkmark"
+     ],
+     "resultado": "$\\ro{4}$"
+    },
+    {
+     "enunciado": "Si $h(x)=\\dfrac{x+1}{2}$, ¿cuánto vale $h^{-1}(5)$?",
+     "pasos": [
+      "Es la preimagen de $5$: $\\dfrac{x+1}{2}=5\\Rightarrow x=9$."
+     ],
+     "resultado": "$\\ro{9}$"
+    }
+   ],
+   "error_frecuente": "Evaluar cuando se pide la preimagen.",
+   "consejo": "Imagen: dato en $x$. Preimagen: dato en $y$."
+  },
+  {
+   "subtema": "2M-ALG-INV-02",
+   "objetivo": "Obtener la inversa de una función dada por tablas o pares ordenados.",
+   "explicacion": [
+    "Si $f$ transforma $a$ en $b$, la inversa transforma $b$ en $a$. Por eso, para obtener la inversa de una función dada por pares ordenados o por una tabla, basta \\textbf{intercambiar} las coordenadas de cada par.",
+    "El dominio de $f$ pasa a ser el recorrido de $f^{-1}$, y el recorrido de $f$ pasa a ser el dominio de $f^{-1}$.",
+    "Para que la inversa sea función, $f$ no puede repetir salidas: si dos entradas tuvieran la misma imagen, la inversa no sabría a cuál volver."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Pares de la inversa",
+     "contenido": "f(a)=b\\quad\\Longleftrightarrow\\quad f^{-1}(b)=a"
+    }
+   ],
+   "pasos": [
+    "Escribe los pares de $f$.",
+    "Intercambia las coordenadas.",
+    "Verifica que no se repitan primeras coordenadas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe la inversa de $f=\\{(1,3),(2,5),(3,7)\\}$.",
+     "pasos": [
+      "Se intercambian las coordenadas."
+     ],
+     "resultado": "$f^{-1}=\\ro{\\{(3,1),(5,2),(7,3)\\}}$"
+    },
+    {
+     "enunciado": "Si $f(4)=-1$, ¿cuánto vale $f^{-1}(-1)$?",
+     "pasos": [
+      "El par $(4,-1)$ de $f$ se convierte en $(-1,4)$."
+     ],
+     "resultado": "$f^{-1}(-1)=\\ro{4}$"
+    },
+    {
+     "enunciado": "¿Tiene inversa (que sea función) $g=\\{(1,2),(3,2),(5,6)\\}$?",
+     "pasos": [
+      "Al intercambiar: $(2,1)$ y $(2,3)$: el $2$ tendría dos imágenes."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Pensar que $f^{-1}(x)=\\dfrac{1}{f(x)}$: el exponente $-1$ aquí indica inversa, no recíproco.",
+   "consejo": "Una tabla de $f$ leída de abajo hacia arriba es la tabla de $f^{-1}$."
+  },
+  {
+   "subtema": "2M-ALG-INV-03",
+   "objetivo": "Relacionar el gráfico de una función con el de su inversa.",
+   "explicacion": [
+    "Como la inversa intercambia $x$ con $y$, cada punto $(a,b)$ del gráfico de $f$ se convierte en el punto $(b,a)$ del gráfico de $f^{-1}$.",
+    "Geométricamente, intercambiar coordenadas es \\textbf{reflejar} respecto de la recta $y=x$. Por eso el gráfico de $f^{-1}$ es la reflexión del gráfico de $f$ en esa recta.",
+    "Si $f$ es una recta de pendiente $m$, su inversa es una recta de pendiente $\\dfrac1m$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Gráfico de la inversa",
+     "contenido": "(a,b)\\in f\\quad\\Longleftrightarrow\\quad(b,a)\\in f^{-1}"
+    }
+   ],
+   "pasos": [
+    "Elige algunos puntos del gráfico de $f$.",
+    "Intercambia sus coordenadas.",
+    "Une los nuevos puntos: es el gráfico de $f^{-1}$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$f(x)=2x+1$ pasa por $(0,1)$ y $(1,3)$. ¿Por qué puntos pasa $f^{-1}$?",
+     "pasos": [
+      "Se intercambian las coordenadas."
+     ],
+     "resultado": "por $\\ro{(1,0)}$ y $\\ro{(3,1)}$"
+    },
+    {
+     "enunciado": "Si la recta de $f$ tiene pendiente $3$, ¿qué pendiente tiene la de $f^{-1}$?",
+     "pasos": [
+      "Al intercambiar los ejes, «subir $3$ y avanzar $1$» pasa a ser «subir $1$ y avanzar $3$»."
+     ],
+     "resultado": "$\\ro{\\dfrac{1}{3}}$"
+    },
+    {
+     "enunciado": "¿Qué puntos quedan fijos al reflejar en $y=x$?",
+     "pasos": [
+      "Los que tienen ambas coordenadas iguales."
+     ],
+     "resultado": "los de la recta \\ro{$y=x$}"
+    }
+   ],
+   "error_frecuente": "Reflejar en el eje $X$ o en el eje $Y$: la reflexión es en la recta $y=x$.",
+   "consejo": "Dibuja la recta $y=x$ punteada antes de trazar la inversa."
+  },
+  {
+   "subtema": "2M-ALG-INV-04",
+   "objetivo": "Calcular la inversa de funciones lineales y afines.",
+   "explicacion": [
+    "Para calcular algebraicamente la inversa de una función afín: \\textbf{1)} se escribe $y=f(x)$; \\textbf{2)} se despeja $x$ en términos de $y$; \\textbf{3)} se intercambian las letras $x$ e $y$ para escribir $f^{-1}(x)$.",
+    "Toda función afín con pendiente distinta de cero tiene inversa, que también es afín: $f(x)=ax+b\\Rightarrow f^{-1}(x)=\\dfrac{x-b}{a}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Inversa de la función afín",
+     "contenido": "f(x)=ax+b\\ (a\\neq0)\\quad\\Longrightarrow\\quad f^{-1}(x)=\\dfrac{x-b}{a}"
+    }
+   ],
+   "pasos": [
+    "Escribe $y=f(x)$.",
+    "Despeja $x$.",
+    "Intercambia $x$ e $y$ y comprueba con un valor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la inversa de $f(x)=3x-6$.",
+     "pasos": [
+      "$y=3x-6\\Rightarrow x=\\dfrac{y+6}{3}$.",
+      "Se intercambian las letras.",
+      "Comprobación: $f(4)=6$ y $f^{-1}(6)=4$ \\checkmark"
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{\\dfrac{x+6}{3}}$"
+    },
+    {
+     "enunciado": "Calcula la inversa de $f(x)=-2x+8$.",
+     "pasos": [
+      "$y=-2x+8\\Rightarrow2x=8-y\\Rightarrow x=\\dfrac{8-y}{2}$."
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{\\dfrac{8-x}{2}}$"
+    },
+    {
+     "enunciado": "Calcula la inversa de $f(x)=5x$.",
+     "pasos": [
+      "$x=\\dfrac y5$."
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{\\dfrac{x}{5}}$: también es lineal"
+    }
+   ],
+   "error_frecuente": "Olvidar intercambiar las letras al final y dejar la respuesta en función de $y$.",
+   "consejo": "Comprueba con un número: $f^{-1}(f(a))$ debe dar $a$."
+  },
+  {
+   "subtema": "2M-ALG-INV-05",
+   "objetivo": "Comprobar si una función es la inversa de otra.",
+   "explicacion": [
+    "Para comprobar que $g$ es la inversa de $f$, se aplica $f$ y luego $g$ (o al revés): si siempre se vuelve al número de partida, $g$ es la inversa de $f$. En símbolos, $g(f(x))=x$ y $f(g(x))=x$.",
+    "Para descartar que sea la inversa, basta un solo contraejemplo: un número que no vuelva a sí mismo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Comprobación",
+     "contenido": "g(f(x))=x\\quad\\text{y}\\quad f(g(x))=x"
+    }
+   ],
+   "pasos": [
+    "Prueba con un número: calcula $f(a)$ y luego $g(f(a))$.",
+    "Si no vuelve a $a$, no es la inversa.",
+    "Si vuelve, comprueba en general con la expresión algebraica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es $g(x)=\\dfrac{x+1}{4}$ la inversa de $f(x)=4x-1$?",
+     "pasos": [
+      "$f(2)=7$ y $g(7)=2$ \\checkmark",
+      "En general: $g(f(x))=\\dfrac{4x-1+1}{4}=x$."
+     ],
+     "resultado": "\\ro{sí es la inversa}"
+    },
+    {
+     "enunciado": "¿Es $g(x)=\\dfrac{x}{2}-6$ la inversa de $f(x)=2x+6$?",
+     "pasos": [
+      "$f(0)=6$ y $g(6)=3-6=-3\\neq0$."
+     ],
+     "resultado": "\\ro{no es la inversa}"
+    },
+    {
+     "enunciado": "¿Son inversas $f(x)=x^3$ y $g(x)=\\sqrt[3]{x}$?",
+     "pasos": [
+      "$g(f(x))=\\sqrt[3]{x^3}=x$ y $f(g(x))=\\left(\\sqrt[3]x\\right)^3=x$."
+     ],
+     "resultado": "\\ro{sí}"
+    }
+   ],
+   "error_frecuente": "Probar con un solo número y concluir que sí es inversa sin verificar en general.",
+   "consejo": "Un contraejemplo basta para decir que no; para decir que sí, hay que verificar en general."
+  },
   {
    "subtema": "2M-ALG-INV-06",
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-0.6) grid (4.6,4.6);\n\\draw[-latex] (-2.5,0)--(4.6+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-0.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-0.6) rectangle (4.6,4.6);\n\\draw[uc,line width=1.1pt,domain=0:2.2,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[gris,line width=1.1pt,domain=0:4.6,samples=120,smooth] plot (\\x,{sqrt((\\x))});\n\\draw[uc!35,dashed,domain=-2.2:0,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\end{scope}\n\\draw[gris!60,densely dotted] (-0.5,-0.5)--(4.5,4.5) node[above,font=\\scriptsize]{$y=x$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (1,1) circle (2.1pt);\n\\fill[tinta] (2,4) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (2,4) {$(2,4)$};\n\\fill[tinta] (4,2) circle (2.1pt);\n\\node[below,inner sep=1.5pt] at (4,2) {$(4,2)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2,\\ x\\ge0$\\quad \\textcolor{gris}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f^{-1}(x)=\\sqrt{x}$};\n\\end{tikzpicture}"
-   ]
+   ],
+   "objetivo": "Determinar la inversa de una función cuadrática restringiendo su dominio.",
+   "explicacion": [
+    "La función $f(x)=x^2$ repite salidas: $f(2)=f(-2)=4$. Por eso, en todos los reales, no tiene inversa: la inversa no sabría si devolver $2$ o $-2$.",
+    "Si se \\textbf{restringe el dominio} a una sola rama de la parábola (por ejemplo, $x\\ge0$), cada salida proviene de una única entrada y la inversa existe: es la raíz cuadrada.",
+    "En general, se restringe el dominio desde el vértice hacia un lado, se despeja $x$ eligiendo el signo de la raíz que corresponde a esa rama y se intercambian las letras."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Inversa de la cuadrática",
+     "contenido": "f(x)=x^2,\\ x\\ge0\\quad\\Longrightarrow\\quad f^{-1}(x)=\\sqrt{x},\\ x\\ge0"
+    }
+   ],
+   "pasos": [
+    "Restringe el dominio a una rama (desde el vértice).",
+    "Escribe en forma canónica y despeja $x$, eligiendo el signo de la raíz según la rama.",
+    "Intercambia las letras e indica el dominio de la inversa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la inversa de $f(x)=x^2+3$, con $x\\ge0$.",
+     "pasos": [
+      "$y=x^2+3\\Rightarrow x^2=y-3\\Rightarrow x=\\sqrt{y-3}$ (rama positiva).",
+      "El recorrido de $f$ es $y\\ge3$."
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{\\sqrt{x-3}}$, con $x\\ge3$"
+    },
+    {
+     "enunciado": "Calcula la inversa de $f(x)=(x-1)^2$, con $x\\ge1$.",
+     "pasos": [
+      "$x-1=\\sqrt y$ (positivo porque $x\\ge1$).",
+      "$x=\\sqrt y+1$."
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{\\sqrt{x}+1}$, con $x\\ge0$"
+    },
+    {
+     "enunciado": "Calcula la inversa de $f(x)=-(x-1)^2+4$, con $x\\le1$.",
+     "pasos": [
+      "$(x-1)^2=4-y$.",
+      "Como $x\\le1$, $x-1\\le0$: $x-1=-\\sqrt{4-y}$.",
+      "El recorrido de $f$ es $y\\le4$."
+     ],
+     "resultado": "$f^{-1}(x)=\\ro{1-\\sqrt{4-x}}$, con $x\\le4$"
+    }
+   ],
+   "error_frecuente": "Elegir siempre la raíz positiva: en la rama izquierda ($x\\le h$) corresponde la negativa.",
+   "consejo": "Comprueba con un punto de la tabla: si $f(-1)=0$, debe cumplirse $f^{-1}(0)=-1$."
+  },
+  {
+   "subtema": "2M-ALG-INV-07",
+   "objetivo": "Resolver problemas usando la función inversa.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "La inversa es útil cuando una fórmula da $y$ a partir de $x$, pero se necesita el camino contrario: por ejemplo, conociendo el precio pagado, saber cuánto se consumió; o convertir temperaturas en sentido contrario."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Uso de la inversa",
+     "contenido": "y=f(x)\\ \\Leftrightarrow\\ x=f^{-1}(y)"
+    }
+   ],
+   "pasos": [
+    "Identifica la función y qué dato se conoce.",
+    "Calcula la inversa (o resuelve $f(x)=k$).",
+    "Evalúa e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El costo de una carrera en una aplicación es $C(k)=600k+900$ pesos por $k$ kilómetros. ¿Cuántos kilómetros se recorrieron si se pagaron $\\$\\,7{.}500$?",
+     "pasos": [
+      "$C^{-1}(y)=\\dfrac{y-900}{600}$.",
+      "$C^{-1}(7{.}500)=\\dfrac{6{.}600}{600}=11$."
+     ],
+     "resultado": "\\ro{$11$ km}"
+    },
+    {
+     "enunciado": "La temperatura en grados Fahrenheit es $F(c)=1{,}8c+32$. Encuentra la inversa y convierte $77$ °F a °C.",
+     "pasos": [
+      "$F^{-1}(f)=\\dfrac{f-32}{1{,}8}$.",
+      "$\\dfrac{77-32}{1{,}8}=\\dfrac{45}{1{,}8}=25$."
+     ],
+     "resultado": "\\ro{$25$ °C}"
+    },
+    {
+     "enunciado": "El área de un cuadrado es $A(l)=l^2$, con $l>0$. ¿Qué lado tiene un cuadrado de $49$ cm$^2$?",
+     "pasos": [
+      "$A^{-1}(a)=\\sqrt a$.",
+      "$\\sqrt{49}=7$."
+     ],
+     "resultado": "\\ro{$7$ cm}"
+    }
+   ],
+   "error_frecuente": "Evaluar la función original con el dato de salida.",
+   "consejo": "Pregúntate qué conoces: si conoces la salida, necesitas la inversa."
   }
  ]
 }

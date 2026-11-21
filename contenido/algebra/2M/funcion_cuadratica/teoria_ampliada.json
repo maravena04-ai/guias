@@ -1,86 +1,108 @@
 {
  "contenido": "2M-ALG-FCUAD",
- "nota": "Teoría ampliada: se explica antes de concluir cada propiedad, con gráficas.",
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza.",
  "bloques": [
   {
    "subtema": "2M-ALG-FCUAD-01",
-   "objetivo": "Reconocer una función cuadrática e identificar su concavidad según el signo de $a$.",
+   "objetivo": "Reconocer la función cuadrática y determinar la concavidad de su parábola.",
    "explicacion": [
-    "Una \\textbf{función cuadrática} tiene la forma $f(x)=ax^2+bx+c$, donde $a$, $b$ y $c$ son números reales y $a\\neq0$. Si $a$ fuera $0$, desaparecería el término $x^2$ y la función sería afín.",
-    "Para conocer su forma, tabulemos $f(x)=x^2$: $f(-2)=4$, $f(-1)=1$, $f(0)=0$, $f(1)=1$ y $f(2)=4$. Números opuestos tienen la misma imagen, así que los puntos quedan simétricos respecto del eje $Y$ y dibujan una curva llamada \\textbf{parábola}.",
-    "Con $g(x)=-x^2$ cada imagen cambia de signo: $g(-2)=-4$, $g(1)=-1$, etc. La parábola se refleja y sus ramas apuntan hacia abajo. Entonces el signo de $a$ decide hacia dónde se abren las ramas; esa característica se llama \\textbf{concavidad}."
+    "La función $f(x)=ax^2+bx+c$, con $a\\neq0$, se llama \\textbf{función cuadrática}. Su gráfica es una curva llamada \\textbf{parábola}, simétrica respecto de una recta vertical, el \\textbf{eje de simetría}.",
+    "El signo de $a$ determina la \\textbf{concavidad}: si $a>0$, las ramas van hacia arriba (forma de «U») y la función tiene un valor mínimo; si $a<0$, las ramas van hacia abajo y la función tiene un valor máximo.",
+    "El punto donde la parábola cambia de dirección es el \\textbf{vértice}."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-4.6) grid (3,4.6);\n\\draw[-latex] (-3,0)--(3+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-4.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-3,-4.6) rectangle (3,4.6);\n\\draw[uc,line width=1.1pt,domain=-3:3,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[gris,line width=0.8pt,dashed,domain=-3:3,samples=120,smooth] plot (\\x,{-(\\x)^2});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt);\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (-2,4) circle (2.1pt);\n\\fill[tinta] (-1,1) circle (2.1pt);\n\\fill[tinta] (0,0) circle (2.1pt);\n\\fill[tinta] (1,1) circle (2.1pt);\n\\fill[tinta] (2,4) circle (2.1pt);\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2$\\quad \\textcolor{gris}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$g(x)=-x^2$};\n\\end{tikzpicture}"
    ],
    "definiciones": [
     {
-     "titulo": "Concavidad",
-     "contenido": "a>0:\\ \\text{ramas hacia arriba}\\qquad a<0:\\ \\text{ramas hacia abajo}"
+     "titulo": "Función cuadrática",
+     "contenido": "f(x)=ax^2+bx+c,\\quad a\\ne0"
     }
    ],
    "ejemplos": [
     {
-     "enunciado": "¿Hacia dónde se abren las ramas de $f(x)=x^2+3x-4$?",
+     "enunciado": "Determina la concavidad de $f(x)=x^2+3x-4$.",
      "pasos": [
-      "El coeficiente de $x^2$ es $a=1$.",
-      "Como $a>0$, la parábola se abre hacia arriba."
+      "$a=1>0$."
      ],
      "resultado": "\\ro{ramas hacia arriba}"
     },
     {
-     "enunciado": "¿Hacia dónde se abren las ramas de $f(x)=4x+1-2x^2$?",
+     "enunciado": "Determina la concavidad de $f(x)=-x^2-3x+4$.",
      "pasos": [
-      "Ordenamos la expresión: $f(x)=-2x^2+4x+1$.",
-      "El coeficiente de $x^2$ es $a=-2<0$."
+      "$a=-1<0$."
+     ],
+     "resultado": "\\ro{ramas hacia abajo}"
+    },
+    {
+     "enunciado": "Determina la concavidad de $f(x)=5-2x-3x^2$.",
+     "pasos": [
+      "Se ordena: $-3x^2-2x+5$; $a=-3<0$."
      ],
      "resultado": "\\ro{ramas hacia abajo}"
     }
    ],
-   "error_frecuente": "Mirar el signo del primer término escrito en lugar del coeficiente de $x^2$. En $f(x)=3+2x-x^2$ el coeficiente de $x^2$ es $a=-1$: las ramas van hacia abajo.",
-   "consejo": "Antes de cualquier cálculo, ordena la expresión como $ax^2+bx+c$ y anota $a$, $b$ y $c$ con su signo."
+   "error_frecuente": "Leer $a$ como el primer número escrito sin ordenar: en $5-2x-3x^2$, $a=-3$.",
+   "consejo": "$a$ positivo: «sonrisa»; $a$ negativo: «ceño fruncido».",
+   "pasos": [
+    "Escribe la función en la forma $ax^2+bx+c$.",
+    "Identifica el signo de $a$.",
+    "Concluye la concavidad."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-02",
-   "objetivo": "Determinar el punto donde la parábola corta al eje $Y$ evaluando en $x=0$.",
+   "objetivo": "Determinar la intersección de la parábola con el eje $Y$.",
    "explicacion": [
-    "Todo punto del eje $Y$ tiene primera coordenada $0$. Por eso, para saber dónde la parábola corta al eje $Y$ basta evaluar la función en $x=0$.",
-    "Al reemplazar se obtiene $f(0)=a\\cdot0^2+b\\cdot0+c=c$: los términos con $x$ se anulan y solo queda el término libre. Como $f(0)$ siempre existe y es un único número, toda parábola $y=ax^2+bx+c$ corta al eje $Y$ en exactamente un punto, de altura $c$."
+    "La parábola corta al eje $Y$ cuando $x=0$. Al evaluar, los términos con $x$ se anulan y queda $f(0)=c$.",
+    "Por eso toda parábola corta al eje $Y$ en exactamente un punto, $(0,c)$: el término libre indica la altura de ese corte."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-4.6) grid (4.5,4.6);\n\\draw[-latex] (-2.5,0)--(4.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-4.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-4.6) rectangle (4.5,4.6);\n\\draw[uc,line width=1.1pt,domain=-2.5:4.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-2)*(\\x)+(-3)});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt);\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3);\n\\draw (2pt,-2)--(-2pt,-2);\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (0,-3) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,-3) {$(0,-3)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2-2x-3$};\n\\end{tikzpicture}"
    ],
    "definiciones": [
     {
-     "titulo": "Corte con el eje Y",
-     "contenido": "f(0)=c\\quad\\Longrightarrow\\quad\\text{la parábola corta al eje }Y\\text{ en }(0,c)"
+     "titulo": "Corte con el eje $Y$",
+     "contenido": "(0,c)"
     }
    ],
    "ejemplos": [
     {
      "enunciado": "¿Dónde corta al eje $Y$ la parábola $f(x)=x^2-2x+5$?",
      "pasos": [
-      "Evaluamos en $x=0$: $f(0)=0^2-2\\cdot0+5=5$."
+      "$f(0)=5$."
      ],
-     "resultado": "$\\ro{(0,5)}$"
+     "resultado": "en $\\ro{(0,5)}$"
     },
     {
-     "enunciado": "¿Dónde corta al eje $Y$ la parábola $f(x)=(x-3)(x+1)$?",
+     "enunciado": "¿Dónde corta al eje $Y$ la parábola $f(x)=-3x^2+x-7$?",
      "pasos": [
-      "No hace falta desarrollar: $f(0)=(0-3)(0+1)=-3$."
+      "$f(0)=-7$."
      ],
-     "resultado": "$\\ro{(0,-3)}$"
+     "resultado": "en $\\ro{(0,-7)}$"
+    },
+    {
+     "enunciado": "¿Dónde corta al eje $Y$ la parábola $f(x)=(x-2)(x+3)$?",
+     "pasos": [
+      "$f(0)=(-2)(3)=-6$."
+     ],
+     "resultado": "en $\\ro{(0,-6)}$"
     }
    ],
-   "error_frecuente": "Escribir el punto como $(c,0)$. Ese punto está sobre el eje $X$; el corte con el eje $Y$ tiene primera coordenada $0$: $(0,c)$.",
-   "consejo": "Si la función viene factorizada o desordenada, igual evalúa en $x=0$; no necesitas reescribirla."
+   "error_frecuente": "Escribir el punto como $(c,0)$: ese estaría sobre el eje $X$.",
+   "consejo": "En el eje $Y$, la $x$ siempre vale $0$.",
+   "pasos": [
+    "Evalúa la función en $x=0$.",
+    "El resultado es la ordenada del corte.",
+    "Escribe el punto $(0,c)$."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-03",
-   "objetivo": "Calcular los puntos donde la parábola corta al eje $X$ resolviendo $f(x)=0$.",
+   "objetivo": "Calcular las intersecciones de la parábola con el eje $X$.",
    "explicacion": [
-    "Los puntos del eje $X$ tienen segunda coordenada $0$. La parábola corta al eje $X$ justo donde $f(x)=0$, es decir, en las soluciones de la ecuación $ax^2+bx+c=0$. Esas soluciones se llaman \\textbf{ceros} o \\textbf{raíces} de la función.",
-    "Si la expresión se puede factorizar, se usa que un producto vale cero cuando alguno de sus factores vale cero. Si no, se usa la fórmula general de la ecuación cuadrática."
+    "La parábola corta al eje $X$ donde $f(x)=0$. Por eso los cortes son las soluciones de la ecuación cuadrática $ax^2+bx+c=0$, también llamadas \\textbf{ceros} o \\textbf{raíces} de la función.",
+    "Se pueden obtener factorizando, con ecuaciones incompletas o con la fórmula general. Cada solución $x_i$ da el punto $(x_i,0)$."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=2] (-2.5,-6.6) grid (5.5,4.6);\n\\draw[-latex] (-2.5,0)--(5.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-6.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-6.6) rectangle (5.5,4.6);\n\\draw[uc,line width=1.1pt,domain=-2.5:5.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-3)*(\\x)+(-4)});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt);\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,-6)--(-2pt,-6) node[left,inner sep=1pt,font=\\tiny]{$-6$};\n\\draw (2pt,-4)--(-2pt,-4);\n\\draw (2pt,-2)--(-2pt,-2);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (-1,0) circle (2.1pt);\n\\node[above left,inner sep=1.5pt] at (-1,0) {$(-1,0)$};\n\\fill[tinta] (4,0) circle (2.1pt);\n\\node[above left,inner sep=1.5pt] at (4,0) {$(4,0)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2-3x-4$};\n\\end{tikzpicture}"
@@ -88,198 +110,244 @@
    "definiciones": [
     {
      "titulo": "Ceros de la función",
-     "contenido": "f(x)=0\\iff ax^2+bx+c=0\\iff x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
+     "contenido": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
     }
    ],
    "pasos_titulo": "Pasos para hallar los cortes con el eje X",
    "pasos": [
-    "Iguala la función a cero: $ax^2+bx+c=0$.",
-    "Resuelve la ecuación factorizando o con la fórmula general.",
-    "Escribe cada solución como punto: $(x_1,0)$ y $(x_2,0)$."
+    "Iguala la función a cero.",
+    "Resuelve la ecuación cuadrática.",
+    "Escribe los puntos $(x_i,0)$."
    ],
    "ejemplos": [
     {
-     "enunciado": "Encuentra los cortes de $f(x)=x^2-3x-4$ con el eje $X$.",
+     "enunciado": "Calcula los cortes de $f(x)=x^2-3x-4$ con el eje $X$.",
      "pasos": [
-      "$x^2-3x-4=0$ se factoriza como $(x-4)(x+1)=0$.",
-      "Entonces $x=4$ o $x=-1$."
+      "$x^2-3x-4=0\\Rightarrow(x-4)(x+1)=0$."
      ],
      "resultado": "$\\ro{(4,0)}$ y $\\ro{(-1,0)}$"
     },
     {
-     "enunciado": "Encuentra los cortes de $f(x)=2x^2-8$ con el eje $X$.",
+     "enunciado": "Calcula los cortes de $f(x)=2x^2-8$ con el eje $X$.",
      "pasos": [
-      "$2x^2-8=0\\Rightarrow x^2=4$.",
-      "$x=2$ o $x=-2$."
+      "$2x^2=8\\Rightarrow x^2=4\\Rightarrow x=\\pm2$."
      ],
      "resultado": "$\\ro{(2,0)}$ y $\\ro{(-2,0)}$"
+    },
+    {
+     "enunciado": "Calcula los cortes de $f(x)=x^2-2x-1$ con el eje $X$.",
+     "pasos": [
+      "$x=\\dfrac{2\\pm\\sqrt{4+4}}{2}=1\\pm\\sqrt2$."
+     ],
+     "resultado": "$\\ro{(1+\\sqrt2,0)}$ y $\\ro{(1-\\sqrt2,0)}$"
     }
    ],
-   "error_frecuente": "Responder solo con los números $x_1$ y $x_2$ cuando se piden puntos. Los cortes son puntos del plano: $(x_1,0)$ y $(x_2,0)$.",
-   "consejo": "Antes de usar la fórmula general, busca factor común o diferencia de cuadrados: $2x^2-8=2(x-2)(x+2)$ se resuelve en una línea."
+   "error_frecuente": "Dar los ceros como números sueltos cuando se piden puntos: un corte es un par ordenado.",
+   "consejo": "El vértice siempre está a mitad de camino entre los dos ceros."
   },
   {
    "subtema": "2M-ALG-FCUAD-04",
-   "objetivo": "Usar el discriminante para decidir cuántas veces la parábola corta al eje $X$.",
+   "objetivo": "Relacionar el discriminante con la cantidad de cortes de la parábola con el eje $X$.",
    "explicacion": [
-    "En la fórmula general $x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$, la expresión bajo la raíz, $\\Delta=b^2-4ac$, se llama \\textbf{discriminante}. Su signo decide cuántas soluciones tiene $ax^2+bx+c=0$ y, por lo tanto, cuántas veces la parábola corta al eje $X$.",
-    "Si $\\Delta>0$, la raíz es un número positivo y el signo $\\pm$ produce dos soluciones distintas: dos cortes. Si $\\Delta=0$, la raíz vale $0$ y las dos soluciones coinciden: la parábola solo toca el eje $X$ en su vértice. Si $\\Delta<0$, no existe raíz cuadrada real: la parábola no corta el eje $X$."
+    "El discriminante $\\Delta=b^2-4ac$ indica cuántas soluciones reales tiene $f(x)=0$, y por lo tanto cuántas veces la parábola toca el eje $X$.",
+    "Si $\\Delta>0$, la parábola corta al eje $X$ en \\textbf{dos} puntos. Si $\\Delta=0$, lo toca en \\textbf{un} punto (es tangente al eje, y ese punto es el vértice). Si $\\Delta<0$, \\textbf{no} lo corta: la parábola está completamente sobre o bajo el eje."
    ],
    "figuras": [
     "\\par\\noindent\\begin{minipage}[b]{0.32\\linewidth}\\centering \\begin{tikzpicture}[x=0.36cm,y=0.36cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-1.6) grid (2.5,3.6);\n\\draw[-latex] (-2.5,0)--(2.5+0.97,0) node[right]{$x$}; \\draw[-latex] (0,-1.6)--(0,3.6+0.97) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-1.6) rectangle (2.5,3.6);\n\\draw[uc,line width=1.1pt,domain=-2.5:2.5,samples=120,smooth] plot (\\x,{(\\x)^2-1});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt);\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (-1,0) circle (2.1pt);\n\\fill[tinta] (1,0) circle (2.1pt);\n\\end{tikzpicture}\\\\[2pt]{\\small $\\Delta>0$: dos cortes}\\end{minipage}\\hfill\\begin{minipage}[b]{0.32\\linewidth}\\centering \\begin{tikzpicture}[x=0.36cm,y=0.36cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1.5,-1.6) grid (3.5,3.6);\n\\draw[-latex] (-1.5,0)--(3.5+0.97,0) node[right]{$x$}; \\draw[-latex] (0,-1.6)--(0,3.6+0.97) node[above]{$y$};\n\\begin{scope}\\clip (-1.5,-1.6) rectangle (3.5,3.6);\n\\draw[uc,line width=1.1pt,domain=-1.5:3.5,samples=120,smooth] plot (\\x,{((\\x)-1)^2});\n\\end{scope}\n\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt);\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2);\n\\draw (2pt,3)--(-2pt,3);\n\\fill[tinta] (1,0) circle (2.1pt);\n\\end{tikzpicture}\\\\[2pt]{\\small $\\Delta=0$: lo toca}\\end{minipage}\\hfill\\begin{minipage}[b]{0.32\\linewidth}\\centering \\begin{tikzpicture}[x=0.36cm,y=0.36cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-1.6) grid (2.5,3.6);\n\\draw[-latex] (-2.5,0)--(2.5+0.97,0) node[right]{$x$}; \\draw[-latex] (0,-1.6)--(0,3.6+0.97) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-1.6) rectangle (2.5,3.6);\n\\draw[uc,line width=1.1pt,domain=-2.5:2.5,samples=120,smooth] plot (\\x,{(\\x)^2+1});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2);\n\\draw (2pt,3)--(-2pt,3);\n\\end{tikzpicture}\\\\[2pt]{\\small $\\Delta<0$: no lo corta}\\end{minipage}\\par"
    ],
    "definiciones": [
     {
-     "titulo": "Discriminante y cortes con el eje X",
-     "contenido": "\\Delta=b^2-4ac:\\qquad\\Delta>0\\ \\text{dos cortes}\\qquad\\Delta=0\\ \\text{un punto}\\qquad\\Delta<0\\ \\text{ningún corte}"
+     "titulo": "Discriminante y gráfica",
+     "contenido": "\\Delta>0:\\ \\text{dos puntos};\\quad \\Delta=0:\\ \\text{tangente};\\quad \\Delta<0:\\ \\text{no corta}"
     }
    ],
    "ejemplos": [
     {
-     "enunciado": "¿Cuántas veces corta al eje $X$ la parábola $f(x)=x^2-2x+5$?",
+     "enunciado": "¿Corta $f(x)=x^2-2x+5$ al eje $X$?",
      "pasos": [
-      "$a=1$, $b=-2$, $c=5$.",
-      "$\\Delta=(-2)^2-4\\cdot1\\cdot5=4-20=-16<0$."
+      "$\\Delta=4-20=-16<0$.",
+      "Como $a>0$, la parábola está completamente sobre el eje."
      ],
      "resultado": "\\ro{no corta al eje $X$}"
     },
     {
-     "enunciado": "¿Cuántas veces corta al eje $X$ la parábola $f(x)=x^2-6x+9$?",
+     "enunciado": "¿Cuántas veces toca $f(x)=x^2-6x+9$ al eje $X$?",
      "pasos": [
-      "$\\Delta=(-6)^2-4\\cdot1\\cdot9=36-36=0$.",
-      "La parábola toca el eje en un solo punto: $x=\\dfrac{6}{2}=3$."
+      "$\\Delta=36-36=0$.",
+      "$f(x)=(x-3)^2$."
      ],
-     "resultado": "\\ro{un punto, $(3,0)$}"
+     "resultado": "\\ro{una vez}, en $(3,0)$"
+    },
+    {
+     "enunciado": "¿Cuántas veces corta $f(x)=-x^2+4x+1$ al eje $X$?",
+     "pasos": [
+      "$\\Delta=16+4=20>0$."
+     ],
+     "resultado": "\\ro{dos veces}"
     }
    ],
-   "error_frecuente": "Olvidar el signo de $b$ al elevar al cuadrado. En $f(x)=x^2-6x+9$, $b=-6$ y $b^2=36$, no $-36$.",
-   "consejo": "Si solo te preguntan cuántos cortes hay, no resuelvas la ecuación: basta con el signo de $\\Delta$."
+   "error_frecuente": "Pensar que $\\Delta<0$ significa que la parábola no existe: existe, pero no toca el eje $X$.",
+   "consejo": "Con el signo de $a$ y de $\\Delta$ puedes bosquejar la parábola sin calcular nada más.",
+   "pasos": [
+    "Calcula $\\Delta=b^2-4ac$.",
+    "Compara con cero.",
+    "Describe la posición de la parábola respecto del eje $X$."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-05",
-   "objetivo": "Calcular el vértice de una parábola y reconocer si es un mínimo o un máximo.",
+   "objetivo": "Calcular el vértice de una parábola.",
    "explicacion": [
-    "La parábola es simétrica: sus dos ramas son imágenes espejo respecto de una recta vertical. El punto donde esa recta corta a la parábola es el \\textbf{vértice}: el punto más bajo si $a>0$ o el más alto si $a<0$.",
-    "Si la parábola corta al eje $X$ en $x_1$ y $x_2$, por la simetría el vértice está justo al medio: $x_v=\\dfrac{x_1+x_2}{2}$. Al sumar las dos soluciones de la fórmula general, las raíces se cancelan: $x_1+x_2=\\dfrac{-2b}{2a}$. Por eso $x_v=-\\dfrac{b}{2a}$, fórmula que vale para toda parábola, corte o no al eje $X$. La segunda coordenada se obtiene evaluando: $y_v=f(x_v)$."
+    "El \\textbf{vértice} es el punto más bajo de la parábola (si $a>0$) o el más alto (si $a<0$). Está sobre el eje de simetría, por lo que su abscisa es el punto medio entre los ceros: $x_v=-\\dfrac{b}{2a}$.",
+    "Su ordenada se obtiene evaluando la función en $x_v$: $y_v=f(x_v)$."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1.5,-2.6) grid (5.5,4.6);\n\\draw[-latex] (-1.5,0)--(5.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-2.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-1.5,-2.6) rectangle (5.5,4.6);\n\\draw[uc,line width=1.1pt,domain=-1.5:5.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-4)*(\\x)+(3)});\n\\end{scope}\n\\draw[gris,dashed] (2,-2.6)--(2,4.6);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt);\n\\draw (2,2pt)--(2,-2pt);\n\\draw (3,2pt)--(3,-2pt);\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3);\n\\draw (2pt,4)--(-2pt,4);\n\\fill[tinta] (1,0) circle (2.1pt);\n\\node[above right,inner sep=1.5pt] at (1,0) {$x_1$};\n\\fill[tinta] (3,0) circle (2.1pt);\n\\node[below right,inner sep=1.5pt] at (3,0) {$x_2$};\n\\fill[tinta] (2,-1) circle (2.1pt);\n\\node[below right,inner sep=1.5pt] at (2,-1) {$V(2,-1)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$f(x)=x^2-4x+3$};\n\\end{tikzpicture}"
    ],
    "definiciones": [
     {
-     "titulo": "Coordenadas del vértice",
-     "contenido": "V=\\big(x_v,\\ f(x_v)\\big),\\qquad x_v=-\\dfrac{b}{2a}"
+     "titulo": "Vértice",
+     "contenido": "V=\\left(\\dfrac{-b}{2a},\\,f\\left(\\dfrac{-b}{2a}\\right)\\right)"
     }
    ],
    "pasos": [
-    "Identifica $a$ y $b$.",
     "Calcula $x_v=-\\dfrac{b}{2a}$.",
-    "Evalúa $y_v=f(x_v)$.",
-    "Si $a>0$ el vértice es un mínimo; si $a<0$, un máximo."
+    "Evalúa $f(x_v)$.",
+    "Escribe $V(x_v,y_v)$ e indica si es mínimo o máximo."
    ],
    "ejemplos": [
     {
      "enunciado": "Calcula el vértice de $f(x)=x^2-4x+1$.",
      "pasos": [
-      "$x_v=-\\dfrac{-4}{2\\cdot1}=2$.",
-      "$f(2)=4-8+1=-3$.",
-      "$a=1>0$: es un mínimo."
+      "$x_v=\\dfrac{4}{2}=2$.",
+      "$f(2)=4-8+1=-3$."
      ],
-     "resultado": "$\\ro{V(2,-3)}$"
+     "resultado": "$\\ro{V(2,-3)}$, un mínimo"
     },
     {
      "enunciado": "Calcula el vértice de $f(x)=-x^2+6x-5$.",
      "pasos": [
-      "$x_v=-\\dfrac{6}{2\\cdot(-1)}=3$.",
-      "$f(3)=-9+18-5=4$.",
-      "$a=-1<0$: es un máximo."
+      "$x_v=\\dfrac{-6}{-2}=3$.",
+      "$f(3)=-9+18-5=4$."
      ],
-     "resultado": "$\\ro{V(3,4)}$"
+     "resultado": "$\\ro{V(3,4)}$, un máximo porque $a<0$"
+    },
+    {
+     "enunciado": "Calcula el vértice de $f(x)=2x^2+8x$.",
+     "pasos": [
+      "$x_v=\\dfrac{-8}{4}=-2$.",
+      "$f(-2)=8-16=-8$."
+     ],
+     "resultado": "$\\ro{V(-2,-8)}$"
     }
    ],
-   "error_frecuente": "Olvidar el signo menos de la fórmula. En $f(x)=x^2-4x+1$, $x_v=-\\dfrac{-4}{2}=2$, no $-2$.",
-   "consejo": "Comprueba con la simetría: $f(x_v-1)$ y $f(x_v+1)$ deben dar el mismo valor."
+   "error_frecuente": "Olvidar el signo menos: $x_v=-\\dfrac{b}{2a}$, no $\\dfrac{b}{2a}$.",
+   "consejo": "Si conoces los ceros, $x_v$ es su promedio: úsalo para comprobar."
   },
   {
    "subtema": "2M-ALG-FCUAD-06",
-   "objetivo": "Determinar la ecuación del eje de simetría de una parábola.",
+   "objetivo": "Determinar el eje de simetría de una parábola.",
    "explicacion": [
-    "Si se dobla la parábola por la recta vertical que pasa por su vértice, las dos ramas coinciden: esa recta es el \\textbf{eje de simetría}. Como es vertical, todos sus puntos tienen la misma primera coordenada que el vértice, así que su ecuación es $x=x_v$.",
-    "Una consecuencia útil: dos puntos de la parábola que están a la misma altura quedan a igual distancia del eje. Si $f(p)=f(q)$, el eje pasa por el punto medio entre $p$ y $q$."
+    "El \\textbf{eje de simetría} es la recta vertical que pasa por el vértice. Divide a la parábola en dos ramas congruentes: si se dobla el gráfico por esa recta, ambas ramas coinciden.",
+    "Su ecuación es $x=-\\dfrac{b}{2a}$. Puntos de la parábola a la misma distancia del eje tienen la misma altura."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-4.6) grid (4.5,3.6);\n\\draw[-latex] (-2.5,0)--(4.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-4.6)--(0,3.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-4.6) rectangle (4.5,3.6);\n\\draw[uc,line width=1.1pt,domain=-2.5:4.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-2)*(\\x)+(-3)});\n\\end{scope}\n\\draw[gris,dashed] (1,-4.6)--(1,3.6) node[below right,fill=white,inner sep=1pt]{$x=1$}; \\draw[gris,densely dotted] (-1,0)--(3,0);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt);\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,-4)--(-2pt,-4) node[left,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (2pt,-3)--(-2pt,-3);\n\\draw (2pt,-2)--(-2pt,-2);\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (-1,0) circle (2.1pt);\n\\node[above left,inner sep=1.5pt] at (-1,0) {$(-1,0)$};\n\\fill[tinta] (3,0) circle (2.1pt);\n\\node[above right,inner sep=1.5pt] at (3,0) {$(3,0)$};\n\\fill[tinta] (1,-4) circle (2.1pt);\n\\node[above,inner sep=1.5pt] at (1,-4) {$V$};\n\\end{tikzpicture}"
    ],
    "definiciones": [
     {
-     "titulo": "Ecuación del eje de simetría",
-     "contenido": "x=-\\dfrac{b}{2a}\\qquad\\text{o bien}\\qquad x=\\dfrac{p+q}{2}\\ \\text{ si } f(p)=f(q)"
+     "titulo": "Eje de simetría",
+     "contenido": "x=\\dfrac{-b}{2a}"
     }
    ],
    "ejemplos": [
     {
      "enunciado": "Determina el eje de simetría de $f(x)=x^2+3x-4$.",
      "pasos": [
-      "$a=1$, $b=3$.",
-      "$x=-\\dfrac{3}{2\\cdot1}=-\\dfrac{3}{2}$."
+      "$-\\dfrac{3}{2\\cdot1}$."
      ],
      "resultado": "$\\ro{x=-\\dfrac{3}{2}}$"
     },
     {
-     "enunciado": "Una parábola corta al eje $X$ en $x=-4$ y $x=2$. ¿Cuál es su eje de simetría?",
+     "enunciado": "Determina el eje de simetría de $f(x)=2x^2-8x+3$.",
      "pasos": [
-      "Ambos puntos están a la misma altura, $y=0$.",
-      "El eje pasa por el punto medio: $\\dfrac{-4+2}{2}=-1$."
+      "$-\\dfrac{-8}{4}=2$."
      ],
-     "resultado": "$\\ro{x=-1}$"
+     "resultado": "$\\ro{x=2}$"
+    },
+    {
+     "enunciado": "Una parábola pasa por $(1,5)$ y $(7,5)$. ¿Cuál es su eje de simetría?",
+     "pasos": [
+      "Dos puntos a igual altura son simétricos.",
+      "Punto medio de las abscisas: $\\dfrac{1+7}{2}=4$."
+     ],
+     "resultado": "$\\ro{x=4}$"
     }
    ],
-   "error_frecuente": "Escribir el eje como un número o como $y=\\dots$. El eje es una recta vertical y se anota $x=\\dots$, por ejemplo $x=-\\tfrac{3}{2}$.",
-   "consejo": "Si ya conoces los dos cortes con el eje $X$, el eje está justo al medio de ellos; no necesitas la fórmula."
+   "error_frecuente": "Escribir el eje como un número o un punto: es una recta, $x=\\ldots$",
+   "consejo": "Usa la simetría para graficar: cada punto tiene un «gemelo» al otro lado del eje.",
+   "pasos": [
+    "Identifica $a$ y $b$.",
+    "Calcula $-\\dfrac{b}{2a}$.",
+    "Escribe la ecuación $x=\\ldots$"
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-07",
-   "objetivo": "Determinar el valor máximo o mínimo de una función cuadrática y dónde se alcanza.",
+   "objetivo": "Determinar el valor máximo o mínimo de una función cuadrática.",
    "explicacion": [
-    "Si $a>0$, las ramas suben hacia ambos lados, así que el vértice es el punto más bajo de la gráfica: la función nunca toma valores menores que $y_v$. Ese número es el \\textbf{valor mínimo} de la función.",
-    "Si $a<0$, las ramas bajan y el vértice es el punto más alto: $y_v$ es el \\textbf{valor máximo}. El mínimo o el máximo es un valor de $y$; el valor $x_v$ indica dónde se alcanza."
+    "La segunda coordenada del vértice es el \\textbf{valor extremo} de la función. Si $a>0$, es el \\textbf{mínimo}: ningún valor de la función es menor. Si $a<0$, es el \\textbf{máximo}.",
+    "Este valor es la clave para resolver problemas de optimización: máxima altura, mínimo costo, máxima área."
    ],
    "figuras": [
     "\\par\\noindent\\begin{minipage}[b]{0.48\\linewidth}\\centering \\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1.5,-2.6) grid (3.5,3.6);\n\\draw[-latex] (-1.5,0)--(3.5+0.88,0) node[right]{$x$}; \\draw[-latex] (0,-2.6)--(0,3.6+0.88) node[above]{$y$};\n\\begin{scope}\\clip (-1.5,-2.6) rectangle (3.5,3.6);\n\\draw[uc,line width=1.1pt,domain=-1.5:3.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-2)*(\\x)+(-1)});\n\\end{scope}\n\\draw[gris,dashed] (-1.5,-2)--(3.5,-2);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt);\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2);\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\fill[tinta] (1,-2) circle (2.1pt);\n\\end{tikzpicture}\\\\[2pt]{\\small $a>0$: mínimo $y_v=-2$}\\end{minipage}\\hfill\\begin{minipage}[b]{0.48\\linewidth}\\centering \\begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1.5,-1.6) grid (3.5,4.6);\n\\draw[-latex] (-1.5,0)--(3.5+0.88,0) node[right]{$x$}; \\draw[-latex] (0,-1.6)--(0,4.6+0.88) node[above]{$y$};\n\\begin{scope}\\clip (-1.5,-1.6) rectangle (3.5,4.6);\n\\draw[uc,line width=1.1pt,domain=-1.5:3.5,samples=120,smooth] plot (\\x,{-1*(\\x)^2+(2)*(\\x)+(2)});\n\\end{scope}\n\\draw[gris,dashed] (-1.5,3)--(3.5,3);\n\\draw (-1,2pt)--(-1,-2pt);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt);\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2);\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\fill[tinta] (1,3) circle (2.1pt);\n\\end{tikzpicture}\\\\[2pt]{\\small $a<0$: máximo $y_v=3$}\\end{minipage}\\par"
    ],
    "definiciones": [
     {
-     "titulo": "Valor mínimo o máximo",
-     "contenido": "a>0:\\ \\text{mínimo}=f\\!\\left(-\\dfrac{b}{2a}\\right)\\qquad a<0:\\ \\text{máximo}=f\\!\\left(-\\dfrac{b}{2a}\\right)"
+     "titulo": "Valor extremo",
+     "contenido": "a>0:\\ \\text{mínimo}\\ f\\!\\left(-\\dfrac{b}{2a}\\right)\\qquad a<0:\\ \\text{máximo}\\ f\\!\\left(-\\dfrac{b}{2a}\\right)"
     }
    ],
    "ejemplos": [
     {
-     "enunciado": "Determina el valor máximo o mínimo de $f(x)=-2x^2+4x+1$.",
+     "enunciado": "Calcula el valor extremo de $f(x)=-2x^2+4x+1$.",
      "pasos": [
-      "$a=-2<0$: la función tiene máximo.",
-      "$x_v=-\\dfrac{4}{2\\cdot(-2)}=1$ y $f(1)=-2+4+1=3$."
+      "$a<0$: máximo.",
+      "$x_v=1$; $f(1)=-2+4+1=3$."
      ],
      "resultado": "\\ro{máximo $3$}, en $x=1$"
     },
     {
-     "enunciado": "Determina el valor máximo o mínimo de $f(x)=x^2+2x-8$.",
+     "enunciado": "Calcula el valor extremo de $f(x)=x^2+2x-8$.",
      "pasos": [
-      "$a=1>0$: la función tiene mínimo.",
-      "$x_v=-\\dfrac{2}{2}=-1$ y $f(-1)=1-2-8=-9$."
+      "$a>0$: mínimo.",
+      "$x_v=-1$; $f(-1)=1-2-8=-9$."
      ],
      "resultado": "\\ro{mínimo $-9$}, en $x=-1$"
+    },
+    {
+     "enunciado": "¿Qué dos números que suman $10$ tienen el mayor producto?",
+     "pasos": [
+      "$P(x)=x(10-x)=-x^2+10x$.",
+      "$x_v=5$; $P(5)=25$."
+     ],
+     "resultado": "\\ro{$5$ y $5$}, con producto $25$"
     }
    ],
-   "error_frecuente": "Responder con $x_v$ cuando se pide el valor máximo o mínimo. El valor es $y_v=f(x_v)$; $x_v$ solo dice dónde se alcanza.",
-   "consejo": "Lee bien la pregunta: «¿cuál es el máximo?» pide $y_v$; «¿para qué valor de $x$?» pide $x_v$."
+   "error_frecuente": "Responder con $x_v$ cuando se pide el valor máximo: el valor es $f(x_v)$.",
+   "consejo": "Distingue «dónde» ocurre el extremo ($x_v$) de «cuánto» vale ($y_v$).",
+   "pasos": [
+    "Determina si es máximo o mínimo según $a$.",
+    "Calcula $x_v$.",
+    "Evalúa $f(x_v)$."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-08",
-   "objetivo": "Determinar el dominio y el recorrido de una función cuadrática a partir de su vértice y su concavidad.",
+   "objetivo": "Determinar el dominio y el recorrido de una función cuadrática.",
    "explicacion": [
-    "Cualquier número real se puede elevar al cuadrado, multiplicar y sumar, así que $f(x)=ax^2+bx+c$ se puede evaluar en todo $x$: el \\textbf{dominio} es $\\mathbb{R}$.",
-    "El \\textbf{recorrido} es el conjunto de valores de $y$ que la función alcanza. Si $a>0$, el vértice $(h,k)$ es el punto más bajo y desde ahí las ramas suben sin límite: se alcanzan todos los $y\\ge k$. Si $a<0$, el vértice es el más alto y se alcanzan todos los $y\\le k$."
+    "Una función cuadrática se puede evaluar en cualquier número real, así que su \\textbf{dominio} es $\\mathbb R$.",
+    "El \\textbf{recorrido} depende del vértice $V(h,k)$ y de la concavidad. Si $a>0$, la función toma todos los valores desde el mínimo $k$ hacia arriba: $[k,+\\infty[$. Si $a<0$, toma todos los valores desde el máximo $k$ hacia abajo: $]-\\infty,k]$."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1.5,-0.6) grid (5.5,7.6);\n\\draw[-latex] (-1.5,0)--(5.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-0.6)--(0,7.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-1.5,-0.6) rectangle (5.5,7.6);\n\\draw[uc,line width=1.1pt,domain=-1.5:5.5,samples=120,smooth] plot (\\x,{1*(\\x)^2+(-4)*(\\x)+(7)});\n\\end{scope}\n\\draw[gris,dashed] (0,3)--(2,3); \\draw[uc,line width=3pt,opacity=.45] (0,3)--(0,7.6);\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,6)--(-2pt,6) node[left,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,7)--(-2pt,7);\n\\fill[tinta] (2,3) circle (2.1pt);\n\\node[below right,inner sep=1.5pt] at (2,3) {$V(2,3)$};\n\\node[right,uc,inner sep=1pt] at (0,6) {$y\\ge3$};\n\\end{tikzpicture}"
@@ -292,68 +360,91 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "Determina dominio y recorrido de $f(x)=x^2-4x+7$.",
-     "pasos": [
-      "$x_v=2$ y $k=f(2)=4-8+7=3$.",
-      "$a=1>0$: la función alcanza todos los valores desde $3$ hacia arriba."
-     ],
-     "resultado": "$\\mathrm{Dom}\\,f=\\mathbb{R}$, $\\mathrm{Rec}\\,f=\\ro{\\left[3,+\\infty\\right[}$"
-    },
-    {
      "enunciado": "Determina dominio y recorrido de $f(x)=-2x^2+4x+1$.",
      "pasos": [
-      "$x_v=1$ y $k=f(1)=3$.",
-      "$a<0$: se alcanzan los valores desde $3$ hacia abajo."
+      "Vértice $(1,3)$ y $a<0$."
      ],
-     "resultado": "$\\mathrm{Dom}\\,f=\\mathbb{R}$, $\\mathrm{Rec}\\,f=\\ro{\\left]-\\infty,3\\right]}$"
+     "resultado": "$\\mathrm{Dom}\\,f=\\mathbb{R}$; $\\mathrm{Rec}\\,f=\\ro{\\left]-\\infty,\\,3\\right]}$"
+    },
+    {
+     "enunciado": "Determina el recorrido de $f(x)=x^2-4x+7$.",
+     "pasos": [
+      "$x_v=2$; $f(2)=3$; $a>0$."
+     ],
+     "resultado": "$\\mathrm{Rec}\\,f=\\ro{\\left[3,+\\infty\\right[}$"
+    },
+    {
+     "enunciado": "¿Pertenece $-5$ al recorrido de $f(x)=x^2+1$?",
+     "pasos": [
+      "Mínimo $1$: la función nunca toma valores menores que $1$."
+     ],
+     "resultado": "\\ro{no}"
     }
    ],
-   "error_frecuente": "Usar la primera coordenada del vértice en el recorrido. El recorrido habla de valores de $y$, así que se usa $k=y_v$.",
-   "consejo": "Haz un bosquejo con el vértice y la concavidad: ahí ves de inmediato qué alturas alcanza la parábola."
+   "error_frecuente": "Usar la abscisa del vértice para el recorrido: el recorrido depende de la ordenada $k$.",
+   "consejo": "Mira el gráfico «de lado»: el recorrido son las alturas que alcanza.",
+   "pasos": [
+    "Calcula la ordenada del vértice $k$.",
+    "Mira el signo de $a$.",
+    "Escribe el recorrido como intervalo."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-09",
-   "objetivo": "Comparar la abertura de parábolas según el valor de $|a|$.",
+   "objetivo": "Describir el efecto del coeficiente $a$ en la abertura de la parábola.",
    "explicacion": [
-    "Comparemos $y=x^2$ con $y=2x^2$: para cada $x$ la imagen se duplica ($x=1$ da $1$ y $2$; $x=2$ da $4$ y $8$). La parábola sube más rápido y se ve más cerrada: se \\textbf{contrae} hacia el eje $Y$.",
-    "Con $y=\\tfrac{1}{2}x^2$ cada imagen se reduce a la mitad: la parábola sube más lento y se ve más abierta, se \\textbf{dilata}. En general, el valor absoluto $|a|$ controla la abertura y el signo de $a$ controla la concavidad."
+    "Al comparar $f(x)=ax^2$ con $g(x)=x^2$, el coeficiente $a$ multiplica todas las alturas. Si $|a|>1$, las alturas crecen más rápido y la parábola se ve \\textbf{más cerrada} (contracción horizontal). Si $0<|a|<1$, crecen más lento y la parábola se ve \\textbf{más abierta} (dilatación).",
+    "El signo de $a$ indica hacia dónde abre: si $a<0$, la parábola se refleja respecto del eje $X$ y abre hacia abajo."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-0.6) grid (3,5.6);\n\\draw[-latex] (-3,0)--(3+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-0.6)--(0,5.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-3,-0.6) rectangle (3,5.6);\n\\draw[gris,line width=0.8pt,dashed,domain=-3:3,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[uc,line width=1.1pt,domain=-3:3,samples=120,smooth] plot (\\x,{2*(\\x)^2});\n\\draw[uc!55,line width=1.1pt,domain=-3:3,samples=120,smooth] plot (\\x,{0.5*(\\x)^2});\n\\end{scope}\n\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$y=2x^2$\\quad \\textcolor{gris}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$y=x^2$\\quad \\textcolor{uc!70}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$y=\\tfrac12x^2$};\n\\end{tikzpicture}"
    ],
    "definiciones": [
     {
-     "titulo": "Abertura según a",
-     "contenido": "|a|>1:\\ \\text{más cerrada que }y=x^2\\qquad0<|a|<1:\\ \\text{más abierta que }y=x^2"
+     "titulo": "Efecto de $a$",
+     "contenido": "|a|>1:\\ \\text{más cerrada}\\qquad0<|a|<1:\\ \\text{más abierta}\\qquad a<0:\\ \\text{abre hacia abajo}"
     }
    ],
    "ejemplos": [
     {
      "enunciado": "Compara $f(x)=2x^2$ y $g(x)=0{,}5x^2$ con $y=x^2$.",
      "pasos": [
-      "En $f$, $|a|=2>1$.",
-      "En $g$, $|a|=0{,}5<1$."
+      "$|2|>1$ y $|0{,}5|<1$.",
+      "En $x=2$: $f=8$, $x^2=4$, $g=2$."
      ],
-     "resultado": "$f$ es \\ro{más cerrada} y $g$ \\ro{más abierta}"
+     "resultado": "$f$ es \\ro{más cerrada} y $g$ \\ro{más abierta} que $x^2$"
     },
     {
-     "enunciado": "Describe $h(x)=-\\dfrac{1}{3}x^2$ respecto de $y=x^2$.",
+     "enunciado": "Describe $h(x)=-\\dfrac{1}{3}x^2$.",
      "pasos": [
-      "$|a|=\\dfrac{1}{3}<1$: es más abierta.",
-      "$a<0$: abre hacia abajo."
+      "$|a|=\\dfrac13<1$.",
+      "$a<0$."
      ],
-     "resultado": "\\ro{más abierta y hacia abajo}"
+     "resultado": "\\ro{más abierta} que $x^2$ y \\ro{abre hacia abajo}"
+    },
+    {
+     "enunciado": "Ordena de más cerrada a más abierta: $y=3x^2$, $y=-x^2$, $y=\\dfrac14x^2$.",
+     "pasos": [
+      "$|a|$: $3$, $1$ y $\\dfrac14$."
+     ],
+     "resultado": "\\ro{$3x^2$, $-x^2$, $\\dfrac14x^2$}"
     }
    ],
-   "error_frecuente": "Pensar que $y=-3x^2$ es más abierta porque $-3<1$. Lo que importa es $|a|=3>1$: es más cerrada, y además abre hacia abajo.",
-   "consejo": "Mira el punto $(1,a)$: en $y=ax^2$, la imagen de $x=1$ muestra de inmediato cuánto sube la rama."
+   "error_frecuente": "Creer que un $a$ grande abre más la parábola: ocurre lo contrario.",
+   "consejo": "Evalúa en $x=1$: la altura es $a$; mientras más alta, más cerrada.",
+   "pasos": [
+    "Calcula $|a|$ y compáralo con $1$.",
+    "Mira el signo de $a$.",
+    "Describe la parábola respecto de $y=x^2$."
+   ]
   },
   {
    "subtema": "2M-ALG-FCUAD-10",
-   "objetivo": "Escribir una función cuadrática en forma canónica completando el cuadrado y leer su vértice.",
+   "objetivo": "Escribir la función cuadrática en forma canónica.",
    "explicacion": [
-    "La gráfica de $y=(x-h)^2+k$ es la de $y=x^2$ trasladada $h$ unidades en horizontal y $k$ en vertical. Como $(x-h)^2\\ge0$ y vale $0$ solo cuando $x=h$, el punto más bajo es $(h,k)$. Por eso la \\textbf{forma canónica} $f(x)=a(x-h)^2+k$ muestra el vértice a simple vista.",
-    "Para pasar de $x^2+bx+c$ a la forma canónica se \\textbf{completa el cuadrado}: se suma y se resta $\\left(\\tfrac{b}{2}\\right)^2$, porque $x^2+bx+\\left(\\tfrac{b}{2}\\right)^2=\\left(x+\\tfrac{b}{2}\\right)^2$."
+    "La \\textbf{forma canónica} $f(x)=a(x-h)^2+k$ muestra directamente el vértice $V(h,k)$. Como $(x-h)^2\\ge0$, el valor extremo se alcanza cuando $x=h$.",
+    "Se obtiene \\textbf{completando el cuadrado}: se agrupan los términos con $x$, se suma y resta el cuadrado de la mitad del coeficiente de $x$, y se forma un cuadrado de binomio.",
+    "Atención con el signo: en $(x+3)^2$, $h=-3$."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-2.5,-3.6) grid (4.5,4.6);\n\\draw[-latex] (-2.5,0)--(4.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-3.6)--(0,4.6+0.70) node[above]{$y$};\n\\begin{scope}\\clip (-2.5,-3.6) rectangle (4.5,4.6);\n\\draw[gris,line width=0.8pt,dashed,domain=-2.5:4.5,samples=120,smooth] plot (\\x,{(\\x)^2});\n\\draw[uc,line width=1.1pt,domain=-2.5:4.5,samples=120,smooth] plot (\\x,{((\\x)-2)^2-3});\n\\end{scope}\n\\draw[-latex,gris,thick] (0,0)--(1.9,-2.85);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt);\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1);\n\\draw (2pt,2)--(-2pt,2);\n\\draw (2pt,3)--(-2pt,3);\n\\draw (2pt,4)--(-2pt,4);\n\\fill[tinta] (0,0) circle (2.1pt);\n\\fill[tinta] (2,-3) circle (2.1pt);\n\\node[below right,inner sep=1.5pt] at (2,-3) {$(2,-3)$};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{gris}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$y=x^2$\\quad \\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$y=(x-2)^2-3$};\n\\end{tikzpicture}"
@@ -361,72 +452,86 @@
    "definiciones": [
     {
      "titulo": "Forma canónica",
-     "contenido": "f(x)=a(x-h)^2+k\\quad\\Longrightarrow\\quad V=(h,k)"
+     "contenido": "f(x)=a(x-h)^2+k\\qquad V(h,k)"
     }
    ],
    "pasos": [
-    "Toma la mitad del coeficiente de $x$ y elévala al cuadrado.",
-    "Súmala y réstala en la expresión.",
-    "Escribe el trinomio cuadrado perfecto como $\\left(x+\\tfrac{b}{2}\\right)^2$ y reduce los números que quedan."
+    "Si $a\\neq1$, factoriza $a$ en los términos con $x$.",
+    "Suma y resta el cuadrado de la mitad del coeficiente de $x$.",
+    "Escribe el cuadrado de binomio y reduce los números."
    ],
    "ejemplos": [
     {
      "enunciado": "Escribe $f(x)=x^2+6x+5$ en forma canónica.",
      "pasos": [
-      "La mitad de $6$ es $3$ y $3^2=9$.",
-      "$x^2+6x+9-9+5=(x+3)^2-4$."
+      "$(x^2+6x+9)-9+5$.",
+      "$(x+3)^2-4$."
      ],
-     "resultado": "$f(x)=\\ro{(x+3)^2-4}$, vértice $(-3,-4)$"
+     "resultado": "$\\ro{(x+3)^2-4}$, con $V(-3,-4)$"
     },
     {
      "enunciado": "Escribe $f(x)=x^2-8x+10$ en forma canónica.",
      "pasos": [
-      "La mitad de $-8$ es $-4$ y $(-4)^2=16$.",
-      "$x^2-8x+16-16+10=(x-4)^2-6$."
+      "$(x^2-8x+16)-16+10$."
      ],
-     "resultado": "$f(x)=\\ro{(x-4)^2-6}$, vértice $(4,-6)$"
+     "resultado": "$\\ro{(x-4)^2-6}$, con $V(4,-6)$"
+    },
+    {
+     "enunciado": "Escribe $f(x)=2x^2-12x+7$ en forma canónica.",
+     "pasos": [
+      "$2(x^2-6x)+7=2\\left[(x-3)^2-9\\right]+7$.",
+      "$2(x-3)^2-18+7$."
+     ],
+     "resultado": "$\\ro{2(x-3)^2-11}$, con $V(3,-11)$"
     }
    ],
-   "error_frecuente": "Leer mal el signo de $h$. En $f(x)=(x+3)^2-4$ el vértice es $(-3,-4)$, porque $x+3=x-(-3)$.",
-   "consejo": "Comprueba desarrollando: $(x+3)^2-4=x^2+6x+9-4=x^2+6x+5$."
+   "error_frecuente": "Leer mal el signo de $h$: en $(x+3)^2$ el vértice está en $x=-3$.",
+   "consejo": "Comprueba con $x_v=-\\dfrac{b}{2a}$."
   },
   {
    "subtema": "2M-ALG-FCUAD-11",
-   "objetivo": "Analizar una función cuadrática completa y resolver problemas de optimización con el vértice.",
+   "objetivo": "Analizar completamente una función cuadrática y resolver problemas de optimización.",
    "explicacion": [
-    "Con lo aprendido se puede describir una parábola completa y dibujarla con pocos puntos: concavidad, corte con el eje $Y$, cortes con el eje $X$, vértice, eje de simetría y recorrido.",
-    "En muchas situaciones una cantidad depende de otra de forma cuadrática: la altura de un objeto lanzado, un área o una ganancia. Si se pregunta por el mayor o el menor valor posible, la respuesta está en el vértice: $x_v$ indica \\textbf{cuándo} o \\textbf{con qué valor} se logra, e $y_v$ indica \\textbf{cuál} es ese valor óptimo."
+    "Para analizar una función cuadrática se determinan: concavidad, cortes con los ejes, vértice, eje de simetría, valor máximo o mínimo y recorrido. Con estos datos se puede bosquejar la parábola.",
+    "En problemas de contexto, el \\textbf{vértice} indica el valor óptimo de la situación: la altura máxima de un lanzamiento, el costo mínimo, la mayor área posible."
    ],
    "figuras": [
     "\\begin{tikzpicture}[x=0.5cm,y=0.11cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=5] (-0.5,-2) grid (4.5,24);\n\\draw[-latex] (-0.5,0)--(4.5+0.70,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,24+3.18) node[above]{$y$};\n\\begin{scope}\\clip (-0.5,-2) rectangle (4.5,24);\n\\draw[uc,line width=1.1pt,domain=0:4,samples=120,smooth] plot (\\x,{-5*(\\x)^2+20*(\\x)});\n\\end{scope}\n\\draw[gris,dashed] (2,0)--(2,20)--(0,20);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt);\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,10)--(-2pt,10) node[left,inner sep=1pt,font=\\tiny]{$10$};\n\\draw (2pt,15)--(-2pt,15) node[left,inner sep=1pt,font=\\tiny]{$15$};\n\\draw (2pt,20)--(-2pt,20) node[left,inner sep=1pt,font=\\tiny]{$20$};\n\\fill[tinta] (2,20) circle (2.1pt);\n\\node[above,inner sep=1.5pt] at (2,20) {altura máxima: $20$ m};\n\\node[below,inner sep=1pt] at (4.3,-0.2) {$t$ (s)};\n\\node[below=3pt,font=\\scriptsize] at (current bounding box.south) {\\textcolor{uc}{\\rule[0.55ex]{1.2em}{1.2pt}}\\,$h(t)=-5t^2+20t$};\n\\end{tikzpicture}"
    ],
    "pasos_titulo": "Cómo resolver un problema de máximo o mínimo",
    "pasos": [
-    "Identifica la función y el signo de $a$: ¿hay máximo o mínimo?",
-    "Calcula $x_v=-\\dfrac{b}{2a}$: es el valor de la variable que da el óptimo.",
-    "Calcula $y_v=f(x_v)$: es el valor óptimo.",
-    "Responde con las unidades del problema."
+    "Identifica la función y el significado de cada variable.",
+    "Calcula el vértice.",
+    "Interpreta sus coordenadas en el contexto."
    ],
    "ejemplos": [
     {
-     "enunciado": "El consumo de combustible de un auto es $C(v)=6v^2-240v$. ¿A qué velocidad el consumo es mínimo?",
+     "enunciado": "El costo de operación de una máquina (en miles de pesos) según su velocidad $v$ es $C(v)=6v^2-240v+3{.}000$. ¿A qué velocidad el costo es mínimo?",
      "pasos": [
       "$a=6>0$: el vértice es un mínimo.",
-      "$v_v=-\\dfrac{-240}{2\\cdot6}=20$."
+      "$v=\\dfrac{240}{2\\cdot6}=20$."
      ],
-     "resultado": "a $\\ro{20}$ km/h"
+     "resultado": "a velocidad \\ro{$20$}"
     },
     {
-     "enunciado": "Se lanza una pelota hacia arriba y su altura, en metros, es $h(t)=-5t^2+20t$, con $t$ en segundos. ¿Cuál es la altura máxima y en qué instante se alcanza?",
+     "enunciado": "Se lanza una pelota hacia arriba y su altura, en metros, es $h(t)=-5t^2+20t$, con $t$ en segundos. ¿Cuál es la altura máxima y cuándo se alcanza?",
      "pasos": [
-      "$a=-5<0$: el vértice es un máximo.",
-      "$t_v=-\\dfrac{20}{2\\cdot(-5)}=2$ y $h(2)=-20+40=20$."
+      "$t_v=\\dfrac{-20}{-10}=2$ s.",
+      "$h(2)=-20+40=20$."
      ],
      "resultado": "\\ro{$20$ m a los $2$ s}"
+    },
+    {
+     "enunciado": "Con $40$ m de malla se quiere cercar un terreno rectangular. ¿Qué dimensiones dan la mayor área?",
+     "pasos": [
+      "Si un lado mide $x$, el otro mide $20-x$: $A(x)=x(20-x)=-x^2+20x$.",
+      "$x_v=10$; $A(10)=100$."
+     ],
+     "resultado": "un cuadrado de \\ro{$10\\times10$ m}, con $100$ m$^2$"
     }
    ],
-   "error_frecuente": "Responder solo $x_v$ cuando se pregunta por la altura máxima, o solo $y_v$ cuando se pregunta en qué instante ocurre.",
-   "consejo": "Revisa que la respuesta tenga sentido en el contexto: un tiempo o una longitud negativos indican un error."
+   "error_frecuente": "Responder solo el tiempo cuando se pregunta la altura máxima (o al revés).",
+   "consejo": "Escribe qué representa cada coordenada del vértice antes de responder."
   }
  ]
 }
