@@ -1,0 +1,611 @@
+{
+ "contenido": "7B-NUM-PORC",
+ "bloques": [
+  {
+   "subtema": "7B-NUM-PORC-01",
+   "objetivo": "Representar porcentajes en cuadrículas y barras, entendiendo el $100\\%$ como el total.",
+   "explicacion": [
+    "\\textbf{Porcentaje} significa «por cada cien». El $p\\%$ de un total es la parte que se obtiene al dividir el total en $100$ partes iguales y tomar $p$ de ellas. Por eso el $100\\%$ representa siempre el \\textbf{total completo}.",
+    "Una cuadrícula de $10\\times10$ tiene $100$ cuadrados: cada uno representa el $1\\%$ y cada fila o columna el $10\\%$. En una barra dividida en $10$ partes iguales, cada parte es el $10\\%$; dividida en $4$, cada parte es el $25\\%$.",
+    "Como la parte pintada y la no pintada forman el total, sus porcentajes suman $100\\%$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Porcentaje",
+     "contenido": "p\\%=\\dfrac{p}{100}\\qquad100\\%=\\text{el total}"
+    }
+   ],
+   "pasos": [
+    "Identifica en cuántas partes iguales está dividido el total.",
+    "Calcula qué porcentaje representa cada parte ($100\\%$ dividido en esa cantidad de partes).",
+    "Multiplica por la cantidad de partes pintadas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué porcentaje está pintado? \\quad [[fig:7B-NUM-PORC-F001]]",
+     "pasos": [
+      "La cuadrícula tiene $100$ cuadrados: cada uno es el $1\\%$.",
+      "Hay $4$ filas completas ($40$ cuadrados) y $2$ cuadrados más: $42$ en total."
+     ],
+     "resultado": "está pintado el \\ro{$42\\%$}"
+    },
+    {
+     "enunciado": "¿Qué porcentaje de la barra está pintado? \\quad [[fig:7B-NUM-PORC-F002]]",
+     "pasos": [
+      "La barra tiene $10$ partes iguales: cada una es $100\\%:10=10\\%$.",
+      "Hay $3$ partes pintadas: $3\\cdot10\\%$."
+     ],
+     "resultado": "\\ro{$30\\%$}"
+    },
+    {
+     "enunciado": "En una cuadrícula de $100$ cuadros hay $13$ sin pintar. ¿Qué porcentaje está pintado?",
+     "pasos": [
+      "Los cuadros sin pintar son el $13\\%$.",
+      "Pintado y sin pintar suman el $100\\%$: $100\\%-13\\%$."
+     ],
+     "resultado": "\\ro{$87\\%$}"
+    }
+   ],
+   "error_frecuente": "Contar las partes pintadas y ponerles el signo $\\%$ sin mirar en cuántas partes está dividido el total: $3$ partes de $10$ son el $30\\%$, no el $3\\%$.",
+   "consejo": "Pregúntate siempre «¿cuánto vale cada parte?»: en $100$ partes, $1\\%$; en $10$, $10\\%$; en $4$, $25\\%$; en $5$, $20\\%$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-02",
+   "objetivo": "Transformar entre porcentaje, fracción y número decimal.",
+   "explicacion": [
+    "Un porcentaje es una fracción de denominador $100$: $p\\%=\\dfrac{p}{100}$. Por eso se puede escribir como \\textbf{fracción} (y simplificarla) o como \\textbf{decimal} (dividiendo por $100$, es decir, corriendo la coma dos lugares a la izquierda).",
+    "Para pasar una fracción a porcentaje se amplifica (o se divide) hasta obtener denominador $100$; para pasar un decimal a porcentaje se multiplica por $100$ (se corre la coma dos lugares a la derecha).",
+    "Las tres formas representan el mismo número: $25\\%$, $\\dfrac{1}{4}$ y $0{,}25$ son lo mismo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Equivalencias",
+     "contenido": "25\\%=\\dfrac{25}{100}=\\dfrac{1}{4}=0{,}25\\qquad\\dfrac{3}{5}=\\dfrac{60}{100}=60\\%"
+    }
+   ],
+   "pasos": [
+    "Porcentaje $\\to$ fracción: escribe sobre $100$ y simplifica.",
+    "Porcentaje $\\to$ decimal: divide por $100$.",
+    "Fracción o decimal $\\to$ porcentaje: lleva a denominador $100$ o multiplica por $100$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $12\\%$ como fracción irreductible y como decimal.",
+     "pasos": [
+      "$12\\%=\\dfrac{12}{100}$, y simplificando por $4$: $\\dfrac{3}{25}$.",
+      "Como decimal: $12:100=0{,}12$."
+     ],
+     "resultado": "$12\\%=\\ro{\\dfrac{3}{25}}=\\ro{0{,}12}$"
+    },
+    {
+     "enunciado": "Escribe $\\dfrac{7}{20}$ como porcentaje.",
+     "pasos": [
+      "$100:20=5$: amplificamos por $5$.",
+      "$\\dfrac{7\\cdot5}{20\\cdot5}=\\dfrac{35}{100}$."
+     ],
+     "resultado": "$\\dfrac{7}{20}=\\ro{35\\%}$"
+    },
+    {
+     "enunciado": "Escribe $0{,}045$ como porcentaje.",
+     "pasos": [
+      "Se multiplica por $100$: la coma se corre dos lugares a la derecha.",
+      "$0{,}045\\cdot100=4{,}5$."
+     ],
+     "resultado": "$0{,}045=\\ro{4{,}5\\%}$"
+    }
+   ],
+   "error_frecuente": "Escribir $0{,}5=5\\%$. Al multiplicar por $100$, $0{,}5$ es $50\\%$ (la mitad); el $5\\%$ es $0{,}05$.",
+   "consejo": "Usa la mitad como control: $50\\%=0{,}5=\\dfrac{1}{2}$. Un porcentaje menor que $50\\%$ debe dar un decimal menor que $0{,}5$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-03",
+   "objetivo": "Calcular porcentajes de referencia ($50\\%$, $25\\%$, $20\\%$, $10\\%$ y $1\\%$) mediante divisiones.",
+   "explicacion": [
+    "Algunos porcentajes corresponden a fracciones sencillas, así que se calculan con una sola división: el $50\\%$ es $\\dfrac{1}{2}$ (la mitad), el $25\\%$ es $\\dfrac{1}{4}$ (la cuarta parte), el $20\\%$ es $\\dfrac{1}{5}$, el $10\\%$ es $\\dfrac{1}{10}$ y el $1\\%$ es $\\dfrac{1}{100}$.",
+    "Estos porcentajes «de referencia» son la base del cálculo mental: a partir de ellos se pueden obtener muchos otros sumando, restando o multiplicando."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Porcentajes de referencia",
+     "contenido": "50\\%=\\dfrac12\\qquad25\\%=\\dfrac14\\qquad20\\%=\\dfrac15\\qquad10\\%=\\dfrac{1}{10}\\qquad1\\%=\\dfrac{1}{100}"
+    }
+   ],
+   "pasos": [
+    "Identifica a qué fracción corresponde el porcentaje.",
+    "Divide la cantidad por el denominador de esa fracción."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el $50\\%$ de $86$.",
+     "pasos": [
+      "$50\\%=\\dfrac{1}{2}$: se calcula la mitad.",
+      "$86:2=43$."
+     ],
+     "resultado": "\\ro{$43$}"
+    },
+    {
+     "enunciado": "Calcula el $25\\%$ de $360$.",
+     "pasos": [
+      "$25\\%=\\dfrac{1}{4}$: se divide por $4$.",
+      "$360:4=90$."
+     ],
+     "resultado": "\\ro{$90$}"
+    },
+    {
+     "enunciado": "Calcula el $10\\%$ y el $1\\%$ de $4{.}500$.",
+     "pasos": [
+      "$10\\%$: se divide por $10$, $4{.}500:10=450$.",
+      "$1\\%$: se divide por $100$, $4{.}500:100=45$."
+     ],
+     "resultado": "$10\\%=\\ro{450}$ y $1\\%=\\ro{45}$"
+    }
+   ],
+   "error_frecuente": "Calcular el $25\\%$ dividiendo por $25$. El $25\\%$ es la cuarta parte: se divide por $4$. Dividir por $25$ da el $4\\%$.",
+   "consejo": "El $10\\%$ se obtiene corriendo la coma un lugar a la izquierda: $10\\%$ de $73{,}5$ es $7{,}35$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-04",
+   "objetivo": "Calcular mentalmente porcentajes combinando los porcentajes de referencia.",
+   "explicacion": [
+    "Muchos porcentajes se pueden descomponer en porcentajes de referencia. Por ejemplo: el $5\\%$ es la mitad del $10\\%$; el $30\\%$ es el triple del $10\\%$; el $15\\%$ es $10\\%+5\\%$; el $75\\%$ es $50\\%+25\\%$; el $90\\%$ es $100\\%-10\\%$.",
+    "La estrategia funciona porque el porcentaje de una cantidad se reparte: el $15\\%$ de una cantidad es la suma del $10\\%$ y del $5\\%$ de esa misma cantidad."
+   ],
+   "pasos": [
+    "Calcula el $10\\%$ (o el $50\\%$, $25\\%$) de la cantidad.",
+    "Escribe el porcentaje pedido como suma, resta o múltiplo de porcentajes de referencia.",
+    "Combina los resultados."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el $30\\%$ de $240$.",
+     "pasos": [
+      "$10\\%$ de $240=24$.",
+      "$30\\%=3\\cdot10\\%$: $3\\cdot24=72$."
+     ],
+     "resultado": "\\ro{$72$}"
+    },
+    {
+     "enunciado": "Calcula el $15\\%$ de $80$.",
+     "pasos": [
+      "$10\\%$ de $80=8$; $5\\%$ es la mitad: $4$.",
+      "$15\\%=10\\%+5\\%$: $8+4=12$."
+     ],
+     "resultado": "\\ro{$12$}"
+    },
+    {
+     "enunciado": "Calcula el $95\\%$ de $600$.",
+     "pasos": [
+      "$5\\%$ de $600$: $10\\%=60$, su mitad es $30$.",
+      "$95\\%=100\\%-5\\%$: $600-30=570$."
+     ],
+     "resultado": "\\ro{$570$}"
+    }
+   ],
+   "error_frecuente": "Sumar los porcentajes a la cantidad: el $15\\%$ de $80$ no es $80+15$. Primero se calcula cuánto vale el $10\\%$ y el $5\\%$ de $80$.",
+   "consejo": "Busca siempre el camino más corto: el $75\\%$ es más fácil como $100\\%-25\\%$ que como $7\\cdot10\\%+5\\%$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-05",
+   "objetivo": "Calcular el porcentaje de una cantidad usando fracciones o decimales.",
+   "explicacion": [
+    "Calcular el $p\\%$ de una cantidad $C$ es calcular la fracción $\\dfrac{p}{100}$ de $C$, es decir, $\\dfrac{p}{100}\\cdot C$. Se puede hacer de tres maneras equivalentes:",
+    "\\textbf{con la fracción decimal}: $\\dfrac{p\\cdot C}{100}$; \\textbf{con la fracción simplificada}: $25\\%$ de $80=\\dfrac{1}{4}\\cdot80$; o \\textbf{con el decimal}: $30\\%$ de $2{.}500=0{,}3\\cdot2{.}500$. Conviene elegir la que deje los cálculos más sencillos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Porcentaje de una cantidad",
+     "contenido": "p\\%\\text{ de }C=\\dfrac{p}{100}\\cdot C=\\dfrac{p\\cdot C}{100}"
+    }
+   ],
+   "pasos": [
+    "Escribe el porcentaje como fracción (simplificada si es posible) o como decimal.",
+    "Multiplica por la cantidad.",
+    "Revisa que el resultado tenga sentido (por ejemplo, el $30\\%$ debe ser menos que la mitad)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el $30\\%$ de $2{.}500$ usando decimales.",
+     "pasos": [
+      "$30\\%=0{,}3$.",
+      "$0{,}3\\cdot2{.}500=750$."
+     ],
+     "resultado": "\\ro{$750$}"
+    },
+    {
+     "enunciado": "Calcula el $12\\%$ de $250$.",
+     "pasos": [
+      "$\\dfrac{12}{100}\\cdot250=\\dfrac{12\\cdot250}{100}=\\dfrac{3{.}000}{100}$.",
+      "$=30$."
+     ],
+     "resultado": "\\ro{$30$}"
+    },
+    {
+     "enunciado": "En un colegio de $840$ estudiantes, el $35\\%$ usa bicicleta. ¿Cuántos estudiantes son?",
+     "pasos": [
+      "$35\\%=0{,}35$.",
+      "$0{,}35\\cdot840=294$.",
+      "Control: el $35\\%$ es algo más que un tercio, y $840:3=280$; $294$ es razonable."
+     ],
+     "resultado": "\\ro{$294$ estudiantes}"
+    }
+   ],
+   "error_frecuente": "Escribir $30\\%$ como $0{,}03$. El $30\\%$ es $\\dfrac{30}{100}=0{,}30$; el $3\\%$ es $0{,}03$.",
+   "consejo": "Estima primero con un porcentaje de referencia cercano: así detectas si te equivocaste con la coma."
+  },
+  {
+   "subtema": "7B-NUM-PORC-06",
+   "objetivo": "Resolver problemas de porcentaje planteando una proporción entre la parte y el total.",
+   "explicacion": [
+    "Un porcentaje expresa una \\textbf{proporción}: la parte es al total como $p$ es a $100$. Esta igualdad de razones permite encontrar cualquiera de los datos que falte: la parte, el total o el porcentaje.",
+    "Se puede organizar en una \\textbf{tabla} de dos columnas (cantidad y porcentaje) o con la \\textbf{regla de tres}: se multiplica en cruz y se divide por el número que queda."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Proporción del porcentaje",
+     "contenido": "\\dfrac{\\text{parte}}{\\text{total}}=\\dfrac{p}{100}"
+    }
+   ],
+   "pasos": [
+    "Escribe la proporción $\\dfrac{\\text{parte}}{\\text{total}}=\\dfrac{p}{100}$ y ubica la incógnita $x$.",
+    "Multiplica en cruz.",
+    "Despeja $x$ dividiendo y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el $18\\%$ de $350$ con una proporción.",
+     "pasos": [
+      "$\\dfrac{x}{350}=\\dfrac{18}{100}$.",
+      "$x=\\dfrac{18\\cdot350}{100}=\\dfrac{6{.}300}{100}=63$."
+     ],
+     "resultado": "\\ro{$63$}"
+    },
+    {
+     "enunciado": "Usa la tabla para calcular el $40\\%$ de $65$. \\quad [[fig:7B-NUM-PORC-F010]]",
+     "pasos": [
+      "$100\\%\\leftrightarrow65$; dividiendo por $10$: $10\\%\\leftrightarrow6{,}5$.",
+      "Multiplicando por $4$: $40\\%\\leftrightarrow26$."
+     ],
+     "resultado": "el $40\\%$ de $65$ es \\ro{$26$}"
+    },
+    {
+     "enunciado": "Si el $45\\%$ de una cantidad es $27$, ¿cuál es la cantidad?",
+     "pasos": [
+      "$\\dfrac{27}{x}=\\dfrac{45}{100}$.",
+      "$x=\\dfrac{27\\cdot100}{45}=\\dfrac{2{.}700}{45}=60$.",
+      "Comprobación: $0{,}45\\cdot60=27$ \\checkmark"
+     ],
+     "resultado": "la cantidad es \\ro{$60$}"
+    }
+   ],
+   "error_frecuente": "Ubicar mal los datos en la proporción, por ejemplo $\\dfrac{350}{x}=\\dfrac{18}{100}$. La parte debe ir arriba en ambas razones y el total ($100\\%$) abajo.",
+   "consejo": "En la tabla, haz lo mismo en ambas columnas: si divides el $100\\%$ por $10$, divide también la cantidad por $10$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-07",
+   "objetivo": "Calcular qué porcentaje representa una parte respecto de un total.",
+   "explicacion": [
+    "Para saber qué porcentaje es una parte de un total, se forma la fracción $\\dfrac{\\text{parte}}{\\text{total}}$ y se expresa en centésimos: se amplifica hasta denominador $100$ o se divide y se multiplica por $100$.",
+    "Si la parte es mayor que el total, el porcentaje resulta \\textbf{mayor que $100\\%$}. Esto ocurre, por ejemplo, al comparar una cantidad nueva con una anterior que era menor."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Porcentaje que representa una parte",
+     "contenido": "p=\\dfrac{\\text{parte}}{\\text{total}}\\cdot100"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál es la parte y cuál es el total (la cantidad de referencia).",
+    "Escribe la fracción parte/total y simplifícala.",
+    "Multiplica por $100$ (o amplifica a denominador $100$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué porcentaje de $60$ es $15$?",
+     "pasos": [
+      "$\\dfrac{15}{60}=\\dfrac{1}{4}$.",
+      "$\\dfrac{1}{4}\\cdot100=25$."
+     ],
+     "resultado": "\\ro{$25\\%$}"
+    },
+    {
+     "enunciado": "En una prueba de $20$ preguntas, Tomás contestó bien $13$. ¿Qué porcentaje de logro obtuvo?",
+     "pasos": [
+      "$\\dfrac{13}{20}$; para tener denominador $100$ se amplifica por $5$.",
+      "$\\dfrac{65}{100}=65\\%$."
+     ],
+     "resultado": "\\ro{$65\\%$} de logro"
+    },
+    {
+     "enunciado": "Una tienda vendió $120$ unidades este mes y $80$ el mes anterior. ¿Qué porcentaje de las ventas anteriores representan las de este mes?",
+     "pasos": [
+      "La referencia (total) es el mes anterior: $\\dfrac{120}{80}=\\dfrac{3}{2}=1{,}5$.",
+      "$1{,}5\\cdot100=150$."
+     ],
+     "resultado": "\\ro{$150\\%$} (vendió la mitad más)"
+    }
+   ],
+   "error_frecuente": "Invertir la fracción: $\\dfrac{60}{15}\\cdot100=400\\%$. Si la parte es menor que el total, el porcentaje debe ser menor que $100\\%$.",
+   "consejo": "Lee la frase «¿qué porcentaje de \\textbf{A} es \\textbf{B}?»: \\textbf{A} (lo que va después de «de») es el total y va en el denominador."
+  },
+  {
+   "subtema": "7B-NUM-PORC-08",
+   "objetivo": "Calcular el total conociendo una parte y el porcentaje que representa.",
+   "explicacion": [
+    "Si se sabe que cierta cantidad corresponde al $p\\%$ del total, se puede reconstruir el total pasando primero por un porcentaje sencillo: el $1\\%$, el $10\\%$ o el $25\\%$, y luego multiplicando hasta llegar al $100\\%$.",
+    "Por ejemplo, si el $20\\%$ son $13$ personas, el $1\\%$ es $13:20=0{,}65$ y el $100\\%$ es $0{,}65\\cdot100=65$. Lo mismo se resume en la fórmula $\\text{total}=\\dfrac{\\text{parte}}{p}\\cdot100$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cálculo del total",
+     "contenido": "\\text{total}=\\dfrac{\\text{parte}}{p}\\cdot100"
+    }
+   ],
+   "pasos": [
+    "Identifica la parte conocida y su porcentaje.",
+    "Calcula el valor de un porcentaje sencillo ($1\\%$, $10\\%$ o $25\\%$).",
+    "Multiplica para obtener el $100\\%$ y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El $20\\%$ de los asistentes a un taller son $13$ personas. ¿Cuántos asistentes hay?",
+     "pasos": [
+      "$20\\%$ es $\\dfrac{1}{5}$ del total: el total es $5$ veces la parte.",
+      "$5\\cdot13=65$."
+     ],
+     "resultado": "\\ro{$65$ asistentes}"
+    },
+    {
+     "enunciado": "El $75\\%$ de una cantidad es $600$. ¿Cuál es la cantidad?",
+     "pasos": [
+      "$75\\%=3\\cdot25\\%$: el $25\\%$ es $600:3=200$.",
+      "$100\\%=4\\cdot25\\%=4\\cdot200=800$.",
+      "Comprobación: $0{,}75\\cdot800=600$ \\checkmark"
+     ],
+     "resultado": "\\ro{$800$}"
+    },
+    {
+     "enunciado": "Ana pagó $\\$\\,35{.}000$ de pie, que corresponde al $10\\%$ del precio de una bicicleta. ¿Cuánto cuesta la bicicleta?",
+     "pasos": [
+      "El $10\\%$ es $35{.}000$.",
+      "$100\\%=10\\cdot35{.}000=350{.}000$."
+     ],
+     "resultado": "\\ro{$\\$\\,350{.}000$}"
+    }
+   ],
+   "error_frecuente": "Calcular el porcentaje de la parte en vez del total: el $75\\%$ de $600$ es $450$, pero lo que se pide es el número cuyo $75\\%$ es $600$. El total debe ser \\textbf{mayor} que la parte.",
+   "consejo": "Comprueba siempre calculando el porcentaje del total que obtuviste: debe devolver la parte conocida."
+  },
+  {
+   "subtema": "7B-NUM-PORC-09",
+   "objetivo": "Interpretar y calcular porcentajes mayores que $100\\%$ y menores que $1\\%$.",
+   "explicacion": [
+    "Un porcentaje \\textbf{mayor que $100\\%$} representa \\textbf{más que el total}: el $200\\%$ es el doble, el $150\\%$ es una vez y media. Aparecen al comparar con una cantidad de referencia menor, por ejemplo en aumentos.",
+    "Un porcentaje \\textbf{menor que $1\\%$} representa una parte muy pequeña: el $0{,}5\\%$ es la mitad del $1\\%$. Se usan, por ejemplo, en tasas de interés o en concentraciones.",
+    "Ambos se calculan igual que cualquier porcentaje: $p\\%$ de $C=\\dfrac{p}{100}\\cdot C$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Interpretación",
+     "contenido": "p>100:\\ \\text{resultado mayor que }C\\qquad p<1:\\ \\text{resultado menor que el }1\\%\\text{ de }C"
+    }
+   ],
+   "pasos": [
+    "Escribe el porcentaje como decimal: $150\\%=1{,}5$; $0{,}5\\%=0{,}005$.",
+    "Multiplica por la cantidad.",
+    "Comprueba el tamaño: mayor que $C$ si $p>100$; muy pequeño si $p<1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el $150\\%$ de $60$.",
+     "pasos": [
+      "$150\\%=1{,}5$: es una vez y media la cantidad.",
+      "$1{,}5\\cdot60=90$ (el total $60$ más su mitad $30$)."
+     ],
+     "resultado": "\\ro{$90$}"
+    },
+    {
+     "enunciado": "Calcula el $200\\%$ de $35$.",
+     "pasos": [
+      "$200\\%=2$: es el doble.",
+      "$2\\cdot35=70$."
+     ],
+     "resultado": "\\ro{$70$}"
+    },
+    {
+     "enunciado": "Calcula el $0{,}5\\%$ de $1{.}000$.",
+     "pasos": [
+      "El $1\\%$ de $1{.}000$ es $10$.",
+      "El $0{,}5\\%$ es la mitad: $5$."
+     ],
+     "resultado": "\\ro{$5$}"
+    }
+   ],
+   "error_frecuente": "Creer que un porcentaje no puede ser mayor que $100\\%$. Sí puede, cuando la cantidad comparada supera a la de referencia; lo que no puede superar el $100\\%$ es la parte de un total que se reparte.",
+   "consejo": "Relaciona con frases cotidianas: «el doble» es $200\\%$, «el triple» $300\\%$, «la mitad más» $150\\%$."
+  },
+  {
+   "subtema": "7B-NUM-PORC-10",
+   "objetivo": "Comparar porcentajes, fracciones y cantidades expresándolos en una misma forma.",
+   "explicacion": [
+    "Para comparar números escritos de distinta manera (porcentaje, fracción o decimal), se escriben todos en la \\textbf{misma forma} y luego se comparan.",
+    "Para comparar grupos de distinto tamaño, no basta mirar las cantidades: hay que comparar los porcentajes, porque expresan la parte en relación con su total. $18$ de $40$ y $15$ de $32$ no se comparan por $18>15$, sino por la proporción que representan.",
+    "Una propiedad curiosa: el $a\\%$ de $b$ es igual al $b\\%$ de $a$, porque ambos valen $\\dfrac{a\\cdot b}{100}$."
+   ],
+   "pasos": [
+    "Elige una forma común (por ejemplo, porcentaje).",
+    "Transforma cada número o calcula el porcentaje de cada grupo.",
+    "Compara y responde según el contexto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué es mayor, $\\dfrac{2}{5}$ o $45\\%$?",
+     "pasos": [
+      "$\\dfrac{2}{5}=\\dfrac{40}{100}=40\\%$.",
+      "$40\\%<45\\%$."
+     ],
+     "resultado": "\\ro{$45\\%$} es mayor"
+    },
+    {
+     "enunciado": "Compara el $30\\%$ de $50$ con el $50\\%$ de $30$.",
+     "pasos": [
+      "$30\\%$ de $50=0{,}3\\cdot50=15$.",
+      "$50\\%$ de $30=30:2=15$."
+     ],
+     "resultado": "son \\ro{iguales}, ambos valen $15$"
+    },
+    {
+     "enunciado": "En el curso A, $18$ de $40$ estudiantes practican deporte; en el B, $15$ de $32$. ¿En qué curso es mayor la proporción?",
+     "pasos": [
+      "A: $\\dfrac{18}{40}=0{,}45=45\\%$.",
+      "B: $\\dfrac{15}{32}\\approx0{,}469\\approx46{,}9\\%$.",
+      "Aunque A tiene más deportistas, en B representan una parte mayor de su curso."
+     ],
+     "resultado": "mayor proporción en el \\ro{curso B}"
+    }
+   ],
+   "error_frecuente": "Comparar solo las cantidades absolutas entre grupos de distinto tamaño. $18>15$, pero el curso A también es más grande.",
+   "consejo": "Cuando los totales son distintos, la pregunta «¿dónde hay más?» casi siempre se responde con porcentajes."
+  },
+  {
+   "subtema": "7B-NUM-PORC-11",
+   "objetivo": "Relacionar porcentajes con los ángulos de un gráfico circular.",
+   "explicacion": [
+    "En un \\textbf{gráfico circular} el círculo completo representa el $100\\%$ de los datos y mide $360^\\circ$. Cada sector es proporcional a la parte que representa.",
+    "Como $360^\\circ:100=3{,}6^\\circ$, cada $1\\%$ corresponde a un ángulo de $3{,}6^\\circ$. Para construir un sector se multiplica el porcentaje por $3{,}6^\\circ$; para leerlo, se divide el ángulo por $360^\\circ$ y se multiplica por $100$.",
+    "Algunos ángulos se reconocen a simple vista: $180^\\circ$ es el $50\\%$, $90^\\circ$ (ángulo recto) es el $25\\%$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Porcentaje y ángulo",
+     "contenido": "\\text{ángulo}=p\\cdot3{,}6^\\circ\\qquad p=\\dfrac{\\text{ángulo}}{360^\\circ}\\cdot100"
+    }
+   ],
+   "pasos": [
+    "Si tienes cantidades, calcula primero el porcentaje de cada categoría.",
+    "Multiplica cada porcentaje por $3{,}6^\\circ$ para obtener el ángulo del sector.",
+    "Comprueba que los ángulos suman $360^\\circ$ (y los porcentajes $100\\%$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué ángulo corresponde a un sector del $35\\%$?",
+     "pasos": [
+      "Cada $1\\%$ son $3{,}6^\\circ$.",
+      "$35\\cdot3{,}6^\\circ=126^\\circ$."
+     ],
+     "resultado": "\\ro{$126^\\circ$}"
+    },
+    {
+     "enunciado": "Un sector mide $90^\\circ$. ¿Qué porcentaje representa?",
+     "pasos": [
+      "$\\dfrac{90}{360}=\\dfrac{1}{4}$.",
+      "$\\dfrac{1}{4}=25\\%$."
+     ],
+     "resultado": "\\ro{$25\\%$}"
+    },
+    {
+     "enunciado": "De $200$ encuestados, $70$ prefieren fútbol. ¿Qué ángulo tendrá ese sector?",
+     "pasos": [
+      "$\\dfrac{70}{200}=\\dfrac{35}{100}=35\\%$.",
+      "$35\\cdot3{,}6^\\circ=126^\\circ$."
+     ],
+     "resultado": "\\ro{$126^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Usar la cantidad como si fuera el ángulo: $70$ personas no son $70^\\circ$. Primero hay que calcular qué parte del total representan.",
+   "consejo": "Si los porcentajes redondeados no suman exactamente $100\\%$, ajusta el sector más grande para cerrar el círculo."
+  },
+  {
+   "subtema": "7B-NUM-PORC-12",
+   "objetivo": "Calcular precios con aumentos y descuentos porcentuales.",
+   "explicacion": [
+    "En un \\textbf{descuento} del $p\\%$ se resta al precio el $p\\%$ de ese precio. En un \\textbf{aumento} del $p\\%$ se suma el $p\\%$ del precio.",
+    "También se puede calcular directamente el precio final: con un descuento del $25\\%$ se paga el $75\\%$ del precio ($100\\%-25\\%$); con un aumento del $10\\%$ se paga el $110\\%$ ($100\\%+10\\%$). Esta forma ahorra un paso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Precio final",
+     "contenido": "\\text{descuento de }p\\%:\\ C\\cdot\\dfrac{100-p}{100}\\qquad\\text{aumento de }p\\%:\\ C\\cdot\\dfrac{100+p}{100}"
+    }
+   ],
+   "pasos": [
+    "Calcula el monto del descuento o del aumento ($p\\%$ del precio).",
+    "Réstalo o súmalo al precio original.",
+    "Comprueba con el camino directo: $(100\\mp p)\\%$ del precio."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una polera de $\\$\\,12{.}000$ tiene $25\\%$ de descuento. ¿Cuánto se paga?",
+     "pasos": [
+      "Descuento: $25\\%$ de $12{.}000=12{.}000:4=3{.}000$.",
+      "Precio final: $12{.}000-3{.}000=9{.}000$.",
+      "Comprobación: $75\\%$ de $12{.}000=0{,}75\\cdot12{.}000=9{.}000$ \\checkmark"
+     ],
+     "resultado": "se paga \\ro{$\\$\\,9{.}000$}"
+    },
+    {
+     "enunciado": "Un pasaje de $\\$\\,700$ sube un $10\\%$. ¿Cuál es el nuevo precio?",
+     "pasos": [
+      "Aumento: $10\\%$ de $700=70$.",
+      "Nuevo precio: $700+70=770$ (es el $110\\%$ de $700$)."
+     ],
+     "resultado": "\\ro{$\\$\\,770$}"
+    },
+    {
+     "enunciado": "En una oferta «$2\\times1$» se llevan $2$ productos pagando $1$. ¿Qué porcentaje de descuento equivale por unidad?",
+     "pasos": [
+      "Se paga el precio de $1$ producto por $2$: cada uno sale a la mitad.",
+      "Pagar la mitad es pagar el $50\\%$, es decir, un descuento del $50\\%$."
+     ],
+     "resultado": "\\ro{$50\\%$} de descuento por unidad"
+    }
+   ],
+   "error_frecuente": "Restar el porcentaje como si fuera dinero: con $25\\%$ de descuento la polera no cuesta $12{.}000-25$. El $25\\%$ debe calcularse sobre el precio.",
+   "consejo": "El precio con descuento siempre es menor que el original y el precio con aumento siempre es mayor: úsalo para revisar."
+  },
+  {
+   "subtema": "7B-NUM-PORC-13",
+   "objetivo": "Resolver problemas cotidianos con porcentajes siguiendo cuatro pasos.",
+   "explicacion": [
+    "Para resolver un problema conviene seguir cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, y \\textbf{4)} comprobar la solución.",
+    "Con porcentajes es importante tener claro \\textbf{cuál es el total} ($100\\%$) de cada porcentaje. Si varios porcentajes se refieren al mismo total, se pueden sumar antes de calcular; si se refieren a totales distintos, hay que calcularlos por separado."
+   ],
+   "pasos": [
+    "Identifica qué se pregunta y cuál es el total de referencia.",
+    "Decide si conviene sumar porcentajes o calcularlos por separado.",
+    "Calcula y responde con una oración completa.",
+    "Comprueba que las partes sumen el total."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "De $\\$\\,48{.}000$ de mesada, Sofía ahorra el $15\\%$ y gasta el $40\\%$ en transporte. ¿Cuánto le queda para otros gastos?",
+     "pasos": [
+      "Ambos porcentajes son de la misma mesada: usa $15\\%+40\\%=55\\%$ y le queda el $45\\%$.",
+      "$45\\%$ de $48{.}000=0{,}45\\cdot48{.}000=21{.}600$.",
+      "Comprobación: $7{.}200+19{.}200+21{.}600=48{.}000$ \\checkmark"
+     ],
+     "resultado": "le quedan \\ro{$\\$\\,21{.}600$}"
+    },
+    {
+     "enunciado": "En un curso de $40$ estudiantes, el $45\\%$ eligió la playa, el $35\\%$ la montaña y el resto un parque. ¿Cuántos eligieron el parque?",
+     "pasos": [
+      "Parque: $100\\%-45\\%-35\\%=20\\%$.",
+      "$20\\%$ de $40=40:5=8$."
+     ],
+     "resultado": "\\ro{$8$ estudiantes}"
+    },
+    {
+     "enunciado": "Un celular costaba $\\$\\,200{.}000$; subió un $10\\%$ y luego tuvo un descuento del $10\\%$ sobre el nuevo precio. ¿Volvió a costar lo mismo?",
+     "pasos": [
+      "Con el aumento: $110\\%$ de $200{.}000=220{.}000$.",
+      "Con el descuento: $90\\%$ de $220{.}000=198{.}000$.",
+      "El descuento se calculó sobre un precio mayor, por eso se descontó más de lo que se aumentó."
+     ],
+     "resultado": "\\ro{no}: quedó en $\\$\\,198{.}000$"
+    }
+   ],
+   "error_frecuente": "Suponer que un aumento y un descuento del mismo porcentaje se anulan. Cada porcentaje se calcula sobre un total distinto.",
+   "consejo": "Escribe al lado de cada porcentaje «de qué» es: «$10\\%$ \\textit{del precio nuevo}». Así evitas mezclar totales."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
