@@ -1,0 +1,301 @@
+{
+ "contenido": "8B-EST-COMB",
+ "bloques": [
+  {
+   "subtema": "8B-EST-COMB-01",
+   "objetivo": "Contar resultados posibles escribiéndolos en forma ordenada, con listas y tablas de doble entrada.",
+   "explicacion": [
+    "Para contar de cuántas formas puede ocurrir algo, la estrategia más segura es escribir \\textbf{todas} las posibilidades siguiendo un orden, para no olvidar ninguna ni repetirlas. Por ejemplo, se fija el primer elemento y se recorren todas las opciones para el segundo; luego se cambia el primero.",
+    "Cuando hay dos etapas (elegir una polera \\textbf{y} un pantalón), sirve una \\textbf{tabla de doble entrada}: las filas son las opciones de una etapa y las columnas las de la otra. Cada casilla es un resultado, así que una tabla de $m$ filas y $n$ columnas tiene $m\\cdot n$ resultados.",
+    "Hay que leer si los elementos se pueden \\textbf{repetir} o no: en un número de dos cifras distintas, la casilla $(1,1)$ no se cuenta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Tabla de doble entrada",
+     "contenido": "m\\text{ filas}\\times n\\text{ columnas}\\Rightarrow m\\cdot n\\text{ casillas}"
+    }
+   ],
+   "pasos": [
+    "Identifica las etapas y las opciones de cada una.",
+    "Ordena la lista o arma la tabla.",
+    "Elimina los casos no permitidos (repeticiones, restricciones) y cuenta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Tienes $3$ poleras (blanca, negra, roja) y $2$ pantalones (jeans, buzo). ¿Cuántas tenidas distintas puedes formar?",
+     "pasos": [
+      "Tabla: $3$ filas (poleras) y $2$ columnas (pantalones).",
+      "Cada casilla es una tenida: $3\\cdot2=6$."
+     ],
+     "resultado": "\\ro{$6$ tenidas}"
+    },
+    {
+     "enunciado": "¿Cuántos números de dos cifras distintas se forman con las cifras $1$, $2$ y $3$?",
+     "pasos": [
+      "Empezando con $1$: $12$, $13$. Con $2$: $21$, $23$. Con $3$: $31$, $32$.",
+      "La tabla de $3\\times3$ tiene $9$ casillas, pero se quitan $11$, $22$ y $33$."
+     ],
+     "resultado": "\\ro{$6$ números}"
+    },
+    {
+     "enunciado": "Se lanzan dos dados. ¿En cuántos resultados la suma es $7$?",
+     "pasos": [
+      "En la tabla de $6\\times6$ se buscan las casillas con suma $7$.",
+      "$(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$."
+     ],
+     "resultado": "\\ro{$6$ resultados} de $36$"
+    }
+   ],
+   "error_frecuente": "Considerar iguales $(2,5)$ y $(5,2)$ al lanzar dos dados. Son resultados distintos: en uno el primer dado sale $2$ y en el otro sale $5$.",
+   "consejo": "Fija el primer elemento y recorre todos los segundos antes de cambiar el primero."
+  },
+  {
+   "subtema": "8B-EST-COMB-02",
+   "objetivo": "Usar diagramas de árbol para representar y contar los resultados de experimentos por etapas.",
+   "explicacion": [
+    "Un \\textbf{diagrama de árbol} representa un experimento que ocurre en etapas. Desde un punto inicial (la raíz) salen ramas con las opciones de la primera etapa; desde el final de cada una salen ramas con las opciones de la segunda, y así sucesivamente.",
+    "Cada \\textbf{camino} desde la raíz hasta un extremo representa un resultado. Por eso, el total de resultados es la cantidad de extremos del árbol.",
+    "El árbol es especialmente útil cuando las opciones cambian según lo que ocurrió antes, o cuando se quiere listar cada resultado."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Diagrama de árbol",
+     "contenido": "\\text{resultados}=\\text{cantidad de extremos del árbol}"
+    }
+   ],
+   "pasos": [
+    "Dibuja las ramas de la primera etapa.",
+    "Desde cada rama, dibuja las opciones de la siguiente etapa.",
+    "Cuenta los extremos o lee cada camino."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanza una moneda tres veces. ¿Cuántos resultados hay? Escribe los que tienen exactamente dos caras.",
+     "pasos": [
+      "Cada lanzamiento duplica las ramas: $2\\cdot2\\cdot2=8$ extremos.",
+      "Con dos caras: $CCS$, $CSC$, $SCC$."
+     ],
+     "resultado": "\\ro{$8$ resultados}; con dos caras, \\ro{$3$}"
+    },
+    {
+     "enunciado": "Un menú ofrece $2$ entradas (sopa, ensalada) y $3$ fondos (pollo, carne, pasta). ¿Cuántos almuerzos distintos hay?",
+     "pasos": [
+      "De cada entrada salen $3$ ramas.",
+      "$2\\cdot3=6$ caminos."
+     ],
+     "resultado": "\\ro{$6$ almuerzos}"
+    },
+    {
+     "enunciado": "Una urna tiene una bolita roja, una azul y una verde. Se sacan dos sin devolver. ¿Cuántos resultados hay?",
+     "pasos": [
+      "Primera extracción: $3$ ramas.",
+      "Segunda: quedan $2$ bolitas, así que de cada rama salen $2$.",
+      "$3\\cdot2=6$."
+     ],
+     "resultado": "\\ro{$6$ resultados}"
+    }
+   ],
+   "error_frecuente": "Dibujar en la segunda etapa la misma cantidad de ramas cuando no hay reposición. Si la bolita no se devuelve, hay una opción menos.",
+   "consejo": "Usa iniciales en las ramas y escribe el camino completo en cada extremo."
+  },
+  {
+   "subtema": "8B-EST-COMB-03",
+   "objetivo": "Aplicar el principio multiplicativo para contar sin listar todos los casos.",
+   "explicacion": [
+    "Cuando una tarea se realiza en etapas sucesivas (una etapa \\textbf{y} luego otra), con $n_1$ opciones en la primera, $n_2$ en la segunda, etc., el total de formas es el \\textbf{producto} $n_1\\cdot n_2\\cdot\\ldots$ Es lo que muestra el árbol: cada rama se multiplica en las siguientes.",
+    "Las opciones de una etapa pueden depender de las anteriores, siempre que su \\textbf{cantidad} no cambie según el camino. Por ejemplo, al elegir presidente y luego secretario entre $30$ personas, para el segundo cargo quedan $29$ opciones, sea quien sea el presidente.",
+    "Si los elementos se pueden repetir (como los dígitos de una clave), cada etapa conserva todas sus opciones."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Principio multiplicativo",
+     "contenido": "\\text{total}=n_1\\cdot n_2\\cdot\\ldots\\cdot n_k"
+    }
+   ],
+   "pasos": [
+    "Separa la tarea en etapas.",
+    "Cuenta las opciones de cada etapa, considerando si hay repetición.",
+    "Multiplica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuántas claves de $4$ dígitos ($0$ a $9$) se pueden formar si se pueden repetir?",
+     "pasos": [
+      "Cada dígito tiene $10$ opciones.",
+      "$10\\cdot10\\cdot10\\cdot10=10^4$."
+     ],
+     "resultado": "\\ro{$10{.}000$ claves}"
+    },
+    {
+     "enunciado": "En un curso de $30$ estudiantes se elige presidente y secretario (personas distintas). ¿De cuántas formas?",
+     "pasos": [
+      "Presidente: $30$ opciones. Secretario: $29$.",
+      "$30\\cdot29=870$."
+     ],
+     "resultado": "\\ro{$870$ formas}"
+    },
+    {
+     "enunciado": "Una patente tiene $4$ letras (de $26$) seguidas de $2$ dígitos. ¿Cuántas patentes distintas hay?",
+     "pasos": [
+      "$26^4\\cdot10^2=456{.}976\\cdot100$."
+     ],
+     "resultado": "\\ro{$45{.}697{.}600$ patentes}"
+    }
+   ],
+   "error_frecuente": "Sumar las opciones en vez de multiplicarlas cuando las etapas ocurren juntas («y»).",
+   "consejo": "Dibuja una casilla por etapa y escribe dentro sus opciones; luego multiplica las casillas."
+  },
+  {
+   "subtema": "8B-EST-COMB-04",
+   "objetivo": "Aplicar el principio aditivo y distinguirlo del multiplicativo.",
+   "explicacion": [
+    "Si una tarea se puede hacer de una forma \\textbf{o} de otra, y no se pueden hacer ambas a la vez, el total de formas es la \\textbf{suma} de las opciones de cada forma. Es el \\textbf{principio aditivo}.",
+    "La palabra clave ayuda: «o» (elegir un camino u otro) suma; «y» (hacer una etapa y luego otra) multiplica.",
+    "Muchos problemas combinan ambos principios: se separan los casos excluyentes, se cuenta cada uno con el principio multiplicativo y al final se suman."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla",
+     "contenido": "\\text{«o»}\\Rightarrow+\\qquad\\text{«y»}\\Rightarrow\\cdot"
+    }
+   ],
+   "pasos": [
+    "Separa la situación en casos que no ocurren a la vez.",
+    "Cuenta cada caso (multiplicando si tiene etapas).",
+    "Suma los resultados de los casos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para viajar de Temuco a Santiago hay $5$ buses o $3$ vuelos disponibles. ¿Cuántas opciones hay?",
+     "pasos": [
+      "Se viaja en bus \\textbf{o} en avión, no en ambos.",
+      "$5+3=8$."
+     ],
+     "resultado": "\\ro{$8$ opciones}"
+    },
+    {
+     "enunciado": "De la casa al colegio hay $2$ caminos directos, o se puede ir a la plaza ($3$ caminos) y de la plaza al colegio ($2$ caminos). ¿Cuántas rutas hay?",
+     "pasos": [
+      "Directo: $2$.",
+      "Pasando por la plaza: $3\\cdot2=6$.",
+      "Total: $2+6=8$."
+     ],
+     "resultado": "\\ro{$8$ rutas}"
+    },
+    {
+     "enunciado": "¿Cuántos números de una o de dos cifras se pueden formar con los dígitos $1$, $2$, $3$, $4$, con repetición?",
+     "pasos": [
+      "Una cifra: $4$.",
+      "Dos cifras: $4\\cdot4=16$.",
+      "$4+16=20$."
+     ],
+     "resultado": "\\ro{$20$ números}"
+    }
+   ],
+   "error_frecuente": "Multiplicar opciones excluyentes: con $5$ buses o $3$ vuelos no hay $15$ formas, porque no se viaja en ambos.",
+   "consejo": "Lee el problema en voz alta y busca las palabras «o» e «y»."
+  },
+  {
+   "subtema": "8B-EST-COMB-05",
+   "objetivo": "Calcular probabilidades de eventos compuestos usando técnicas de conteo.",
+   "explicacion": [
+    "En un experimento compuesto (lanzar una moneda y un dado, formar una clave al azar), los casos posibles se cuentan con el \\textbf{principio multiplicativo}, y los favorables también, considerando solo las opciones que cumplen la condición en cada etapa.",
+    "Si todos los resultados son igualmente probables, se aplica la \\textbf{regla de Laplace}: probabilidad igual a casos favorables dividido por casos posibles."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla de Laplace",
+     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}"
+    }
+   ],
+   "pasos": [
+    "Cuenta los casos posibles multiplicando las opciones de cada etapa.",
+    "Cuenta los favorables con las opciones que cumplen la condición.",
+    "Divide y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanzan una moneda y un dado. ¿Cuál es la probabilidad de obtener cara y un número par?",
+     "pasos": [
+      "Posibles: $2\\cdot6=12$.",
+      "Favorables: $1\\cdot3=3$ (cara con $2$, $4$ o $6$).",
+      "$\\dfrac{3}{12}=\\dfrac14$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac14}$"
+    },
+    {
+     "enunciado": "Se forma al azar una clave de $3$ dígitos (con repetición). ¿Cuál es la probabilidad de que todos sean pares?",
+     "pasos": [
+      "Posibles: $10^3=1{.}000$.",
+      "Favorables: $5^3=125$ (dígitos $0,2,4,6,8$).",
+      "$\\dfrac{125}{1{.}000}=\\dfrac18$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac18}$"
+    },
+    {
+     "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $7$?",
+     "pasos": [
+      "Posibles: $36$.",
+      "Favorables: $6$.",
+      "$\\dfrac{6}{36}=\\dfrac16$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac16}$"
+    }
+   ],
+   "error_frecuente": "Contar mal los casos posibles al olvidar una etapa: con moneda y dado hay $12$ resultados, no $8$.",
+   "consejo": "Calcula primero el denominador (casos posibles) y verifica que la probabilidad quede entre $0$ y $1$."
+  },
+  {
+   "subtema": "8B-EST-COMB-06",
+   "objetivo": "Resolver problemas de conteo con repeticiones y restricciones.",
+   "explicacion": [
+    "Para resolver un problema de conteo: identifica las \\textbf{etapas}, decide si las opciones se suman («o») o se multiplican («y»), y revisa si los elementos se pueden \\textbf{repetir}.",
+    "Si hay una \\textbf{restricción}, conviene empezar por la etapa más restringida. Por ejemplo, un número de tres cifras no puede empezar con $0$: la primera cifra tiene $9$ opciones.",
+    "Si importa el orden (primer, segundo y tercer lugar), cada posición es una etapa distinta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Estrategia",
+     "contenido": "\\text{etapas}\\to\\text{opciones por etapa}\\to\\text{producto}"
+    }
+   ],
+   "pasos": [
+    "Identifica las etapas y las restricciones.",
+    "Empieza por la etapa con más restricciones.",
+    "Multiplica (o suma si hay casos separados) y revisa el resultado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una carrera compiten $6$ atletas. ¿De cuántas formas se puede formar el podio (oro, plata, bronce)?",
+     "pasos": [
+      "Oro: $6$; plata: $5$; bronce: $4$.",
+      "$6\\cdot5\\cdot4=120$."
+     ],
+     "resultado": "\\ro{$120$ formas}"
+    },
+    {
+     "enunciado": "¿Cuántos números de tres cifras distintas hay?",
+     "pasos": [
+      "Primera cifra: $9$ opciones (no puede ser $0$).",
+      "Segunda: $9$ (ahora sí el $0$, pero no la primera).",
+      "Tercera: $8$.",
+      "$9\\cdot9\\cdot8=648$."
+     ],
+     "resultado": "\\ro{$648$ números}"
+    },
+    {
+     "enunciado": "¿Cuántos números pares de dos cifras se pueden formar con los dígitos $1$ a $5$, con repetición?",
+     "pasos": [
+      "Última cifra (restringida): $2$ o $4$, es decir $2$ opciones.",
+      "Primera cifra: $5$ opciones.",
+      "$5\\cdot2=10$."
+     ],
+     "resultado": "\\ro{$10$ números}"
+    }
+   ],
+   "error_frecuente": "Olvidar la restricción del $0$ inicial: $10\\cdot9\\cdot8=720$ incluye números como $012$, que no tienen tres cifras.",
+   "consejo": "Dibuja las casillas y llena primero la que tiene la condición."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

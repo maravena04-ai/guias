@@ -1,0 +1,281 @@
+{
+ "contenido": "8B-EST-POS",
+ "bloques": [
+  {
+   "subtema": "8B-EST-POS-01",
+   "objetivo": "Calcular e interpretar los cuartiles de un conjunto de datos.",
+   "explicacion": [
+    "Las \\textbf{medidas de posición} indican qué lugar ocupa un valor respecto del resto de los datos. Los \\textbf{cuartiles} dividen los datos \\textbf{ordenados} en cuatro partes con la misma cantidad de datos.",
+    "$Q_1$ deja bajo él el $25\\%$ de los datos, $Q_2$ (que es la mediana) el $50\\%$ y $Q_3$ el $75\\%$. Para ubicarlos se calcula su posición con $i\\cdot\\dfrac{n+1}{4}$, donde $n$ es la cantidad de datos.",
+    "Si la posición es un número entero, el cuartil es el dato que está en ese lugar. Si es decimal (por ejemplo $2{,}5$), el cuartil está entre dos datos consecutivos y se toma el promedio de ellos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Posición del cuartil",
+     "contenido": "\\text{posición de }Q_i=i\\cdot\\dfrac{n+1}{4}"
+    }
+   ],
+   "pasos": [
+    "Ordena los datos de menor a mayor.",
+    "Calcula la posición del cuartil.",
+    "Ubica el dato (o el promedio de los dos datos vecinos si la posición termina en $,5$) e interprétalo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $Q_1$ para los datos $12$; $15$; $18$; $20$; $21$; $25$; $28$; $30$; $33$.",
+     "pasos": [
+      "$n=9$. Posición: $1\\cdot\\dfrac{10}{4}=2{,}5$.",
+      "Está entre el $2.^\\circ$ dato ($15$) y el $3.^\\circ$ ($18$).",
+      "$Q_1=\\dfrac{15+18}{2}=16{,}5$."
+     ],
+     "resultado": "$Q_1=\\ro{16{,}5}$: el $25\\%$ de los datos es menor o igual que $16{,}5$"
+    },
+    {
+     "enunciado": "Con los mismos datos, calcula $Q_2$ y $Q_3$.",
+     "pasos": [
+      "$Q_2$: posición $5$, el quinto dato es $21$.",
+      "$Q_3$: posición $7{,}5$, entre $28$ y $30$: $29$."
+     ],
+     "resultado": "$Q_2=\\ro{21}$ y $Q_3=\\ro{29}$"
+    },
+    {
+     "enunciado": "Las notas de un curso tienen $Q_3=6{,}1$. Interpreta este valor.",
+     "pasos": [
+      "$Q_3$ deja bajo él el $75\\%$ de los datos."
+     ],
+     "resultado": "el \\ro{$75\\%$} tiene nota $6{,}1$ o menos; el $25\\%$ tiene más"
+    }
+   ],
+   "error_frecuente": "Calcular la posición sin ordenar antes los datos: los cuartiles solo tienen sentido con datos ordenados.",
+   "consejo": "$Q_2$ siempre coincide con la mediana: úsalo para comprobar tus cálculos."
+  },
+  {
+   "subtema": "8B-EST-POS-02",
+   "objetivo": "Calcular e interpretar percentiles, deciles y quintiles.",
+   "explicacion": [
+    "Así como los cuartiles dividen los datos en $4$ partes, los \\textbf{quintiles} los dividen en $5$, los \\textbf{deciles} en $10$ y los \\textbf{percentiles} en $100$. El percentil $P_k$ deja bajo él el $k\\%$ de los datos.",
+    "Hay equivalencias útiles: $Q_1=P_{25}$, $Me=Q_2=D_5=P_{50}$, $Q_3=P_{75}$ y $D_1=P_{10}$.",
+    "Estas medidas se usan mucho: los puntajes de la PAES se informan con percentiles, las curvas de crecimiento infantil usan percentiles y las ayudas sociales se asignan por quintiles de ingreso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Posición",
+     "contenido": "\\text{posición}=i\\cdot\\dfrac{n+1}{k}\\qquad k=100\\ (P_i),\\ 10\\ (D_i),\\ 5\\ (\\text{quintil } i)"
+    }
+   ],
+   "pasos": [
+    "Ordena los datos.",
+    "Calcula la posición con la fórmula según el tipo de medida.",
+    "Ubica el dato e interpreta con el porcentaje correspondiente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una prueba, el percentil $90$ es $720$ puntos. Interpreta este valor.",
+     "pasos": [
+      "$P_{90}$ deja bajo él el $90\\%$ de los datos."
+     ],
+     "resultado": "el \\ro{$90\\%$} obtuvo $720$ puntos o menos; solo el $10\\%$ superó ese puntaje"
+    },
+    {
+     "enunciado": "En un conjunto de $n=19$ datos ordenados, ¿qué lugar ocupa el decil $D_3$?",
+     "pasos": [
+      "Posición: $3\\cdot\\dfrac{19+1}{10}=3\\cdot2=6$."
+     ],
+     "resultado": "el \\ro{sexto dato}"
+    },
+    {
+     "enunciado": "Una familia está en el primer quintil de ingresos. ¿Qué significa?",
+     "pasos": [
+      "El primer quintil reúne al $20\\%$ de menores ingresos."
+     ],
+     "resultado": "está en el \\ro{$20\\%$ de menores ingresos}"
+    }
+   ],
+   "error_frecuente": "Confundir percentil con porcentaje de respuestas correctas. Estar en el percentil $80$ no significa tener el $80\\%$ de logro, sino superar o igualar al $80\\%$ del grupo.",
+   "consejo": "Traduce cualquier medida de posición a percentil: $D_3=P_{30}$, quintil $2=P_{40}$."
+  },
+  {
+   "subtema": "8B-EST-POS-03",
+   "objetivo": "Calcular medidas de posición a partir de tablas de frecuencia.",
+   "explicacion": [
+    "Cuando los datos están en una tabla de frecuencias, no hace falta escribirlos todos. Se agrega la columna de \\textbf{frecuencia absoluta acumulada} $F_i$, que indica cuántos datos hay hasta ese valor inclusive.",
+    "Se calcula la posición de la medida y se busca el \\textbf{primer} valor de $F_i$ que es mayor o igual a esa posición. El dato de esa fila es la medida buscada.",
+    "Por ejemplo, si $F$ pasa de $3$ a $9$ en la fila del valor $1$, los datos que están entre el lugar $4$ y el $9$ valen todos $1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla",
+     "contenido": "\\text{primer }F_i\\ \\ge\\ \\text{posición}"
+    }
+   ],
+   "pasos": [
+    "Completa la columna de frecuencia acumulada $F_i$.",
+    "Calcula la posición de la medida.",
+    "Busca la primera fila cuya $F_i$ alcanza la posición y lee el valor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una encuesta a $23$ familias sobre su número de hijos, la frecuencia acumulada es $3$, $9$, $17$, $21$, $23$ para $0$, $1$, $2$, $3$ y $4$ hijos. Calcula $Q_1$.",
+     "pasos": [
+      "Posición: $1\\cdot\\dfrac{24}{4}=6$.",
+      "El primer $F_i\\ge6$ es $9$, en la fila de $1$ hijo."
+     ],
+     "resultado": "$Q_1=\\ro{1}$ hijo"
+    },
+    {
+     "enunciado": "Con la misma tabla, calcula la mediana.",
+     "pasos": [
+      "Posición: $2\\cdot\\dfrac{24}{4}=12$.",
+      "El primer $F_i\\ge12$ es $17$, en la fila de $2$ hijos."
+     ],
+     "resultado": "$Me=\\ro{2}$ hijos"
+    },
+    {
+     "enunciado": "Con la misma tabla, calcula $Q_3$.",
+     "pasos": [
+      "Posición: $3\\cdot\\dfrac{24}{4}=18$.",
+      "El primer $F_i\\ge18$ es $21$, en la fila de $3$ hijos."
+     ],
+     "resultado": "$Q_3=\\ro{3}$ hijos"
+    }
+   ],
+   "error_frecuente": "Buscar la posición en la columna de frecuencia absoluta $f_i$ en vez de la acumulada $F_i$.",
+   "consejo": "La última frecuencia acumulada debe ser igual a $n$: si no, revisa la suma."
+  },
+  {
+   "subtema": "8B-EST-POS-04",
+   "objetivo": "Construir e interpretar diagramas de cajón.",
+   "explicacion": [
+    "El \\textbf{diagrama de cajón} (o de caja y bigotes) resume un conjunto de datos con cinco valores: el mínimo, $Q_1$, la mediana, $Q_3$ y el máximo. La caja va de $Q_1$ a $Q_3$, con una línea en la mediana, y los «bigotes» llegan hasta el mínimo y el máximo.",
+    "Cada una de las cuatro partes (bigote izquierdo, dos mitades de la caja, bigote derecho) contiene el $25\\%$ de los datos. La caja contiene el $50\\%$ central y su largo es el \\textbf{rango intercuartílico} $RIC=Q_3-Q_1$.",
+    "Una parte más larga no significa más datos, sino que esos datos están \\textbf{más dispersos}."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Rango intercuartílico",
+     "contenido": "RIC=Q_3-Q_1\\qquad\\text{Rango}=\\text{máx}-\\text{mín}"
+    }
+   ],
+   "pasos": [
+    "Calcula los cinco valores: mínimo, $Q_1$, $Me$, $Q_3$ y máximo.",
+    "Dibuja la caja de $Q_1$ a $Q_3$ con la mediana y agrega los bigotes.",
+    "Calcula $RIC$ y rango e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un diagrama de cajón tiene mínimo $10$, $Q_1=16{,}5$, $Me=21$, $Q_3=29$ y máximo $33$. Calcula el $RIC$ y el rango.",
+     "pasos": [
+      "$RIC=29-16{,}5=12{,}5$.",
+      "Rango $=33-10=23$."
+     ],
+     "resultado": "$RIC=\\ro{12{,}5}$ y rango \\ro{$23$}"
+    },
+    {
+     "enunciado": "En el mismo diagrama, ¿qué porcentaje de los datos está entre $Q_1$ y el máximo?",
+     "pasos": [
+      "Desde $Q_1$ hasta el máximo hay tres de las cuatro partes.",
+      "$3\\cdot25\\%=75\\%$."
+     ],
+     "resultado": "el \\ro{$75\\%$}"
+    },
+    {
+     "enunciado": "En un diagrama, el bigote derecho es mucho más largo que el izquierdo. ¿Significa que hay más datos a la derecha?",
+     "pasos": [
+      "Cada bigote contiene el $25\\%$ de los datos.",
+      "Un bigote largo indica datos más dispersos."
+     ],
+     "resultado": "\\ro{no}: hay la misma cantidad, pero más dispersa"
+    }
+   ],
+   "error_frecuente": "Creer que la parte más larga de la caja tiene más datos. Todas las partes tienen el $25\\%$.",
+   "consejo": "Lee el diagrama de izquierda a derecha: mín, $Q_1$, $Me$, $Q_3$, máx."
+  },
+  {
+   "subtema": "8B-EST-POS-05",
+   "objetivo": "Comparar dos o más poblaciones con diagramas de cajón y medidas de posición.",
+   "explicacion": [
+    "Para comparar grupos se dibujan sus diagramas de cajón sobre un \\textbf{mismo eje}. Así se ve de inmediato cuál tiene valores más altos y cuál es más homogéneo.",
+    "La \\textbf{mediana} indica el centro: el grupo con mayor mediana tiene, en general, valores más altos. El \\textbf{rango intercuartílico} indica la dispersión del $50\\%$ central: el grupo con mayor $RIC$ es más disperso o heterogéneo.",
+    "También se pueden comparar porcentajes: si $Q_1$ de un grupo es mayor que $Q_3$ del otro, el $75\\%$ del primero supera al $75\\%$ del segundo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Comparación",
+     "contenido": "\\text{mayor mediana: valores más altos}\\qquad\\text{mayor }RIC\\text{: más dispersión}"
+    }
+   ],
+   "pasos": [
+    "Compara las medianas para el nivel general.",
+    "Compara los $RIC$ (o el largo de las cajas) para la dispersión.",
+    "Concluye en el contexto del problema."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una prueba, el curso A tiene mediana $55$ puntos y el curso B, $45$. ¿Qué curso obtuvo mejores resultados?",
+     "pasos": [
+      "La mediana de A es mayor: la mitad de A supera los $55$ puntos, mientras que la mitad de B no supera los $45$."
+     ],
+     "resultado": "el \\ro{curso A} tiene puntajes más altos"
+    },
+    {
+     "enunciado": "El curso A tiene $RIC=10$ y el curso B, $RIC=25$. ¿Cuál es más disperso?",
+     "pasos": [
+      "El $50\\%$ central de B se reparte en un intervalo más largo."
+     ],
+     "resultado": "el \\ro{curso B} es más disperso; A es más homogéneo"
+    },
+    {
+     "enunciado": "En el grupo X, $Q_1=60$. En el grupo Y, $Q_3=58$. Compara.",
+     "pasos": [
+      "El $75\\%$ de X está sobre $60$.",
+      "El $75\\%$ de Y está bajo $58$."
+     ],
+     "resultado": "\\ro{X tiene valores claramente más altos} que Y"
+    }
+   ],
+   "error_frecuente": "Comparar solo los máximos. Un valor extremo no representa al grupo; la mediana es más confiable.",
+   "consejo": "Dibuja los diagramas uno sobre otro con la misma escala antes de comparar."
+  },
+  {
+   "subtema": "8B-EST-POS-06",
+   "objetivo": "Elegir el gráfico adecuado para un conjunto de datos y detectar gráficos engañosos.",
+   "explicacion": [
+    "Un mismo conjunto de datos puede representarse con distintos gráficos, y cada uno tiene su fortaleza: las barras comparan categorías, el circular muestra partes de un total, el de líneas muestra cambios en el tiempo y el de cajón resume la distribución.",
+    "Un gráfico puede \\textbf{engañar}, a propósito o sin querer, si el eje vertical no parte en $0$ (exagera diferencias), si la escala no es uniforme, si se usan dibujos que crecen en dos dimensiones (el área crece más que el dato) o si se comparan grupos de tamaños muy distintos sin usar porcentajes.",
+    "Antes de sacar conclusiones, hay que revisar los ejes, la escala y la fuente de los datos."
+   ],
+   "pasos": [
+    "Revisa dónde parte el eje vertical y si la escala es uniforme.",
+    "Compara los valores numéricos, no solo la altura visual.",
+    "Decide si el gráfico representa bien la información o la exagera."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las ventas de A son $90$ y las de B son $100$. En un gráfico de barras, el eje vertical parte en $80$. ¿Qué impresión da y cuál es la realidad?",
+     "pasos": [
+      "Visualmente, A mide $10$ y B mide $20$: B parece el doble.",
+      "En realidad $\\dfrac{100}{90}\\approx1{,}11$."
+     ],
+     "resultado": "parece el \\ro{doble}, pero B vende solo \\ro{$\\approx11\\%$ más}"
+    },
+    {
+     "enunciado": "Para representar que una producción se duplicó, se dibuja un saco con el doble de alto y el doble de ancho. ¿Cuántas veces mayor se ve?",
+     "pasos": [
+      "El área se multiplica por $2\\cdot2=4$."
+     ],
+     "resultado": "se ve \\ro{$4$ veces} mayor, aunque el dato solo se duplicó"
+    },
+    {
+     "enunciado": "¿Qué gráfico conviene para mostrar la temperatura de una ciudad durante una semana?",
+     "pasos": [
+      "Es una variable que cambia en el tiempo."
+     ],
+     "resultado": "un \\ro{gráfico de líneas}"
+    }
+   ],
+   "error_frecuente": "Sacar conclusiones mirando solo la altura de las barras sin leer los números del eje.",
+   "consejo": "Ante un gráfico sorprendente, pregúntate: ¿dónde parte el eje?"
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
