@@ -1,0 +1,333 @@
+{
+ "contenido": "1M-EST-PROB",
+ "bloques": [
+  {
+   "subtema": "1M-EST-PROB-01",
+   "objetivo": "Operar con eventos: unión, intersección y complemento.",
+   "explicacion": [
+    "Un \\textbf{evento} es un conjunto de resultados de un experimento aleatorio. Con los eventos se pueden hacer operaciones como con conjuntos.",
+    "La \\textbf{unión} $A\\cup B$ ocurre si ocurre $A$ \\textbf{o} $B$ (o ambos). La \\textbf{intersección} $A\\cap B$ ocurre si ocurren $A$ \\textbf{y} $B$ a la vez. El \\textbf{complemento} $A^c$ ocurre si \\textbf{no} ocurre $A$; por eso $P(A^c)=1-P(A)$.",
+    "Dos eventos son \\textbf{mutuamente excluyentes} si no pueden ocurrir a la vez, es decir, si $A\\cap B=\\varnothing$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Complemento",
+     "contenido": "P(A^c)=1-P(A)"
+    }
+   ],
+   "pasos": [
+    "Escribe cada evento como conjunto de resultados.",
+    "Para la unión, junta todos sin repetir; para la intersección, solo los comunes.",
+    "Para el complemento, toma los resultados que faltan."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanza un dado. Sean $A$: «sale par» y $B$: «sale mayor que $3$». Escribe $A\\cup B$ y $A\\cap B$.",
+     "pasos": [
+      "$A=\\{2,4,6\\}$ y $B=\\{4,5,6\\}$.",
+      "Unión: todos sin repetir. Intersección: los comunes."
+     ],
+     "resultado": "$A\\cup B=\\ro{\\{2,4,5,6\\}}$ y $A\\cap B=\\ro{\\{4,6\\}}$"
+    },
+    {
+     "enunciado": "Con el mismo dado, escribe $A^c$ y calcula su probabilidad.",
+     "pasos": [
+      "$A^c$: no sale par.",
+      "$P(A^c)=1-\\dfrac36=\\dfrac12$."
+     ],
+     "resultado": "$A^c=\\ro{\\{1,3,5\\}}$ y $P=\\ro{\\dfrac12}$"
+    },
+    {
+     "enunciado": "¿Son excluyentes los eventos «sale $1$» y «sale par» al lanzar un dado?",
+     "pasos": [
+      "$\\{1\\}\\cap\\{2,4,6\\}=\\varnothing$."
+     ],
+     "resultado": "\\ro{sí}"
+    }
+   ],
+   "error_frecuente": "Repetir resultados en la unión o confundir «o» con «y».",
+   "consejo": "«o» $\\to$ unión; «y» $\\to$ intersección; «no» $\\to$ complemento."
+  },
+  {
+   "subtema": "1M-EST-PROB-02",
+   "objetivo": "Aplicar la regla aditiva de probabilidades.",
+   "explicacion": [
+    "Para calcular la probabilidad de que ocurra $A$ o $B$, se suman sus probabilidades. Pero si $A$ y $B$ tienen resultados en común, esos se habrían contado dos veces; por eso se resta una vez la probabilidad de la intersección.",
+    "Si los eventos son \\textbf{mutuamente excluyentes}, la intersección es vacía y basta con sumar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla aditiva",
+     "contenido": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+    }
+   ],
+   "pasos": [
+    "Calcula $P(A)$ y $P(B)$.",
+    "Calcula $P(A\\cap B)$ (es $0$ si son excluyentes).",
+    "Aplica la regla."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se extrae una carta de una baraja inglesa de $52$ cartas. ¿Cuál es la probabilidad de que sea corazón o figura (J, Q, K)?",
+     "pasos": [
+      "Corazones: $13$; figuras: $12$; figuras de corazón: $3$.",
+      "$\\dfrac{13}{52}+\\dfrac{12}{52}-\\dfrac{3}{52}=\\dfrac{22}{52}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{11}{26}}$"
+    },
+    {
+     "enunciado": "Una urna tiene $3$ bolitas rojas, $4$ azules y $5$ verdes. ¿Cuál es la probabilidad de sacar roja o azul?",
+     "pasos": [
+      "Son excluyentes: $\\dfrac{3}{12}+\\dfrac{4}{12}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{7}{12}}$"
+    },
+    {
+     "enunciado": "Si $P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\\cup B)=0{,}7$, calcula $P(A\\cap B)$.",
+     "pasos": [
+      "$0{,}7=0{,}5+0{,}4-P(A\\cap B)$."
+     ],
+     "resultado": "$P(A\\cap B)=\\ro{0{,}2}$"
+    }
+   ],
+   "error_frecuente": "Sumar sin restar la intersección cuando los eventos no son excluyentes: las figuras de corazón se cuentan dos veces.",
+   "consejo": "Pregúntate: ¿puede un resultado estar en ambos eventos? Si sí, resta la intersección."
+  },
+  {
+   "subtema": "1M-EST-PROB-03",
+   "objetivo": "Aplicar la regla multiplicativa para eventos independientes.",
+   "explicacion": [
+    "Dos eventos son \\textbf{independientes} si que ocurra uno no cambia la probabilidad del otro. Ejemplos: lanzar una moneda y un dado, lanzar dos veces una moneda, o extraer \\textbf{con reposición}.",
+    "Para eventos independientes, la probabilidad de que ocurran ambos es el \\textbf{producto} de sus probabilidades.",
+    "La regla se extiende a más eventos: la probabilidad de que ocurran todos es el producto de todas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla multiplicativa",
+     "contenido": "P(A\\cap B)=P(A)\\cdot P(B)"
+    }
+   ],
+   "pasos": [
+    "Verifica que los eventos sean independientes.",
+    "Calcula la probabilidad de cada uno.",
+    "Multiplica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanzan una moneda y un dado. ¿Cuál es la probabilidad de obtener cara y un $5$?",
+     "pasos": [
+      "Son independientes.",
+      "$\\dfrac12\\cdot\\dfrac16$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{1}{12}}$"
+    },
+    {
+     "enunciado": "Un arquero acierta un penal con probabilidad $0{,}8$. Si patea dos, ¿cuál es la probabilidad de fallar ambos?",
+     "pasos": [
+      "Fallar uno: $1-0{,}8=0{,}2$.",
+      "$0{,}2\\cdot0{,}2=0{,}04$."
+     ],
+     "resultado": "$P=\\ro{0{,}04}$"
+    },
+    {
+     "enunciado": "Se lanza una moneda $3$ veces. ¿Cuál es la probabilidad de obtener tres caras?",
+     "pasos": [
+      "$\\dfrac12\\cdot\\dfrac12\\cdot\\dfrac12$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac18}$"
+    }
+   ],
+   "error_frecuente": "Sumar las probabilidades cuando se pide que ocurran ambos eventos («y»).",
+   "consejo": "Con reposición, las probabilidades no cambian de una extracción a otra."
+  },
+  {
+   "subtema": "1M-EST-PROB-04",
+   "objetivo": "Calcular probabilidades de eventos dependientes (extracciones sin reposición).",
+   "explicacion": [
+    "Si se extrae \\textbf{sin reposición}, lo que sale primero cambia la composición de la urna: quedan menos elementos en total y, a veces, menos del color que salió. Los eventos son \\textbf{dependientes}.",
+    "La probabilidad de que ocurran ambos sigue siendo un producto, pero la segunda probabilidad se calcula con lo que \\textbf{queda} después de la primera extracción."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Eventos dependientes",
+     "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\text{ dado que ocurrió }A)"
+    }
+   ],
+   "pasos": [
+    "Calcula la probabilidad de la primera extracción.",
+    "Actualiza la urna: un elemento menos.",
+    "Calcula la segunda probabilidad con la urna actualizada y multiplica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una urna tiene $4$ bolitas rojas y $6$ azules. Se sacan dos sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",
+     "pasos": [
+      "Primera roja: $\\dfrac{4}{10}$.",
+      "Quedan $3$ rojas de $9$: $\\dfrac39$.",
+      "$\\dfrac{4}{10}\\cdot\\dfrac39=\\dfrac{12}{90}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{2}{15}}$"
+    },
+    {
+     "enunciado": "Con la misma urna, ¿cuál es la probabilidad de sacar primero roja y luego azul?",
+     "pasos": [
+      "$\\dfrac{4}{10}\\cdot\\dfrac{6}{9}=\\dfrac{24}{90}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{4}{15}}$"
+    },
+    {
+     "enunciado": "Compara la probabilidad de dos rojas si la extracción fuera con reposición.",
+     "pasos": [
+      "$\\dfrac{4}{10}\\cdot\\dfrac{4}{10}=\\dfrac{16}{100}=0{,}16$.",
+      "Sin reposición era $\\dfrac{2}{15}\\approx0{,}13$."
+     ],
+     "resultado": "con reposición es \\ro{mayor}"
+    }
+   ],
+   "error_frecuente": "Usar la misma probabilidad en la segunda extracción, como si se hubiera devuelto la bolita.",
+   "consejo": "Después de cada extracción sin reposición, el denominador baja en $1$."
+  },
+  {
+   "subtema": "1M-EST-PROB-05",
+   "objetivo": "Combinar las reglas aditiva y multiplicativa con diagramas de árbol.",
+   "explicacion": [
+    "En un \\textbf{diagrama de árbol con probabilidades}, cada rama lleva la probabilidad de esa opción, y las ramas que salen de un mismo punto suman $1$.",
+    "La probabilidad de un camino completo es el \\textbf{producto} de las probabilidades de sus ramas (regla multiplicativa). Si varios caminos cumplen el evento, sus probabilidades se \\textbf{suman} (regla aditiva), porque los caminos son excluyentes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Árbol",
+     "contenido": "P(\\text{evento})=\\sum\\left(\\text{producto de cada camino favorable}\\right)"
+    }
+   ],
+   "pasos": [
+    "Dibuja el árbol con las probabilidades en cada rama.",
+    "Marca los caminos que cumplen el evento.",
+    "Multiplica en cada camino y suma los resultados."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una urna tiene $3$ bolitas rojas y $2$ azules. Se sacan dos con reposición. ¿Cuál es la probabilidad de obtener una de cada color?",
+     "pasos": [
+      "Caminos favorables: RA y AR.",
+      "$\\dfrac35\\cdot\\dfrac25+\\dfrac25\\cdot\\dfrac35=2\\cdot\\dfrac{6}{25}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{12}{25}}$"
+    },
+    {
+     "enunciado": "Con la misma urna, pero sin reposición.",
+     "pasos": [
+      "RA: $\\dfrac35\\cdot\\dfrac24=\\dfrac{6}{20}$.",
+      "AR: $\\dfrac25\\cdot\\dfrac34=\\dfrac{6}{20}$.",
+      "Suma: $\\dfrac{12}{20}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac35}$"
+    },
+    {
+     "enunciado": "Con la urna anterior y sin reposición, ¿cuál es la probabilidad de que ambas sean del mismo color?",
+     "pasos": [
+      "Es el complemento de «una de cada color»: $1-\\dfrac35$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac25}$"
+    }
+   ],
+   "error_frecuente": "Considerar solo el camino RA cuando el evento «una de cada color» también incluye AR.",
+   "consejo": "Comprueba que la suma de todos los caminos del árbol sea $1$."
+  },
+  {
+   "subtema": "1M-EST-PROB-06",
+   "objetivo": "Calcular probabilidades en la tabla de Galton y en paseos aleatorios.",
+   "explicacion": [
+    "En la \\textbf{tabla de Galton}, una bolita cae a través de $n$ filas de clavos; en cada clavo va a la izquierda o a la derecha con probabilidad $\\dfrac12$. Llega al casillero $k$ si va exactamente $k$ veces a la derecha.",
+    "Todos los caminos tienen la misma probabilidad, $\\left(\\dfrac12\\right)^n$, así que la probabilidad de un casillero es la cantidad de caminos que llegan a él dividida por $2^n$. Esas cantidades son los números del \\textbf{triángulo de Pascal}.",
+    "Los casilleros centrales reciben más bolitas porque hay más caminos que llegan a ellos. Un \\textbf{paseo aleatorio} funciona igual: en cada paso se avanza $+1$ o $-1$ al azar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Tabla de Galton",
+     "contenido": "P(\\text{casillero }k)=\\dfrac{\\text{caminos con }k\\text{ pasos a la derecha}}{2^n}"
+    }
+   ],
+   "pasos": [
+    "Identifica el número de filas $n$.",
+    "Cuenta los caminos que llegan al casillero (fila $n$ del triángulo de Pascal).",
+    "Divide por $2^n$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una tabla de Galton de $4$ filas, ¿cuál es la probabilidad de que una bolita llegue al casillero $2$ (dos veces a la derecha)?",
+     "pasos": [
+      "Fila $4$ de Pascal: $1,4,6,4,1$; al casillero $2$ llegan $6$ caminos.",
+      "Total: $2^4=16$."
+     ],
+     "resultado": "$P=\\dfrac{6}{16}=\\ro{\\dfrac38}$"
+    },
+    {
+     "enunciado": "En un paseo aleatorio de $2$ pasos que parte en $0$, ¿cuál es la probabilidad de terminar en $0$?",
+     "pasos": [
+      "Caminos: II, ID, DI, DD.",
+      "Terminan en $0$: ID y DI."
+     ],
+     "resultado": "$P=\\dfrac24=\\ro{\\dfrac12}$"
+    },
+    {
+     "enunciado": "En una tabla de $4$ filas, ¿cuál es la probabilidad de llegar a un casillero extremo (izquierdo o derecho)?",
+     "pasos": [
+      "Un camino a cada extremo: $\\dfrac{1}{16}+\\dfrac{1}{16}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{1}{8}}$"
+    }
+   ],
+   "error_frecuente": "Pensar que todos los casilleros son igualmente probables: los centrales tienen muchos más caminos.",
+   "consejo": "Escribe el triángulo de Pascal hasta la fila que necesites."
+  },
+  {
+   "subtema": "1M-EST-PROB-07",
+   "objetivo": "Resolver problemas de probabilidad combinando reglas y el complemento.",
+   "explicacion": [
+    "Para resolver un problema de probabilidad: define los eventos; decide si se pide «y» (multiplicar) u «o» (sumar, restando la intersección); revisa si hay independencia o dependencia.",
+    "Cuando se pregunta por «\\textbf{al menos uno}», suele ser más fácil calcular el complemento: «al menos uno» es lo contrario de «ninguno», así que $P(\\text{al menos uno})=1-P(\\text{ninguno})$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Al menos uno",
+     "contenido": "P(\\text{al menos uno})=1-P(\\text{ninguno})"
+    }
+   ],
+   "pasos": [
+    "Define los eventos y sus probabilidades.",
+    "Si piden «al menos uno», calcula la probabilidad de «ninguno».",
+    "Resta de $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un estudiante responde al azar tres preguntas de verdadero o falso. ¿Cuál es la probabilidad de acertar al menos una?",
+     "pasos": [
+      "Ninguna correcta: $\\left(\\dfrac12\\right)^3=\\dfrac18$.",
+      "$1-\\dfrac18$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac78}$"
+    },
+    {
+     "enunciado": "Dos alarmas independientes funcionan con probabilidades $0{,}9$ y $0{,}8$. ¿Cuál es la probabilidad de que suene al menos una?",
+     "pasos": [
+      "Ninguna suena: $0{,}1\\cdot0{,}2=0{,}02$.",
+      "$1-0{,}02$."
+     ],
+     "resultado": "$P=\\ro{0{,}98}$"
+    },
+    {
+     "enunciado": "Se lanza un dado $2$ veces. ¿Cuál es la probabilidad de obtener al menos un $6$?",
+     "pasos": [
+      "Ningún $6$: $\\dfrac56\\cdot\\dfrac56=\\dfrac{25}{36}$.",
+      "$1-\\dfrac{25}{36}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{11}{36}}$"
+    }
+   ],
+   "error_frecuente": "Sumar $\\dfrac16+\\dfrac16=\\dfrac13$ para «al menos un $6$ en dos lanzamientos»: se cuenta dos veces el caso de dos seis.",
+   "consejo": "«Al menos uno» $\\to$ piensa en el complemento."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
