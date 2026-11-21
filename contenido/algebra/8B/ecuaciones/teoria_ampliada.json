@@ -1,0 +1,251 @@
+{
+ "contenido": "8B-ALG-ECU",
+ "bloques": [
+  {
+   "subtema": "8B-ALG-ECU-01",
+   "objetivo": "Resolver ecuaciones de primer grado con coeficientes enteros y comprobar la solución.",
+   "explicacion": [
+    "Una \\textbf{ecuación} es una igualdad con una incógnita. Resolverla es encontrar el valor de la incógnita que hace verdadera la igualdad. Una ecuación de \\textbf{primer grado} (o lineal) se puede escribir como $ax+b=0$, con $a\\neq0$.",
+    "Una ecuación funciona como una \\textbf{balanza en equilibrio}: si se hace lo mismo en ambos lados (sumar, restar, multiplicar o dividir por el mismo número distinto de cero), la igualdad se mantiene.",
+    "La estrategia es \\textbf{agrupar} los términos con $x$ en un lado y los números en el otro, \\textbf{reducir} y finalmente \\textbf{dividir} por el coeficiente de $x$. Al terminar, se \\textbf{comprueba} reemplazando."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuación de primer grado",
+     "contenido": "ax+b=0\\ \\Rightarrow\\ ax=-b\\ \\Rightarrow\\ x=-\\dfrac{b}{a}\\qquad(a\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Agrupa los términos con $x$ en un lado y los números en el otro (sumando o restando en ambos lados).",
+    "Reduce términos semejantes.",
+    "Divide ambos lados por el coeficiente de $x$.",
+    "Comprueba reemplazando en la ecuación original."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $3x+6=0$.",
+     "pasos": [
+      "Se resta $6$ en ambos lados: $3x=-6$.",
+      "Se divide por $3$: $x=-2$.",
+      "Comprobación: $3\\cdot(-2)+6=0$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{-2}$"
+    },
+    {
+     "enunciado": "Resuelve $5x-9=3x-21$.",
+     "pasos": [
+      "Se resta $3x$ y se suma $9$ en ambos lados: $5x-3x=-21+9$.",
+      "$2x=-12$, así que $x=-6$.",
+      "Comprobación: $5\\cdot(-6)-9=-39$ y $3\\cdot(-6)-21=-39$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{-6}$"
+    },
+    {
+     "enunciado": "Resuelve $7-2x=x+19$.",
+     "pasos": [
+      "Se suma $2x$ y se resta $19$: $7-19=x+2x$.",
+      "$-12=3x$, así que $x=-4$.",
+      "Comprobación: $7-2\\cdot(-4)=15$ y $-4+19=15$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{-4}$"
+    }
+   ],
+   "error_frecuente": "«Pasar» un número al otro lado sin cambiar la operación: en $3x+6=0$, el $6$ pasa restando ($3x=-6$), no sumando. Y el $3$ pasa dividiendo, no restando.",
+   "consejo": "Comprueba siempre: si al reemplazar los dos lados no dan lo mismo, hay un error."
+  },
+  {
+   "subtema": "8B-ALG-ECU-02",
+   "objetivo": "Resolver ecuaciones de primer grado que contienen paréntesis.",
+   "explicacion": [
+    "Si la ecuación tiene paréntesis, primero hay que eliminarlos. Un número delante del paréntesis multiplica a \\textbf{cada} término de adentro (propiedad distributiva), cuidando la regla de los signos.",
+    "Un signo menos delante del paréntesis cambia el signo de todos los términos interiores: $-(b-c)=-b+c$.",
+    "Después de eliminar los paréntesis se reducen términos semejantes en cada lado y se resuelve como una ecuación sin paréntesis."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Eliminar paréntesis",
+     "contenido": "a(b+c)=ab+ac\\qquad-(b-c)=-b+c"
+    }
+   ],
+   "pasos": [
+    "Elimina los paréntesis con la propiedad distributiva y la regla de los signos.",
+    "Reduce términos semejantes en cada lado.",
+    "Agrupa, despeja y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $-3(x-8)=2(x+7)$.",
+     "pasos": [
+      "Distributiva: $-3x+24=2x+14$.",
+      "$-3x-2x=14-24\\Rightarrow-5x=-10$.",
+      "$x=2$.",
+      "Comprobación: $-3(2-8)=18$ y $2(2+7)=18$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{2}$"
+    },
+    {
+     "enunciado": "Resuelve $4(2x-1)-3(x+2)=5$.",
+     "pasos": [
+      "$8x-4-3x-6=5$ (el $-3$ multiplica a $x$ y a $2$).",
+      "$5x-10=5\\Rightarrow5x=15$.",
+      "$x=3$."
+     ],
+     "resultado": "$x=\\ro{3}$"
+    },
+    {
+     "enunciado": "Resuelve $12-(x+5)=2(x-1)$.",
+     "pasos": [
+      "$12-x-5=2x-2$, es decir, $7-x=2x-2$.",
+      "$9=3x$, así que $x=3$.",
+      "Comprobación: $12-8=4$ y $2\\cdot2=4$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{3}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo el primer término del paréntesis: $-3(x+2)\\neq-3x+2$. Correcto: $-3x-6$.",
+   "consejo": "Dibuja flechas desde el número de afuera hacia cada término de adentro antes de multiplicar."
+  },
+  {
+   "subtema": "8B-ALG-ECU-03",
+   "objetivo": "Resolver ecuaciones con coeficientes fraccionarios eliminando denominadores.",
+   "explicacion": [
+    "Cuando una ecuación tiene fracciones, conviene \\textbf{eliminar los denominadores}: se multiplica \\textbf{toda} la ecuación (cada término de ambos lados) por el m.c.m. de los denominadores. Así se obtiene una ecuación equivalente con coeficientes enteros.",
+    "Si un numerador tiene varios términos, se escribe entre paréntesis al multiplicar, para no equivocarse con los signos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Eliminar denominadores",
+     "contenido": "\\text{se multiplica cada término por el m.c.m. de los denominadores}"
+    }
+   ],
+   "pasos": [
+    "Calcula el m.c.m. de todos los denominadores.",
+    "Multiplica cada término por el m.c.m. y simplifica cada fracción.",
+    "Resuelve la ecuación entera resultante y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $\\dfrac{2}{3}x+\\dfrac{5}{2}=0$.",
+     "pasos": [
+      "m.c.m.$(3,2)=6$. Multiplicando: $6\\cdot\\dfrac{2}{3}x+6\\cdot\\dfrac{5}{2}=0$.",
+      "$4x+15=0\\Rightarrow x=-\\dfrac{15}{4}$.",
+      "Comprobación: $\\dfrac{2}{3}\\cdot\\left(-\\dfrac{15}{4}\\right)=-\\dfrac{5}{2}$ y $-\\dfrac{5}{2}+\\dfrac{5}{2}=0$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{-\\dfrac{15}{4}}$"
+    },
+    {
+     "enunciado": "Resuelve $\\dfrac{x}{2}-\\dfrac{x}{3}=4$.",
+     "pasos": [
+      "m.c.m. $6$: $3x-2x=24$.",
+      "$x=24$.",
+      "Comprobación: $12-8=4$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{24}$"
+    },
+    {
+     "enunciado": "Resuelve $\\dfrac{3(x-5)}{5}+\\dfrac{2(1-x)}{2}=\\dfrac{x-4}{3}$.",
+     "pasos": [
+      "m.c.m. $30$: $18(x-5)+30(1-x)=10(x-4)$.",
+      "$18x-90+30-30x=10x-40$, es decir, $-12x-60=10x-40$.",
+      "$-22x=20\\Rightarrow x=-\\dfrac{10}{11}$."
+     ],
+     "resultado": "$x=\\ro{-\\dfrac{10}{11}}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar por el m.c.m. solo los términos con fracción y olvidar los enteros: en $\\dfrac{x}{2}-\\dfrac{x}{3}=4$, el $4$ también se multiplica por $6$.",
+   "consejo": "Antes de multiplicar, escribe los numeradores compuestos entre paréntesis."
+  },
+  {
+   "subtema": "8B-ALG-ECU-04",
+   "objetivo": "Despejar una variable en ecuaciones literales y fórmulas.",
+   "explicacion": [
+    "Una \\textbf{ecuación literal} tiene, además de la incógnita, otras letras que representan cantidades conocidas (constantes). Se resuelve igual que una ecuación numérica: se \\textbf{despeja} la letra pedida tratando las demás como si fueran números.",
+    "Así se despejan las fórmulas de las ciencias y la geometría: por ejemplo, en $F=m\\cdot a$ se puede despejar $m$ para calcular la masa conociendo la fuerza y la aceleración.",
+    "Al dividir por una letra hay que suponer que no vale $0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Despeje",
+     "contenido": "ax+b=c\\ \\Rightarrow\\ x=\\dfrac{c-b}{a},\\quad a\\neq0"
+    }
+   ],
+   "pasos": [
+    "Identifica la letra que debes despejar.",
+    "Deja en un lado solo los términos que la contienen.",
+    "Divide por lo que la acompaña (suponiendo que no es $0$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Despeja $x$ en $ax+b=0$.",
+     "pasos": [
+      "Se resta $b$: $ax=-b$.",
+      "Se divide por $a$ ($a\\neq0$)."
+     ],
+     "resultado": "$x=\\ro{-\\dfrac{b}{a}}$"
+    },
+    {
+     "enunciado": "En la fórmula $F=m\\cdot a$, despeja $m$.",
+     "pasos": [
+      "$m$ está multiplicada por $a$: se divide por $a$ en ambos lados."
+     ],
+     "resultado": "$m=\\ro{\\dfrac{F}{a}}$"
+    },
+    {
+     "enunciado": "El perímetro de un rectángulo es $P=2\\ell+2a$. Despeja $a$ y calcúlalo si $P=30$ y $\\ell=9$.",
+     "pasos": [
+      "$P-2\\ell=2a\\Rightarrow a=\\dfrac{P-2\\ell}{2}$.",
+      "$a=\\dfrac{30-18}{2}=6$."
+     ],
+     "resultado": "$a=\\ro{\\dfrac{P-2\\ell}{2}}$; con esos datos, $a=\\ro{6}$"
+    }
+   ],
+   "error_frecuente": "Despejar «moviendo» letras sin respetar las operaciones: en $P=2\\ell+2a$, $a$ no es $P-2\\ell-2$. El $2$ multiplica a $a$, así que se divide.",
+   "consejo": "Despeja paso a paso como con números; si dudas, prueba la fórmula con valores conocidos."
+  },
+  {
+   "subtema": "8B-ALG-ECU-05",
+   "objetivo": "Resolver problemas planteando y resolviendo ecuaciones de primer grado.",
+   "explicacion": [
+    "Para resolver un problema con ecuaciones: \\textbf{1)} identifica qué se pregunta y asigna una letra a la cantidad desconocida; \\textbf{2)} traduce el enunciado a una ecuación; \\textbf{3)} resuelve la ecuación; y \\textbf{4)} comprueba la solución \\textbf{en el enunciado} (no solo en la ecuación) y responde con una oración.",
+    "Si hay varias cantidades desconocidas relacionadas, se expresan todas con la misma letra: si un número es $x$, el consecutivo es $x+1$ y el doble es $2x$."
+   ],
+   "pasos": [
+    "Define la incógnita: «sea $x$ …».",
+    "Escribe la ecuación que traduce el enunciado.",
+    "Resuélvela.",
+    "Comprueba en el enunciado y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El doble de un número aumentado en $5$ es igual a $35$. ¿Cuál es el número?",
+     "pasos": [
+      "Sea $x$ el número: $2x+5=35$.",
+      "$2x=30\\Rightarrow x=15$.",
+      "Comprobación: $2\\cdot15+5=35$ \\checkmark"
+     ],
+     "resultado": "el número es \\ro{$15$}"
+    },
+    {
+     "enunciado": "La suma de dos números consecutivos es $47$. ¿Cuáles son?",
+     "pasos": [
+      "Sean $x$ y $x+1$: $x+(x+1)=47$.",
+      "$2x+1=47\\Rightarrow x=23$."
+     ],
+     "resultado": "los números son \\ro{$23$ y $24$}"
+    },
+    {
+     "enunciado": "Ana tiene el triple de dinero que Luis. Entre los dos tienen $\\$\\,24{.}000$. ¿Cuánto tiene cada uno?",
+     "pasos": [
+      "Luis: $x$; Ana: $3x$. $x+3x=24{.}000$.",
+      "$4x=24{.}000\\Rightarrow x=6{.}000$.",
+      "Ana: $3\\cdot6{.}000=18{.}000$. Comprobación: $6{.}000+18{.}000=24{.}000$ \\checkmark"
+     ],
+     "resultado": "Luis \\ro{$\\$\\,6{.}000$} y Ana \\ro{$\\$\\,18{.}000$}"
+    }
+   ],
+   "error_frecuente": "Responder solo el valor de $x$ cuando se piden varias cantidades: en el último problema hay que dar lo que tiene Luis y lo que tiene Ana.",
+   "consejo": "Escribe al inicio qué representa $x$; al final, relee la pregunta y responde exactamente eso."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
