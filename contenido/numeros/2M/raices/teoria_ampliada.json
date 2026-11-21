@@ -1,0 +1,592 @@
+{
+ "contenido": "2M-NUM-RAIZ",
+ "bloques": [
+  {
+   "subtema": "2M-NUM-RAIZ-01",
+   "objetivo": "Calcular raíces enésimas y determinar cuándo existen en los reales.",
+   "explicacion": [
+    "La \\textbf{raíz enésima} de $a$, $\\sqrt[n]a$, es el número que elevado a $n$ da $a$. El número $n$ es el \\textbf{índice} y $a$ el \\textbf{radicando}: $\\sqrt[n]a=b$ significa $b^n=a$.",
+    "Si el índice es \\textbf{impar}, la raíz existe para cualquier radicando y conserva su signo: $\\sqrt[3]{-8}=-2$. Si el índice es \\textbf{par}, la raíz de un número negativo \\textbf{no existe} en los reales, porque ninguna potencia par es negativa.",
+    "Para calcular raíces conviene conocer las potencias más usadas: $2^5=32$, $3^4=81$, $3^5=243$, $4^3=64$, …"
+   ],
+   "definiciones": [
+    {
+     "titulo": "Raíz enésima",
+     "contenido": "\\sqrt[n]{a}=b\\ \\Longleftrightarrow\\ b^n=a"
+    }
+   ],
+   "pasos": [
+    "Revisa el signo del radicando y la paridad del índice.",
+    "Busca el número que elevado al índice da el radicando.",
+    "Si es fracción, calcula la raíz del numerador y del denominador."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\sqrt[5]{243}$.",
+     "pasos": [
+      "$3^5=243$."
+     ],
+     "resultado": "$\\ro{3}$"
+    },
+    {
+     "enunciado": "Calcula $\\sqrt[3]{-\\dfrac{27}{64}}$.",
+     "pasos": [
+      "Índice impar: el signo se conserva.",
+      "$\\sqrt[3]{27}=3$ y $\\sqrt[3]{64}=4$."
+     ],
+     "resultado": "$\\ro{-\\dfrac{3}{4}}$"
+    },
+    {
+     "enunciado": "¿Existe $\\sqrt[4]{-1}$ en los reales?",
+     "pasos": [
+      "Ningún número real elevado a $4$ da un resultado negativo."
+     ],
+     "resultado": "\\ro{no existe} en $\\mathbb{R}$"
+    }
+   ],
+   "error_frecuente": "Responder $\\sqrt[4]{-1}=-1$: $(-1)^4=1$, no $-1$.",
+   "consejo": "Comprueba siempre elevando el resultado al índice."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-02",
+   "objetivo": "Calcular la raíz de una potencia.",
+   "explicacion": [
+    "Una raíz se puede escribir como potencia de exponente fraccionario: $\\sqrt[n]{a^m}=a^{\\frac mn}$. Si el exponente $m$ es múltiplo del índice $n$, la raíz es exacta: se divide el exponente por el índice.",
+    "Cuidado con índice par y base negativa: $\\sqrt{(-7)^2}=\\sqrt{49}=7$, no $-7$. En general, $\\sqrt[n]{a^n}=|a|$ si $n$ es par, y $\\sqrt[n]{a^n}=a$ si $n$ es impar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Raíz de una potencia",
+     "contenido": "\\sqrt[n]{a^{m}}=a^{\\frac{m}{n}}\\qquad\\sqrt[n]{a^n}=\\begin{cases}a & n\\text{ impar}\\\\ |a| & n\\text{ par}\\end{cases}"
+    }
+   ],
+   "pasos": [
+    "Divide el exponente del radicando por el índice.",
+    "Si el índice es par y la base negativa, usa valor absoluto.",
+    "Calcula la potencia resultante."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\sqrt[3]{5^6}$.",
+     "pasos": [
+      "$6:3=2$: $5^2$."
+     ],
+     "resultado": "$\\ro{25}$"
+    },
+    {
+     "enunciado": "Calcula $\\sqrt{(-7)^2}$.",
+     "pasos": [
+      "$(-7)^2=49$ y $\\sqrt{49}=7$.",
+      "Equivale a $|-7|$."
+     ],
+     "resultado": "$\\ro{7}$"
+    },
+    {
+     "enunciado": "Simplifica $\\sqrt[4]{x^{12}}$, con $x\\ge0$.",
+     "pasos": [
+      "$12:4=3$."
+     ],
+     "resultado": "$\\ro{x^3}$"
+    }
+   ],
+   "error_frecuente": "Simplificar $\\sqrt{(-7)^2}=-7$: una raíz cuadrada nunca es negativa.",
+   "consejo": "Piensa la raíz como «exponente dividido por índice»."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-03",
+   "objetivo": "Multiplicar raíces de igual índice.",
+   "explicacion": [
+    "Las raíces de \\textbf{igual índice} se multiplican juntando los radicandos bajo una sola raíz: $\\sqrt[n]a\\cdot\\sqrt[n]b=\\sqrt[n]{ab}$.",
+    "Si hay coeficientes, se multiplican aparte: $2\\sqrt3\\cdot5\\sqrt6=10\\sqrt{18}$. Al final se simplifica la raíz.",
+    "La propiedad también se usa al revés, para separar una raíz en un producto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación",
+     "contenido": "\\sqrt[n]{a}\\cdot\\sqrt[n]{b}=\\sqrt[n]{a\\cdot b}"
+    }
+   ],
+   "pasos": [
+    "Verifica que las raíces tengan igual índice.",
+    "Multiplica coeficientes y radicandos por separado.",
+    "Simplifica la raíz resultante."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\sqrt{2}\\cdot\\sqrt{18}$.",
+     "pasos": [
+      "$\\sqrt{2\\cdot18}=\\sqrt{36}$."
+     ],
+     "resultado": "$\\ro{6}$"
+    },
+    {
+     "enunciado": "Calcula $\\sqrt[3]{4}\\cdot\\sqrt[3]{16}$.",
+     "pasos": [
+      "$\\sqrt[3]{64}$."
+     ],
+     "resultado": "$\\ro{4}$"
+    },
+    {
+     "enunciado": "Calcula $2\\sqrt{3}\\cdot5\\sqrt{6}$.",
+     "pasos": [
+      "Coeficientes: $10$. Radicandos: $\\sqrt{18}$.",
+      "$\\sqrt{18}=3\\sqrt2$: $10\\cdot3\\sqrt2$."
+     ],
+     "resultado": "$\\ro{30\\sqrt{2}}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar raíces de distinto índice juntando radicandos: $\\sqrt2\\cdot\\sqrt[3]2\\neq\\sqrt[3]4$.",
+   "consejo": "Antes de calcular, busca productos que den cuadrados o cubos perfectos."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-04",
+   "objetivo": "Dividir raíces de igual índice.",
+   "explicacion": [
+    "Las raíces de igual índice se dividen juntando los radicandos en una fracción bajo una sola raíz: $\\dfrac{\\sqrt[n]a}{\\sqrt[n]b}=\\sqrt[n]{\\dfrac ab}$.",
+    "Al revés, la raíz de una fracción es la raíz del numerador dividida por la raíz del denominador. Esto es útil cuando uno de los dos es potencia exacta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "\\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}=\\sqrt[n]{\\dfrac{a}{b}}\\qquad(b\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Verifica que las raíces tengan igual índice.",
+    "Divide los radicandos bajo una sola raíz.",
+    "Calcula o simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{\\sqrt[3]{54}}{\\sqrt[3]{2}}$.",
+     "pasos": [
+      "$\\sqrt[3]{54:2}=\\sqrt[3]{27}$."
+     ],
+     "resultado": "$\\ro{3}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{\\sqrt{75}}{\\sqrt{3}}$.",
+     "pasos": [
+      "$\\sqrt{75:3}=\\sqrt{25}$."
+     ],
+     "resultado": "$\\ro{5}$"
+    },
+    {
+     "enunciado": "Simplifica $\\sqrt{\\dfrac{7}{25}}$.",
+     "pasos": [
+      "$\\dfrac{\\sqrt7}{\\sqrt{25}}$; $\\sqrt{25}=5$."
+     ],
+     "resultado": "$\\ro{\\dfrac{\\sqrt{7}}{5}}$"
+    }
+   ],
+   "error_frecuente": "Dividir solo uno de los radicandos o mezclar índices distintos.",
+   "consejo": "Si la división de radicandos es exacta, la raíz se simplifica mucho."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-05",
+   "objetivo": "Simplificar raíces descomponiendo el radicando.",
+   "explicacion": [
+    "Para simplificar una raíz, se descompone el radicando en un producto donde un factor sea una \\textbf{potencia del índice} (un cuadrado perfecto para raíces cuadradas, un cubo para cúbicas). Ese factor se extrae de la raíz.",
+    "Conviene buscar el \\textbf{mayor} factor posible: $\\sqrt{72}=\\sqrt{36\\cdot2}=6\\sqrt2$ en un paso, en lugar de $\\sqrt{4\\cdot18}=2\\sqrt{18}$, que todavía se puede simplificar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Extracción de factores",
+     "contenido": "\\sqrt[n]{a^n\\cdot b}=a\\sqrt[n]{b}"
+    }
+   ],
+   "pasos": [
+    "Descompón el radicando en factores primos o busca el mayor cuadrado (o cubo) que lo divida.",
+    "Separa la raíz en un producto.",
+    "Extrae la raíz exacta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Simplifica $\\sqrt{50}$.",
+     "pasos": [
+      "$50=25\\cdot2$.",
+      "$\\sqrt{25}\\cdot\\sqrt2=5\\sqrt2$."
+     ],
+     "resultado": "$\\ro{5\\sqrt{2}}$"
+    },
+    {
+     "enunciado": "Simplifica $\\sqrt[3]{54}$.",
+     "pasos": [
+      "$54=27\\cdot2$.",
+      "$\\sqrt[3]{27}=3$."
+     ],
+     "resultado": "$\\ro{3\\sqrt[3]{2}}$"
+    },
+    {
+     "enunciado": "Simplifica $\\sqrt{72}$.",
+     "pasos": [
+      "El mayor cuadrado que divide a $72$ es $36$.",
+      "$\\sqrt{36\\cdot2}=6\\sqrt2$."
+     ],
+     "resultado": "$\\ro{6\\sqrt{2}}$"
+    }
+   ],
+   "error_frecuente": "Dejar la raíz a medio simplificar, como $2\\sqrt{18}$.",
+   "consejo": "Memoriza los cuadrados hasta $15^2=225$ y los cubos hasta $6^3=216$."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-06",
+   "objetivo": "Introducir factores en una raíz y usarlo para comparar.",
+   "explicacion": [
+    "Un factor positivo que multiplica a una raíz se puede «entrar» en ella elevándolo al índice: $a\\sqrt[n]b=\\sqrt[n]{a^n\\cdot b}$. Es la operación inversa de extraer factores.",
+    "Es útil para \\textbf{comparar} raíces con coeficientes: al dejar todo bajo una raíz del mismo índice, basta comparar los radicandos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Introducción de factores",
+     "contenido": "a\\sqrt[n]{b}=\\sqrt[n]{a^n\\cdot b}\\qquad(a\\ge0)"
+    }
+   ],
+   "pasos": [
+    "Eleva el coeficiente al índice.",
+    "Multiplícalo por el radicando.",
+    "Escribe una sola raíz."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $3\\sqrt{2}$ como una sola raíz.",
+     "pasos": [
+      "$3^2\\cdot2=18$."
+     ],
+     "resultado": "$\\ro{\\sqrt{18}}$"
+    },
+    {
+     "enunciado": "Escribe $2\\sqrt[3]{5}$ como una sola raíz.",
+     "pasos": [
+      "$2^3\\cdot5=40$."
+     ],
+     "resultado": "$\\ro{\\sqrt[3]{40}}$"
+    },
+    {
+     "enunciado": "¿Qué es mayor, $4\\sqrt{3}$ o $5\\sqrt{2}$?",
+     "pasos": [
+      "$4\\sqrt3=\\sqrt{48}$ y $5\\sqrt2=\\sqrt{50}$.",
+      "$48<50$."
+     ],
+     "resultado": "$\\ro{5\\sqrt{2}>4\\sqrt{3}}$"
+    }
+   ],
+   "error_frecuente": "Entrar el coeficiente sin elevarlo al índice: $3\\sqrt2\\neq\\sqrt6$.",
+   "consejo": "Comprueba extrayendo de nuevo el factor."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-07",
+   "objetivo": "Sumar y restar raíces semejantes.",
+   "explicacion": [
+    "Solo se pueden sumar o restar \\textbf{raíces semejantes}: las que tienen igual índice e igual radicando. Se suman o restan sus coeficientes y se conserva la raíz, igual que con términos semejantes: $3\\sqrt5+4\\sqrt5=7\\sqrt5$.",
+    "Muchas veces las raíces no parecen semejantes hasta que se simplifican: $\\sqrt{12}+\\sqrt{27}=2\\sqrt3+3\\sqrt3$.",
+    "Las raíces no semejantes quedan indicadas: $\\sqrt2+\\sqrt3$ no se puede reducir."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Raíces semejantes",
+     "contenido": "p\\sqrt[n]{a}+q\\sqrt[n]{a}=(p+q)\\sqrt[n]{a}"
+    }
+   ],
+   "pasos": [
+    "Simplifica cada raíz.",
+    "Agrupa las raíces semejantes.",
+    "Suma o resta sus coeficientes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $3\\sqrt{5}+4\\sqrt{5}$.",
+     "pasos": [
+      "Son semejantes: $(3+4)\\sqrt5$."
+     ],
+     "resultado": "$\\ro{7\\sqrt{5}}$"
+    },
+    {
+     "enunciado": "Calcula $\\sqrt{12}+\\sqrt{27}$.",
+     "pasos": [
+      "$\\sqrt{12}=2\\sqrt3$ y $\\sqrt{27}=3\\sqrt3$."
+     ],
+     "resultado": "$\\ro{5\\sqrt{3}}$"
+    },
+    {
+     "enunciado": "Reduce $\\sqrt{8}+\\sqrt{3}-\\sqrt{2}$.",
+     "pasos": [
+      "$\\sqrt8=2\\sqrt2$.",
+      "$2\\sqrt2-\\sqrt2=\\sqrt2$; $\\sqrt3$ no es semejante."
+     ],
+     "resultado": "$\\ro{\\sqrt{2}+\\sqrt{3}}$"
+    }
+   ],
+   "error_frecuente": "Sumar radicandos: $\\sqrt2+\\sqrt3\\neq\\sqrt5$.",
+   "consejo": "Trata la raíz como una letra: $3x+4x=7x$, pero $x+y$ no se reduce."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-08",
+   "objetivo": "Multiplicar expresiones con raíces usando la distributividad y los productos notables.",
+   "explicacion": [
+    "Para multiplicar expresiones con raíces se aplica la \\textbf{propiedad distributiva} y los \\textbf{productos notables}, igual que con expresiones algebraicas.",
+    "Un caso muy útil es el producto de \\textbf{conjugados}: $(\\sqrt a+b)(\\sqrt a-b)=a-b^2$. Las raíces cuadradas desaparecen.",
+    "En el cuadrado de un binomio con raíces hay que recordar el término central: $(1+\\sqrt3)^2=1+2\\sqrt3+3$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Productos notables",
+     "contenido": "(a+b)^2=a^2+2ab+b^2\\qquad(a+b)(a-b)=a^2-b^2"
+    }
+   ],
+   "pasos": [
+    "Identifica si es distributividad o un producto notable.",
+    "Desarrolla.",
+    "Simplifica raíces y reduce términos semejantes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\sqrt{2}\\left(\\sqrt{8}+3\\right)$.",
+     "pasos": [
+      "$\\sqrt2\\cdot\\sqrt8=\\sqrt{16}=4$.",
+      "$\\sqrt2\\cdot3=3\\sqrt2$."
+     ],
+     "resultado": "$\\ro{4+3\\sqrt{2}}$"
+    },
+    {
+     "enunciado": "Calcula $\\left(\\sqrt{5}+2\\right)\\left(\\sqrt{5}-2\\right)$.",
+     "pasos": [
+      "Son conjugados: $\\left(\\sqrt5\\right)^2-2^2=5-4$."
+     ],
+     "resultado": "$\\ro{1}$"
+    },
+    {
+     "enunciado": "Calcula $\\left(1+\\sqrt{3}\\right)^2$.",
+     "pasos": [
+      "$1^2+2\\cdot1\\cdot\\sqrt3+\\left(\\sqrt3\\right)^2=1+2\\sqrt3+3$."
+     ],
+     "resultado": "$\\ro{4+2\\sqrt{3}}$"
+    }
+   ],
+   "error_frecuente": "Olvidar el término central: $(1+\\sqrt3)^2\\neq1+3$.",
+   "consejo": "El producto de conjugados es la herramienta clave para racionalizar."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-09",
+   "objetivo": "Calcular raíces de raíces y operar raíces de distinto índice.",
+   "explicacion": [
+    "La \\textbf{raíz de una raíz} es una sola raíz cuyo índice es el producto de los índices: $\\sqrt[m]{\\sqrt[n]a}=\\sqrt[mn]a$.",
+    "Para multiplicar o dividir raíces de \\textbf{distinto índice}, primero se llevan a un \\textbf{índice común} (el m.c.m. de los índices). Para eso se amplifica cada raíz: se multiplica el índice y el exponente del radicando por el mismo número, $\\sqrt[n]{a^m}=\\sqrt[nk]{a^{mk}}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades",
+     "contenido": "\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[m\\cdot n]{a}\\qquad\\sqrt[n]{a^m}=\\sqrt[n\\cdot k]{a^{m\\cdot k}}"
+    }
+   ],
+   "pasos": [
+    "Calcula el m.c.m. de los índices.",
+    "Amplifica cada raíz a ese índice.",
+    "Opera como raíces de igual índice y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\sqrt{\\sqrt[3]{64}}$.",
+     "pasos": [
+      "$\\sqrt[2\\cdot3]{64}=\\sqrt[6]{64}$.",
+      "$2^6=64$."
+     ],
+     "resultado": "$\\ro{2}$"
+    },
+    {
+     "enunciado": "Escribe $\\sqrt{2}\\cdot\\sqrt[3]{2}$ como una sola raíz.",
+     "pasos": [
+      "m.c.m.$(2,3)=6$.",
+      "$\\sqrt2=\\sqrt[6]{2^3}$ y $\\sqrt[3]2=\\sqrt[6]{2^2}$.",
+      "$\\sqrt[6]{2^5}$."
+     ],
+     "resultado": "$\\ro{\\sqrt[6]{32}}$"
+    },
+    {
+     "enunciado": "Simplifica $\\dfrac{\\sqrt{3}}{\\sqrt[4]{3}}$.",
+     "pasos": [
+      "$\\sqrt3=\\sqrt[4]{3^2}=\\sqrt[4]9$.",
+      "$\\sqrt[4]{9:3}$."
+     ],
+     "resultado": "$\\ro{\\sqrt[4]{3}}$"
+    }
+   ],
+   "error_frecuente": "Amplificar solo el índice sin elevar el radicando: $\\sqrt2\\neq\\sqrt[6]2$.",
+   "consejo": "Pasar a exponentes fraccionarios ayuda: $2^{\\frac12}\\cdot2^{\\frac13}=2^{\\frac56}$."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-10",
+   "objetivo": "Racionalizar denominadores con un solo término.",
+   "explicacion": [
+    "\\textbf{Racionalizar} es transformar una fracción para que su denominador no tenga raíces. Se amplifica la fracción (se multiplica arriba y abajo) por una expresión que haga exacta la raíz del denominador.",
+    "Si el denominador es $\\sqrt b$, se amplifica por $\\sqrt b$, porque $\\sqrt b\\cdot\\sqrt b=b$. Si es $\\sqrt[n]{b^m}$, se amplifica por $\\sqrt[n]{b^{n-m}}$, para completar $\\sqrt[n]{b^n}=b$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Racionalización",
+     "contenido": "\\dfrac{a}{\\sqrt{b}}=\\dfrac{a\\sqrt{b}}{b}\\qquad\\dfrac{a}{\\sqrt[n]{b^m}}=\\dfrac{a\\sqrt[n]{b^{n-m}}}{b}"
+    }
+   ],
+   "pasos": [
+    "Identifica qué falta para que la raíz del denominador sea exacta.",
+    "Amplifica numerador y denominador por esa raíz.",
+    "Simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Racionaliza $\\dfrac{6}{\\sqrt{3}}$.",
+     "pasos": [
+      "Se amplifica por $\\sqrt3$: $\\dfrac{6\\sqrt3}{3}$.",
+      "Se simplifica $6:3$."
+     ],
+     "resultado": "$\\ro{2\\sqrt{3}}$"
+    },
+    {
+     "enunciado": "Racionaliza $\\dfrac{5}{2\\sqrt{5}}$.",
+     "pasos": [
+      "$\\dfrac{5\\sqrt5}{2\\cdot5}=\\dfrac{\\sqrt5}{2}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{\\sqrt{5}}{2}}$"
+    },
+    {
+     "enunciado": "Racionaliza $\\dfrac{4}{\\sqrt[3]{2}}$.",
+     "pasos": [
+      "Falta $2^2$ para completar $2^3$: se amplifica por $\\sqrt[3]{4}$.",
+      "$\\dfrac{4\\sqrt[3]4}{2}$."
+     ],
+     "resultado": "$\\ro{2\\sqrt[3]{4}}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo el denominador: eso cambia el valor de la fracción.",
+   "consejo": "Amplificar por $\\dfrac{\\sqrt b}{\\sqrt b}$ es multiplicar por $1$: el valor no cambia."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-11",
+   "objetivo": "Racionalizar denominadores que son binomios con raíces cuadradas.",
+   "explicacion": [
+    "Si el denominador es un binomio con raíces cuadradas, como $\\sqrt a+\\sqrt b$ o $\\sqrt a-2$, se amplifica por su \\textbf{conjugado}: el mismo binomio con el signo central cambiado.",
+    "Así, el denominador queda como suma por diferencia: $(\\sqrt a+\\sqrt b)(\\sqrt a-\\sqrt b)=a-b$, sin raíces."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conjugado",
+     "contenido": "\\dfrac{c}{\\sqrt{a}+\\sqrt{b}}\\cdot\\dfrac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{c\\left(\\sqrt{a}-\\sqrt{b}\\right)}{a-b}"
+    }
+   ],
+   "pasos": [
+    "Escribe el conjugado del denominador.",
+    "Amplifica numerador y denominador por él.",
+    "Desarrolla el denominador como diferencia de cuadrados y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Racionaliza $\\dfrac{1}{\\sqrt{5}-2}$.",
+     "pasos": [
+      "Conjugado: $\\sqrt5+2$.",
+      "Denominador: $5-4=1$."
+     ],
+     "resultado": "$\\ro{\\sqrt5+2}$"
+    },
+    {
+     "enunciado": "Racionaliza $\\dfrac{2}{\\sqrt{3}+1}$.",
+     "pasos": [
+      "Conjugado: $\\sqrt3-1$.",
+      "$\\dfrac{2(\\sqrt3-1)}{3-1}=\\dfrac{2(\\sqrt3-1)}{2}$."
+     ],
+     "resultado": "$\\ro{\\sqrt3-1}$"
+    },
+    {
+     "enunciado": "Racionaliza $\\dfrac{\\sqrt2}{\\sqrt3-\\sqrt2}$.",
+     "pasos": [
+      "Conjugado: $\\sqrt3+\\sqrt2$.",
+      "Numerador: $\\sqrt2\\cdot\\sqrt3+\\sqrt2\\cdot\\sqrt2=\\sqrt6+2$.",
+      "Denominador: $3-2=1$."
+     ],
+     "resultado": "$\\ro{\\sqrt6+2}$"
+    }
+   ],
+   "error_frecuente": "Amplificar por el mismo binomio en vez de su conjugado: el denominador seguiría con raíces.",
+   "consejo": "El conjugado solo cambia el signo del medio."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-12",
+   "objetivo": "Estimar el valor de expresiones con raíces.",
+   "explicacion": [
+    "Para estimar una expresión con raíces, primero se simplifica (extrayendo factores o racionalizando) y luego se reemplazan las raíces por aproximaciones conocidas: $\\sqrt2\\approx1{,}414$, $\\sqrt3\\approx1{,}732$, $\\sqrt5\\approx2{,}236$.",
+    "Simplificar antes reduce los cálculos y el error. La estimación también permite saber si una expresión es positiva o negativa."
+   ],
+   "pasos": [
+    "Simplifica la expresión.",
+    "Reemplaza las raíces por sus aproximaciones.",
+    "Calcula y redondea razonablemente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Estima $\\sqrt{50}+1$.",
+     "pasos": [
+      "$\\sqrt{50}=5\\sqrt2\\approx5\\cdot1{,}414=7{,}07$.",
+      "$7{,}07+1$."
+     ],
+     "resultado": "$\\approx\\ro{8{,}07}$"
+    },
+    {
+     "enunciado": "Estima $\\dfrac{6}{\\sqrt{3}}$.",
+     "pasos": [
+      "Racionalizando: $2\\sqrt3\\approx2\\cdot1{,}732$."
+     ],
+     "resultado": "$\\approx\\ro{3{,}46}$"
+    },
+    {
+     "enunciado": "¿Es positivo $3-\\sqrt{5}$?",
+     "pasos": [
+      "$\\sqrt5\\approx2{,}236<3$.",
+      "$3-2{,}236=0{,}764$."
+     ],
+     "resultado": "\\ro{sí}: $\\approx0{,}76$"
+    }
+   ],
+   "error_frecuente": "Aproximar cada raíz con pocos decimales y luego multiplicar por números grandes, aumentando el error.",
+   "consejo": "Usa al menos tres decimales en las raíces y redondea solo al final."
+  },
+  {
+   "subtema": "2M-NUM-RAIZ-13",
+   "objetivo": "Resolver problemas que involucran raíces.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "Las raíces aparecen al despejar medidas en fórmulas con potencias: lado de un cuadrado conocida su área ($\\sqrt A$), arista de un cubo conocido su volumen ($\\sqrt[3]V$), diagonales e hipotenusas."
+   ],
+   "pasos": [
+    "Plantea la medida pedida con una raíz.",
+    "Simplifica la raíz.",
+    "Responde con el valor exacto y, si se pide, una aproximación."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La diagonal de un cuadrado de lado $6$ cm mide $\\sqrt{6^2+6^2}$. Exprésala en su forma más simple.",
+     "pasos": [
+      "$\\sqrt{72}=\\sqrt{36\\cdot2}=6\\sqrt2$."
+     ],
+     "resultado": "$\\ro{6\\sqrt2}\\approx8{,}49$ cm"
+    },
+    {
+     "enunciado": "Un cubo tiene $54$ cm$^3$ de volumen. Expresa la medida de su arista en su forma más simple.",
+     "pasos": [
+      "$a=\\sqrt[3]{54}=\\sqrt[3]{27\\cdot2}=3\\sqrt[3]2$."
+     ],
+     "resultado": "$\\ro{3\\sqrt[3]{2}}\\approx3{,}78$ cm"
+    },
+    {
+     "enunciado": "Un terreno cuadrado tiene $200$ m$^2$. ¿Cuánto mide su perímetro?",
+     "pasos": [
+      "Lado: $\\sqrt{200}=10\\sqrt2$.",
+      "Perímetro: $4\\cdot10\\sqrt2=40\\sqrt2$."
+     ],
+     "resultado": "$\\ro{40\\sqrt{2}}\\approx56{,}6$ m"
+    }
+   ],
+   "error_frecuente": "Dejar la raíz sin simplificar o aproximar antes de terminar.",
+   "consejo": "Primero el valor exacto simplificado; al final, la aproximación."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

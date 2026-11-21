@@ -1,0 +1,583 @@
+{
+ "contenido": "2M-NUM-REAL",
+ "bloques": [
+  {
+   "subtema": "2M-NUM-REAL-01",
+   "objetivo": "Reconocer los conjuntos numéricos y clasificar números según el conjunto al que pertenecen.",
+   "explicacion": [
+    "Los conjuntos numéricos se fueron ampliando para resolver operaciones que antes no tenían solución. Los \\textbf{naturales} $\\mathbb N$ sirven para contar; los \\textbf{enteros} $\\mathbb Z$ agregan los negativos y el cero para restar siempre; los \\textbf{racionales} $\\mathbb Q$ agregan las fracciones para dividir siempre (salvo por cero).",
+    "Los \\textbf{irracionales} $\\mathbb I$ son los números que no se pueden escribir como fracción, como $\\sqrt2$ o $\\pi$. Racionales e irracionales juntos forman los \\textbf{reales} $\\mathbb R$, que completan la recta numérica.",
+    "Cada conjunto contiene al anterior: un número natural también es entero, racional y real. En cambio, ningún número es a la vez racional e irracional."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conjuntos numéricos",
+     "contenido": "\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}\\qquad\\mathbb{I}\\subset\\mathbb{R}\\qquad\\mathbb{Q}\\cap\\mathbb{I}=\\varnothing"
+    }
+   ],
+   "pasos": [
+    "Simplifica el número (calcula la fracción o la raíz si es exacta).",
+    "Identifica el conjunto más pequeño al que pertenece.",
+    "Agrega todos los conjuntos que lo contienen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿A qué conjuntos pertenece $-\\dfrac{18}{6}$?",
+     "pasos": [
+      "$-\\dfrac{18}{6}=-3$: es un entero negativo.",
+      "No es natural; sí es entero, racional y real."
+     ],
+     "resultado": "$\\ro{\\mathbb{Z},\\ \\mathbb{Q},\\ \\mathbb{R}}$"
+    },
+    {
+     "enunciado": "¿A qué conjuntos pertenece $\\sqrt{49}$?",
+     "pasos": [
+      "$\\sqrt{49}=7$, un natural."
+     ],
+     "resultado": "$\\ro{\\mathbb{N},\\ \\mathbb{Z},\\ \\mathbb{Q},\\ \\mathbb{R}}$"
+    },
+    {
+     "enunciado": "¿A qué conjuntos pertenece $\\sqrt{7}$?",
+     "pasos": [
+      "$7$ no es cuadrado perfecto: la raíz no es exacta y no se puede escribir como fracción."
+     ],
+     "resultado": "$\\ro{\\mathbb{I}}$ y $\\ro{\\mathbb{R}}$"
+    }
+   ],
+   "error_frecuente": "Clasificar $\\sqrt{49}$ como irracional por tener raíz: hay que calcularla primero.",
+   "consejo": "Dibuja los conjuntos como cajas una dentro de otra, con $\\mathbb I$ al lado de $\\mathbb Q$."
+  },
+  {
+   "subtema": "2M-NUM-REAL-02",
+   "objetivo": "Relacionar los números racionales con sus expresiones decimales.",
+   "explicacion": [
+    "Todo número racional tiene una expresión decimal \\textbf{finita} (como $0{,}375$) o \\textbf{infinita periódica} (como $0{,}\\overline{45}$ o $1{,}2\\overline{3}$). Esto ocurre porque, al dividir, los restos posibles son finitos y tarde o temprano se repiten.",
+    "Recíprocamente, todo decimal finito o periódico se puede escribir como fracción: el numerador es el número sin coma menos la parte no periódica, y el denominador tiene un $9$ por cada cifra del período y un $0$ por cada cifra del anteperíodo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ejemplos de la regla",
+     "contenido": "0{,}\\overline{ab}=\\dfrac{ab}{99}\\qquad 0{,}a\\overline{b}=\\dfrac{ab-a}{90}"
+    }
+   ],
+   "pasos": [
+    "Para pasar a decimal, divide numerador por denominador.",
+    "Para pasar a fracción, aplica la regla de nueves y ceros.",
+    "Simplifica la fracción."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $\\dfrac{3}{8}$ como decimal.",
+     "pasos": [
+      "$3:8=0{,}375$; la división termina."
+     ],
+     "resultado": "$\\ro{0{,}375}$ (finito)"
+    },
+    {
+     "enunciado": "Escribe $\\dfrac{5}{11}$ como decimal.",
+     "pasos": [
+      "$5:11=0{,}4545\\ldots$: se repite «45»."
+     ],
+     "resultado": "$\\ro{0{,}\\overline{45}}$ (periódico)"
+    },
+    {
+     "enunciado": "Escribe $1{,}2\\overline{3}$ como fracción.",
+     "pasos": [
+      "$\\dfrac{123-12}{90}=\\dfrac{111}{90}$.",
+      "Simplificando por $3$: $\\dfrac{37}{30}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{37}{30}}$"
+    }
+   ],
+   "error_frecuente": "Pensar que un decimal infinito siempre es irracional: si es periódico, es racional.",
+   "consejo": "Comprueba la fracción dividiendo con calculadora."
+  },
+  {
+   "subtema": "2M-NUM-REAL-03",
+   "objetivo": "Reconocer números irracionales.",
+   "explicacion": [
+    "Un número es \\textbf{irracional} si su expresión decimal es infinita y \\textbf{no periódica}: no se puede escribir como fracción.",
+    "Son irracionales las raíces no exactas, como $\\sqrt2$ o $\\sqrt[3]5$; números famosos como $\\pi$, $e$ y el número de oro $\\varphi=\\dfrac{1+\\sqrt5}{2}$; y decimales construidos sin período, como $0{,}101001000\\ldots$",
+    "Una raíz es racional si el radicando es una potencia exacta del índice, incluso si es fracción: $\\sqrt{\\dfrac94}=\\dfrac32$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Irracionales",
+     "contenido": "\\mathbb{I}:\\ \\text{decimales infinitos no periódicos}\\qquad\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}"
+    }
+   ],
+   "pasos": [
+    "Si es raíz, revisa si el radicando es potencia exacta del índice.",
+    "Si es decimal, revisa si es finito o tiene período.",
+    "Concluye: racional o irracional."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es racional o irracional $\\sqrt{20}$?",
+     "pasos": [
+      "$16<20<25$: $20$ no es cuadrado perfecto."
+     ],
+     "resultado": "\\ro{irracional}"
+    },
+    {
+     "enunciado": "¿Es racional o irracional $\\sqrt{\\dfrac{9}{4}}$?",
+     "pasos": [
+      "$\\dfrac94=\\left(\\dfrac32\\right)^2$: raíz exacta."
+     ],
+     "resultado": "\\ro{racional}: $\\dfrac32$"
+    },
+    {
+     "enunciado": "¿Es racional o irracional $0{,}101001000100001\\ldots$ (cada vez un $0$ más)?",
+     "pasos": [
+      "El patrón cambia: los bloques de ceros crecen y nunca se repite un mismo grupo."
+     ],
+     "resultado": "\\ro{irracional}"
+    }
+   ],
+   "error_frecuente": "Creer que $\\pi=3{,}14$ o $\\pi=\\dfrac{22}{7}$: son solo aproximaciones racionales de un irracional.",
+   "consejo": "Que un decimal «tenga un patrón» no basta: debe repetirse exactamente el mismo grupo de cifras."
+  },
+  {
+   "subtema": "2M-NUM-REAL-04",
+   "objetivo": "Comprender la demostración por contradicción de que $\\sqrt2$ es irracional.",
+   "explicacion": [
+    "Para demostrar que $\\sqrt2$ es irracional se razona \\textbf{por contradicción}: se supone lo contrario y se llega a algo imposible.",
+    "Supongamos que $\\sqrt2=\\dfrac pq$, con la fracción \\textbf{irreducible}. Elevando al cuadrado, $p^2=2q^2$: $p^2$ es par, y por eso $p$ es par (si $p$ fuera impar, $p^2$ sería impar). Escribiendo $p=2k$, queda $4k^2=2q^2$, o sea $q^2=2k^2$: también $q$ es par.",
+    "Pero entonces $p$ y $q$ tienen el factor común $2$, y la fracción no era irreducible. Esta contradicción muestra que la suposición era falsa: $\\sqrt2$ no es racional."
+   ],
+   "pasos": [
+    "Supón que el número es una fracción irreducible.",
+    "Deduce consecuencias con propiedades de los números.",
+    "Llega a una contradicción y concluye."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Justifica: si $p^2$ es par, entonces $p$ es par.",
+     "pasos": [
+      "Si $p$ fuera impar, $p=2m+1$ y $p^2=4m^2+4m+1$, que es impar.",
+      "Por ejemplo, $7^2=49$ es impar."
+     ],
+     "resultado": "\\ro{$p$ debe ser par}"
+    },
+    {
+     "enunciado": "¿Se puede adaptar el argumento para $\\sqrt3$?",
+     "pasos": [
+      "Se usa que si $p^2$ es múltiplo de $3$, entonces $p$ también lo es.",
+      "Se llega a que $p$ y $q$ son múltiplos de $3$, una contradicción."
+     ],
+     "resultado": "\\ro{sí}: $\\sqrt3$ es irracional"
+    },
+    {
+     "enunciado": "Demuestra que $\\sqrt2+1$ es irracional.",
+     "pasos": [
+      "Si fuera un racional $r$, entonces $\\sqrt2=r-1$.",
+      "Pero $r-1$ es racional y $\\sqrt2$ no lo es: contradicción."
+     ],
+     "resultado": "$\\sqrt2+1$ es \\ro{irracional}"
+    }
+   ],
+   "error_frecuente": "Pensar que mostrar muchos decimales de $\\sqrt2$ demuestra que es irracional; solo la demostración lo asegura.",
+   "consejo": "En una demostración por contradicción, la clave es encontrar qué propiedad se «rompe»."
+  },
+  {
+   "subtema": "2M-NUM-REAL-05",
+   "objetivo": "Aproximar números irracionales por truncamiento, por exceso y por redondeo.",
+   "explicacion": [
+    "Como un irracional tiene infinitas cifras decimales, en los cálculos se usa una \\textbf{aproximación}.",
+    "Por \\textbf{defecto} (truncamiento) se cortan las cifras después de la posición elegida: el resultado es menor que el número. Por \\textbf{exceso} se aumenta en $1$ la última cifra conservada: el resultado es mayor.",
+    "Por \\textbf{redondeo} se mira la cifra siguiente: si es $5$ o más, se sube la última cifra conservada; si es menor que $5$, se deja igual. Es la aproximación más cercana."
+   ],
+   "pasos": [
+    "Identifica la posición hasta la que se aproxima.",
+    "Mira la cifra siguiente.",
+    "Aplica la regla: truncar, subir (exceso) o redondear."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $\\sqrt{2}=1{,}41421\\ldots$, trúncalo a la centésima y redondéalo a la milésima.",
+     "pasos": [
+      "Truncado a la centésima: $1{,}41$.",
+      "A la milésima: la cifra siguiente es $2<5$: se deja $1{,}414$."
+     ],
+     "resultado": "$1{,}41$ y $\\ro{1{,}414}$"
+    },
+    {
+     "enunciado": "Si $\\pi=3{,}14159\\ldots$, redondéalo a la centésima y a la diezmilésima.",
+     "pasos": [
+      "Centésima: la siguiente es $1<5$: $3{,}14$.",
+      "Diezmilésima: la siguiente es $9\\ge5$: $3{,}1416$."
+     ],
+     "resultado": "$\\ro{3{,}14}$ y $\\ro{3{,}1416}$"
+    },
+    {
+     "enunciado": "Si $\\sqrt{5}=2{,}23606\\ldots$, aproxímalo a la centésima por defecto y por exceso.",
+     "pasos": [
+      "Defecto: $2{,}23$.",
+      "Exceso: $2{,}24$."
+     ],
+     "resultado": "$\\ro{2{,}23}<\\sqrt5<\\ro{2{,}24}$"
+    }
+   ],
+   "error_frecuente": "Redondear mirando una cifra que no es la siguiente: para redondear a la centésima se mira la milésima.",
+   "consejo": "Subraya la última cifra que conservas y mira solo la de su derecha."
+  },
+  {
+   "subtema": "2M-NUM-REAL-06",
+   "objetivo": "Estimar raíces no exactas con intervalos encajados.",
+   "explicacion": [
+    "Sin calculadora, una raíz cuadrada no exacta se puede encerrar entre dos números cada vez más cercanos. Se usa que, para números positivos, si $a^2<n<b^2$, entonces $a<\\sqrt n<b$.",
+    "Primero se encierra entre dos enteros consecutivos; luego se prueban décimas, centésimas, …, elevando al cuadrado para comprobar. Cada intervalo está dentro del anterior: por eso se llaman \\textbf{intervalos encajados}."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Criterio",
+     "contenido": "a^2<n<b^2\\ \\Rightarrow\\ a<\\sqrt{n}<b\\qquad(a,b\\ge0)"
+    }
+   ],
+   "pasos": [
+    "Encuentra dos enteros consecutivos cuyos cuadrados encierren a $n$.",
+    "Prueba décimas dentro de ese intervalo, elevando al cuadrado.",
+    "Repite con centésimas si se necesita más precisión."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encierra $\\sqrt2$ entre dos décimas consecutivas.",
+     "pasos": [
+      "$1^2=1<2<4=2^2$: está entre $1$ y $2$.",
+      "$1{,}4^2=1{,}96<2<2{,}25=1{,}5^2$."
+     ],
+     "resultado": "$\\ro{1{,}4<\\sqrt2<1{,}5}$"
+    },
+    {
+     "enunciado": "Encierra $\\sqrt2$ entre dos centésimas consecutivas.",
+     "pasos": [
+      "$1{,}41^2=1{,}9881<2$ y $1{,}42^2=2{,}0164>2$."
+     ],
+     "resultado": "$\\ro{1{,}41<\\sqrt{2}<1{,}42}$"
+    },
+    {
+     "enunciado": "Encierra $\\sqrt{10}$ entre dos décimas consecutivas.",
+     "pasos": [
+      "$3^2=9<10<16$.",
+      "$3{,}1^2=9{,}61$ y $3{,}2^2=10{,}24$."
+     ],
+     "resultado": "$\\ro{3{,}1<\\sqrt{10}<3{,}2}$"
+    }
+   ],
+   "error_frecuente": "Comparar la raíz con el número sin elevar al cuadrado: hay que comparar $a^2$ con $n$.",
+   "consejo": "Si $n$ está más cerca de $a^2$ que de $b^2$, empieza probando décimas pequeñas."
+  },
+  {
+   "subtema": "2M-NUM-REAL-07",
+   "objetivo": "Ubicar raíces cuadradas en la recta numérica con regla y compás.",
+   "explicacion": [
+    "Con el teorema de Pitágoras se puede construir un segmento de longitud exacta $\\sqrt n$: basta encontrar catetos enteros $a$ y $b$ con $a^2+b^2=n$. La hipotenusa mide $\\sqrt n$.",
+    "Para ubicarlo en la recta, se dibuja el triángulo con un cateto sobre la recta desde el $0$, y con un compás centrado en $0$ se traslada la hipotenusa hasta la recta.",
+    "Así se ubican con exactitud números irracionales que no se pueden escribir con todas sus cifras."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Construcción",
+     "contenido": "\\sqrt{a^2+b^2}=\\text{hipotenusa del triángulo rectángulo de catetos }a\\text{ y }b"
+    }
+   ],
+   "pasos": [
+    "Busca dos cuadrados que sumen $n$.",
+    "Dibuja el triángulo rectángulo con esos catetos, uno sobre la recta.",
+    "Con el compás en $0$, lleva la hipotenusa a la recta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué triángulo permite ubicar $\\sqrt{2}$?",
+     "pasos": [
+      "$1^2+1^2=2$."
+     ],
+     "resultado": "catetos \\ro{$1$ y $1$}"
+    },
+    {
+     "enunciado": "¿Qué triángulo permite ubicar $\\sqrt{5}$?",
+     "pasos": [
+      "$2^2+1^2=5$."
+     ],
+     "resultado": "catetos \\ro{$2$ y $1$}"
+    },
+    {
+     "enunciado": "¿Qué triángulos permiten ubicar $\\sqrt{10}$ y $\\sqrt{13}$?",
+     "pasos": [
+      "$3^2+1^2=10$.",
+      "$3^2+2^2=13$."
+     ],
+     "resultado": "catetos \\ro{$3$ y $1$}; catetos \\ro{$3$ y $2$}"
+    }
+   ],
+   "error_frecuente": "Llevar con el compás un cateto en vez de la hipotenusa.",
+   "consejo": "Si $n$ no es suma de dos cuadrados, construye primero otra raíz y úsala como cateto."
+  },
+  {
+   "subtema": "2M-NUM-REAL-08",
+   "objetivo": "Construir la espiral de raíces y justificar su funcionamiento.",
+   "explicacion": [
+    "La \\textbf{espiral de Teodoro} se construye uniendo triángulos rectángulos: el primero tiene catetos $1$ y $1$, y cada nuevo triángulo usa como cateto la hipotenusa anterior y como otro cateto un segmento de longitud $1$.",
+    "Si la hipotenusa anterior es $\\sqrt n$, la nueva es $\\sqrt{n+1}$, porque $\\left(\\sqrt n\\right)^2+1^2=n+1$. Así se obtienen sucesivamente $\\sqrt2$, $\\sqrt3$, $\\sqrt4$, $\\sqrt5$, …"
+   ],
+   "definiciones": [
+    {
+     "titulo": "Paso de la espiral",
+     "contenido": "\\left(\\sqrt{n}\\right)^2+1^2=n+1\\ \\Rightarrow\\ \\text{nueva hipotenusa}=\\sqrt{n+1}"
+    }
+   ],
+   "pasos": [
+    "Dibuja el triángulo de catetos $1$ y $1$.",
+    "Sobre su hipotenusa, levanta un segmento perpendicular de longitud $1$.",
+    "Une los extremos: es la nueva hipotenusa. Repite."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Justifica que si la hipotenusa anterior es $\\sqrt{n}$, la siguiente es $\\sqrt{n+1}$.",
+     "pasos": [
+      "Catetos $\\sqrt n$ y $1$.",
+      "$\\left(\\sqrt n\\right)^2+1^2=n+1$."
+     ],
+     "resultado": "la nueva hipotenusa es \\ro{$\\sqrt{n+1}$}"
+    },
+    {
+     "enunciado": "¿Aparece algún número racional en la espiral?",
+     "pasos": [
+      "En el tercer triángulo aparece $\\sqrt4$."
+     ],
+     "resultado": "sí: $\\sqrt{4}=\\ro{2}$"
+    },
+    {
+     "enunciado": "¿Cuánto mide la hipotenusa del sexto triángulo?",
+     "pasos": [
+      "El primer triángulo da $\\sqrt2$; el $k$-ésimo da $\\sqrt{k+1}$."
+     ],
+     "resultado": "$\\ro{\\sqrt{7}}$"
+    }
+   ],
+   "error_frecuente": "Confundir el número del triángulo con el radicando: el triángulo $k$ tiene hipotenusa $\\sqrt{k+1}$.",
+   "consejo": "Anota la hipotenusa junto a cada triángulo mientras construyes."
+  },
+  {
+   "subtema": "2M-NUM-REAL-09",
+   "objetivo": "Ordenar y comparar números reales, incluidas raíces.",
+   "explicacion": [
+    "Para comparar dos raíces cuadradas de números positivos basta comparar sus radicandos: si $a<b$, entonces $\\sqrt a<\\sqrt b$. Si las raíces tienen coeficientes, primero se introducen en la raíz.",
+    "Para comparar una raíz con un número decimal, se pueden elevar ambos al cuadrado o aproximar la raíz.",
+    "Con números negativos, el orden se invierte: si $\\sqrt5>2$, entonces $-\\sqrt5<-2$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Orden de raíces",
+     "contenido": "0\\le a<b\\quad\\Longleftrightarrow\\quad\\sqrt{a}<\\sqrt{b}"
+    }
+   ],
+   "pasos": [
+    "Escribe los números en una forma comparable (todo bajo raíz, o todo decimal).",
+    "Compara los cuadrados o las aproximaciones.",
+    "Si son negativos, invierte el orden."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara $\\sqrt{10}$ y $\\pi$.",
+     "pasos": [
+      "$\\left(\\sqrt{10}\\right)^2=10$ y $\\pi^2\\approx9{,}87$.",
+      "$9{,}87<10$."
+     ],
+     "resultado": "$\\ro{\\pi<\\sqrt{10}}$"
+    },
+    {
+     "enunciado": "Compara $2\\sqrt3$ y $3\\sqrt2$.",
+     "pasos": [
+      "$2\\sqrt3=\\sqrt{12}$ y $3\\sqrt2=\\sqrt{18}$.",
+      "$12<18$."
+     ],
+     "resultado": "$\\ro{2\\sqrt3<3\\sqrt2}$"
+    },
+    {
+     "enunciado": "Compara $-\\sqrt{5}$ y $-2$.",
+     "pasos": [
+      "$\\sqrt5>\\sqrt4=2$.",
+      "Al cambiar de signo, el orden se invierte."
+     ],
+     "resultado": "$\\ro{-\\sqrt{5}<-2}$"
+    }
+   ],
+   "error_frecuente": "Comparar $2\\sqrt3$ y $3\\sqrt2$ mirando solo los coeficientes o solo los radicandos.",
+   "consejo": "Introduce los coeficientes en la raíz: así comparas un solo número."
+  },
+  {
+   "subtema": "2M-NUM-REAL-10",
+   "objetivo": "Comprender la densidad de los números reales.",
+   "explicacion": [
+    "Entre dos números reales distintos siempre hay infinitos racionales e infinitos irracionales. Por eso se dice que los reales son \\textbf{densos}.",
+    "El \\textbf{promedio} de dos números da un racional intermedio (si ambos son racionales). Para encontrar un irracional intermedio, se puede buscar una raíz cuyo cuadrado esté entre los cuadrados de los extremos.",
+    "Para encontrar un racional entre dos irracionales, se aproximan con decimales y se elige un decimal intermedio."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Promedio",
+     "contenido": "a<b\\quad\\Longrightarrow\\quad a<\\dfrac{a+b}{2}<b"
+    }
+   ],
+   "pasos": [
+    "Escribe los extremos de forma comparable.",
+    "Calcula un promedio o busca un decimal o raíz intermedios.",
+    "Comprueba que el número encontrado esté entre ambos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra un racional entre $\\dfrac{1}{3}$ y $\\dfrac{1}{2}$.",
+     "pasos": [
+      "Promedio: $\\dfrac12\\left(\\dfrac26+\\dfrac36\\right)=\\dfrac12\\cdot\\dfrac56$."
+     ],
+     "resultado": "$\\ro{\\dfrac{5}{12}}$"
+    },
+    {
+     "enunciado": "Encuentra un irracional entre $1{,}4$ y $1{,}5$.",
+     "pasos": [
+      "$1{,}4^2=1{,}96$ y $1{,}5^2=2{,}25$.",
+      "$2$ está entre ambos y no es cuadrado perfecto."
+     ],
+     "resultado": "$\\ro{\\sqrt{2}}\\approx1{,}414$"
+    },
+    {
+     "enunciado": "Encuentra un racional entre $\\sqrt2$ y $\\sqrt3$.",
+     "pasos": [
+      "$1{,}5^2=2{,}25$, que está entre $2$ y $3$."
+     ],
+     "resultado": "$\\ro{1{,}5}$"
+    }
+   ],
+   "error_frecuente": "Decir que entre dos números muy cercanos no hay ningún otro: siempre hay infinitos.",
+   "consejo": "Elevar al cuadrado es la herramienta clave para trabajar con raíces."
+  },
+  {
+   "subtema": "2M-NUM-REAL-11",
+   "objetivo": "Analizar si las operaciones entre racionales e irracionales dan resultados racionales o irracionales.",
+   "explicacion": [
+    "Los racionales son \\textbf{cerrados} para la suma, la resta, la multiplicación y la división (salvo por $0$): operando racionales se obtienen racionales.",
+    "Los irracionales \\textbf{no} son cerrados: la suma o el producto de dos irracionales \\textbf{puede} ser racional, como $\\sqrt2\\cdot\\sqrt2=2$ o $(1+\\sqrt3)+(1-\\sqrt3)=2$.",
+    "En cambio, la suma de un racional y un irracional siempre es irracional, y el producto de un racional distinto de cero por un irracional también."
+   ],
+   "pasos": [
+    "Simplifica la operación lo más posible.",
+    "Revisa si quedan raíces no exactas.",
+    "Concluye si el resultado es racional o irracional."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es racional $\\sqrt{2}\\cdot\\sqrt{2}$?",
+     "pasos": [
+      "$\\sqrt2\\cdot\\sqrt2=\\sqrt4=2$."
+     ],
+     "resultado": "\\ro{sí}: $2\\in\\mathbb{Q}$"
+    },
+    {
+     "enunciado": "¿Es racional $(1+\\sqrt3)+(1-\\sqrt3)$?",
+     "pasos": [
+      "Las raíces se cancelan: $1+1=2$."
+     ],
+     "resultado": "\\ro{sí}: $2\\in\\mathbb{Q}$"
+    },
+    {
+     "enunciado": "Clasifica $3+\\sqrt{5}$ y $\\dfrac{\\sqrt{8}}{\\sqrt{3}}$.",
+     "pasos": [
+      "Racional más irracional: irracional.",
+      "$\\dfrac{\\sqrt8}{\\sqrt3}=\\sqrt{\\dfrac83}=\\dfrac{2\\sqrt6}{3}$: queda una raíz no exacta."
+     ],
+     "resultado": "ambos son \\ro{irracionales}"
+    }
+   ],
+   "error_frecuente": "Asumir que operar dos irracionales siempre da un irracional.",
+   "consejo": "Si las raíces se cancelan o se vuelven exactas, el resultado es racional."
+  },
+  {
+   "subtema": "2M-NUM-REAL-12",
+   "objetivo": "Calcular con aproximaciones y estimar el error cometido.",
+   "explicacion": [
+    "Al reemplazar un irracional por una aproximación se comete un \\textbf{error}. El \\textbf{error absoluto} es la diferencia, en valor absoluto, entre el valor exacto y el aproximado.",
+    "Cuando la aproximación se multiplica por un número, el error también se multiplica. Por eso, en cálculos con números grandes conviene usar más decimales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Error absoluto",
+     "contenido": "E_a=\\left|\\,\\text{valor exacto}-\\text{valor aproximado}\\,\\right|"
+    }
+   ],
+   "pasos": [
+    "Calcula con el valor más preciso disponible.",
+    "Calcula con la aproximación.",
+    "Resta y toma valor absoluto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué error se comete al usar $\\pi\\approx3{,}14$ en vez de $3{,}14159\\ldots$?",
+     "pasos": [
+      "$3{,}14159-3{,}14=0{,}00159$."
+     ],
+     "resultado": "$E_a\\approx\\ro{0{,}0016}$"
+    },
+    {
+     "enunciado": "El perímetro de una circunferencia de radio $10$ cm es $20\\pi$. ¿Qué error se comete si se usa $\\pi\\approx3$?",
+     "pasos": [
+      "$20\\pi\\approx62{,}83$ cm.",
+      "Con $\\pi\\approx3$: $60$ cm.",
+      "$62{,}83-60=2{,}83$."
+     ],
+     "resultado": "error de \\ro{$\\approx2{,}83$ cm}"
+    },
+    {
+     "enunciado": "Si $\\sqrt2\\approx1{,}4$ (error $\\approx0{,}014$), ¿qué error se comete al calcular $100\\sqrt2$?",
+     "pasos": [
+      "El error se multiplica por $100$."
+     ],
+     "resultado": "$E_a\\approx\\ro{1{,}4}$"
+    }
+   ],
+   "error_frecuente": "Pensar que un error pequeño en la aproximación siempre produce un error pequeño en el resultado.",
+   "consejo": "Aproxima solo al final del cálculo, no en los pasos intermedios."
+  },
+  {
+   "subtema": "2M-NUM-REAL-13",
+   "objetivo": "Resolver problemas que involucran números reales.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "En geometría aparecen irracionales con frecuencia: diagonales de cuadrados, hipotenusas, perímetros de circunferencias. Conviene dar primero el valor exacto y después una aproximación."
+   ],
+   "pasos": [
+    "Plantea la medida pedida con una expresión exacta.",
+    "Simplifica y decide si es racional o irracional.",
+    "Aproxima si se pide y responde con unidades."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cuadrado tiene lado $1$ m. ¿Su diagonal es un número racional?",
+     "pasos": [
+      "$d=\\sqrt{1^2+1^2}=\\sqrt2$.",
+      "$\\sqrt2$ es irracional."
+     ],
+     "resultado": "\\ro{no}: mide $\\sqrt2\\approx1{,}41$ m"
+    },
+    {
+     "enunciado": "Un triángulo rectángulo tiene catetos de $1$ cm y $3$ cm. ¿Su hipotenusa es racional o irracional?",
+     "pasos": [
+      "$\\sqrt{1+9}=\\sqrt{10}$.",
+      "$10$ no es cuadrado perfecto."
+     ],
+     "resultado": "\\ro{irracional}: $\\sqrt{10}\\approx3{,}16$ cm"
+    },
+    {
+     "enunciado": "Un círculo tiene área $25\\pi$ cm$^2$. ¿Su radio es racional?",
+     "pasos": [
+      "$\\pi r^2=25\\pi\\Rightarrow r^2=25\\Rightarrow r=5$."
+     ],
+     "resultado": "\\ro{sí}: $r=5$ cm"
+    }
+   ],
+   "error_frecuente": "Aproximar demasiado pronto y perder el valor exacto.",
+   "consejo": "Responde con el valor exacto y, entre paréntesis, su aproximación."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
