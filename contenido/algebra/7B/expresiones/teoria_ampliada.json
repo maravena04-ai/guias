@@ -1,0 +1,333 @@
+{
+ "contenido": "7B-ALG-EXPR",
+ "bloques": [
+  {
+   "subtema": "7B-ALG-EXPR-01",
+   "objetivo": "Identificar coeficiente numérico, parte literal y grado de un término algebraico.",
+   "explicacion": [
+    "En álgebra se usan letras, llamadas \\textbf{variables}, para representar números desconocidos o que pueden cambiar. Un \\textbf{término algebraico} es un producto entre un número y una o más variables, como $-\\dfrac{5}{6}a^3b^2$.",
+    "En cada término se distinguen dos partes: el \\textbf{coeficiente numérico}, que es el número con su signo ($-\\dfrac{5}{6}$), y la \\textbf{parte literal}, formada por las variables con sus exponentes ($a^3b^2$). Cuando no se escribe el coeficiente, este es $1$ (o $-1$ si hay un signo menos): $x^2=1\\cdot x^2$.",
+    "El \\textbf{grado} de un término es la suma de los exponentes de sus variables. Una variable sin exponente escrito tiene exponente $1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Partes de un término",
+     "contenido": "-\\dfrac{5}{6}a^3b^2:\\quad\\text{coeficiente }-\\dfrac{5}{6},\\ \\text{parte literal }a^3b^2,\\ \\text{grado }3+2=5"
+    }
+   ],
+   "pasos": [
+    "Separa el número (con su signo) de las letras: ese número es el coeficiente.",
+    "Escribe las letras con sus exponentes: esa es la parte literal.",
+    "Suma los exponentes de todas las variables (los no escritos valen $1$): ese es el grado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Identifica el coeficiente, la parte literal y el grado de $a^3bc^2$.",
+     "pasos": [
+      "No hay número escrito: el coeficiente es $1$.",
+      "Parte literal: $a^3bc^2$. La $b$ tiene exponente $1$.",
+      "Grado: $3+1+2=6$."
+     ],
+     "resultado": "coeficiente $1$, parte literal $a^3bc^2$, grado \\ro{$6$}"
+    },
+    {
+     "enunciado": "Identifica el coeficiente, la parte literal y el grado de $-x^3y^2z$.",
+     "pasos": [
+      "Solo aparece el signo menos: el coeficiente es $-1$.",
+      "Grado: $3+2+1=6$."
+     ],
+     "resultado": "coeficiente \\ro{$-1$}, parte literal $x^3y^2z$, grado \\ro{$6$}"
+    },
+    {
+     "enunciado": "Identifica el coeficiente, la parte literal y el grado de $\\dfrac{2}{3}xy^2$.",
+     "pasos": [
+      "El coeficiente es la fracción $\\dfrac{2}{3}$.",
+      "Grado: $1+2=3$."
+     ],
+     "resultado": "coeficiente $\\dfrac{2}{3}$, parte literal $xy^2$, grado \\ro{$3$}"
+    }
+   ],
+   "error_frecuente": "Olvidar el signo del coeficiente o decir que $x^2$ no tiene coeficiente. En $-x^3y^2z$ el coeficiente es $-1$, y en $x^2$ es $1$.",
+   "consejo": "Para el grado, cuenta cuántos factores literales tiene el término: $a^3bc^2=a\\cdot a\\cdot a\\cdot b\\cdot c\\cdot c$ tiene $6$."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-02",
+   "objetivo": "Traducir enunciados del lenguaje común al lenguaje algebraico y viceversa.",
+   "explicacion": [
+    "El lenguaje algebraico permite escribir de forma breve y precisa relaciones entre cantidades. Para traducir, se asigna una letra a cada cantidad desconocida y se reconocen las \\textbf{palabras clave}: «doble» ($2x$), «triple» ($3x$), «mitad» ($\\dfrac{x}{2}$), «tercera parte» ($\\dfrac{x}{3}$), «cuadrado» ($x^2$), «aumentado en» ($+$), «disminuido en» ($-$), «consecutivo» ($x+1$).",
+    "El \\textbf{orden} de las palabras importa: «el doble de un número aumentado en $3$» puede significar $2x+3$, pero «el doble de la suma de un número y $3$» es $2(x+3)$. Los paréntesis indican qué operación se hace primero.",
+    "Para traducir de lo algebraico a lo verbal, se lee la expresión siguiendo la última operación que se realiza."
+   ],
+   "pasos": [
+    "Asigna una letra a cada número desconocido.",
+    "Identifica las palabras clave y la operación que representan.",
+    "Escribe la expresión respetando el orden de las operaciones (usa paréntesis si es necesario)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Traduce: «el doble de un número disminuido en la tercera parte de otro».",
+     "pasos": [
+      "Sean $x$ el primer número e $y$ el otro.",
+      "«El doble de un número»: $2x$. «La tercera parte de otro»: $\\dfrac{y}{3}$.",
+      "«Disminuido en» indica resta."
+     ],
+     "resultado": "\\ro{$2x-\\dfrac{y}{3}$}"
+    },
+    {
+     "enunciado": "Escribe en lenguaje común: $3x^2$ y $(3x)^2$.",
+     "pasos": [
+      "En $3x^2$ primero se eleva al cuadrado y luego se multiplica por $3$.",
+      "En $(3x)^2$ primero se triplica y luego se eleva al cuadrado."
+     ],
+     "resultado": "$3x^2$: \\ro{el triple del cuadrado de un número}; $(3x)^2$: \\ro{el cuadrado del triple de un número}"
+    },
+    {
+     "enunciado": "Traduce: «la suma de tres números consecutivos».",
+     "pasos": [
+      "Si el primero es $a$, los siguientes son $a+1$ y $a+2$.",
+      "Se suman los tres."
+     ],
+     "resultado": "\\ro{$a+(a+1)+(a+2)=3a+3$}"
+    }
+   ],
+   "error_frecuente": "Traducir «la mitad de un número aumentado en $4$» siempre como $\\dfrac{x}{2}+4$. Si lo que se divide es «el número aumentado en $4$», la expresión es $\\dfrac{x+4}{2}$. Hay que leer con atención.",
+   "consejo": "Comprueba la traducción con un número concreto: si $x=6$, «el doble de $x$ disminuido en $1$» es $11$; tu expresión debe dar lo mismo."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-03",
+   "objetivo": "Clasificar expresiones algebraicas según su número de términos y determinar su grado.",
+   "explicacion": [
+    "Una \\textbf{expresión algebraica} es uno o varios términos algebraicos unidos por sumas o restas. Los términos se separan por los signos $+$ y $-$ que no están dentro de paréntesis.",
+    "Según su número de términos se llama \\textbf{monomio} (un término), \\textbf{binomio} (dos), \\textbf{trinomio} (tres) o, en general, \\textbf{polinomio}.",
+    "El \\textbf{grado} de una expresión es el \\textbf{mayor} de los grados de sus términos (no la suma de todos). Los números solos, como $-3$, son términos de grado $0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ejemplo",
+     "contenido": "3x^2+4x^5-3:\\quad\\text{trinomio de grado }5"
+    }
+   ],
+   "pasos": [
+    "Cuenta los términos separados por $+$ o $-$ para clasificar la expresión.",
+    "Calcula el grado de cada término.",
+    "El grado de la expresión es el mayor de ellos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Clasifica $2x-5$ y determina su grado.",
+     "pasos": [
+      "Dos términos: $2x$ (grado $1$) y $-5$ (grado $0$).",
+      "El mayor grado es $1$."
+     ],
+     "resultado": "binomio de grado \\ro{$1$}"
+    },
+    {
+     "enunciado": "Clasifica $2x^5+5y^2-1$ y determina su grado.",
+     "pasos": [
+      "Tres términos, de grados $5$, $2$ y $0$.",
+      "El mayor es $5$."
+     ],
+     "resultado": "trinomio de grado \\ro{$5$}"
+    },
+    {
+     "enunciado": "Clasifica $9x^3y^6z^4$ y determina su grado.",
+     "pasos": [
+      "Es un solo término (no hay sumas ni restas).",
+      "Grado: $3+6+4=13$."
+     ],
+     "resultado": "monomio de grado \\ro{$13$}"
+    }
+   ],
+   "error_frecuente": "Sumar los grados de todos los términos: el grado de $2x^5+5y^2-1$ no es $5+2+0=7$. Se elige el término de mayor grado.",
+   "consejo": "Encierra cada término en un círculo junto con el signo que lo precede; así no confundirás términos con factores."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-04",
+   "objetivo": "Valorizar expresiones algebraicas reemplazando las variables por números, incluidos negativos.",
+   "explicacion": [
+    "\\textbf{Valorizar} una expresión es reemplazar cada variable por un número dado y calcular el resultado. Así se obtiene el valor numérico de la expresión para esos datos.",
+    "Al reemplazar conviene escribir cada número entre \\textbf{paréntesis}, sobre todo si es negativo: $-2y^2$ con $y=-2$ es $-2\\cdot(-2)^2=-2\\cdot4=-8$. Sin paréntesis es fácil equivocarse con los signos.",
+    "Luego se respeta la prioridad de las operaciones: potencias, después multiplicaciones y divisiones, y al final sumas y restas."
+   ],
+   "pasos": [
+    "Reemplaza cada variable por su valor, entre paréntesis.",
+    "Calcula las potencias.",
+    "Resuelve multiplicaciones y divisiones, y luego sumas y restas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Valoriza $3x-2y^2+4z$ con $x=1$, $y=-2$ y $z=-3$.",
+     "pasos": [
+      "$3\\cdot(1)-2\\cdot(-2)^2+4\\cdot(-3)$.",
+      "Potencia: $(-2)^2=4$. Queda $3-2\\cdot4+4\\cdot(-3)$.",
+      "Productos: $3-8-12$.",
+      "Suma: $3-8-12=-17$."
+     ],
+     "resultado": "\\ro{$-17$}"
+    },
+    {
+     "enunciado": "Valoriza $\\dfrac{a^2-b}{2}+ab$ con $a=-3$ y $b=5$.",
+     "pasos": [
+      "$\\dfrac{(-3)^2-5}{2}+(-3)\\cdot5$.",
+      "$=\\dfrac{9-5}{2}-15=\\dfrac{4}{2}-15$.",
+      "$=2-15=-13$."
+     ],
+     "resultado": "\\ro{$-13$}"
+    },
+    {
+     "enunciado": "El perímetro de un rectángulo de largo $\\ell$ y ancho $a$ es $2\\ell+2a$. Calcula el perímetro si $\\ell=7{,}5$ cm y $a=4$ cm.",
+     "pasos": [
+      "$2\\cdot(7{,}5)+2\\cdot(4)$.",
+      "$=15+8=23$."
+     ],
+     "resultado": "\\ro{$23$ cm}"
+    }
+   ],
+   "error_frecuente": "Calcular $-2^2$ como $4$. Sin paréntesis, $-2^2=-(2\\cdot2)=-4$, mientras que $(-2)^2=4$. Por eso, al reemplazar un negativo, se escribe siempre entre paréntesis.",
+   "consejo": "Escribe primero la expresión con los paréntesis vacíos y luego rellénalos con los valores: así no olvidas ninguna variable."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-05",
+   "objetivo": "Reconocer términos semejantes y reducirlos sumando sus coeficientes.",
+   "explicacion": [
+    "Dos o más términos son \\textbf{semejantes} si tienen \\textbf{exactamente la misma parte literal}: las mismas variables con los mismos exponentes. $3x^2$ y $-5x^2$ son semejantes; $3x^2$ y $3x$ no lo son.",
+    "\\textbf{Reducir} términos semejantes es sumar (o restar) sus coeficientes y conservar la parte literal. Es como contar objetos de la misma clase: $4$ manzanas más $7$ manzanas son $11$ manzanas, y $4x+7x=11x$.",
+    "Los términos que no son semejantes no se pueden juntar: $2x+3y$ queda igual. El orden de las letras no importa ($mn=nm$), porque la multiplicación es conmutativa."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Reducción",
+     "contenido": "a\\,x^n+b\\,x^n=(a+b)\\,x^n"
+    }
+   ],
+   "pasos": [
+    "Identifica los grupos de términos semejantes (puedes marcarlos con colores o subrayados).",
+    "Suma los coeficientes de cada grupo, con sus signos.",
+    "Escribe el resultado con la parte literal de cada grupo; los términos sin semejantes se copian igual."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Reduce $10mn-5nm+8mn-12mn$.",
+     "pasos": [
+      "Como $nm=mn$, los cuatro términos son semejantes.",
+      "Coeficientes: $10-5+8-12=1$."
+     ],
+     "resultado": "\\ro{$mn$}"
+    },
+    {
+     "enunciado": "Reduce $2x^2+6y-5x^2-9y+z$.",
+     "pasos": [
+      "Términos en $x^2$: $2-5=-3$, da $-3x^2$.",
+      "Términos en $y$: $6-9=-3$, da $-3y$.",
+      "$z$ no tiene semejantes: se copia."
+     ],
+     "resultado": "\\ro{$-3x^2-3y+z$}"
+    },
+    {
+     "enunciado": "Reduce $\\dfrac{2}{3}p^2-\\dfrac{5}{4}p^2+\\dfrac{4}{6}p^2$.",
+     "pasos": [
+      "Los tres son semejantes. Con denominador común $12$: $\\dfrac{8}{12}-\\dfrac{15}{12}+\\dfrac{8}{12}$.",
+      "$\\dfrac{8-15+8}{12}=\\dfrac{1}{12}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{1}{12}p^2$}"
+    }
+   ],
+   "error_frecuente": "Juntar términos no semejantes, como $3x+2x^2=5x^3$. $x$ y $x^2$ son partes literales distintas: la expresión $3x+2x^2$ ya está reducida.",
+   "consejo": "Al reducir, los exponentes \\textbf{no cambian}: solo se suman los coeficientes."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-06",
+   "objetivo": "Reducir expresiones con paréntesis aplicando la regla de los signos y la propiedad distributiva.",
+   "explicacion": [
+    "Para reducir una expresión con paréntesis primero hay que eliminarlos. Un signo $+$ delante del paréntesis \\textbf{conserva} los signos de los términos de adentro; un signo $-$ los \\textbf{cambia todos}, porque equivale a multiplicar por $-1$.",
+    "Si delante del paréntesis hay un número (o un término), se multiplica por \\textbf{cada} término de adentro (propiedad distributiva): $3(x-2)=3x-6$.",
+    "Si hay paréntesis dentro de corchetes, se eliminan \\textbf{de adentro hacia afuera}, reduciendo en cada paso cuando sea posible."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Eliminación de paréntesis",
+     "contenido": "+(a-b)=a-b\\qquad-(a-b)=-a+b\\qquad k(a+b)=ka+kb"
+    }
+   ],
+   "pasos": [
+    "Elimina el paréntesis más interior aplicando la regla del signo o la distributiva.",
+    "Reduce los términos semejantes que queden dentro del siguiente agrupador.",
+    "Repite hasta eliminar todos los paréntesis y reduce el resultado final."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Reduce $5a^3-(2a^3+a^3)$.",
+     "pasos": [
+      "El $-$ cambia los signos de adentro: $5a^3-2a^3-a^3$.",
+      "Coeficientes: $5-2-1=2$."
+     ],
+     "resultado": "\\ro{$2a^3$}"
+    },
+    {
+     "enunciado": "Reduce $7a-[2a-(a+3)]$.",
+     "pasos": [
+      "Paréntesis interior, con signo $-$: $2a-(a+3)=2a-a-3=a-3$.",
+      "Queda $7a-[a-3]$; el $-$ cambia los signos: $7a-a+3$.",
+      "Reduciendo: $6a+3$."
+     ],
+     "resultado": "\\ro{$6a+3$}"
+    },
+    {
+     "enunciado": "Reduce $3(x-2)-2(x-5)$.",
+     "pasos": [
+      "Distributiva: $3x-6$ y $-2x+10$ (el $-2$ multiplica a ambos términos).",
+      "$3x-6-2x+10=x+4$."
+     ],
+     "resultado": "\\ro{$x+4$}"
+    }
+   ],
+   "error_frecuente": "Cambiar solo el signo del primer término: $-(a+3)\\neq-a+3$. El signo menos afecta a todos los términos: $-(a+3)=-a-3$.",
+   "consejo": "Antes de eliminar un paréntesis con signo $-$, cuenta cuántos términos tiene: todos deben cambiar de signo."
+  },
+  {
+   "subtema": "7B-ALG-EXPR-07",
+   "objetivo": "Modelar situaciones con expresiones algebraicas, reducirlas y valorizarlas.",
+   "explicacion": [
+    "Muchas situaciones se pueden describir con una expresión algebraica: el perímetro de una figura, la suma de edades o el costo de una compra. Para hacerlo, se define qué representa cada letra, se traduce el enunciado y se reduce la expresión.",
+    "Una vez obtenida la expresión, se puede \\textbf{valorizar} para un caso concreto. Al final, la respuesta se escribe con una oración en el contexto del problema, con sus unidades."
+   ],
+   "pasos": [
+    "Define qué representa cada letra.",
+    "Traduce cada dato del enunciado al lenguaje algebraico.",
+    "Escribe la expresión pedida y redúcela.",
+    "Si se pide un valor, valoriza y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un rectángulo mide $3x$ de largo y $x+2$ de ancho. Escribe su perímetro reducido.",
+     "pasos": [
+      "Perímetro: dos largos más dos anchos, $2\\cdot3x+2(x+2)$.",
+      "$=6x+2x+4$.",
+      "$=8x+4$."
+     ],
+     "resultado": "$P=\\ro{8x+4}$"
+    },
+    {
+     "enunciado": "Ana tiene $x$ años; su hermano tiene el doble de su edad más $3$ años, y su padre, el triple de la edad de Ana más $5$. Escribe la suma de las tres edades y calcúlala si Ana tiene $10$ años.",
+     "pasos": [
+      "Edades: Ana $x$; hermano $2x+3$; padre $3x+5$.",
+      "Suma: $x+(2x+3)+(3x+5)=6x+8$.",
+      "Con $x=10$: $6\\cdot10+8=68$."
+     ],
+     "resultado": "suma $\\ro{6x+8}$; con $x=10$, \\ro{$68$ años}"
+    },
+    {
+     "enunciado": "Un cuaderno cuesta $c$ pesos y un lápiz $\\ell$ pesos. Escribe el costo de $4$ cuadernos y $3$ lápices, y calcúlalo si $c=1{.}500$ y $\\ell=400$.",
+     "pasos": [
+      "Costo: $4c+3\\ell$ (no son términos semejantes, no se reducen).",
+      "$4\\cdot1{.}500+3\\cdot400=6{.}000+1{.}200=7{.}200$."
+     ],
+     "resultado": "$\\ro{4c+3\\ell}$; con esos precios, \\ro{$\\$\\,7{.}200$}"
+    }
+   ],
+   "error_frecuente": "Olvidar que en el perímetro cada lado se cuenta dos veces, o escribir $2\\cdot x+2$ en lugar de $2(x+2)$: el paréntesis indica que se duplica todo el ancho.",
+   "consejo": "Valoriza la expresión con un número sencillo y compara con un cálculo directo de la situación para comprobar que la expresión es correcta."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
