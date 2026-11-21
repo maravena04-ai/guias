@@ -1,0 +1,369 @@
+{
+ "contenido": "2M-GEO-VEC",
+ "bloques": [
+  {
+   "subtema": "2M-GEO-VEC-01",
+   "objetivo": "Distinguir magnitudes escalares y vectoriales.",
+   "explicacion": [
+    "Una magnitud \\textbf{escalar} queda determinada por un número y su unidad: temperatura, masa, tiempo, área, rapidez.",
+    "Una magnitud \\textbf{vectorial} necesita además una \\textbf{dirección} y un \\textbf{sentido}: desplazamiento, velocidad, fuerza. Se representa con una flecha cuya longitud indica el \\textbf{módulo}.",
+    "Para decidir, pregúntate si tiene sentido preguntar «¿hacia dónde?»."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Magnitudes",
+     "contenido": "\\text{escalar: número y unidad}\\qquad\\text{vector: módulo, dirección y sentido}"
+    }
+   ],
+   "pasos": [
+    "Lee la magnitud.",
+    "Pregúntate si depende de hacia dónde.",
+    "Clasifícala."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Clasifica: «camina $3$ cuadras».",
+     "pasos": [
+      "No dice hacia dónde."
+     ],
+     "resultado": "\\ro{escalar}"
+    },
+    {
+     "enunciado": "Clasifica: «camina $3$ cuadras hacia el norte».",
+     "pasos": [
+      "Tiene módulo, dirección (norte-sur) y sentido (norte)."
+     ],
+     "resultado": "\\ro{vectorial}"
+    },
+    {
+     "enunciado": "Clasifica: la masa de una mochila ($5$ kg) y su peso ($49$ N hacia abajo).",
+     "pasos": [
+      "La masa no tiene dirección; el peso es una fuerza."
+     ],
+     "resultado": "masa \\ro{escalar}, peso \\ro{vectorial}"
+    }
+   ],
+   "error_frecuente": "Confundir rapidez (escalar) con velocidad (vectorial).",
+   "consejo": "Si cambiar «hacia dónde» cambia el efecto, es un vector."
+  },
+  {
+   "subtema": "2M-GEO-VEC-02",
+   "objetivo": "Calcular las componentes y el módulo de un vector.",
+   "explicacion": [
+    "Un vector $\\overrightarrow{AB}$ es un segmento dirigido de origen $A$ y extremo $B$. Tiene \\textbf{módulo} (su longitud), \\textbf{dirección} (la recta que lo contiene) y \\textbf{sentido} (de $A$ hacia $B$).",
+    "Sus componentes se calculan como \\textbf{extremo menos origen}. El módulo se obtiene con el teorema de Pitágoras, porque las componentes son los catetos de un triángulo rectángulo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Componentes y módulo",
+     "contenido": "\\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A)\\qquad |(a,b)|=\\sqrt{a^2+b^2}"
+    }
+   ],
+   "pasos": [
+    "Resta las coordenadas: extremo menos origen.",
+    "Eleva al cuadrado cada componente y suma.",
+    "Calcula la raíz."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\overrightarrow{AB}$ y su módulo, con $A(1,2)$ y $B(4,6)$.",
+     "pasos": [
+      "$(4-1,\\ 6-2)=(3,4)$.",
+      "$\\sqrt{9+16}=5$."
+     ],
+     "resultado": "$\\overrightarrow{AB}=\\ro{(3,4)}$, módulo $\\ro{5}$"
+    },
+    {
+     "enunciado": "Calcula el módulo de $\\vec v=(-6,8)$.",
+     "pasos": [
+      "$\\sqrt{36+64}=\\sqrt{100}$."
+     ],
+     "resultado": "$|\\vec v|=\\ro{10}$"
+    },
+    {
+     "enunciado": "Si $\\overrightarrow{AB}=(2,-5)$ y $A(3,1)$, ¿cuáles son las coordenadas de $B$?",
+     "pasos": [
+      "$B=A+\\overrightarrow{AB}=(3+2,\\ 1-5)$."
+     ],
+     "resultado": "$B\\ro{(5,-4)}$"
+    }
+   ],
+   "error_frecuente": "Restar origen menos extremo: se obtiene el vector opuesto.",
+   "consejo": "El módulo nunca es negativo, aunque las componentes lo sean."
+  },
+  {
+   "subtema": "2M-GEO-VEC-03",
+   "objetivo": "Sumar vectores en forma gráfica y por componentes.",
+   "explicacion": [
+    "Para sumar dos vectores se suman sus componentes correspondientes.",
+    "Gráficamente, con la \\textbf{regla del triángulo} se pone el origen del segundo vector en el extremo del primero; la suma va del origen del primero al extremo del segundo. Con la \\textbf{regla del paralelogramo}, ambos vectores parten del mismo punto y la suma es la diagonal.",
+    "La adición es conmutativa y asociativa, y además $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Adición",
+     "contenido": "(a,b)+(c,d)=(a+c,\\ b+d)"
+    }
+   ],
+   "pasos": [
+    "Escribe ambos vectores en componentes.",
+    "Suma primeras con primeras y segundas con segundas.",
+    "Si se pide, calcula el módulo de la suma."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(2,3)+(4,-1)$.",
+     "pasos": [
+      "$(2+4,\\ 3-1)$."
+     ],
+     "resultado": "$\\ro{(6,2)}$"
+    },
+    {
+     "enunciado": "Si $\\overrightarrow{AB}=(2,5)$ y $\\overrightarrow{BC}=(4,-1)$, calcula $\\overrightarrow{AC}$.",
+     "pasos": [
+      "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}$."
+     ],
+     "resultado": "$\\ro{(6,4)}$"
+    },
+    {
+     "enunciado": "Una persona camina $3$ km al este y luego $4$ km al norte. ¿A qué distancia queda del punto de partida?",
+     "pasos": [
+      "$(3,0)+(0,4)=(3,4)$.",
+      "$|(3,4)|=5$."
+     ],
+     "resultado": "a $\\ro{5}$ km"
+    }
+   ],
+   "error_frecuente": "Sumar los módulos: $|\\vec u+\\vec v|$ en general no es $|\\vec u|+|\\vec v|$.",
+   "consejo": "Encadena flechas: punta con cola."
+  },
+  {
+   "subtema": "2M-GEO-VEC-04",
+   "objetivo": "Restar vectores y usar la resta para calcular distancias.",
+   "explicacion": [
+    "Restar un vector es sumar su \\textbf{opuesto}: $\\vec u-\\vec v=\\vec u+(-\\vec v)$, donde $-\\vec v$ tiene el mismo módulo y dirección que $\\vec v$ pero sentido contrario.",
+    "Con vectores posición, $\\overrightarrow{AB}=\\vec b-\\vec a$, y la distancia entre $A$ y $B$ es $|\\vec b-\\vec a|$. En un paralelogramo de lados $\\vec u$ y $\\vec v$, las diagonales son $\\vec u+\\vec v$ y $\\vec u-\\vec v$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Sustracción",
+     "contenido": "(a,b)-(c,d)=(a-c,\\ b-d)\\qquad\\overrightarrow{AB}=\\vec b-\\vec a"
+    }
+   ],
+   "pasos": [
+    "Escribe los vectores en componentes.",
+    "Resta componente a componente.",
+    "Para distancias, calcula el módulo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(7,3)-(2,5)$.",
+     "pasos": [
+      "$(7-2,\\ 3-5)$."
+     ],
+     "resultado": "$\\ro{(5,-2)}$"
+    },
+    {
+     "enunciado": "Calcula la distancia entre $A(1,5)$ y $B(4,1)$.",
+     "pasos": [
+      "$\\vec b-\\vec a=(3,-4)$.",
+      "$\\sqrt{9+16}=5$."
+     ],
+     "resultado": "$\\ro{5}$"
+    },
+    {
+     "enunciado": "En un paralelogramo de lados $\\vec u=(4,1)$ y $\\vec v=(1,3)$, calcula sus diagonales.",
+     "pasos": [
+      "$\\vec u+\\vec v=(5,4)$ y $\\vec u-\\vec v=(3,-2)$."
+     ],
+     "resultado": "$\\ro{(5,4)}$ y $\\ro{(3,-2)}$"
+    }
+   ],
+   "error_frecuente": "Pensar que la resta es conmutativa: $\\vec v-\\vec u=-(\\vec u-\\vec v)$.",
+   "consejo": "$\\vec u-\\vec v$ es el vector que va de la punta de $\\vec v$ a la de $\\vec u$."
+  },
+  {
+   "subtema": "2M-GEO-VEC-05",
+   "objetivo": "Multiplicar un vector por un escalar y reconocer vectores paralelos.",
+   "explicacion": [
+    "Al multiplicar $\\vec v$ por un número $k$, el módulo se multiplica por $|k|$, la dirección se mantiene y el sentido se invierte si $k<0$.",
+    "Dos vectores no nulos son \\textbf{paralelos} si uno es múltiplo del otro; en componentes, $(a,b)\\parallel(c,d)$ si $ad=bc$. Tres puntos están alineados si dos de los vectores que forman son paralelos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto por escalar",
+     "contenido": "k(a,b)=(ka,\\ kb)\\qquad |k\\vec v|=|k|\\,|\\vec v|\\qquad (a,b)\\parallel(c,d)\\Leftrightarrow ad=bc"
+    }
+   ],
+   "pasos": [
+    "Multiplica cada componente por $k$.",
+    "Para el paralelismo, plantea $ad=bc$.",
+    "Resuelve o concluye."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $\\vec v=(-3,4)$, calcula $3\\vec v$ y $-2\\vec v$.",
+     "pasos": [
+      "$(3\\cdot(-3),\\ 3\\cdot4)$ y $(-2\\cdot(-3),\\ -2\\cdot4)$."
+     ],
+     "resultado": "$3\\vec v=\\ro{(-9,12)}$ y $-2\\vec v=\\ro{(6,-8)}$"
+    },
+    {
+     "enunciado": "Calcula $m$ para que $(m,4)$ sea paralelo a $(3,6)$.",
+     "pasos": [
+      "$6m=4\\cdot3\\Rightarrow m=2$."
+     ],
+     "resultado": "$m=\\ro{2}$"
+    },
+    {
+     "enunciado": "¿Están alineados $A(1,1)$, $B(3,4)$ y $C(7,10)$?",
+     "pasos": [
+      "$\\overrightarrow{AB}=(2,3)$ y $\\overrightarrow{AC}=(6,9)=3(2,3)$."
+     ],
+     "resultado": "\\ro{sí}"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo una componente por el escalar.",
+   "consejo": "Si las componentes son proporcionales, los vectores son paralelos."
+  },
+  {
+   "subtema": "2M-GEO-VEC-06",
+   "objetivo": "Calcular el vector unitario en la dirección de un vector.",
+   "explicacion": [
+    "Dividir un vector por $k\\neq0$ es multiplicarlo por $\\dfrac1k$. Si se divide un vector no nulo por su módulo, se obtiene el \\textbf{vector unitario}: tiene módulo $1$ y la misma dirección y sentido.",
+    "Los vectores unitarios canónicos son $\\vec e_1=(1,0)$ y $\\vec e_2=(0,1)$. Para obtener un vector de módulo dado $m$ en cierta dirección, se multiplica el unitario por $m$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Vector unitario",
+     "contenido": "\\vec e=\\dfrac{\\vec v}{|\\vec v|}\\qquad |\\vec e|=1"
+    }
+   ],
+   "pasos": [
+    "Calcula $|\\vec v|$.",
+    "Divide cada componente por el módulo.",
+    "Si se pide otro módulo, multiplica el unitario."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el vector unitario de $\\vec v=(6,8)$.",
+     "pasos": [
+      "$|\\vec v|=10$.",
+      "$\\left(\\dfrac6{10},\\dfrac8{10}\\right)$."
+     ],
+     "resultado": "$\\vec e=\\ro{(0{,}6;\\ 0{,}8)}$"
+    },
+    {
+     "enunciado": "Encuentra un vector de módulo $15$ en la dirección de $(3,4)$.",
+     "pasos": [
+      "Unitario: $\\left(\\dfrac35,\\dfrac45\\right)$.",
+      "$15\\cdot\\left(\\dfrac35,\\dfrac45\\right)$."
+     ],
+     "resultado": "$\\ro{(9,12)}$"
+    },
+    {
+     "enunciado": "¿Es unitario $\\vec u=\\left(\\dfrac12,\\dfrac12\\right)$?",
+     "pasos": [
+      "$|\\vec u|=\\sqrt{\\dfrac14+\\dfrac14}=\\dfrac{\\sqrt2}{2}\\neq1$."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Dividir por la suma de las componentes en lugar del módulo.",
+   "consejo": "Comprueba que el unitario tenga módulo $1$."
+  },
+  {
+   "subtema": "2M-GEO-VEC-07",
+   "objetivo": "Expresar un vector como combinación lineal de otros.",
+   "explicacion": [
+    "Un vector $\\vec w$ es \\textbf{combinación lineal} de $\\vec u$ y $\\vec v$ si existen números $k$ y $m$ tales que $\\vec w=k\\vec u+m\\vec v$.",
+    "Todo vector del plano es combinación lineal de $\\vec e_1$ y $\\vec e_2$: $(a,b)=a\\vec e_1+b\\vec e_2$. También lo es de dos vectores cualesquiera que no sean paralelos; para hallar los coeficientes se resuelve un sistema."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Combinación lineal",
+     "contenido": "\\vec w=k\\vec u+m\\vec v\\qquad (a,b)=a\\vec e_1+b\\vec e_2"
+    }
+   ],
+   "pasos": [
+    "Plantea $\\vec w=k\\vec u+m\\vec v$ en componentes.",
+    "Iguala componentes: se obtiene un sistema.",
+    "Resuelve y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2(2,-1)-3(-3,4)$.",
+     "pasos": [
+      "$(4,-2)+(9,-12)$."
+     ],
+     "resultado": "$\\ro{(13,-14)}$"
+    },
+    {
+     "enunciado": "Escribe $(5,4)$ como combinación lineal de $(1,2)$ y $(2,1)$.",
+     "pasos": [
+      "$k+2m=5$ y $2k+m=4$.",
+      "$k=1$, $m=2$."
+     ],
+     "resultado": "$(5,4)=\\ro{1}\\cdot(1,2)+\\ro{2}\\cdot(2,1)$"
+    },
+    {
+     "enunciado": "Escribe $(-3,7)$ con los vectores canónicos.",
+     "pasos": [
+      "Las componentes son los coeficientes."
+     ],
+     "resultado": "$\\ro{-3\\vec e_1+7\\vec e_2}$"
+    }
+   ],
+   "error_frecuente": "Intentar escribir un vector con dos vectores paralelos: solo se obtienen vectores de esa dirección.",
+   "consejo": "Comprueba reemplazando los coeficientes."
+  },
+  {
+   "subtema": "2M-GEO-VEC-08",
+   "objetivo": "Resolver problemas de desplazamientos, velocidades y fuerzas con vectores.",
+   "explicacion": [
+    "Desplazamientos, velocidades y fuerzas se suman como vectores. La \\textbf{resultante} es la suma de todos. Un cuerpo está en \\textbf{equilibrio} si la resultante es el vector nulo; la fuerza que lo equilibra es la opuesta de la resultante.",
+    "Una velocidad constante $\\vec v$ durante un tiempo $t$ produce el desplazamiento $t\\vec v$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Resultante",
+     "contenido": "\\vec F_R=\\vec F_1+\\vec F_2+\\cdots\\qquad\\text{equilibrio: }\\vec F_R=\\vec 0"
+    }
+   ],
+   "pasos": [
+    "Escribe cada vector en componentes.",
+    "Suma para obtener la resultante.",
+    "Interpreta su módulo o su opuesto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sobre un cuerpo actúan $\\vec F_1=(5,2)$ y $\\vec F_2=(-1,4)$ N. Calcula la resultante y la fuerza que lo equilibra.",
+     "pasos": [
+      "$\\vec F_R=(4,6)$.",
+      "Equilibrio: el opuesto."
+     ],
+     "resultado": "$\\vec F_R=\\ro{(4,6)}$; se equilibra con $\\ro{(-4,-6)}$"
+    },
+    {
+     "enunciado": "Un nadador avanza a $(0,3)$ m/s y la corriente lo arrastra a $(4,0)$ m/s. ¿Cuál es su rapidez real?",
+     "pasos": [
+      "$(0,3)+(4,0)=(4,3)$.",
+      "$\\sqrt{16+9}=5$."
+     ],
+     "resultado": "$\\ro{5}$ m/s"
+    },
+    {
+     "enunciado": "Un dron vuela con velocidad $(2,-1)$ km/min durante $5$ minutos desde $(1,3)$. ¿Dónde termina?",
+     "pasos": [
+      "Desplazamiento: $5(2,-1)=(10,-5)$.",
+      "$(1,3)+(10,-5)$."
+     ],
+     "resultado": "en $\\ro{(11,-2)}$"
+    }
+   ],
+   "error_frecuente": "Sumar los módulos de las fuerzas para obtener la resultante.",
+   "consejo": "Dibuja las flechas encadenadas para verificar el resultado."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
