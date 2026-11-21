@@ -1,0 +1,542 @@
+{
+ "contenido": "2M-NUM-LOG",
+ "bloques": [
+  {
+   "subtema": "2M-NUM-LOG-01",
+   "objetivo": "Relacionar potencias y logaritmos, y pasar de una forma a la otra.",
+   "explicacion": [
+    "El \\textbf{logaritmo} responde a la pregunta «¿a qué exponente hay que elevar la base para obtener cierto número?». Así, $\\log_3 81=4$ porque $3^4=81$.",
+    "Toda igualdad con potencias se puede escribir con logaritmos y viceversa: la \\textbf{base} se mantiene, el \\textbf{exponente} es el logaritmo y la \\textbf{potencia} es el \\textbf{argumento}.",
+    "El logaritmo es la operación inversa de la potencia respecto del exponente, así como la raíz es la inversa respecto de la base."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Definición",
+     "contenido": "b^{c}=a\\quad\\Longleftrightarrow\\quad\\log_b a=c"
+    }
+   ],
+   "pasos": [
+    "Identifica base, exponente y resultado.",
+    "Escribe $\\log_{\\text{base}}(\\text{resultado})=\\text{exponente}$.",
+    "Para el camino inverso, escribe $\\text{base}^{\\text{logaritmo}}=\\text{argumento}$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $3^4=81$ como logaritmo.",
+     "pasos": [
+      "Base $3$, exponente $4$, resultado $81$."
+     ],
+     "resultado": "$\\ro{\\log_3 81=4}$"
+    },
+    {
+     "enunciado": "Escribe $10^{-2}=0{,}01$ como logaritmo.",
+     "pasos": [
+      "En base $10$ no se escribe la base."
+     ],
+     "resultado": "$\\ro{\\log 0{,}01=-2}$"
+    },
+    {
+     "enunciado": "Escribe $\\log_{25}5=\\dfrac12$ como potencia.",
+     "pasos": [
+      "Base $25$, exponente $\\dfrac12$, argumento $5$."
+     ],
+     "resultado": "$\\ro{25^{\\frac12}=5}$"
+    }
+   ],
+   "error_frecuente": "Intercambiar base y argumento: $\\log_3 81=4$ no es $\\log_{81}3=4$.",
+   "consejo": "Lee $\\log_b a$ como «el exponente de $b$ que da $a$»."
+  },
+  {
+   "subtema": "2M-NUM-LOG-02",
+   "objetivo": "Calcular logaritmos escribiendo el argumento como potencia de la base.",
+   "explicacion": [
+    "Para calcular un logaritmo se escribe el argumento como una potencia de la base; el exponente es el resultado.",
+    "El logaritmo está definido si la base es positiva y distinta de $1$, y el argumento es positivo.",
+    "Si la base es un decimal o una fracción, conviene escribirla como fracción: $0{,}5=\\dfrac12$, y $8=\\left(\\dfrac12\\right)^{-3}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cálculo",
+     "contenido": "\\log_b a=c\\Leftrightarrow b^c=a\\qquad(b>0,\\ b\\neq1,\\ a>0)"
+    }
+   ],
+   "pasos": [
+    "Escribe el argumento como potencia de la base.",
+    "Lee el exponente.",
+    "Comprueba elevando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_3 81$.",
+     "pasos": [
+      "$81=3^4$."
+     ],
+     "resultado": "$\\ro{4}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_5 625$.",
+     "pasos": [
+      "$625=5^4$."
+     ],
+     "resultado": "$\\ro{4}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_{0{,}5}8$.",
+     "pasos": [
+      "$0{,}5=\\dfrac12$ y $8=2^3=\\left(\\dfrac12\\right)^{-3}$."
+     ],
+     "resultado": "$\\ro{-3}$"
+    }
+   ],
+   "error_frecuente": "Dividir el argumento por la base: $\\log_3 81\\neq27$.",
+   "consejo": "Haz una lista de potencias de $2$, $3$ y $5$ para reconocerlas rápido."
+  },
+  {
+   "subtema": "2M-NUM-LOG-03",
+   "objetivo": "Calcular logaritmos cuyo argumento es una fracción o una raíz.",
+   "explicacion": [
+    "Si el argumento es una fracción como $\\dfrac18$, se escribe como potencia de exponente negativo: $\\dfrac18=2^{-3}$.",
+    "Si el argumento es una raíz, se escribe como potencia de exponente fraccionario: $\\sqrt[5]9=3^{\\frac25}$.",
+    "También puede ocurrir que la base sea potencia del argumento: $\\log_4 2=\\dfrac12$ porque $2=4^{\\frac12}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Casos",
+     "contenido": "\\log_b\\dfrac{1}{b^n}=-n\\qquad\\log_b\\sqrt[n]{b^m}=\\dfrac{m}{n}"
+    }
+   ],
+   "pasos": [
+    "Escribe el argumento como potencia de la base, con exponente negativo o fraccionario.",
+    "Lee el exponente.",
+    "Comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_2\\dfrac{1}{8}$.",
+     "pasos": [
+      "$\\dfrac18=2^{-3}$."
+     ],
+     "resultado": "$\\ro{-3}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_4 2$ y $\\log_8 4$.",
+     "pasos": [
+      "$4^{\\frac12}=2$.",
+      "$8=2^3$ y $4=2^2=8^{\\frac23}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{1}{2}}$ y $\\ro{\\dfrac23}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_3\\sqrt[5]{9}$.",
+     "pasos": [
+      "$\\sqrt[5]9=\\sqrt[5]{3^2}=3^{\\frac25}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{2}{5}}$"
+    }
+   ],
+   "error_frecuente": "Pensar que el logaritmo de una fracción menor que $1$ es positivo; si la base es mayor que $1$, es negativo.",
+   "consejo": "Lleva base y argumento a una misma base prima."
+  },
+  {
+   "subtema": "2M-NUM-LOG-04",
+   "objetivo": "Reconocer cuándo existe un logaritmo y sus valores especiales.",
+   "explicacion": [
+    "$\\log_b a$ existe solo si la base es positiva y distinta de $1$, y el argumento es \\textbf{positivo}. No existe el logaritmo de $0$ ni de números negativos, porque ninguna potencia de base positiva da $0$ o un negativo.",
+    "Valores que conviene memorizar: $\\log_b b=1$ (porque $b^1=b$), $\\log_b 1=0$ (porque $b^0=1$), y $b^{\\log_b a}=a$ (la potencia y el logaritmo se cancelan)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Valores especiales",
+     "contenido": "\\log_b b=1\\qquad\\log_b1=0\\qquad b^{\\log_b a}=a"
+    }
+   ],
+   "pasos": [
+    "Revisa la base y el argumento.",
+    "Si es un caso especial, aplícalo directamente.",
+    "Si no existe, explica por qué."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_9 9$ y $\\log_{13}1$.",
+     "pasos": [
+      "$9^1=9$ y $13^0=1$."
+     ],
+     "resultado": "$\\ro{1}$ y $\\ro{0}$"
+    },
+    {
+     "enunciado": "Calcula $5^{\\log_5 7}$.",
+     "pasos": [
+      "$\\log_5 7$ es el exponente de $5$ que da $7$."
+     ],
+     "resultado": "$\\ro{7}$"
+    },
+    {
+     "enunciado": "¿Existen $\\log_2 0$ y $\\log_{-3}9$?",
+     "pasos": [
+      "Ninguna potencia de $2$ da $0$.",
+      "La base no puede ser negativa."
+     ],
+     "resultado": "\\ro{no existen} en $\\mathbb{R}$"
+    }
+   ],
+   "error_frecuente": "Responder $\\log_{13}1=1$: el exponente que da $1$ es $0$.",
+   "consejo": "El argumento debe ser positivo; la base, positiva y distinta de $1$."
+  },
+  {
+   "subtema": "2M-NUM-LOG-05",
+   "objetivo": "Calcular y estimar logaritmos decimales.",
+   "explicacion": [
+    "El logaritmo en base $10$ se llama \\textbf{logaritmo decimal} y se escribe sin base: $\\log a=\\log_{10}a$.",
+    "Para potencias de $10$ es directamente el exponente: $\\log1{.}000{.}000=6$. Para otros números se puede \\textbf{estimar}: si $10^k<a<10^{k+1}$, el logaritmo está entre $k$ y $k+1$.",
+    "Con calculadora se obtienen valores aproximados, como $\\log2\\approx0{,}301$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Logaritmo decimal",
+     "contenido": "\\log10^n=n\\qquad 10^k<a<10^{k+1}\\Rightarrow k<\\log a<k+1"
+    }
+   ],
+   "pasos": [
+    "Si es potencia de $10$, cuenta ceros o lugares decimales.",
+    "Si no, ubícalo entre dos potencias de $10$.",
+    "Usa calculadora si se pide más precisión."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log 1{.}000{.}000$ y $\\log 0{,}001$.",
+     "pasos": [
+      "$10^6$ y $10^{-3}$."
+     ],
+     "resultado": "$\\ro{6}$ y $\\ro{-3}$"
+    },
+    {
+     "enunciado": "¿Entre qué enteros está $\\log350$?",
+     "pasos": [
+      "$100<350<1{.}000$, o sea $10^2<350<10^3$."
+     ],
+     "resultado": "$\\ro{2<\\log350<3}$"
+    },
+    {
+     "enunciado": "Si $\\log2\\approx0{,}301$, ¿qué potencia de $10$ es aproximadamente $2$?",
+     "pasos": [
+      "Por definición, $10^{0{,}301}\\approx2$."
+     ],
+     "resultado": "$\\ro{2\\approx10^{0{,}301}}$"
+    }
+   ],
+   "error_frecuente": "Contar mal los lugares en decimales: $0{,}001=10^{-3}$, no $10^{-2}$.",
+   "consejo": "El logaritmo decimal entero indica cuántas cifras tiene el número (menos una)."
+  },
+  {
+   "subtema": "2M-NUM-LOG-06",
+   "objetivo": "Aplicar la propiedad del logaritmo de un producto.",
+   "explicacion": [
+    "El logaritmo de un producto es la \\textbf{suma} de los logaritmos: $\\log_b(xy)=\\log_b x+\\log_b y$.",
+    "La razón es que al multiplicar potencias de igual base se suman los exponentes: si $x=b^m$ e $y=b^n$, entonces $xy=b^{m+n}$, y los logaritmos son justamente esos exponentes.",
+    "La propiedad se usa en ambos sentidos: para separar un logaritmo o para juntar una suma en uno solo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto",
+     "contenido": "\\log_b(x\\cdot y)=\\log_b x+\\log_b y"
+    }
+   ],
+   "pasos": [
+    "Verifica que los logaritmos tengan la misma base.",
+    "Junta la suma como logaritmo del producto (o sepáralo).",
+    "Calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_2 4+\\log_2 8$.",
+     "pasos": [
+      "$\\log_2(4\\cdot8)=\\log_2 32$.",
+      "$2^5=32$."
+     ],
+     "resultado": "$\\ro{5}$"
+    },
+    {
+     "enunciado": "Calcula $\\log 50+\\log 2$.",
+     "pasos": [
+      "$\\log(50\\cdot2)=\\log100$."
+     ],
+     "resultado": "$\\ro{2}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_3(9\\cdot27)$ separando.",
+     "pasos": [
+      "$\\log_3 9+\\log_3 27=2+3$."
+     ],
+     "resultado": "$\\ro{5}$"
+    }
+   ],
+   "error_frecuente": "Escribir $\\log(x+y)=\\log x+\\log y$: la propiedad es para productos, no para sumas.",
+   "consejo": "Producto adentro $\\leftrightarrow$ suma afuera."
+  },
+  {
+   "subtema": "2M-NUM-LOG-07",
+   "objetivo": "Aplicar la propiedad del logaritmo de un cociente.",
+   "explicacion": [
+    "El logaritmo de un cociente es la \\textbf{resta} de los logaritmos: el del dividendo menos el del divisor, $\\log_b\\dfrac xy=\\log_b x-\\log_b y$.",
+    "Viene de que al dividir potencias de igual base se restan los exponentes.",
+    "En particular, $\\log_b\\dfrac1y=0-\\log_b y=-\\log_b y$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cociente",
+     "contenido": "\\log_b\\dfrac{x}{y}=\\log_b x-\\log_b y"
+    }
+   ],
+   "pasos": [
+    "Verifica que tengan la misma base.",
+    "Junta la resta como logaritmo del cociente (o sepáralo).",
+    "Calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_2 80-\\log_2 5$.",
+     "pasos": [
+      "$\\log_2\\dfrac{80}{5}=\\log_2 16$."
+     ],
+     "resultado": "$\\ro{4}$"
+    },
+    {
+     "enunciado": "Calcula $\\log 5{.}000-\\log 5$.",
+     "pasos": [
+      "$\\log1{.}000$."
+     ],
+     "resultado": "$\\ro{3}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_3\\dfrac{1}{81}$.",
+     "pasos": [
+      "$\\log_3 1-\\log_3 81=0-4$."
+     ],
+     "resultado": "$\\ro{-4}$"
+    }
+   ],
+   "error_frecuente": "Escribir $\\dfrac{\\log x}{\\log y}=\\log x-\\log y$: el cociente debe estar dentro del logaritmo.",
+   "consejo": "Cociente adentro $\\leftrightarrow$ resta afuera."
+  },
+  {
+   "subtema": "2M-NUM-LOG-08",
+   "objetivo": "Aplicar la propiedad del logaritmo de una potencia y de una raíz.",
+   "explicacion": [
+    "El exponente del argumento «baja» multiplicando al logaritmo: $\\log_b x^n=n\\log_b x$. Esto sale de aplicar la propiedad del producto $n$ veces.",
+    "Una raíz se escribe como potencia de exponente fraccionario, así que $\\log_b\\sqrt[n]x=\\dfrac1n\\log_b x$.",
+    "Con esta propiedad, conociendo $\\log2$ se pueden calcular los logaritmos de todas las potencias de $2$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Potencia y raíz",
+     "contenido": "\\log_b x^n=n\\log_b x\\qquad\\log_b\\sqrt[n]{x}=\\dfrac{1}{n}\\log_b x"
+    }
+   ],
+   "pasos": [
+    "Escribe el argumento como potencia.",
+    "Baja el exponente multiplicando.",
+    "Calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_3 9^5$.",
+     "pasos": [
+      "$5\\log_3 9=5\\cdot2$."
+     ],
+     "resultado": "$\\ro{10}$"
+    },
+    {
+     "enunciado": "Calcula $\\log\\sqrt[3]{100}$.",
+     "pasos": [
+      "$\\dfrac13\\log100=\\dfrac13\\cdot2$."
+     ],
+     "resultado": "$\\ro{\\dfrac{2}{3}}$"
+    },
+    {
+     "enunciado": "Si $\\log2\\approx0{,}301$, calcula $\\log 32$.",
+     "pasos": [
+      "$32=2^5$: $5\\log2\\approx5\\cdot0{,}301$."
+     ],
+     "resultado": "$\\approx\\ro{1{,}505}$"
+    }
+   ],
+   "error_frecuente": "Confundir $\\log x^2=2\\log x$ con $(\\log x)^2$, que es otra cosa.",
+   "consejo": "El exponente que está «dentro» del logaritmo sale como factor."
+  },
+  {
+   "subtema": "2M-NUM-LOG-09",
+   "objetivo": "Combinar las propiedades para desarrollar o reducir expresiones logarítmicas.",
+   "explicacion": [
+    "Las propiedades del producto, del cociente y de la potencia permiten \\textbf{desarrollar} un logaritmo complejo en sumas y restas de logaritmos simples, o \\textbf{reducir} varias expresiones a un solo logaritmo.",
+    "Para desarrollar: primero cociente (resta), luego productos (sumas) y al final potencias (factores). Para reducir, se hace al revés: primero los coeficientes suben como exponentes.",
+    "Conociendo $\\log2$ y $\\log3$ se pueden calcular los logaritmos de $4$, $6$, $8$, $9$, $12$, …"
+   ],
+   "pasos": [
+    "Identifica productos, cocientes y potencias.",
+    "Aplica las propiedades en orden.",
+    "Calcula o simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Desarrolla $\\log\\dfrac{x^2y}{z}$.",
+     "pasos": [
+      "Cociente: $\\log(x^2y)-\\log z$.",
+      "Producto: $\\log x^2+\\log y-\\log z$.",
+      "Potencia: $2\\log x+\\log y-\\log z$."
+     ],
+     "resultado": "$\\ro{2\\log x+\\log y-\\log z}$"
+    },
+    {
+     "enunciado": "Reduce y calcula $2\\log 5+\\log 4$.",
+     "pasos": [
+      "$2\\log5=\\log25$.",
+      "$\\log25+\\log4=\\log100$."
+     ],
+     "resultado": "$\\ro{2}$"
+    },
+    {
+     "enunciado": "Si $\\log2\\approx0{,}301$ y $\\log3\\approx0{,}477$, calcula $\\log 12$.",
+     "pasos": [
+      "$12=2^2\\cdot3$.",
+      "$2\\log2+\\log3\\approx0{,}602+0{,}477$."
+     ],
+     "resultado": "$\\approx\\ro{1{,}079}$"
+    }
+   ],
+   "error_frecuente": "Aplicar la potencia a todo el producto: en $\\log(x^2y)$ el $2$ afecta solo a $x$.",
+   "consejo": "Descompón el número en factores primos antes de aplicar propiedades."
+  },
+  {
+   "subtema": "2M-NUM-LOG-10",
+   "objetivo": "Aplicar el cambio de base.",
+   "explicacion": [
+    "Las calculadoras suelen tener solo logaritmo decimal. Para calcular un logaritmo en otra base se usa el \\textbf{cambio de base}: $\\log_b a=\\dfrac{\\log a}{\\log b}$.",
+    "La fórmula vale con cualquier base común $c$: $\\log_b a=\\dfrac{\\log_c a}{\\log_c b}$. Conviene elegir una base en la que ambos logaritmos sean fáciles."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cambio de base",
+     "contenido": "\\log_b a=\\dfrac{\\log_c a}{\\log_c b}=\\dfrac{\\log a}{\\log b}"
+    }
+   ],
+   "pasos": [
+    "Elige una base conveniente (generalmente $10$).",
+    "Escribe el cociente de logaritmos.",
+    "Calcula o simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\log_2 10$ usando $\\log2\\approx0{,}301$.",
+     "pasos": [
+      "$\\dfrac{\\log10}{\\log2}=\\dfrac{1}{0{,}301}$."
+     ],
+     "resultado": "$\\approx\\ro{3{,}32}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_8 32$.",
+     "pasos": [
+      "Se cambia a base $2$: $\\dfrac{\\log_2 32}{\\log_2 8}=\\dfrac53$."
+     ],
+     "resultado": "$\\ro{\\dfrac{5}{3}}$"
+    },
+    {
+     "enunciado": "Calcula $\\log_3 7\\cdot\\log_7 9$.",
+     "pasos": [
+      "$\\dfrac{\\log7}{\\log3}\\cdot\\dfrac{\\log9}{\\log7}=\\dfrac{\\log9}{\\log3}=\\dfrac{2\\log3}{\\log3}$."
+     ],
+     "resultado": "$\\ro{2}$"
+    }
+   ],
+   "error_frecuente": "Invertir el cociente: $\\log_2 10=\\dfrac{\\log10}{\\log2}$, no $\\dfrac{\\log2}{\\log10}$.",
+   "consejo": "El argumento va arriba y la base abajo, igual que en $\\log_b a$ la base está abajo."
+  },
+  {
+   "subtema": "2M-NUM-LOG-11",
+   "objetivo": "Resolver ecuaciones exponenciales y logarítmicas simples.",
+   "explicacion": [
+    "En una \\textbf{ecuación exponencial} la incógnita está en el exponente. Si ambos lados se pueden escribir como potencias de la misma base, se igualan los exponentes. Si no, se aplica logaritmo: $b^x=a\\Rightarrow x=\\log_b a$.",
+    "En una \\textbf{ecuación logarítmica} simple, como $\\log_3(x-1)=2$, se usa la definición para pasar a potencia: $x-1=3^2$. Hay que comprobar que el argumento quede positivo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Herramientas",
+     "contenido": "b^x=b^y\\Leftrightarrow x=y\\qquad b^x=a\\Leftrightarrow x=\\log_b a=\\dfrac{\\log a}{\\log b}"
+    }
+   ],
+   "pasos": [
+    "Intenta escribir ambos lados con la misma base.",
+    "Si no se puede, aplica logaritmo o la definición.",
+    "Despeja y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $2^x=64$.",
+     "pasos": [
+      "$64=2^6$.",
+      "Se igualan exponentes."
+     ],
+     "resultado": "$\\ro{x=6}$"
+    },
+    {
+     "enunciado": "Resuelve $\\log_3(x-1)=2$.",
+     "pasos": [
+      "$x-1=3^2=9$.",
+      "$x=10$; el argumento $9$ es positivo \\checkmark"
+     ],
+     "resultado": "$\\ro{x=10}$"
+    },
+    {
+     "enunciado": "Resuelve $3^x=20$.",
+     "pasos": [
+      "$20$ no es potencia de $3$.",
+      "$x=\\dfrac{\\log20}{\\log3}\\approx\\dfrac{1{,}301}{0{,}477}$."
+     ],
+     "resultado": "$x\\approx\\ro{2{,}73}$"
+    }
+   ],
+   "error_frecuente": "Dividir $20:3$ para resolver $3^x=20$; hay que usar logaritmos.",
+   "consejo": "Estima antes: $3^2=9$ y $3^3=27$, así que $x$ debe estar entre $2$ y $3$."
+  },
+  {
+   "subtema": "2M-NUM-LOG-12",
+   "objetivo": "Resolver problemas de crecimiento usando logaritmos.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "Los logaritmos permiten despejar el \\textbf{tiempo} en situaciones de crecimiento o decrecimiento: si una cantidad se multiplica por $k$ en cada período, se plantea $C\\cdot k^n=N$ y se despeja $n=\\log_k\\dfrac NC$."
+   ],
+   "pasos": [
+    "Plantea la ecuación $C\\cdot k^n=N$.",
+    "Divide por $C$ y aplica logaritmo.",
+    "Calcula $n$ e interpreta en el contexto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una colonia de bacterias se duplica cada hora. ¿Cuántas horas pasan para que $1$ bacteria llegue a $1{.}024$?",
+     "pasos": [
+      "$2^n=1{.}024=2^{10}$."
+     ],
+     "resultado": "\\ro{$10$ horas}"
+    },
+    {
+     "enunciado": "Una población de aves crece un $10\\%$ cada año. ¿En cuántos años se duplica?",
+     "pasos": [
+      "Factor anual: $1{,}1$. Se plantea $1{,}1^n=2$.",
+      "$n=\\dfrac{\\log2}{\\log1{,}1}\\approx\\dfrac{0{,}301}{0{,}0414}\\approx7{,}3$."
+     ],
+     "resultado": "en \\ro{poco más de $7$ años}"
+    },
+    {
+     "enunciado": "Una sustancia pierde la mitad de su masa cada $5$ días. ¿Cuántos días pasan para que quede $\\dfrac{1}{8}$ de la masa inicial?",
+     "pasos": [
+      "$\\left(\\dfrac12\\right)^n=\\dfrac18\\Rightarrow n=3$ períodos.",
+      "$3\\cdot5=15$ días."
+     ],
+     "resultado": "\\ro{$15$ días}"
+    }
+   ],
+   "error_frecuente": "Responder con el número de períodos sin convertirlo a la unidad de tiempo pedida.",
+   "consejo": "Comprueba con la potencia: $1{,}1^7\\approx1{,}95$ y $1{,}1^8\\approx2{,}14$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

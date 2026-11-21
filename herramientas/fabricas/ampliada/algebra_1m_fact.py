@@ -219,7 +219,7 @@ B["1M-ALG-FACT-07"] = dict(
 )
 
 B["1M-ALG-FACT-08"] = dict(
-    objetivo="Factorizar trinomios de la forma $ax^2+bx+c$ con $a\neq1$.",
+    objetivo=r"Factorizar trinomios de la forma $ax^2+bx+c$ con $a\neq1$.",
     explicacion=[
         r"Cuando el coeficiente de $x^2$ no es $1$, se buscan dos números $p$ y $q$ cuyo \textbf{producto} sea $a\cdot c$ y "
         r"cuya \textbf{suma} sea $b$.",
