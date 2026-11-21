@@ -1,0 +1,338 @@
+{
+ "contenido": "8B-GEO-PIT",
+ "bloques": [
+  {
+   "subtema": "8B-GEO-PIT-01",
+   "objetivo": "Comprender el teorema de Pitágoras y verificarlo con áreas.",
+   "explicacion": [
+    "En un triángulo rectángulo, los lados que forman el ángulo recto se llaman \\textbf{catetos} ($a$ y $b$) y el lado opuesto al ángulo recto es la \\textbf{hipotenusa} ($c$), que siempre es el lado más largo.",
+    "El \\textbf{teorema de Pitágoras} dice que, en todo triángulo rectángulo, el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los catetos: $a^2+b^2=c^2$.",
+    "Visto con áreas: si se construye un cuadrado sobre cada lado, el área del cuadrado sobre la hipotenusa es igual a la suma de las áreas de los cuadrados sobre los catetos. Se puede comprobar recortando y reacomodando piezas, o con cuadrículas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema de Pitágoras",
+     "contenido": "a^2+b^2=c^2\\qquad c:\\ \\text{hipotenusa}"
+    }
+   ],
+   "pasos": [
+    "Identifica la hipotenusa: el lado opuesto al ángulo recto.",
+    "Eleva al cuadrado cada lado (o calcula el área de cada cuadrado).",
+    "Verifica que la suma de los cuadrados de los catetos sea el cuadrado de la hipotenusa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un triángulo rectángulo tiene catetos $3$ y $4$ e hipotenusa $5$. Verifica el teorema.",
+     "pasos": [
+      "Cuadrados de los catetos: $3^2=9$ y $4^2=16$.",
+      "Suma: $9+16=25$.",
+      "Cuadrado de la hipotenusa: $5^2=25$ \\checkmark"
+     ],
+     "resultado": "$9+16=25=\\ro{5^2}$"
+    },
+    {
+     "enunciado": "Sobre los catetos de un triángulo rectángulo se construyen cuadrados de áreas $36$ y $64$ cm$^2$. ¿Cuál es el área del cuadrado sobre la hipotenusa y cuánto mide la hipotenusa?",
+     "pasos": [
+      "Área sobre la hipotenusa: $36+64=100$ cm$^2$.",
+      "Su lado es $\\sqrt{100}=10$ cm."
+     ],
+     "resultado": "área \\ro{$100$ cm$^2$} e hipotenusa \\ro{$10$ cm}"
+    },
+    {
+     "enunciado": "En un triángulo rectángulo, el cuadrado sobre la hipotenusa tiene área $50$ y el de un cateto, $14$. ¿Qué área tiene el cuadrado sobre el otro cateto?",
+     "pasos": [
+      "$50=14+x\\Rightarrow x=36$."
+     ],
+     "resultado": "\\ro{$36$}"
+    }
+   ],
+   "error_frecuente": "Sumar los lados en vez de sus cuadrados: $3+4\\neq5$, pero $3^2+4^2=5^2$.",
+   "consejo": "La hipotenusa está siempre frente al ángulo recto y es el lado más largo."
+  },
+  {
+   "subtema": "8B-GEO-PIT-02",
+   "objetivo": "Calcular la hipotenusa conociendo los dos catetos.",
+   "explicacion": [
+    "Si se conocen los dos catetos, el teorema da directamente el cuadrado de la hipotenusa: $c^2=a^2+b^2$. Para obtener $c$ se extrae la \\textbf{raíz cuadrada}: $c=\\sqrt{a^2+b^2}$.",
+    "Si la suma no es un cuadrado perfecto, el resultado se deja expresado como raíz (valor exacto) o se aproxima con decimales, según lo que pida el problema.",
+    "Ojo: primero se elevan al cuadrado y se suman los catetos, y recién después se saca la raíz. $\\sqrt{a^2+b^2}$ \\textbf{no} es igual a $a+b$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Hipotenusa",
+     "contenido": "c=\\sqrt{a^2+b^2}"
+    }
+   ],
+   "pasos": [
+    "Eleva cada cateto al cuadrado.",
+    "Suma los resultados.",
+    "Extrae la raíz cuadrada (exacta o aproximada)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la hipotenusa de un triángulo rectángulo de catetos $6$ y $8$ cm.",
+     "pasos": [
+      "$6^2+8^2=36+64=100$.",
+      "$c=\\sqrt{100}=10$."
+     ],
+     "resultado": "$c=\\ro{10}$ cm"
+    },
+    {
+     "enunciado": "Calcula la hipotenusa si los catetos miden $1$ y $2$.",
+     "pasos": [
+      "$1+4=5$, que no es cuadrado perfecto.",
+      "$c=\\sqrt5\\approx2{,}24$."
+     ],
+     "resultado": "$c=\\ro{\\sqrt5}\\approx2{,}24$"
+    },
+    {
+     "enunciado": "Calcula la hipotenusa si los catetos miden $9$ y $12$ cm.",
+     "pasos": [
+      "$81+144=225$.",
+      "$\\sqrt{225}=15$."
+     ],
+     "resultado": "$c=\\ro{15}$ cm"
+    }
+   ],
+   "error_frecuente": "Olvidar sacar la raíz al final y responder $c=100$ en lugar de $c=10$.",
+   "consejo": "La hipotenusa debe ser mayor que cada cateto, pero menor que su suma: úsalo para revisar."
+  },
+  {
+   "subtema": "8B-GEO-PIT-03",
+   "objetivo": "Calcular un cateto conociendo la hipotenusa y el otro cateto.",
+   "explicacion": [
+    "Si se conocen la hipotenusa $c$ y un cateto $a$, se despeja el otro cateto del teorema: de $a^2+b^2=c^2$ se obtiene $b^2=c^2-a^2$, y por lo tanto $b=\\sqrt{c^2-a^2}$.",
+    "Aquí se \\textbf{resta}: al cuadrado de la hipotenusa se le quita el cuadrado del cateto conocido. El resultado siempre debe ser menor que la hipotenusa."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cateto",
+     "contenido": "b=\\sqrt{c^2-a^2}"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál dato es la hipotenusa.",
+    "Resta: cuadrado de la hipotenusa menos cuadrado del cateto.",
+    "Extrae la raíz y verifica que el cateto sea menor que la hipotenusa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La hipotenusa mide $13$ cm y un cateto $5$ cm. Calcula el otro cateto.",
+     "pasos": [
+      "$13^2-5^2=169-25=144$.",
+      "$b=\\sqrt{144}=12$."
+     ],
+     "resultado": "$b=\\ro{12}$ cm"
+    },
+    {
+     "enunciado": "La hipotenusa mide $10$ y un cateto $6$. Calcula el otro cateto.",
+     "pasos": [
+      "$100-36=64$.",
+      "$b=\\sqrt{64}=8$."
+     ],
+     "resultado": "$b=\\ro{8}$"
+    },
+    {
+     "enunciado": "La hipotenusa mide $4$ y un cateto $2$. Calcula el otro cateto.",
+     "pasos": [
+      "$16-4=12$.",
+      "$b=\\sqrt{12}=2\\sqrt3\\approx3{,}46$."
+     ],
+     "resultado": "$b=\\ro{2\\sqrt3}\\approx3{,}46$"
+    }
+   ],
+   "error_frecuente": "Sumar los cuadrados cuando se busca un cateto: con $13$ y $5$ saldría $\\sqrt{194}\\approx13{,}9$, mayor que la hipotenusa, lo que es imposible.",
+   "consejo": "¿Buscas la hipotenusa? Suma. ¿Buscas un cateto? Resta."
+  },
+  {
+   "subtema": "8B-GEO-PIT-04",
+   "objetivo": "Usar el recíproco del teorema para clasificar triángulos y reconocer tríos pitagóricos.",
+   "explicacion": [
+    "El \\textbf{recíproco} del teorema de Pitágoras permite decidir si un triángulo es rectángulo conociendo solo sus lados. Si $c$ es el lado mayor y se cumple $a^2+b^2=c^2$, el triángulo es rectángulo.",
+    "Si no se cumple la igualdad, se compara: si $a^2+b^2>c^2$, el triángulo es \\textbf{acutángulo}; si $a^2+b^2<c^2$, es \\textbf{obtusángulo} (el lado mayor es «demasiado largo» para un ángulo recto).",
+    "Un \\textbf{trío pitagórico} son tres números naturales que cumplen el teorema, como $(3,4,5)$ o $(5,12,13)$. Sus múltiplos también lo son: $(6,8,10)$, $(9,12,15)$, …"
+   ],
+   "definiciones": [
+    {
+     "titulo": "Tríos pitagóricos básicos",
+     "contenido": "(3,4,5)\\quad(5,12,13)\\quad(8,15,17)\\quad(7,24,25)\\quad(9,40,41)"
+    }
+   ],
+   "pasos": [
+    "Ordena los lados e identifica el mayor $c$.",
+    "Calcula $a^2+b^2$ y $c^2$.",
+    "Compara: igual (rectángulo), mayor (acutángulo) o menor (obtusángulo)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es rectángulo un triángulo de lados $9$, $40$ y $41$?",
+     "pasos": [
+      "$9^2+40^2=81+1{.}600=1{.}681$.",
+      "$41^2=1{.}681$: son iguales."
+     ],
+     "resultado": "\\ro{sí, es rectángulo}"
+    },
+    {
+     "enunciado": "Clasifica según sus ángulos el triángulo de lados $7$, $8$ y $12$.",
+     "pasos": [
+      "$49+64=113$ y $12^2=144$.",
+      "$113<144$."
+     ],
+     "resultado": "\\ro{obtusángulo}"
+    },
+    {
+     "enunciado": "¿Es $(15,20,25)$ un trío pitagórico?",
+     "pasos": [
+      "Es $(3,4,5)$ multiplicado por $5$.",
+      "Comprobación: $225+400=625=25^2$ \\checkmark"
+     ],
+     "resultado": "\\ro{sí}"
+    }
+   ],
+   "error_frecuente": "No usar el lado mayor como $c$. Con lados $7$, $8$ y $12$, la comparación debe hacerse con $12^2$.",
+   "consejo": "Memoriza $(3,4,5)$ y $(5,12,13)$: aparecen muy seguido, a veces multiplicados."
+  },
+  {
+   "subtema": "8B-GEO-PIT-05",
+   "objetivo": "Calcular la diagonal del cuadrado y la altura del triángulo equilátero.",
+   "explicacion": [
+    "La \\textbf{diagonal de un cuadrado} de lado $a$ lo divide en dos triángulos rectángulos isósceles de catetos $a$. Por Pitágoras, $d^2=a^2+a^2=2a^2$, así que $d=a\\sqrt2$.",
+    "La \\textbf{altura de un triángulo equilátero} de lado $a$ cae en el punto medio de la base y forma un triángulo rectángulo de hipotenusa $a$ y cateto $\\dfrac{a}{2}$. Entonces $h^2=a^2-\\dfrac{a^2}{4}=\\dfrac{3a^2}{4}$ y $h=\\dfrac{a\\sqrt3}{2}$.",
+    "Con la altura se obtiene el área del triángulo equilátero: $A=\\dfrac{a\\cdot h}{2}=\\dfrac{a^2\\sqrt3}{4}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fórmulas notables",
+     "contenido": "d=a\\sqrt2\\qquad h=\\dfrac{a\\sqrt3}{2}\\qquad A_{\\triangle}=\\dfrac{a^2\\sqrt3}{4}"
+    }
+   ],
+   "pasos": [
+    "Dibuja el triángulo rectángulo escondido en la figura.",
+    "Aplica Pitágoras o usa directamente la fórmula.",
+    "Deja el resultado exacto con raíz o aproxímalo si se pide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la altura de un triángulo equilátero de lado $6$ cm.",
+     "pasos": [
+      "Triángulo rectángulo de hipotenusa $6$ y cateto $3$.",
+      "$h=\\sqrt{36-9}=\\sqrt{27}=3\\sqrt3$."
+     ],
+     "resultado": "$h=\\ro{3\\sqrt3}\\approx5{,}2$ cm"
+    },
+    {
+     "enunciado": "Calcula la diagonal de un cuadrado de lado $5$ cm.",
+     "pasos": [
+      "$d=\\sqrt{25+25}=\\sqrt{50}=5\\sqrt2$."
+     ],
+     "resultado": "$d=\\ro{5\\sqrt2}\\approx7{,}07$ cm"
+    },
+    {
+     "enunciado": "La diagonal de un cuadrado mide $8\\sqrt2$ cm. ¿Cuánto mide su lado y cuál es su área?",
+     "pasos": [
+      "$a\\sqrt2=8\\sqrt2\\Rightarrow a=8$.",
+      "Área: $8^2=64$."
+     ],
+     "resultado": "lado \\ro{$8$ cm}, área \\ro{$64$ cm$^2$}"
+    }
+   ],
+   "error_frecuente": "Usar el lado completo como cateto al calcular la altura del equilátero: la base se divide por la mitad.",
+   "consejo": "Diagonal del cuadrado: «lado por raíz de 2». Altura del equilátero: «mitad del lado por raíz de 3»."
+  },
+  {
+   "subtema": "8B-GEO-PIT-06",
+   "objetivo": "Aplicar el teorema de Pitágoras en figuras planas y en cuerpos geométricos.",
+   "explicacion": [
+    "Muchas figuras esconden triángulos rectángulos. En un \\textbf{rectángulo}, la diagonal y dos lados forman uno. En un \\textbf{rombo}, las diagonales se cortan perpendicularmente en su punto medio: las semidiagonales son catetos y el lado es la hipotenusa.",
+    "En un \\textbf{trapecio isósceles}, al trazar las alturas desde la base menor se forman dos triángulos rectángulos cuyo cateto horizontal es la mitad de la diferencia de las bases.",
+    "En un \\textbf{paralelepípedo} de aristas $a$, $b$ y $c$, se aplica dos veces: primero la diagonal de la base $\\sqrt{a^2+b^2}$ y luego, con la altura, la diagonal del cuerpo $D=\\sqrt{a^2+b^2+c^2}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Diagonales",
+     "contenido": "d_{\\text{rectángulo}}=\\sqrt{a^2+b^2}\\qquad D_{\\text{caja}}=\\sqrt{a^2+b^2+c^2}"
+    }
+   ],
+   "pasos": [
+    "Dibuja la figura y marca el triángulo rectángulo.",
+    "Identifica qué segmentos son catetos y cuál es la hipotenusa.",
+    "Aplica Pitágoras (dos veces si es un cuerpo)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las diagonales de un rombo miden $12$ y $16$ cm. Calcula su lado.",
+     "pasos": [
+      "Semidiagonales: $6$ y $8$.",
+      "Lado $=\\sqrt{36+64}=10$."
+     ],
+     "resultado": "\\ro{$10$ cm}"
+    },
+    {
+     "enunciado": "Un trapecio isósceles tiene bases $16$ y $10$ cm y lados no paralelos de $5$ cm. Calcula su altura.",
+     "pasos": [
+      "Cateto horizontal: $\\dfrac{16-10}{2}=3$.",
+      "$h=\\sqrt{25-9}=4$."
+     ],
+     "resultado": "$h=\\ro{4}$ cm"
+    },
+    {
+     "enunciado": "Calcula la diagonal de una caja de $3\\times4\\times12$ cm.",
+     "pasos": [
+      "Diagonal de la base: $\\sqrt{9+16}=5$.",
+      "Diagonal del cuerpo: $\\sqrt{25+144}=13$."
+     ],
+     "resultado": "$D=\\ro{13}$ cm"
+    }
+   ],
+   "error_frecuente": "Usar las diagonales completas del rombo como catetos; los catetos son las mitades.",
+   "consejo": "Si no ves el ángulo recto, busca alturas o diagonales perpendiculares: ahí está el triángulo."
+  },
+  {
+   "subtema": "8B-GEO-PIT-07",
+   "objetivo": "Resolver problemas de contexto con el teorema de Pitágoras.",
+   "explicacion": [
+    "Escaleras apoyadas en muros, recorridos en direcciones perpendiculares, pantallas de televisor o rampas forman triángulos rectángulos.",
+    "Para resolverlos: dibuja la situación, marca el ángulo recto, identifica la hipotenusa (opuesta al ángulo recto) y decide si buscas la hipotenusa (se suma) o un cateto (se resta). Responde con unidades."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Recordatorio",
+     "contenido": "\\text{hipotenusa}=\\sqrt{\\text{cateto}^2+\\text{cateto}^2}"
+    }
+   ],
+   "pasos": [
+    "Dibuja y marca el ángulo recto.",
+    "Ubica los datos en los catetos o en la hipotenusa.",
+    "Aplica la fórmula adecuada y responde con unidades."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una escalera de $6{,}5$ m se apoya en un muro con su pie a $2{,}5$ m de la base. ¿A qué altura llega?",
+     "pasos": [
+      "La escalera es la hipotenusa; la distancia al muro, un cateto.",
+      "$h=\\sqrt{6{,}5^2-2{,}5^2}=\\sqrt{42{,}25-6{,}25}=\\sqrt{36}=6$."
+     ],
+     "resultado": "\\ro{$6$ m}"
+    },
+    {
+     "enunciado": "Una persona camina $3$ km al norte y luego $4$ km al este. ¿A qué distancia en línea recta está del punto de partida?",
+     "pasos": [
+      "Norte y este son perpendiculares: los recorridos son catetos.",
+      "$\\sqrt{9+16}=5$."
+     ],
+     "resultado": "\\ro{$5$ km}"
+    },
+    {
+     "enunciado": "Un televisor de $40$ pulgadas (diagonal) tiene $24$ pulgadas de alto. ¿Cuánto mide de ancho?",
+     "pasos": [
+      "$\\sqrt{1{.}600-576}=\\sqrt{1{.}024}=32$."
+     ],
+     "resultado": "\\ro{$32$ pulgadas}"
+    }
+   ],
+   "error_frecuente": "Tomar el largo de la escalera como cateto: la escalera une el suelo con el muro y está frente al ángulo recto, por lo que es la hipotenusa.",
+   "consejo": "Antes de calcular, pregúntate cuál es el lado más largo: ese es la hipotenusa."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

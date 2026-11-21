@@ -1,0 +1,393 @@
+{
+ "contenido": "8B-GEO-PRIS",
+ "bloques": [
+  {
+   "subtema": "8B-GEO-PRIS-01",
+   "objetivo": "Clasificar cuerpos geométricos, reconocer sus elementos y aplicar la fórmula de Euler.",
+   "explicacion": [
+    "Un \\textbf{cuerpo geométrico} tiene tres dimensiones: largo, ancho y alto. Un \\textbf{poliedro} está limitado solo por polígonos, llamados \\textbf{caras}; los segmentos donde se juntan dos caras son las \\textbf{aristas}, y los puntos donde se juntan aristas son los \\textbf{vértices}.",
+    "Un \\textbf{cuerpo redondo} tiene al menos una superficie curva (cilindro, cono, esfera). Los cuerpos de revolución se generan al girar una figura plana en torno a un eje.",
+    "En todo poliedro convexo se cumple la \\textbf{fórmula de Euler}: caras más vértices es igual a aristas más dos. Sirve para comprobar conteos o calcular un elemento desconocido."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fórmula de Euler",
+     "contenido": "C+V=A+2"
+    }
+   ],
+   "pasos": [
+    "Cuenta caras, vértices y aristas (o usa las fórmulas del prisma de base $n$: $C=n+2$, $V=2n$, $A=3n$).",
+    "Reemplaza en $C+V=A+2$.",
+    "Despeja el elemento desconocido si es necesario."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Verifica la fórmula de Euler en un prisma pentagonal.",
+     "pasos": [
+      "Caras: $2$ bases $+\\ 5$ laterales $=7$.",
+      "Vértices: $5$ arriba $+\\ 5$ abajo $=10$.",
+      "Aristas: $5+5+5=15$.",
+      "$7+10=17=15+2$ \\checkmark"
+     ],
+     "resultado": "$7+10=\\ro{15+2}$"
+    },
+    {
+     "enunciado": "Un poliedro tiene $8$ caras y $12$ aristas. ¿Cuántos vértices tiene?",
+     "pasos": [
+      "$8+V=12+2\\Rightarrow V=6$."
+     ],
+     "resultado": "$V=\\ro{6}$"
+    },
+    {
+     "enunciado": "¿Es poliedro un cilindro?",
+     "pasos": [
+      "Tiene una superficie curva: no está limitado solo por polígonos."
+     ],
+     "resultado": "\\ro{no}, es un cuerpo redondo"
+    }
+   ],
+   "error_frecuente": "Contar dos veces las aristas compartidas. Cada arista pertenece a dos caras, pero se cuenta una vez.",
+   "consejo": "En un prisma de base $n$: $n+2$ caras, $2n$ vértices y $3n$ aristas."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-02",
+   "objetivo": "Construir redes de cuerpos y calcular su área total.",
+   "explicacion": [
+    "La \\textbf{red} de un cuerpo es la figura plana que se obtiene al «desarmarlo» y extender todas sus caras sobre un plano. Un mismo cuerpo puede tener varias redes distintas.",
+    "El \\textbf{área total} es la suma de las áreas de todas las caras o superficies del cuerpo. Responde a la pregunta «¿cuánto material se necesita para cubrirlo o envolverlo?» y se mide en unidades cuadradas.",
+    "Se separa en \\textbf{área de las bases} y \\textbf{área lateral}: $A_T=A_{\\text{bases}}+A_L$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Área total",
+     "contenido": "A_T=A_{\\text{bases}}+A_L"
+    }
+   ],
+   "pasos": [
+    "Dibuja la red e identifica cada cara.",
+    "Calcula el área de cada cara.",
+    "Suma todas las áreas y escribe unidades cuadradas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área total de un cubo de arista $5$ cm.",
+     "pasos": [
+      "La red tiene $6$ cuadrados de $5\\times5=25$ cm$^2$.",
+      "$6\\cdot25=150$."
+     ],
+     "resultado": "$A_T=\\ro{150}$ cm$^2$"
+    },
+    {
+     "enunciado": "Calcula el área total de una caja de $8\\times5\\times3$ cm.",
+     "pasos": [
+      "Caras de $8\\times5$: $2\\cdot40=80$.",
+      "Caras de $8\\times3$: $2\\cdot24=48$.",
+      "Caras de $5\\times3$: $2\\cdot15=30$.",
+      "Total: $80+48+30=158$."
+     ],
+     "resultado": "$A_T=\\ro{158}$ cm$^2$"
+    },
+    {
+     "enunciado": "¿Cuántos cuadrados forman la red de un cubo y cuántos rectángulos la de un prisma triangular?",
+     "pasos": [
+      "Cubo: $6$ caras cuadradas.",
+      "Prisma triangular: $2$ triángulos y $3$ rectángulos."
+     ],
+     "resultado": "\\ro{$6$ cuadrados} y \\ro{$3$ rectángulos}"
+    }
+   ],
+   "error_frecuente": "Sumar solo tres caras de la caja: cada cara tiene su pareja opuesta igual, por eso se multiplica por $2$.",
+   "consejo": "Área: «cubrir» o «envolver». Volumen: «llenar» o «caber»."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-03",
+   "objetivo": "Comprender el volumen como medida del espacio y convertir unidades de volumen y capacidad.",
+   "explicacion": [
+    "El \\textbf{volumen} mide el espacio que ocupa un cuerpo: cuántos cubitos unitarios caben en él. Se mide en unidades cúbicas (cm$^3$, m$^3$) y responde a «¿cuánto cabe dentro?».",
+    "Las unidades de volumen se relacionan con las de \\textbf{capacidad}: $1$ cm$^3$ equivale a $1$ mL, $1$ dm$^3$ a $1$ L y $1$ m$^3$ a $1{.}000$ L. Como cada unidad de longitud es $10$ veces la anterior, cada unidad cúbica es $10^3=1{.}000$ veces la anterior.",
+    "Por el \\textbf{principio de Cavalieri}, dos cuerpos de igual altura cuyos cortes paralelos a la base tienen igual área a cualquier altura tienen el mismo volumen."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Equivalencias",
+     "contenido": "1\\text{ cm}^3=1\\text{ mL}\\qquad1\\text{ dm}^3=1\\text{ L}\\qquad1\\text{ m}^3=1{.}000\\text{ L}"
+    }
+   ],
+   "pasos": [
+    "Cuenta los cubitos por capa y multiplica por el número de capas.",
+    "Para convertir, usa las equivalencias con litros.",
+    "Escribe siempre unidades cúbicas o de capacidad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuántos litros son $2{,}4$ m$^3$?",
+     "pasos": [
+      "$1$ m$^3=1{.}000$ L.",
+      "$2{,}4\\cdot1{.}000=2{.}400$."
+     ],
+     "resultado": "\\ro{$2{.}400$ L}"
+    },
+    {
+     "enunciado": "¿Cuántos cubitos de $1$ cm$^3$ caben en una caja de $3\\times2\\times2$ cm?",
+     "pasos": [
+      "Una capa: $3\\cdot2=6$ cubitos.",
+      "Hay $2$ capas: $6\\cdot2=12$."
+     ],
+     "resultado": "\\ro{$12$ cubitos}"
+    },
+    {
+     "enunciado": "Una botella tiene $750$ cm$^3$. ¿Cuántos litros contiene?",
+     "pasos": [
+      "$750$ cm$^3=750$ mL.",
+      "$750$ mL $=0{,}75$ L."
+     ],
+     "resultado": "\\ro{$0{,}75$ L}"
+    }
+   ],
+   "error_frecuente": "Convertir m$^3$ a dm$^3$ multiplicando por $10$. Como es unidad cúbica, el factor es $1{.}000$.",
+   "consejo": "Recuerda: un cubo de $10$ cm de arista ($1$ dm$^3$) contiene exactamente $1$ litro."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-04",
+   "objetivo": "Calcular área total y volumen de cubos y paralelepípedos.",
+   "explicacion": [
+    "El \\textbf{cubo} tiene seis caras cuadradas iguales de arista $a$: su área total es $6a^2$ y su volumen $a^3$.",
+    "El \\textbf{paralelepípedo} (ortoedro o caja) tiene seis caras rectangulares, iguales de a pares, con aristas $a$, $b$ y $c$. Su área total es $2(ab+ac+bc)$ y su volumen es $abc$ (largo por ancho por alto).",
+    "Si todas las aristas se multiplican por $k$, el área se multiplica por $k^2$ y el volumen por $k^3$: al duplicar las aristas, el área se cuadruplica y el volumen se multiplica por $8$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cubo y paralelepípedo",
+     "contenido": "\\text{cubo: }A_T=6a^2,\\ V=a^3\\qquad\\text{paralelepípedo: }A_T=2(ab+ac+bc),\\ V=abc"
+    }
+   ],
+   "pasos": [
+    "Identifica las aristas.",
+    "Aplica la fórmula del área total o del volumen.",
+    "Escribe cm$^2$ para área y cm$^3$ para volumen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área total y el volumen de un cubo de arista $5$ cm.",
+     "pasos": [
+      "$A_T=6\\cdot25=150$.",
+      "$V=5^3=125$."
+     ],
+     "resultado": "$A_T=\\ro{150}$ cm$^2$ y $V=\\ro{125}$ cm$^3$"
+    },
+    {
+     "enunciado": "Calcula el volumen de una caja de $8\\times5\\times3$ cm.",
+     "pasos": [
+      "$V=8\\cdot5\\cdot3=120$."
+     ],
+     "resultado": "$V=\\ro{120}$ cm$^3$"
+    },
+    {
+     "enunciado": "Si se duplica la arista de un cubo de $2$ cm, ¿cuántas veces aumenta su volumen?",
+     "pasos": [
+      "$V_1=8$ cm$^3$ y $V_2=4^3=64$ cm$^3$.",
+      "$64:8=8$, que coincide con $2^3$."
+     ],
+     "resultado": "\\ro{$8$ veces}"
+    }
+   ],
+   "error_frecuente": "Pensar que al duplicar la arista se duplica el volumen. En realidad se multiplica por $2^3=8$.",
+   "consejo": "Área total: suma de caras ($2$ dimensiones). Volumen: producto de las $3$ aristas."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-05",
+   "objetivo": "Calcular área total y volumen de prismas rectos.",
+   "explicacion": [
+    "Un \\textbf{prisma recto} tiene dos bases poligonales iguales y paralelas, y caras laterales rectangulares. Se nombra según su base: triangular, cuadrangular, pentagonal, …",
+    "En la red, las caras laterales forman un gran rectángulo de base igual al \\textbf{perímetro basal} $P_B$ y altura $h$; por eso el área lateral es $P_B\\cdot h$. El área total suma además las dos bases.",
+    "El volumen se obtiene apilando $h$ capas iguales a la base: $V=A_B\\cdot h$. Esta fórmula sirve para cualquier prisma, sin importar la forma de la base."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Prisma recto",
+     "contenido": "A_L=P_B\\cdot h\\qquad A_T=2A_B+P_B\\cdot h\\qquad V=A_B\\cdot h"
+    }
+   ],
+   "pasos": [
+    "Calcula el área basal $A_B$ y el perímetro basal $P_B$.",
+    "Área total: $2A_B+P_B\\cdot h$.",
+    "Volumen: $A_B\\cdot h$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un prisma recto tiene por base un triángulo rectángulo de catetos $3$ y $4$ cm (hipotenusa $5$ cm) y altura $10$ cm. Calcula su área total y su volumen.",
+     "pasos": [
+      "$A_B=\\dfrac{3\\cdot4}{2}=6$ y $P_B=3+4+5=12$.",
+      "$A_T=2\\cdot6+12\\cdot10=132$.",
+      "$V=6\\cdot10=60$."
+     ],
+     "resultado": "$A_T=\\ro{132}$ cm$^2$ y $V=\\ro{60}$ cm$^3$"
+    },
+    {
+     "enunciado": "Un prisma tiene área basal $30$ cm$^2$ y altura $9$ cm. Calcula su volumen.",
+     "pasos": [
+      "$V=30\\cdot9=270$."
+     ],
+     "resultado": "$V=\\ro{270}$ cm$^3$"
+    },
+    {
+     "enunciado": "Un prisma de base cuadrada de lado $4$ cm tiene volumen $192$ cm$^3$. ¿Cuál es su altura?",
+     "pasos": [
+      "$A_B=16$.",
+      "$16\\cdot h=192\\Rightarrow h=12$."
+     ],
+     "resultado": "$h=\\ro{12}$ cm"
+    }
+   ],
+   "error_frecuente": "Multiplicar las tres medidas del triángulo de la base por la altura. Lo correcto es área basal por altura.",
+   "consejo": "El volumen de un prisma siempre es «área de la base por altura»."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-06",
+   "objetivo": "Calcular área total y volumen de cilindros.",
+   "explicacion": [
+    "El \\textbf{cilindro recto} se genera al girar un rectángulo en torno a uno de sus lados. Tiene dos bases circulares de radio $r$ y una superficie lateral curva de altura $h$.",
+    "Al desenrollar la superficie lateral se obtiene un rectángulo cuya base es el perímetro de la circunferencia, $2\\pi r$, y cuya altura es $h$: por eso $A_L=2\\pi rh$. Sumando las dos bases, $A_T=2\\pi r^2+2\\pi rh$.",
+    "Como en el prisma, el volumen es área basal por altura: $V=\\pi r^2h$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cilindro",
+     "contenido": "A_L=2\\pi rh\\qquad A_T=2\\pi r^2+2\\pi rh\\qquad V=\\pi r^2h"
+    }
+   ],
+   "pasos": [
+    "Identifica el radio (si te dan el diámetro, divídelo por $2$) y la altura.",
+    "Calcula área basal $\\pi r^2$ y área lateral $2\\pi rh$.",
+    "Aplica la fórmula pedida; deja el resultado con $\\pi$ o aproxima."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una lata tiene radio $3$ cm y altura $12$ cm. Calcula su área total y su volumen.",
+     "pasos": [
+      "Bases: $2\\pi\\cdot9=18\\pi$. Lateral: $2\\pi\\cdot3\\cdot12=72\\pi$.",
+      "$A_T=90\\pi$.",
+      "$V=\\pi\\cdot9\\cdot12=108\\pi$."
+     ],
+     "resultado": "$A_T=\\ro{90\\pi}\\approx282{,}7$ cm$^2$ y $V=\\ro{108\\pi}\\approx339{,}3$ cm$^3$"
+    },
+    {
+     "enunciado": "Un tubo tiene radio exterior $5$ cm, radio interior $4$ cm y largo $200$ cm. Calcula el volumen de material.",
+     "pasos": [
+      "Cilindro exterior menos interior: $\\pi\\cdot25\\cdot200-\\pi\\cdot16\\cdot200$.",
+      "$=\\pi\\cdot9\\cdot200=1{.}800\\pi$."
+     ],
+     "resultado": "$V=\\ro{1{.}800\\pi}\\approx5{.}655$ cm$^3$"
+    },
+    {
+     "enunciado": "Un vaso cilíndrico tiene diámetro $8$ cm y altura $10$ cm. ¿Cuántos mL caben aproximadamente?",
+     "pasos": [
+      "$r=4$.",
+      "$V=\\pi\\cdot16\\cdot10=160\\pi\\approx502{,}7$ cm$^3$."
+     ],
+     "resultado": "\\ro{unos $503$ mL}"
+    }
+   ],
+   "error_frecuente": "Usar el diámetro como radio en $\\pi r^2$: el área basal queda cuatro veces mayor.",
+   "consejo": "Lateral del cilindro: «perímetro de la base por altura», igual que en el prisma."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-07",
+   "objetivo": "Calcular el volumen y el área de cuerpos compuestos.",
+   "explicacion": [
+    "Un \\textbf{cuerpo compuesto} está formado por cuerpos conocidos. Su volumen se calcula \\textbf{descomponiéndolo} (sumando los volúmenes de las partes) o \\textbf{completándolo} (calculando el cuerpo entero y restando lo que falta, como un hueco).",
+    "Para el área exterior hay que tener cuidado: solo se suman las superficies que quedan \\textbf{a la vista}. Las caras que quedan pegadas entre dos partes no se cuentan."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Volumen compuesto",
+     "contenido": "V=V_1+V_2\\qquad V=V_{\\text{total}}-V_{\\text{hueco}}"
+    }
+   ],
+   "pasos": [
+    "Identifica los cuerpos simples que forman la figura.",
+    "Calcula el volumen de cada uno.",
+    "Suma o resta según corresponda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sobre un cubo de arista $6$ cm se pone un cilindro de radio $2$ cm y altura $6$ cm. Calcula el volumen total.",
+     "pasos": [
+      "Cubo: $6^3=216$.",
+      "Cilindro: $\\pi\\cdot4\\cdot6=24\\pi$.",
+      "Total: $216+24\\pi$."
+     ],
+     "resultado": "$V=216+\\ro{24\\pi}\\approx291{,}4$ cm$^3$"
+    },
+    {
+     "enunciado": "A un cubo de arista $10$ cm se le perfora un hueco cilíndrico de radio $2$ cm que lo atraviesa. Calcula el volumen que queda.",
+     "pasos": [
+      "Cubo: $1{.}000$.",
+      "Hueco: $\\pi\\cdot4\\cdot10=40\\pi$.",
+      "$1{.}000-40\\pi$."
+     ],
+     "resultado": "$V=1{.}000-\\ro{40\\pi}\\approx874{,}3$ cm$^3$"
+    },
+    {
+     "enunciado": "Una figura en L está formada por dos cajas: una de $4\\times2\\times3$ y otra de $2\\times2\\times3$ cm. Calcula su volumen.",
+     "pasos": [
+      "$24+12=36$."
+     ],
+     "resultado": "\\ro{$36$ cm$^3$}"
+    }
+   ],
+   "error_frecuente": "Sumar las áreas totales de las partes para obtener el área del cuerpo compuesto: las caras pegadas no quedan a la vista.",
+   "consejo": "Si la figura tiene un hueco, piensa «todo menos lo que falta»."
+  },
+  {
+   "subtema": "8B-GEO-PRIS-08",
+   "objetivo": "Resolver problemas de contexto con área y volumen de prismas y cilindros.",
+   "explicacion": [
+    "En los problemas de cuerpos, identifica primero qué cuerpo modela la situación y decide si se pide \\textbf{área} (pintar, forrar, cubrir) o \\textbf{volumen} (llenar, contener, cuánto cabe).",
+    "Transforma las unidades al final: $1$ dm$^3=1$ L y $1$ m$^3=1{.}000$ L. En escalas, si la razón de longitudes es $1:k$, la de volúmenes es $1:k^3$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Decisión",
+     "contenido": "\\text{cubrir}\\to A_T\\qquad\\text{llenar}\\to V"
+    }
+   ],
+   "pasos": [
+    "Identifica el cuerpo y sus medidas, en la misma unidad.",
+    "Decide si es área o volumen.",
+    "Calcula, convierte unidades y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una piscina mide $10$ m de largo, $5$ m de ancho y $1{,}6$ m de profundidad. ¿Cuántos litros de agua caben?",
+     "pasos": [
+      "$V=10\\cdot5\\cdot1{,}6=80$ m$^3$.",
+      "$80\\cdot1{.}000=80{.}000$ L."
+     ],
+     "resultado": "\\ro{$80{.}000$ L}"
+    },
+    {
+     "enunciado": "Una maqueta a escala $1:100$ tiene un volumen de $1{.}500$ cm$^3$. ¿Cuál es el volumen real en m$^3$?",
+     "pasos": [
+      "Razón de volúmenes: $100^3=1{.}000{.}000$.",
+      "$1{.}500\\cdot1{.}000{.}000=1{.}500{.}000{.}000$ cm$^3$.",
+      "$1$ m$^3=1{.}000{.}000$ cm$^3$: son $1{.}500$ m$^3$."
+     ],
+     "resultado": "\\ro{$1{.}500$ m$^3$}"
+    },
+    {
+     "enunciado": "Se quiere pintar el exterior (sin la base inferior) de un estanque cilíndrico de radio $1$ m y altura $2$ m. ¿Cuánta superficie se pinta?",
+     "pasos": [
+      "Lateral: $2\\pi\\cdot1\\cdot2=4\\pi$.",
+      "Tapa superior: $\\pi\\cdot1^2=\\pi$.",
+      "Total: $5\\pi\\approx15{,}7$ m$^2$."
+     ],
+     "resultado": "\\ro{$5\\pi\\approx15{,}7$ m$^2$}"
+    }
+   ],
+   "error_frecuente": "Mezclar unidades (por ejemplo, metros y centímetros) en el mismo cálculo.",
+   "consejo": "Lee la pregunta y subraya el verbo: «pintar» pide área, «llenar» pide volumen."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
