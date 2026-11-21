@@ -1,0 +1,613 @@
+{
+ "contenido": "1M-NUM-POT",
+ "bloques": [
+  {
+   "subtema": "1M-NUM-POT-01",
+   "objetivo": "Calcular potencias de base entera y determinar el signo del resultado.",
+   "explicacion": [
+    "Una potencia $a^n$ (con $n$ natural) es una multiplicación abreviada: la \\textbf{base} $a$ se multiplica por sí misma tantas veces como indica el \\textbf{exponente} $n$.",
+    "Si la base es negativa, el signo del resultado depende de la paridad del exponente: cada par de factores negativos da un producto positivo. Por eso, con exponente \\textbf{par} el resultado es positivo y con exponente \\textbf{impar} es negativo.",
+    "Hay que distinguir $(-a)^n$ de $-a^n$. En $(-a)^n$ el paréntesis indica que el signo forma parte de la base y se eleva; en $-a^n$ solo se eleva $a$ y el signo menos se agrega al final."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signo de una potencia",
+     "contenido": "(-a)^n=\\begin{cases}a^n & n\\text{ par}\\\\ -a^n & n\\text{ impar}\\end{cases}\\qquad -a^n=-(a^n)"
+    }
+   ],
+   "pasos": [
+    "Identifica la base: ¿el signo está dentro del paréntesis?",
+    "Determina el signo según la paridad del exponente.",
+    "Calcula el valor absoluto de la potencia y agrega el signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-2)^4$ y $-2^4$.",
+     "pasos": [
+      "$(-2)^4=(-2)(-2)(-2)(-2)$: cuatro factores negativos, exponente par, resultado positivo: $16$.",
+      "$-2^4=-(2\\cdot2\\cdot2\\cdot2)$: solo se eleva el $2$ y luego se agrega el signo: $-16$."
+     ],
+     "resultado": "$(-2)^4=\\ro{16}$ y $-2^4=\\ro{-16}$"
+    },
+    {
+     "enunciado": "Calcula $(-3)^3$.",
+     "pasos": [
+      "Exponente impar con base negativa: el resultado es negativo.",
+      "$3^3=27$."
+     ],
+     "resultado": "$(-3)^3=\\ro{-27}$"
+    },
+    {
+     "enunciado": "Calcula $(-1)^{101}+(-1)^{100}$.",
+     "pasos": [
+      "$101$ es impar: $(-1)^{101}=-1$.",
+      "$100$ es par: $(-1)^{100}=1$.",
+      "$-1+1=0$."
+     ],
+     "resultado": "\\ro{$0$}"
+    }
+   ],
+   "error_frecuente": "Calcular $-2^4$ como $16$. Sin paréntesis, el signo menos no forma parte de la base.",
+   "consejo": "Antes de calcular, pregúntate «¿qué número se está elevando?»: es lo que está justo bajo el exponente."
+  },
+  {
+   "subtema": "1M-NUM-POT-02",
+   "objetivo": "Calcular potencias cuya base es una fracción.",
+   "explicacion": [
+    "Para elevar una fracción a un exponente, se elevan por separado el numerador y el denominador: $\\left(\\dfrac{a}{b}\\right)^n=\\dfrac{a^n}{b^n}$. Esto se debe a que multiplicar fracciones es multiplicar numeradores entre sí y denominadores entre sí.",
+    "El signo se decide igual que con los enteros: una fracción negativa elevada a exponente par da un resultado positivo, y a exponente impar, negativo.",
+    "Al igual que antes, $-\\left(\\dfrac{a}{b}\\right)^n$ no es lo mismo que $\\left(-\\dfrac{a}{b}\\right)^n$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Potencia de una fracción",
+     "contenido": "\\left(\\dfrac{a}{b}\\right)^n=\\dfrac{a^n}{b^n},\\quad b\\neq0"
+    }
+   ],
+   "pasos": [
+    "Determina el signo del resultado.",
+    "Eleva el numerador y el denominador.",
+    "Simplifica si es posible."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\left(\\dfrac{3}{4}\\right)^2$.",
+     "pasos": [
+      "$\\dfrac{3^2}{4^2}=\\dfrac{9}{16}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{9}{16}}$"
+    },
+    {
+     "enunciado": "Calcula $\\left(-\\dfrac{1}{3}\\right)^3$.",
+     "pasos": [
+      "Exponente impar: resultado negativo.",
+      "$\\dfrac{1^3}{3^3}=\\dfrac{1}{27}$."
+     ],
+     "resultado": "$\\ro{-\\dfrac{1}{27}}$"
+    },
+    {
+     "enunciado": "Compara $-\\left(\\dfrac{2}{5}\\right)^2$ con $\\left(-\\dfrac{2}{5}\\right)^2$.",
+     "pasos": [
+      "En el primero se eleva $\\dfrac25$ y luego se agrega el signo: $-\\dfrac{4}{25}$.",
+      "En el segundo se eleva la fracción negativa con exponente par: $\\dfrac{4}{25}$."
+     ],
+     "resultado": "$\\ro{-\\dfrac{4}{25}}$ y $\\ro{\\dfrac{4}{25}}$: son opuestos"
+    }
+   ],
+   "error_frecuente": "Elevar solo el numerador: $\\left(\\dfrac34\\right)^2\\neq\\dfrac{9}{4}$.",
+   "consejo": "Si la fracción se puede simplificar, simplifícala antes de elevar: los números quedan más pequeños."
+  },
+  {
+   "subtema": "1M-NUM-POT-03",
+   "objetivo": "Calcular potencias de base decimal.",
+   "explicacion": [
+    "Una potencia de base decimal se puede calcular de dos formas. La primera es multiplicar directamente: el resultado tiene $n$ veces la cantidad de decimales de la base. Por ejemplo, $(0{,}3)^2$ tiene $2\\cdot1=2$ decimales.",
+    "La segunda es transformar el decimal a fracción y aplicar la potencia de una fracción: $(0{,}3)^2=\\left(\\dfrac{3}{10}\\right)^2=\\dfrac{9}{100}=0{,}09$. Este camino es útil cuando la fracción es simple, como $1{,}5=\\dfrac32$.",
+    "El signo se decide igual que con enteros y fracciones."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Decimal como fracción",
+     "contenido": "(0{,}a)^n=\\left(\\dfrac{a}{10}\\right)^n=\\dfrac{a^n}{10^n}"
+    }
+   ],
+   "pasos": [
+    "Determina el signo.",
+    "Eleva la parte numérica sin coma.",
+    "Ubica la coma: la cantidad de decimales de la base multiplicada por el exponente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(0{,}3)^2$.",
+     "pasos": [
+      "$3^2=9$.",
+      "La base tiene $1$ decimal y el exponente es $2$: el resultado tiene $2$ decimales."
+     ],
+     "resultado": "$\\ro{0{,}09}$"
+    },
+    {
+     "enunciado": "Calcula $(-0{,}2)^3$.",
+     "pasos": [
+      "Exponente impar: negativo.",
+      "$2^3=8$ con $3$ decimales: $0{,}008$."
+     ],
+     "resultado": "$\\ro{-0{,}008}$"
+    },
+    {
+     "enunciado": "Calcula $(1{,}5)^2$ transformando a fracción.",
+     "pasos": [
+      "$1{,}5=\\dfrac32$.",
+      "$\\left(\\dfrac32\\right)^2=\\dfrac94=2{,}25$."
+     ],
+     "resultado": "$\\ro{2{,}25}$"
+    }
+   ],
+   "error_frecuente": "Escribir $(0{,}3)^2=0{,}9$. Al multiplicar $0{,}3\\cdot0{,}3$ los decimales se suman: son dos.",
+   "consejo": "Una potencia de un decimal entre $0$ y $1$ es \\textbf{menor} que la base: úsalo para revisar."
+  },
+  {
+   "subtema": "1M-NUM-POT-04",
+   "objetivo": "Comprender y aplicar la potencia de exponente cero.",
+   "explicacion": [
+    "Al dividir dos potencias iguales con la regla de la división, $a^n:a^n=a^{n-n}=a^0$. Pero cualquier número distinto de cero dividido por sí mismo es $1$. Para que ambas cosas coincidan, se define $a^0=1$ cuando $a\\neq0$.",
+    "La expresión $0^0$ no está definida, porque implicaría dividir $0$ por $0$.",
+    "Igual que antes, hay que fijarse en la base: $(-5)^0=1$, pero $-5^0=-(5^0)=-1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Exponente cero",
+     "contenido": "a^0=1,\\qquad a\\neq0\\qquad(0^0\\text{ no está definido})"
+    }
+   ],
+   "pasos": [
+    "Identifica la base que está elevada a cero.",
+    "Reemplaza esa potencia por $1$.",
+    "Aplica el signo o las operaciones que queden fuera."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\left(-\\dfrac{7}{9}\\right)^0$.",
+     "pasos": [
+      "La base es $-\\dfrac79\\neq0$ y está completa dentro del paréntesis."
+     ],
+     "resultado": "$\\ro{1}$"
+    },
+    {
+     "enunciado": "Calcula $-5^0$ y $(-5)^0$.",
+     "pasos": [
+      "$-5^0=-(5^0)=-1$.",
+      "$(-5)^0=1$."
+     ],
+     "resultado": "$\\ro{-1}$ y $\\ro{1}$"
+    },
+    {
+     "enunciado": "Calcula $3^0+3^1+3^2$.",
+     "pasos": [
+      "$1+3+9=13$."
+     ],
+     "resultado": "\\ro{$13$}"
+    }
+   ],
+   "error_frecuente": "Pensar que $a^0=0$. Elevar a cero no anula el número; da $1$.",
+   "consejo": "Recuerda la secuencia $3^2=9$, $3^1=3$, $3^0=1$: cada vez se divide por $3$."
+  },
+  {
+   "subtema": "1M-NUM-POT-05",
+   "objetivo": "Calcular potencias con exponente entero negativo.",
+   "explicacion": [
+    "Siguiendo la secuencia $2^2=4$, $2^1=2$, $2^0=1$, al bajar el exponente en $1$ se divide por $2$; así, $2^{-1}=\\dfrac12$ y $2^{-2}=\\dfrac14$.",
+    "En general, un exponente negativo indica el \\textbf{inverso multiplicativo} de la base elevado al exponente positivo: $a^{-n}=\\dfrac{1}{a^n}$. Para una fracción, se invierte la fracción y el exponente cambia de signo: $\\left(\\dfrac ab\\right)^{-n}=\\left(\\dfrac ba\\right)^n$.",
+    "El exponente negativo \\textbf{no} cambia el signo del resultado: $2^{-3}$ es positivo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Exponente negativo",
+     "contenido": "a^{-n}=\\dfrac{1}{a^n}\\qquad\\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^n\\qquad(a,b\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Invierte la base (si es decimal, transfórmala antes a fracción).",
+    "Cambia el exponente a positivo.",
+    "Calcula la potencia con las reglas del signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2^{-3}$.",
+     "pasos": [
+      "$2^{-3}=\\dfrac{1}{2^3}=\\dfrac18$."
+     ],
+     "resultado": "$\\ro{\\dfrac{1}{8}}$"
+    },
+    {
+     "enunciado": "Calcula $\\left(\\dfrac{2}{5}\\right)^{-2}$.",
+     "pasos": [
+      "Se invierte la fracción: $\\left(\\dfrac52\\right)^2$.",
+      "$\\dfrac{25}{4}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{25}{4}}$"
+    },
+    {
+     "enunciado": "Calcula $(-3)^{-3}$ y $(0{,}5)^{-2}$.",
+     "pasos": [
+      "$(-3)^{-3}=\\dfrac{1}{(-3)^3}=\\dfrac{1}{-27}=-\\dfrac{1}{27}$.",
+      "$(0{,}5)^{-2}=\\left(\\dfrac12\\right)^{-2}=2^2=4$."
+     ],
+     "resultado": "$\\ro{-\\dfrac{1}{27}}$ y $\\ro{4}$"
+    }
+   ],
+   "error_frecuente": "Creer que el exponente negativo hace negativo el resultado: $2^{-3}\\neq-8$.",
+   "consejo": "Exponente negativo: «da vuelta la fracción»."
+  },
+  {
+   "subtema": "1M-NUM-POT-06",
+   "objetivo": "Multiplicar potencias de igual base o de igual exponente.",
+   "explicacion": [
+    "Al multiplicar potencias de \\textbf{igual base}, se conserva la base y se \\textbf{suman} los exponentes: $a^m\\cdot a^n=a^{m+n}$. Por ejemplo, $2^3\\cdot2^2=(2\\cdot2\\cdot2)(2\\cdot2)=2^5$. La regla vale también con exponentes negativos.",
+    "Al multiplicar potencias de \\textbf{igual exponente}, se multiplican las bases y se conserva el exponente: $a^n\\cdot b^n=(a\\cdot b)^n$.",
+    "Si no hay igual base ni igual exponente, primero se intenta escribir las bases como potencias de un mismo número."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación",
+     "contenido": "a^m\\cdot a^n=a^{m+n}\\qquad a^n\\cdot b^n=(a\\cdot b)^n"
+    }
+   ],
+   "pasos": [
+    "Revisa si las potencias tienen igual base o igual exponente.",
+    "Aplica la propiedad correspondiente.",
+    "Calcula o simplifica el resultado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\left(\\dfrac{2}{3}\\right)^5\\cdot\\left(\\dfrac{2}{3}\\right)^{-3}$.",
+     "pasos": [
+      "Igual base: $5+(-3)=2$.",
+      "$\\left(\\dfrac23\\right)^2=\\dfrac49$."
+     ],
+     "resultado": "$\\ro{\\dfrac{4}{9}}$"
+    },
+    {
+     "enunciado": "Calcula $(0{,}5)^3\\cdot2^3$.",
+     "pasos": [
+      "Igual exponente: $(0{,}5\\cdot2)^3$.",
+      "$1^3=1$."
+     ],
+     "resultado": "$\\ro{1}$"
+    },
+    {
+     "enunciado": "Calcula $5^{-2}\\cdot5^{-1}\\cdot5^4$.",
+     "pasos": [
+      "$-2-1+4=1$.",
+      "$5^1=5$."
+     ],
+     "resultado": "$\\ro{5}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar los exponentes en vez de sumarlos: $2^3\\cdot2^2=2^5$, no $2^6$.",
+   "consejo": "Si dudas, escribe los factores: $2^3\\cdot2^2$ son cinco doses multiplicados."
+  },
+  {
+   "subtema": "1M-NUM-POT-07",
+   "objetivo": "Dividir potencias de igual base o de igual exponente.",
+   "explicacion": [
+    "Al dividir potencias de \\textbf{igual base}, se conserva la base y se \\textbf{restan} los exponentes (el del dividendo menos el del divisor): $a^m:a^n=a^{m-n}$. Con exponentes negativos hay que cuidar el signo: restar un negativo es sumar.",
+    "Al dividir potencias de \\textbf{igual exponente}, se dividen las bases y se conserva el exponente: $a^n:b^n=(a:b)^n$.",
+    "Si el resultado tiene exponente negativo, se puede transformar con $a^{-n}=\\dfrac{1}{a^n}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "a^m:a^n=a^{m-n}\\qquad a^n:b^n=(a:b)^n"
+    }
+   ],
+   "pasos": [
+    "Revisa si hay igual base o igual exponente.",
+    "Resta exponentes (dividendo menos divisor) o divide las bases.",
+    "Calcula, cuidando los signos de los exponentes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\left(\\dfrac{3}{2}\\right)^{-2}:\\left(\\dfrac{3}{2}\\right)^{-4}$.",
+     "pasos": [
+      "$-2-(-4)=-2+4=2$.",
+      "$\\left(\\dfrac32\\right)^2=\\dfrac94$."
+     ],
+     "resultado": "$\\ro{\\dfrac{9}{4}}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{3^7\\cdot3^{-2}}{3^3}$.",
+     "pasos": [
+      "Numerador: $3^{7+(-2)}=3^5$.",
+      "$3^{5-3}=3^2=9$."
+     ],
+     "resultado": "$\\ro{9}$"
+    },
+    {
+     "enunciado": "Calcula $(1{,}5)^3:(0{,}5)^3$.",
+     "pasos": [
+      "Igual exponente: $(1{,}5:0{,}5)^3$.",
+      "$3^3=27$."
+     ],
+     "resultado": "$\\ro{27}$"
+    }
+   ],
+   "error_frecuente": "Restar mal un exponente negativo: $a^{-2}:a^{-4}=a^{2}$, no $a^{-6}$.",
+   "consejo": "Escribe siempre la resta completa con paréntesis: $-2-(-4)$."
+  },
+  {
+   "subtema": "1M-NUM-POT-08",
+   "objetivo": "Aplicar la propiedad de potencia de una potencia.",
+   "explicacion": [
+    "Cuando una potencia se eleva a otro exponente, se conserva la base y se \\textbf{multiplican} los exponentes: $(a^m)^n=a^{m\\cdot n}$. Por ejemplo, $(2^3)^2=2^3\\cdot2^3=2^6$.",
+    "Con exponentes negativos se aplica la regla de los signos de la multiplicación: $(4^{-1})^{-2}=4^{(-1)(-2)}=4^2$.",
+    "Atención: $(2^3)^2$ no es lo mismo que $2^{3^2}$. En el segundo caso se calcula primero $3^2=9$ y el resultado es $2^9$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Potencia de una potencia",
+     "contenido": "\\left(a^m\\right)^n=a^{m\\cdot n}"
+    }
+   ],
+   "pasos": [
+    "Multiplica los exponentes con su signo.",
+    "Si el exponente resultante es negativo, invierte la base.",
+    "Calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(4^{-1})^{-2}$.",
+     "pasos": [
+      "$(-1)\\cdot(-2)=2$.",
+      "$4^2=16$."
+     ],
+     "resultado": "$\\ro{16}$"
+    },
+    {
+     "enunciado": "Calcula $\\left[\\left(-\\dfrac{1}{2}\\right)^{2}\\right]^{-3}$.",
+     "pasos": [
+      "$2\\cdot(-3)=-6$: $\\left(-\\dfrac12\\right)^{-6}$.",
+      "Se invierte: $(-2)^6=64$ (exponente par)."
+     ],
+     "resultado": "$\\ro{64}$"
+    },
+    {
+     "enunciado": "Compara $(2^3)^2$ con $2^{3^2}$.",
+     "pasos": [
+      "$(2^3)^2=2^6=64$.",
+      "$2^{3^2}=2^9=512$."
+     ],
+     "resultado": "\\ro{$64\\neq512$}: no son iguales"
+    }
+   ],
+   "error_frecuente": "Sumar los exponentes en una potencia de potencia: $(2^3)^2=2^6$, no $2^5$.",
+   "consejo": "Paréntesis con exponente afuera $\\to$ multiplica. Misma base multiplicada $\\to$ suma."
+  },
+  {
+   "subtema": "1M-NUM-POT-09",
+   "objetivo": "Reducir expresiones combinando las propiedades de las potencias.",
+   "explicacion": [
+    "Para reducir una expresión con potencias de bases distintas, primero se intenta escribir todas las bases como potencias de un \\textbf{mismo número primo}. Por ejemplo, $4=2^2$, $8=2^3$, $9=3^2$ y $27=3^3$.",
+    "Luego se aplican las propiedades: potencia de potencia para «abrir» los paréntesis, suma de exponentes en las multiplicaciones y resta en las divisiones.",
+    "Si en la expresión hay sumas o restas de potencias, cada potencia se calcula por separado: no existe una regla para $a^m+a^n$."
+   ],
+   "pasos": [
+    "Escribe cada base como potencia de un número primo.",
+    "Aplica potencia de potencia.",
+    "Suma y resta exponentes; calcula el resultado final."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Reduce $\\dfrac{4^3\\cdot8^{-1}}{2^2}$.",
+     "pasos": [
+      "$4^3=(2^2)^3=2^6$ y $8^{-1}=(2^3)^{-1}=2^{-3}$.",
+      "$\\dfrac{2^6\\cdot2^{-3}}{2^2}=2^{6-3-2}=2^1$."
+     ],
+     "resultado": "$\\ro{2}$"
+    },
+    {
+     "enunciado": "Reduce $\\dfrac{9^2\\cdot27^{-1}}{3^{-2}}$.",
+     "pasos": [
+      "$9^2=3^4$ y $27^{-1}=3^{-3}$.",
+      "$\\dfrac{3^{4-3}}{3^{-2}}=3^{1-(-2)}=3^3$."
+     ],
+     "resultado": "$\\ro{27}$"
+    },
+    {
+     "enunciado": "Calcula $\\left(\\dfrac{1}{2}\\right)^{-2}+2^{-1}$.",
+     "pasos": [
+      "Son sumas: cada potencia se calcula aparte.",
+      "$\\left(\\dfrac12\\right)^{-2}=4$ y $2^{-1}=\\dfrac12$.",
+      "$4+\\dfrac12=\\dfrac92$."
+     ],
+     "resultado": "$\\ro{\\dfrac{9}{2}}$"
+    }
+   ],
+   "error_frecuente": "Sumar exponentes en una suma de potencias: $2^3+2^2\\neq2^5$ ($12\\neq32$).",
+   "consejo": "Aprende de memoria las potencias de $2$ hasta $2^{10}$ y las de $3$ hasta $3^5$."
+  },
+  {
+   "subtema": "1M-NUM-POT-10",
+   "objetivo": "Escribir números muy grandes y muy pequeños en notación científica.",
+   "explicacion": [
+    "La \\textbf{notación científica} escribe un número como $a\\cdot10^n$, donde $1\\le a<10$ y $n$ es un número entero. Sirve para escribir y comparar cantidades muy grandes (distancias astronómicas) o muy pequeñas (tamaño de células).",
+    "Para números grandes, la coma se mueve hacia la izquierda y $n$ es positivo. Para números entre $0$ y $1$, la coma se mueve hacia la derecha y $n$ es negativo. En ambos casos, $|n|$ es la cantidad de lugares que se movió la coma.",
+    "Para pasar de notación científica a decimal, se hace el camino inverso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Notación científica",
+     "contenido": "a\\cdot10^{n},\\quad 1\\le a<10,\\quad n\\in\\mathbb{Z}"
+    }
+   ],
+   "pasos": [
+    "Mueve la coma hasta que quede una sola cifra distinta de cero a su izquierda.",
+    "Cuenta los lugares que se movió: ese es $|n|$.",
+    "El exponente es negativo si el número original era menor que $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El diámetro de un glóbulo rojo es $0{,}000007$ m. Escríbelo en notación científica.",
+     "pasos": [
+      "La coma se mueve $6$ lugares a la derecha hasta $7$.",
+      "El número es menor que $1$: exponente negativo."
+     ],
+     "resultado": "$\\ro{7\\cdot10^{-6}}$ m"
+    },
+    {
+     "enunciado": "Escribe $0{,}000402$ en notación científica.",
+     "pasos": [
+      "La coma se mueve $4$ lugares hasta $4{,}02$."
+     ],
+     "resultado": "$\\ro{4{,}02\\cdot10^{-4}}$"
+    },
+    {
+     "enunciado": "Escribe $3{,}1\\cdot10^{-3}$ como número decimal y $150{.}000{.}000$ km en notación científica.",
+     "pasos": [
+      "Exponente $-3$: la coma va $3$ lugares a la izquierda: $0{,}0031$.",
+      "$150{.}000{.}000$: la coma se mueve $8$ lugares a la izquierda: $1{,}5\\cdot10^8$."
+     ],
+     "resultado": "$\\ro{0{,}0031}$ y $\\ro{1{,}5\\cdot10^{8}}$ km"
+    }
+   ],
+   "error_frecuente": "Dejar $a$ fuera del intervalo: $40{,}2\\cdot10^{-5}$ no está en notación científica; se escribe $4{,}02\\cdot10^{-4}$.",
+   "consejo": "Número pequeño, exponente negativo; número grande, exponente positivo."
+  },
+  {
+   "subtema": "1M-NUM-POT-11",
+   "objetivo": "Multiplicar y dividir números en notación científica.",
+   "explicacion": [
+    "Para multiplicar o dividir números en notación científica, se operan por separado los números $a$ y $b$, y las potencias de $10$ (con las propiedades de igual base: se suman o restan los exponentes).",
+    "Si el número resultante no queda entre $1$ y $10$, se ajusta: por ejemplo, $12\\cdot10^3=1{,}2\\cdot10^4$ (la coma se movió un lugar a la izquierda, así que el exponente sube en $1$), y $0{,}3\\cdot10^{-5}=3\\cdot10^{-6}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Operaciones",
+     "contenido": "(a\\cdot10^m)(b\\cdot10^n)=(a\\cdot b)\\cdot10^{m+n}\\qquad\\dfrac{a\\cdot10^m}{b\\cdot10^n}=\\dfrac{a}{b}\\cdot10^{m-n}"
+    }
+   ],
+   "pasos": [
+    "Opera los números $a$ y $b$.",
+    "Opera las potencias de $10$.",
+    "Ajusta el resultado para que quede en notación científica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(3\\cdot10^{5})\\cdot(4\\cdot10^{-2})$.",
+     "pasos": [
+      "$3\\cdot4=12$ y $10^{5+(-2)}=10^3$.",
+      "$12\\cdot10^3=1{,}2\\cdot10^4$."
+     ],
+     "resultado": "$\\ro{1{,}2\\cdot10^4}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{8\\cdot10^{4}}{2\\cdot10^{-2}}$.",
+     "pasos": [
+      "$8:2=4$ y $10^{4-(-2)}=10^6$."
+     ],
+     "resultado": "$\\ro{4\\cdot10^{6}}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{1{,}5\\cdot10^{-3}}{5\\cdot10^{2}}$.",
+     "pasos": [
+      "$1{,}5:5=0{,}3$ y $10^{-3-2}=10^{-5}$.",
+      "$0{,}3\\cdot10^{-5}=3\\cdot10^{-6}$."
+     ],
+     "resultado": "$\\ro{3\\cdot10^{-6}}$"
+    }
+   ],
+   "error_frecuente": "Ajustar el exponente en el sentido equivocado: al pasar de $12$ a $1{,}2$ el número se divide por $10$, así que la potencia debe multiplicarse por $10$.",
+   "consejo": "Si $a$ se achica, el exponente crece; si $a$ crece, el exponente baja."
+  },
+  {
+   "subtema": "1M-NUM-POT-12",
+   "objetivo": "Modelar situaciones de crecimiento y decrecimiento con potencias.",
+   "explicacion": [
+    "Si una cantidad inicial $C$ se multiplica por un mismo factor $k$ en cada período (hora, día, año), después de $n$ períodos vale $C\\cdot k^n$.",
+    "Si $k>1$ la cantidad \\textbf{crece} (por ejemplo, se duplica: $k=2$). Si $0<k<1$ la cantidad \\textbf{decrece} (por ejemplo, se reduce a la mitad: $k=\\dfrac12$).",
+    "Un exponente negativo permite «retroceder» en el tiempo: $C\\cdot k^{-2}$ es la cantidad que había dos períodos antes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Modelo",
+     "contenido": "N=C\\cdot k^{n}"
+    }
+   ],
+   "pasos": [
+    "Identifica la cantidad inicial $C$ y el factor $k$.",
+    "Cuenta cuántos períodos $n$ pasan (negativo si se retrocede).",
+    "Calcula $C\\cdot k^n$ y responde con unidades."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cultivo de $200$ bacterias se duplica cada hora. ¿Cuántas hay a las $4$ horas?",
+     "pasos": [
+      "$C=200$, $k=2$, $n=4$.",
+      "$200\\cdot2^4=200\\cdot16=3{.}200$."
+     ],
+     "resultado": "\\ro{$3{.}200$ bacterias}"
+    },
+    {
+     "enunciado": "Una sustancia de $96$ g pierde la mitad de su masa cada día. ¿Cuánto queda a los $3$ días?",
+     "pasos": [
+      "$k=\\dfrac12$, $n=3$.",
+      "$96\\cdot\\dfrac18=12$."
+     ],
+     "resultado": "\\ro{$12$ g}"
+    },
+    {
+     "enunciado": "Hoy hay $3{.}200$ bacterias que se duplican cada hora. ¿Cuántas había hace $2$ horas?",
+     "pasos": [
+      "Se retrocede: $n=-2$.",
+      "$3{.}200\\cdot2^{-2}=\\dfrac{3{.}200}{4}=800$."
+     ],
+     "resultado": "\\ro{$800$ bacterias}"
+    }
+   ],
+   "error_frecuente": "Multiplicar $C\\cdot k\\cdot n$ en lugar de $C\\cdot k^n$: el factor se aplica una vez por cada período.",
+   "consejo": "Comprueba con los primeros períodos: $200\\to400\\to800\\to1{.}600\\to3{.}200$."
+  },
+  {
+   "subtema": "1M-NUM-POT-13",
+   "objetivo": "Resolver problemas que involucran potencias.",
+   "explicacion": [
+    "Para resolver un problema con potencias, aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "Una señal de que hay una potencia es una cantidad que se multiplica \\textbf{repetidamente} por el mismo número: «se duplica», «se reduce a la mitad», «se triplica cada…»."
+   ],
+   "pasos": [
+    "Identifica la cantidad inicial y el factor que se repite.",
+    "Cuenta cuántas veces se repite.",
+    "Calcula con la potencia y comprueba con los primeros períodos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un medicamento pierde la mitad de su efecto cada $6$ horas. Si una dosis tiene $800$ mg activos, ¿cuántos mg quedan activos después de $24$ horas?",
+     "pasos": [
+      "$24$ horas son $4$ períodos de $6$ horas.",
+      "$800\\cdot\\left(\\dfrac12\\right)^4=\\dfrac{800}{16}=50$.",
+      "Comprobación: $800\\to400\\to200\\to100\\to50$ \\checkmark"
+     ],
+     "resultado": "quedan \\ro{$50$ mg}"
+    },
+    {
+     "enunciado": "Una hoja de $0{,}1$ mm de grosor se dobla por la mitad $5$ veces seguidas. ¿Qué grosor tiene el papel doblado?",
+     "pasos": [
+      "Cada doblez duplica el grosor.",
+      "$0{,}1\\cdot2^5=0{,}1\\cdot32=3{,}2$."
+     ],
+     "resultado": "\\ro{$3{,}2$ mm}"
+    },
+    {
+     "enunciado": "Un rumor lo conoce $1$ persona; cada hora, cada persona que lo sabe se lo cuenta a otras $2$ que no lo sabían. ¿Cuántas personas lo saben al cabo de $5$ horas?",
+     "pasos": [
+      "Cada hora, la cantidad se triplica (cada persona más dos nuevas).",
+      "$1\\cdot3^5=243$."
+     ],
+     "resultado": "\\ro{$243$ personas}"
+    }
+   ],
+   "error_frecuente": "Usar como exponente el tiempo total (24) en vez de la cantidad de períodos (4).",
+   "consejo": "Haz una pequeña tabla con los primeros valores para confirmar el patrón."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
