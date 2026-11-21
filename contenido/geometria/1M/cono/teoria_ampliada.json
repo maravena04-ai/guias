@@ -1,0 +1,287 @@
+{
+ "contenido": "1M-GEO-CONO",
+ "bloques": [
+  {
+   "subtema": "1M-GEO-CONO-01",
+   "objetivo": "Reconocer los elementos de una pirámide y relacionarlos con el teorema de Pitágoras.",
+   "explicacion": [
+    "Una \\textbf{pirámide} tiene una base poligonal y caras laterales triangulares que se juntan en un punto llamado \\textbf{cúspide} (o vértice). Se nombra según su base: triangular, cuadrangular, pentagonal, …",
+    "La \\textbf{altura} $h$ es la distancia perpendicular de la cúspide a la base. En una pirámide regular, la \\textbf{apotema} $ap$ es la altura de cada cara lateral, y la \\textbf{apotema basal} $ap_B$ es la distancia del centro de la base al punto medio de un lado.",
+    "La altura, la apotema basal y la apotema forman un triángulo rectángulo, donde la apotema es la hipotenusa: $ap^2=h^2+ap_B^2$. Una pirámide de base con $n$ lados tiene $n+1$ caras, $n+1$ vértices y $2n$ aristas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Pirámide de base $n$",
+     "contenido": "C=n+1\\qquad V=n+1\\qquad A=2n\\qquad ap^2=h^2+ap_B^2"
+    }
+   ],
+   "pasos": [
+    "Identifica la base y cuenta sus lados.",
+    "Ubica el triángulo rectángulo formado por $h$, $ap_B$ y $ap$.",
+    "Aplica Pitágoras para el elemento que falta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una pirámide de base cuadrada tiene lado basal $6$ cm y altura $4$ cm. Calcula su apotema.",
+     "pasos": [
+      "La apotema basal es la mitad del lado: $ap_B=3$.",
+      "$ap=\\sqrt{4^2+3^2}=\\sqrt{25}=5$."
+     ],
+     "resultado": "$ap=\\ro{5}$ cm"
+    },
+    {
+     "enunciado": "Verifica la fórmula de Euler en una pirámide pentagonal.",
+     "pasos": [
+      "$C=5+1=6$, $V=5+1=6$, $A=2\\cdot5=10$.",
+      "$6+6=12=10+2$ \\checkmark"
+     ],
+     "resultado": "$6+6=\\ro{10+2}$"
+    },
+    {
+     "enunciado": "Una pirámide cuadrangular tiene apotema $13$ cm y lado basal $10$ cm. Calcula su altura.",
+     "pasos": [
+      "$ap_B=5$.",
+      "$h=\\sqrt{169-25}=\\sqrt{144}=12$."
+     ],
+     "resultado": "$h=\\ro{12}$ cm"
+    }
+   ],
+   "error_frecuente": "Confundir la altura de la pirámide con la apotema: la apotema está sobre una cara y es más larga.",
+   "consejo": "Dibuja el triángulo rectángulo interior: altura vertical, apotema basal horizontal y apotema inclinada."
+  },
+  {
+   "subtema": "1M-GEO-CONO-02",
+   "objetivo": "Calcular el área total y el volumen de una pirámide.",
+   "explicacion": [
+    "El \\textbf{área lateral} de una pirámide regular es la suma de las áreas de sus caras triangulares, cada una de base igual a un lado basal y altura $ap$. Sumándolas, $A_L=\\dfrac{P_B\\cdot ap}{2}$, donde $P_B$ es el perímetro basal. El área total agrega la base.",
+    "El \\textbf{volumen} de una pirámide es \\textbf{un tercio} del volumen del prisma de igual base y altura: $V=\\dfrac{A_B\\cdot h}{3}$. Se puede comprobar llenando con arena: se necesitan tres pirámides para llenar el prisma, o descomponiendo un cubo en tres pirámides iguales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Pirámide",
+     "contenido": "A_L=\\dfrac{P_B\\cdot ap}{2}\\qquad A_T=A_B+A_L\\qquad V=\\dfrac{A_B\\cdot h}{3}"
+    }
+   ],
+   "pasos": [
+    "Calcula el área basal y el perímetro basal.",
+    "Calcula la apotema si no la tienes (con Pitágoras).",
+    "Aplica las fórmulas de área total y volumen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una pirámide de base cuadrada tiene lado $10$ cm y altura $12$ cm. Calcula su área total y su volumen.",
+     "pasos": [
+      "$ap=\\sqrt{144+25}=13$.",
+      "$A_L=\\dfrac{40\\cdot13}{2}=260$ y $A_B=100$: $A_T=360$.",
+      "$V=\\dfrac{100\\cdot12}{3}=400$."
+     ],
+     "resultado": "$A_T=\\ro{360}$ cm$^2$ y $V=\\ro{400}$ cm$^3$"
+    },
+    {
+     "enunciado": "Una pirámide tiene área basal $30$ cm$^2$ y altura $9$ cm. Calcula su volumen.",
+     "pasos": [
+      "$V=\\dfrac{30\\cdot9}{3}=90$."
+     ],
+     "resultado": "$V=\\ro{90}$ cm$^3$"
+    },
+    {
+     "enunciado": "Un prisma y una pirámide tienen igual base e igual altura. Si el prisma tiene $150$ cm$^3$, ¿cuál es el volumen de la pirámide?",
+     "pasos": [
+      "La pirámide es un tercio del prisma: $150:3$."
+     ],
+     "resultado": "\\ro{$50$ cm$^3$}"
+    }
+   ],
+   "error_frecuente": "Olvidar dividir por $3$ en el volumen, o usar la apotema en vez de la altura.",
+   "consejo": "En el área se usa la apotema; en el volumen, la altura."
+  },
+  {
+   "subtema": "1M-GEO-CONO-03",
+   "objetivo": "Reconocer los elementos del cono y su red.",
+   "explicacion": [
+    "El \\textbf{cono recto} se genera al girar un triángulo rectángulo en torno a uno de sus catetos. Ese cateto es la \\textbf{altura} $h$; el otro cateto es el \\textbf{radio} $r$ de la base; y la hipotenusa que gira es la \\textbf{generatriz} $g$. Por Pitágoras, $g^2=r^2+h^2$.",
+    "En la red, la superficie lateral es un \\textbf{sector circular} de radio $g$. Su arco mide lo mismo que el perímetro de la base, $2\\pi r$.",
+    "El ángulo del sector es la fracción de la circunferencia completa de radio $g$ que ocupa ese arco: $\\theta=360^\\circ\\cdot\\dfrac{r}{g}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cono",
+     "contenido": "g^2=r^2+h^2\\qquad\\theta=360^\\circ\\cdot\\dfrac{r}{g}"
+    }
+   ],
+   "pasos": [
+    "Identifica $r$, $h$ y $g$.",
+    "Calcula el elemento que falta con Pitágoras.",
+    "Para la red, calcula el ángulo del sector."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cono tiene radio $3$ cm y altura $4$ cm. Calcula su generatriz.",
+     "pasos": [
+      "$g=\\sqrt{9+16}=5$."
+     ],
+     "resultado": "$g=\\ro{5}$ cm"
+    },
+    {
+     "enunciado": "Un cono tiene generatriz $10$ cm y radio $6$ cm. Calcula su altura y el ángulo del sector de su red.",
+     "pasos": [
+      "$h=\\sqrt{100-36}=8$.",
+      "$\\theta=360^\\circ\\cdot\\dfrac{6}{10}=216^\\circ$."
+     ],
+     "resultado": "$h=\\ro{8}$ cm y $\\theta=\\ro{216^\\circ}$"
+    },
+    {
+     "enunciado": "El sector de la red de un cono es un semicírculo de radio $12$ cm. ¿Cuál es el radio de la base?",
+     "pasos": [
+      "$\\theta=180^\\circ$: $180=360\\cdot\\dfrac{r}{12}\\Rightarrow r=6$."
+     ],
+     "resultado": "$r=\\ro{6}$ cm"
+    }
+   ],
+   "error_frecuente": "Usar la altura como radio del sector: el radio del sector es la generatriz.",
+   "consejo": "La generatriz siempre es mayor que la altura y que el radio."
+  },
+  {
+   "subtema": "1M-GEO-CONO-04",
+   "objetivo": "Calcular el área lateral y total del cono.",
+   "explicacion": [
+    "El área de un sector circular es $\\dfrac{\\text{arco}\\cdot\\text{radio}}{2}$, como un triángulo de base igual al arco y altura igual al radio. En el cono, el arco es $2\\pi r$ y el radio es $g$: $A_L=\\dfrac{2\\pi r\\cdot g}{2}=\\pi rg$.",
+    "El \\textbf{área total} suma la base circular: $A_T=\\pi r^2+\\pi rg=\\pi r(r+g)$.",
+    "Si no se conoce la generatriz, se calcula primero con Pitágoras."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Área del cono",
+     "contenido": "A_L=\\pi rg\\qquad A_T=\\pi r^2+\\pi rg=\\pi r(r+g)"
+    }
+   ],
+   "pasos": [
+    "Calcula $g$ si no está dada.",
+    "Calcula $A_L=\\pi rg$ y $A_B=\\pi r^2$.",
+    "Suma para el área total; deja el resultado con $\\pi$ o aproxima."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área total de un cono de radio $3$ cm y generatriz $5$ cm.",
+     "pasos": [
+      "$A_B=9\\pi$ y $A_L=\\pi\\cdot3\\cdot5=15\\pi$.",
+      "$9\\pi+15\\pi=24\\pi$."
+     ],
+     "resultado": "$A_T=\\ro{24\\pi}\\approx75{,}4$ cm$^2$"
+    },
+    {
+     "enunciado": "Calcula el área total de un cono de radio $6$ cm y altura $8$ cm.",
+     "pasos": [
+      "$g=10$.",
+      "$A_T=36\\pi+60\\pi=96\\pi$."
+     ],
+     "resultado": "$A_T=\\ro{96\\pi}$ cm$^2$"
+    },
+    {
+     "enunciado": "¿Cuánto papel se necesita para un gorro de cumpleaños cónico de radio $5$ cm y generatriz $20$ cm (sin base)?",
+     "pasos": [
+      "Solo superficie lateral: $\\pi\\cdot5\\cdot20=100\\pi$."
+     ],
+     "resultado": "\\ro{$100\\pi\\approx314$ cm$^2$}"
+    }
+   ],
+   "error_frecuente": "Usar la altura en lugar de la generatriz en $\\pi rg$.",
+   "consejo": "Pregúntate si el problema incluye la base: un gorro o un cucurucho no la tienen."
+  },
+  {
+   "subtema": "1M-GEO-CONO-05",
+   "objetivo": "Calcular el volumen del cono.",
+   "explicacion": [
+    "Así como la pirámide es un tercio del prisma, el \\textbf{cono} es un tercio del \\textbf{cilindro} de igual base y altura: $V=\\dfrac{\\pi r^2h}{3}$.",
+    "Para el volumen se usa la \\textbf{altura}, no la generatriz. Si el dato es la generatriz, primero se calcula la altura con Pitágoras."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Volumen del cono",
+     "contenido": "V=\\dfrac{\\pi r^2h}{3}"
+    }
+   ],
+   "pasos": [
+    "Obtén $r$ y $h$ (con Pitágoras si es necesario).",
+    "Calcula $\\pi r^2h$.",
+    "Divide por $3$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el volumen de un cono de radio $3$ cm y altura $4$ cm.",
+     "pasos": [
+      "$\\dfrac{\\pi\\cdot9\\cdot4}{3}=12\\pi$."
+     ],
+     "resultado": "$V=\\ro{12\\pi}\\approx37{,}7$ cm$^3$"
+    },
+    {
+     "enunciado": "Calcula el volumen de un cono de generatriz $10$ cm y radio $6$ cm.",
+     "pasos": [
+      "$h=\\sqrt{100-36}=8$.",
+      "$V=\\dfrac{\\pi\\cdot36\\cdot8}{3}=96\\pi$."
+     ],
+     "resultado": "$V=\\ro{96\\pi}$ cm$^3$"
+    },
+    {
+     "enunciado": "¿Cuántos conos de radio $2$ cm y altura $6$ cm se llenan con el agua de un cilindro de igual radio y altura?",
+     "pasos": [
+      "El cilindro tiene el triple del volumen del cono."
+     ],
+     "resultado": "\\ro{$3$ conos}"
+    }
+   ],
+   "error_frecuente": "Calcular el volumen con la generatriz: con $g=10$ en vez de $h=8$ el resultado queda mayor.",
+   "consejo": "Cono y pirámide: «base por altura, dividido por tres»."
+  },
+  {
+   "subtema": "1M-GEO-CONO-06",
+   "objetivo": "Calcular volumen y área de cuerpos compuestos con pirámides, conos y cilindros.",
+   "explicacion": [
+    "Silos, lápices, conos de helado y casas con techo son \\textbf{cuerpos compuestos}: se descomponen en cuerpos conocidos.",
+    "Los volúmenes de las partes se \\textbf{suman}, o se \\textbf{restan} si hay un hueco. Para el área exterior, solo se suman las superficies que quedan a la vista: la cara donde se pegan dos partes no se cuenta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cuerpos compuestos",
+     "contenido": "V=V_1+V_2\\qquad A_{\\text{ext}}=\\text{superficies a la vista}"
+    }
+   ],
+   "pasos": [
+    "Separa el cuerpo en partes conocidas.",
+    "Calcula el volumen (o área visible) de cada parte.",
+    "Suma o resta según corresponda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un silo es un cilindro de radio $3$ m y altura $10$ m con un techo cónico de $4$ m de altura. Calcula su volumen.",
+     "pasos": [
+      "Cilindro: $\\pi\\cdot9\\cdot10=90\\pi$.",
+      "Cono: $\\dfrac{\\pi\\cdot9\\cdot4}{3}=12\\pi$.",
+      "Total: $102\\pi$."
+     ],
+     "resultado": "$V=\\ro{102\\pi}\\approx320{,}4$ m$^3$"
+    },
+    {
+     "enunciado": "A un cilindro se le quita un cono de igual base y altura. ¿Qué fracción del cilindro queda?",
+     "pasos": [
+      "El cono es $\\dfrac13$ del cilindro.",
+      "Queda $1-\\dfrac13$."
+     ],
+     "resultado": "queda $\\ro{\\dfrac{2}{3}}$ del cilindro"
+    },
+    {
+     "enunciado": "Un helado es un cono de radio $3$ cm y altura $10$ cm con una semiesfera de radio $3$ cm encima. Calcula su volumen.",
+     "pasos": [
+      "Cono: $\\dfrac{\\pi\\cdot9\\cdot10}{3}=30\\pi$.",
+      "Semiesfera: $\\dfrac12\\cdot\\dfrac43\\pi\\cdot27=18\\pi$.",
+      "Total: $48\\pi$."
+     ],
+     "resultado": "$V=\\ro{48\\pi}\\approx150{,}8$ cm$^3$"
+    }
+   ],
+   "error_frecuente": "Sumar las áreas totales de las partes: la base del cono pegada al cilindro no está a la vista.",
+   "consejo": "Haz un dibujo y colorea solo lo que se ve desde afuera."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

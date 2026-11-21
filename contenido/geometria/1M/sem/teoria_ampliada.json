@@ -1,0 +1,335 @@
+{
+ "contenido": "1M-GEO-SEM",
+ "bloques": [
+  {
+   "subtema": "1M-GEO-SEM-01",
+   "objetivo": "Reconocer figuras semejantes y calcular la razón de semejanza.",
+   "explicacion": [
+    "Dos polígonos son \\textbf{semejantes} (se escribe $\\sim$) si tienen la misma forma: sus ángulos correspondientes son iguales y sus lados \\textbf{homólogos} (correspondientes) son proporcionales.",
+    "La constante de proporcionalidad $k$ entre los lados es la \\textbf{razón de semejanza}. Si $k>1$ la segunda figura es una ampliación de la primera; si $k<1$, una reducción.",
+    "El orden de las letras indica la correspondencia: en $\\triangle ABC\\sim\\triangle DEF$, $A$ corresponde a $D$, $B$ a $E$ y $C$ a $F$; así, $\\overline{AB}$ es homólogo de $\\overline{DE}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Semejanza",
+     "contenido": "\\triangle ABC\\sim\\triangle DEF\\ \\Leftrightarrow\\ \\dfrac{\\overline{DE}}{\\overline{AB}}=\\dfrac{\\overline{EF}}{\\overline{BC}}=\\dfrac{\\overline{DF}}{\\overline{AC}}=k"
+    }
+   ],
+   "pasos": [
+    "Identifica los lados homólogos (por el orden de las letras o por los ángulos).",
+    "Calcula los cocientes entre lados homólogos.",
+    "Si todos son iguales, la figura es semejante y ese valor es $k$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Son semejantes un rectángulo de $4\\times6$ y otro de $6\\times9$?",
+     "pasos": [
+      "Ángulos: todos rectos.",
+      "$\\dfrac64=1{,}5$ y $\\dfrac96=1{,}5$."
+     ],
+     "resultado": "\\ro{sí}, con razón $1{,}5$"
+    },
+    {
+     "enunciado": "Si $\\triangle ABC\\sim\\triangle DEF$ con $\\overline{AB}=6$, $\\overline{DE}=9$ y $\\overline{BC}=8$, calcula $\\overline{EF}$.",
+     "pasos": [
+      "$k=\\dfrac96=1{,}5$.",
+      "$\\overline{EF}=1{,}5\\cdot8=12$."
+     ],
+     "resultado": "$\\overline{EF}=\\ro{12}$"
+    },
+    {
+     "enunciado": "¿Son semejantes un rectángulo de $2\\times3$ y otro de $4\\times5$?",
+     "pasos": [
+      "$\\dfrac42=2$ y $\\dfrac53\\approx1{,}67$: distintos."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Pensar que dos rectángulos siempre son semejantes porque tienen ángulos iguales: además, los lados deben ser proporcionales.",
+   "consejo": "Compara siempre el lado mayor con el mayor y el menor con el menor."
+  },
+  {
+   "subtema": "1M-GEO-SEM-02",
+   "objetivo": "Relacionar la razón de semejanza con perímetros, áreas y volúmenes.",
+   "explicacion": [
+    "Si dos figuras son semejantes con razón $k$, \\textbf{todos} sus elementos lineales (lados, perímetros, alturas, radios, diagonales) están en razón $k$.",
+    "Las \\textbf{áreas} están en razón $k^2$, porque cada área depende de dos longitudes. Si son cuerpos, los \\textbf{volúmenes} están en razón $k^3$, porque dependen de tres longitudes.",
+    "Por ejemplo, si se duplican todas las medidas de una caja, su superficie se multiplica por $4$ y su volumen por $8$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Razones",
+     "contenido": "\\dfrac{P'}{P}=k\\qquad\\dfrac{A'}{A}=k^2\\qquad\\dfrac{V'}{V}=k^3"
+    }
+   ],
+   "pasos": [
+    "Determina $k$ a partir de dos longitudes homólogas.",
+    "Elige la potencia según la magnitud: $k$, $k^2$ o $k^3$.",
+    "Multiplica o divide según corresponda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos figuras semejantes tienen razón $\\dfrac{2}{5}$ (menor a mayor). Si el perímetro mayor es $60$ cm, ¿cuál es el menor?",
+     "pasos": [
+      "$P_{\\text{menor}}=\\dfrac25\\cdot60=24$."
+     ],
+     "resultado": "\\ro{$24$ cm}"
+    },
+    {
+     "enunciado": "Dos botellas semejantes miden $20$ y $30$ cm de alto. Si la menor contiene $400$ mL, ¿cuánto contiene la mayor?",
+     "pasos": [
+      "$k=\\dfrac{30}{20}=1{,}5$.",
+      "Volumen: $1{,}5^3=3{,}375$.",
+      "$400\\cdot3{,}375=1{.}350$."
+     ],
+     "resultado": "\\ro{$1{.}350$ mL}"
+    },
+    {
+     "enunciado": "Dos triángulos semejantes tienen áreas $18$ y $50$ cm$^2$. ¿Cuál es la razón entre sus lados?",
+     "pasos": [
+      "$k^2=\\dfrac{50}{18}=\\dfrac{25}{9}$.",
+      "$k=\\dfrac53$."
+     ],
+     "resultado": "$k=\\ro{\\dfrac{5}{3}}$"
+    }
+   ],
+   "error_frecuente": "Usar $k$ para áreas o volúmenes: con alturas $20$ y $30$, la botella mayor no contiene $600$ mL.",
+   "consejo": "Dimensión de la magnitud = exponente de $k$: longitud $1$, área $2$, volumen $3$."
+  },
+  {
+   "subtema": "1M-GEO-SEM-03",
+   "objetivo": "Aplicar los criterios de semejanza de triángulos.",
+   "explicacion": [
+    "Para probar que dos triángulos son semejantes no es necesario comprobar todos los ángulos y lados: basta con uno de estos \\textbf{criterios}.",
+    "\\textbf{AA}: dos pares de ángulos iguales (el tercero es igual automáticamente, porque suman $180^\\circ$). \\textbf{LAL}: dos pares de lados proporcionales y el ángulo comprendido entre ellos igual. \\textbf{LLL}: los tres pares de lados proporcionales.",
+    "Una vez probada la semejanza, se pueden calcular lados desconocidos con la razón $k$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Criterios",
+     "contenido": "\\text{AA}\\qquad\\text{LAL}\\qquad\\text{LLL}"
+    }
+   ],
+   "pasos": [
+    "Revisa qué datos tienes: ángulos, lados o ambos.",
+    "Elige el criterio que se puede verificar con esos datos.",
+    "Verifica y concluye."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Son semejantes los triángulos de lados $6$, $8$, $12$ y $9$, $12$, $18$?",
+     "pasos": [
+      "Ordenados: $\\dfrac96=\\dfrac{12}{8}=\\dfrac{18}{12}=1{,}5$."
+     ],
+     "resultado": "\\ro{sí}, por \\ro{LLL}"
+    },
+    {
+     "enunciado": "Un triángulo tiene ángulos $40^\\circ$ y $75^\\circ$; otro tiene $65^\\circ$ y $40^\\circ$. ¿Son semejantes?",
+     "pasos": [
+      "Tercer ángulo del primero: $180-40-75=65^\\circ$.",
+      "Ambos tienen $40^\\circ$ y $65^\\circ$."
+     ],
+     "resultado": "\\ro{sí}, por \\ro{AA}"
+    },
+    {
+     "enunciado": "Dos triángulos tienen un ángulo de $50^\\circ$ comprendido entre lados $4$ y $6$ en uno, y $6$ y $9$ en el otro. ¿Son semejantes?",
+     "pasos": [
+      "$\\dfrac64=\\dfrac96=1{,}5$ y el ángulo comprendido es igual."
+     ],
+     "resultado": "\\ro{sí}, por \\ro{LAL}"
+    }
+   ],
+   "error_frecuente": "Usar LAL con un ángulo que no está entre los dos lados proporcionales.",
+   "consejo": "Con ángulos, piensa en AA; con tres lados, LLL; con mezcla, LAL."
+  },
+  {
+   "subtema": "1M-GEO-SEM-04",
+   "objetivo": "Aplicar situaciones de semejanza que se deducen del criterio AA.",
+   "explicacion": [
+    "Del criterio AA se deducen varios casos: dos triángulos equiláteros siempre son semejantes; dos triángulos rectángulos con un ángulo agudo igual también; y dos isósceles con igual ángulo del vértice.",
+    "Una recta \\textbf{paralela} a un lado de un triángulo determina un triángulo pequeño semejante al original, porque los ángulos correspondientes entre paralelas son iguales.",
+    "Dos segmentos que se cortan entre dos paralelas forman dos triángulos semejantes opuestos por el vértice (figura de «reloj de arena»)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Paralela a un lado",
+     "contenido": "\\overline{DE}\\parallel\\overline{BC}\\ \\Rightarrow\\ \\dfrac{\\overline{AD}}{\\overline{AB}}=\\dfrac{\\overline{AE}}{\\overline{AC}}=\\dfrac{\\overline{DE}}{\\overline{BC}}"
+    }
+   ],
+   "pasos": [
+    "Identifica los dos triángulos semejantes y sus vértices correspondientes.",
+    "Plantea la proporción con lados homólogos.",
+    "Despeja el lado desconocido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En $\\triangle ABC$, $\\overline{DE}\\parallel\\overline{BC}$ con $D$ en $\\overline{AB}$. Si $\\overline{AD}=4$, $\\overline{DB}=6$ y $\\overline{BC}=15$, calcula $\\overline{DE}$.",
+     "pasos": [
+      "$\\overline{AB}=4+6=10$.",
+      "$\\dfrac{\\overline{DE}}{15}=\\dfrac{4}{10}\\Rightarrow\\overline{DE}=6$."
+     ],
+     "resultado": "$\\overline{DE}=\\ro{6}$"
+    },
+    {
+     "enunciado": "En un «reloj de arena», $\\overline{AB}\\parallel\\overline{CD}$ y los segmentos se cortan en $P$. Si $\\overline{PA}=4$, $\\overline{PC}=10$ y $\\overline{AB}=6$, calcula $\\overline{CD}$.",
+     "pasos": [
+      "$\\triangle PAB\\sim\\triangle PCD$ con $k=\\dfrac{10}{4}=2{,}5$.",
+      "$\\overline{CD}=2{,}5\\cdot6=15$."
+     ],
+     "resultado": "$\\overline{CD}=\\ro{15}$"
+    },
+    {
+     "enunciado": "¿Son semejantes dos triángulos rectángulos si uno tiene un ángulo de $35^\\circ$ y el otro uno de $55^\\circ$?",
+     "pasos": [
+      "El primero tiene ángulos $90^\\circ$, $35^\\circ$ y $55^\\circ$.",
+      "Comparte $90^\\circ$ y $55^\\circ$ con el segundo."
+     ],
+     "resultado": "\\ro{sí}, por AA"
+    }
+   ],
+   "error_frecuente": "Usar $\\overline{DB}$ en lugar de $\\overline{AB}$ en la proporción: hay que comparar el triángulo pequeño con el grande completo.",
+   "consejo": "Dibuja los dos triángulos por separado, con sus vértices correspondientes en la misma posición."
+  },
+  {
+   "subtema": "1M-GEO-SEM-05",
+   "objetivo": "Aplicar el teorema de Tales y dividir segmentos en una razón dada.",
+   "explicacion": [
+    "El \\textbf{teorema de Tales} dice que si tres o más rectas paralelas son cortadas por dos transversales, los segmentos que determinan en una transversal son proporcionales a los segmentos correspondientes en la otra.",
+    "El recíproco también es válido: si los segmentos son proporcionales, las rectas son paralelas.",
+    "Con Tales se puede dividir un segmento en partes proporcionales usando regla y compás: se traza una semirrecta auxiliar, se marcan partes iguales y se trazan paralelas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema de Tales",
+     "contenido": "L_1\\parallel L_2\\parallel L_3\\ \\Rightarrow\\ \\dfrac{a}{b}=\\dfrac{c}{d}"
+    }
+   ],
+   "pasos": [
+    "Identifica los segmentos correspondientes en cada transversal.",
+    "Plantea la proporción.",
+    "Despeja y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Tres paralelas cortan a dos transversales. En la primera se forman segmentos $a=3$ y $b=5$; en la segunda, $c=4{,}5$ y $d$. Calcula $d$.",
+     "pasos": [
+      "$\\dfrac35=\\dfrac{4{,}5}{d}$.",
+      "$3d=22{,}5\\Rightarrow d=7{,}5$."
+     ],
+     "resultado": "$d=\\ro{7{,}5}$"
+    },
+    {
+     "enunciado": "Divide un segmento de $12$ cm en la razón $1:2$.",
+     "pasos": [
+      "$3$ partes iguales de $4$ cm.",
+      "$1\\cdot4$ y $2\\cdot4$."
+     ],
+     "resultado": "\\ro{$4$ cm} y \\ro{$8$ cm}"
+    },
+    {
+     "enunciado": "En dos transversales se forman segmentos $6$ y $9$, y $8$ y $12$. ¿Son paralelas las rectas?",
+     "pasos": [
+      "$\\dfrac69=\\dfrac23$ y $\\dfrac{8}{12}=\\dfrac23$: son proporcionales."
+     ],
+     "resultado": "\\ro{sí}, por el recíproco de Tales"
+    }
+   ],
+   "error_frecuente": "Mezclar segmentos de distintas transversales en la misma razón de forma desordenada.",
+   "consejo": "Escribe la proporción como «arriba/abajo en una = arriba/abajo en la otra»."
+  },
+  {
+   "subtema": "1M-GEO-SEM-06",
+   "objetivo": "Aplicar el teorema de Euclides en triángulos rectángulos.",
+   "explicacion": [
+    "En un triángulo rectángulo, la altura $h$ trazada sobre la hipotenusa $c$ la divide en dos segmentos: $p$ y $q$, las \\textbf{proyecciones} de los catetos $a$ y $b$ sobre la hipotenusa.",
+    "Esa altura forma dos triángulos rectángulos más pequeños, semejantes entre sí y al original (por AA). De esas semejanzas salen las relaciones del \\textbf{teorema de Euclides}: la altura al cuadrado es el producto de las proyecciones, $h^2=pq$; y cada cateto al cuadrado es la hipotenusa por su proyección, $a^2=cp$ y $b^2=cq$.",
+    "Además, comparando dos formas de calcular el área, $h=\\dfrac{ab}{c}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema de Euclides",
+     "contenido": "h^2=p\\cdot q\\qquad a^2=c\\cdot p\\qquad b^2=c\\cdot q\\qquad h=\\dfrac{a\\cdot b}{c}"
+    }
+   ],
+   "pasos": [
+    "Identifica la hipotenusa, la altura y las proyecciones.",
+    "Elige la relación que conecta los datos con la incógnita.",
+    "Calcula y verifica con Pitágoras."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En un triángulo rectángulo, las proyecciones de los catetos miden $p=16$ y $q=9$. Calcula $h$, $a$ y $b$.",
+     "pasos": [
+      "$h^2=16\\cdot9=144\\Rightarrow h=12$.",
+      "$c=25$; $a^2=25\\cdot16=400\\Rightarrow a=20$.",
+      "$b^2=25\\cdot9=225\\Rightarrow b=15$."
+     ],
+     "resultado": "$h=\\ro{12}$, $a=\\ro{20}$, $b=\\ro{15}$"
+    },
+    {
+     "enunciado": "Un triángulo rectángulo tiene catetos $8$ y $6$ e hipotenusa $10$. Calcula la altura sobre la hipotenusa.",
+     "pasos": [
+      "$h=\\dfrac{8\\cdot6}{10}=4{,}8$."
+     ],
+     "resultado": "$h=\\ro{4{,}8}$"
+    },
+    {
+     "enunciado": "La hipotenusa mide $13$ y la proyección de un cateto, $\\dfrac{25}{13}$. Calcula ese cateto.",
+     "pasos": [
+      "$a^2=13\\cdot\\dfrac{25}{13}=25$."
+     ],
+     "resultado": "$a=\\ro{5}$"
+    }
+   ],
+   "error_frecuente": "Asociar a cada cateto la proyección equivocada: la proyección de $a$ es el segmento adyacente a $a$.",
+   "consejo": "Comprueba que $p+q=c$ y que $a^2+b^2=c^2$."
+  },
+  {
+   "subtema": "1M-GEO-SEM-07",
+   "objetivo": "Resolver problemas de alturas inaccesibles con sombras, espejos y escalas.",
+   "explicacion": [
+    "Los rayos del sol llegan \\textbf{paralelos}, así que, a la misma hora, un objeto vertical y su sombra forman un triángulo rectángulo semejante al que forma otro objeto con su sombra. Así se puede medir la altura de un árbol o un edificio sin subir a él.",
+    "En un \\textbf{espejo} plano en el suelo, el ángulo de incidencia es igual al de reflexión; por eso la persona y el objeto forman con el espejo dos triángulos semejantes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Sombras",
+     "contenido": "\\dfrac{\\text{altura}_1}{\\text{sombra}_1}=\\dfrac{\\text{altura}_2}{\\text{sombra}_2}"
+    }
+   ],
+   "pasos": [
+    "Dibuja los dos triángulos rectángulos semejantes.",
+    "Plantea la proporción con alturas y distancias horizontales.",
+    "Despeja la altura desconocida."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una persona de $1{,}6$ m proyecta una sombra de $2$ m. A la misma hora, un árbol proyecta una sombra de $15$ m. ¿Cuánto mide el árbol?",
+     "pasos": [
+      "$\\dfrac{1{,}6}{2}=\\dfrac{x}{15}$.",
+      "$x=0{,}8\\cdot15=12$."
+     ],
+     "resultado": "\\ro{$12$ m}"
+    },
+    {
+     "enunciado": "Un espejo en el suelo está a $6$ m de un árbol. Una persona, a $1{,}5$ m del espejo, ve en él la copa del árbol. Sus ojos están a $1{,}6$ m del suelo. ¿Cuánto mide el árbol?",
+     "pasos": [
+      "$\\dfrac{1{,}6}{1{,}5}=\\dfrac{x}{6}$.",
+      "$x=\\dfrac{1{,}6\\cdot6}{1{,}5}=6{,}4$."
+     ],
+     "resultado": "\\ro{$6{,}4$ m}"
+    },
+    {
+     "enunciado": "Un poste de $3$ m proyecta una sombra de $4$ m. ¿Cuál es la sombra de un edificio de $24$ m a la misma hora?",
+     "pasos": [
+      "$\\dfrac34=\\dfrac{24}{s}\\Rightarrow s=32$."
+     ],
+     "resultado": "\\ro{$32$ m}"
+    }
+   ],
+   "error_frecuente": "Mezclar en la proporción la altura de un objeto con la sombra del otro en el mismo lado.",
+   "consejo": "Escribe la proporción «altura sobre sombra» para ambos objetos."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
