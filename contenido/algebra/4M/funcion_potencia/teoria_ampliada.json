@@ -1,0 +1,364 @@
+{
+ "contenido": "4M-ALG-POT",
+ "bloques": [
+  {
+   "subtema": "4M-ALG-POT-01",
+   "objetivo": "Reconocer y evaluar funciones potencia.",
+   "explicacion": [
+    "Una \\textbf{función potencia} tiene la forma $f(x)=ax^n$, con $a\\neq0$ y $n$ entero. La variable está en la \\textbf{base} y el exponente es fijo: al revés de la función exponencial, donde la variable está en el exponente.",
+    "Si $n<0$, la potencia es una fracción: $ax^n=\\dfrac{a}{x^{|n|}}$. Al evaluar, primero se calcula la potencia y después se multiplica por $a$, cuidando los signos de las bases negativas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función potencia",
+     "contenido": "f(x)=ax^n,\\quad a\\ne0,\\ n\\in\\mathbb{Z}"
+    }
+   ],
+   "pasos": [
+    "Reemplaza $x$ entre paréntesis.",
+    "Calcula la potencia.",
+    "Multiplica por $a$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $f(x)=2x^{-3}$, calcula $f\\left(\\dfrac12\\right)$.",
+     "pasos": [
+      "$\\left(\\dfrac12\\right)^{-3}=2^3=8$.",
+      "$2\\cdot8$."
+     ],
+     "resultado": "$\\ro{16}$"
+    },
+    {
+     "enunciado": "Si $g(x)=-3x^2$, calcula $g(-2)$.",
+     "pasos": [
+      "$(-2)^2=4$.",
+      "$-3\\cdot4$."
+     ],
+     "resultado": "$\\ro{-12}$"
+    },
+    {
+     "enunciado": "¿Cuáles son funciones potencia: $f(x)=5x^4$, $g(x)=4^x$, $h(x)=\\dfrac{3}{x^2}$?",
+     "pasos": [
+      "$g$ tiene la variable en el exponente.",
+      "$h(x)=3x^{-2}$."
+     ],
+     "resultado": "\\ro{$f$ y $h$}"
+    }
+   ],
+   "error_frecuente": "Calcular $-3\\cdot(-2)^2$ como $(-3\\cdot-2)^2=36$.",
+   "consejo": "Potencia primero, coeficiente después."
+  },
+  {
+   "subtema": "4M-ALG-POT-02",
+   "objetivo": "Analizar la función potencia con exponente natural par.",
+   "explicacion": [
+    "Si $n$ es par y positivo, $f(x)=x^n$ nunca es negativa, porque una potencia par de cualquier número es positiva o cero. Su dominio es $\\mathbb R$ y su recorrido $\\left[0,+\\infty\\right[$.",
+    "Es una función \\textbf{par}: $f(-x)=f(x)$, por eso es simétrica respecto del eje $Y$. Decrece en $\\left]-\\infty,0\\right]$, crece en $\\left[0,+\\infty\\right[$ y pasa por $(-1,1)$, $(0,0)$ y $(1,1)$.",
+    "Mientras mayor es $n$, la gráfica es más plana cerca de $0$ y más empinada fuera de $[-1,1]$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Exponente par",
+     "contenido": "\\mathrm{Dom}=\\mathbb{R},\\ \\ \\mathrm{Rec}=\\left[0,+\\infty\\right[,\\ \\ f(-x)=f(x)"
+    }
+   ],
+   "pasos": [
+    "Verifica que $n$ sea par.",
+    "Usa la simetría: $f(-x)=f(x)$.",
+    "Ubica el mínimo en $(0,0)$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para $f(x)=x^4$, calcula $f(-2)$ y $f(2)$.",
+     "pasos": [
+      "$(-2)^4=16$ y $2^4=16$."
+     ],
+     "resultado": "ambos valen $\\ro{16}$; mínimo en $(0,0)$"
+    },
+    {
+     "enunciado": "Compara $x^2$ y $x^4$ en $x=\\dfrac12$ y en $x=2$.",
+     "pasos": [
+      "En $\\dfrac12$: $\\dfrac14$ y $\\dfrac1{16}$.",
+      "En $2$: $4$ y $16$."
+     ],
+     "resultado": "$x^4$ es \\ro{más plana} cerca de $0$ y \\ro{más empinada} lejos"
+    },
+    {
+     "enunciado": "¿Tiene solución $x^6=-1$ en los reales?",
+     "pasos": [
+      "El recorrido de $x^6$ es $\\left[0,+\\infty\\right[$."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Calcular $(-2)^4$ como $-16$.",
+   "consejo": "Exponente par: la gráfica tiene forma de «U»."
+  },
+  {
+   "subtema": "4M-ALG-POT-03",
+   "objetivo": "Analizar la función potencia con exponente natural impar.",
+   "explicacion": [
+    "Si $n$ es impar y positivo, $f(x)=x^n$ conserva el signo de $x$: es negativa para $x<0$ y positiva para $x>0$. Su dominio y su recorrido son $\\mathbb R$.",
+    "Es una función \\textbf{impar}: $f(-x)=-f(x)$, por eso es simétrica respecto del origen. Es creciente en todo su dominio y pasa por $(-1,-1)$, $(0,0)$ y $(1,1)$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Exponente impar",
+     "contenido": "\\mathrm{Dom}=\\mathrm{Rec}=\\mathbb{R},\\ \\ f(-x)=-f(x)"
+    }
+   ],
+   "pasos": [
+    "Verifica que $n$ sea impar.",
+    "Usa la simetría: $f(-x)=-f(x)$.",
+    "Describe: creciente, pasa por el origen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para $f(x)=x^3$, calcula $f(-2)$ y $f(2)$.",
+     "pasos": [
+      "$(-2)^3=-8$ y $2^3=8$."
+     ],
+     "resultado": "$f(-2)=\\ro{-8}$ y $f(2)=\\ro{8}$"
+    },
+    {
+     "enunciado": "Demuestra que $f(x)=x^5$ es impar.",
+     "pasos": [
+      "$f(-x)=(-x)^5=-x^5=-f(x)$."
+     ],
+     "resultado": "\\ro{es impar}; $f(-1)=-1$ y $f(1)=1$"
+    },
+    {
+     "enunciado": "Resuelve $x^3=-27$.",
+     "pasos": [
+      "El recorrido es $\\mathbb R$ y la función es creciente: hay una única solución."
+     ],
+     "resultado": "$\\ro{x=-3}$"
+    }
+   ],
+   "error_frecuente": "Confundir la simetría impar (respecto del origen) con la par (respecto del eje $Y$).",
+   "consejo": "Exponente impar: la gráfica sube de izquierda a derecha."
+  },
+  {
+   "subtema": "4M-ALG-POT-04",
+   "objetivo": "Analizar la función potencia con exponente entero negativo.",
+   "explicacion": [
+    "Si $n<0$, $f(x)=x^n=\\dfrac{1}{x^{|n|}}$ no está definida en $0$: su dominio es $\\mathbb R-\\{0\\}$.",
+    "Cerca de $0$ los valores crecen sin límite y lejos de $0$ se acercan a $0$: tiene \\textbf{asíntotas} $x=0$ e $y=0$.",
+    "Si $|n|$ es impar (como $\\dfrac1x$), la función es impar y su recorrido es $\\mathbb R-\\{0\\}$. Si $|n|$ es par (como $\\dfrac{1}{x^2}$), es par y su recorrido es $\\left]0,+\\infty\\right[$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Exponente negativo",
+     "contenido": "x^{-n}=\\dfrac{1}{x^n},\\ \\ x\\ne0\\qquad\\text{asíntotas }x=0\\ \\text{e}\\ y=0"
+    }
+   ],
+   "pasos": [
+    "Escribe la función como fracción.",
+    "Excluye $x=0$ del dominio.",
+    "Según la paridad de $|n|$, determina simetría y recorrido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe $f(x)=\\dfrac{1}{x^2}$.",
+     "pasos": [
+      "$|n|=2$ par; siempre positiva."
+     ],
+     "resultado": "par; asíntotas $x=0$ e $y=0$; recorrido $\\ro{\\left]0,+\\infty\\right[}$"
+    },
+    {
+     "enunciado": "Describe $f(x)=x^{-3}$ y calcula $f(-1)$ y $f(2)$.",
+     "pasos": [
+      "$f(x)=\\dfrac{1}{x^3}$; $|n|=3$ impar."
+     ],
+     "resultado": "impar; $f(-1)=-1$, $f(2)=\\dfrac18$; recorrido $\\ro{\\mathbb{R}-\\{0\\}}$"
+    },
+    {
+     "enunciado": "¿Qué pasa con $f(x)=\\dfrac1x$ cuando $x$ toma los valores $0{,}1$; $0{,}01$; $0{,}001$?",
+     "pasos": [
+      "$f=10$; $100$; $1{.}000$."
+     ],
+     "resultado": "crece \\ro{sin límite}: asíntota $x=0$"
+    }
+   ],
+   "error_frecuente": "Incluir $x=0$ en el dominio.",
+   "consejo": "Una tabla con valores cercanos a $0$ y muy grandes muestra las asíntotas."
+  },
+  {
+   "subtema": "4M-ALG-POT-05",
+   "objetivo": "Describir el efecto del coeficiente $a$ en la función potencia.",
+   "explicacion": [
+    "El coeficiente $a$ multiplica todas las imágenes de $x^n$. Si $|a|>1$, la gráfica se \\textbf{estira} verticalmente; si $0<|a|<1$, se \\textbf{comprime}.",
+    "Si $a<0$, la gráfica se \\textbf{refleja} respecto del eje $X$: cambian la monotonía y el recorrido (por ejemplo, $\\left[0,+\\infty\\right[$ pasa a $\\left]-\\infty,0\\right]$)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Efecto de $a$",
+     "contenido": "|a|>1:\\ \\text{estira}\\qquad0<|a|<1:\\ \\text{comprime}\\qquad a<0:\\ \\text{refleja respecto del eje }X"
+    }
+   ],
+   "pasos": [
+    "Compara $|a|$ con $1$.",
+    "Mira el signo de $a$.",
+    "Ajusta el recorrido y la monotonía."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe $f(x)=-2x^2$ respecto de $y=x^2$.",
+     "pasos": [
+      "$|a|=2$: estira; $a<0$: refleja."
+     ],
+     "resultado": "recorrido $\\ro{\\left]-\\infty,0\\right]}$; máximo en $(0,0)$"
+    },
+    {
+     "enunciado": "Describe $f(x)=\\dfrac{1}{2}x^3$ respecto de $y=x^3$.",
+     "pasos": [
+      "$f(2)=4$ en vez de $8$."
+     ],
+     "resultado": "\\ro{compresión} vertical a la mitad; sigue creciente, recorrido $\\mathbb R$"
+    },
+    {
+     "enunciado": "Describe $f(x)=-\\dfrac{1}{x}$.",
+     "pasos": [
+      "$a=-1$ refleja $\\dfrac1x$."
+     ],
+     "resultado": "queda en los cuadrantes \\ro{II y IV}"
+    }
+   ],
+   "error_frecuente": "Pensar que $a<0$ refleja respecto del eje $Y$.",
+   "consejo": "Evalúa en $x=1$: la imagen es $a$."
+  },
+  {
+   "subtema": "4M-ALG-POT-06",
+   "objetivo": "Resumir las características de la función potencia según $n$ y $a$.",
+   "explicacion": [
+    "Las características de $f(x)=ax^n$ dependen de tres datos: la \\textbf{paridad} de $n$ (simetría), el \\textbf{signo} de $n$ (si hay asíntotas) y el \\textbf{signo} de $a$ (reflexión).",
+    "Con $n$ par la función es par; con $n$ impar, impar. Con $n$ negativo se excluye el $0$ y aparecen asíntotas. Con $a<0$ todo se refleja respecto del eje $X$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Paridad",
+     "contenido": "f(-x)=f(x):\\ \\text{par}\\qquad f(-x)=-f(x):\\ \\text{impar}"
+    }
+   ],
+   "pasos": [
+    "Clasifica $n$: par o impar, positivo o negativo.",
+    "Mira el signo de $a$.",
+    "Escribe dominio, recorrido, simetría y monotonía."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Describe $f(x)=3x^4$.",
+     "pasos": [
+      "$n$ par positivo, $a>0$."
+     ],
+     "resultado": "Dom $\\mathbb R$; Rec $\\ro{\\left[0,+\\infty\\right[}$; par; mínimo en $(0,0)$"
+    },
+    {
+     "enunciado": "Describe $f(x)=2x^{-2}$.",
+     "pasos": [
+      "$n$ par negativo, $a>0$."
+     ],
+     "resultado": "Dom $\\mathbb R-\\{0\\}$; Rec $\\ro{\\left]0,+\\infty\\right[}$; par; asíntotas $x=0$, $y=0$"
+    },
+    {
+     "enunciado": "Describe $f(x)=-x^{-1}$.",
+     "pasos": [
+      "$n$ impar negativo, $a<0$."
+     ],
+     "resultado": "Dom y Rec $\\mathbb R-\\{0\\}$; impar; \\ro{creciente} en cada intervalo"
+    }
+   ],
+   "error_frecuente": "Decir que $\\dfrac1x$ es decreciente en todo su dominio: lo es en cada intervalo por separado.",
+   "consejo": "Arma una tabla con las cuatro combinaciones de $n$ y úsala como referencia."
+  },
+  {
+   "subtema": "4M-ALG-POT-07",
+   "objetivo": "Aplicar traslaciones a la función potencia.",
+   "explicacion": [
+    "En $f(x)=a(x-h)^n+k$, la gráfica de $ax^n$ se traslada $h$ unidades horizontalmente y $k$ verticalmente. El punto $(0,0)$ pasa a $(h,k)$.",
+    "Si $n<0$, las asíntotas también se trasladan: pasan a ser $x=h$ e $y=k$, y el dominio excluye $x=h$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Traslaciones",
+     "contenido": "f(x)=a(x-h)^n+k\\qquad(0,0)\\to(h,k)"
+    }
+   ],
+   "pasos": [
+    "Identifica $h$ (signo contrario al del paréntesis) y $k$.",
+    "Traslada el punto clave o las asíntotas.",
+    "Ajusta dominio y recorrido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Determina las asíntotas de $f(x)=\\dfrac{1}{x-2}+3$.",
+     "pasos": [
+      "$h=2$, $k=3$."
+     ],
+     "resultado": "$\\ro{x=2}$ e $\\ro{y=3}$"
+    },
+    {
+     "enunciado": "Analiza $f(x)=(x+1)^2-4$.",
+     "pasos": [
+      "$h=-1$, $k=-4$: $(0,0)$ pasa a $(-1,-4)$."
+     ],
+     "resultado": "mínimo en $\\ro{(-1,-4)}$; recorrido $\\left[-4,+\\infty\\right[$"
+    },
+    {
+     "enunciado": "Escribe la función que resulta de trasladar $y=x^3$ dos unidades a la derecha y una hacia arriba.",
+     "pasos": [
+      "$h=2$, $k=1$."
+     ],
+     "resultado": "$\\ro{f(x)=(x-2)^3+1}$"
+    }
+   ],
+   "error_frecuente": "Trasladar a la derecha cuando el paréntesis dice $x+1$.",
+   "consejo": "La asíntota vertical está donde se anula el denominador."
+  },
+  {
+   "subtema": "4M-ALG-POT-08",
+   "objetivo": "Modelar situaciones con funciones potencia.",
+   "explicacion": [
+    "Muchas magnitudes son proporcionales a una potencia de otra: las áreas a $x^2$, los volúmenes a $x^3$, la intensidad de la luz o la gravedad a $\\dfrac{k}{d^2}$ (inverso del cuadrado) y la proporcionalidad inversa a $\\dfrac kx$.",
+    "Propiedad clave: si $x$ se multiplica por $c$, entonces $ax^n$ se multiplica por $c^n$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Escalamiento",
+     "contenido": "f(x)=ax^n\\ \\Rightarrow\\ f(cx)=c^n\\cdot f(x)"
+    }
+   ],
+   "pasos": [
+    "Identifica el exponente del modelo.",
+    "Calcula el factor de cambio $c$.",
+    "Multiplica por $c^n$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La intensidad de la luz es $I(d)=\\dfrac{k}{d^2}$. Si la distancia se triplica, ¿qué pasa con la intensidad?",
+     "pasos": [
+      "$I(3d)=\\dfrac{k}{9d^2}$."
+     ],
+     "resultado": "\\ro{se reduce a la novena parte}"
+    },
+    {
+     "enunciado": "El volumen de un cubo de arista $x$ es $V(x)=x^3$. ¿Qué pasa con el volumen si la arista se duplica?",
+     "pasos": [
+      "$(2x)^3=8x^3$."
+     ],
+     "resultado": "\\ro{se multiplica por $8$}"
+    },
+    {
+     "enunciado": "El tiempo de un viaje es $T(v)=\\dfrac{240}{v}$ horas. Si la rapidez se duplica, ¿qué pasa con el tiempo?",
+     "pasos": [
+      "$n=-1$: $2^{-1}=\\dfrac12$."
+     ],
+     "resultado": "\\ro{se reduce a la mitad}"
+    }
+   ],
+   "error_frecuente": "Pensar que al duplicar la arista el volumen se duplica.",
+   "consejo": "El exponente del modelo indica cuánto se amplifica el cambio."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
