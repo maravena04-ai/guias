@@ -1,0 +1,486 @@
+{
+ "contenido": "7B-GEO-AREA",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-AREA-01",
+   "objetivo": "Reconocer y clasificar polígonos y cuadriláteros, y calcular sus ángulos y diagonales.",
+   "explicacion": [
+    "Un \\textbf{polígono} es una figura plana cerrada formada por segmentos (\\textbf{lados}) que se unen solo por sus extremos (\\textbf{vértices}). Se nombra según su número de lados: triángulo ($3$), cuadrilátero ($4$), pentágono ($5$), hexágono ($6$), heptágono ($7$), octágono ($8$), decágono ($10$). Es \\textbf{regular} si todos sus lados y todos sus ángulos son iguales.",
+    "Los \\textbf{cuadriláteros} se clasifican según sus lados paralelos: \\textbf{paralelogramos} (dos pares de lados paralelos: cuadrado, rectángulo, rombo y romboide), \\textbf{trapecios} (un solo par de lados paralelos) y \\textbf{trapezoides} (ningún par).",
+    "Para todo polígono de $n$ lados, sus ángulos interiores suman $180^\\circ(n-2)$ y tiene $\\dfrac{n(n-3)}{2}$ diagonales: desde cada vértice salen $n-3$ diagonales (a todos menos a sí mismo y a sus dos vecinos), y cada diagonal se cuenta dos veces."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ángulos y diagonales",
+     "contenido": "S_i=180^\\circ(n-2)\\qquad D=\\dfrac{n(n-3)}{2}"
+    }
+   ],
+   "pasos": [
+    "Cuenta los lados para nombrar el polígono.",
+    "En cuadriláteros, revisa cuántos pares de lados paralelos tiene.",
+    "Usa las fórmulas para ángulos o diagonales con el valor de $n$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Cada ángulo interior de un polígono regular mide $144^\\circ$. ¿Cuántos lados tiene?",
+     "pasos": [
+      "Interior y exterior suman $180^\\circ$: el exterior mide $36^\\circ$.",
+      "Los exteriores suman $360^\\circ$: $n=360^\\circ:36^\\circ=10$."
+     ],
+     "resultado": "\\ro{$10$ lados}, es un decágono"
+    },
+    {
+     "enunciado": "¿Cuántas diagonales tiene un decágono?",
+     "pasos": [
+      "Desde cada vértice salen $10-3=7$ diagonales.",
+      "$\\dfrac{10\\cdot7}{2}=35$ (se divide por $2$ porque cada diagonal une dos vértices)."
+     ],
+     "resultado": "\\ro{$35$ diagonales}"
+    },
+    {
+     "enunciado": "¿Es todo cuadrado un rombo? ¿Es todo rombo un cuadrado?",
+     "pasos": [
+      "Un rombo es un paralelogramo con sus cuatro lados iguales; el cuadrado cumple eso.",
+      "Un rombo no necesita tener ángulos rectos, así que no siempre es cuadrado."
+     ],
+     "resultado": "todo cuadrado es rombo (\\ro{sí}); no todo rombo es cuadrado (\\ro{no})"
+    }
+   ],
+   "error_frecuente": "Calcular las diagonales como $n(n-3)$ sin dividir por $2$: así cada diagonal se cuenta dos veces (una desde cada extremo).",
+   "consejo": "Comprueba la fórmula con el cuadrado: $\\dfrac{4\\cdot1}{2}=2$ diagonales, que es lo que se ve en el dibujo."
+  },
+  {
+   "subtema": "7B-GEO-AREA-02",
+   "objetivo": "Calcular el perímetro de polígonos y de figuras compuestas.",
+   "explicacion": [
+    "El \\textbf{perímetro} de una figura es la longitud de su contorno, es decir, la \\textbf{suma de todos sus lados}. Se mide en unidades de longitud (cm, m, km).",
+    "En figuras conocidas se usan atajos: en un polígono regular de $n$ lados de medida $a$, $P=n\\cdot a$; en un rectángulo de base $b$ y altura $h$, $P=2b+2h$.",
+    "En una figura formada solo por lados horizontales y verticales (una figura «escalonada»), los tramos horizontales de arriba suman lo mismo que los de abajo, y los verticales de la izquierda lo mismo que los de la derecha. Por eso su perímetro es igual al del rectángulo que la contiene."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Perímetro",
+     "contenido": "P=n\\cdot a\\ \\text{(polígono regular)}\\qquad P=2b+2h\\ \\text{(rectángulo)}"
+    }
+   ],
+   "pasos": [
+    "Identifica todas las medidas de los lados (calcula las que falten).",
+    "Suma todos los lados del contorno exterior.",
+    "Escribe el resultado con la unidad de longitud."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el perímetro de un rectángulo de $12$ cm por $7$ cm.",
+     "pasos": [
+      "$P=2\\cdot12+2\\cdot7$.",
+      "$=24+14=38$."
+     ],
+     "resultado": "$P=\\ro{38}$ cm"
+    },
+    {
+     "enunciado": "Una figura escalonada, con lados solo horizontales y verticales, cabe exactamente en un rectángulo de $9$ cm por $6$ cm. ¿Cuál es su perímetro?",
+     "pasos": [
+      "Los tramos horizontales de arriba suman $9$ y los de abajo también.",
+      "Los verticales de cada lado suman $6$.",
+      "$P=9+6+9+6=30$."
+     ],
+     "resultado": "$P=\\ro{30}$ cm"
+    },
+    {
+     "enunciado": "Un hexágono regular tiene perímetro $48$ cm. ¿Cuánto mide cada lado?",
+     "pasos": [
+      "$P=6a$, así que $48=6a$.",
+      "$a=48:6=8$."
+     ],
+     "resultado": "\\ro{$8$ cm}"
+    }
+   ],
+   "error_frecuente": "Sumar también los segmentos interiores de una figura compuesta. El perímetro solo considera el \\textbf{borde exterior}.",
+   "consejo": "Recorre el contorno con el lápiz desde un vértice y anota cada lado hasta volver al inicio: así no olvidas ninguno."
+  },
+  {
+   "subtema": "7B-GEO-AREA-03",
+   "objetivo": "Comprender el área como cantidad de unidades cuadradas y convertir entre unidades de superficie.",
+   "explicacion": [
+    "El \\textbf{área} de una región indica cuántas veces cabe en ella una \\textbf{unidad cuadrada} (un cuadrado de $1$ cm de lado, de $1$ m de lado, etc.). Por eso se mide en unidades cuadradas: cm$^2$, m$^2$, km$^2$.",
+    "Si una región se divide en partes que no se superponen, su área es la suma de las áreas de las partes.",
+    "Las conversiones de superficie no van de $10$ en $10$: como $1$ m $=100$ cm, un cuadrado de $1$ m de lado tiene $100\\cdot100=10{.}000$ cm$^2$. En general, entre unidades de longitud consecutivas (cm y mm, m y dm) el factor para el área es $10\\cdot10=100$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Equivalencias",
+     "contenido": "1\\text{ cm}^2=100\\text{ mm}^2\\qquad1\\text{ m}^2=10{.}000\\text{ cm}^2\\qquad1\\text{ ha}=10{.}000\\text{ m}^2\\qquad1\\text{ km}^2=1{.}000{.}000\\text{ m}^2"
+    }
+   ],
+   "pasos": [
+    "Identifica la equivalencia entre las unidades (eleva al cuadrado la equivalencia de longitud).",
+    "De una unidad mayor a una menor, multiplica; de una menor a una mayor, divide.",
+    "Revisa que el resultado tenga sentido: en unidades más pequeñas el número debe ser mayor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Expresa $3{,}5$ m$^2$ en cm$^2$.",
+     "pasos": [
+      "$1$ m$^2=100\\cdot100=10{.}000$ cm$^2$.",
+      "$3{,}5\\cdot10{.}000=35{.}000$."
+     ],
+     "resultado": "\\ro{$35{.}000$ cm$^2$}"
+    },
+    {
+     "enunciado": "Expresa $320$ mm$^2$ en cm$^2$.",
+     "pasos": [
+      "$1$ cm$^2=10\\cdot10=100$ mm$^2$.",
+      "Se pasa a una unidad mayor: $320:100=3{,}2$."
+     ],
+     "resultado": "\\ro{$3{,}2$ cm$^2$}"
+    },
+    {
+     "enunciado": "Un terreno rectangular mide $250$ m por $80$ m. ¿Cuántas hectáreas tiene?",
+     "pasos": [
+      "Área: $250\\cdot80=20{.}000$ m$^2$.",
+      "$1$ ha $=10{.}000$ m$^2$: $20{.}000:10{.}000=2$."
+     ],
+     "resultado": "\\ro{$2$ ha}"
+    }
+   ],
+   "error_frecuente": "Convertir áreas multiplicando por $100$ entre m$^2$ y cm$^2$ (como si fueran longitudes). El factor correcto es $100^2=10{.}000$.",
+   "consejo": "Dibuja un cuadrado de $1$ cm de lado dividido en milímetros: verás $10$ filas de $10$, es decir, $100$ mm$^2$."
+  },
+  {
+   "subtema": "7B-GEO-AREA-04",
+   "objetivo": "Calcular el área de rectángulos, cuadrados y paralelogramos, justificando las fórmulas.",
+   "explicacion": [
+    "Un rectángulo de base $b$ y altura $h$ se puede cubrir con $b$ columnas de $h$ cuadrados unitarios, así que contiene $b\\cdot h$ cuadrados: $A=b\\cdot h$. El cuadrado es un rectángulo con $b=h=a$, por eso $A=a^2$.",
+    "En un \\textbf{paralelogramo}, si se corta un triángulo de un extremo y se traslada al otro, se forma un rectángulo con la misma base y la misma altura. Por eso su área también es $A=b\\cdot h$.",
+    "La \\textbf{altura} es la distancia perpendicular entre la base y el lado opuesto, \\textbf{no} el lado inclinado."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Áreas",
+     "contenido": "A_{\\text{rectángulo}}=b\\cdot h\\qquad A_{\\text{cuadrado}}=a^2\\qquad\\ A_{\\text{paralelogramo}}=b\\cdot h"
+    }
+   ],
+   "pasos": [
+    "Identifica la base y la altura perpendicular a ella.",
+    "Aplica la fórmula.",
+    "Escribe el resultado en unidades cuadradas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un paralelogramo tiene base $9$ cm, altura $4$ cm y lado inclinado $5$ cm. Calcula su área.",
+     "pasos": [
+      "Se usa la altura perpendicular, no el lado inclinado.",
+      "$A=9\\cdot4=36$."
+     ],
+     "resultado": "$A=\\ro{36}$ cm$^2$"
+    },
+    {
+     "enunciado": "Un cuadrado tiene perímetro $36$ cm. Calcula su área.",
+     "pasos": [
+      "Lado: $36:4=9$ cm.",
+      "$A=9^2=81$."
+     ],
+     "resultado": "$A=\\ro{81}$ cm$^2$"
+    },
+    {
+     "enunciado": "Un rectángulo tiene área $54$ m$^2$ y base $9$ m. ¿Cuánto mide su altura y su perímetro?",
+     "pasos": [
+      "$9\\cdot h=54$, así que $h=6$ m.",
+      "$P=2\\cdot9+2\\cdot6=30$ m."
+     ],
+     "resultado": "$h=\\ro{6}$ m y $P=\\ro{30}$ m"
+    }
+   ],
+   "error_frecuente": "Multiplicar la base por el lado inclinado en un paralelogramo: $9\\cdot5=45$ es mayor que el área real, porque el lado inclinado es más largo que la altura.",
+   "consejo": "Dibuja la altura con una escuadra, formando ángulo recto con la base, antes de calcular."
+  },
+  {
+   "subtema": "7B-GEO-AREA-05",
+   "objetivo": "Calcular el área de un triángulo justificando su fórmula.",
+   "explicacion": [
+    "Dos copias iguales de un triángulo, una de ellas girada, forman un paralelogramo con la misma base $b$ y la misma altura $h$. Por eso el área del triángulo es la \\textbf{mitad} del área del paralelogramo: $A=\\dfrac{b\\cdot h}{2}$.",
+    "Cualquier lado puede ser la base, pero la altura debe ser la que corresponde a esa base: el segmento perpendicular desde el vértice opuesto hasta la base (o su prolongación).",
+    "En un triángulo rectángulo, los catetos son perpendiculares, así que uno sirve de base y el otro de altura: $A=\\dfrac{c_1\\cdot c_2}{2}$. Además, triángulos con igual base e igual altura tienen igual área, aunque su forma sea distinta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Área del triángulo",
+     "contenido": "A=\\dfrac{b\\cdot h}{2}"
+    }
+   ],
+   "pasos": [
+    "Elige una base e identifica su altura perpendicular.",
+    "Multiplica base por altura.",
+    "Divide por $2$ y escribe la unidad cuadrada."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área de un triángulo de base $10$ cm y altura $6$ cm.",
+     "pasos": [
+      "$b\\cdot h=10\\cdot6=60$.",
+      "$A=60:2=30$."
+     ],
+     "resultado": "$A=\\ro{30}$ cm$^2$"
+    },
+    {
+     "enunciado": "Calcula el área de un triángulo rectángulo de catetos $6$ cm y $8$ cm.",
+     "pasos": [
+      "Los catetos son perpendiculares: uno es base y el otro altura.",
+      "$A=\\dfrac{6\\cdot8}{2}=24$."
+     ],
+     "resultado": "$A=\\ro{24}$ cm$^2$"
+    },
+    {
+     "enunciado": "Un triángulo tiene área $45$ m$^2$ y base $15$ m. ¿Cuánto mide su altura?",
+     "pasos": [
+      "$\\dfrac{15\\cdot h}{2}=45$, así que $15h=90$.",
+      "$h=90:15=6$."
+     ],
+     "resultado": "$h=\\ro{6}$ m"
+    }
+   ],
+   "error_frecuente": "Olvidar dividir por $2$. Sin dividir se obtiene el área del paralelogramo, que es el doble.",
+   "consejo": "En triángulos obtusángulos, la altura puede quedar fuera del triángulo: se prolonga la base para trazarla."
+  },
+  {
+   "subtema": "7B-GEO-AREA-06",
+   "objetivo": "Calcular el área de rombos y trapecios justificando sus fórmulas.",
+   "explicacion": [
+    "Un \\textbf{rombo} cabe dentro de un rectángulo cuyos lados miden lo mismo que sus diagonales $D$ y $d$. Las diagonales dividen ese rectángulo en $8$ triángulos iguales, y el rombo ocupa $4$ de ellos: la mitad. Por eso $A=\\dfrac{D\\cdot d}{2}$.",
+    "Dos \\textbf{trapecios} iguales, uno girado, forman un paralelogramo de base $a+c$ (la suma de las bases paralelas) y altura $h$. El trapecio es la mitad de ese paralelogramo: $A=\\dfrac{(a+c)\\cdot h}{2}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Áreas",
+     "contenido": "A_{\\text{rombo}}=\\dfrac{D\\cdot d}{2}\\qquad A_{\\text{trapecio}}=\\dfrac{(a+c)\\cdot h}{2}"
+    }
+   ],
+   "pasos": [
+    "Rombo: identifica las dos diagonales.",
+    "Trapecio: identifica las dos bases paralelas y la altura (la distancia entre ellas).",
+    "Aplica la fórmula y escribe la unidad cuadrada."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área de un trapecio de bases $12$ cm y $8$ cm, y altura $5$ cm.",
+     "pasos": [
+      "Suma de bases: $12+8=20$.",
+      "$A=\\dfrac{20\\cdot5}{2}=\\dfrac{100}{2}=50$."
+     ],
+     "resultado": "$A=\\ro{50}$ cm$^2$"
+    },
+    {
+     "enunciado": "Calcula el área de un rombo de diagonales $10$ m y $6$ m.",
+     "pasos": [
+      "$A=\\dfrac{10\\cdot6}{2}=\\dfrac{60}{2}=30$."
+     ],
+     "resultado": "$A=\\ro{30}$ m$^2$"
+    },
+    {
+     "enunciado": "Un trapecio tiene área $63$ cm$^2$, altura $7$ cm y una base de $11$ cm. ¿Cuánto mide la otra base?",
+     "pasos": [
+      "$\\dfrac{(11+c)\\cdot7}{2}=63$, así que $(11+c)\\cdot7=126$.",
+      "$11+c=18$, entonces $c=7$."
+     ],
+     "resultado": "\\ro{$7$ cm}"
+    }
+   ],
+   "error_frecuente": "Usar el lado del rombo en lugar de sus diagonales. La fórmula $\\dfrac{D\\cdot d}{2}$ requiere las diagonales, que se cortan perpendicularmente.",
+   "consejo": "Para el trapecio, piensa en «el promedio de las bases por la altura»: $\\dfrac{a+c}{2}\\cdot h$."
+  },
+  {
+   "subtema": "7B-GEO-AREA-07",
+   "objetivo": "Calcular el área de polígonos regulares usando el perímetro y la apotema.",
+   "explicacion": [
+    "La \\textbf{apotema} de un polígono regular es el segmento perpendicular que va desde el centro hasta el punto medio de un lado.",
+    "Al unir el centro con todos los vértices, el polígono queda dividido en $n$ triángulos iguales. Cada uno tiene base $a$ (el lado) y altura $ap$ (la apotema), así que su área es $\\dfrac{a\\cdot ap}{2}$.",
+    "Sumando los $n$ triángulos: $A=n\\cdot\\dfrac{a\\cdot ap}{2}=\\dfrac{(n\\cdot a)\\cdot ap}{2}=\\dfrac{P\\cdot ap}{2}$, donde $P$ es el perímetro."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Área de un polígono regular",
+     "contenido": "A=\\dfrac{P\\cdot ap}{2}"
+    }
+   ],
+   "pasos": [
+    "Calcula el perímetro: $P=n\\cdot a$.",
+    "Multiplica el perímetro por la apotema.",
+    "Divide por $2$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el área de un pentágono regular de lado $10$ cm y apotema $6{,}88$ cm.",
+     "pasos": [
+      "$P=5\\cdot10=50$ cm.",
+      "$A=\\dfrac{50\\cdot6{,}88}{2}=\\dfrac{344}{2}=172$."
+     ],
+     "resultado": "$A=\\ro{172}$ cm$^2$"
+    },
+    {
+     "enunciado": "Calcula el área de un hexágono regular de lado $4$ cm y apotema $3{,}46$ cm.",
+     "pasos": [
+      "$P=6\\cdot4=24$ cm.",
+      "$A=\\dfrac{24\\cdot3{,}46}{2}=12\\cdot3{,}46=41{,}52$."
+     ],
+     "resultado": "$A=\\ro{41{,}52}$ cm$^2$"
+    },
+    {
+     "enunciado": "Un octágono regular tiene área $120$ cm$^2$ y perímetro $40$ cm. ¿Cuánto mide su apotema?",
+     "pasos": [
+      "$\\dfrac{40\\cdot ap}{2}=120$, es decir, $20\\cdot ap=120$.",
+      "$ap=6$."
+     ],
+     "resultado": "$ap=\\ro{6}$ cm"
+    }
+   ],
+   "error_frecuente": "Confundir la apotema con el radio (la distancia del centro a un vértice). La apotema llega al punto medio de un lado y es perpendicular a él; el radio es más largo.",
+   "consejo": "Si no recuerdas la fórmula, divide el polígono en triángulos desde el centro y suma sus áreas."
+  },
+  {
+   "subtema": "7B-GEO-AREA-08",
+   "objetivo": "Calcular áreas de figuras compuestas descomponiendo o completando, y aplicar el teorema de Pick.",
+   "explicacion": [
+    "Para calcular el área de una figura compuesta hay dos estrategias. \\textbf{Descomponer}: dividirla en figuras conocidas (rectángulos, triángulos, trapecios) que no se superpongan y sumar sus áreas. \\textbf{Completar}: encerrarla en una figura conocida y restar las partes que sobran.",
+    "Para el perímetro, en cambio, solo se suman los lados del contorno exterior.",
+    "En una cuadrícula de puntos, el \\textbf{teorema de Pick} permite calcular el área de un polígono con vértices en los puntos: se cuentan los puntos interiores $I$ y los puntos del borde $B$, y $A=I+\\dfrac{B}{2}-1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema de Pick",
+     "contenido": "A=I+\\dfrac{B}{2}-1"
+    }
+   ],
+   "pasos": [
+    "Decide si conviene descomponer (sumar partes) o completar (restar lo que sobra).",
+    "Dibuja las líneas auxiliares y calcula las medidas que falten.",
+    "Calcula cada área parcial y súmalas o réstalas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El frontis de una casa es un rectángulo de $8$ m por $5$ m con un techo triangular de $3$ m de altura encima. Tiene una puerta de $2$ m por $3$ m. ¿Cuánta superficie hay que pintar?",
+     "pasos": [
+      "Rectángulo: $8\\cdot5=40$ m$^2$. Techo: $\\dfrac{8\\cdot3}{2}=12$ m$^2$.",
+      "Puerta (se resta): $2\\cdot3=6$ m$^2$.",
+      "$40+12-6=46$."
+     ],
+     "resultado": "\\ro{$46$ m$^2$}"
+    },
+    {
+     "enunciado": "Una figura en forma de L se obtiene quitando a un rectángulo de $10$ cm por $6$ cm un rectángulo de $4$ cm por $3$ cm en una esquina. Calcula su área.",
+     "pasos": [
+      "Completando: $10\\cdot6=60$ cm$^2$.",
+      "Se resta la esquina: $4\\cdot3=12$ cm$^2$.",
+      "$60-12=48$."
+     ],
+     "resultado": "\\ro{$48$ cm$^2$}"
+    },
+    {
+     "enunciado": "Un polígono dibujado en una cuadrícula de puntos tiene $7$ puntos interiores y $12$ en el borde. Calcula su área.",
+     "pasos": [
+      "$A=I+\\dfrac{B}{2}-1=7+\\dfrac{12}{2}-1$.",
+      "$=7+6-1=12$."
+     ],
+     "resultado": "\\ro{$12$ unidades cuadradas}"
+    }
+   ],
+   "error_frecuente": "Contar dos veces una zona al descomponer, o restar algo que no estaba dentro de la figura. Las partes no deben superponerse.",
+   "consejo": "En una figura en L, el perímetro es el mismo que el del rectángulo completo, pero el área es menor: no confundas ambas medidas."
+  },
+  {
+   "subtema": "7B-GEO-AREA-09",
+   "objetivo": "Analizar la relación entre el área y el perímetro, y el efecto de ampliar una figura.",
+   "explicacion": [
+    "El perímetro y el área son medidas \\textbf{independientes}: dos figuras pueden tener igual perímetro y distinta área, o igual área y distinto perímetro. Por ejemplo, entre los rectángulos de perímetro $24$, el de $11\\times1$ tiene área $11$ y el cuadrado de $6\\times6$ tiene área $36$. Entre los rectángulos de igual perímetro, el \\textbf{cuadrado} tiene la mayor área.",
+    "Si todas las medidas de una figura se multiplican por $k$, el perímetro se multiplica por $k$ (es una longitud), pero el área se multiplica por $k^2$: si el lado se duplica, caben $2\\cdot2=4$ copias de la figura original."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ampliación por un factor $k$",
+     "contenido": "P'=k\\cdot P\\qquad A'=k^2\\cdot A"
+    }
+   ],
+   "pasos": [
+    "Para comparar figuras, calcula por separado el perímetro y el área de cada una.",
+    "Si se amplía una figura, identifica el factor $k$.",
+    "Multiplica el perímetro por $k$ y el área por $k^2$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara las áreas de los rectángulos de perímetro $24$ cm con medidas $11\\times1$, $8\\times4$ y $6\\times6$.",
+     "pasos": [
+      "Todos tienen perímetro $24$: $2(11+1)=2(8+4)=2(6+6)=24$.",
+      "Áreas: $11\\cdot1=11$; $8\\cdot4=32$; $6\\cdot6=36$."
+     ],
+     "resultado": "áreas $11$, $32$ y $36$ cm$^2$: la mayor es la del \\ro{cuadrado}"
+    },
+    {
+     "enunciado": "Se triplica el lado de un cuadrado. ¿Qué pasa con su perímetro y su área?",
+     "pasos": [
+      "El perímetro es una longitud: se multiplica por $3$.",
+      "El área se multiplica por $3^2=9$: caben $9$ cuadrados originales en el nuevo."
+     ],
+     "resultado": "perímetro \\ro{$\\times3$} y área \\ro{$\\times9$}"
+    },
+    {
+     "enunciado": "Un rectángulo de $4\\times3$ cm se amplía al doble. Calcula su nuevo perímetro y su nueva área.",
+     "pasos": [
+      "Nuevas medidas: $8\\times6$ cm.",
+      "$P'=2(8+6)=28$ cm $=2\\cdot14$. $A'=8\\cdot6=48$ cm$^2=4\\cdot12$."
+     ],
+     "resultado": "$P'=\\ro{28}$ cm y $A'=\\ro{48}$ cm$^2$"
+    }
+   ],
+   "error_frecuente": "Creer que al duplicar las medidas el área también se duplica. Se multiplica por $4$.",
+   "consejo": "Dibuja la figura ampliada sobre cuadrícula y cuenta cuántas copias de la original caben."
+  },
+  {
+   "subtema": "7B-GEO-AREA-10",
+   "objetivo": "Resolver problemas de perímetro y área, distinguiendo cuándo se pide cada uno.",
+   "explicacion": [
+    "En los problemas, lo primero es decidir si se pide el \\textbf{borde} de una región (perímetro: una cerca, un marco, un guardapolvo) o su \\textbf{superficie} (área: pintura, pasto, baldosas, alfombra).",
+    "Luego se elige la fórmula, se cuida que todas las medidas estén en la \\textbf{misma unidad} y se comprueba que el resultado sea razonable. Al cubrir una superficie con piezas (baldosas, losetas), a veces conviene contar cuántas caben por lado en lugar de dividir áreas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Clave",
+     "contenido": "\\text{borde}\\to P\\qquad\\text{superficie}\\to A"
+    }
+   ],
+   "pasos": [
+    "Decide si se pide perímetro (borde) o área (superficie).",
+    "Expresa todas las medidas en la misma unidad.",
+    "Calcula, comprueba y responde con una oración y su unidad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una sala de $6$ m por $4{,}5$ m se cubrirá con baldosas cuadradas de $30$ cm de lado. ¿Cuántas baldosas se necesitan?",
+     "pasos": [
+      "Misma unidad: $6$ m $=600$ cm y $4{,}5$ m $=450$ cm.",
+      "Por el largo caben $600:30=20$ baldosas y por el ancho $450:30=15$.",
+      "Total: $20\\cdot15=300$."
+     ],
+     "resultado": "\\ro{$300$ baldosas}"
+    },
+    {
+     "enunciado": "Un jardín rectangular de $15$ m por $8$ m tiene una piscina de $6$ m por $3$ m. ¿Cuántos m$^2$ de pasto hay?",
+     "pasos": [
+      "Jardín: $15\\cdot8=120$ m$^2$. Piscina: $6\\cdot3=18$ m$^2$.",
+      "Pasto: $120-18=102$ m$^2$."
+     ],
+     "resultado": "\\ro{$102$ m$^2$}"
+    },
+    {
+     "enunciado": "Se quiere cercar el mismo jardín con $3$ vueltas de alambre. ¿Cuántos metros de alambre se necesitan?",
+     "pasos": [
+      "Es un borde: perímetro $P=2\\cdot15+2\\cdot8=46$ m.",
+      "Tres vueltas: $3\\cdot46=138$ m."
+     ],
+     "resultado": "\\ro{$138$ m} de alambre"
+    }
+   ],
+   "error_frecuente": "Mezclar unidades: dividir $6$ m entre $30$ cm da $0{,}2$, un resultado absurdo. Antes de calcular, todas las medidas deben estar en la misma unidad.",
+   "consejo": "Pregúntate «¿esto se cubre o se rodea?». Si se cubre, es área; si se rodea, es perímetro."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
