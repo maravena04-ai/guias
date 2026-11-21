@@ -17,7 +17,7 @@ B["7B-NUM-POT-01"] = dict(
     ],
     definiciones=[dict(titulo="Potencia",
                        contenido=r"a^n=\underbrace{a\cdot a\cdot\ldots\cdot a}_{n\text{ factores}}\qquad"
-                                 r"a:\text{ base}\quad n:\text{ exponente}")],
+                                 r"\ a:\text{ base}\quad n:\text{ exponente}")],
     pasos=[
         r"Identifica el factor que se repite: es la base.",
         r"Cuenta cuántas veces se repite: es el exponente.",
