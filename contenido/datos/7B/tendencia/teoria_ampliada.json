@@ -1,0 +1,353 @@
+{
+ "contenido": "7B-EST-MTC",
+ "bloques": [
+  {
+   "subtema": "7B-EST-MTC-01",
+   "objetivo": "Calcular e interpretar la media aritmética de un conjunto de datos.",
+   "explicacion": [
+    "Las \\textbf{medidas de tendencia central} resumen un conjunto de datos en un solo valor representativo. La más usada es la \\textbf{media aritmética} o \\textbf{promedio}, que se anota $\\bar x$.",
+    "Se calcula sumando todos los datos y dividiendo por la cantidad de datos $n$. Se puede interpretar como un \\textbf{reparto equitativo}: es el valor que tendría cada dato si el total se repartiera en partes iguales.",
+    "La media no tiene por qué ser uno de los datos y puede tener decimales aunque los datos sean enteros. Siempre queda entre el dato menor y el dato mayor."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Media aritmética",
+     "contenido": "\\bar x=\\dfrac{x_1+x_2+\\cdots+x_n}{n}"
+    }
+   ],
+   "pasos": [
+    "Suma todos los datos.",
+    "Cuenta cuántos datos hay ($n$).",
+    "Divide la suma por $n$ y revisa que el resultado quede entre el menor y el mayor dato.",
+    "Interpreta el resultado en el contexto del problema."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Cuatro amigos tienen $4$, $7$, $5$ y $8$ láminas. ¿Cuál es el promedio de láminas por persona?",
+     "pasos": [
+      "Suma: $4+7+5+8=24$ láminas.",
+      "Hay $n=4$ datos.",
+      "$\\bar x=\\dfrac{24}{4}=6$: si juntaran sus láminas y las repartieran por igual, cada uno tendría $6$."
+     ],
+     "resultado": "$\\bar x=\\ro{6}$ láminas"
+    },
+    {
+     "enunciado": "Las notas de Diego en Matemática son $5{,}5$; $6{,}0$ y $4{,}8$. ¿Cuál es su promedio?",
+     "pasos": [
+      "Suma: $5{,}5+6{,}0+4{,}8=16{,}3$.",
+      "$\\bar x=\\dfrac{16{,}3}{3}\\approx5{,}43$, que redondeado a una décima es $5{,}4$."
+     ],
+     "resultado": "$\\bar x\\approx\\ro{5{,}4}$"
+    },
+    {
+     "enunciado": "En cinco días se vendieron $12$, $15$, $9$, $18$ y $16$ empanadas. ¿Cuántas se vendieron en promedio por día?",
+     "pasos": [
+      "Suma: $12+15+9+18+16=70$.",
+      "$\\bar x=\\dfrac{70}{5}=14$.",
+      "El resultado queda entre $9$ (menor) y $18$ (mayor), como debe ser."
+     ],
+     "resultado": "\\ro{$14$ empanadas} por día en promedio"
+    }
+   ],
+   "error_frecuente": "Dividir por un número distinto de la cantidad de datos, por ejemplo por el dato mayor o por $10$. Siempre se divide por $n$, la cantidad de datos sumados.",
+   "consejo": "Revisa que la media quede entre el menor y el mayor dato: si no, hay un error en la suma o en la división."
+  },
+  {
+   "subtema": "7B-EST-MTC-02",
+   "objetivo": "Determinar la mediana de un conjunto de datos con cantidad par o impar de datos.",
+   "explicacion": [
+    "La \\textbf{mediana} ($Me$) es el valor que queda en el \\textbf{centro} cuando los datos se ordenan de menor a mayor: la mitad de los datos queda a su izquierda y la otra mitad a su derecha.",
+    "Si la cantidad de datos $n$ es \\textbf{impar}, hay un único dato central, que está en la posición $\\dfrac{n+1}{2}$. Si $n$ es \\textbf{par}, hay dos datos centrales y la mediana es el promedio de ellos.",
+    "A diferencia de la media, la mediana casi no se ve afectada por datos muy grandes o muy pequeños, porque solo depende del orden."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Posición de la mediana",
+     "contenido": "n\\text{ impar: posición }\\dfrac{n+1}{2}\\qquad n\\text{ par: promedio de las posiciones }\\dfrac{n}{2}\\text{ y }\\dfrac{n}{2}+1"
+    }
+   ],
+   "pasos": [
+    "Ordena los datos de menor a mayor (sin olvidar los repetidos).",
+    "Cuenta los datos: si $n$ es impar, busca la posición $\\dfrac{n+1}{2}$.",
+    "Si $n$ es par, toma los dos datos centrales y promédialos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra la mediana de los datos $3$, $9$, $4$, $7$ y $5$.",
+     "pasos": [
+      "Ordenados: $3$, $4$, $5$, $7$, $9$.",
+      "$n=5$ es impar; posición central: $\\dfrac{5+1}{2}=3$.",
+      "El tercer dato es $5$: hay dos datos menores y dos mayores."
+     ],
+     "resultado": "$Me=\\ro{5}$"
+    },
+    {
+     "enunciado": "Encuentra la mediana de los datos $12$, $8$, $15$ y $10$.",
+     "pasos": [
+      "Ordenados: $8$, $10$, $12$, $15$.",
+      "$n=4$ es par; los centrales son el segundo y el tercero: $10$ y $12$.",
+      "$Me=\\dfrac{10+12}{2}=11$."
+     ],
+     "resultado": "$Me=\\ro{11}$"
+    },
+    {
+     "enunciado": "Los minutos que tardan $6$ estudiantes en llegar al colegio son $20$, $15$, $35$, $15$, $10$ y $25$. Encuentra la mediana e interprétala.",
+     "pasos": [
+      "Ordenados: $10$, $15$, $15$, $20$, $25$, $35$ (el $15$ se escribe dos veces).",
+      "$n=6$; los centrales son el tercero y el cuarto: $15$ y $20$.",
+      "$Me=\\dfrac{15+20}{2}=17{,}5$."
+     ],
+     "resultado": "$Me=\\ro{17{,}5}$ minutos: la mitad tarda menos de $17{,}5$ minutos y la otra mitad, más"
+    }
+   ],
+   "error_frecuente": "Tomar el dato del medio sin ordenar. En $3, 9, 4, 7, 5$ el del medio de la lista es $4$, pero la mediana es $5$: primero hay que ordenar.",
+   "consejo": "Después de ordenar, cuenta que tengas la misma cantidad de datos que al principio: es fácil perder un dato repetido."
+  },
+  {
+   "subtema": "7B-EST-MTC-03",
+   "objetivo": "Identificar la moda de un conjunto de datos, incluidos los casos bimodales y sin moda.",
+   "explicacion": [
+    "La \\textbf{moda} ($Mo$) es el dato que \\textbf{más se repite}, es decir, el de mayor frecuencia.",
+    "Un conjunto puede tener una moda, dos (\\textbf{bimodal}) o más; y si todos los datos aparecen la misma cantidad de veces, se dice que \\textbf{no tiene moda}.",
+    "Es la única medida de tendencia central que se puede usar con variables \\textbf{cualitativas}: no se puede promediar «colores favoritos», pero sí decir cuál es el más elegido."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Moda",
+     "contenido": "Mo=\\text{dato de mayor frecuencia}"
+    }
+   ],
+   "pasos": [
+    "Cuenta cuántas veces aparece cada dato (o lee la columna $f_i$ si están en una tabla).",
+    "Busca la mayor frecuencia.",
+    "La moda es el dato (o los datos) con esa frecuencia; si todos tienen la misma, no hay moda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra la moda de los datos $2$, $5$, $5$, $7$, $5$, $2$.",
+     "pasos": [
+      "Frecuencias: el $2$ aparece $2$ veces, el $5$ aparece $3$ veces y el $7$, $1$ vez.",
+      "La mayor frecuencia es $3$, del dato $5$."
+     ],
+     "resultado": "$Mo=\\ro{5}$"
+    },
+    {
+     "enunciado": "Encuentra la moda de los datos $1$, $1$, $3$, $3$, $6$.",
+     "pasos": [
+      "El $1$ y el $3$ aparecen $2$ veces cada uno; el $6$, solo una vez.",
+      "Hay dos datos con la frecuencia máxima: el conjunto es bimodal."
+     ],
+     "resultado": "bimodal: $Mo=\\ro{1}$ y $Mo=\\ro{3}$"
+    },
+    {
+     "enunciado": "En una encuesta sobre la fruta favorita, $8$ eligieron manzana, $12$ plátano y $5$ naranja. ¿Cuál es la moda? ¿Se puede calcular la media?",
+     "pasos": [
+      "La mayor frecuencia es $12$, que corresponde a plátano.",
+      "La variable es cualitativa (nombres de frutas): no se pueden sumar ni promediar."
+     ],
+     "resultado": "$Mo=$ \\ro{plátano}; la media \\ro{no se puede calcular}"
+    }
+   ],
+   "error_frecuente": "Responder la frecuencia en vez del dato. En el primer ejemplo la moda es $5$ (el dato), no $3$ (las veces que aparece).",
+   "consejo": "Si los datos son muchos, ordénalos o haz una tabla de frecuencias antes de buscar la moda: así no se te escapa ninguna repetición."
+  },
+  {
+   "subtema": "7B-EST-MTC-04",
+   "objetivo": "Calcular el rango e interpretarlo como una medida de dispersión de los datos.",
+   "explicacion": [
+    "Las medidas de tendencia central dicen dónde se ubica el centro de los datos, pero no si los datos están \\textbf{juntos} o \\textbf{dispersos}. Para eso se usan las medidas de dispersión.",
+    "La más simple es el \\textbf{rango}: la diferencia entre el dato mayor y el dato menor. Un rango pequeño indica datos parecidos entre sí; uno grande, datos muy distintos.",
+    "El rango solo usa dos datos, así que un único dato muy extremo puede agrandarlo mucho."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Rango",
+     "contenido": "R=x_{\\text{máx}}-x_{\\text{mín}}"
+    }
+   ],
+   "pasos": [
+    "Identifica el dato mayor y el dato menor.",
+    "Resta: mayor menos menor (con cuidado si hay números negativos).",
+    "Interpreta: mientras mayor el rango, más dispersos están los datos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el rango de los datos $12$, $5$, $20$ y $9$.",
+     "pasos": [
+      "Mayor: $20$. Menor: $5$.",
+      "$R=20-5=15$."
+     ],
+     "resultado": "$R=\\ro{15}$"
+    },
+    {
+     "enunciado": "En una ciudad, la temperatura mínima de un día fue $-3^\\circ$C y la máxima $14^\\circ$C. ¿Cuál fue el rango de temperaturas?",
+     "pasos": [
+      "$R=14-(-3)=14+3=17$.",
+      "Restar un número negativo es sumar su opuesto."
+     ],
+     "resultado": "$R=\\ro{17^\\circ\\text{C}}$"
+    },
+    {
+     "enunciado": "Dos cursos tienen notas con media $5{,}5$. En el 7.°A van de $5{,}0$ a $6{,}0$ y en el 7.°B, de $3{,}5$ a $7{,}0$. ¿Qué curso tiene resultados más parejos?",
+     "pasos": [
+      "Rango del 7.°A: $6{,}0-5{,}0=1{,}0$.",
+      "Rango del 7.°B: $7{,}0-3{,}5=3{,}5$.",
+      "Con la misma media, el rango menor indica notas más parecidas entre sí."
+     ],
+     "resultado": "el \\ro{7.°A}, con rango $1{,}0$"
+    }
+   ],
+   "error_frecuente": "Restar los datos en el orden en que aparecen (el primero menos el último). El rango siempre es el mayor menos el menor, así que nunca es negativo.",
+   "consejo": "Para comparar dos grupos no basta la media: dos cursos con igual promedio pueden ser muy distintos. Acompaña siempre la media con el rango."
+  },
+  {
+   "subtema": "7B-EST-MTC-05",
+   "objetivo": "Calcular media, mediana y moda cuando los datos están organizados en una tabla de frecuencias.",
+   "explicacion": [
+    "Cuando los datos vienen en una tabla de frecuencias, no hace falta escribirlos uno por uno. Para la \\textbf{media} se multiplica cada valor por su frecuencia (así se suma ese valor tantas veces como aparece) y se divide por $n$.",
+    "La \\textbf{moda} es el valor con la mayor frecuencia absoluta.",
+    "Para la \\textbf{mediana} se calcula la posición central y se busca con la \\textbf{frecuencia acumulada}: la mediana es el primer valor cuya $F_i$ alcanza o supera esa posición."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Media en una tabla",
+     "contenido": "\\bar x=\\dfrac{x_1f_1+x_2f_2+\\cdots+x_kf_k}{n}"
+    }
+   ],
+   "pasos": [
+    "Agrega una columna $x_i\\cdot f_i$ y súmala; divide por $n$ para obtener la media.",
+    "Mira la columna $f_i$: el valor con la mayor frecuencia es la moda.",
+    "Agrega la columna $F_i$, calcula la posición central y busca el primer valor que la alcanza: es la mediana."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La tabla registra el número de hermanos de $20$ estudiantes: $x_i$: $0, 1, 2, 3$ con $f_i$: $4, 7, 6, 3$. Calcula la media y la moda.",
+     "pasos": [
+      "Productos $x_i f_i$: $0\\cdot4=0$; $1\\cdot7=7$; $2\\cdot6=12$; $3\\cdot3=9$.",
+      "Suma: $0+7+12+9=28$; $\\bar x=\\dfrac{28}{20}=1{,}4$.",
+      "La mayor frecuencia es $7$, que corresponde a $x=1$."
+     ],
+     "resultado": "$\\bar x=\\ro{1{,}4}$ hermanos; $Mo=\\ro{1}$"
+    },
+    {
+     "enunciado": "Con la misma tabla, calcula la mediana.",
+     "pasos": [
+      "$n=20$ es par: los datos centrales están en las posiciones $10$ y $11$.",
+      "Frecuencias acumuladas: $F=4, 11, 17, 20$.",
+      "Las posiciones $5$ a $11$ corresponden a $x=1$ (porque $F$ pasa de $4$ a $11$), así que los datos $10$ y $11$ valen ambos $1$."
+     ],
+     "resultado": "$Me=\\ro{1}$"
+    },
+    {
+     "enunciado": "En una tabla de goles por partido, $x_i$: $0, 1, 2, 3$ tienen $f_i$: $2, 5, 2, 1$. ¿Cuál es el promedio de goles por partido?",
+     "pasos": [
+      "$n=2+5+2+1=10$ partidos.",
+      "$\\sum x_if_i=0+5+4+3=12$ goles.",
+      "$\\bar x=\\dfrac{12}{10}=1{,}2$."
+     ],
+     "resultado": "\\ro{$1{,}2$ goles} por partido"
+    }
+   ],
+   "error_frecuente": "Sumar solo los valores $x_i$ y dividir por cuántos valores distintos hay: en el primer ejemplo daría $\\dfrac{0+1+2+3}{4}=1{,}5$, que ignora cuántas veces aparece cada valor.",
+   "consejo": "En la mediana, la posición central se calcula con $n$ (el total de datos), no con la cantidad de filas de la tabla."
+  },
+  {
+   "subtema": "7B-EST-MTC-06",
+   "objetivo": "Reconocer datos atípicos y elegir la medida de tendencia central más representativa.",
+   "explicacion": [
+    "Un \\textbf{dato atípico} es un valor muy alejado de los demás, como un sueldo muy alto en un grupo de sueldos normales. Puede ser un error de registro o un caso real pero excepcional.",
+    "La \\textbf{media} usa todos los datos, así que un dato atípico la cambia mucho. La \\textbf{mediana} depende solo del orden, por eso casi no cambia. La \\textbf{moda} no se ve afectada salvo que el atípico se repita.",
+    "Por eso, con datos atípicos (sueldos, precios de casas) se prefiere la \\textbf{mediana}; para variables cualitativas o para saber «lo más común» (la talla más vendida) se usa la \\textbf{moda}; y si los datos son parejos, la \\textbf{media} es una buena representante."
+   ],
+   "pasos": [
+    "Revisa si hay algún dato muy alejado del resto.",
+    "Calcula media y mediana y compáralas: si son muy distintas, probablemente hay un atípico.",
+    "Elige: mediana si hay atípicos, moda para datos cualitativos o «lo más frecuente», media si los datos son parejos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Los datos $10$, $12$, $11$ y $13$ tienen media y mediana $11{,}5$. Se agrega el dato $60$. ¿Cómo cambian la media y la mediana?",
+     "pasos": [
+      "Nueva media: $\\dfrac{10+12+11+13+60}{5}=\\dfrac{106}{5}=21{,}2$.",
+      "Nueva mediana: ordenados $10, 11, 12, 13, 60$; el central es $12$.",
+      "La media casi se duplicó, mientras que la mediana cambió solo de $11{,}5$ a $12$."
+     ],
+     "resultado": "media: $11{,}5\\to\\ro{21{,}2}$; mediana: $11{,}5\\to\\ro{12}$"
+    },
+    {
+     "enunciado": "En una pyme, cuatro trabajadores ganan $600$ mil pesos y el gerente gana $3$ millones. ¿Qué medida representa mejor el sueldo típico?",
+     "pasos": [
+      "Media: $\\dfrac{4\\cdot600+3{.}000}{5}=\\dfrac{5{.}400}{5}=1{.}080$ mil pesos, que nadie gana.",
+      "Mediana: ordenados, el dato central es $600$ mil pesos.",
+      "El sueldo del gerente es atípico y eleva la media."
+     ],
+     "resultado": "la \\ro{mediana}, $600$ mil pesos"
+    },
+    {
+     "enunciado": "Una tienda quiere saber qué talla de zapatilla debe tener en mayor cantidad. ¿Qué medida le sirve?",
+     "pasos": [
+      "Le interesa la talla que más se vende, no un promedio de tallas.",
+      "La medida que indica el valor más frecuente es la moda."
+     ],
+     "resultado": "la \\ro{moda}"
+    }
+   ],
+   "error_frecuente": "Usar siempre la media «porque es el promedio». Con un dato atípico, la media puede quedar lejos de casi todos los datos y no representar a nadie.",
+   "consejo": "Si la media y la mediana son muy distintas, sospecha de un dato atípico y revisa si es un error de registro."
+  },
+  {
+   "subtema": "7B-EST-MTC-07",
+   "objetivo": "Comparar grupos con medidas de tendencia central y rango, y resolver problemas con la media.",
+   "explicacion": [
+    "Para comparar dos grupos se usan juntas una medida de tendencia central (¿cuál tiene valores más altos?) y el rango (¿cuál es más regular?). Una conclusión completa menciona ambas.",
+    "Si se conocen la media y la cantidad de datos, se conoce la \\textbf{suma total}, porque $\\bar x=\\dfrac{\\text{suma}}{n}$ implica $\\text{suma}=\\bar x\\cdot n$.",
+    "Con esa idea se resuelven problemas como «¿qué nota necesito para tener promedio $5{,}5$?»: se calcula la suma necesaria y se resta lo que ya se tiene."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Suma a partir de la media",
+     "contenido": "\\text{suma}=\\bar x\\cdot n"
+    }
+   ],
+   "pasos": [
+    "Escribe qué media se quiere y cuántos datos habrá en total.",
+    "Multiplica para obtener la suma necesaria.",
+    "Resta la suma de los datos conocidos: la diferencia es el dato que falta.",
+    "Comprueba calculando el promedio con el dato encontrado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las notas de Sofía son $5{,}0$; $4{,}5$ y $6{,}0$. ¿Qué nota necesita en la cuarta prueba para terminar con promedio $5{,}5$?",
+     "pasos": [
+      "Suma necesaria con $4$ notas: $5{,}5\\cdot4=22{,}0$.",
+      "Suma actual: $5{,}0+4{,}5+6{,}0=15{,}5$.",
+      "Nota que falta: $22{,}0-15{,}5=6{,}5$.",
+      "Comprobación: $\\dfrac{15{,}5+6{,}5}{4}=\\dfrac{22}{4}=5{,}5$."
+     ],
+     "resultado": "necesita un \\ro{$6{,}5$}"
+    },
+    {
+     "enunciado": "El promedio de $5$ números es $12$. Si se elimina el número $20$, ¿cuál es el promedio de los que quedan?",
+     "pasos": [
+      "Suma de los $5$ números: $12\\cdot5=60$.",
+      "Sin el $20$: suma $60-20=40$, con $4$ números.",
+      "Nuevo promedio: $\\dfrac{40}{4}=10$."
+     ],
+     "resultado": "\\ro{$10$}"
+    },
+    {
+     "enunciado": "Dos equipos anotaron goles en $5$ partidos: A: $2, 3, 2, 3, 2$ y B: $0, 5, 1, 6, 0$. Compáralos.",
+     "pasos": [
+      "Media de A: $\\dfrac{12}{5}=2{,}4$; media de B: $\\dfrac{12}{5}=2{,}4$.",
+      "Rango de A: $3-2=1$; rango de B: $6-0=6$.",
+      "Ambos anotan en promedio lo mismo, pero A es mucho más regular."
+     ],
+     "resultado": "igual media ($2{,}4$), pero \\ro{A es más regular} (rango $1$ contra $6$)"
+    }
+   ],
+   "error_frecuente": "Calcular el dato que falta promediando la media deseada con las notas actuales. La forma correcta es trabajar con sumas: suma necesaria menos suma actual.",
+   "consejo": "Cuando un problema da una media, conviértela de inmediato en una suma ($\\bar x\\cdot n$): casi todos los problemas de «dato que falta» se resuelven así."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

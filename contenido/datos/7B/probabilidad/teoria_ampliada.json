@@ -1,0 +1,345 @@
+{
+ "contenido": "7B-EST-PROB",
+ "bloques": [
+  {
+   "subtema": "7B-EST-PROB-01",
+   "objetivo": "Reconocer experimentos aleatorios, escribir su espacio muestral y clasificar eventos.",
+   "explicacion": [
+    "Un \\textbf{experimento aleatorio} es una acción cuyo resultado no se puede predecir con seguridad, aunque sí se conocen todos los resultados posibles: lanzar un dado, sacar una bolita de una urna o girar una ruleta. Si el resultado se puede saber de antemano (soltar una piedra y ver si cae), el experimento es \\textbf{determinista}.",
+    "El \\textbf{espacio muestral}, que se anota $\\Omega$, es el conjunto de \\textbf{todos} los resultados posibles. Por ejemplo, al lanzar un dado común, $\\Omega=\\{1,2,3,4,5,6\\}$.",
+    "Un \\textbf{evento} es una parte del espacio muestral: los resultados que cumplen una condición. Un evento es \\textbf{seguro} si contiene todos los resultados (siempre ocurre), \\textbf{imposible} si no contiene ninguno (nunca ocurre) y \\textbf{posible} si ocurre a veces."
+   ],
+   "pasos": [
+    "Describe el experimento y escribe entre llaves todos sus resultados posibles: ese es $\\Omega$.",
+    "Lee la condición del evento y marca, en $\\Omega$, los resultados que la cumplen.",
+    "Clasifica el evento: si están todos es seguro, si no hay ninguno es imposible y en otro caso es posible."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Al lanzar un dado común, escribe el espacio muestral y el evento $A$: «obtener un número par».",
+     "pasos": [
+      "Los resultados posibles son las seis caras: $\\Omega=\\{1,2,3,4,5,6\\}$.",
+      "De ellos, los pares son el $2$, el $4$ y el $6$.",
+      "El evento tiene algunos resultados pero no todos: es un evento posible."
+     ],
+     "resultado": "$\\Omega=\\{1,2,3,4,5,6\\}$ y $A=\\ro{\\{2,4,6\\}}$"
+    },
+    {
+     "enunciado": "Al lanzar un dado común, clasifica los eventos «obtener $7$» y «obtener un número menor que $7$».",
+     "pasos": [
+      "Ninguna cara del dado tiene un $7$: el evento no contiene resultados, es imposible.",
+      "Todas las caras ($1$ a $6$) son menores que $7$: el evento contiene todo $\\Omega$, es seguro."
+     ],
+     "resultado": "«obtener $7$»: \\ro{imposible}; «menor que $7$»: \\ro{seguro}"
+    },
+    {
+     "enunciado": "Se lanzan dos monedas. Escribe el espacio muestral y el evento «obtener al menos una cara».",
+     "pasos": [
+      "Cada moneda puede salir cara ($C$) o sello ($S$); hay que anotar qué sale en la primera y qué en la segunda: $\\Omega=\\{CC,CS,SC,SS\\}$.",
+      "«Al menos una cara» significa una o dos caras: $CC$, $CS$ y $SC$."
+     ],
+     "resultado": "$\\Omega=\\{CC,CS,SC,SS\\}$; evento: \\ro{$\\{CC,CS,SC\\}$}"
+    }
+   ],
+   "error_frecuente": "Al lanzar dos monedas, escribir solo $\\{2\\text{ caras},\\ 1\\text{ cara},\\ 0\\text{ caras}\\}$. «Una cara» ocurre de dos maneras ($CS$ y $SC$), y si se juntan se pierde información para calcular probabilidades.",
+   "consejo": "Antes de calcular cualquier probabilidad, escribe el espacio muestral completo. Es el paso que más errores evita en todo el tema."
+  },
+  {
+   "subtema": "7B-EST-PROB-02",
+   "objetivo": "Estimar la probabilidad de un evento a partir de la frecuencia relativa obtenida al repetir un experimento.",
+   "explicacion": [
+    "Hay experimentos en que los resultados \\textbf{no} tienen la misma posibilidad: una chinche puede caer con la punta hacia arriba o de lado, pero no sabemos de antemano cuál es más probable. En esos casos la probabilidad se \\textbf{estima} experimentando.",
+    "Se repite el experimento muchas veces y se cuenta cuántas veces ocurre el evento. La \\textbf{frecuencia relativa} (veces que ocurrió dividido por el número de repeticiones) es la \\textbf{probabilidad experimental} del evento.",
+    "Con esa probabilidad se puede predecir cuántas veces ocurrirá el evento en una cantidad mayor de repeticiones: se multiplica la probabilidad por el nuevo número de repeticiones. Es una predicción aproximada, no exacta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Probabilidad experimental",
+     "contenido": "P(A)\\approx\\dfrac{\\text{veces que ocurre }A}{\\text{número de repeticiones}}"
+    }
+   ],
+   "pasos": [
+    "Identifica cuántas veces se repitió el experimento y cuántas veces ocurrió el evento.",
+    "Divide: veces que ocurrió entre repeticiones. Ese cociente es la probabilidad experimental.",
+    "Para predecir, multiplica la probabilidad por la nueva cantidad de repeticiones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una chinche se lanzó $40$ veces y cayó con la punta hacia arriba $12$ veces. Estima la probabilidad de que caiga con la punta hacia arriba.",
+     "pasos": [
+      "Repeticiones: $40$; veces que ocurrió el evento: $12$.",
+      "Frecuencia relativa: $\\dfrac{12}{40}=\\dfrac{3}{10}=0{,}3$."
+     ],
+     "resultado": "$P\\approx\\ro{0{,}3}$, es decir, un $30\\%$"
+    },
+    {
+     "enunciado": "Con la estimación anterior, ¿cuántas veces se espera que la chinche caiga con la punta hacia arriba si se lanza $500$ veces?",
+     "pasos": [
+      "Veces esperadas = probabilidad por repeticiones: $0{,}3\\cdot500=150$.",
+      "Es una predicción: en la práctica puede salir un número cercano, como $143$ o $158$."
+     ],
+     "resultado": "\\ro{alrededor de $150$ veces}"
+    },
+    {
+     "enunciado": "Un curso lanzó un vaso plástico $200$ veces: cayó de lado $150$ veces, boca abajo $35$ y boca arriba $15$. Estima la probabilidad de cada posición.",
+     "pasos": [
+      "De lado: $\\dfrac{150}{200}=0{,}75$.",
+      "Boca abajo: $\\dfrac{35}{200}=0{,}175$; boca arriba: $\\dfrac{15}{200}=0{,}075$.",
+      "Comprobación: $0{,}75+0{,}175+0{,}075=1$, porque siempre ocurre alguna de las tres."
+     ],
+     "resultado": "\\ro{$0{,}75$; $0{,}175$ y $0{,}075$}"
+    }
+   ],
+   "error_frecuente": "Suponer que todos los resultados son igual de probables sin haberlo comprobado. Para la chinche no se puede decir «son dos posiciones, entonces es $\\dfrac{1}{2}$»: los datos muestran que no es así.",
+   "consejo": "Mientras más veces se repita el experimento, más confiable es la estimación. Si puedes, junta los resultados de todo el curso antes de calcular."
+  },
+  {
+   "subtema": "7B-EST-PROB-03",
+   "objetivo": "Calcular probabilidades con la regla de Laplace en experimentos con resultados equiprobables.",
+   "explicacion": [
+    "Cuando todos los resultados de un experimento tienen \\textbf{la misma posibilidad} de ocurrir (un dado equilibrado, una moneda normal, bolitas del mismo tamaño en una urna), se dice que son \\textbf{equiprobables} y la probabilidad se puede calcular sin experimentar.",
+    "La \\textbf{regla de Laplace} dice que la probabilidad de un evento es la cantidad de \\textbf{casos favorables} (resultados que cumplen el evento) dividida por la cantidad de \\textbf{casos posibles} (todos los resultados del espacio muestral).",
+    "Esta probabilidad se llama \\textbf{teórica}. Si los resultados no son equiprobables (una ruleta con sectores de distinto tamaño), la regla no se aplica directamente."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla de Laplace",
+     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}"
+    }
+   ],
+   "pasos": [
+    "Comprueba que los resultados son equiprobables.",
+    "Cuenta los casos posibles: todos los elementos de $\\Omega$.",
+    "Cuenta los casos favorables: los que cumplen el evento.",
+    "Divide favorables entre posibles y simplifica la fracción."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una urna tiene $3$ bolitas rojas y $5$ azules, todas iguales salvo el color. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?",
+     "pasos": [
+      "Las bolitas son iguales en tamaño, así que cada una tiene la misma posibilidad de salir.",
+      "Casos posibles: $3+5=8$ bolitas. Casos favorables: las $3$ rojas.",
+      "$P(\\text{roja})=\\dfrac{3}{8}$."
+     ],
+     "resultado": "$P(\\text{roja})=\\ro{\\dfrac{3}{8}}$"
+    },
+    {
+     "enunciado": "Al lanzar un dado común, ¿cuál es la probabilidad de obtener un número primo?",
+     "pasos": [
+      "Casos posibles: $6$ caras.",
+      "Los primos entre $1$ y $6$ son $2$, $3$ y $5$ (el $1$ no es primo): $3$ casos favorables.",
+      "$P=\\dfrac{3}{6}=\\dfrac{1}{2}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{1}{2}}$"
+    },
+    {
+     "enunciado": "En una bolsa hay fichas numeradas del $1$ al $20$. Se saca una al azar. ¿Cuál es la probabilidad de que sea múltiplo de $3$?",
+     "pasos": [
+      "Casos posibles: $20$ fichas.",
+      "Múltiplos de $3$ hasta $20$: $3, 6, 9, 12, 15, 18$, que son $6$ casos favorables.",
+      "$P=\\dfrac{6}{20}=\\dfrac{3}{10}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{3}{10}}$"
+    }
+   ],
+   "error_frecuente": "Dividir los favorables por los desfavorables. Con $3$ rojas y $5$ azules, la probabilidad de roja es $\\dfrac{3}{8}$ (sobre el total), no $\\dfrac{3}{5}$.",
+   "consejo": "Escribe la lista de casos favorables, no solo cuántos son: así es fácil revisar si olvidaste uno o contaste uno de más (como el $1$ entre los primos)."
+  },
+  {
+   "subtema": "7B-EST-PROB-04",
+   "objetivo": "Expresar probabilidades como fracción, decimal y porcentaje, y calcular la probabilidad del evento contrario.",
+   "explicacion": [
+    "Una probabilidad es un número entre $0$ y $1$: vale $0$ si el evento es imposible, $1$ si es seguro, y está entre ambos si es posible. Mientras más cerca de $1$, más probable es el evento.",
+    "La misma probabilidad puede escribirse como \\textbf{fracción}, \\textbf{decimal} o \\textbf{porcentaje}. Para pasar de fracción a decimal se divide el numerador por el denominador, y para pasar a porcentaje se multiplica el decimal por $100$.",
+    "El \\textbf{evento contrario} de $A$ («no $A$») ocurre justo cuando $A$ no ocurre. Como uno de los dos siempre ocurre, sus probabilidades suman $1$ (o $100\\%$)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Rango y evento contrario",
+     "contenido": "0\\le P(A)\\le1\\qquad P(\\text{no }A)=1-P(A)"
+    }
+   ],
+   "pasos": [
+    "De fracción a decimal: divide numerador entre denominador.",
+    "De decimal a porcentaje: multiplica por $100$.",
+    "Para el evento contrario, resta la probabilidad a $1$ (o a $100\\%$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Expresa la probabilidad $\\dfrac{3}{8}$ como decimal y como porcentaje.",
+     "pasos": [
+      "$3\\div8=0{,}375$.",
+      "$0{,}375\\cdot100=37{,}5\\%$."
+     ],
+     "resultado": "$\\dfrac{3}{8}=\\ro{0{,}375}=\\ro{37{,}5\\%}$"
+    },
+    {
+     "enunciado": "El pronóstico indica un $35\\%$ de probabilidad de lluvia para mañana. ¿Cuál es la probabilidad de que no llueva?",
+     "pasos": [
+      "«No llueve» es el evento contrario de «llueve».",
+      "$P(\\text{no llueve})=100\\%-35\\%=65\\%$."
+     ],
+     "resultado": "\\ro{$65\\%$}"
+    },
+    {
+     "enunciado": "En una tómbola, la probabilidad de ganar es $0{,}04$. ¿Es más probable ganar o perder? Expresa ambas en porcentaje.",
+     "pasos": [
+      "$P(\\text{ganar})=0{,}04=4\\%$.",
+      "$P(\\text{perder})=1-0{,}04=0{,}96=96\\%$.",
+      "$96\\%$ es mucho mayor que $4\\%$."
+     ],
+     "resultado": "es más probable \\ro{perder}: $96\\%$ contra $4\\%$"
+    }
+   ],
+   "error_frecuente": "Obtener probabilidades mayores que $1$ o negativas y no notarlo. Si un cálculo da $\\dfrac{8}{3}$, seguro se invirtió la fracción: los favorables nunca superan a los posibles.",
+   "consejo": "Cuando contar los casos favorables es difícil, cuenta los del evento contrario y resta a $1$: «al menos uno» suele ser $1-P(\\text{ninguno})$."
+  },
+  {
+   "subtema": "7B-EST-PROB-05",
+   "objetivo": "Usar diagramas de árbol y tablas de doble entrada para contar los resultados de experimentos en dos etapas.",
+   "explicacion": [
+    "Algunos experimentos tienen \\textbf{dos etapas}: lanzar dos monedas, lanzar dos dados o sacar dos bolitas. Para no olvidar ni repetir resultados conviene ordenarlos con un esquema.",
+    "En un \\textbf{diagrama de árbol}, de un punto inicial salen ramas con los resultados de la primera etapa, y de cada una de ellas salen ramas con los de la segunda. Cada camino completo, de la raíz al extremo, es un resultado.",
+    "En una \\textbf{tabla de doble entrada}, las filas son los resultados de la primera etapa y las columnas los de la segunda; cada casilla es un resultado. Por ejemplo, con dos dados hay $6\\cdot6=36$ casillas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Resultados en dos etapas",
+     "contenido": "\\text{total}=(\\text{resultados de la 1.ª})\\cdot(\\text{resultados de la 2.ª})"
+    }
+   ],
+   "pasos": [
+    "Elige el esquema: árbol si hay pocas opciones por etapa, tabla si son muchas (como dos dados).",
+    "Completa el esquema con todos los resultados y cuéntalos: son los casos posibles.",
+    "Marca los resultados que cumplen el evento: son los favorables.",
+    "Aplica la regla de Laplace."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanzan dos monedas. ¿Cuál es la probabilidad de obtener al menos una cara?",
+     "pasos": [
+      "Árbol: la primera moneda da $C$ o $S$, y de cada rama salen $C$ o $S$: resultados $CC$, $CS$, $SC$, $SS$.",
+      "Casos posibles: $4$. Con al menos una cara: $CC$, $CS$, $SC$, que son $3$.",
+      "$P=\\dfrac{3}{4}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{3}{4}}$"
+    },
+    {
+     "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $7$?",
+     "pasos": [
+      "Tabla de doble entrada: $6\\cdot6=36$ resultados posibles.",
+      "Suman $7$: $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ y $(6,1)$, que son $6$ casos.",
+      "$P=\\dfrac{6}{36}=\\dfrac{1}{6}$."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{1}{6}}$"
+    },
+    {
+     "enunciado": "Un menú ofrece $3$ platos de fondo (carne, pollo, vegetariano) y $2$ postres (fruta, helado). Si se elige al azar, ¿cuál es la probabilidad de un almuerzo con pollo y helado?",
+     "pasos": [
+      "Total de combinaciones: $3\\cdot2=6$ (cada fondo con cada postre).",
+      "Solo una combinación es pollo con helado."
+     ],
+     "resultado": "$P=\\ro{\\dfrac{1}{6}}$"
+    }
+   ],
+   "error_frecuente": "Contar $(2,5)$ y $(5,2)$ como un solo resultado al lanzar dos dados. Son distintos: en uno el $2$ sale en el primer dado y en el otro, en el segundo.",
+   "consejo": "Para dos dados, dibuja la tabla de $6\\times6$ y escribe la suma en cada casilla: muchas preguntas se responden contando casillas."
+  },
+  {
+   "subtema": "7B-EST-PROB-06",
+   "objetivo": "Relacionar la frecuencia relativa con la probabilidad teórica al aumentar el número de repeticiones.",
+   "explicacion": [
+    "La probabilidad teórica de obtener cara con una moneda es $0{,}5$, pero si se lanza $10$ veces no siempre salen $5$ caras: pueden salir $7$ o $3$. Con pocas repeticiones, la frecuencia relativa puede alejarse bastante de la probabilidad teórica, y eso es normal.",
+    "A medida que el experimento se repite \\textbf{más veces}, la frecuencia relativa se acerca cada vez más a la probabilidad teórica. Este hecho se conoce como \\textbf{ley de los grandes números}.",
+    "Por eso la probabilidad no predice qué saldrá en un lanzamiento, sino cómo se comportan los resultados a la larga. Además, cada lanzamiento es independiente: la moneda no «recuerda» los resultados anteriores."
+   ],
+   "pasos": [
+    "Calcula la frecuencia relativa: veces que ocurrió dividido por repeticiones.",
+    "Calcula la probabilidad teórica con la regla de Laplace.",
+    "Compáralas considerando el número de repeticiones: con pocas, las diferencias son esperables; con muchas, deberían ser pequeñas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Al lanzar una moneda $10$ veces salieron $7$ caras. ¿Significa que la moneda está cargada?",
+     "pasos": [
+      "Frecuencia relativa: $\\dfrac{7}{10}=0{,}7$. Probabilidad teórica: $0{,}5$.",
+      "La diferencia es grande, pero con solo $10$ lanzamientos es común obtener $7$ caras por azar.",
+      "Para sospechar de la moneda habría que lanzarla muchas más veces."
+     ],
+     "resultado": "\\ro{no necesariamente}: $10$ lanzamientos son muy pocos para concluir"
+    },
+    {
+     "enunciado": "Al lanzar una moneda ${10.000}$ veces salieron $5{.}012$ caras. Compara con la probabilidad teórica.",
+     "pasos": [
+      "Frecuencia relativa: $\\dfrac{5{.}012}{10{.}000}=0{,}5012$.",
+      "Está muy cerca de $0{,}5$, como predice la ley de los grandes números."
+     ],
+     "resultado": "$fr\\approx\\ro{0{,}50}$, prácticamente igual a la probabilidad teórica"
+    },
+    {
+     "enunciado": "Una moneda salió cara $5$ veces seguidas. ¿Es más probable que ahora salga sello?",
+     "pasos": [
+      "Cada lanzamiento es independiente de los anteriores.",
+      "La probabilidad de sello en el próximo lanzamiento sigue siendo $\\dfrac{1}{2}$."
+     ],
+     "resultado": "\\ro{no}: sigue siendo $\\dfrac{1}{2}$"
+    }
+   ],
+   "error_frecuente": "Pensar que después de varias caras «le toca» salir sello. La ley de los grandes números habla de muchísimas repeticiones, no de compensar los resultados recientes.",
+   "consejo": "Cuando compares frecuencia relativa con probabilidad teórica, menciona siempre cuántas repeticiones hubo: es lo que permite decidir si la diferencia es normal o sospechosa."
+  },
+  {
+   "subtema": "7B-EST-PROB-07",
+   "objetivo": "Resolver problemas de probabilidad en contexto, incluyendo predicciones y juegos justos.",
+   "explicacion": [
+    "Para resolver un problema de probabilidad conviene seguir siempre el mismo orden: identificar el experimento, contar los casos posibles (con una lista, un árbol o una tabla), contar los favorables y calcular.",
+    "Si el experimento se repite muchas veces, la cantidad de veces que se \\textbf{espera} que ocurra el evento es la probabilidad multiplicada por el número de repeticiones.",
+    "Un juego es \\textbf{justo} si todos los jugadores tienen la misma probabilidad de ganar. Si no, favorece a alguno y se puede modificar la regla para hacerlo justo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Veces esperadas",
+     "contenido": "\\text{veces esperadas}=P(A)\\cdot\\text{repeticiones}"
+    }
+   ],
+   "pasos": [
+    "Identifica el experimento y escribe (o cuenta) su espacio muestral.",
+    "Cuenta los casos favorables al evento que pide el problema.",
+    "Calcula la probabilidad y, si se pide, multiplícala por las repeticiones.",
+    "Responde en el contexto, con una oración completa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una rifa se venden $200$ números y Camila compra $5$. ¿Qué probabilidad tiene de ganar? Exprésala en porcentaje.",
+     "pasos": [
+      "Casos posibles: $200$ números. Favorables: los $5$ de Camila.",
+      "$P=\\dfrac{5}{200}=\\dfrac{1}{40}=0{,}025$.",
+      "En porcentaje: $0{,}025\\cdot100=2{,}5\\%$."
+     ],
+     "resultado": "Camila tiene un \\ro{$2{,}5\\%$} de probabilidad de ganar"
+    },
+    {
+     "enunciado": "Si se lanza un dado $60$ veces, ¿cuántas veces se espera obtener un número par?",
+     "pasos": [
+      "$P(\\text{par})=\\dfrac{3}{6}=\\dfrac{1}{2}$.",
+      "Veces esperadas: $\\dfrac{1}{2}\\cdot60=30$."
+     ],
+     "resultado": "se esperan \\ro{alrededor de $30$ veces}"
+    },
+    {
+     "enunciado": "Ana y Benja lanzan dos monedas. Ana gana si salen dos caras y Benja si salen una cara y un sello. ¿Es justo el juego?",
+     "pasos": [
+      "Espacio muestral: $CC$, $CS$, $SC$, $SS$.",
+      "$P(\\text{Ana})=\\dfrac{1}{4}$, porque solo $CC$ le sirve.",
+      "$P(\\text{Benja})=\\dfrac{2}{4}=\\dfrac{1}{2}$, porque le sirven $CS$ y $SC$.",
+      "Las probabilidades son distintas: el juego favorece a Benja."
+     ],
+     "resultado": "\\ro{no es justo}: Benja tiene el doble de probabilidad que Ana"
+    }
+   ],
+   "error_frecuente": "Creer que «dos caras» y «una cara y un sello» son igual de probables porque son «dos opciones». Hay que contar en el espacio muestral: una cara y un sello ocurre de dos maneras.",
+   "consejo": "Para hacer justo un juego, ajusta las reglas hasta que cada jugador tenga la misma cantidad de casos favorables. En el ejemplo, Ana podría ganar con $CC$ o $SS$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
