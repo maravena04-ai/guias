@@ -1,0 +1,609 @@
+{
+ "contenido": "8B-NUM-ENT",
+ "bloques": [
+  {
+   "subtema": "8B-NUM-ENT-01",
+   "objetivo": "Multiplicar números enteros aplicando la regla de los signos.",
+   "explicacion": [
+    "Multiplicar un número natural por un entero es sumar varias veces ese entero. Por ejemplo, $3\\cdot(-4)$ son $3$ grupos de $4$ fichas negativas [[fig:8B-NUM-ENT-F001]]: en total hay $12$ fichas negativas, así que $3\\cdot(-4)=-12$.",
+    "Para cualquier par de enteros, el valor absoluto del producto es el producto de los valores absolutos, y el signo se obtiene con la \\textbf{regla de los signos}: si los factores tienen \\textbf{igual signo}, el producto es \\textbf{positivo}; si tienen \\textbf{distinto signo}, es \\textbf{negativo}.",
+    "Con más de dos factores se multiplica de a dos, aplicando la regla en cada paso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla de los signos",
+     "contenido": "(+)\\cdot(+)=+\\qquad(-)\\cdot(-)=+\\qquad(+)\\cdot(-)=-\\qquad(-)\\cdot(+)=-"
+    }
+   ],
+   "pasos": [
+    "Multiplica los valores absolutos.",
+    "Determina el signo: igual signo, positivo; distinto signo, negativo.",
+    "Con varios factores, repite de a dos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-8)\\cdot(-3)$.",
+     "pasos": [
+      "Valores absolutos: $8\\cdot3=24$.",
+      "Igual signo (ambos negativos): positivo."
+     ],
+     "resultado": "\\ro{$24$}"
+    },
+    {
+     "enunciado": "Calcula $12\\cdot(-5)$.",
+     "pasos": [
+      "Valores absolutos: $12\\cdot5=60$.",
+      "Distinto signo: negativo."
+     ],
+     "resultado": "\\ro{$-60$}"
+    },
+    {
+     "enunciado": "Calcula $(-2)\\cdot(-3)\\cdot(-5)$.",
+     "pasos": [
+      "Primero $(-2)\\cdot(-3)=6$ (igual signo).",
+      "Luego $6\\cdot(-5)=-30$ (distinto signo)."
+     ],
+     "resultado": "\\ro{$-30$}"
+    }
+   ],
+   "error_frecuente": "Aplicar la regla de los signos de la multiplicación a la suma: $(-3)+(-5)$ no es $8$, sino $-8$. «Menos por menos es más» vale solo para multiplicar y dividir.",
+   "consejo": "Decide el signo antes de calcular y escríbelo primero: así no se te olvida."
+  },
+  {
+   "subtema": "8B-NUM-ENT-02",
+   "objetivo": "Justificar por qué el producto de dos números negativos es positivo.",
+   "explicacion": [
+    "La regla «negativo por negativo da positivo» no es arbitraria: es la única que mantiene las regularidades de la multiplicación. Una forma de verlo es con un \\textbf{patrón}.",
+    "En la secuencia $2\\cdot(-3)=-6$, $1\\cdot(-3)=-3$, $0\\cdot(-3)=0$, cada vez que el primer factor baja en $1$, el producto \\textbf{aumenta en $3$}. Si el patrón continúa, $(-1)\\cdot(-3)=3$ y $(-2)\\cdot(-3)=6$.",
+    "Otra forma usa la propiedad distributiva y los opuestos: como $5+(-5)=0$, se tiene $(-2)\\cdot\\bigl(5+(-5)\\bigr)=0$. Al distribuir queda $(-2)\\cdot5+(-2)\\cdot(-5)=0$, es decir, $-10+(-2)\\cdot(-5)=0$. Para que la suma dé $0$, $(-2)\\cdot(-5)$ debe ser $10$."
+   ],
+   "pasos": [
+    "Escribe una secuencia de productos con el mismo segundo factor negativo.",
+    "Observa cuánto cambia el producto en cada paso.",
+    "Continúa el patrón hasta los primeros factores negativos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Usa un patrón para mostrar cuánto vale $(-2)\\cdot(-3)$.",
+     "pasos": [
+      "$2\\cdot(-3)=-6$, $1\\cdot(-3)=-3$, $0\\cdot(-3)=0$: el producto aumenta de $3$ en $3$.",
+      "Continuando: $(-1)\\cdot(-3)=3$ y $(-2)\\cdot(-3)=6$."
+     ],
+     "resultado": "$(-2)\\cdot(-3)=\\ro{6}$"
+    },
+    {
+     "enunciado": "Usa la propiedad distributiva para mostrar que $(-2)\\cdot(-5)=10$.",
+     "pasos": [
+      "$(-2)\\cdot\\bigl(5+(-5)\\bigr)=(-2)\\cdot0=0$.",
+      "Distribuyendo: $(-2)\\cdot5+(-2)\\cdot(-5)=-10+(-2)\\cdot(-5)$.",
+      "Para que $-10+(-2)\\cdot(-5)=0$, el producto debe ser el opuesto de $-10$."
+     ],
+     "resultado": "$(-2)\\cdot(-5)=\\ro{10}$"
+    },
+    {
+     "enunciado": "Un estanque pierde $4$ litros por hora. ¿Cuánta agua tenía hace $3$ horas respecto de ahora?",
+     "pasos": [
+      "Cambio por hora: $-4$ L. «Hace $3$ horas» es tiempo $-3$.",
+      "$(-3)\\cdot(-4)=12$: hace $3$ horas tenía $12$ L más que ahora."
+     ],
+     "resultado": "\\ro{$12$ litros más}"
+    }
+   ],
+   "error_frecuente": "Creer que el resultado es negativo porque «hay negativos». El signo depende de cuántos factores negativos hay, no de que aparezcan.",
+   "consejo": "Si dudas, arma la secuencia de productos: el patrón siempre te dará la respuesta."
+  },
+  {
+   "subtema": "8B-NUM-ENT-03",
+   "objetivo": "Reconocer el efecto de multiplicar un entero por $0$, por $1$ y por $-1$.",
+   "explicacion": [
+    "Hay tres multiplicaciones especiales. Por $0$: cualquier número multiplicado por $0$ da $0$ (tomar $0$ veces algo es no tener nada). Por $1$: el número no cambia; por eso el $1$ es el \\textbf{elemento neutro} de la multiplicación.",
+    "Por $-1$: se obtiene el \\textbf{opuesto} del número, es decir, el que está a la misma distancia del $0$ al otro lado de la recta. Por eso el signo «$-$» delante de un número o de un paréntesis se puede interpretar como multiplicar por $-1$.",
+    "Así, cada signo menos que se agrega cambia el signo del resultado: $-(-(-6))$ tiene tres cambios de signo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Productos especiales",
+     "contenido": "a\\cdot0=0\\qquad\\qquad a\\cdot1=a\\qquad\\qquad a\\cdot(-1)=-a"
+    }
+   ],
+   "pasos": [
+    "Si hay un factor $0$, el producto es $0$.",
+    "Los factores $1$ se pueden ignorar.",
+    "Cada factor $-1$ (o signo menos) cambia el signo del resultado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-357)\\cdot0$ y $0\\cdot(-8)$.",
+     "pasos": [
+      "Cualquier número por $0$ da $0$, en cualquier orden."
+     ],
+     "resultado": "\\ro{$0$} y \\ro{$0$}"
+    },
+    {
+     "enunciado": "Calcula $(-1)\\cdot(-23)$.",
+     "pasos": [
+      "Multiplicar por $-1$ da el opuesto.",
+      "El opuesto de $-23$ es $23$."
+     ],
+     "resultado": "\\ro{$23$}"
+    },
+    {
+     "enunciado": "Calcula $-(-(-6))$.",
+     "pasos": [
+      "Hay tres signos menos: equivale a $(-1)\\cdot(-1)\\cdot(-1)\\cdot6$.",
+      "Tres factores negativos (cantidad impar): resultado negativo."
+     ],
+     "resultado": "\\ro{$-6$}"
+    }
+   ],
+   "error_frecuente": "Pensar que $a\\cdot0=a$, confundiendo la multiplicación por $0$ con la suma de $0$. Es la suma la que deja el número igual: $a+0=a$.",
+   "consejo": "Cuenta los signos menos: si son pares, el resultado es positivo; si son impares, negativo."
+  },
+  {
+   "subtema": "8B-NUM-ENT-04",
+   "objetivo": "Determinar el signo de un producto de varios factores contando los factores negativos.",
+   "explicacion": [
+    "Al multiplicar varios enteros, cada par de factores negativos da un producto positivo. Por eso, para saber el signo basta \\textbf{contar los factores negativos}: si la cantidad es \\textbf{par}, se agrupan todos en parejas y el producto es positivo; si es \\textbf{impar}, sobra uno y el producto es negativo.",
+    "El valor absoluto del resultado es el producto de los valores absolutos. Y si algún factor es $0$, el producto es $0$, sin importar los demás."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signo de un producto",
+     "contenido": "\\text{cantidad par de factores negativos: }+\\qquad\\text{cantidad impar: }-"
+    }
+   ],
+   "pasos": [
+    "Revisa si hay un factor $0$: en ese caso el resultado es $0$.",
+    "Cuenta los factores negativos para decidir el signo.",
+    "Multiplica los valores absolutos y escribe el resultado con su signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-2)\\cdot3\\cdot(-1)\\cdot(-5)$.",
+     "pasos": [
+      "Factores negativos: $-2$, $-1$ y $-5$; son tres (impar): negativo.",
+      "Valores absolutos: $2\\cdot3\\cdot1\\cdot5=30$."
+     ],
+     "resultado": "\\ro{$-30$}"
+    },
+    {
+     "enunciado": "Calcula el producto de $20$ factores iguales a $-1$.",
+     "pasos": [
+      "$20$ factores negativos: cantidad par, positivo.",
+      "Valor absoluto: $1$."
+     ],
+     "resultado": "\\ro{$1$}"
+    },
+    {
+     "enunciado": "Calcula $(-4)\\cdot7\\cdot0\\cdot(-9)$.",
+     "pasos": [
+      "Hay un factor $0$."
+     ],
+     "resultado": "\\ro{$0$}"
+    }
+   ],
+   "error_frecuente": "Contar todos los factores en lugar de solo los negativos: $(-2)\\cdot3\\cdot5$ tiene tres factores, pero un solo negativo, así que es negativo ($-30$).",
+   "consejo": "Marca con un círculo los factores negativos antes de contar."
+  },
+  {
+   "subtema": "8B-NUM-ENT-05",
+   "objetivo": "Dividir números enteros aplicando la regla de los signos y justificarla con la multiplicación.",
+   "explicacion": [
+    "La división es la operación inversa de la multiplicación: $a:b=c$ significa que $b\\cdot c=a$. Por eso la división de enteros cumple la \\textbf{misma regla de los signos}: igual signo, cociente positivo; distinto signo, cociente negativo.",
+    "Por ejemplo, $(-48):(-8)=6$ porque $(-8)\\cdot6=-48$. Si el cociente fuera $-6$, se tendría $(-8)\\cdot(-6)=48$, que no es $-48$.",
+    "\\textbf{No se puede dividir por cero}: no existe ningún número $c$ tal que $0\\cdot c$ dé un número distinto de $0$. En cambio, $0$ dividido por cualquier número distinto de cero es $0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "a:b=c\\quad\\Longleftrightarrow\\quad b\\cdot c=a,\\qquad b\\neq0"
+    }
+   ],
+   "pasos": [
+    "Divide los valores absolutos.",
+    "Aplica la regla de los signos.",
+    "Comprueba multiplicando el cociente por el divisor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-48):(-8)$.",
+     "pasos": [
+      "$48:8=6$; igual signo: positivo.",
+      "Comprobación: $(-8)\\cdot6=-48$ \\checkmark"
+     ],
+     "resultado": "\\ro{$6$}"
+    },
+    {
+     "enunciado": "Calcula $35:(-7)$.",
+     "pasos": [
+      "$35:7=5$; distinto signo: negativo.",
+      "Comprobación: $(-7)\\cdot(-5)=35$ \\checkmark"
+     ],
+     "resultado": "\\ro{$-5$}"
+    },
+    {
+     "enunciado": "¿Cuánto es $0:(-9)$? ¿Y $(-9):0$?",
+     "pasos": [
+      "$0:(-9)=0$, porque $(-9)\\cdot0=0$.",
+      "$(-9):0$ no existe: ningún número multiplicado por $0$ da $-9$."
+     ],
+     "resultado": "$0:(-9)=\\ro{0}$; $(-9):0$ \\ro{no está definida}"
+    }
+   ],
+   "error_frecuente": "Decir que $(-9):0=0$ o que $(-9):0=-9$. La división por cero no está definida.",
+   "consejo": "Comprueba siempre una división con la multiplicación: si no se cumple, revisa el signo."
+  },
+  {
+   "subtema": "8B-NUM-ENT-06",
+   "objetivo": "Relacionar multiplicación y división de enteros para comprobar resultados y encontrar factores desconocidos.",
+   "explicacion": [
+    "Cada multiplicación entre enteros distintos de cero da origen a dos divisiones: si $a\\cdot b=c$, entonces $c:a=b$ y $c:b=a$. Esto se llama una \\textbf{familia de operaciones}.",
+    "Esta relación sirve para dos cosas: \\textbf{comprobar} una división (multiplicando el cociente por el divisor) y encontrar un \\textbf{término desconocido} en una igualdad, «deshaciendo» la operación con su inversa."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Familia de operaciones",
+     "contenido": "a\\cdot b=c\\quad\\Longleftrightarrow\\quad c:a=b\\quad\\text{y}\\quad c:b=a\\qquad(a,b\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Identifica qué término falta.",
+    "Si falta un factor, divide el producto por el factor conocido.",
+    "Si falta el dividendo, multiplica el cociente por el divisor. Comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe las dos divisiones que se obtienen de $(-6)\\cdot4=-24$.",
+     "pasos": [
+      "Se divide el producto por cada factor."
+     ],
+     "resultado": "\\ro{$(-24):(-6)=4$} y \\ro{$(-24):4=-6$}"
+    },
+    {
+     "enunciado": "Encuentra $\\square$ en $(-9)\\cdot\\square=54$.",
+     "pasos": [
+      "Falta un factor: $\\square=54:(-9)$.",
+      "$54:9=6$; distinto signo: $-6$.",
+      "Comprobación: $(-9)\\cdot(-6)=54$ \\checkmark"
+     ],
+     "resultado": "$\\square=\\ro{-6}$"
+    },
+    {
+     "enunciado": "Encuentra $\\square$ en $\\square:(-3)=-12$.",
+     "pasos": [
+      "Falta el dividendo: $\\square=(-12)\\cdot(-3)$.",
+      "$=36$.",
+      "Comprobación: $36:(-3)=-12$ \\checkmark"
+     ],
+     "resultado": "$\\square=\\ro{36}$"
+    }
+   ],
+   "error_frecuente": "Usar la misma operación en vez de la inversa: en $(-9)\\cdot\\square=54$, multiplicar $54\\cdot(-9)$ no da el factor, porque la operación inversa de multiplicar es dividir.",
+   "consejo": "Reemplaza tu respuesta en la igualdad original: es la forma más segura de comprobar."
+  },
+  {
+   "subtema": "8B-NUM-ENT-07",
+   "objetivo": "Aplicar las propiedades de la multiplicación de enteros para calcular de forma más simple.",
+   "explicacion": [
+    "La multiplicación de enteros cumple las mismas propiedades que la de naturales. \\textbf{Conmutativa}: el orden de los factores no altera el producto ($a\\cdot b=b\\cdot a$). \\textbf{Asociativa}: se pueden agrupar los factores de distintas formas ($(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)$).",
+    "\\textbf{Distributiva} respecto de la suma: $a\\cdot(b+c)=a\\cdot b+a\\cdot c$. Permite descomponer un factor difícil, por ejemplo $102=100+2$.",
+    "Combinando estas propiedades se pueden reordenar y agrupar factores para formar productos fáciles, como $4\\cdot25=100$ o $2\\cdot5=10$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades",
+     "contenido": "a\\cdot b=b\\cdot a\\qquad(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)\\qquad a\\cdot(b+c)=a\\cdot b+a\\cdot c"
+    }
+   ],
+   "pasos": [
+    "Busca factores que formen productos sencillos ($10$, $100$, $1{.}000$).",
+    "Reordena y agrupa usando las propiedades conmutativa y asociativa.",
+    "Si un factor es cercano a un número redondo, descomponlo y usa la distributiva."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $(-5)\\cdot102$ usando la propiedad distributiva.",
+     "pasos": [
+      "$102=100+2$: $(-5)\\cdot(100+2)=(-5)\\cdot100+(-5)\\cdot2$.",
+      "$=-500-10=-510$."
+     ],
+     "resultado": "\\ro{$-510$}"
+    },
+    {
+     "enunciado": "Calcula $(-4)\\cdot(-8)\\cdot(-25)$ de forma conveniente.",
+     "pasos": [
+      "Se agrupan $(-4)$ y $(-25)$: $[(-4)\\cdot(-25)]\\cdot(-8)$.",
+      "$=100\\cdot(-8)=-800$."
+     ],
+     "resultado": "\\ro{$-800$}"
+    },
+    {
+     "enunciado": "Calcula $(-7)\\cdot99$.",
+     "pasos": [
+      "$99=100-1$: $(-7)\\cdot100-(-7)\\cdot1$.",
+      "$=-700+7=-693$."
+     ],
+     "resultado": "\\ro{$-693$}"
+    }
+   ],
+   "error_frecuente": "Al distribuir, multiplicar solo el primer término: $(-5)\\cdot(100+2)\\neq-500+2$. El factor multiplica a cada término del paréntesis.",
+   "consejo": "Antes de calcular, mira si hay un $25$ y un $4$, o un $5$ y un número par: agrúpalos primero."
+  },
+  {
+   "subtema": "8B-NUM-ENT-08",
+   "objetivo": "Encontrar múltiplos y divisores de números enteros, incluidos los negativos.",
+   "explicacion": [
+    "En los enteros, $d$ divide a $a$ si existe un entero $k$ tal que $a=d\\cdot k$. Como $a=d\\cdot k$ también se puede escribir $a=(-d)\\cdot(-k)$, si $d$ es divisor de $a$, también lo es $-d$. Por eso los divisores aparecen en \\textbf{pares de opuestos}.",
+    "Los \\textbf{múltiplos} de un entero se obtienen multiplicándolo por todos los enteros: $\\ldots,-2,-1,0,1,2,\\ldots$ Por eso incluyen el $0$ y números negativos, y un número y su opuesto tienen los mismos múltiplos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Divisibilidad en $\\mathbb{Z}$",
+     "contenido": "d\\text{ divide a }a\\Leftrightarrow a=d\\cdot k,\\ k\\in\\mathbb{Z}"
+    }
+   ],
+   "pasos": [
+    "Encuentra los divisores positivos como en los naturales.",
+    "Agrega sus opuestos.",
+    "Para múltiplos, multiplica por enteros positivos, negativos y por $0$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe todos los divisores de $-12$.",
+     "pasos": [
+      "Divisores positivos de $12$: $1, 2, 3, 4, 6, 12$.",
+      "Se agregan sus opuestos."
+     ],
+     "resultado": "\\ro{$\\pm1,\\ \\pm2,\\ \\pm3,\\ \\pm4,\\ \\pm6,\\ \\pm12$}"
+    },
+    {
+     "enunciado": "Escribe algunos múltiplos de $-5$.",
+     "pasos": [
+      "$(-5)\\cdot k$ con $k=\\ldots,-3,-2,-1,0,1,2,3,\\ldots$"
+     ],
+     "resultado": "\\ro{$\\ldots,\\ -15,\\ -10,\\ -5,\\ 0,\\ 5,\\ 10,\\ 15,\\ \\ldots$} (los mismos que de $5$)"
+    },
+    {
+     "enunciado": "¿Es $-36$ múltiplo de $-4$? Justifica.",
+     "pasos": [
+      "Se busca un entero $k$ con $(-4)\\cdot k=-36$.",
+      "$k=(-36):(-4)=9$, que es entero."
+     ],
+     "resultado": "\\ro{sí}, porque $(-4)\\cdot9=-36$"
+    }
+   ],
+   "error_frecuente": "Olvidar los divisores negativos: $-12$ tiene $12$ divisores enteros, no $6$.",
+   "consejo": "Los divisores de $a$ y de $-a$ son exactamente los mismos."
+  },
+  {
+   "subtema": "8B-NUM-ENT-09",
+   "objetivo": "Resolver operaciones combinadas con números enteros respetando la prioridad.",
+   "explicacion": [
+    "Cuando hay varias operaciones se respeta la \\textbf{prioridad}: \\textbf{1)} paréntesis (de adentro hacia afuera), \\textbf{2)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{3)} adiciones y sustracciones de izquierda a derecha.",
+    "Con enteros hay que aplicar en cada paso la regla correspondiente: la de los signos para multiplicar y dividir, y las reglas de la adición para sumar y restar."
+   ],
+   "pasos": [
+    "Resuelve los paréntesis.",
+    "Resuelve multiplicaciones y divisiones de izquierda a derecha.",
+    "Resuelve sumas y restas de izquierda a derecha."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $20+(-5)\\cdot3$.",
+     "pasos": [
+      "Primero la multiplicación: $(-5)\\cdot3=-15$.",
+      "Luego la suma: $20+(-15)=5$."
+     ],
+     "resultado": "\\ro{$5$}"
+    },
+    {
+     "enunciado": "Calcula $(-7+3)\\cdot(-5)$.",
+     "pasos": [
+      "Paréntesis: $-7+3=-4$.",
+      "$(-4)\\cdot(-5)=20$."
+     ],
+     "resultado": "\\ro{$20$}"
+    },
+    {
+     "enunciado": "Calcula $-18:(-3)-4\\cdot(-2)$.",
+     "pasos": [
+      "División: $-18:(-3)=6$. Multiplicación: $4\\cdot(-2)=-8$.",
+      "$6-(-8)=6+8=14$."
+     ],
+     "resultado": "\\ro{$14$}"
+    }
+   ],
+   "error_frecuente": "Sumar antes de multiplicar: en $20+(-5)\\cdot3$, hacer $20+(-5)=15$ y luego $15\\cdot3=45$ es incorrecto.",
+   "consejo": "Subraya las multiplicaciones y divisiones antes de empezar: son lo primero que se resuelve fuera de los paréntesis."
+  },
+  {
+   "subtema": "8B-NUM-ENT-10",
+   "objetivo": "Eliminar paréntesis precedidos de signo menos y de un factor.",
+   "explicacion": [
+    "Un signo $-$ delante de un paréntesis equivale a multiplicar por $-1$. Por eso, al eliminarlo, \\textbf{cambia el signo de cada término} del interior: $-(7-12)=-7+12$. Un signo $+$ delante deja los términos igual.",
+    "Si delante hay un factor, como $-2\\cdot(4-9)$, se aplica la propiedad distributiva: se multiplica cada término del paréntesis por $-2$, con su signo.",
+    "También se puede resolver primero el interior del paréntesis y luego operar; ambos caminos dan el mismo resultado y sirven para comprobar."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signo menos delante de un paréntesis",
+     "contenido": "-(a+b)=-a-b\\qquad\\qquad-(a-b)=-a+b"
+    }
+   ],
+   "pasos": [
+    "Identifica el signo o factor que precede al paréntesis.",
+    "Si es $-$, cambia el signo de todos los términos; si es un factor, multiplícalo por cada término.",
+    "Resuelve las sumas y restas que queden."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $-(7-12)$.",
+     "pasos": [
+      "Se cambian los signos: $-7+12$.",
+      "$=5$. (Comprobación: $7-12=-5$ y su opuesto es $5$.)"
+     ],
+     "resultado": "\\ro{$5$}"
+    },
+    {
+     "enunciado": "Calcula $15-(-3+8-2)$.",
+     "pasos": [
+      "Se cambian los signos de los tres términos: $15+3-8+2$.",
+      "$=12$."
+     ],
+     "resultado": "\\ro{$12$}"
+    },
+    {
+     "enunciado": "Calcula $-2\\cdot(4-9)$ de dos maneras.",
+     "pasos": [
+      "Distribuyendo: $(-2)\\cdot4+(-2)\\cdot(-9)=-8+18=10$.",
+      "Resolviendo primero el paréntesis: $-2\\cdot(-5)=10$ \\checkmark"
+     ],
+     "resultado": "\\ro{$10$}"
+    }
+   ],
+   "error_frecuente": "Cambiar solo el signo del primer término: $15-(-3+8-2)\\neq15+3+8-2$. Todos los términos cambian.",
+   "consejo": "Cuenta los términos dentro del paréntesis y verifica que cambiaste el mismo número de signos."
+  },
+  {
+   "subtema": "8B-NUM-ENT-11",
+   "objetivo": "Calcular e interpretar el promedio de números enteros.",
+   "explicacion": [
+    "El \\textbf{promedio} (o media aritmética) de varios números es la suma de todos ellos dividida por la cantidad de datos. Representa el valor que tendría cada dato si todos fueran iguales.",
+    "Con números enteros, la suma puede ser negativa y entonces el promedio también lo es. Por ejemplo, el promedio de temperaturas bajo cero es una temperatura bajo cero. Si la división no es exacta, el promedio puede no ser entero.",
+    "Conociendo el promedio y la cantidad de datos se puede recuperar la suma: suma $=$ promedio $\\cdot$ cantidad."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Promedio",
+     "contenido": "\\bar{x}=\\dfrac{a_1+a_2+\\dots+a_n}{n}"
+    }
+   ],
+   "pasos": [
+    "Suma todos los datos con sus signos.",
+    "Cuenta cuántos datos hay.",
+    "Divide la suma por la cantidad, aplicando la regla de los signos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Las temperaturas mínimas de $5$ días fueron $-3$, $2$, $-6$, $-1$ y $-2$ °C. Calcula el promedio.",
+     "pasos": [
+      "Suma: $-3+2-6-1-2=-10$.",
+      "Promedio: $(-10):5=-2$."
+     ],
+     "resultado": "\\ro{$-2$ °C}"
+    },
+    {
+     "enunciado": "El promedio de $4$ números es $-5$. ¿Cuánto suman?",
+     "pasos": [
+      "Suma $=$ promedio $\\cdot$ cantidad: $4\\cdot(-5)$."
+     ],
+     "resultado": "\\ro{$-20$}"
+    },
+    {
+     "enunciado": "Tres números tienen promedio $-4$. Si dos de ellos son $-10$ y $3$, ¿cuál es el tercero?",
+     "pasos": [
+      "Suma total: $3\\cdot(-4)=-12$.",
+      "Suma de los conocidos: $-10+3=-7$.",
+      "Tercero: $-12-(-7)=-5$."
+     ],
+     "resultado": "\\ro{$-5$}"
+    }
+   ],
+   "error_frecuente": "Sumar los valores absolutos sin considerar los signos: con $-3, 2, -6, -1, -2$ eso daría $14$, y el promedio saldría positivo, aunque casi todos los días hizo bajo cero.",
+   "consejo": "El promedio debe quedar entre el menor y el mayor de los datos: úsalo para revisar."
+  },
+  {
+   "subtema": "8B-NUM-ENT-12",
+   "objetivo": "Identificar la regla de secuencias con números enteros y continuarlas.",
+   "explicacion": [
+    "En una \\textbf{secuencia} cada término se obtiene del anterior aplicando una regla. Las más comunes son \\textbf{sumar un mismo entero} $d$ (que puede ser negativo, lo que hace que la secuencia disminuya) y \\textbf{multiplicar por un mismo entero} $r$.",
+    "Si se multiplica por un número negativo, como $-2$, los signos de los términos \\textbf{se alternan}: positivo, negativo, positivo, …",
+    "Para descubrir la regla se calculan las diferencias entre términos consecutivos; si no son constantes, se prueban los cocientes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Secuencias",
+     "contenido": "\\text{sumar }d:\\ a,\\ a+d,\\ a+2d,\\ \\dots\\qquad\\text{multiplicar por }r:\\ a,\\ a\\cdot r,\\ a\\cdot r^2,\\ \\dots"
+    }
+   ],
+   "pasos": [
+    "Calcula la diferencia entre términos consecutivos.",
+    "Si no es constante, calcula el cociente.",
+    "Aplica la regla encontrada para obtener los términos siguientes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra los dos términos siguientes: $7,\\ 4,\\ 1,\\ -2,\\ -5,\\ \\ldots$",
+     "pasos": [
+      "Diferencias: $4-7=-3$, $1-4=-3$, …: se suma $-3$.",
+      "$-5+(-3)=-8$ y $-8+(-3)=-11$."
+     ],
+     "resultado": "\\ro{$-8$ y $-11$}"
+    },
+    {
+     "enunciado": "Encuentra el término siguiente: $1,\\ -2,\\ 4,\\ -8,\\ 16,\\ \\ldots$",
+     "pasos": [
+      "Diferencias no constantes. Cocientes: $(-2):1=-2$, $4:(-2)=-2$, …: se multiplica por $-2$.",
+      "$16\\cdot(-2)=-32$."
+     ],
+     "resultado": "\\ro{$-32$}"
+    },
+    {
+     "enunciado": "En la secuencia $-20,\\ -16,\\ -12,\\ \\ldots$, ¿qué término es el primero positivo?",
+     "pasos": [
+      "Se suma $4$: $-8,\\ -4,\\ 0,\\ 4$.",
+      "El $0$ no es positivo; el siguiente es $4$."
+     ],
+     "resultado": "\\ro{$4$} (el séptimo término)"
+    }
+   ],
+   "error_frecuente": "Calcular la diferencia al revés (anterior menos siguiente) y obtener el signo contrario: en $7, 4, 1$ la regla es sumar $-3$, no sumar $3$.",
+   "consejo": "Si los signos se alternan, sospecha de una multiplicación por un número negativo."
+  },
+  {
+   "subtema": "8B-NUM-ENT-13",
+   "objetivo": "Resolver problemas con multiplicación y división de enteros siguiendo cuatro pasos.",
+   "explicacion": [
+    "Para resolver un problema conviene seguir cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, y \\textbf{4)} comprobar la solución.",
+    "En problemas con enteros conviene asignar \\textbf{signos} a los datos: lo que sube, gana o suma es positivo; lo que baja, pierde o resta es negativo. Una acción que se repite varias veces se representa con una multiplicación."
+   ],
+   "pasos": [
+    "Identifica qué se pregunta.",
+    "Asigna signo a cada dato y representa las repeticiones con multiplicaciones.",
+    "Escribe la operación combinada y resuélvela.",
+    "Comprueba con otro razonamiento y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En una prueba cada respuesta correcta suma $4$ puntos y cada incorrecta resta $1$. Sofía tuvo $12$ correctas y $8$ incorrectas. ¿Cuántos puntos obtuvo?",
+     "pasos": [
+      "Datos: correcta $+4$; incorrecta $-1$.",
+      "$12\\cdot4+8\\cdot(-1)=48-8=40$.",
+      "Comprobación: con todas correctas tendría $80$; cada incorrecta le quita $5$ respecto de eso: $80-8\\cdot5=40$ \\checkmark"
+     ],
+     "resultado": "\\ro{$40$ puntos}"
+    },
+    {
+     "enunciado": "Un submarino está a $120$ m bajo el nivel del mar. Desciende $3$ veces $25$ m y luego asciende $40$ m. ¿A qué profundidad queda?",
+     "pasos": [
+      "Parte en $-120$; baja $3\\cdot(-25)$; sube $+40$.",
+      "$-120+3\\cdot(-25)+40=-120-75+40=-155$.",
+      "Comprobación: bajó $75$ y subió $40$, en total $-35$; $-120-35=-155$ \\checkmark"
+     ],
+     "resultado": "queda a \\ro{$155$ m de profundidad}"
+    },
+    {
+     "enunciado": "La temperatura bajó $18$ °C en $6$ horas, de forma pareja. ¿Cuánto cambió por hora?",
+     "pasos": [
+      "Cambio total: $-18$; horas: $6$.",
+      "$(-18):6=-3$."
+     ],
+     "resultado": "bajó \\ro{$3$ °C por hora} ($-3$ °C/h)"
+    }
+   ],
+   "error_frecuente": "Olvidar el signo de un dato: si el submarino «está a $120$ m bajo el nivel del mar», su posición es $-120$, no $120$.",
+   "consejo": "Escribe al lado de cada dato su signo antes de armar la operación."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
