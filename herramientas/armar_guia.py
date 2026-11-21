@@ -19,6 +19,7 @@ Para aplicar el cambio, la receta lleva "cambiar": [{"id": ..., "por": "similar"
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
 import json
 import re
+import unicodedata
 import os
 import random
 import zlib
@@ -439,6 +440,8 @@ def tex_receta(r, docente):
         sub = f"{{\\small {L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']} \\textbullet\\ {partes}}}"
         if cab["subtitulo"]:
             sub = f"{{\\large {cab['subtitulo']}}}\\\\[2pt]" + sub
+        if r.get("hoja"):  # guías de la plataforma: sin la línea «nivel · OA · cantidades» bajo el título
+            sub = f"{{\\large {cab['subtitulo']}}}" if cab["subtitulo"] else ""
         tex = L.items(nivel, cab, lista, nom, docente=docente, titulo=cab["titulo"], subtitulo=sub, hoja=r.get("hoja"))
         if sel["ej"]:  # prueba con preguntas de desarrollo: se agregan como parte final
             tex = _agregar_desarrollo(tex, sel, nom, docente, len(lista) > 0)
@@ -527,7 +530,8 @@ def _guia_teoria(nivel, cab, secs, teo, docente, con_ficha=False, dur="", hoja=N
         previo = s["subtema"]
     t = [L.preambulo_banco(hoja), f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", GR.COLORES_TEX,
          "\\begin{document}",
-         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}",
+         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}"
+         + ("{}" if hoja else f"{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}{dur}}}"),
          r"\begin{enumerate}[label=\textbf{\arabic*.}]"]
     for s in secs:
         b = dict(teo[s["subtema"]])
@@ -609,9 +613,28 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
     return tex
 
 
+def doc_planificacion(r, base, pdf):
+    """Receta del diseñador en modo planificación ({"planificacion": [recetas...]}): arma cada documento en orden,
+    en salida/guias/<base>/, y con excluir_vistos ningún ejercicio ni ítem se repite entre los documentos (cada uno
+    excluye lo que usaron los anteriores)."""
+    carpeta = os.path.join(SALIDA, "guias", base)
+    usados = set()
+    for k, rr in enumerate(r["planificacion"], 1):
+        rr = dict(rr)
+        if rr.get("excluir_vistos"):
+            rr["excluir"] = sorted(set(rr.get("excluir", [])) | usados)
+        t = unicodedata.normalize("NFKD", rr.get("titulo", rr["tipo"])).encode("ascii", "ignore").decode()
+        nom = f"{k:02d}_" + re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")[:60]
+        escribir(nom + "_docente", tex_receta(rr, True), pdf, carpeta)
+        escribir(nom + "_estudiante", tex_receta(rr, False), pdf, carpeta)
+        usados |= {x["id"] for v in armar(rr)[2].values() for x in v}
+
+
 def doc_receta(ruta, pdf):
     r = L.cargar(ruta)
     base = r.get("nombre") or os.path.splitext(os.path.basename(ruta))[0]
+    if "planificacion" in r:
+        return doc_planificacion(r, base, pdf)
     carpeta = os.path.join(SALIDA, "guias")
     if r["tipo"] == "guia_tp":
         import guia_tp
