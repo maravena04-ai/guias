@@ -1,0 +1,343 @@
+{
+ "contenido": "7B-ALG-PROP",
+ "bloques": [
+  {
+   "subtema": "7B-ALG-PROP-01",
+   "objetivo": "Expresar la comparación entre dos cantidades como razón e interpretar su valor.",
+   "explicacion": [
+    "Una \\textbf{razón} es una comparación entre dos cantidades mediante una división. La razón entre $a$ (\\textbf{antecedente}) y $b$ (\\textbf{consecuente}) se escribe $a:b$ o $\\dfrac{a}{b}$, con $b\\neq0$, y se lee «$a$ es a $b$».",
+    "El cociente $\\dfrac{a}{b}=k$ es el \\textbf{valor de la razón} e indica cuántas veces cabe $b$ en $a$. Por ejemplo, si en un curso hay $18$ mujeres y $12$ hombres, la razón es $18:12$, que simplificada es $3:2$: por cada $3$ mujeres hay $2$ hombres.",
+    "Las razones se simplifican igual que las fracciones, y el \\textbf{orden} importa: $18:12$ (mujeres a hombres) no es lo mismo que $12:18$ (hombres a mujeres)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Razón",
+     "contenido": "a:b=\\dfrac{a}{b}=k,\\quad b\\neq0"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál cantidad es el antecedente (la primera que se nombra) y cuál el consecuente.",
+    "Escribe la razón $a:b$ y simplifícala dividiendo por el MCD.",
+    "Calcula su valor $\\dfrac{a}{b}$ e interprétalo en el contexto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un rectángulo mide $30$ cm de ancho y $60$ cm de largo. Escribe la razón entre el ancho y el largo e interprétala.",
+     "pasos": [
+      "$30:60$; simplificando por $30$: $1:2$.",
+      "Valor: $\\dfrac{1}{2}=0{,}5$."
+     ],
+     "resultado": "razón \\ro{$1:2$}: el largo es el doble del ancho"
+    },
+    {
+     "enunciado": "En un curso hay $18$ mujeres y $12$ hombres. ¿Cuál es la razón entre mujeres y hombres?",
+     "pasos": [
+      "$18:12$; simplificando por $6$: $3:2$.",
+      "Valor: $\\dfrac{3}{2}=1{,}5$."
+     ],
+     "resultado": "\\ro{$3:2$}: hay $1{,}5$ mujeres por cada hombre"
+    },
+    {
+     "enunciado": "En el mismo curso, ¿cuál es la razón entre hombres y el total de estudiantes?",
+     "pasos": [
+      "Total: $18+12=30$.",
+      "$12:30$; simplificando por $6$: $2:5$."
+     ],
+     "resultado": "\\ro{$2:5$}: $2$ de cada $5$ estudiantes son hombres"
+    }
+   ],
+   "error_frecuente": "Invertir el orden de la razón. Si se pide «mujeres a hombres», la cantidad de mujeres va primero (antecedente).",
+   "consejo": "Lee la razón en voz alta con su significado: «$3$ es a $2$» significa «por cada $3$ de unos hay $2$ de otros»."
+  },
+  {
+   "subtema": "7B-ALG-PROP-02",
+   "objetivo": "Reconocer proporciones y calcular un término desconocido con el teorema fundamental.",
+   "explicacion": [
+    "Una \\textbf{proporción} es una igualdad entre dos razones: $\\dfrac{a}{b}=\\dfrac{c}{d}$, que se lee «$a$ es a $b$ como $c$ es a $d$». Los términos $a$ y $d$ se llaman \\textbf{extremos}; $b$ y $c$, \\textbf{medios}.",
+    "El \\textbf{teorema fundamental} dice que en toda proporción el producto de los extremos es igual al producto de los medios: $a\\cdot d=b\\cdot c$. Esto sirve para comprobar si dos razones forman proporción y para encontrar un término desconocido.",
+    "La razón es la misma que en la comparación de fracciones: dos fracciones son equivalentes si sus productos cruzados son iguales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema fundamental",
+     "contenido": "\\dfrac{a}{b}=\\dfrac{c}{d}\\ \\Longleftrightarrow\\ a\\cdot d=b\\cdot c"
+    }
+   ],
+   "pasos": [
+    "Escribe la proporción con la incógnita $x$ en el lugar que corresponde.",
+    "Multiplica en cruz: extremos por un lado y medios por el otro.",
+    "Despeja $x$ dividiendo y comprueba reemplazando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Forman proporción $\\dfrac{9}{15}$ y $\\dfrac{12}{20}$?",
+     "pasos": [
+      "Extremos: $9\\cdot20=180$. Medios: $15\\cdot12=180$.",
+      "Los productos son iguales (ambas razones valen $0{,}6$)."
+     ],
+     "resultado": "\\ro{sí}, forman proporción"
+    },
+    {
+     "enunciado": "Calcula $x$ en $\\dfrac{3}{4}=\\dfrac{12}{x}$.",
+     "pasos": [
+      "Producto cruzado: $3\\cdot x=4\\cdot12$, es decir, $3x=48$.",
+      "$x=48:3=16$.",
+      "Comprobación: $\\dfrac{12}{16}=\\dfrac{3}{4}$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{16}$"
+    },
+    {
+     "enunciado": "En un mapa, $2$ cm representan $15$ km. ¿Cuántos km representan $7$ cm?",
+     "pasos": [
+      "$\\dfrac{2}{15}=\\dfrac{7}{x}$.",
+      "$2x=15\\cdot7=105$, así que $x=52{,}5$."
+     ],
+     "resultado": "\\ro{$52{,}5$ km}"
+    }
+   ],
+   "error_frecuente": "Multiplicar en línea recta en vez de en cruz: en $\\dfrac{3}{4}=\\dfrac{12}{x}$ no se cumple $3\\cdot12=4\\cdot x$. Se multiplica numerador de una por denominador de la otra.",
+   "consejo": "Comprueba siempre: reemplaza $x$ y simplifica ambas razones; deben dar la misma fracción."
+  },
+  {
+   "subtema": "7B-ALG-PROP-03",
+   "objetivo": "Usar las propiedades de composición y descomposición de proporciones para resolver problemas.",
+   "explicacion": [
+    "Si $\\dfrac{a}{b}=\\dfrac{c}{d}$, la proporción se mantiene al sumar o restar el consecuente al antecedente: \\textbf{composición} $\\dfrac{a+b}{b}=\\dfrac{c+d}{d}$ y \\textbf{descomposición} $\\dfrac{a-b}{b}=\\dfrac{c-d}{d}$. También se cumplen con el antecedente en el denominador.",
+    "Estas propiedades son muy útiles cuando se conoce la \\textbf{razón} entre dos números y su \\textbf{suma} o su \\textbf{diferencia}. Si dos números están en la razón $3:4$, se pueden pensar como $3$ partes y $4$ partes de igual tamaño $k$: $a=3k$ y $b=4k$. La suma tiene $7$ partes y la diferencia $1$ parte."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Composición y descomposición",
+     "contenido": "\\dfrac{a}{b}=\\dfrac{c}{d}\\ \\Rightarrow\\ \\dfrac{a+b}{b}=\\dfrac{c+d}{d}\\quad\\text{y}\\quad\\dfrac{a-b}{b}=\\dfrac{c-d}{d}"
+    }
+   ],
+   "pasos": [
+    "Escribe los números como $a=m\\cdot k$ y $b=n\\cdot k$, según la razón $m:n$.",
+    "Si conoces la suma, divídela por $m+n$; si conoces la diferencia, divídela por $m-n$. Así obtienes $k$.",
+    "Multiplica $k$ por $m$ y por $n$, y comprueba la suma o la diferencia."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos números están en la razón $3:4$ y suman $49$. ¿Cuáles son?",
+     "pasos": [
+      "La suma tiene $3+4=7$ partes: $k=49:7=7$.",
+      "$a=3\\cdot7=21$ y $b=4\\cdot7=28$.",
+      "Comprobación: $21+28=49$ y $21:28=3:4$ \\checkmark"
+     ],
+     "resultado": "\\ro{$21$ y $28$}"
+    },
+    {
+     "enunciado": "Dos números están en la razón $5:2$ y su diferencia es $21$. ¿Cuáles son?",
+     "pasos": [
+      "La diferencia tiene $5-2=3$ partes: $k=21:3=7$.",
+      "$a=5\\cdot7=35$ y $b=2\\cdot7=14$.",
+      "Comprobación: $35-14=21$ \\checkmark"
+     ],
+     "resultado": "\\ro{$35$ y $14$}"
+    },
+    {
+     "enunciado": "En una bolsa, la razón entre dulces de frutilla y de menta es $2:3$. Si hay $40$ dulces, ¿cuántos son de menta?",
+     "pasos": [
+      "Total de partes: $2+3=5$; cada parte vale $40:5=8$.",
+      "Menta: $3\\cdot8=24$."
+     ],
+     "resultado": "\\ro{$24$ dulces de menta}"
+    }
+   ],
+   "error_frecuente": "Dividir la suma por uno solo de los términos de la razón: con razón $3:4$ y suma $49$, no se calcula $49:3$ ni $49:4$, sino $49:7$.",
+   "consejo": "Dibuja un modelo de barras: $3$ rectángulos iguales para un número y $4$ para el otro. Así se ve qué representa la suma o la diferencia."
+  },
+  {
+   "subtema": "7B-ALG-PROP-04",
+   "objetivo": "Repartir una cantidad en partes proporcionales usando una serie de razones.",
+   "explicacion": [
+    "Una \\textbf{serie de razones} es una igualdad de tres o más razones: $\\dfrac{a}{x}=\\dfrac{b}{y}=\\dfrac{c}{z}=k$. Se escribe también $a:b:c=x:y:z$.",
+    "Su propiedad principal es que la suma de los antecedentes dividida por la suma de los consecuentes es igual al valor común $k$. Esto permite hacer \\textbf{repartos proporcionales}: si $72{.}000$ se reparten en la razón $1:2:3$, hay $1+2+3=6$ partes iguales, y cada parte vale $72{.}000:6=12{.}000$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Serie de razones",
+     "contenido": "a:b:c=x:y:z\\ \\Leftrightarrow\\ \\dfrac{a}{x}=\\dfrac{b}{y}=\\dfrac{c}{z}=\\dfrac{a+b+c}{x+y+z}=k"
+    }
+   ],
+   "pasos": [
+    "Suma los números de la razón para obtener el total de partes.",
+    "Divide la cantidad total por esa suma: obtienes $k$, el valor de una parte.",
+    "Multiplica $k$ por cada número de la razón y comprueba que todo suma la cantidad total."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Tres números suman $60$ y están en la razón $5:3:2$. ¿Cuáles son?",
+     "pasos": [
+      "Partes: $5+3+2=10$; $k=60:10=6$.",
+      "$5\\cdot6=30$, $3\\cdot6=18$, $2\\cdot6=12$.",
+      "Comprobación: $30+18+12=60$ \\checkmark"
+     ],
+     "resultado": "\\ro{$30$, $18$ y $12$}"
+    },
+    {
+     "enunciado": "Tres hermanos se reparten $\\$\\,72{.}000$ en la razón $1:2:3$. ¿Cuánto recibe cada uno?",
+     "pasos": [
+      "Partes: $1+2+3=6$; $k=72{.}000:6=12{.}000$.",
+      "$1\\cdot12{.}000$, $2\\cdot12{.}000$ y $3\\cdot12{.}000$."
+     ],
+     "resultado": "\\ro{$\\$\\,12{.}000$, $\\$\\,24{.}000$ y $\\$\\,36{.}000$}"
+    },
+    {
+     "enunciado": "Los ángulos de un triángulo están en la razón $2:3:4$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Los ángulos interiores suman $180^\\circ$. Partes: $2+3+4=9$; $k=180^\\circ:9=20^\\circ$.",
+      "$2\\cdot20^\\circ=40^\\circ$, $3\\cdot20^\\circ=60^\\circ$, $4\\cdot20^\\circ=80^\\circ$."
+     ],
+     "resultado": "\\ro{$40^\\circ$, $60^\\circ$ y $80^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Dividir la cantidad por $3$ porque hay tres personas. En un reparto proporcional las partes no son iguales: se divide por la suma de la razón.",
+   "consejo": "La comprobación es inmediata: las partes deben sumar la cantidad total y conservar la razón."
+  },
+  {
+   "subtema": "7B-ALG-PROP-05",
+   "objetivo": "Reconocer magnitudes directamente proporcionales y resolver problemas con la constante de proporcionalidad.",
+   "explicacion": [
+    "Dos magnitudes son \\textbf{directamente proporcionales} si al multiplicar una por un número, la otra queda multiplicada por el mismo número. Por ejemplo, si $1$ kg de pan cuesta $\\$\\,1{.}800$, $2$ kg cuestan el doble y $3$ kg el triple.",
+    "Esto equivale a que su \\textbf{cociente es constante}: $\\dfrac{y}{x}=k$, o bien $y=k\\cdot x$. La constante $k$ es el valor por unidad (precio por kilo, kilómetros por hora, etc.).",
+    "En un gráfico, los puntos de una relación directamente proporcional quedan sobre una \\textbf{recta que pasa por el origen}."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Proporcionalidad directa",
+     "contenido": "\\dfrac{y}{x}=k\\quad\\Longleftrightarrow\\quad y=k\\cdot x"
+    }
+   ],
+   "pasos": [
+    "Verifica que al aumentar una magnitud la otra aumente en la misma razón.",
+    "Calcula la constante $k=\\dfrac{y}{x}$ con un par de datos conocidos.",
+    "Usa $y=k\\cdot x$ (o una proporción) para encontrar el valor pedido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$3$ kg de pan cuestan $\\$\\,5{.}400$. ¿Cuánto cuestan $5$ kg?",
+     "pasos": [
+      "Precio y peso son directamente proporcionales.",
+      "$k=\\dfrac{5{.}400}{3}=1{.}800$ pesos por kg.",
+      "$y=1{.}800\\cdot5=9{.}000$."
+     ],
+     "resultado": "\\ro{$\\$\\,9{.}000$}"
+    },
+    {
+     "enunciado": "Un litro ($1{.}000$ c.c.) de bebida tiene $500$ calorías. ¿Cuántas calorías tienen $250$ c.c.?",
+     "pasos": [
+      "$\\dfrac{500}{1{.}000}=\\dfrac{x}{250}$.",
+      "$1{.}000x=500\\cdot250$, así que $x=125$.",
+      "La constante es $k=\\dfrac{1}{2}$ caloría por c.c."
+     ],
+     "resultado": "\\ro{$125$ calorías}"
+    },
+    {
+     "enunciado": "¿Es directamente proporcional la tabla $x$: $2, 4, 6$; $y$: $5, 10, 16$?",
+     "pasos": [
+      "$\\dfrac{5}{2}=2{,}5$; $\\dfrac{10}{4}=2{,}5$; $\\dfrac{16}{6}\\approx2{,}67$.",
+      "El cociente no es constante."
+     ],
+     "resultado": "\\ro{no} es directamente proporcional"
+    }
+   ],
+   "error_frecuente": "Creer que toda relación en que «ambas aumentan» es directamente proporcional. Deben aumentar en la \\textbf{misma razón}: la edad y la estatura aumentan juntas, pero no son proporcionales.",
+   "consejo": "Calcula el cociente $\\dfrac{y}{x}$ para todos los pares de una tabla: si siempre da lo mismo, es proporcionalidad directa."
+  },
+  {
+   "subtema": "7B-ALG-PROP-06",
+   "objetivo": "Reconocer magnitudes inversamente proporcionales y resolver problemas con el producto constante.",
+   "explicacion": [
+    "Dos magnitudes son \\textbf{inversamente proporcionales} si al multiplicar una por un número, la otra queda \\textbf{dividida} por el mismo número. Por ejemplo, si $4$ pintores tardan $9$ días, $8$ pintores (el doble) tardan la mitad: $4{,}5$ días.",
+    "Esto equivale a que su \\textbf{producto es constante}: $x\\cdot y=k$, o bien $y=\\dfrac{k}{x}$. La constante representa la cantidad total que no cambia (el trabajo total, la cantidad de líneas de un libro, etc.).",
+    "Su gráfico es una curva llamada \\textbf{hipérbola}, que no pasa por el origen."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Proporcionalidad inversa",
+     "contenido": "x\\cdot y=k\\quad\\Longleftrightarrow\\quad y=\\dfrac{k}{x}"
+    }
+   ],
+   "pasos": [
+    "Verifica que al aumentar una magnitud la otra disminuya en la misma razón.",
+    "Calcula la constante $k=x\\cdot y$ con un par de datos conocidos.",
+    "Divide $k$ por el nuevo valor de $x$ para obtener $y$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$4$ pintores tardan $9$ días en pintar una casa. ¿Cuánto tardan $6$ pintores al mismo ritmo?",
+     "pasos": [
+      "Más pintores, menos días: es inversa.",
+      "$k=4\\cdot9=36$ (días-pintor de trabajo).",
+      "$y=36:6=6$."
+     ],
+     "resultado": "\\ro{$6$ días}"
+    },
+    {
+     "enunciado": "Un libro tiene $75$ páginas de $40$ líneas. Una nueva edición tiene $50$ líneas por página. ¿Cuántas páginas tendrá?",
+     "pasos": [
+      "El total de líneas es constante: $k=75\\cdot40=3{.}000$.",
+      "$3{.}000:50=60$."
+     ],
+     "resultado": "\\ro{$60$ páginas}"
+    },
+    {
+     "enunciado": "Un viaje de $240$ km dura $3$ horas a $80$ km/h. ¿Cuánto dura a $60$ km/h?",
+     "pasos": [
+      "Menor rapidez, más tiempo: es inversa (la distancia es constante).",
+      "$k=80\\cdot3=240$; $y=240:60=4$."
+     ],
+     "resultado": "\\ro{$4$ horas}"
+    }
+   ],
+   "error_frecuente": "Resolver con una proporción directa: $\\dfrac{4}{9}=\\dfrac{6}{x}$ da $13{,}5$ días, es decir, más pintores tardarían más, lo que no tiene sentido.",
+   "consejo": "Pregúntate qué cantidad total se conserva (el trabajo, la distancia, el total de líneas): esa es la constante $k$."
+  },
+  {
+   "subtema": "7B-ALG-PROP-07",
+   "objetivo": "Decidir si un problema es de proporcionalidad directa o inversa y resolverlo.",
+   "explicacion": [
+    "Antes de calcular hay que decidir el \\textbf{tipo de proporcionalidad}. Si al aumentar una magnitud la otra aumenta en la misma razón, es \\textbf{directa} (cociente constante). Si al aumentar una la otra disminuye en la misma razón, es \\textbf{inversa} (producto constante).",
+    "Una forma práctica es preguntarse: «si duplico esta cantidad, ¿la otra se duplica o se reduce a la mitad?». También hay situaciones que no son proporcionales, como el precio de un taxi con tarifa fija inicial.",
+    "Para resolver se siguen los cuatro pasos: entender, identificar datos, elegir la estrategia (directa o inversa) y comprobar que la respuesta tiene sentido."
+   ],
+   "pasos": [
+    "Identifica las dos magnitudes que se relacionan.",
+    "Decide si es directa o inversa con la pregunta «¿si una se duplica, la otra se duplica o se divide a la mitad?».",
+    "Aplica cociente constante (directa) o producto constante (inversa).",
+    "Comprueba que la respuesta sea razonable."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$6$ máquinas hacen un trabajo en $10$ horas. ¿Cuánto tardan $4$ máquinas?",
+     "pasos": [
+      "Menos máquinas, más horas: es inversa.",
+      "$6\\cdot10=4\\cdot x$, así que $x=60:4=15$.",
+      "Tiene sentido: con menos máquinas se tarda más."
+     ],
+     "resultado": "\\ro{$15$ horas}"
+    },
+    {
+     "enunciado": "Una receta para $4$ personas usa $300$ g de harina. ¿Cuánta harina se necesita para $10$ personas?",
+     "pasos": [
+      "Más personas, más harina en la misma razón: es directa.",
+      "$\\dfrac{300}{4}=\\dfrac{x}{10}$, así que $x=\\dfrac{300\\cdot10}{4}=750$."
+     ],
+     "resultado": "\\ro{$750$ g}"
+    },
+    {
+     "enunciado": "Un taxi cobra $\\$\\,500$ de bajada de bandera y $\\$\\,200$ por kilómetro. ¿Son proporcionales el costo y los kilómetros?",
+     "pasos": [
+      "$1$ km: $500+200=700$. $2$ km: $500+400=900$.",
+      "Al duplicar los kilómetros el costo no se duplica ($900\\neq1{.}400$)."
+     ],
+     "resultado": "\\ro{no} son proporcionales"
+    }
+   ],
+   "error_frecuente": "Usar siempre la regla de tres directa sin analizar la situación. En el problema de las máquinas, la regla directa daría $6{,}7$ horas: menos máquinas tardarían menos, lo que es absurdo.",
+   "consejo": "Antes de calcular, anticipa si la respuesta debe ser mayor o menor que el dato que se conoce."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
