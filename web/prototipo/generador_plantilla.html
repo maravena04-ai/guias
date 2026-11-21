@@ -677,7 +677,7 @@ function cuenta(foco,dif,n){// toma ejercicios sin repetir, reparte entre subtem
     falta+=Math.max(0,r)});return{pick,falta}}
 function receta(cl,idx){
   const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
-  const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase();
+  const subs=cl.foco.map(s=>s.id),tema=(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase(),tit=nombreTipo(cl.tipo)+": "+tema.charAt(0).toUpperCase()+tema.slice(1);
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});

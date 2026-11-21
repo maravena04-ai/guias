@@ -411,6 +411,12 @@ def minutos(sel):
     return int(5 * round(m / 5)) if m >= 5 else int(round(m))
 
 
+def titulo_mayuscula(t):
+    """El tema del título parte con mayúscula: «Teórico-práctica: triángulos» -> «Teórico-práctica: Triángulos»."""
+    t = t[:1].upper() + t[1:]
+    return re.sub(r"(:\s*)([a-záéíóúñ])", lambda m: m.group(1) + m.group(2).upper(), t, count=1)
+
+
 def tex_receta(r, docente):
     cats, teo, sel = armar(r)
     if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
@@ -421,7 +427,7 @@ def tex_receta(r, docente):
     dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
     nom = nombres_subtemas()
     nivel = cats[0]["nivel"]
-    cab = dict(titulo=r.get("titulo", "Guía"), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
+    cab = dict(titulo=titulo_mayuscula(r.get("titulo", "Guía")), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
                subtitulo=r.get("subtitulo", ""), oa=r.get("oa", ", ".join(dict.fromkeys(c["oa_numero"] for c in cats))))
     tipo = r["tipo"]
     if tipo in ("alternativas", "ticket", "prueba") or (tipo == "taller" and not sel["ej"]):
