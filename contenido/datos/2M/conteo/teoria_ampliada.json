@@ -1,0 +1,316 @@
+{
+ "contenido": "2M-EST-COMB",
+ "bloques": [
+  {
+   "subtema": "2M-EST-COMB-01",
+   "objetivo": "Calcular y simplificar factoriales.",
+   "explicacion": [
+    "El \\textbf{factorial} de un número natural $n$, escrito $n!$, es el producto de todos los naturales desde $n$ hasta $1$. Se define además $0!=1$.",
+    "Los factoriales crecen muy rápido, pero se simplifican fácilmente en cocientes, porque $n!=n\\cdot(n-1)!$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Factorial",
+     "contenido": "n!=n\\cdot(n-1)\\cdot(n-2)\\cdots2\\cdot1\\qquad0!=1"
+    }
+   ],
+   "pasos": [
+    "Escribe el factorial mayor hasta llegar al menor.",
+    "Simplifica.",
+    "Multiplica lo que queda."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $5!$.",
+     "pasos": [
+      "$5\\cdot4\\cdot3\\cdot2\\cdot1$."
+     ],
+     "resultado": "$\\ro{120}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{8!}{6!}$.",
+     "pasos": [
+      "$\\dfrac{8\\cdot7\\cdot6!}{6!}=8\\cdot7$."
+     ],
+     "resultado": "$\\ro{56}$"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{10!}{8!\\cdot2!}$.",
+     "pasos": [
+      "$\\dfrac{10\\cdot9}{2}$."
+     ],
+     "resultado": "$\\ro{45}$"
+    }
+   ],
+   "error_frecuente": "Simplificar $\\dfrac{8!}{6!}$ como $\\dfrac86$: los factoriales no se dividen así.",
+   "consejo": "Desarrolla el mayor solo hasta el menor."
+  },
+  {
+   "subtema": "2M-EST-COMB-02",
+   "objetivo": "Contar ordenamientos con permutaciones.",
+   "explicacion": [
+    "Una \\textbf{permutación} es una forma de ordenar \\textbf{todos} los elementos de un conjunto. Si hay $n$ elementos distintos, el primer lugar tiene $n$ opciones, el segundo $n-1$, y así hasta $1$: en total, $n!$ ordenamientos.",
+    "Si algunos elementos deben ir juntos, se tratan como un bloque y luego se multiplica por los ordenamientos dentro del bloque."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Permutaciones",
+     "contenido": "P_n=n!"
+    }
+   ],
+   "pasos": [
+    "Verifica que se ordenan todos los elementos.",
+    "Cuenta $n$.",
+    "Calcula $n!$ y ajusta si hay restricciones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿De cuántas formas se pueden ordenar $5$ libros distintos en un estante?",
+     "pasos": [
+      "$5!=5\\cdot4\\cdot3\\cdot2\\cdot1$."
+     ],
+     "resultado": "$\\ro{120}$"
+    },
+    {
+     "enunciado": "$5$ personas hacen una fila; dos de ellas deben estar juntas. ¿Cuántas filas hay?",
+     "pasos": [
+      "El par es un bloque: $4!$ ordenamientos.",
+      "Dentro del bloque: $2!$."
+     ],
+     "resultado": "$2\\cdot24=\\ro{48}$"
+    },
+    {
+     "enunciado": "¿Cuántas palabras (con o sin sentido) se forman con todas las letras de LIBRO?",
+     "pasos": [
+      "$5$ letras distintas: $5!$."
+     ],
+     "resultado": "$\\ro{120}$"
+    }
+   ],
+   "error_frecuente": "Olvidar los ordenamientos dentro del bloque.",
+   "consejo": "Dibuja casillas: el número de opciones disminuye en uno en cada casilla."
+  },
+  {
+   "subtema": "2M-EST-COMB-03",
+   "objetivo": "Contar ordenamientos con elementos repetidos.",
+   "explicacion": [
+    "Si entre los $n$ elementos hay uno que se repite $a$ veces, otro $b$ veces, etc., al intercambiar elementos iguales no se obtiene un ordenamiento nuevo. Por eso se divide $n!$ por los factoriales de las repeticiones.",
+    "Esta técnica también cuenta caminos en una cuadrícula: un camino de $3$ pasos a la derecha y $2$ hacia arriba es un ordenamiento de las letras DDDAA."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Permutaciones con repetición",
+     "contenido": "P_n^{a,b,\\ldots}=\\dfrac{n!}{a!\\cdot b!\\cdots}"
+    }
+   ],
+   "pasos": [
+    "Cuenta el total de elementos $n$.",
+    "Cuenta cuántas veces se repite cada uno.",
+    "Divide $n!$ por el producto de esos factoriales."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuántos anagramas tiene la palabra CASA?",
+     "pasos": [
+      "$4$ letras; la A se repite $2$ veces."
+     ],
+     "resultado": "$\\dfrac{4!}{2!}=\\ro{12}$"
+    },
+    {
+     "enunciado": "¿Cuántos caminos hay en una cuadrícula avanzando $3$ pasos a la derecha y $2$ hacia arriba?",
+     "pasos": [
+      "Ordenamientos de DDDAA."
+     ],
+     "resultado": "$\\dfrac{5!}{3!\\,2!}=\\ro{10}$"
+    },
+    {
+     "enunciado": "¿Cuántos anagramas tiene la palabra BANANA?",
+     "pasos": [
+      "$6$ letras: A tres veces, N dos veces."
+     ],
+     "resultado": "$\\dfrac{6!}{3!\\,2!}=\\ro{60}$"
+    }
+   ],
+   "error_frecuente": "Dividir solo por una de las repeticiones cuando hay varias.",
+   "consejo": "Escribe la palabra y marca las letras repetidas antes de calcular."
+  },
+  {
+   "subtema": "2M-EST-COMB-04",
+   "objetivo": "Contar selecciones ordenadas con variaciones.",
+   "explicacion": [
+    "Una \\textbf{variación} de $n$ elementos tomados de $k$ en $k$ es una selección \\textbf{ordenada} de $k$ elementos distintos: importa quién queda en cada lugar. Se multiplican $k$ factores decrecientes desde $n$.",
+    "Si los elementos se pueden repetir (como los dígitos de una clave), cada lugar tiene las $n$ opciones y el total es $n^k$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Variaciones",
+     "contenido": "V^n_k=\\dfrac{n!}{(n-k)!}=n(n-1)\\cdots(n-k+1)\\qquad VR^n_k=n^k"
+    }
+   ],
+   "pasos": [
+    "Verifica que importa el orden.",
+    "Decide si se pueden repetir elementos.",
+    "Calcula $V^n_k$ o $n^k$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿De cuántas formas se puede formar el podio (oro, plata, bronce) entre $8$ atletas?",
+     "pasos": [
+      "Importa el orden y no se repiten: $8\\cdot7\\cdot6$."
+     ],
+     "resultado": "$\\ro{336}$"
+    },
+    {
+     "enunciado": "¿Cuántas claves de $3$ dígitos hay si los dígitos se pueden repetir?",
+     "pasos": [
+      "$10$ opciones en cada lugar."
+     ],
+     "resultado": "$10^3=\\ro{1{.}000}$"
+    },
+    {
+     "enunciado": "¿Cuántos números de $3$ cifras distintas se forman con los dígitos $1$ a $5$?",
+     "pasos": [
+      "$V^5_3=5\\cdot4\\cdot3$."
+     ],
+     "resultado": "$\\ro{60}$"
+    }
+   ],
+   "error_frecuente": "Usar $n^k$ cuando no se permite repetir.",
+   "consejo": "Si cambiar el orden cambia el resultado, es variación."
+  },
+  {
+   "subtema": "2M-EST-COMB-05",
+   "objetivo": "Contar selecciones sin orden con combinaciones.",
+   "explicacion": [
+    "Una \\textbf{combinación} de $n$ elementos tomados de $k$ en $k$ es una selección de $k$ elementos en la que \\textbf{no importa el orden}: solo interesa quiénes están.",
+    "Cada grupo de $k$ elementos aparece $k!$ veces entre las variaciones, una por cada orden; por eso se divide la variación por $k!$. Cuando se eligen grupos de distintos conjuntos, se multiplican las combinaciones."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Combinaciones",
+     "contenido": "C^n_k=\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}"
+    }
+   ],
+   "pasos": [
+    "Verifica que no importa el orden.",
+    "Identifica $n$ y $k$.",
+    "Calcula $\\dbinom nk$ y multiplica si hay varios grupos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuántas comisiones de $3$ personas se pueden formar con $10$ personas?",
+     "pasos": [
+      "$\\dbinom{10}{3}=\\dfrac{10\\cdot9\\cdot8}{3!}=\\dfrac{720}{6}$."
+     ],
+     "resultado": "$\\ro{120}$"
+    },
+    {
+     "enunciado": "Se eligen $2$ hombres de $5$ y $1$ mujer de $4$. ¿Cuántos grupos hay?",
+     "pasos": [
+      "$\\dbinom52\\cdot\\dbinom41=10\\cdot4$."
+     ],
+     "resultado": "$\\ro{40}$"
+    },
+    {
+     "enunciado": "En una reunión de $6$ personas, todos se saludan una vez. ¿Cuántos saludos hay?",
+     "pasos": [
+      "Cada saludo es un par sin orden: $\\dbinom62=\\dfrac{6\\cdot5}{2}$."
+     ],
+     "resultado": "$\\ro{15}$"
+    }
+   ],
+   "error_frecuente": "Usar variación en grupos sin cargos: cuenta cada grupo varias veces.",
+   "consejo": "$\\dbinom nk=\\dbinom n{n-k}$: elegir a los que van es elegir a los que no van."
+  },
+  {
+   "subtema": "2M-EST-COMB-06",
+   "objetivo": "Elegir la técnica de conteo adecuada a cada situación.",
+   "explicacion": [
+    "Para decidir, hazte dos preguntas. \\textbf{¿Se usan todos los elementos?} Si sí y se ordenan, es permutación (si hay repetidos, se divide).",
+    "Si se eligen \\textbf{algunos}, pregunta \\textbf{¿importa el orden?} Si sí (cargos, lugares, posiciones), es variación; si no (grupos, comisiones), es combinación."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Elegir la técnica",
+     "contenido": "\\text{todos: }P_n\\qquad\\text{algunos con orden: }V^n_k\\qquad\\text{algunos sin orden: }C^n_k"
+    }
+   ],
+   "pasos": [
+    "¿Todos o algunos?",
+    "¿Importa el orden?",
+    "¿Se pueden repetir?"
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se eligen $3$ delegados de un curso de $30$ estudiantes. ¿Qué técnica corresponde?",
+     "pasos": [
+      "Algunos; los delegados no tienen cargos distintos."
+     ],
+     "resultado": "\\ro{combinación}: $\\dbinom{30}{3}$"
+    },
+    {
+     "enunciado": "Se elige un presidente y un secretario de un curso de $30$. ¿Qué técnica corresponde?",
+     "pasos": [
+      "Algunos; los cargos son distintos."
+     ],
+     "resultado": "\\ro{variación}: $30\\cdot29$"
+    },
+    {
+     "enunciado": "Se sientan $7$ amigos en $7$ butacas de cine. ¿Qué técnica corresponde?",
+     "pasos": [
+      "Todos; importa el orden."
+     ],
+     "resultado": "\\ro{permutación}: $7!$"
+    }
+   ],
+   "error_frecuente": "Elegir la técnica por las palabras «formas» o «maneras», en vez de analizar si importa el orden.",
+   "consejo": "Intercambia dos elementos: si el resultado cambia, importa el orden."
+  },
+  {
+   "subtema": "2M-EST-COMB-07",
+   "objetivo": "Calcular probabilidades usando técnicas de conteo.",
+   "explicacion": [
+    "Cuando los casos son equiprobables, la probabilidad es la razón entre casos favorables y casos posibles (regla de Laplace).",
+    "Ambos se cuentan con la \\textbf{misma} técnica de combinatoria: si los posibles se cuentan sin orden, los favorables también."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla de Laplace",
+     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}"
+    }
+   ],
+   "pasos": [
+    "Cuenta los casos posibles.",
+    "Cuenta los favorables con la misma técnica.",
+    "Divide y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "De $5$ hombres y $4$ mujeres se eligen $2$ al azar. ¿Cuál es la probabilidad de que ambas sean mujeres?",
+     "pasos": [
+      "Posibles: $\\dbinom92=36$. Favorables: $\\dbinom42=6$."
+     ],
+     "resultado": "$\\dfrac{6}{36}=\\ro{\\dfrac16}$"
+    },
+    {
+     "enunciado": "$6$ personas se ordenan al azar en una fila. ¿Cuál es la probabilidad de que Ana quede primera?",
+     "pasos": [
+      "Posibles: $6!$. Favorables: $5!$ (Ana fija)."
+     ],
+     "resultado": "$\\dfrac{5!}{6!}=\\ro{\\dfrac16}$"
+    },
+    {
+     "enunciado": "Se forma al azar un número con los dígitos $1$, $2$, $3$ y $4$ sin repetir. ¿Cuál es la probabilidad de que sea par?",
+     "pasos": [
+      "Posibles: $4!=24$.",
+      "Favorables: termina en $2$ o $4$: $2\\cdot3!=12$."
+     ],
+     "resultado": "$\\ro{\\dfrac12}$"
+    }
+   ],
+   "error_frecuente": "Contar los favorables con orden y los posibles sin orden.",
+   "consejo": "Comprueba que la probabilidad esté entre $0$ y $1$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

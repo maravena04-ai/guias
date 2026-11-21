@@ -1,0 +1,275 @@
+{
+ "contenido": "2M-EST-VAD",
+ "bloques": [
+  {
+   "subtema": "2M-EST-VAD-01",
+   "objetivo": "Definir una variable aleatoria y determinar su recorrido.",
+   "explicacion": [
+    "Una \\textbf{variable aleatoria} $X$ asigna un número a cada resultado de un experimento aleatorio. Por ejemplo, al lanzar tres monedas, $X$ puede contar cuántas caras salen: al resultado $CSC$ le asigna el $2$.",
+    "Su \\textbf{recorrido} es el conjunto de valores que puede tomar. Es \\textbf{discreta} y \\textbf{finita} si toma una cantidad finita de valores aislados. Varios resultados distintos pueden tener el mismo valor de $X$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Variable aleatoria",
+     "contenido": "X:\\Omega\\to\\mathbb{R}"
+    }
+   ],
+   "pasos": [
+    "Describe el espacio muestral.",
+    "Aplica la regla de $X$ a cada resultado.",
+    "Reúne los valores distintos: ese es el recorrido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se lanzan $3$ monedas y $X$ es el número de caras. ¿Cuál es el recorrido de $X$?",
+     "pasos": [
+      "Puede salir desde ninguna hasta tres caras."
+     ],
+     "resultado": "$\\ro{\\{0,1,2,3\\}}$"
+    },
+    {
+     "enunciado": "En el mismo experimento, ¿cuánto vale $X(CSC)$?",
+     "pasos": [
+      "Hay dos caras."
+     ],
+     "resultado": "$X(CSC)=\\ro{2}$"
+    },
+    {
+     "enunciado": "Se lanzan dos dados y $Y$ es la suma de los puntos. ¿Cuál es el recorrido y cuántos resultados dan $Y=4$?",
+     "pasos": [
+      "La suma va de $2$ a $12$.",
+      "$Y=4$: $(1,3)$, $(2,2)$, $(3,1)$."
+     ],
+     "resultado": "$\\{2,\\ldots,12\\}$; \\ro{$3$ resultados}"
+    }
+   ],
+   "error_frecuente": "Confundir el espacio muestral (resultados) con el recorrido (números).",
+   "consejo": "Una variable aleatoria es una regla: «a cada resultado, un número»."
+  },
+  {
+   "subtema": "2M-EST-VAD-02",
+   "objetivo": "Construir e interpretar la función de probabilidad de una variable aleatoria.",
+   "explicacion": [
+    "La \\textbf{función de probabilidad} indica la probabilidad de cada valor del recorrido: $f(x)=P(X=x)$. Se obtiene sumando las probabilidades de los resultados que dan ese valor.",
+    "Cada valor está entre $0$ y $1$, y todos suman $1$, porque la variable siempre toma algún valor. Se representa con una tabla o un gráfico de bastones."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función de probabilidad",
+     "contenido": "0\\le P(X=x)\\le1\\qquad\\sum P(X=x)=1"
+    }
+   ],
+   "pasos": [
+    "Cuenta los resultados que dan cada valor.",
+    "Divide por el total de resultados.",
+    "Verifica que la suma sea $1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Al lanzar $3$ monedas, $X$ cuenta las caras y su función de probabilidad es: \\par\\smallskip\\centerline{$\\begin{array}{|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3\\\\\\hline P(X=x) & \\frac{1}{8} & \\frac{3}{8} & \\frac{3}{8} & \\frac{1}{8}\\\\\\hline\\end{array}$}\\par\\smallskip Calcula $P(X=2)$ y explica de dónde sale.",
+     "pasos": [
+      "Hay $8$ resultados equiprobables; con dos caras: $CCS$, $CSC$, $SCC$."
+     ],
+     "resultado": "$P(X=2)=\\ro{\\dfrac38}$"
+    },
+    {
+     "enunciado": "Si en la tabla anterior faltara $P(X=3)$, ¿cómo se calcularía?",
+     "pasos": [
+      "Las probabilidades suman $1$: $1-\\left(\\dfrac18+\\dfrac38+\\dfrac38\\right)$."
+     ],
+     "resultado": "$P(X=3)=\\ro{\\dfrac18}$"
+    },
+    {
+     "enunciado": "¿Puede ser función de probabilidad $P(X=1)=0{,}5$, $P(X=2)=0{,}4$, $P(X=3)=0{,}2$?",
+     "pasos": [
+      "Suma: $1{,}1\\neq1$."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Asignar la misma probabilidad a todos los valores: en $3$ monedas, $1$ cara es más probable que $0$.",
+   "consejo": "Siempre verifica que la suma dé $1$."
+  },
+  {
+   "subtema": "2M-EST-VAD-03",
+   "objetivo": "Calcular e interpretar la función de distribución acumulada.",
+   "explicacion": [
+    "La \\textbf{función de distribución} acumula probabilidades: $F(x)=P(X\\le x)$ suma las probabilidades de todos los valores menores o iguales que $x$.",
+    "Es creciente, parte en $0$, llega a $1$ y su gráfico es escalonado: da un salto en cada valor del recorrido. Permite calcular probabilidades de intervalos: $P(a<X\\le b)=F(b)-F(a)$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función de distribución",
+     "contenido": "F(x)=P(X\\le x)\\qquad P(a<X\\le b)=F(b)-F(a)"
+    }
+   ],
+   "pasos": [
+    "Suma las probabilidades hasta el valor pedido.",
+    "Para intervalos, resta valores de $F$.",
+    "Cuida si la desigualdad es estricta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Con $X$ = número de caras en $3$ monedas, calcula $F(1)$.",
+     "pasos": [
+      "$P(X=0)+P(X=1)=\\dfrac18+\\dfrac38$."
+     ],
+     "resultado": "$F(1)=\\ro{\\dfrac12}$"
+    },
+    {
+     "enunciado": "Con la misma variable, calcula $P(0<X\\le2)$.",
+     "pasos": [
+      "$F(2)-F(0)=\\dfrac78-\\dfrac18$."
+     ],
+     "resultado": "$\\ro{\\dfrac34}$"
+    },
+    {
+     "enunciado": "Con la misma variable, calcula $P(X\\ge2)$.",
+     "pasos": [
+      "$1-F(1)=1-\\dfrac12$."
+     ],
+     "resultado": "$\\ro{\\dfrac12}$"
+    }
+   ],
+   "error_frecuente": "Olvidar que $F(x)$ incluye el propio valor $x$.",
+   "consejo": "«Al menos» se calcula con el complemento."
+  },
+  {
+   "subtema": "2M-EST-VAD-04",
+   "objetivo": "Calcular el valor esperado e interpretarlo.",
+   "explicacion": [
+    "El \\textbf{valor esperado} $E(X)$ es el promedio ponderado de los valores de $X$ por sus probabilidades. Representa el valor medio que se obtendría al repetir muchas veces el experimento; no tiene por qué ser un valor posible de $X$.",
+    "En juegos de azar, si $X$ es la ganancia, un juego es \\textbf{justo} si $E(X)=0$; si es negativo, a la larga se pierde."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Valor esperado",
+     "contenido": "E(X)=\\sum x\\cdot P(X=x)"
+    }
+   ],
+   "pasos": [
+    "Multiplica cada valor por su probabilidad.",
+    "Suma los productos.",
+    "Interpreta el resultado en el contexto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el número esperado de caras al lanzar $3$ monedas.",
+     "pasos": [
+      "$0\\cdot\\frac18+1\\cdot\\frac38+2\\cdot\\frac38+3\\cdot\\frac18=\\dfrac{12}{8}$."
+     ],
+     "resultado": "$E(X)=\\ro{1{,}5}$"
+    },
+    {
+     "enunciado": "Se paga $\\$\\,1{.}000$ por lanzar un dado; si sale $6$ se reciben $\\$\\,6{.}000$. ¿Es justo?",
+     "pasos": [
+      "Ganancia neta: $5{.}000$ con probabilidad $\\dfrac16$ y $-1{.}000$ con $\\dfrac56$.",
+      "$E=\\dfrac{5{.}000}{6}-\\dfrac{5{.}000}{6}=0$."
+     ],
+     "resultado": "\\ro{sí es justo}"
+    },
+    {
+     "enunciado": "Una rifa vende $500$ números a $\\$\\,2{.}000$ y entrega un premio de $\\$\\,500{.}000$. ¿Cuál es la ganancia esperada de quien compra un número?",
+     "pasos": [
+      "$E=\\dfrac{1}{500}\\cdot498{.}000-\\dfrac{499}{500}\\cdot2{.}000=996-1{.}996$."
+     ],
+     "resultado": "$\\ro{-\\$\\,1{.}000}$: pierde en promedio"
+    }
+   ],
+   "error_frecuente": "Promediar los valores sin ponderarlos por su probabilidad.",
+   "consejo": "El valor esperado es un promedio a largo plazo, no una predicción de un solo intento."
+  },
+  {
+   "subtema": "2M-EST-VAD-05",
+   "objetivo": "Calcular la varianza y la desviación estándar de una variable aleatoria.",
+   "explicacion": [
+    "La \\textbf{varianza} mide cuánto se alejan, en promedio, los valores de $X$ de su valor esperado. Se calcula con $V(X)=E(X^2)-E(X)^2$, donde $E(X^2)=\\sum x^2P(X=x)$.",
+    "La \\textbf{desviación estándar} $\\sigma$ es la raíz de la varianza y tiene la misma unidad que $X$. Mientras mayor es, más dispersos y más riesgosos son los resultados."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Varianza y desviación",
+     "contenido": "V(X)=E(X^2)-E(X)^2\\qquad\\sigma=\\sqrt{V(X)}"
+    }
+   ],
+   "pasos": [
+    "Calcula $E(X)$.",
+    "Calcula $E(X^2)$.",
+    "Resta $E(X)^2$ y saca raíz para $\\sigma$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la varianza del número de caras en $3$ monedas, si $E(X)=1{,}5$.",
+     "pasos": [
+      "$E(X^2)=0+1\\cdot\\frac38+4\\cdot\\frac38+9\\cdot\\frac18=\\dfrac{24}{8}=3$.",
+      "$3-1{,}5^2$."
+     ],
+     "resultado": "$V(X)=\\ro{0{,}75}$"
+    },
+    {
+     "enunciado": "Con el resultado anterior, calcula la desviación estándar.",
+     "pasos": [
+      "$\\sqrt{0{,}75}$."
+     ],
+     "resultado": "$\\sigma\\approx\\ro{0{,}87}$ caras"
+    },
+    {
+     "enunciado": "$X$ toma $0$ y $10$ con probabilidad $\\dfrac12$ cada uno. Calcula $\\sigma$.",
+     "pasos": [
+      "$E(X)=5$; $E(X^2)=50$.",
+      "$V=50-25=25$."
+     ],
+     "resultado": "$\\sigma=\\ro{5}$"
+    }
+   ],
+   "error_frecuente": "Calcular $E(X)^2$ en lugar de $E(X^2)$ o al revés.",
+   "consejo": "La varianza nunca es negativa: si da negativa, hay un error."
+  },
+  {
+   "subtema": "2M-EST-VAD-06",
+   "objetivo": "Usar probabilidades para tomar decisiones y analizar afirmaciones.",
+   "explicacion": [
+    "Las probabilidades ayudan a tomar decisiones (seguros, juegos, tratamientos): se comparan valores esperados y riesgos.",
+    "Hay que leerlas con cuidado: un evento probable puede no ocurrir, y uno improbable puede ocurrir. Los lanzamientos independientes no tienen memoria. Además, una misma probabilidad puede usarse para defender posturas opuestas, y las noticias pueden omitir información clave."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Decidir",
+     "contenido": "\\text{comparar valores esperados y riesgos}"
+    }
+   ],
+   "pasos": [
+    "Identifica las opciones y sus resultados posibles.",
+    "Calcula o compara probabilidades y valores esperados.",
+    "Argumenta considerando el riesgo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "El pronóstico decía $70\\%$ de lluvia y no llovió. ¿Falló el pronóstico?",
+     "pasos": [
+      "Un $70\\%$ deja un $30\\%$ de que no llueva."
+     ],
+     "resultado": "\\ro{no necesariamente}"
+    },
+    {
+     "enunciado": "Una moneda equilibrada salió cara cinco veces seguidas. ¿Cuál es la probabilidad de sello en el siguiente lanzamiento?",
+     "pasos": [
+      "Los lanzamientos son independientes."
+     ],
+     "resultado": "$\\ro{\\dfrac12}$"
+    },
+    {
+     "enunciado": "El juego A paga $\\$\\,10$ seguro. El B paga $\\$\\,30$ con probabilidad $0{,}4$ y $\\$\\,0$ en otro caso. ¿Cuál conviene a largo plazo?",
+     "pasos": [
+      "$E(A)=10$; $E(B)=12$.",
+      "B tiene mayor valor esperado, pero también más riesgo."
+     ],
+     "resultado": "\\ro{el juego B}, aceptando el riesgo"
+    }
+   ],
+   "error_frecuente": "Creer que después de muchas caras «le toca» sello.",
+   "consejo": "Distingue entre lo que conviene en promedio y lo que ocurre en un solo intento."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
