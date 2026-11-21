@@ -1,0 +1,275 @@
+{
+ "contenido": "3M-GEO-CIRC",
+ "bloques": [
+  {
+   "subtema": "3M-GEO-CIRC-01",
+   "objetivo": "Reconocer los elementos de la circunferencia y aplicar sus propiedades básicas.",
+   "explicacion": [
+    "La \\textbf{circunferencia} es el conjunto de puntos del plano que están a distancia $r$ del centro $O$. Una \\textbf{cuerda} une dos de sus puntos y el \\textbf{diámetro} es la cuerda que pasa por el centro. Una \\textbf{secante} la corta en dos puntos y una \\textbf{tangente} la toca en un solo punto.",
+    "Dos propiedades se usan constantemente. El radio trazado al punto de tangencia es \\textbf{perpendicular} a la tangente, y la perpendicular desde el centro a una cuerda la \\textbf{dimidia}. En ambos casos aparece un triángulo rectángulo donde se aplica Pitágoras.",
+    "Además, los dos segmentos tangentes trazados desde un punto exterior miden lo mismo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades",
+     "contenido": "\\overline{OT}\\perp\\text{tangente}\\qquad\\overline{PT_1}=\\overline{PT_2}"
+    }
+   ],
+   "pasos": [
+    "Identifica el triángulo rectángulo (radio y tangente, o radio y media cuerda).",
+    "Ubica la hipotenusa.",
+    "Aplica el teorema de Pitágoras."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un punto $P$ está a $13$ cm del centro de una circunferencia de radio $5$ cm. ¿Cuánto mide el segmento tangente $\\overline{PT}$?",
+     "pasos": [
+      "$\\triangle OTP$ es rectángulo en $T$, con hipotenusa $OP=13$.",
+      "$PT=\\sqrt{13^2-5^2}=\\sqrt{144}$."
+     ],
+     "resultado": "$\\overline{PT}=\\ro{12}$ cm"
+    },
+    {
+     "enunciado": "Una cuerda de $16$ cm está a $6$ cm del centro. ¿Cuál es el radio?",
+     "pasos": [
+      "La perpendicular divide la cuerda en dos de $8$ cm.",
+      "$r=\\sqrt{8^2+6^2}=\\sqrt{100}$."
+     ],
+     "resultado": "$r=\\ro{10}$ cm"
+    },
+    {
+     "enunciado": "Desde $P$ se trazan las tangentes $\\overline{PA}$ y $\\overline{PB}$. Si $PA=2x+3$ y $PB=x+8$, calcula $PA$.",
+     "pasos": [
+      "Los segmentos tangentes son iguales: $2x+3=x+8\\Rightarrow x=5$."
+     ],
+     "resultado": "$PA=\\ro{13}$"
+    }
+   ],
+   "error_frecuente": "Tomar como hipotenusa el radio cuando es la distancia del punto al centro.",
+   "consejo": "Dibuja siempre el radio al punto de tangencia: aparece el ángulo recto."
+  },
+  {
+   "subtema": "3M-GEO-CIRC-02",
+   "objetivo": "Relacionar el ángulo del centro y el ángulo inscrito.",
+   "explicacion": [
+    "El \\textbf{ángulo del centro} tiene su vértice en $O$ y mide lo mismo que el arco que abarca.",
+    "El \\textbf{ángulo inscrito} tiene su vértice sobre la circunferencia y sus lados son cuerdas. Mide la \\textbf{mitad} del ángulo del centro que abarca el mismo arco.",
+    "Consecuencias: todos los ángulos inscritos que abarcan el mismo arco son iguales, y todo ángulo inscrito en una semicircunferencia mide $90^\\circ$ (teorema de Thales)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ángulo inscrito",
+     "contenido": "\\beta=\\dfrac{\\alpha}{2}"
+    }
+   ],
+   "pasos": [
+    "Identifica el arco que abarca cada ángulo.",
+    "Relaciona: inscrito es la mitad del central.",
+    "Calcula."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un ángulo del centro mide $110^\\circ$. ¿Cuánto mide un ángulo inscrito que abarca el mismo arco?",
+     "pasos": [
+      "$\\dfrac{110^\\circ}{2}$."
+     ],
+     "resultado": "$\\beta=\\ro{55^\\circ}$"
+    },
+    {
+     "enunciado": "$\\overline{AB}$ es un diámetro y $P$ es otro punto de la circunferencia. ¿Cuánto mide $\\angle APB$?",
+     "pasos": [
+      "Abarca una semicircunferencia: $\\dfrac{180^\\circ}{2}$."
+     ],
+     "resultado": "$\\ro{90^\\circ}$"
+    },
+    {
+     "enunciado": "Dos ángulos inscritos abarcan el mismo arco; uno mide $3x+10^\\circ$ y el otro $5x-20^\\circ$. Calcula $x$.",
+     "pasos": [
+      "Son iguales: $3x+10=5x-20$."
+     ],
+     "resultado": "$x=\\ro{15^\\circ}$; cada ángulo mide $55^\\circ$"
+    }
+   ],
+   "error_frecuente": "Duplicar el ángulo inscrito en lugar de dividir el central.",
+   "consejo": "Si ves un diámetro, busca un ángulo recto."
+  },
+  {
+   "subtema": "3M-GEO-CIRC-03",
+   "objetivo": "Calcular ángulos semiinscritos, interiores y exteriores.",
+   "explicacion": [
+    "El ángulo \\textbf{semiinscrito} lo forman una cuerda y la tangente en uno de sus extremos: mide la mitad del arco que abarca, igual que un inscrito.",
+    "El ángulo \\textbf{interior} lo forman dos cuerdas que se cortan dentro del círculo: mide la \\textbf{semisuma} de los arcos que abarcan él y su opuesto por el vértice.",
+    "El ángulo \\textbf{exterior} lo forman dos secantes (o tangentes) que se cortan fuera: mide la \\textbf{semidiferencia} entre el arco mayor y el menor que abarcan."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ángulos",
+     "contenido": "x_{\\text{semi}}=\\dfrac{\\text{arco}}{2}\\qquad x_{\\text{int}}=\\dfrac{\\text{arco}_1+\\text{arco}_2}{2}\\qquad x_{\\text{ext}}=\\dfrac{\\text{arco}_1-\\text{arco}_2}{2}"
+    }
+   ],
+   "pasos": [
+    "Ubica el vértice: sobre, dentro o fuera de la circunferencia.",
+    "Identifica los arcos que abarca.",
+    "Aplica la fórmula correspondiente."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos cuerdas se cortan dentro de una circunferencia y abarcan arcos de $100^\\circ$ y $90^\\circ$. Calcula el ángulo.",
+     "pasos": [
+      "Interior: $\\dfrac{100^\\circ+90^\\circ}{2}$."
+     ],
+     "resultado": "$x=\\ro{95^\\circ}$"
+    },
+    {
+     "enunciado": "Dos secantes se cortan fuera de la circunferencia y abarcan arcos de $130^\\circ$ y $40^\\circ$. Calcula el ángulo.",
+     "pasos": [
+      "Exterior: $\\dfrac{130^\\circ-40^\\circ}{2}$."
+     ],
+     "resultado": "$x=\\ro{45^\\circ}$"
+    },
+    {
+     "enunciado": "Una tangente y una cuerda forman un ángulo que abarca un arco de $140^\\circ$. ¿Cuánto mide?",
+     "pasos": [
+      "Semiinscrito: $\\dfrac{140^\\circ}{2}$."
+     ],
+     "resultado": "$\\ro{70^\\circ}$"
+    }
+   ],
+   "error_frecuente": "Sumar los arcos para un ángulo exterior: en el exterior se restan.",
+   "consejo": "Dentro se suma, fuera se resta, sobre se toma la mitad."
+  },
+  {
+   "subtema": "3M-GEO-CIRC-04",
+   "objetivo": "Aplicar la propiedad de los ángulos opuestos de un cuadrilátero inscrito.",
+   "explicacion": [
+    "Un cuadrilátero está \\textbf{inscrito} si sus cuatro vértices están sobre una circunferencia. Dos ángulos opuestos son inscritos y abarcan arcos que juntos completan los $360^\\circ$; como cada uno mide la mitad de su arco, suman $180^\\circ$: son \\textbf{suplementarios}.",
+    "Recíprocamente, si los ángulos opuestos de un cuadrilátero suman $180^\\circ$, se puede inscribir en una circunferencia. Por eso un rectángulo es inscriptible, pero un rombo que no es cuadrado no lo es."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cuadrilátero inscrito",
+     "contenido": "\\alpha+\\gamma=180^\\circ\\qquad\\beta+\\delta=180^\\circ"
+    }
+   ],
+   "pasos": [
+    "Identifica los pares de ángulos opuestos.",
+    "Plantea que suman $180^\\circ$.",
+    "Resuelve."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En un cuadrilátero inscrito, $\\alpha=75^\\circ$. ¿Cuánto mide su ángulo opuesto $\\gamma$?",
+     "pasos": [
+      "$180^\\circ-75^\\circ$."
+     ],
+     "resultado": "$\\gamma=\\ro{105^\\circ}$"
+    },
+    {
+     "enunciado": "¿Se puede inscribir en una circunferencia un rombo que no es cuadrado?",
+     "pasos": [
+      "Sus ángulos opuestos son iguales; suman $180^\\circ$ solo si ambos miden $90^\\circ$."
+     ],
+     "resultado": "\\ro{no}"
+    },
+    {
+     "enunciado": "En un cuadrilátero inscrito $ABCD$, $\\angle A=2x$ y $\\angle C=x+30^\\circ$. Calcula los ángulos.",
+     "pasos": [
+      "$2x+x+30=180\\Rightarrow x=50$."
+     ],
+     "resultado": "$\\angle A=\\ro{100^\\circ}$ y $\\angle C=\\ro{80^\\circ}$"
+    }
+   ],
+   "error_frecuente": "Sumar ángulos consecutivos en lugar de opuestos.",
+   "consejo": "Opuestos suplementarios: es la «prueba» para saber si es inscriptible."
+  },
+  {
+   "subtema": "3M-GEO-CIRC-05",
+   "objetivo": "Aplicar las relaciones métricas entre cuerdas, secantes y tangentes.",
+   "explicacion": [
+    "Si dos cuerdas se cortan, el producto de los segmentos de una es igual al producto de los segmentos de la otra. Se demuestra con triángulos semejantes formados por ángulos inscritos.",
+    "Si desde un punto exterior se trazan dos secantes, el producto de cada secante completa por su parte exterior es el mismo. Si una de ellas es tangente, ese producto es el cuadrado de la tangente."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Relaciones métricas",
+     "contenido": "a\\cdot b=c\\cdot d\\qquad a(a+b)=c(c+d)\\qquad t^2=a(a+b)"
+    }
+   ],
+   "pasos": [
+    "Identifica si son cuerdas, secantes o tangente.",
+    "Escribe la relación correspondiente.",
+    "Despeja la incógnita."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos cuerdas se cortan; una queda dividida en $a=4$ y $b=6$, y la otra tiene un segmento $c=3$. Calcula el otro segmento $d$.",
+     "pasos": [
+      "$4\\cdot6=3d$."
+     ],
+     "resultado": "$d=\\ro{8}$"
+    },
+    {
+     "enunciado": "Desde un punto exterior, una secante tiene parte exterior $4$ y parte interior $5$. Calcula la tangente desde el mismo punto.",
+     "pasos": [
+      "$t^2=4(4+5)=36$."
+     ],
+     "resultado": "$t=\\ro{6}$"
+    },
+    {
+     "enunciado": "Dos secantes salen del mismo punto. La primera tiene parte exterior $3$ y total $12$; la segunda, parte exterior $4$. ¿Cuánto mide la segunda completa?",
+     "pasos": [
+      "$3\\cdot12=4\\cdot x$."
+     ],
+     "resultado": "$x=\\ro{9}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar la parte exterior por la parte interior en una secante: es exterior por total.",
+   "consejo": "En las secantes, «lo de afuera por el total»."
+  },
+  {
+   "subtema": "3M-GEO-CIRC-06",
+   "objetivo": "Resolver problemas de contexto con propiedades de la circunferencia.",
+   "explicacion": [
+    "Ruedas, poleas, relojes, arcos de puentes y túneles se modelan con circunferencias. El radio perpendicular a la tangente, el teorema de Thales y las relaciones métricas permiten calcular distancias que no se pueden medir directamente.",
+    "En un arco, la \\textbf{luz} $\\ell$ es el ancho y la \\textbf{flecha} $f$ es la altura. Como la luz es una cuerda y la flecha está sobre un diámetro, la relación de cuerdas da $\\left(\\dfrac\\ell2\\right)^2=f(2r-f)$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Luz y flecha",
+     "contenido": "\\left(\\dfrac{\\ell}{2}\\right)^2=f(2r-f)"
+    }
+   ],
+   "pasos": [
+    "Dibuja la situación e identifica la circunferencia.",
+    "Reconoce la propiedad que se aplica.",
+    "Calcula e interpreta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un puente en arco tiene $24$ m de luz y $6$ m de flecha. ¿Cuál es el radio del arco?",
+     "pasos": [
+      "$12^2=6(2r-6)\\Rightarrow144=12r-36$."
+     ],
+     "resultado": "$r=\\ro{15}$ m"
+    },
+    {
+     "enunciado": "Una isla circular tiene radio $5$ km y un faro está a $13$ km de su centro. ¿Qué distancia hay del faro al punto de tangencia de la visual a la costa?",
+     "pasos": [
+      "$\\sqrt{13^2-5^2}$."
+     ],
+     "resultado": "$\\ro{12}$ km"
+    },
+    {
+     "enunciado": "Una correa rodea dos poleas; desde un punto $P$ salen dos tramos tangentes a una polea y uno mide $40$ cm. ¿Cuánto mide el otro?",
+     "pasos": [
+      "Los segmentos tangentes desde un punto son iguales."
+     ],
+     "resultado": "$\\ro{40}$ cm"
+    }
+   ],
+   "error_frecuente": "Usar la luz completa en lugar de su mitad.",
+   "consejo": "Un buen dibujo muestra qué triángulo rectángulo aparece."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

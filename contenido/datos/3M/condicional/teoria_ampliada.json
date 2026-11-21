@@ -1,0 +1,320 @@
+{
+ "contenido": "3M-EST-COND",
+ "bloques": [
+  {
+   "subtema": "3M-EST-COND-01",
+   "objetivo": "Calcular probabilidades condicionales a partir de tablas de doble entrada.",
+   "explicacion": [
+    "La \\textbf{probabilidad condicional} $P(A\\mid B)$ es la probabilidad de $A$ sabiendo que ocurrió $B$. La información «ocurrió $B$» \\textbf{reduce el espacio muestral}: ya no interesan todos los casos, solo los de $B$.",
+    "En una tabla de doble entrada, se divide la cantidad de casos que cumplen ambas condiciones por el total de la fila o columna de $B$, no por el total general.",
+    "En general $P(A\\mid B)$ y $P(B\\mid A)$ son distintas, porque se dividen por totales diferentes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Probabilidad condicional en tablas",
+     "contenido": "P(A\\mid B)=\\dfrac{\\text{casos de }A\\text{ y }B}{\\text{casos de }B}"
+    }
+   ],
+   "pasos": [
+    "Identifica la condición (lo que se sabe).",
+    "Ubica su total en la tabla.",
+    "Divide los casos favorables dentro de ese total."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En un curso se registró el uso de lentes según sexo: \\par\\smallskip\\centerline{$\\begin{array}{|c|c|c|c|}\\hline  & \\text{Usa lentes} & \\text{No usa} & \\text{Total}\\\\\\hline \\text{Hombre} & 8 & 12 & 20\\\\\\text{Mujer} & 6 & 14 & 20\\\\\\hline \\text{Total} & 14 & 26 & 40\\\\\\hline \\end{array}$}\\par\\smallskip Si se elige una mujer al azar, ¿cuál es la probabilidad de que use lentes?",
+     "pasos": [
+      "La condición es «mujer»: total $20$.",
+      "Mujeres con lentes: $6$."
+     ],
+     "resultado": "$P(\\text{lentes}\\mid\\text{mujer})=\\dfrac{6}{20}=\\ro{0{,}3}$"
+    },
+    {
+     "enunciado": "Con la misma tabla, si se elige al azar una persona que usa lentes, ¿cuál es la probabilidad de que sea mujer?",
+     "pasos": [
+      "La condición es «usa lentes»: total $14$."
+     ],
+     "resultado": "$P(\\text{mujer}\\mid\\text{lentes})=\\dfrac{6}{14}=\\ro{\\dfrac37}$"
+    },
+    {
+     "enunciado": "Con la misma tabla, compara $P(\\text{lentes}\\mid\\text{hombre})$ con $P(\\text{lentes})$.",
+     "pasos": [
+      "$\\dfrac{8}{20}=0{,}4$ y $\\dfrac{14}{40}=0{,}35$."
+     ],
+     "resultado": "los hombres usan lentes \\ro{en mayor proporción} que el total"
+    }
+   ],
+   "error_frecuente": "Dividir por el total general ($40$) en lugar del total de la condición.",
+   "consejo": "La palabra después de «dado» o «si» indica el denominador."
+  },
+  {
+   "subtema": "3M-EST-COND-02",
+   "objetivo": "Calcular probabilidades condicionales con la fórmula.",
+   "explicacion": [
+    "Si $P(B)>0$, la probabilidad de $A$ dado $B$ es la razón entre la probabilidad de que ocurran ambos y la probabilidad de $B$.",
+    "Es la misma idea de la tabla, pero con probabilidades en lugar de frecuencias: dentro de $B$, qué parte corresponde también a $A$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Probabilidad condicional",
+     "contenido": "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}"
+    }
+   ],
+   "pasos": [
+    "Calcula $P(A\\cap B)$.",
+    "Calcula $P(B)$.",
+    "Divide."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $P(B)=0{,}5$ y $P(A\\cap B)=0{,}2$, calcula $P(A\\mid B)$.",
+     "pasos": [
+      "$\\dfrac{0{,}2}{0{,}5}$."
+     ],
+     "resultado": "$\\ro{0{,}4}$"
+    },
+    {
+     "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $7$ si el primero salió $3$?",
+     "pasos": [
+      "$P(\\text{primero }3)=\\dfrac{6}{36}$; $P(\\text{suma }7\\text{ y primero }3)=\\dfrac1{36}$."
+     ],
+     "resultado": "$\\dfrac{1/36}{6/36}=\\ro{\\dfrac16}$"
+    },
+    {
+     "enunciado": "El $30\\%$ de los estudiantes practica fútbol y el $12\\%$ practica fútbol y básquetbol. ¿Qué porcentaje de los futbolistas juega básquetbol?",
+     "pasos": [
+      "$\\dfrac{0{,}12}{0{,}30}$."
+     ],
+     "resultado": "$\\ro{40\\%}$"
+    }
+   ],
+   "error_frecuente": "Dividir por $P(A)$ cuando la condición es $B$.",
+   "consejo": "El denominador es siempre la probabilidad del evento conocido."
+  },
+  {
+   "subtema": "3M-EST-COND-03",
+   "objetivo": "Aplicar la regla multiplicativa con diagramas de árbol.",
+   "explicacion": [
+    "Despejando la fórmula se obtiene la \\textbf{regla multiplicativa}: $P(A\\cap B)=P(A)\\cdot P(B\\mid A)$.",
+    "En un diagrama de árbol, las probabilidades del segundo nivel son condicionales: dependen de lo que pasó en la rama anterior. Por ejemplo, al extraer sin reposición, la composición de la urna cambia. La probabilidad de un camino completo es el producto de las probabilidades a lo largo de él."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Regla multiplicativa",
+     "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\mid A)"
+    }
+   ],
+   "pasos": [
+    "Dibuja el árbol con las ramas de cada etapa.",
+    "Ajusta las probabilidades de la segunda etapa según la primera.",
+    "Multiplica a lo largo del camino."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una urna tiene $4$ bolitas blancas y $6$ negras. Se sacan dos sin reposición. ¿Cuál es la probabilidad de blanca y luego negra?",
+     "pasos": [
+      "$P(B_1)=\\dfrac4{10}$; quedan $9$, de ellas $6$ negras.",
+      "$\\dfrac{4}{10}\\cdot\\dfrac69=\\dfrac{24}{90}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{4}{15}}$"
+    },
+    {
+     "enunciado": "En la misma urna, si la primera fue blanca, ¿cuál es la probabilidad de que la segunda sea negra?",
+     "pasos": [
+      "Quedan $3$ blancas y $6$ negras."
+     ],
+     "resultado": "$P(N_2\\mid B_1)=\\ro{\\dfrac69}=\\dfrac23$"
+    },
+    {
+     "enunciado": "En la misma urna, ¿cuál es la probabilidad de sacar dos blancas?",
+     "pasos": [
+      "$\\dfrac4{10}\\cdot\\dfrac39=\\dfrac{12}{90}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{2}{15}}$"
+    }
+   ],
+   "error_frecuente": "Usar $\\dfrac{6}{10}$ en la segunda extracción sin reposición.",
+   "consejo": "Las ramas que salen de un mismo nodo deben sumar $1$."
+  },
+  {
+   "subtema": "3M-EST-COND-04",
+   "objetivo": "Determinar si dos eventos son independientes.",
+   "explicacion": [
+    "$A$ y $B$ son \\textbf{independientes} si saber que ocurrió $B$ no cambia la probabilidad de $A$: $P(A\\mid B)=P(A)$.",
+    "De la regla multiplicativa se obtiene una condición equivalente: $P(A\\cap B)=P(A)\\cdot P(B)$. Basta comprobar cualquiera de las dos.",
+    "No se debe confundir independientes con incompatibles: dos eventos incompatibles (que no pueden ocurrir juntos) y con probabilidad positiva nunca son independientes."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Independencia",
+     "contenido": "P(A\\mid B)=P(A)\\quad\\Longleftrightarrow\\quad P(A\\cap B)=P(A)\\cdot P(B)"
+    }
+   ],
+   "pasos": [
+    "Calcula $P(A)\\cdot P(B)$.",
+    "Compáralo con $P(A\\cap B)$.",
+    "Si son iguales, los eventos son independientes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\\cap B)=0{,}2$, ¿son independientes?",
+     "pasos": [
+      "$0{,}5\\cdot0{,}4=0{,}2=P(A\\cap B)$."
+     ],
+     "resultado": "\\ro{sí, son independientes}"
+    },
+    {
+     "enunciado": "En la tabla de lentes, $P(\\text{lentes}\\mid\\text{hombre})=0{,}4$ y $P(\\text{lentes})=0{,}35$. ¿Usar lentes es independiente del sexo?",
+     "pasos": [
+      "$0{,}4\\neq0{,}35$: saber que es hombre cambia la probabilidad."
+     ],
+     "resultado": "\\ro{no son independientes}"
+    },
+    {
+     "enunciado": "Al lanzar un dado, $A$: «sale par» y $B$: «sale $1$». ¿Son independientes?",
+     "pasos": [
+      "$P(A\\cap B)=0$ y $P(A)P(B)=\\dfrac12\\cdot\\dfrac16\\neq0$."
+     ],
+     "resultado": "\\ro{no}: son incompatibles"
+    }
+   ],
+   "error_frecuente": "Creer que «incompatibles» significa «independientes».",
+   "consejo": "Independencia: la información de uno no cambia la probabilidad del otro."
+  },
+  {
+   "subtema": "3M-EST-COND-05",
+   "objetivo": "Calcular probabilidades con el teorema de la probabilidad total.",
+   "explicacion": [
+    "Si los eventos $A_1, A_2,\\ldots$ no se superponen y cubren todo el espacio muestral (por ejemplo, las máquinas que fabrican un producto), entonces $B$ ocurre a través de alguno de ellos.",
+    "Por eso la probabilidad de $B$ es la \\textbf{suma} de las probabilidades de todos los caminos del árbol que llegan a $B$; cada camino se calcula con la regla multiplicativa."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Probabilidad total",
+     "contenido": "P(B)=P(A_1)\\,P(B\\mid A_1)+P(A_2)\\,P(B\\mid A_2)+\\cdots"
+    }
+   ],
+   "pasos": [
+    "Dibuja el árbol con los $A_i$ en el primer nivel.",
+    "Multiplica en cada camino que termina en $B$.",
+    "Suma los resultados."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "La máquina A fabrica el $60\\%$ de las piezas, con $2\\%$ defectuosas; la B fabrica el $40\\%$, con $5\\%$ defectuosas. ¿Qué probabilidad hay de que una pieza sea defectuosa?",
+     "pasos": [
+      "$0{,}6\\cdot0{,}02=0{,}012$.",
+      "$0{,}4\\cdot0{,}05=0{,}02$."
+     ],
+     "resultado": "$P(D)=\\ro{0{,}032}$"
+    },
+    {
+     "enunciado": "En el cálculo anterior, ¿qué representa cada sumando?",
+     "pasos": [
+      "$0{,}012$: pieza de A y defectuosa; $0{,}02$: pieza de B y defectuosa."
+     ],
+     "resultado": "un \\ro{camino del árbol}"
+    },
+    {
+     "enunciado": "El $70\\%$ de los días va en bus (llega tarde el $10\\%$) y el resto en metro (tarde el $5\\%$). ¿Qué probabilidad hay de llegar tarde?",
+     "pasos": [
+      "$0{,}7\\cdot0{,}1+0{,}3\\cdot0{,}05=0{,}07+0{,}015$."
+     ],
+     "resultado": "$\\ro{0{,}085}$"
+    }
+   ],
+   "error_frecuente": "Promediar $2\\%$ y $5\\%$ sin ponderar por la producción de cada máquina.",
+   "consejo": "Suma solo los caminos que terminan en el evento buscado."
+  },
+  {
+   "subtema": "3M-EST-COND-06",
+   "objetivo": "Aplicar el teorema de Bayes.",
+   "explicacion": [
+    "El \\textbf{teorema de Bayes} permite «invertir» la condición: si se conoce $P(B\\mid A_i)$, calcula $P(A_i\\mid B)$, la probabilidad de la causa sabiendo que se observó el efecto.",
+    "Es la probabilidad del camino que pasa por $A_i$ y llega a $B$, dividida por la probabilidad total de $B$. Cuando la causa es poco frecuente, $P(A_i\\mid B)$ puede ser baja aunque $P(B\\mid A_i)$ sea alta."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Teorema de Bayes",
+     "contenido": "P(A_i\\mid B)=\\dfrac{P(A_i)\\,P(B\\mid A_i)}{P(B)}"
+    }
+   ],
+   "pasos": [
+    "Calcula $P(B)$ con probabilidad total.",
+    "Identifica el camino de $A_i$ a $B$.",
+    "Divide ese camino por $P(B)$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Con las máquinas A y B anteriores, una pieza resultó defectuosa. ¿Cuál es la probabilidad de que venga de A?",
+     "pasos": [
+      "$\\dfrac{0{,}012}{0{,}032}$."
+     ],
+     "resultado": "$\\ro{0{,}375}$"
+    },
+    {
+     "enunciado": "Una enfermedad afecta al $1\\%$. Un test detecta al $99\\%$ de los enfermos y da falso positivo en el $5\\%$ de los sanos. Si alguien da positivo, ¿qué probabilidad hay de que esté enfermo?",
+     "pasos": [
+      "$P(+)=0{,}01\\cdot0{,}99+0{,}99\\cdot0{,}05=0{,}0099+0{,}0495=0{,}0594$.",
+      "$\\dfrac{0{,}0099}{0{,}0594}\\approx0{,}17$."
+     ],
+     "resultado": "solo $\\ro{17\\%}$: la mayoría de los positivos son sanos"
+    },
+    {
+     "enunciado": "En el ejemplo del bus y el metro, si llegó tarde, ¿qué probabilidad hay de que haya ido en metro?",
+     "pasos": [
+      "$\\dfrac{0{,}015}{0{,}085}$."
+     ],
+     "resultado": "$\\approx\\ro{0{,}18}$"
+    }
+   ],
+   "error_frecuente": "Confundir $P(\\text{positivo}\\mid\\text{enfermo})$ con $P(\\text{enfermo}\\mid\\text{positivo})$.",
+   "consejo": "Bayes: el camino que interesa dividido por todos los caminos que llevan al dato."
+  },
+  {
+   "subtema": "3M-EST-COND-07",
+   "objetivo": "Interpretar información probabilística para tomar decisiones.",
+   "explicacion": [
+    "Para decidir con información probabilística hay que identificar \\textbf{qué condicional se informa} y \\textbf{cuál se necesita}. Confundir $P(A\\mid B)$ con $P(B\\mid A)$ es un error frecuente en noticias, juicios y diagnósticos.",
+    "Además, hay que considerar la frecuencia base del evento: un test muy preciso para una enfermedad rara produce muchos falsos positivos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cuidado",
+     "contenido": "P(A\\mid B)\\ne P(B\\mid A)\\ \\text{en general}"
+    }
+   ],
+   "pasos": [
+    "Traduce la afirmación a una probabilidad condicional.",
+    "Pregúntate cuál es la condición.",
+    "Compara con lo que se necesita para decidir."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una noticia dice: «el $80\\%$ de los accidentados en bicicleta no usaba casco». ¿Qué probabilidad informa?",
+     "pasos": [
+      "La condición es haber tenido un accidente."
+     ],
+     "resultado": "$\\ro{P(\\text{sin casco}\\mid\\text{accidente})}$, no el riesgo de accidentarse sin casco"
+    },
+    {
+     "enunciado": "Un test tiene $99\\%$ de acierto y la enfermedad es rara. ¿Qué conviene hacer con un resultado positivo?",
+     "pasos": [
+      "Por Bayes, muchos positivos son falsos."
+     ],
+     "resultado": "\\ro{confirmar} con un segundo examen"
+    },
+    {
+     "enunciado": "«El $90\\%$ de los ganadores de la lotería compró boleto en el mismo local». ¿Conviene comprar ahí?",
+     "pasos": [
+      "Informa $P(\\text{local}\\mid\\text{gana})$; si ese local vende el $90\\%$ de los boletos, la probabilidad de ganar es la misma."
+     ],
+     "resultado": "\\ro{no necesariamente}"
+    }
+   ],
+   "error_frecuente": "Leer «el $80\\%$ de los accidentados no usaba casco» como «sin casco hay $80\\%$ de accidentarse».",
+   "consejo": "Antes de decidir, pregunta: ¿dado qué?"
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

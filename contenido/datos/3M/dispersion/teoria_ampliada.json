@@ -1,0 +1,322 @@
+{
+ "contenido": "3M-EST-DISP",
+ "bloques": [
+  {
+   "subtema": "3M-EST-DISP-01",
+   "objetivo": "Calcular e interpretar el rango y el rango intercuartílico.",
+   "explicacion": [
+    "Las \\textbf{medidas de dispersión} indican cuán separados están los datos. Dos grupos pueden tener la misma media y comportarse de forma muy distinta.",
+    "El \\textbf{rango} es la diferencia entre el mayor y el menor dato. Es fácil de calcular, pero depende solo de los extremos: un dato atípico lo altera mucho.",
+    "El \\textbf{rango intercuartílico} $RIC=Q_3-Q_1$ mide la amplitud del $50\\%$ central de los datos y no se ve afectado por los valores extremos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Rangos",
+     "contenido": "\\text{Rango}=x_{\\max}-x_{\\min}\\qquad RIC=Q_3-Q_1"
+    }
+   ],
+   "pasos": [
+    "Ordena los datos.",
+    "Para el rango, resta el mayor menos el menor.",
+    "Para el $RIC$, calcula los cuartiles y réstalos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el rango de $4$, $6$, $7$, $9$, $9$.",
+     "pasos": [
+      "$9-4$."
+     ],
+     "resultado": "$\\ro{5}$"
+    },
+    {
+     "enunciado": "Si $Q_1=5$ y $Q_3=9$, calcula el rango intercuartílico.",
+     "pasos": [
+      "$9-5$."
+     ],
+     "resultado": "$RIC=\\ro{4}$"
+    },
+    {
+     "enunciado": "A los datos $4$, $6$, $7$, $9$, $9$ se agrega un $40$. ¿Qué medida cambia más, el rango o el $RIC$?",
+     "pasos": [
+      "El rango pasa de $5$ a $36$.",
+      "El $RIC$ casi no cambia, porque no usa los extremos."
+     ],
+     "resultado": "\\ro{el rango}"
+    }
+   ],
+   "error_frecuente": "Calcular el rango sin ordenar y restar el último menos el primero de la lista.",
+   "consejo": "Si hay datos atípicos, el $RIC$ describe mejor la dispersión."
+  },
+  {
+   "subtema": "3M-EST-DISP-02",
+   "objetivo": "Calcular e interpretar la desviación media.",
+   "explicacion": [
+    "La \\textbf{desviación} de un dato es su diferencia con la media, $x_i-\\bar x$. Las desviaciones positivas y negativas siempre se cancelan (su suma es $0$), por eso no sirven directamente para medir dispersión.",
+    "La \\textbf{desviación media} usa los valores absolutos: es el promedio de las distancias de los datos a la media."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Desviación media",
+     "contenido": "DM=\\dfrac{\\sum|x_i-\\bar x|}{n}"
+    }
+   ],
+   "pasos": [
+    "Calcula la media.",
+    "Calcula la distancia de cada dato a la media.",
+    "Promedia esas distancias."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la desviación media de $4$, $6$, $7$, $9$, $9$, cuya media es $7$.",
+     "pasos": [
+      "Distancias: $3$, $1$, $0$, $2$, $2$.",
+      "$\\dfrac{8}{5}$."
+     ],
+     "resultado": "$DM=\\ro{1{,}6}$"
+    },
+    {
+     "enunciado": "Calcula la desviación media de $5$, $5$, $5$.",
+     "pasos": [
+      "Todas las distancias son $0$."
+     ],
+     "resultado": "$DM=\\ro{0}$: no hay dispersión"
+    },
+    {
+     "enunciado": "Verifica que las desviaciones (con signo) de $4$, $6$, $7$, $9$, $9$ suman cero.",
+     "pasos": [
+      "$-3-1+0+2+2$."
+     ],
+     "resultado": "$\\ro{0}$: por eso se usan valores absolutos"
+    }
+   ],
+   "error_frecuente": "Olvidar el valor absoluto y obtener siempre $0$.",
+   "consejo": "La desviación media se lee como «en promedio, los datos están a tanto de la media»."
+  },
+  {
+   "subtema": "3M-EST-DISP-03",
+   "objetivo": "Calcular la varianza de un conjunto de datos.",
+   "explicacion": [
+    "La \\textbf{varianza} es el promedio de los cuadrados de las desviaciones. Elevar al cuadrado evita que se cancelen y da más peso a los datos lejanos.",
+    "Su unidad es el cuadrado de la unidad de los datos (por ejemplo, cm$^2$). Si se suma una constante a todos los datos, la varianza no cambia, porque la media se desplaza igual y las desviaciones se mantienen."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Varianza",
+     "contenido": "\\sigma^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}=\\dfrac{\\sum x_i^2}{n}-\\bar x^2"
+    }
+   ],
+   "pasos": [
+    "Calcula la media.",
+    "Eleva al cuadrado cada desviación.",
+    "Promedia."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la varianza de $4$, $6$, $7$, $9$, $9$ (media $7$).",
+     "pasos": [
+      "Cuadrados: $9$, $1$, $0$, $4$, $4$.",
+      "$\\dfrac{18}{5}$."
+     ],
+     "resultado": "$\\sigma^2=\\ro{3{,}6}$"
+    },
+    {
+     "enunciado": "Si a cada dato anterior se le suma $10$, ¿cómo cambia la varianza?",
+     "pasos": [
+      "La media pasa a $17$ y las desviaciones son las mismas."
+     ],
+     "resultado": "\\ro{no cambia}"
+    },
+    {
+     "enunciado": "Calcula la varianza de $2$, $4$, $6$ con la fórmula abreviada.",
+     "pasos": [
+      "$\\bar x=4$; $\\dfrac{4+16+36}{3}=\\dfrac{56}{3}$.",
+      "$\\dfrac{56}{3}-16=\\dfrac{8}{3}$."
+     ],
+     "resultado": "$\\sigma^2=\\ro{\\dfrac83}\\approx2{,}67$"
+    }
+   ],
+   "error_frecuente": "Elevar al cuadrado la suma de las desviaciones en lugar de cada desviación.",
+   "consejo": "Comprueba con las dos fórmulas: deben coincidir."
+  },
+  {
+   "subtema": "3M-EST-DISP-04",
+   "objetivo": "Calcular e interpretar la desviación estándar.",
+   "explicacion": [
+    "La \\textbf{desviación estándar} $\\sigma$ es la raíz cuadrada de la varianza. Tiene la misma unidad que los datos y se interpreta como una distancia típica de los datos a la media.",
+    "En muchas distribuciones, la mayoría de los datos está entre $\\bar x-\\sigma$ y $\\bar x+\\sigma$. Una $\\sigma$ pequeña indica datos concentrados; una grande, datos dispersos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Desviación estándar",
+     "contenido": "\\sigma=\\sqrt{\\sigma^2}"
+    }
+   ],
+   "pasos": [
+    "Calcula la varianza.",
+    "Saca la raíz.",
+    "Interpreta con el intervalo $[\\bar x-\\sigma,\\ \\bar x+\\sigma]$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si la varianza es $3{,}6$, calcula la desviación estándar.",
+     "pasos": [
+      "$\\sqrt{3{,}6}$."
+     ],
+     "resultado": "$\\sigma\\approx\\ro{1{,}90}$"
+    },
+    {
+     "enunciado": "Con $\\bar x=7$ y $\\sigma\\approx1{,}9$, ¿entre qué valores está la mayoría de los datos?",
+     "pasos": [
+      "$7-1{,}9$ y $7+1{,}9$."
+     ],
+     "resultado": "$\\ro{[5{,}1;\\ 8{,}9]}$"
+    },
+    {
+     "enunciado": "Dos cursos tienen promedio $5{,}5$; uno con $\\sigma=0{,}3$ y otro con $\\sigma=1{,}2$. ¿Cuál es más homogéneo?",
+     "pasos": [
+      "Menor $\\sigma$: notas más cercanas al promedio."
+     ],
+     "resultado": "el de \\ro{$\\sigma=0{,}3$}"
+    }
+   ],
+   "error_frecuente": "Informar la varianza con la unidad de los datos: es la desviación estándar la que tiene esa unidad.",
+   "consejo": "$\\sigma$ responde «¿cuánto se alejan típicamente de la media?»."
+  },
+  {
+   "subtema": "3M-EST-DISP-05",
+   "objetivo": "Calcular medidas de dispersión a partir de tablas de frecuencia.",
+   "explicacion": [
+    "Si los datos están en una tabla de frecuencias, cada valor $x_i$ aparece $f_i$ veces. Por eso cada desviación al cuadrado se multiplica por su frecuencia antes de sumar, y se divide por el total $n=\\sum f_i$.",
+    "La fórmula abreviada suele ser más rápida: se calcula $\\sum f_ix_i^2$ y se resta el cuadrado de la media."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Varianza con frecuencias",
+     "contenido": "\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}=\\dfrac{\\sum f_ix_i^2}{n}-\\bar x^2"
+    }
+   ],
+   "pasos": [
+    "Calcula $\\bar x=\\dfrac{\\sum f_ix_i}{n}$.",
+    "Calcula $\\sum f_ix_i^2$.",
+    "Aplica la fórmula y saca raíz para $\\sigma$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se preguntó a $10$ estudiantes cuántos hermanos tienen: \\par\\smallskip\\centerline{$\\begin{array}{|c|c|}\\hline x_i & f_i\\\\\\hline 0 & 2\\\\1 & 5\\\\2 & 3\\\\\\hline \\text{Total} & 10\\\\\\hline \\end{array}$}\\par\\smallskip Calcula la varianza.",
+     "pasos": [
+      "$\\bar x=\\dfrac{0+5+6}{10}=1{,}1$.",
+      "$\\sum f_ix_i^2=0+5+12=17$.",
+      "$\\dfrac{17}{10}-1{,}21$."
+     ],
+     "resultado": "$\\sigma^2=\\ro{0{,}49}$"
+    },
+    {
+     "enunciado": "Con el resultado anterior, calcula la desviación estándar.",
+     "pasos": [
+      "$\\sqrt{0{,}49}$."
+     ],
+     "resultado": "$\\sigma=\\ro{0{,}7}$ hermanos"
+    },
+    {
+     "enunciado": "Si en la tabla anterior se hubiera dividido por $3$ (cantidad de valores) en lugar de $10$, ¿qué error se cometería?",
+     "pasos": [
+      "Se ignorarían las frecuencias."
+     ],
+     "resultado": "se \\ro{sobrestimaría} la dispersión"
+    }
+   ],
+   "error_frecuente": "Dividir por la cantidad de filas en lugar del total de datos.",
+   "consejo": "Agrega columnas $f_ix_i$ y $f_ix_i^2$ a la tabla."
+  },
+  {
+   "subtema": "3M-EST-DISP-06",
+   "objetivo": "Comparar dispersiones con el coeficiente de variación.",
+   "explicacion": [
+    "La desviación estándar depende de la unidad y del tamaño de los datos: una $\\sigma$ de $5$ kg es grande para recién nacidos y pequeña para camiones.",
+    "Para comparar variables con distinta unidad o con medias muy diferentes se usa el \\textbf{coeficiente de variación}: la desviación estándar como porcentaje de la media. Es adimensional. A menor $CV$, más homogéneos son los datos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Coeficiente de variación",
+     "contenido": "CV=\\dfrac{\\sigma}{\\bar x}\\cdot100\\%"
+    }
+   ],
+   "pasos": [
+    "Calcula media y desviación estándar de cada grupo.",
+    "Divide $\\sigma$ por $\\bar x$ y multiplica por $100$.",
+    "Compara: menor $CV$, menor dispersión relativa."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un grupo tiene media $50$ y $\\sigma=5$. Calcula el $CV$.",
+     "pasos": [
+      "$\\dfrac{5}{50}\\cdot100\\%$."
+     ],
+     "resultado": "$CV=\\ro{10\\%}$"
+    },
+    {
+     "enunciado": "En un curso, la estatura tiene $CV=5\\%$ y la masa $CV=15\\%$. ¿Qué variable es más dispersa?",
+     "pasos": [
+      "Se pueden comparar aunque tengan distinta unidad."
+     ],
+     "resultado": "la masa es \\ro{relativamente más dispersa}"
+    },
+    {
+     "enunciado": "Grupo A: media $20$, $\\sigma=4$. Grupo B: media $200$, $\\sigma=20$. ¿Cuál es más homogéneo?",
+     "pasos": [
+      "$CV_A=20\\%$; $CV_B=10\\%$."
+     ],
+     "resultado": "el \\ro{grupo B}, aunque su $\\sigma$ sea mayor"
+    }
+   ],
+   "error_frecuente": "Comparar directamente desviaciones estándar de variables con distinta unidad.",
+   "consejo": "El $CV$ responde «¿qué tan grande es la dispersión respecto del promedio?»."
+  },
+  {
+   "subtema": "3M-EST-DISP-07",
+   "objetivo": "Tomar decisiones considerando la media y la dispersión.",
+   "explicacion": [
+    "La media no basta para decidir. Entre opciones con la misma media, se prefiere la de \\textbf{menor dispersión} cuando se busca regularidad o poco riesgo; la de mayor dispersión ofrece resultados más extremos, buenos y malos.",
+    "Los diagramas de cajón permiten comparar a la vez la mediana y la dispersión ($RIC$ y rango) de dos o más grupos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Criterio",
+     "contenido": "\\text{misma media: menor }\\sigma\\Rightarrow\\text{más regularidad}"
+    }
+   ],
+   "pasos": [
+    "Compara las medias.",
+    "Compara las dispersiones.",
+    "Decide según el objetivo: regularidad o posibilidad de valores altos."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos máquinas llenan bolsas de $500$ g en promedio; una con $\\sigma=2$ g y otra con $\\sigma=9$ g. ¿Cuál es más confiable?",
+     "pasos": [
+      "Misma media; la primera varía menos."
+     ],
+     "resultado": "la de \\ro{$\\sigma=2$ g}"
+    },
+    {
+     "enunciado": "Dos fondos tienen igual rentabilidad media, pero uno es mucho más disperso. ¿Qué implica?",
+     "pasos": [
+      "Mayor dispersión: más años muy buenos y muy malos."
+     ],
+     "resultado": "el más disperso tiene \\ro{más riesgo}"
+    },
+    {
+     "enunciado": "Para un torneo se elige un tirador. A: media $8$, $\\sigma=0{,}5$. B: media $8{,}5$, $\\sigma=3$. ¿A quién elegir si se necesita asegurar al menos $7$ puntos?",
+     "pasos": [
+      "A casi siempre está entre $7{,}5$ y $8{,}5$.",
+      "B puede bajar mucho de $7$."
+     ],
+     "resultado": "a \\ro{A}, por su regularidad"
+    }
+   ],
+   "error_frecuente": "Decidir solo por la media e ignorar la dispersión.",
+   "consejo": "Pregúntate si importa más el promedio o la seguridad."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
