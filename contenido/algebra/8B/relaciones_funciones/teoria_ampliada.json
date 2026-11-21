@@ -1,0 +1,287 @@
+{
+ "contenido": "8B-ALG-FUN",
+ "bloques": [
+  {
+   "subtema": "8B-ALG-FUN-01",
+   "objetivo": "Reconocer una relación entre dos conjuntos e identificar su dominio, codominio y recorrido.",
+   "explicacion": [
+    "Una \\textbf{relación} $R$ de un conjunto $A$ en un conjunto $B$ es un conjunto de pares ordenados $(a,b)$ con $a\\in A$ y $b\\in B$, que indica qué elementos de $A$ están asociados con qué elementos de $B$. Se puede dar como lista de pares, con una regla o con un diagrama de flechas.",
+    "El \\textbf{dominio} de $R$ son los elementos de $A$ que aparecen como primera componente de algún par. El \\textbf{codominio} es todo el conjunto de llegada $B$. El \\textbf{recorrido} son los elementos de $B$ que efectivamente aparecen como segunda componente.",
+    "El recorrido siempre está contenido en el codominio, pero puede ser más pequeño: pueden quedar elementos de $B$ a los que no llega ninguna flecha."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Dominio y recorrido",
+     "contenido": "\\mathrm{Dom}(R)=\\{a\\in A\\mid(a,b)\\in R\\}\\qquad\\mathrm{Rec}(R)=\\{b\\in B\\mid(a,b)\\in R\\}"
+    }
+   ],
+   "pasos": [
+    "Escribe la relación como lista de pares (si viene dada por una regla, aplícala).",
+    "El dominio son las primeras componentes; el recorrido, las segundas.",
+    "El codominio es el conjunto de llegada completo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sean $A=\\{a,b,c,d,e\\}$, $B=\\{1,2,3\\}$ y $R=\\{(a,1),(c,3),(e,1)\\}$. Determina dominio, codominio y recorrido.",
+     "pasos": [
+      "Primeras componentes: $a$, $c$, $e$.",
+      "Segundas componentes: $1$, $3$ (el $1$ se cuenta una vez).",
+      "Codominio: el conjunto $B$ completo."
+     ],
+     "resultado": "$\\mathrm{Dom}=\\ro{\\{a,c,e\\}}$, codominio $\\ro{\\{1,2,3\\}}$, $\\mathrm{Rec}=\\ro{\\{1,3\\}}$"
+    },
+    {
+     "enunciado": "Sean $A=\\{1,2,3\\}$, $B=\\{4,5,6,7\\}$ y $R=\\{(a,b)\\in A\\times B\\mid b=a+3\\}$. Escribe $R$ y su recorrido.",
+     "pasos": [
+      "Se aplica la regla: $1\\to4$, $2\\to5$, $3\\to6$.",
+      "$R=\\{(1,4),(2,5),(3,6)\\}$.",
+      "El $7$ está en el codominio, pero no en el recorrido."
+     ],
+     "resultado": "$\\mathrm{Rec}(R)=\\ro{\\{4,5,6\\}}$"
+    },
+    {
+     "enunciado": "En la relación «$x$ es divisor de $y$» de $A=\\{2,3\\}$ en $B=\\{4,6,9\\}$, escribe los pares.",
+     "pasos": [
+      "$2$ divide a $4$ y a $6$.",
+      "$3$ divide a $6$ y a $9$."
+     ],
+     "resultado": "\\ro{$\\{(2,4),(2,6),(3,6),(3,9)\\}$}"
+    }
+   ],
+   "error_frecuente": "Confundir codominio con recorrido. El codominio es todo el conjunto de llegada; el recorrido, solo los elementos a los que llega alguna flecha.",
+   "consejo": "Dibuja un diagrama de flechas: el recorrido son los elementos de llegada con al menos una flecha."
+  },
+  {
+   "subtema": "8B-ALG-FUN-02",
+   "objetivo": "Construir el producto cartesiano de dos conjuntos y contar sus elementos.",
+   "explicacion": [
+    "El \\textbf{producto cartesiano} $A\\times B$ es el conjunto de \\textbf{todos} los pares ordenados posibles cuya primera componente está en $A$ y la segunda en $B$.",
+    "Si $A$ tiene $m$ elementos y $B$ tiene $n$, cada elemento de $A$ forma un par con cada elemento de $B$: en total hay $m\\cdot n$ pares. Por el orden de los pares, en general $A\\times B\\neq B\\times A$.",
+    "Toda relación de $A$ en $B$ es una parte (subconjunto) del producto cartesiano: elige algunos de esos pares."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto cartesiano",
+     "contenido": "A\\times B=\\{(a,b)\\mid a\\in A\\ \\text{y}\\ b\\in B\\}\\qquad|A\\times B|=m\\cdot n"
+    }
+   ],
+   "pasos": [
+    "Toma el primer elemento de $A$ y fórmalo en par con cada elemento de $B$.",
+    "Repite con cada elemento de $A$.",
+    "Comprueba que tienes $m\\cdot n$ pares."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $A\\times B$ si $A=\\{1,2\\}$ y $B=\\{x,y\\}$.",
+     "pasos": [
+      "Con $1$: $(1,x)$, $(1,y)$. Con $2$: $(2,x)$, $(2,y)$.",
+      "$2\\cdot2=4$ pares."
+     ],
+     "resultado": "\\ro{$\\{(1,x),(1,y),(2,x),(2,y)\\}$}"
+    },
+    {
+     "enunciado": "Escribe $A\\times B$ si $A=\\{a,b,c\\}$ y $B=\\{0,1\\}$.",
+     "pasos": [
+      "Cada letra forma dos pares.",
+      "$3\\cdot2=6$ pares."
+     ],
+     "resultado": "\\ro{$\\{(a,0),(a,1),(b,0),(b,1),(c,0),(c,1)\\}$}"
+    },
+    {
+     "enunciado": "Un menú tiene $4$ platos de fondo y $3$ postres. ¿Cuántas combinaciones de fondo y postre hay?",
+     "pasos": [
+      "Cada combinación es un par (fondo, postre): es el producto cartesiano.",
+      "$4\\cdot3=12$."
+     ],
+     "resultado": "\\ro{$12$ combinaciones}"
+    }
+   ],
+   "error_frecuente": "Olvidar pares o invertir el orden: $(x,1)$ no pertenece a $A\\times B$ si $A=\\{1,2\\}$; pertenece a $B\\times A$.",
+   "consejo": "Organiza los pares en una tabla de doble entrada: filas para $A$ y columnas para $B$."
+  },
+  {
+   "subtema": "8B-ALG-FUN-03",
+   "objetivo": "Identificar imágenes y preimágenes en una relación o función.",
+   "explicacion": [
+    "Si el par $(a,b)$ pertenece a la relación, se dice que $b$ es \\textbf{imagen} de $a$ y que $a$ es \\textbf{preimagen} de $b$. Con flechas: la imagen es el elemento al que llega la flecha y la preimagen, el elemento del que sale.",
+    "Un elemento puede tener \\textbf{varias preimágenes}: si $(a,1)$ y $(e,1)$ están en la relación, $a$ y $e$ son preimágenes de $1$. El conjunto de todas las imágenes es el recorrido; el de las preimágenes, el dominio.",
+    "En una función $f(x)$, la imagen de $a$ es $f(a)$, y las preimágenes de $k$ son las soluciones de $f(x)=k$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Imagen y preimagen",
+     "contenido": "(a,b)\\in R:\\quad b\\ \\text{es imagen de}\\ a\\quad\\text{y}\\quad a\\ \\text{es preimagen de}\\ b"
+    }
+   ],
+   "pasos": [
+    "Para la imagen de $a$: busca los pares que empiezan en $a$ (o evalúa $f(a)$).",
+    "Para las preimágenes de $b$: busca todos los pares que terminan en $b$ (o resuelve $f(x)=b$).",
+    "Escribe todas las que encuentres."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En $R=\\{(a,1),(c,3),(e,1)\\}$, ¿cuál es la imagen de $c$ y cuáles son las preimágenes de $1$?",
+     "pasos": [
+      "El par que empieza en $c$ es $(c,3)$.",
+      "Los pares que terminan en $1$ son $(a,1)$ y $(e,1)$."
+     ],
+     "resultado": "imagen de $c$: \\ro{$3$}; preimágenes de $1$: \\ro{$a$ y $e$}"
+    },
+    {
+     "enunciado": "Sea $f(x)=x^2$ con dominio $\\{-2,-1,0,1,2\\}$. Calcula la imagen de $-2$ y las preimágenes de $1$.",
+     "pasos": [
+      "$f(-2)=(-2)^2=4$.",
+      "$x^2=1$ se cumple para $x=-1$ y $x=1$."
+     ],
+     "resultado": "imagen \\ro{$4$}; preimágenes \\ro{$-1$ y $1$}"
+    },
+    {
+     "enunciado": "Con la misma $f$, ¿tiene preimagen el $3$?",
+     "pasos": [
+      "Se busca $x$ en el dominio con $x^2=3$.",
+      "Los cuadrados posibles son $0$, $1$ y $4$."
+     ],
+     "resultado": "\\ro{no}: el $3$ no está en el recorrido"
+    }
+   ],
+   "error_frecuente": "Dar una sola preimagen cuando hay varias: en $f(x)=x^2$, tanto $1$ como $-1$ tienen imagen $1$.",
+   "consejo": "Imagen: «¿a dónde va?». Preimagen: «¿de dónde viene?»."
+  },
+  {
+   "subtema": "8B-ALG-FUN-04",
+   "objetivo": "Distinguir cuándo una relación es una función.",
+   "explicacion": [
+    "Una \\textbf{función} $f:A\\to B$ es una relación especial en la que \\textbf{a cada elemento de $A$ le corresponde exactamente una imagen en $B$}. Se deben cumplir dos condiciones: todos los elementos de $A$ tienen imagen, y ninguno tiene más de una.",
+    "En un diagrama de flechas: de \\textbf{cada} elemento de $A$ sale \\textbf{una y solo una} flecha. En cambio, a un elemento de $B$ pueden llegar varias flechas o ninguna; eso no impide que sea función.",
+    "Toda función es una relación, pero no toda relación es función."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función",
+     "contenido": "f:A\\to B,\\quad\\text{cada }x\\in A\\text{ tiene exactamente una imagen }f(x)"
+    }
+   ],
+   "pasos": [
+    "Revisa que todos los elementos del conjunto de partida tengan imagen.",
+    "Revisa que ninguno tenga dos o más imágenes.",
+    "Si se cumplen ambas condiciones, es función."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sea $A=\\{1,2,3\\}$ y $R=\\{(1,5),(2,5),(3,5)\\}$. ¿Es función?",
+     "pasos": [
+      "Cada elemento de $A$ tiene una sola imagen.",
+      "Que todas lleguen al $5$ no importa."
+     ],
+     "resultado": "\\ro{sí es función}"
+    },
+    {
+     "enunciado": "Sea $A=\\{\\alpha,\\beta,\\delta\\}$ y $R=\\{(\\alpha,1),(\\beta,2),(\\delta,1),(\\delta,3)\\}$. ¿Es función?",
+     "pasos": [
+      "$\\delta$ aparece en dos pares con imágenes distintas: $1$ y $3$."
+     ],
+     "resultado": "\\ro{no es función}"
+    },
+    {
+     "enunciado": "Sea $A=\\{1,2,3\\}$ y $R=\\{(1,4),(2,6)\\}$. ¿Es función de $A$ en $B$?",
+     "pasos": [
+      "El $3$ no tiene imagen."
+     ],
+     "resultado": "\\ro{no es función} de $A$ en $B$"
+    }
+   ],
+   "error_frecuente": "Pensar que no es función si dos elementos tienen la misma imagen. Eso está permitido; lo que no se permite es que un elemento tenga dos imágenes.",
+   "consejo": "Fíjate en las flechas que \\textbf{salen}: exactamente una desde cada elemento de partida."
+  },
+  {
+   "subtema": "8B-ALG-FUN-05",
+   "objetivo": "Usar la notación $f(x)$ y evaluar funciones en distintos valores.",
+   "explicacion": [
+    "Una función se escribe con la notación $f(x)$, que se lee «$f$ de $x$»: $f$ es el nombre de la función y $x$ es la \\textbf{variable independiente}. La expresión que define $f(x)$ es la \\textbf{regla}, por ejemplo $f(x)=3x-2$.",
+    "\\textbf{Evaluar} la función en un número es reemplazar $x$ por ese número en la regla y calcular. El resultado es la imagen de ese número: $f(4)=3\\cdot4-2=10$.",
+    "Igual que al valorizar expresiones, conviene reemplazar entre paréntesis, sobre todo con números negativos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Evaluación",
+     "contenido": "f(a)=\\text{valor de la regla cuando }x=a"
+    }
+   ],
+   "pasos": [
+    "Escribe la regla con paréntesis en lugar de $x$.",
+    "Coloca el número dentro de los paréntesis.",
+    "Calcula respetando la prioridad de las operaciones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $f(x)=3x-2$, calcula $f(4)$ y $f(-1)$.",
+     "pasos": [
+      "$f(4)=3\\cdot(4)-2=12-2=10$.",
+      "$f(-1)=3\\cdot(-1)-2=-3-2=-5$."
+     ],
+     "resultado": "$f(4)=\\ro{10}$ y $f(-1)=\\ro{-5}$"
+    },
+    {
+     "enunciado": "Si $g(x)=x^2-2x$, calcula $g(3)$ y $g(-2)$.",
+     "pasos": [
+      "$g(3)=(3)^2-2\\cdot(3)=9-6=3$.",
+      "$g(-2)=(-2)^2-2\\cdot(-2)=4+4=8$."
+     ],
+     "resultado": "$g(3)=\\ro{3}$ y $g(-2)=\\ro{8}$"
+    },
+    {
+     "enunciado": "Si $h(x)=5-x$, calcula $h(0)+h(5)$.",
+     "pasos": [
+      "$h(0)=5$ y $h(5)=0$.",
+      "$5+0=5$."
+     ],
+     "resultado": "\\ro{$5$}"
+    }
+   ],
+   "error_frecuente": "Interpretar $f(4)$ como $f\\cdot4$. La notación $f(4)$ significa «la imagen de $4$», no una multiplicación.",
+   "consejo": "Con negativos, escribe siempre el paréntesis: $(-2)^2=4$, mientras que $-2^2=-4$."
+  },
+  {
+   "subtema": "8B-ALG-FUN-06",
+   "objetivo": "Representar funciones con tablas, pares ordenados y gráficos, y reconocer gráficos de funciones.",
+   "explicacion": [
+    "Una misma función se puede representar de varias formas: con su \\textbf{regla} $f(x)$, con una \\textbf{tabla de valores}, como \\textbf{pares ordenados} $(x,f(x))$ o con un \\textbf{gráfico} en el plano cartesiano. Pasar de una representación a otra ayuda a entender la función.",
+    "Para construir la tabla se eligen valores de $x$ y se evalúa la función. Cada fila de la tabla es un par ordenado y cada par es un punto del gráfico.",
+    "Un gráfico representa una función si \\textbf{cada recta vertical lo corta a lo más en un punto} (prueba de la recta vertical): si una recta vertical lo cortara en dos puntos, un mismo $x$ tendría dos imágenes."
+   ],
+   "pasos": [
+    "Elige valores de $x$ y calcula $f(x)$ para armar la tabla.",
+    "Escribe los pares $(x,f(x))$ y ubícalos en el plano.",
+    "Si te dan la tabla, busca la regla que relaciona $x$ con $y$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Construye la tabla y los pares de $f(x)=2x+1$ para $x=0,1,2$.",
+     "pasos": [
+      "$f(0)=1$, $f(1)=3$, $f(2)=5$.",
+      "Los puntos quedan alineados en el gráfico."
+     ],
+     "resultado": "pares \\ro{$(0,1),(1,3),(2,5)$}"
+    },
+    {
+     "enunciado": "Una tabla tiene $x=1,2,3,4$ e $y=3,6,9,12$. Escribe la regla.",
+     "pasos": [
+      "Cada $y$ es el triple de su $x$: $3=3\\cdot1$, $6=3\\cdot2$, …"
+     ],
+     "resultado": "\\ro{$f(x)=3x$}"
+    },
+    {
+     "enunciado": "¿Representa una función una circunferencia dibujada en el plano?",
+     "pasos": [
+      "Una recta vertical que pasa por el interior la corta en dos puntos.",
+      "Ese valor de $x$ tendría dos imágenes."
+     ],
+     "resultado": "\\ro{no}"
+    }
+   ],
+   "error_frecuente": "Unir con líneas puntos de una tabla cuando la variable solo toma valores enteros (por ejemplo, cantidad de personas). En ese caso el gráfico son puntos aislados.",
+   "consejo": "Para encontrar la regla en una tabla, calcula cuánto aumenta $y$ cuando $x$ aumenta en $1$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
