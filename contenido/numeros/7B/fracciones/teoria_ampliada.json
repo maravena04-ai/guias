@@ -1,0 +1,624 @@
+{
+ "contenido": "7B-NUM-FRAC",
+ "bloques": [
+  {
+   "subtema": "7B-NUM-FRAC-01",
+   "objetivo": "Representar una fracción como parte de una figura, de una colección o de una medida.",
+   "explicacion": [
+    "Una \\textbf{fracción} $\\dfrac{a}{b}$ expresa una parte de un entero: el \\textbf{denominador} $b$ indica en cuántas partes \\textbf{iguales} se divide el entero, y el \\textbf{numerador} $a$ cuántas de esas partes se toman.",
+    "El «entero» puede ser una figura (una pizza, un rectángulo), una colección (un curso de $30$ estudiantes) o una medida (una hora, un metro). En una colección, la fracción compara la cantidad de la parte con el total; en una medida, compara usando la misma unidad.",
+    "La condición esencial es que las partes sean iguales: una figura dividida en partes de distinto tamaño no representa una fracción, aunque se pinte una de ellas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fracción",
+     "contenido": "\\dfrac{a}{b}:\\ \\text{el entero se divide en }b\\text{ partes iguales y se toman }a"
+    }
+   ],
+   "pasos": [
+    "Identifica cuál es el entero (la figura, el total de la colección o la unidad de medida).",
+    "Cuenta en cuántas partes iguales está dividido: ese es el denominador.",
+    "Cuenta cuántas partes se toman: ese es el numerador. Simplifica si es posible."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué fracción representa cada figura? \\quad [[fig:7B-NUM-FRAC-F001]] \\qquad [[fig:7B-NUM-FRAC-F002]]",
+     "pasos": [
+      "La primera está dividida en $6$ partes iguales y hay $5$ pintadas: $\\dfrac{5}{6}$.",
+      "La segunda está dividida en $8$ partes iguales y hay $3$ pintadas: $\\dfrac{3}{8}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{5}{6}$} y \\ro{$\\dfrac{3}{8}$}"
+    },
+    {
+     "enunciado": "De $24$ lápices, $9$ son rojos. ¿Qué fracción del total son rojos?",
+     "pasos": [
+      "El entero es la colección de $24$ lápices; la parte son los $9$ rojos: $\\dfrac{9}{24}$.",
+      "Simplificando por $3$: $\\dfrac{9}{24}=\\dfrac{3}{8}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{8}$} de los lápices son rojos"
+    },
+    {
+     "enunciado": "¿Qué fracción de una hora son $45$ minutos?",
+     "pasos": [
+      "Hay que usar la misma unidad: una hora tiene $60$ minutos.",
+      "$\\dfrac{45}{60}$, y simplificando por $15$: $\\dfrac{3}{4}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{4}$} de hora"
+    }
+   ],
+   "error_frecuente": "Escribir la parte sobre «lo que no se toma». Si de $24$ lápices $9$ son rojos, la fracción de rojos es $\\dfrac{9}{24}$ y no $\\dfrac{9}{15}$: el denominador siempre es el total.",
+   "consejo": "Antes de escribir la fracción, pregúntate «¿parte de qué?». La respuesta te dice cuál es el denominador."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-02",
+   "objetivo": "Amplificar fracciones para obtener fracciones equivalentes con el denominador que se necesite.",
+   "explicacion": [
+    "\\textbf{Amplificar} una fracción es multiplicar su numerador y su denominador por un mismo número distinto de cero. El resultado es una \\textbf{fracción equivalente}: representa la misma cantidad, pero con partes más pequeñas.",
+    "Por ejemplo, $\\dfrac{2}{5}$ y $\\dfrac{6}{15}$ son equivalentes: si cada quinto se divide en $3$ partes iguales, las $2$ partes tomadas pasan a ser $6$ partes de un total de $15$. La cantidad pintada no cambia.",
+    "Amplificar es especialmente útil para escribir dos fracciones con el \\textbf{mismo denominador} y así compararlas, sumarlas o restarlas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Amplificación",
+     "contenido": "\\dfrac{a}{b}=\\dfrac{a}{b}\\cdot\\ro{\\dfrac{c}{c}}=\\dfrac{a\\cdot c}{b\\cdot c},\\quad c\\neq0"
+    }
+   ],
+   "pasos": [
+    "Decide por qué número amplificar (si te dan el denominador final, divide ese denominador por el actual).",
+    "Multiplica numerador y denominador por ese número.",
+    "Comprueba que la nueva fracción es equivalente: al simplificarla debes volver a la original."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Amplifica $\\dfrac{2}{5}$ por $3$ y explica por qué representa la misma cantidad.",
+     "pasos": [
+      "$\\dfrac{2}{5}\\cdot\\az{\\dfrac{3}{3}}=\\dfrac{6}{15}$.",
+      "Multiplicar por $\\dfrac{3}{3}$ es multiplicar por $1$: el valor no cambia, solo cada parte se divide en $3$."
+     ],
+     "resultado": "$\\dfrac{2}{5}=\\ro{\\dfrac{6}{15}}$"
+    },
+    {
+     "enunciado": "Escribe $\\dfrac{3}{8}$ como fracción equivalente de denominador $40$.",
+     "pasos": [
+      "$40:8=5$: hay que amplificar por $5$.",
+      "$\\dfrac{3\\cdot5}{8\\cdot5}=\\dfrac{15}{40}$."
+     ],
+     "resultado": "$\\dfrac{3}{8}=\\ro{\\dfrac{15}{40}}$"
+    },
+    {
+     "enunciado": "Escribe $\\dfrac{3}{4}$ y $\\dfrac{5}{6}$ con el mismo denominador.",
+     "pasos": [
+      "Un denominador común es el m.c.m. de $4$ y $6$, que es $12$.",
+      "$\\dfrac{3}{4}=\\dfrac{9}{12}$ (amplificando por $3$) y $\\dfrac{5}{6}=\\dfrac{10}{12}$ (por $2$)."
+     ],
+     "resultado": "\\ro{$\\dfrac{9}{12}$} y \\ro{$\\dfrac{10}{12}$}"
+    }
+   ],
+   "error_frecuente": "Amplificar solo el denominador o sumar el mismo número arriba y abajo: $\\dfrac{2}{5}\\neq\\dfrac{2+3}{5+3}=\\dfrac{5}{8}$. Solo multiplicar (o dividir) ambos términos por el mismo número conserva el valor.",
+   "consejo": "Para igualar denominadores usa el m.c.m.: así trabajas con los números más pequeños posibles."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-03",
+   "objetivo": "Simplificar fracciones hasta obtener la fracción irreductible.",
+   "explicacion": [
+    "\\textbf{Simplificar} una fracción es dividir su numerador y su denominador por un mismo número (un divisor común). Se obtiene una fracción equivalente con números más pequeños.",
+    "Se puede simplificar en varios pasos, dividiendo por divisores comunes pequeños ($2$, $3$, $5$, …), o en un solo paso dividiendo por el \\textbf{MCD} del numerador y el denominador.",
+    "Cuando el numerador y el denominador ya no tienen divisores comunes (son primos entre sí), la fracción es \\textbf{irreductible} (F.I.) y no se puede simplificar más."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Simplificación",
+     "contenido": "\\dfrac{a}{b}=\\dfrac{a:c}{b:c},\\quad c\\text{ divisor común};\\qquad \\text{con }c=\\mathrm{MCD}(a,b)\\text{ se obtiene la F.I.}"
+    }
+   ],
+   "pasos": [
+    "Busca un divisor común del numerador y el denominador (usa los criterios de divisibilidad o el MCD).",
+    "Divide ambos términos por ese número.",
+    "Repite hasta que no tengan divisores comunes: esa es la fracción irreductible."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Simplifica $\\dfrac{36}{45}$ hasta la fracción irreductible.",
+     "pasos": [
+      "Ambos son divisibles por $3$ (sus cifras suman $9$): $\\dfrac{36}{45}=\\dfrac{12}{15}$.",
+      "Otra vez por $3$: $\\dfrac{12}{15}=\\dfrac{4}{5}$.",
+      "$4$ y $5$ no tienen divisores comunes: es irreductible."
+     ],
+     "resultado": "$\\dfrac{36}{45}=\\ro{\\dfrac{4}{5}}$"
+    },
+    {
+     "enunciado": "Simplifica $\\dfrac{100}{150}$ en un solo paso.",
+     "pasos": [
+      "$\\mathrm{MCD}(100,150)=50$.",
+      "$\\dfrac{100:50}{150:50}=\\dfrac{2}{3}$."
+     ],
+     "resultado": "$\\dfrac{100}{150}=\\ro{\\dfrac{2}{3}}$"
+    },
+    {
+     "enunciado": "¿Es irreductible $\\dfrac{14}{27}$? Justifica.",
+     "pasos": [
+      "$14=2\\cdot7$ y $27=3^3$.",
+      "No comparten ningún factor primo: su MCD es $1$."
+     ],
+     "resultado": "\\ro{sí}, es irreductible"
+    }
+   ],
+   "error_frecuente": "Simplificar «tachando cifras»: en $\\dfrac{16}{64}$ tachar los $6$ da $\\dfrac{1}{4}$ por casualidad, pero en $\\dfrac{12}{23}$ daría $\\dfrac{1}{3}$, que es falso. Solo se dividen los números completos.",
+   "consejo": "Si después de simplificar aún ves que ambos números son pares o que sus cifras suman múltiplo de $3$, todavía no llegaste a la irreductible."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-04",
+   "objetivo": "Comparar y ordenar fracciones usando denominadores comunes o la multiplicación cruzada.",
+   "explicacion": [
+    "Con \\textbf{igual denominador}, las partes son del mismo tamaño: es mayor la fracción que toma \\textbf{más} partes (mayor numerador). Con \\textbf{igual numerador}, se toma la misma cantidad de partes: es mayor la que tiene partes \\textbf{más grandes}, es decir, el \\textbf{menor} denominador.",
+    "Si los denominadores y los numeradores son distintos, se amplifican las fracciones para que tengan el mismo denominador (usando el m.c.m.) y luego se comparan los numeradores.",
+    "Un atajo equivalente es la \\textbf{multiplicación cruzada}: se comparan los productos $a\\cdot d$ y $c\\cdot b$, que son los numeradores que se obtendrían con denominador común $b\\cdot d$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación cruzada",
+     "contenido": "\\dfrac{a}{b}>\\dfrac{c}{d}\\quad\\Longleftrightarrow\\quad a\\cdot d>c\\cdot b\\qquad(b,d>0)"
+    }
+   ],
+   "pasos": [
+    "Revisa si tienen igual denominador o igual numerador: en ese caso compara directamente.",
+    "Si no, iguala denominadores con el m.c.m. (o usa la multiplicación cruzada).",
+    "Compara los numeradores y escribe la relación con las fracciones originales."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara $\\dfrac{5}{8}$ y $\\dfrac{5}{6}$.",
+     "pasos": [
+      "Igual numerador: se toman $5$ partes en ambas.",
+      "Un sexto es más grande que un octavo (el entero se divide en menos partes)."
+     ],
+     "resultado": "\\ro{$\\dfrac{5}{8}<\\dfrac{5}{6}$}"
+    },
+    {
+     "enunciado": "Compara $\\dfrac{5}{3}$ y $\\dfrac{3}{2}$ igualando denominadores.",
+     "pasos": [
+      "$\\mathrm{m.c.m.}(3,2)=6$: $\\dfrac{5}{3}=\\dfrac{10}{6}$ y $\\dfrac{3}{2}=\\dfrac{9}{6}$.",
+      "$10>9$, entonces $\\dfrac{10}{6}>\\dfrac{9}{6}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{5}{3}>\\dfrac{3}{2}$}"
+    },
+    {
+     "enunciado": "Ordena de menor a mayor: $\\dfrac{2}{3}$, $\\dfrac{3}{4}$ y $\\dfrac{7}{12}$.",
+     "pasos": [
+      "m.c.m. de $3$, $4$ y $12$ es $12$.",
+      "$\\dfrac{2}{3}=\\dfrac{8}{12}$, $\\dfrac{3}{4}=\\dfrac{9}{12}$, $\\dfrac{7}{12}$.",
+      "Ordenando los numeradores: $7<8<9$."
+     ],
+     "resultado": "\\ro{$\\dfrac{7}{12}<\\dfrac{2}{3}<\\dfrac{3}{4}$}"
+    }
+   ],
+   "error_frecuente": "Pensar que $\\dfrac{1}{8}>\\dfrac{1}{6}$ porque $8>6$. Un denominador mayor significa partes \\textbf{más pequeñas}: un octavo de pizza es menos que un sexto.",
+   "consejo": "Compara también con $\\dfrac{1}{2}$ o con $1$ como referencia: $\\dfrac{3}{7}<\\dfrac{1}{2}<\\dfrac{5}{9}$, sin necesidad de calcular."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-05",
+   "objetivo": "Transformar fracciones impropias en números mixtos y viceversa.",
+   "explicacion": [
+    "Una fracción es \\textbf{propia} si su numerador es menor que su denominador: vale menos que $1$. Es \\textbf{impropia} si su numerador es mayor que su denominador: vale más que $1$, porque se toman más partes de las que tiene un entero.",
+    "Toda fracción impropia se puede escribir como \\textbf{número mixto}: una parte entera y una fracción propia. Por ejemplo, $\\dfrac{7}{3}$ son $7$ tercios; con $6$ de ellos se forman $2$ enteros y sobra $1$ tercio: $\\dfrac{7}{3}=2\\dfrac{1}{3}$.",
+    "Para hacerlo se divide el numerador por el denominador: el cociente es la parte entera y el resto es el nuevo numerador."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conversiones",
+     "contenido": "a:b=C\\text{ resto }r\\ \\Rightarrow\\ \\dfrac{a}{b}=C\\dfrac{r}{b}\\qquad\\qquad C\\dfrac{r}{b}=\\dfrac{b\\cdot C+r}{b}"
+    }
+   ],
+   "pasos": [
+    "De impropia a mixto: divide numerador por denominador; el cociente es el entero y el resto el numerador.",
+    "De mixto a impropia: multiplica el entero por el denominador, suma el numerador y conserva el denominador.",
+    "Comprueba transformando de vuelta."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $\\dfrac{25}{7}$ como número mixto.",
+     "pasos": [
+      "$25:7=\\az{3}$ con resto $\\ro{4}$ (porque $7\\cdot3=21$ y $25-21=4$).",
+      "Hay $3$ enteros y sobran $4$ séptimos."
+     ],
+     "resultado": "$\\dfrac{25}{7}=\\ro{3\\dfrac{4}{7}}$"
+    },
+    {
+     "enunciado": "Escribe $4\\dfrac{3}{5}$ como fracción impropia.",
+     "pasos": [
+      "Cada entero tiene $5$ quintos: $4$ enteros son $5\\cdot4=20$ quintos.",
+      "Más los $3$ quintos: $20+3=23$ quintos."
+     ],
+     "resultado": "$4\\dfrac{3}{5}=\\ro{\\dfrac{23}{5}}$"
+    },
+    {
+     "enunciado": "Una receta usa $\\dfrac{11}{4}$ tazas de harina. ¿Entre qué números enteros está esa cantidad?",
+     "pasos": [
+      "$11:4=2$ con resto $3$: $\\dfrac{11}{4}=2\\dfrac{3}{4}$.",
+      "Son $2$ tazas completas y tres cuartos de otra."
+     ],
+     "resultado": "entre \\ro{$2$ y $3$} tazas"
+    }
+   ],
+   "error_frecuente": "Al pasar de mixto a impropia, multiplicar también el numerador: $4\\dfrac{3}{5}\\neq\\dfrac{4\\cdot3}{5}$. El número mixto $4\\dfrac{3}{5}$ significa $4+\\dfrac{3}{5}$, una suma.",
+   "consejo": "Para operar (multiplicar o dividir) conviene usar la fracción impropia; para interpretar una cantidad, el número mixto es más claro."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-06",
+   "objetivo": "Ubicar fracciones en la recta numérica dividiendo cada unidad en partes iguales.",
+   "explicacion": [
+    "Para ubicar $\\dfrac{a}{b}$ en la recta, el \\textbf{denominador} indica en cuántas partes iguales se divide cada unidad (cada tramo entre dos enteros consecutivos) y el \\textbf{numerador} cuántas de esas partes se avanzan desde el $0$.",
+    "Si la fracción es impropia, conviene escribirla como número mixto: la parte entera indica entre qué enteros queda y la fracción, cuántas partes más se avanza desde ese entero.",
+    "Las fracciones equivalentes quedan en el \\textbf{mismo punto} de la recta, porque representan el mismo número."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ubicación en la recta",
+     "contenido": "\\dfrac{a}{b}:\\ \\text{cada unidad se divide en }b\\text{ partes iguales y se avanzan }a\\text{ partes desde el }0"
+    }
+   ],
+   "pasos": [
+    "Divide cada unidad de la recta en tantas partes iguales como indica el denominador.",
+    "Avanza desde el $0$ tantas partes como indica el numerador (o usa el número mixto).",
+    "Marca el punto y rotúlalo con la fracción."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Ubica $\\dfrac{7}{4}$ en la recta numérica.",
+     "pasos": [
+      "Cada unidad se divide en $4$ partes iguales.",
+      "$\\dfrac{7}{4}=1\\dfrac{3}{4}$: se pasa el $1$ y se avanzan $3$ cuartos más."
+     ],
+     "resultado": "queda \\ro{entre $1$ y $2$}, a $3$ cuartos del $1$"
+    },
+    {
+     "enunciado": "¿Qué fracción marca un punto que está $2$ partes antes del $1$, si cada unidad se dividió en $5$?",
+     "pasos": [
+      "El $1$ corresponde a $\\dfrac{5}{5}$.",
+      "Retroceder $2$ quintos: $\\dfrac{5-2}{5}=\\dfrac{3}{5}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{5}$}"
+    },
+    {
+     "enunciado": "¿Quedan $\\dfrac{2}{3}$ y $\\dfrac{4}{6}$ en el mismo punto de la recta? Justifica.",
+     "pasos": [
+      "$\\dfrac{4}{6}$ simplificado por $2$ es $\\dfrac{2}{3}$: son equivalentes.",
+      "Dividir la unidad en sextos es dividir cada tercio en $2$; $4$ sextos ocupan lo mismo que $2$ tercios."
+     ],
+     "resultado": "\\ro{sí}, quedan en el mismo punto"
+    }
+   ],
+   "error_frecuente": "Dividir todo el tramo dibujado (por ejemplo, de $0$ a $3$) en $b$ partes en lugar de dividir \\textbf{cada unidad}. El denominador se refiere siempre a la unidad.",
+   "consejo": "Si la recta tiene marcas, cuenta cuántas partes hay entre $0$ y $1$ antes de leer cualquier punto: eso te dice el denominador."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-07",
+   "objetivo": "Sumar y restar fracciones con igual y distinto denominador, incluidos números mixtos.",
+   "explicacion": [
+    "Con \\textbf{igual denominador} las partes son del mismo tamaño, así que se suman o restan los numeradores y se conserva el denominador: $\\dfrac{2}{7}+\\dfrac{3}{7}=\\dfrac{5}{7}$.",
+    "Con \\textbf{distinto denominador} no se pueden juntar directamente partes de distinto tamaño (tercios con cuartos). Primero se amplifican las fracciones a un denominador común, de preferencia el \\textbf{m.c.m.}, y luego se opera.",
+    "Con números mixtos, lo más seguro es transformarlos en fracciones impropias antes de operar. El resultado se simplifica y, si se pide, se escribe como número mixto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Adición y sustracción",
+     "contenido": "\\dfrac{a}{b}\\pm\\dfrac{c}{b}=\\dfrac{a\\pm c}{b}\\qquad\\qquad\\dfrac{a}{b}\\pm\\dfrac{c}{d}=\\dfrac{a\\cdot d\\pm c\\cdot b}{b\\cdot d}"
+    }
+   ],
+   "pasos": [
+    "Transforma los números mixtos en fracciones impropias.",
+    "Busca el m.c.m. de los denominadores y amplifica cada fracción.",
+    "Suma o resta los numeradores y conserva el denominador común.",
+    "Simplifica el resultado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{1}{5}+\\dfrac{4}{15}-\\dfrac{1}{6}$.",
+     "pasos": [
+      "m.c.m. de $5$, $15$ y $6$ es $30$.",
+      "$\\dfrac{6}{30}+\\dfrac{8}{30}-\\dfrac{5}{30}=\\dfrac{6+8-5}{30}=\\dfrac{9}{30}$.",
+      "Simplificando por $3$: $\\dfrac{3}{10}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{10}$}"
+    },
+    {
+     "enunciado": "Calcula $2\\dfrac{1}{3}+1\\dfrac{1}{2}$.",
+     "pasos": [
+      "$2\\dfrac{1}{3}=\\dfrac{7}{3}$ y $1\\dfrac{1}{2}=\\dfrac{3}{2}$.",
+      "m.c.m. $6$: $\\dfrac{14}{6}+\\dfrac{9}{6}=\\dfrac{23}{6}$.",
+      "$23:6=3$ resto $5$."
+     ],
+     "resultado": "\\ro{$\\dfrac{23}{6}=3\\dfrac{5}{6}$}"
+    },
+    {
+     "enunciado": "De una botella de $2$ litros se sirven $\\dfrac{3}{4}$ L y luego $\\dfrac{2}{3}$ L. ¿Cuánto queda?",
+     "pasos": [
+      "Se calcula $2-\\dfrac{3}{4}-\\dfrac{2}{3}$ con m.c.m. $12$.",
+      "$\\dfrac{24}{12}-\\dfrac{9}{12}-\\dfrac{8}{12}=\\dfrac{7}{12}$."
+     ],
+     "resultado": "quedan \\ro{$\\dfrac{7}{12}$ L}"
+    }
+   ],
+   "error_frecuente": "Sumar numeradores con numeradores y denominadores con denominadores: $\\dfrac{1}{2}+\\dfrac{1}{3}\\neq\\dfrac{2}{5}$. Basta notar que $\\dfrac{2}{5}$ es menor que $\\dfrac{1}{2}$, ¡y se le sumó algo positivo!",
+   "consejo": "Estima antes de calcular: $\\dfrac{1}{2}+\\dfrac{1}{3}$ debe ser un poco menos que $1$; si te da otra cosa, revisa."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-08",
+   "objetivo": "Multiplicar fracciones e interpretar la multiplicación como «fracción de una cantidad».",
+   "explicacion": [
+    "Para multiplicar fracciones se multiplican los numeradores entre sí y los denominadores entre sí. El \\textbf{modelo de área} lo explica: en un cuadrado unidad, un rectángulo de $\\dfrac{2}{3}$ de ancho y $\\dfrac{3}{4}$ de alto cubre $2\\cdot3=6$ de las $3\\cdot4=12$ casillas, es decir, $\\dfrac{6}{12}$.",
+    "Multiplicar por una fracción equivale a calcular \\textbf{una fracción de una cantidad}: $\\dfrac{3}{4}$ de $24{.}000$ es $\\dfrac{3}{4}\\cdot24{.}000$. Por eso, multiplicar por una fracción propia da un resultado \\textbf{menor} que la cantidad original.",
+    "Antes de multiplicar conviene \\textbf{simplificar en cruz} (un numerador con un denominador), para trabajar con números más pequeños."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Multiplicación",
+     "contenido": "\\dfrac{a}{b}\\cdot\\dfrac{c}{d}=\\dfrac{a\\cdot c}{b\\cdot d}"
+    }
+   ],
+   "pasos": [
+    "Transforma números mixtos y enteros en fracciones.",
+    "Simplifica cualquier numerador con cualquier denominador que tengan divisores comunes.",
+    "Multiplica numeradores y denominadores, y simplifica si aún se puede."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{12}{10}\\cdot\\dfrac{15}{20}$ simplificando antes.",
+     "pasos": [
+      "$12$ con $20$ (por $4$): $\\dfrac{3}{10}\\cdot\\dfrac{15}{5}$.",
+      "$15$ con $10$ (por $5$): $\\dfrac{3}{2}\\cdot\\dfrac{3}{5}$.",
+      "$\\dfrac{3\\cdot3}{2\\cdot5}=\\dfrac{9}{10}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{9}{10}$}"
+    },
+    {
+     "enunciado": "Una polera cuesta $\\$\\,24{.}000$ y está a $\\dfrac{3}{4}$ de su precio. ¿Cuánto cuesta?",
+     "pasos": [
+      "$\\dfrac{3}{4}$ de $24{.}000$: primero $24{.}000:4=6{.}000$ (un cuarto).",
+      "Tres cuartos: $3\\cdot6{.}000=18{.}000$."
+     ],
+     "resultado": "cuesta \\ro{$\\$\\,18{.}000$}"
+    },
+    {
+     "enunciado": "Calcula $1\\dfrac{1}{2}\\cdot2\\dfrac{2}{3}$.",
+     "pasos": [
+      "$1\\dfrac{1}{2}=\\dfrac{3}{2}$ y $2\\dfrac{2}{3}=\\dfrac{8}{3}$.",
+      "Simplificando $3$ con $3$ y $8$ con $2$: $\\dfrac{1}{1}\\cdot\\dfrac{4}{1}=4$."
+     ],
+     "resultado": "\\ro{$4$}"
+    }
+   ],
+   "error_frecuente": "Multiplicar números mixtos parte por parte: $1\\dfrac{1}{2}\\cdot2\\dfrac{2}{3}\\neq2\\dfrac{2}{6}$. Hay que transformarlos en fracciones impropias antes de multiplicar.",
+   "consejo": "La palabra «de» en «$\\dfrac{3}{4}$ de $\\$\\,24{.}000$» indica multiplicación: divide por el denominador y multiplica por el numerador."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-09",
+   "objetivo": "Dividir fracciones multiplicando por el inverso multiplicativo e interpretar la división.",
+   "explicacion": [
+    "El \\textbf{inverso multiplicativo} de $\\dfrac{c}{d}$ es $\\dfrac{d}{c}$, porque su producto es $1$. Dividir por una fracción es lo mismo que \\textbf{multiplicar por su inverso}.",
+    "Una forma de entenderlo: $3:\\dfrac{1}{4}$ pregunta \\textbf{cuántos cuartos caben en $3$}. En cada entero caben $4$ cuartos, así que en $3$ caben $3\\cdot4=12$. Por eso, al dividir por una fracción menor que $1$, el resultado es \\textbf{mayor} que el dividendo.",
+    "En una cadena de divisiones se opera de izquierda a derecha; cada divisor se reemplaza por su inverso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "\\dfrac{a}{b}:\\dfrac{c}{d}=\\dfrac{a}{b}\\cdot\\dfrac{d}{c}=\\dfrac{a\\cdot d}{b\\cdot c}"
+    }
+   ],
+   "pasos": [
+    "Conserva la primera fracción.",
+    "Cambia la división por multiplicación e invierte la segunda fracción.",
+    "Simplifica en cruz y multiplica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{1}{3}:\\dfrac{9}{5}$.",
+     "pasos": [
+      "$\\dfrac{1}{3}\\cdot\\dfrac{5}{9}=\\dfrac{1\\cdot5}{3\\cdot9}$.",
+      "$=\\dfrac{5}{27}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{5}{27}$}"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{15}{8}:\\dfrac{12}{20}$.",
+     "pasos": [
+      "$\\dfrac{15}{8}\\cdot\\dfrac{20}{12}$.",
+      "Simplificando $15$ con $12$ (por $3$) y $20$ con $8$ (por $4$): $\\dfrac{5}{2}\\cdot\\dfrac{5}{4}$.",
+      "$=\\dfrac{25}{8}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{25}{8}=3\\dfrac{1}{8}$}"
+    },
+    {
+     "enunciado": "¿Cuántas botellas de $\\dfrac{3}{4}$ L se llenan con $6$ L de jugo?",
+     "pasos": [
+      "Se pregunta cuántas veces cabe $\\dfrac{3}{4}$ en $6$: $6:\\dfrac{3}{4}$.",
+      "$6\\cdot\\dfrac{4}{3}=\\dfrac{24}{3}=8$.",
+      "Comprobación: $8\\cdot\\dfrac{3}{4}=6$ \\checkmark"
+     ],
+     "resultado": "\\ro{$8$ botellas}"
+    }
+   ],
+   "error_frecuente": "Invertir la primera fracción en vez de la segunda, o invertir ambas. Solo se invierte el \\textbf{divisor}: $\\dfrac{1}{3}:\\dfrac{9}{5}=\\dfrac{1}{3}\\cdot\\dfrac{5}{9}$.",
+   "consejo": "Comprueba una división multiplicando: el cociente por el divisor debe dar el dividendo."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-10",
+   "objetivo": "Transformar fracciones en decimales finitos y decimales finitos en fracciones.",
+   "explicacion": [
+    "Toda fracción es una división: $\\dfrac{a}{b}=a:b$. Al dividir, si en algún momento el resto es $0$, se obtiene un \\textbf{decimal finito}.",
+    "Una fracción irreductible da un decimal finito si su denominador solo tiene factores $2$ y $5$; en ese caso también se puede amplificar hasta un denominador $10$, $100$, $1{.}000$, … Por ejemplo, $\\dfrac{7}{20}=\\dfrac{35}{100}=0{,}35$.",
+    "Al revés, un decimal finito se escribe como fracción con denominador $10$, $100$, $1{.}000$, … según la cantidad de cifras decimales, y luego se simplifica."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conversiones",
+     "contenido": "\\dfrac{7}{20}=\\dfrac{35}{100}=0{,}35\\qquad\\qquad2{,}13=\\dfrac{213}{100}"
+    }
+   ],
+   "pasos": [
+    "De fracción a decimal: divide el numerador por el denominador (o amplifica a $10$, $100$, …).",
+    "De decimal a fracción: escribe el número sin coma en el numerador y en el denominador un $1$ seguido de tantos ceros como cifras decimales.",
+    "Simplifica la fracción obtenida."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $\\dfrac{3}{8}$ como decimal.",
+     "pasos": [
+      "$3:8$: $30:8=3$ resto $6$; $60:8=7$ resto $4$; $40:8=5$ resto $0$.",
+      "La división termina: $0{,}375$."
+     ],
+     "resultado": "$\\dfrac{3}{8}=\\ro{0{,}375}$"
+    },
+    {
+     "enunciado": "Escribe $1{,}45$ como fracción irreductible.",
+     "pasos": [
+      "Dos cifras decimales: $1{,}45=\\dfrac{145}{100}$.",
+      "Simplificando por $5$: $\\dfrac{29}{20}$."
+     ],
+     "resultado": "$1{,}45=\\ro{\\dfrac{29}{20}}$"
+    },
+    {
+     "enunciado": "Compara $\\dfrac{3}{5}$ con $0{,}65$.",
+     "pasos": [
+      "$\\dfrac{3}{5}=\\dfrac{6}{10}=0{,}6=0{,}60$.",
+      "$0{,}60<0{,}65$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{5}<0{,}65$}"
+    }
+   ],
+   "error_frecuente": "Escribir $\\dfrac{3}{8}=0{,}38$ o $\\dfrac{1}{4}=1{,}4$ juntando numerador y denominador. La fracción es una división: $1:4=0{,}25$.",
+   "consejo": "Memoriza algunas equivalencias útiles: $\\dfrac{1}{2}=0{,}5$, $\\dfrac{1}{4}=0{,}25$, $\\dfrac{3}{4}=0{,}75$, $\\dfrac{1}{5}=0{,}2$, $\\dfrac{1}{8}=0{,}125$."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-11",
+   "objetivo": "Sumar, restar, multiplicar y dividir números decimales justificando la posición de la coma.",
+   "explicacion": [
+    "Para \\textbf{sumar o restar} decimales se alinean las comas, para que se sumen décimas con décimas, centésimas con centésimas, etc. Si un número tiene menos decimales, se completa con ceros: $1{,}8=1{,}80$.",
+    "Para \\textbf{multiplicar} se opera como si no hubiera comas y el resultado lleva tantas cifras decimales como la suma de las cifras decimales de los factores. Por ejemplo, $0{,}3\\cdot0{,}2$ son $3$ décimas por $2$ décimas, $6$ centésimas: $0{,}06$.",
+    "Para \\textbf{dividir} se amplifican dividendo y divisor por $10$, $100$, … hasta que el divisor sea entero; el cociente no cambia, igual que al amplificar una fracción."
+   ],
+   "pasos": [
+    "Suma y resta: alinea las comas, completa con ceros y opera.",
+    "Multiplicación: multiplica sin comas y ubica la coma contando las cifras decimales de los factores.",
+    "División: corre la coma de ambos números a la derecha las mismas posiciones hasta que el divisor sea entero."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $2{,}25+1{,}8$.",
+     "pasos": [
+      "Se completa: $1{,}8=1{,}80$.",
+      "$2{,}25+1{,}80=4{,}05$ (las comas alineadas)."
+     ],
+     "resultado": "\\ro{$4{,}05$}"
+    },
+    {
+     "enunciado": "Calcula $2{,}4\\cdot0{,}15$.",
+     "pasos": [
+      "Sin comas: $24\\cdot15=360$.",
+      "Cifras decimales: $1+2=3$. Se cuentan $3$ desde la derecha: $0{,}360$."
+     ],
+     "resultado": "\\ro{$0{,}36$}"
+    },
+    {
+     "enunciado": "Calcula $3{,}6:0{,}12$.",
+     "pasos": [
+      "El divisor tiene $2$ decimales: se multiplican ambos por $100$.",
+      "$360:12=30$."
+     ],
+     "resultado": "\\ro{$30$}"
+    }
+   ],
+   "error_frecuente": "Alinear los números por la derecha en una suma: $2{,}25+1{,}8$ no es $2{,}43$. Lo que se alinea es la coma, no la última cifra.",
+   "consejo": "Estima antes: $2{,}4\\cdot0{,}15$ es algo menos que $2{,}4\\cdot\\dfrac{1}{6}=0{,}4$; un resultado como $3{,}6$ o $36$ sería absurdo."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-12",
+   "objetivo": "Resolver operaciones combinadas con fracciones y decimales respetando la prioridad de las operaciones.",
+   "explicacion": [
+    "Cuando hay varias operaciones se respeta la \\textbf{prioridad}: \\textbf{1)} paréntesis, \\textbf{2)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{3)} adiciones y sustracciones de izquierda a derecha.",
+    "Las mismas reglas valen para números naturales, enteros, fracciones y decimales. Si en un ejercicio aparecen fracciones y decimales juntos, conviene transformar todo a fracciones (o todo a decimales si las fracciones tienen decimal finito).",
+    "Es útil escribir cada paso en una línea nueva, resolviendo una sola operación prioritaria a la vez."
+   ],
+   "pasos": [
+    "Resuelve lo que está dentro de los paréntesis.",
+    "Resuelve multiplicaciones y divisiones de izquierda a derecha.",
+    "Resuelve sumas y restas de izquierda a derecha y simplifica el resultado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $\\dfrac{1}{2}+\\dfrac{1}{3}\\cdot\\dfrac{3}{4}$.",
+     "pasos": [
+      "Primero la multiplicación: $\\dfrac{1}{3}\\cdot\\dfrac{3}{4}=\\dfrac{1}{4}$.",
+      "Luego la suma: $\\dfrac{1}{2}+\\dfrac{1}{4}=\\dfrac{2}{4}+\\dfrac{1}{4}=\\dfrac{3}{4}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{4}$}"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{3}{4}:\\left(\\dfrac{1}{2}+\\dfrac{1}{4}\\right)$.",
+     "pasos": [
+      "Paréntesis: $\\dfrac{1}{2}+\\dfrac{1}{4}=\\dfrac{3}{4}$.",
+      "División: $\\dfrac{3}{4}:\\dfrac{3}{4}=1$."
+     ],
+     "resultado": "\\ro{$1$}"
+    },
+    {
+     "enunciado": "Calcula $0{,}5\\cdot\\dfrac{2}{3}-\\dfrac{1}{6}$.",
+     "pasos": [
+      "$0{,}5=\\dfrac{1}{2}$: la multiplicación da $\\dfrac{1}{2}\\cdot\\dfrac{2}{3}=\\dfrac{1}{3}$.",
+      "Resta: $\\dfrac{1}{3}-\\dfrac{1}{6}=\\dfrac{2}{6}-\\dfrac{1}{6}=\\dfrac{1}{6}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{1}{6}$}"
+    }
+   ],
+   "error_frecuente": "Operar de izquierda a derecha sin respetar la prioridad: en $\\dfrac{1}{2}+\\dfrac{1}{3}\\cdot\\dfrac{3}{4}$, sumar primero da $\\dfrac{5}{6}\\cdot\\dfrac{3}{4}=\\dfrac{5}{8}$, que es incorrecto.",
+   "consejo": "Subraya la operación que corresponde resolver en cada paso antes de calcularla."
+  },
+  {
+   "subtema": "7B-NUM-FRAC-13",
+   "objetivo": "Resolver problemas con fracciones y decimales distinguiendo «fracción del total» y «fracción de lo que queda».",
+   "explicacion": [
+    "Para resolver un problema conviene seguir cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, y \\textbf{4)} comprobar la solución en el contexto.",
+    "En los problemas con fracciones es clave preguntarse \\textbf{de qué cantidad} es cada fracción. «Gastó $\\dfrac{3}{4}$ de lo que le quedaba» no es lo mismo que «gastó $\\dfrac{3}{4}$ del total»: la primera se calcula sobre el resto, no sobre la cantidad inicial."
+   ],
+   "pasos": [
+    "Identifica la cantidad inicial y de qué cantidad es cada fracción.",
+    "Calcula cada parte en orden, actualizando lo que queda.",
+    "Responde exactamente lo que se pregunta.",
+    "Comprueba que las partes y lo que queda suman la cantidad inicial."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Renata tiene $\\$\\,30{.}000$. El jueves gastó $\\dfrac{2}{5}$ y el sábado $\\dfrac{3}{4}$ de lo que le quedaba. ¿Cuánto dinero le queda?",
+     "pasos": [
+      "Jueves: $\\dfrac{2}{5}$ de $30{.}000=12{.}000$. Le quedan $18{.}000$.",
+      "Sábado: $\\dfrac{3}{4}$ de lo que quedaba, $\\dfrac{3}{4}\\cdot18{.}000=13{.}500$.",
+      "Queda $18{.}000-13{.}500=4{.}500$.",
+      "Comprobación: $12{.}000+13{.}500+4{.}500=30{.}000$ \\checkmark"
+     ],
+     "resultado": "le quedan \\ro{$\\$\\,4{.}500$}"
+    },
+    {
+     "enunciado": "Un estanque de $120$ L está lleno hasta sus $\\dfrac{3}{4}$. Se usan $\\dfrac{2}{5}$ de lo que contiene. ¿Cuántos litros quedan?",
+     "pasos": [
+      "Contiene $\\dfrac{3}{4}\\cdot120=90$ L.",
+      "Se usan $\\dfrac{2}{5}\\cdot90=36$ L (fracción de lo que contiene, no de la capacidad).",
+      "Quedan $90-36=54$ L."
+     ],
+     "resultado": "quedan \\ro{$54$ L}"
+    },
+    {
+     "enunciado": "Un trozo de cinta de $2{,}4$ m se corta en trozos de $0{,}3$ m. ¿Cuántos trozos se obtienen?",
+     "pasos": [
+      "Se pregunta cuántas veces cabe $0{,}3$ en $2{,}4$: $2{,}4:0{,}3$.",
+      "Multiplicando ambos por $10$: $24:3=8$.",
+      "Comprobación: $8\\cdot0{,}3=2{,}4$ \\checkmark"
+     ],
+     "resultado": "\\ro{$8$ trozos}"
+    }
+   ],
+   "error_frecuente": "Calcular todas las fracciones sobre la cantidad inicial. En el problema de Renata, $\\dfrac{3}{4}$ de $30{.}000$ son $22{.}500$, y sumado a los $12{.}000$ del jueves supera lo que tenía.",
+   "consejo": "Haz un esquema (una barra dividida) que muestre de qué cantidad se toma cada fracción."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
