@@ -93,3 +93,9 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
   siguiente, recupera su tamaño anterior.
 - `python3 herramientas/huecos.py guia.pdf [...] --min 4` lista las páginas con blanco al pie sin explicación
   (las que van antes de «Ponte a prueba», hoja de respuestas o solucionario se marcan como esperadas).
+
+### Guía teórico-práctica: «Ponte a prueba» opcional
+La sección final de selección múltiple («Ponte a prueba», con hoja de respuestas y solucionario) solo se agrega si la
+receta trae `"ponte_a_prueba": n` (n preguntas, las que elija el docente). Sin el campo, o con 0, la guía termina en los
+ejercicios. En el diseñador web es la casilla «Ponte a prueba» del paso «Tipo de guía», con su cantidad. Bajo el título
+ya no va la línea «nivel · OA · n ejercicios y n preguntas».

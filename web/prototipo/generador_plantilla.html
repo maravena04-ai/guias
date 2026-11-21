@@ -562,7 +562,7 @@ const EJE_IC={"Números":"½","Álgebra y funciones":"x²","Geometría":"△","P
 const TIPO_IC={tp:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 1",al:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",ti:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10",ev:"M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12l3 3 5-6"};
 function ico(d){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
 
-const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},abTipo:"problemas",subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4};
+const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},abTipo:"problemas",subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4,pp:{on:false,n:10}};
 function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let usados=lee("mpm_usados",{});
@@ -575,11 +575,12 @@ function cantidades(){
   const sel=seleccion(),plan=st.modo==="plan";
   const disp={sm:0,vf:0,tp:0,ab:0};sel.forEach(s=>{const l=libres(s);disp.sm+=l.sm;disp.vf+=l.vf;disp.tp+=l.tp;disp.ab+=st.abTipo==="problemas"?l.pr:st.abTipo==="ejercicios"?Math.max(0,l.B+l.M+l.A-l.pr):l.B+l.M+l.A});
   const box=$(plan?"cantPlan":"cantUna"),otro=$(plan?"cantUna":"cantPlan");otro.hidden=true;otro.innerHTML="";
-  const ver={al:plan||st.tipo==="al",ti:plan||st.tipo==="ti",ev:plan||st.tipo==="ev"};
-  box.hidden=!(ver.al||ver.ti||ver.ev);box.innerHTML="";if(box.hidden)return;
+  const ver={al:plan||st.tipo==="al",ti:plan||st.tipo==="ti",ev:plan||st.tipo==="ev",tp:plan||st.tipo==="tp"};
+  box.hidden=!(ver.al||ver.ti||ver.ev||ver.tp);box.innerHTML="";if(box.hidden)return;
   const nota=(n,d)=>`<span class="c${n>d?" poco":""}">${d} disponible${d===1?"":"s"}</span>`;
   const fila=(id,txt,v,min,max,d,chk)=>`<label class="op">${chk!=null?`<input type="checkbox" data-k="${id}" ${chk?"checked":""}>`:""}<span class="t">${txt}${d!=null?nota(v,d):""}</span><input type="number" data-n="${id}" min="${min}" max="${max}" value="${v}" aria-label="Cantidad: ${txt}"></label>`;
   let h="";
+  if(ver.tp){h+=`<div class="h">Guía teórico-práctica: cierre</div><div class="cantg">`+fila("pp","Ponte a prueba: preguntas de alternativas al final (opcional)",st.pp.n,1,30,disp.sm,st.pp.on)+`</div>`}
   if(ver.al||ver.ti){h+=`<div class="h">Cantidad de preguntas</div><div class="cantg">`;
     if(ver.al)h+=fila("al",plan?"Alternativas por clase":"Preguntas de alternativas",st.alN,4,40,disp.sm);
     if(ver.ti)h+=fila("ti",plan?"Preguntas por ticket de salida":"Preguntas del ticket",st.tiN,3,5,null);
@@ -589,9 +590,9 @@ function cantidades(){
     if(st.ev.ab)h+=`<div class="h">Preguntas abiertas: tipo</div><div class="seg" id="abTipo" role="group" aria-label="Tipo de preguntas abiertas">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ab="${k}" aria-pressed="${st.abTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.abTipo)[2]}</p>`}
   box.innerHTML=h;
   box.querySelectorAll("input[type=number]").forEach(i=>i.oninput=()=>{const k=i.dataset.n,v=Math.max(+i.min,Math.min(+i.max,+i.value||+i.min));
-    if(k==="al")st.alN=v;else if(k==="ti")st.tiN=v;else st.evn[k.slice(3)]=v;
+    if(k==="al")st.alN=v;else if(k==="ti")st.tiN=v;else if(k==="pp")st.pp.n=v;else st.evn[k.slice(3)]=v;
     const c=i.parentElement.querySelector(".c");if(c){const d=+c.textContent.split(" ")[0];c.classList.toggle("poco",v>d)}resumen()});
-  box.querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{st.ev[i.dataset.k.slice(3)]=i.checked;if(i.dataset.k==="ev_ab")cantidades();resumen()});
+  box.querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{if(i.dataset.k==="pp"){st.pp.on=i.checked;resumen();return}st.ev[i.dataset.k.slice(3)]=i.checked;if(i.dataset.k==="ev_ab")cantidades();resumen()});
   box.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{st.abTipo=b.dataset.ab;cantidades();resumen()});
 }
 function render(){
@@ -678,7 +679,7 @@ function receta(cl,idx){
   const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
   const subs=cl.foco.map(s=>s.id),tit=nombreTipo(cl.tipo)+": "+(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase();
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
-  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true});
+  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:st.tiN,dificultad:null,completar:true});
   if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab){q.desarrollo=st.evn.ab;base.desarrollo_tipo=st.abTipo}base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
@@ -686,12 +687,13 @@ function receta(cl,idx){
 function usar(cl){// registra lo usado para que no se repita en la cuenta
   cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
     if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
+    if(cl.tipo==="tp"&&st.pp.on)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.pp.n/cl.foco.length));
     if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?st.alN:st.tiN)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
     if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab){const n=Math.ceil(st.evn.ab/f);if(st.abTipo==="problemas")u.pr=(u.pr||0)+Math.min(l.pr,n);else u.A=(u.A||0)+Math.min(l.A,n)}}})}
 const PREV = __PREVIAS__;
 const ARCH={tp:"teorico_practica",al:"alternativas",ti:"ticket",ev:"evaluacion"};
 function vista(tipos,sel){const v=$("vista");v.hidden=false;let act=tipos[0];
-  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios con cuadrícula y Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
+  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios con cuadrícula y, si lo eliges, Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
   const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
     const pg=$("paginas");pg.innerHTML="";[1,2,3,4].forEach(n=>{const src=PREV[`${ARCH[act]}_${st.papel}-${n}`];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n}`;pg.appendChild(i)}})};
   pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}

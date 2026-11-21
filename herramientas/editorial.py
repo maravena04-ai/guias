@@ -5,8 +5,8 @@ Mezcla la ficha de trabajo del docente con la guía de estudio de editorial:
   · por subtema: explicación en párrafos, definiciones y propiedades en cajas, pasos a seguir, ejemplos resueltos
     paso a paso, error frecuente y estrategia del experto (de teoria_ampliada.json),
   · ejercicios del banco en una sola columna, cada uno en un recuadro numerado con su dificultad y cuadrícula,
-  · "Ponte a prueba": preguntas de selección múltiple del banco de ítems,
-  · estudiante: hoja de respuestas y tabla de logro; docente: solucionario comentado (por qué cada distractor es
+  · "Ponte a prueba" (opcional, solo si la receta trae "ponte_a_prueba": n): n preguntas de selección múltiple del
+    banco de ítems; con ella, estudiante: hoja de respuestas y tabla de logro; docente: solucionario comentado (por qué cada distractor es
     incorrecto).
 Sin portada, índice ni columnas. Lo usa armar_guia.tex_receta cuando la receta es tipo teoria, tiene hoja y su
 estilo no es "ficha"."""
@@ -207,13 +207,15 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         cab = dict(cab, tema_corto=EJE.get(cats[0].get("eje"), cats[0]["titulo"]) + f" ({len(cats)} contenidos)")
     subs = list(dict.fromkeys(s["subtema"] for s in secs))
     excl = set(r.get("excluir", [])) | {x["id"] for k in sel for x in sel[k]}
-    prueba = ponte_a_prueba(its, subs, r.get("ponte_a_prueba", 10), excl, r.get("semilla", 1)) \
-        if r.get("ponte_a_prueba", 10) else []
+    # «Ponte a prueba» (selección múltiple al final) es opcional: solo si la receta lo pide, con la cantidad que el
+    # docente elija ("ponte_a_prueba": n). Sin el campo, o con 0, la guía no lo lleva.
+    n_prueba = int(r.get("ponte_a_prueba") or 0)
+    prueba = ponte_a_prueba(its, subs, n_prueba, excl, r.get("semilla", 1)) if n_prueba > 0 else []
     t = [L.preambulo_banco(hoja).replace(r"\usepackage{modopaes}", "\\usepackage{modopaes}\n\\usepackage{editorial}"),
          f"\\estilobanco{{{L.NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}", r"\estiloplataforma",
          f"\\estiloeditorial{{{color(cats[0])}}}", *L.colores_tex(r), r"\begin{document}",
-         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{{L.NIVEL_TEXTO[nivel]} \\textbullet\\ {cab['oa']}"
-         f" \\textbullet\\ {len(sel['ej']) + sum(1 for x in subs if teo[x].get('_graf'))} ejercicios" + (f" y {len(prueba)} preguntas" if prueba else "") + f"{dur}}}"]
+         # sin la línea «nivel · OA · n ejercicios y n preguntas» bajo el título (pedido del docente)
+         f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{}}"]
     t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
     varios = len(cats) > 1
     cont = None
