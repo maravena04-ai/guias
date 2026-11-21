@@ -1,0 +1,294 @@
+{
+ "contenido": "7B-GEO-CART",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-CART-01",
+   "objetivo": "Comprender qué es un par ordenado y usar la igualdad de pares para encontrar valores desconocidos.",
+   "explicacion": [
+    "Un \\textbf{par ordenado} $(a,b)$ es una pareja de números en la que \\textbf{importa el orden}: $a$ es la \\textbf{primera componente} y $b$ la \\textbf{segunda}. Por eso, en general, $(a,b)\\neq(b,a)$: $(2,5)$ y $(5,2)$ representan cosas distintas, como «fila $2$, asiento $5$» y «fila $5$, asiento $2$».",
+    "Dos pares ordenados son \\textbf{iguales} solo si sus primeras componentes son iguales \\textbf{y} sus segundas componentes también. Esto permite plantear dos ecuaciones a partir de una igualdad de pares."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Igualdad de pares",
+     "contenido": "(a,b)=(c,d)\\ \\Leftrightarrow\\ a=c\\ \\text{y}\\ b=d"
+    }
+   ],
+   "pasos": [
+    "Iguala las primeras componentes entre sí.",
+    "Iguala las segundas componentes entre sí.",
+    "Resuelve cada ecuación y comprueba reemplazando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra $x$ e $y$ si $(2x-1,\\ 5)=(7,\\ y+3)$.",
+     "pasos": [
+      "Primeras componentes: $2x-1=7\\Rightarrow2x=8\\Rightarrow x=4$.",
+      "Segundas componentes: $5=y+3\\Rightarrow y=2$.",
+      "Comprobación: $(2\\cdot4-1,\\ 5)=(7,\\ 5)$ y $(7,\\ 2+3)=(7,\\ 5)$ \\checkmark"
+     ],
+     "resultado": "$x=\\ro{4}$ e $y=\\ro{2}$"
+    },
+    {
+     "enunciado": "¿Es $(2,5)=(5,2)$? Justifica.",
+     "pasos": [
+      "Primeras componentes: $2\\neq5$.",
+      "Basta que una componente sea distinta."
+     ],
+     "resultado": "\\ro{no}, el orden importa"
+    },
+    {
+     "enunciado": "¿Para qué valor de $a$ se cumple $(a+3,\\ 2a)=(5,\\ 4)$?",
+     "pasos": [
+      "Primeras: $a+3=5\\Rightarrow a=2$.",
+      "Segundas: $2a=4\\Rightarrow a=2$.",
+      "Ambas condiciones dan el mismo valor, así que la igualdad es posible."
+     ],
+     "resultado": "$a=\\ro{2}$"
+    }
+   ],
+   "error_frecuente": "Igualar la primera componente de un par con la segunda del otro. Se comparan siempre las componentes que ocupan la misma posición.",
+   "consejo": "Si las dos condiciones dan valores distintos para la misma letra, los pares no pueden ser iguales."
+  },
+  {
+   "subtema": "7B-GEO-CART-02",
+   "objetivo": "Ubicar puntos en el plano cartesiano e identificar el cuadrante o eje en que se encuentran.",
+   "explicacion": [
+    "El \\textbf{plano cartesiano} está formado por dos rectas numéricas perpendiculares: el \\textbf{eje $X$} o eje de las abscisas (horizontal) y el \\textbf{eje $Y$} o eje de las ordenadas (vertical). Se cortan en el \\textbf{origen} $O(0,0)$.",
+    "Cada punto se ubica con un par ordenado $(x,y)$: la \\textbf{abscisa} $x$ indica cuánto se avanza en horizontal desde el origen (derecha si es positiva, izquierda si es negativa) y la \\textbf{ordenada} $y$ cuánto se avanza en vertical (arriba si es positiva, abajo si es negativa).",
+    "Los ejes dividen el plano en cuatro \\textbf{cuadrantes}, numerados en sentido antihorario desde arriba a la derecha. Los puntos con alguna coordenada igual a $0$ están \\textbf{sobre un eje} y no pertenecen a ningún cuadrante."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signos por cuadrante",
+     "contenido": "\\text{I}:(+,+)\\quad\\text{II}:(-,+)\\quad\\text{III}:(-,-)\\quad\\text{IV}:(+,-)"
+    }
+   ],
+   "pasos": [
+    "Desde el origen, avanza horizontalmente según $x$.",
+    "Desde ahí, avanza verticalmente según $y$ y marca el punto.",
+    "Determina el cuadrante por los signos (o el eje, si una coordenada es $0$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Ubica $P(-3,2)$ e indica su cuadrante.",
+     "pasos": [
+      "$x=-3$: $3$ unidades a la izquierda.",
+      "$y=2$: $2$ unidades hacia arriba.",
+      "Signos $(-,+)$."
+     ],
+     "resultado": "cuadrante \\ro{II}"
+    },
+    {
+     "enunciado": "¿Dónde se ubica $R(0,-6)$?",
+     "pasos": [
+      "$x=0$: no se avanza en horizontal.",
+      "$y=-6$: $6$ unidades hacia abajo."
+     ],
+     "resultado": "sobre el \\ro{eje $Y$} (parte negativa)"
+    },
+    {
+     "enunciado": "Un punto tiene abscisa positiva y ordenada negativa. ¿En qué cuadrante está? Da un ejemplo.",
+     "pasos": [
+      "Signos $(+,-)$: a la derecha y hacia abajo."
+     ],
+     "resultado": "cuadrante \\ro{IV}; por ejemplo, $(4,-1)$"
+    }
+   ],
+   "error_frecuente": "Ubicar primero la ordenada: $(-3,2)$ no es «$3$ arriba y $2$ a la izquierda». La primera coordenada siempre es horizontal.",
+   "consejo": "Recuerda «primero caminas ($x$) y después subes o bajas ($y$)»."
+  },
+  {
+   "subtema": "7B-GEO-CART-03",
+   "objetivo": "Encontrar el simétrico de un punto respecto de los ejes y del origen.",
+   "explicacion": [
+    "Reflejar un punto respecto de una recta es como mirarlo en un espejo: el punto reflejado queda a la misma distancia del eje, pero al otro lado.",
+    "Al reflejar respecto del \\textbf{eje $X$}, el punto pasa de arriba a abajo (o viceversa): cambia el signo de la \\textbf{ordenada} y la abscisa se mantiene. Al reflejar respecto del \\textbf{eje $Y$}, cambia el signo de la \\textbf{abscisa}.",
+    "La simetría respecto del \\textbf{origen} equivale a reflejar en ambos ejes: cambian \\textbf{los dos signos}."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Simétricos de $P(x,y)$",
+     "contenido": "\\text{eje }X:\\ (x,-y)\\qquad\\text{eje }Y:\\ (-x,y)\\qquad\\text{origen}:\\ (-x,-y)"
+    }
+   ],
+   "pasos": [
+    "Identifica respecto de qué se refleja: eje $X$, eje $Y$ u origen.",
+    "Cambia el signo de la coordenada que corresponde (o de ambas).",
+    "Comprueba en el plano que ambos puntos están a la misma distancia del eje o del origen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Encuentra los simétricos de $P(3,2)$ respecto del eje $X$, del eje $Y$ y del origen.",
+     "pasos": [
+      "Eje $X$: cambia $y$, da $(3,-2)$.",
+      "Eje $Y$: cambia $x$, da $(-3,2)$.",
+      "Origen: cambian ambas, da $(-3,-2)$."
+     ],
+     "resultado": "\\ro{$(3,-2)$}, \\ro{$(-3,2)$} y \\ro{$(-3,-2)$}"
+    },
+    {
+     "enunciado": "Encuentra el simétrico de $(-4,1)$ respecto del origen.",
+     "pasos": [
+      "Cambian ambos signos: $-4\\to4$ y $1\\to-1$."
+     ],
+     "resultado": "\\ro{$(4,-1)$}"
+    },
+    {
+     "enunciado": "El simétrico de $A$ respecto del eje $Y$ es $A'(5,-3)$. ¿Cuáles son las coordenadas de $A$?",
+     "pasos": [
+      "La simetría respecto del eje $Y$ cambia el signo de $x$; aplicarla de nuevo devuelve el punto original.",
+      "$A=(-5,-3)$."
+     ],
+     "resultado": "$A\\ro{(-5,-3)}$"
+    }
+   ],
+   "error_frecuente": "Cambiar la coordenada equivocada: al reflejar en el eje $X$, la $x$ \\textbf{no} cambia. El punto se mueve en vertical, así que cambia la $y$.",
+   "consejo": "Dibuja el punto y el eje: verás de inmediato si el reflejo se mueve en horizontal o en vertical."
+  },
+  {
+   "subtema": "7B-GEO-CART-04",
+   "objetivo": "Calcular las componentes de un vector y trasladar puntos según un vector.",
+   "explicacion": [
+    "Un \\textbf{vector} $\\overrightarrow{AB}$ representa un \\textbf{desplazamiento} desde un punto $A$ (origen) hasta un punto $B$ (extremo). Se dibuja como una flecha.",
+    "Sus \\textbf{componentes} $(a,b)$ indican cuánto se avanza en horizontal y en vertical para ir de $A$ a $B$: se calculan restando las coordenadas del extremo menos las del origen.",
+    "\\textbf{Trasladar} un punto según un vector $(a,b)$ es moverlo $a$ unidades en horizontal y $b$ en vertical, es decir, sumarle las componentes del vector. Una traslación mueve todos los puntos de una figura de la misma forma, así que la figura no cambia de forma ni de tamaño."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Vector y traslación",
+     "contenido": "\\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A)\\qquad P(x,y)\\to P'(x+a,\\ y+b)"
+    }
+   ],
+   "pasos": [
+    "Para las componentes: resta extremo menos origen en cada coordenada.",
+    "Para trasladar: suma las componentes del vector a las coordenadas del punto.",
+    "Comprueba contando cuadritos en el plano."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula las componentes de $\\overrightarrow{AB}$ si $A(1,1)$ y $B(5,4)$.",
+     "pasos": [
+      "Horizontal: $5-1=4$.",
+      "Vertical: $4-1=3$."
+     ],
+     "resultado": "$\\overrightarrow{AB}=\\ro{(4,3)}$"
+    },
+    {
+     "enunciado": "Traslada $P(3,-1)$ según el vector $(-4,2)$.",
+     "pasos": [
+      "$x$: $3+(-4)=-1$.",
+      "$y$: $-1+2=1$."
+     ],
+     "resultado": "$P'\\ro{(-1,1)}$"
+    },
+    {
+     "enunciado": "Un punto $Q$ se trasladó según $(2,-5)$ y quedó en $Q'(0,3)$. ¿Dónde estaba $Q$?",
+     "pasos": [
+      "Hay que deshacer la traslación: restar las componentes.",
+      "$x$: $0-2=-2$; $y$: $3-(-5)=8$."
+     ],
+     "resultado": "$Q\\ro{(-2,8)}$"
+    }
+   ],
+   "error_frecuente": "Restar origen menos extremo: con $A(1,1)$ y $B(5,4)$, $(1-5,\\ 1-4)=(-4,-3)$ es el vector $\\overrightarrow{BA}$, que apunta al revés.",
+   "consejo": "Lee las componentes como instrucciones: $(-4,2)$ significa «$4$ a la izquierda y $2$ hacia arriba»."
+  },
+  {
+   "subtema": "7B-GEO-CART-05",
+   "objetivo": "Calcular distancias horizontales y verticales, perímetros y áreas de figuras en el plano cartesiano.",
+   "explicacion": [
+    "Si dos puntos tienen la \\textbf{misma ordenada}, están en una línea horizontal y su distancia es la diferencia entre sus abscisas (en valor absoluto). Si tienen la \\textbf{misma abscisa}, están en una línea vertical y su distancia es la diferencia entre sus ordenadas.",
+    "Con estas distancias se pueden calcular los lados de rectángulos, la base y la altura de triángulos, y con ellos perímetros y áreas de figuras dibujadas en el plano.",
+    "Si un punto tiene coordenada negativa, la diferencia sigue funcionando: de $-2$ a $5$ hay $5-(-2)=7$ unidades."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Distancias",
+     "contenido": "d=|x_2-x_1|\\ \\text{(horizontal)}\\qquad d=|y_2-y_1|\\ \\text{(vertical)}"
+    }
+   ],
+   "pasos": [
+    "Identifica qué puntos están en la misma horizontal o vertical.",
+    "Calcula las longitudes restando las coordenadas que cambian.",
+    "Usa esas longitudes en la fórmula de perímetro o área."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la distancia entre $A(-2,4)$ y $B(5,4)$.",
+     "pasos": [
+      "Misma ordenada ($4$): la distancia es horizontal.",
+      "$d=5-(-2)=7$."
+     ],
+     "resultado": "$d=\\ro{7}$ unidades"
+    },
+    {
+     "enunciado": "Calcula el área del triángulo de vértices $(1,1)$, $(7,1)$ y $(4,5)$.",
+     "pasos": [
+      "Base horizontal entre $(1,1)$ y $(7,1)$: $7-1=6$.",
+      "Altura: distancia vertical desde $(4,5)$ hasta la recta $y=1$: $5-1=4$.",
+      "$A=\\dfrac{6\\cdot4}{2}=12$."
+     ],
+     "resultado": "$A=\\ro{12}$ unidades cuadradas"
+    },
+    {
+     "enunciado": "Calcula el perímetro del rectángulo de vértices $(-3,-1)$, $(5,-1)$, $(5,4)$ y $(-3,4)$.",
+     "pasos": [
+      "Base: $5-(-3)=8$. Altura: $4-(-1)=5$.",
+      "$P=2\\cdot8+2\\cdot5=26$."
+     ],
+     "resultado": "$P=\\ro{26}$ unidades"
+    }
+   ],
+   "error_frecuente": "Sumar las coordenadas en vez de restarlas, o restar mal con negativos: de $-3$ a $5$ no hay $2$ unidades, sino $5-(-3)=8$.",
+   "consejo": "Cuenta los cuadritos en el dibujo para comprobar la distancia que calculaste."
+  },
+  {
+   "subtema": "7B-GEO-CART-06",
+   "objetivo": "Resolver problemas de ubicación y desplazamiento usando coordenadas y vectores.",
+   "explicacion": [
+    "En los problemas con mapas, robots o juegos como la batalla naval, cada \\textbf{lugar} se representa con un punto $(x,y)$ y cada \\textbf{movimiento} con un vector $(a,b)$.",
+    "Si se aplican varios movimientos seguidos, el efecto total es la \\textbf{suma de los vectores}: se suman todas las componentes horizontales y todas las verticales. Esto permite saber dónde termina un recorrido sin dibujar cada paso."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Modelo",
+     "contenido": "\\text{lugar}\\to(x,y)\\qquad\\text{movimiento}\\to(a,b)"
+    }
+   ],
+   "pasos": [
+    "Identifica el punto de partida y cada movimiento como vector.",
+    "Suma los vectores (o aplica uno a uno los movimientos).",
+    "Calcula la posición final o la medida pedida y responde."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un robot parte en $(1,2)$ y recibe las órdenes $(3,0)$, $(0,-4)$ y $(-2,1)$. ¿Dónde termina?",
+     "pasos": [
+      "Desplazamiento total: $(3+0-2,\\ 0-4+1)=(1,-3)$.",
+      "Posición final: $(1+1,\\ 2-3)=(2,-1)$."
+     ],
+     "resultado": "termina en \\ro{$(2,-1)$}"
+    },
+    {
+     "enunciado": "Un terreno rectangular tiene esquinas opuestas en $(-3,-1)$ y $(5,4)$, con unidades en metros. ¿Cuál es su área?",
+     "pasos": [
+      "Largo: $5-(-3)=8$ m. Ancho: $4-(-1)=5$ m.",
+      "$A=8\\cdot5=40$."
+     ],
+     "resultado": "\\ro{$40$ m$^2$}"
+    },
+    {
+     "enunciado": "En un mapa, la casa de Ana está en $(2,3)$ y el colegio en $(-4,7)$. ¿Qué vector describe el trayecto de la casa al colegio?",
+     "pasos": [
+      "Extremo menos origen: $(-4-2,\\ 7-3)$."
+     ],
+     "resultado": "\\ro{$(-6,4)$}: $6$ cuadras al oeste y $4$ al norte"
+    }
+   ],
+   "error_frecuente": "Aplicar los movimientos sobre el origen $(0,0)$ en vez de sobre el punto de partida.",
+   "consejo": "Haz una tabla con la posición después de cada orden: así puedes revisar el recorrido paso a paso."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
