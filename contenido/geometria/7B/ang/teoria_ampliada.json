@@ -1,0 +1,443 @@
+{
+ "contenido": "7B-GEO-ANG",
+ "bloques": [
+  {
+   "subtema": "7B-GEO-ANG-01",
+   "objetivo": "Distinguir rectas, rayos y segmentos, y reconocer rectas paralelas, secantes y perpendiculares.",
+   "explicacion": [
+    "En geometría, el \\textbf{punto}, la \\textbf{recta} y el \\textbf{plano} se aceptan sin definir. Una recta $\\overleftrightarrow{AB}$ se extiende sin fin en ambos sentidos.",
+    "Un \\textbf{rayo} $\\overrightarrow{OA}$ es la parte de una recta que comienza en un punto $O$, llamado \\textbf{origen}, y continúa sin fin en el sentido de $A$. Un \\textbf{segmento} $\\overline{AB}$ es la parte de una recta comprendida entre dos puntos, sus \\textbf{extremos}; por eso es el único de los tres que se puede medir.",
+    "Dos rectas de un plano pueden ser \\textbf{paralelas} ($L_1\\parallel L_2$, nunca se cortan) o \\textbf{secantes} (se cortan en un punto). Si las secantes forman ángulos rectos, son \\textbf{perpendiculares} ($L_1\\perp L_2$)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Notación",
+     "contenido": "\\overleftrightarrow{AB}:\\ \\text{recta}\\qquad\\overrightarrow{AB}:\\ \\text{rayo de origen }A\\qquad\\overline{AB}:\\ \\text{segmento}"
+    }
+   ],
+   "pasos": [
+    "Mira si el objeto tiene extremos: dos (segmento), uno (rayo) o ninguno (recta).",
+    "En un rayo, la primera letra es siempre el origen.",
+    "Para dos rectas, decide si se cortan (secantes) y si forman ángulos rectos (perpendiculares)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sobre una recta están, en ese orden, los puntos $A$, $B$ y $C$. ¿Son iguales $\\overrightarrow{AB}$ y $\\overrightarrow{AC}$?",
+     "pasos": [
+      "Ambos rayos tienen origen $A$.",
+      "$B$ y $C$ están hacia el mismo lado de $A$, así que los dos rayos apuntan en el mismo sentido y contienen los mismos puntos."
+     ],
+     "resultado": "\\ro{sí}, son el mismo rayo"
+    },
+    {
+     "enunciado": "Con los mismos puntos, ¿son iguales $\\overrightarrow{BA}$ y $\\overrightarrow{BC}$?",
+     "pasos": [
+      "Ambos tienen origen $B$.",
+      "Uno va hacia $A$ y el otro hacia $C$: sentidos contrarios."
+     ],
+     "resultado": "\\ro{no}: son \\textbf{rayos opuestos} y juntos forman la recta"
+    },
+    {
+     "enunciado": "¿Son iguales $\\overline{AB}$ y $\\overline{BA}$? ¿Y $\\overrightarrow{AB}$ y $\\overrightarrow{BA}$?",
+     "pasos": [
+      "Un segmento solo depende de sus extremos: $\\overline{AB}$ y $\\overline{BA}$ son el mismo.",
+      "En los rayos cambia el origen y el sentido: $\\overrightarrow{AB}$ parte en $A$ y $\\overrightarrow{BA}$ parte en $B$."
+     ],
+     "resultado": "segmentos: \\ro{sí}; rayos: \\ro{no}"
+    }
+   ],
+   "error_frecuente": "Pensar que $\\overrightarrow{AB}$ y $\\overrightarrow{BA}$ son lo mismo. En un rayo el orden de las letras importa: la primera indica el origen.",
+   "consejo": "Dibuja siempre los puntos sobre una recta antes de responder: así ves hacia dónde apunta cada rayo."
+  },
+  {
+   "subtema": "7B-GEO-ANG-02",
+   "objetivo": "Reconocer los elementos de un ángulo, nombrarlo y medirlo con el transportador.",
+   "explicacion": [
+    "Un \\textbf{ángulo} es la figura formada por dos rayos con el mismo origen. Los rayos son sus \\textbf{lados} y el origen común es su \\textbf{vértice}. Se nombra con tres letras, con el vértice al centro ($\\angle AOB$), solo con la letra del vértice ($\\angle O$) o con una letra griega ($\\alpha$, $\\beta$, $\\gamma$).",
+    "Los ángulos se miden en \\textbf{grados}: una vuelta completa mide $360^\\circ$. Para medir con el \\textbf{transportador} se pone su centro en el vértice y su línea de $0^\\circ$ sobre uno de los lados; la medida se lee donde pasa el otro lado, usando la escala que empieza en $0^\\circ$.",
+    "La \\textbf{bisectriz} de un ángulo es el rayo que lo divide en dos ángulos de igual medida."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Unidad de medida",
+     "contenido": "1\\text{ vuelta}=360^\\circ\\qquad\\tfrac12\\text{ vuelta}=180^\\circ\\qquad\\tfrac14\\text{ vuelta}=90^\\circ"
+    }
+   ],
+   "pasos": [
+    "Ubica el centro del transportador en el vértice.",
+    "Alinea la línea de $0^\\circ$ con uno de los lados.",
+    "Lee la medida donde pasa el otro lado, en la escala que comienza en $0^\\circ$ sobre el primer lado."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\overrightarrow{OC}$ es la bisectriz de $\\angle AOB=70^\\circ$. ¿Cuánto mide $\\angle AOC$?",
+     "pasos": [
+      "La bisectriz divide el ángulo en dos partes iguales.",
+      "$70^\\circ:2=35^\\circ$."
+     ],
+     "resultado": "$\\angle AOC=\\ro{35^\\circ}$"
+    },
+    {
+     "enunciado": "Un lado de un ángulo pasa por la marca de $20^\\circ$ del transportador y el otro por la de $85^\\circ$. ¿Cuánto mide el ángulo?",
+     "pasos": [
+      "El ángulo es la distancia entre ambas marcas en la misma escala.",
+      "$85^\\circ-20^\\circ=65^\\circ$."
+     ],
+     "resultado": "\\ro{$65^\\circ$}"
+    },
+    {
+     "enunciado": "¿Cuántos grados recorre el minutero de un reloj en $15$ minutos?",
+     "pasos": [
+      "En $60$ minutos da una vuelta: $360^\\circ$.",
+      "$15$ minutos son $\\dfrac{1}{4}$ de vuelta: $360^\\circ:4$."
+     ],
+     "resultado": "\\ro{$90^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Leer la escala equivocada del transportador: un ángulo agudo no puede medir $115^\\circ$. Antes de leer, estima si el ángulo es menor o mayor que un recto.",
+   "consejo": "Al nombrar $\\angle AOB$, la letra del medio siempre es el vértice; $\\angle OAB$ sería otro ángulo."
+  },
+  {
+   "subtema": "7B-GEO-ANG-03",
+   "objetivo": "Sumar, restar y multiplicar medidas de ángulos en el sistema sexagesimal, y convertirlas a grados decimales.",
+   "explicacion": [
+    "En el \\textbf{sistema sexagesimal}, cada grado se divide en $60$ \\textbf{minutos} ($1^\\circ=60'$) y cada minuto en $60$ \\textbf{segundos} ($1'=60''$), igual que las horas del reloj.",
+    "Para \\textbf{sumar} se suman grados con grados y minutos con minutos; si los minutos llegan a $60$ o más, se canjean $60'$ por $1^\\circ$. Para \\textbf{restar}, si faltan minutos, se «pide prestado» $1^\\circ$ y se convierte en $60'$. Para \\textbf{multiplicar} por un número, se multiplican grados y minutos por separado y luego se canjea.",
+    "Para pasar a \\textbf{grados decimales}, los minutos se dividen por $60$: $30'=\\left(\\dfrac{30}{60}\\right)^\\circ=0{,}5^\\circ$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Equivalencias",
+     "contenido": "1^\\circ=60'\\qquad1'=60''"
+    }
+   ],
+   "pasos": [
+    "Opera por separado grados, minutos (y segundos).",
+    "Si los minutos (o segundos) llegan a $60$ o más, canjea $60$ por una unidad mayor.",
+    "En una resta, si no alcanza, convierte $1^\\circ$ en $60'$ antes de restar."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $90^\\circ-37^\\circ24'$.",
+     "pasos": [
+      "$90^\\circ$ no tiene minutos: se escribe $90^\\circ=89^\\circ60'$.",
+      "$89^\\circ60'-37^\\circ24'$: grados $89-37=52$; minutos $60-24=36$."
+     ],
+     "resultado": "\\ro{$52^\\circ36'$}"
+    },
+    {
+     "enunciado": "Calcula $3\\cdot(25^\\circ40')$.",
+     "pasos": [
+      "$3\\cdot25^\\circ=75^\\circ$ y $3\\cdot40'=120'$.",
+      "$120'=2^\\circ$: $75^\\circ+2^\\circ=77^\\circ$."
+     ],
+     "resultado": "\\ro{$77^\\circ$}"
+    },
+    {
+     "enunciado": "Expresa $45^\\circ30'$ en grados decimales.",
+     "pasos": [
+      "$30'=\\left(\\dfrac{30}{60}\\right)^\\circ=0{,}5^\\circ$.",
+      "$45^\\circ+0{,}5^\\circ$."
+     ],
+     "resultado": "\\ro{$45{,}5^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Tratar los minutos como decimales: $45^\\circ30'$ no es $45{,}30^\\circ$, porque un grado tiene $60$ minutos, no $100$. Lo correcto es $45{,}5^\\circ$.",
+   "consejo": "Piensa en horas y minutos: $2$ h $70$ min son $3$ h $10$ min. Con grados se canjea igual."
+  },
+  {
+   "subtema": "7B-GEO-ANG-04",
+   "objetivo": "Clasificar ángulos según su medida.",
+   "explicacion": [
+    "Según su medida, un ángulo $\\alpha$ es: \\textbf{nulo} si mide $0^\\circ$; \\textbf{agudo} si mide más de $0^\\circ$ y menos de $90^\\circ$; \\textbf{recto} si mide $90^\\circ$; \\textbf{obtuso} si mide más de $90^\\circ$ y menos de $180^\\circ$; \\textbf{extendido} (o llano) si mide $180^\\circ$; \\textbf{cóncavo} (o reflejo) si mide más de $180^\\circ$ y menos de $360^\\circ$; y \\textbf{completo} si mide $360^\\circ$.",
+    "Los ángulos de referencia son el recto ($90^\\circ$, una esquina de una hoja) y el extendido ($180^\\circ$, una línea recta). Comparando con ellos se puede clasificar un ángulo incluso sin medirlo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Clasificación",
+     "contenido": "0^\\circ<\\text{agudo}<90^\\circ<\\text{obtuso}<180^\\circ<\\text{cóncavo}<360^\\circ"
+    }
+   ],
+   "pasos": [
+    "Compara la medida con $90^\\circ$.",
+    "Si es mayor, compárala con $180^\\circ$.",
+    "Si es mayor que $180^\\circ$, es cóncavo (salvo que mida $360^\\circ$)."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Clasifica un ángulo de $95^\\circ10'$.",
+     "pasos": [
+      "$95^\\circ10'>90^\\circ$ y $95^\\circ10'<180^\\circ$."
+     ],
+     "resultado": "\\ro{obtuso}"
+    },
+    {
+     "enunciado": "Clasifica un ángulo de $305^\\circ$.",
+     "pasos": [
+      "$305^\\circ>180^\\circ$ y $305^\\circ<360^\\circ$."
+     ],
+     "resultado": "\\ro{cóncavo}"
+    },
+    {
+     "enunciado": "¿Qué tipo de ángulo forman las manecillas del reloj a las 3:00 y a las 6:00?",
+     "pasos": [
+      "Entre dos números consecutivos hay $360^\\circ:12=30^\\circ$.",
+      "A las 3:00: $3\\cdot30^\\circ=90^\\circ$. A las 6:00: $6\\cdot30^\\circ=180^\\circ$."
+     ],
+     "resultado": "3:00: \\ro{recto}; 6:00: \\ro{extendido}"
+    }
+   ],
+   "error_frecuente": "Clasificar un ángulo por el largo de sus lados. Un ángulo dibujado con lados largos no es «más grande»: la medida depende solo de la abertura entre los lados.",
+   "consejo": "Usa la esquina de una hoja como «medidor de ángulo recto» para clasificar rápidamente."
+  },
+  {
+   "subtema": "7B-GEO-ANG-05",
+   "objetivo": "Reconocer ángulos consecutivos, adyacentes y opuestos por el vértice, y usar sus propiedades para calcular medidas.",
+   "explicacion": [
+    "Dos ángulos son \\textbf{consecutivos} si tienen el mismo vértice y un lado en común, sin superponerse. Son \\textbf{adyacentes} si, además, sus lados no comunes forman una recta; por eso juntos forman un ángulo extendido y \\textbf{suman $180^\\circ$}.",
+    "Dos ángulos son \\textbf{opuestos por el vértice} si los lados de uno son las prolongaciones de los lados del otro, como los que se forman al cruzarse dos rectas. Los ángulos opuestos por el vértice \\textbf{tienen igual medida}: cada uno es adyacente a un mismo ángulo, así que ambos son iguales a $180^\\circ$ menos ese ángulo.",
+    "Cuando las medidas vienen dadas por expresiones con $x$, estas propiedades permiten plantear una ecuación."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedades",
+     "contenido": "\\text{adyacentes: }\\alpha+\\beta=180^\\circ\\qquad\\text{opuestos por el vértice: }\\alpha=\\alpha'"
+    }
+   ],
+   "pasos": [
+    "Identifica la relación entre los ángulos (adyacentes u opuestos por el vértice).",
+    "Plantea la ecuación: suma $180^\\circ$ o medidas iguales.",
+    "Resuelve para $x$ y \\textbf{reemplaza} para obtener cada ángulo.",
+    "Comprueba que se cumpla la propiedad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Dos ángulos adyacentes miden $2x+15^\\circ$ y $4x-15^\\circ$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Adyacentes suman $180^\\circ$: $(2x+15^\\circ)+(4x-15^\\circ)=180^\\circ$.",
+      "$6x=180^\\circ$, así que $x=30^\\circ$.",
+      "$2\\cdot30^\\circ+15^\\circ=75^\\circ$ y $4\\cdot30^\\circ-15^\\circ=105^\\circ$.",
+      "Comprobación: $75^\\circ+105^\\circ=180^\\circ$ \\checkmark"
+     ],
+     "resultado": "\\ro{$75^\\circ$ y $105^\\circ$}"
+    },
+    {
+     "enunciado": "Dos ángulos opuestos por el vértice miden $5x-12^\\circ$ y $2x+27^\\circ$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Opuestos por el vértice son iguales: $5x-12^\\circ=2x+27^\\circ$.",
+      "$3x=39^\\circ$, así que $x=13^\\circ$.",
+      "$5\\cdot13^\\circ-12^\\circ=53^\\circ$ y $2\\cdot13^\\circ+27^\\circ=53^\\circ$ \\checkmark"
+     ],
+     "resultado": "cada uno mide \\ro{$53^\\circ$}"
+    },
+    {
+     "enunciado": "Dos rectas se cortan y uno de los ángulos mide $64^\\circ$. ¿Cuánto miden los otros tres?",
+     "pasos": [
+      "El opuesto por el vértice mide lo mismo: $64^\\circ$.",
+      "Los dos adyacentes miden $180^\\circ-64^\\circ=116^\\circ$ cada uno."
+     ],
+     "resultado": "\\ro{$64^\\circ$, $116^\\circ$ y $116^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Responder solo el valor de $x$. La pregunta es por la medida de los ángulos: hay que reemplazar $x$ en cada expresión.",
+   "consejo": "Al cruzarse dos rectas hay solo dos medidas distintas: los opuestos son iguales y los vecinos suman $180^\\circ$."
+  },
+  {
+   "subtema": "7B-GEO-ANG-06",
+   "objetivo": "Calcular complementos, suplementos y ángulos conjugados.",
+   "explicacion": [
+    "Dos ángulos son \\textbf{complementarios} si sus medidas suman $90^\\circ$, \\textbf{suplementarios} si suman $180^\\circ$ y \\textbf{conjugados} si suman $360^\\circ$. No necesitan estar dibujados juntos: basta que sus medidas cumplan la suma.",
+    "El \\textbf{complemento} de $\\alpha$ es lo que le falta para $90^\\circ$: $C(\\alpha)=90^\\circ-\\alpha$, y solo existe si $\\alpha<90^\\circ$. El \\textbf{suplemento} es lo que le falta para $180^\\circ$: $S(\\alpha)=180^\\circ-\\alpha$.",
+    "En expresiones como «el complemento del suplemento» se calcula de adentro hacia afuera: primero el suplemento y luego su complemento."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Complemento y suplemento",
+     "contenido": "C(\\alpha)=90^\\circ-\\alpha\\qquad S(\\alpha)=180^\\circ-\\alpha"
+    }
+   ],
+   "pasos": [
+    "Identifica la suma correspondiente: $90^\\circ$, $180^\\circ$ o $360^\\circ$.",
+    "Resta el ángulo conocido a esa suma (o plantea una ecuación si hay incógnitas).",
+    "En expresiones encadenadas, calcula de adentro hacia afuera."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula el complemento del suplemento de $130^\\circ$.",
+     "pasos": [
+      "Suplemento: $S(130^\\circ)=180^\\circ-130^\\circ=50^\\circ$.",
+      "Complemento de ese resultado: $C(50^\\circ)=90^\\circ-50^\\circ=40^\\circ$."
+     ],
+     "resultado": "\\ro{$40^\\circ$}"
+    },
+    {
+     "enunciado": "Dos ángulos suplementarios están en la razón $2:7$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Se escriben como $2k$ y $7k$: $2k+7k=180^\\circ$.",
+      "$9k=180^\\circ$, así que $k=20^\\circ$.",
+      "$2\\cdot20^\\circ=40^\\circ$ y $7\\cdot20^\\circ=140^\\circ$."
+     ],
+     "resultado": "\\ro{$40^\\circ$ y $140^\\circ$}"
+    },
+    {
+     "enunciado": "Un ángulo mide el doble de su complemento. ¿Cuánto mide?",
+     "pasos": [
+      "Si el ángulo es $\\alpha$, su complemento es $90^\\circ-\\alpha$.",
+      "$\\alpha=2(90^\\circ-\\alpha)\\Rightarrow\\alpha=180^\\circ-2\\alpha\\Rightarrow3\\alpha=180^\\circ$.",
+      "$\\alpha=60^\\circ$. Comprobación: su complemento es $30^\\circ$ y $60^\\circ=2\\cdot30^\\circ$ \\checkmark"
+     ],
+     "resultado": "\\ro{$60^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Confundir complemento con suplemento. El complemento completa un ángulo \\textbf{recto} ($90^\\circ$) y el suplemento completa un ángulo \\textbf{extendido} ($180^\\circ$).",
+   "consejo": "Un ángulo obtuso no tiene complemento: si el resultado de $90^\\circ-\\alpha$ es negativo, revisa el planteamiento."
+  },
+  {
+   "subtema": "7B-GEO-ANG-07",
+   "objetivo": "Identificar los pares de ángulos que forma una transversal con dos paralelas y usar sus propiedades.",
+   "explicacion": [
+    "Una \\textbf{transversal} $T$ que corta a dos rectas forma ocho ángulos, cuatro en cada intersección. Se nombran según su posición: son \\textbf{correspondientes} los que ocupan la misma posición en cada intersección; \\textbf{alternos internos} los que están entre las rectas y a distinto lado de $T$; \\textbf{alternos externos} los que están fuera de las rectas y a distinto lado de $T$; y \\textbf{colaterales} los que están al mismo lado de $T$.",
+    "Si las dos rectas son \\textbf{paralelas}, los correspondientes, los alternos internos y los alternos externos son \\textbf{iguales}, y los colaterales (internos o externos) son \\textbf{suplementarios}, es decir, suman $180^\\circ$.",
+    "Esto se debe a que la transversal corta a ambas paralelas con la misma inclinación: cada intersección es una «copia» de la otra."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Con $L_1\\parallel L_2$",
+     "contenido": "\\text{correspondientes y alternos: iguales}\\qquad\\text{colaterales: suman }180^\\circ"
+    }
+   ],
+   "pasos": [
+    "Comprueba que las rectas sean paralelas.",
+    "Identifica el tipo de par de ángulos según su posición respecto de $T$ y de las rectas.",
+    "Plantea la igualdad (correspondientes, alternos) o la suma $180^\\circ$ (colaterales) y resuelve."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$L_1\\parallel L_2$, $\\angle2=3x+15^\\circ$ y $\\angle6=x+75^\\circ$ son correspondientes. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Correspondientes entre paralelas son iguales: $3x+15^\\circ=x+75^\\circ$.",
+      "$2x=60^\\circ$, así que $x=30^\\circ$.",
+      "$3\\cdot30^\\circ+15^\\circ=105^\\circ$."
+     ],
+     "resultado": "cada uno mide \\ro{$105^\\circ$}"
+    },
+    {
+     "enunciado": "$L_1\\parallel L_2$ y dos ángulos colaterales internos miden $3x+15^\\circ$ y $2x+15^\\circ$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Colaterales suman $180^\\circ$: $5x+30^\\circ=180^\\circ$.",
+      "$5x=150^\\circ$, $x=30^\\circ$.",
+      "$105^\\circ$ y $75^\\circ$. Comprobación: $105^\\circ+75^\\circ=180^\\circ$ \\checkmark"
+     ],
+     "resultado": "\\ro{$105^\\circ$ y $75^\\circ$}"
+    },
+    {
+     "enunciado": "$L_1\\parallel L_2$ y un ángulo agudo formado por la transversal mide $48^\\circ$. ¿Cuánto miden los ocho ángulos?",
+     "pasos": [
+      "En cada intersección hay dos medidas: $48^\\circ$ y su suplemento $132^\\circ$.",
+      "Como las rectas son paralelas, la otra intersección repite las mismas medidas."
+     ],
+     "resultado": "cuatro miden \\ro{$48^\\circ$} y cuatro miden \\ro{$132^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Aplicar estas igualdades cuando las rectas \\textbf{no} son paralelas. Sin paralelismo, los ángulos correspondientes en general son distintos.",
+   "consejo": "Con paralelas solo hay dos medidas posibles: los ángulos agudos son todos iguales entre sí, y los obtusos también."
+  },
+  {
+   "subtema": "7B-GEO-ANG-08",
+   "objetivo": "Calcular la suma de ángulos interiores y exteriores de un polígono y el número de diagonales.",
+   "explicacion": [
+    "En cada vértice de un polígono, el \\textbf{ángulo interior} lo forman dos lados y el \\textbf{ángulo exterior}, un lado y la prolongación del otro; por eso interior y exterior son adyacentes y suman $180^\\circ$.",
+    "Desde un vértice, las diagonales dividen un polígono de $n$ lados en $n-2$ triángulos. Como los ángulos de cada triángulo suman $180^\\circ$, los ángulos interiores del polígono suman $S_i=180^\\circ(n-2)$.",
+    "La suma de los ángulos exteriores (uno por vértice) es siempre $360^\\circ$, sin importar cuántos lados tenga: es como dar una vuelta completa al recorrer el borde. En un polígono \\textbf{regular}, cada ángulo exterior mide $\\dfrac{360^\\circ}{n}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fórmulas",
+     "contenido": "S_i=180^\\circ(n-2)\\qquad S_e=360^\\circ\\qquad\\text{diagonales: }\\dfrac{n(n-3)}{2}"
+    }
+   ],
+   "pasos": [
+    "Identifica el número de lados $n$.",
+    "Aplica la fórmula correspondiente.",
+    "En un polígono regular, divide la suma por $n$ para obtener cada ángulo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula la suma de los ángulos interiores de un heptágono.",
+     "pasos": [
+      "Heptágono: $n=7$; se divide en $7-2=5$ triángulos.",
+      "$S_i=180^\\circ\\cdot5=900^\\circ$."
+     ],
+     "resultado": "\\ro{$900^\\circ$}"
+    },
+    {
+     "enunciado": "El ángulo exterior de un polígono regular mide $24^\\circ$. ¿Cuántos lados tiene?",
+     "pasos": [
+      "Los exteriores suman $360^\\circ$ y son todos iguales.",
+      "$n=\\dfrac{360^\\circ}{24^\\circ}=15$."
+     ],
+     "resultado": "\\ro{$15$ lados}"
+    },
+    {
+     "enunciado": "¿Cuánto mide cada ángulo interior de un hexágono regular y cuántas diagonales tiene?",
+     "pasos": [
+      "$S_i=180^\\circ\\cdot(6-2)=720^\\circ$; cada ángulo: $720^\\circ:6=120^\\circ$.",
+      "Diagonales: $\\dfrac{6\\cdot(6-3)}{2}=\\dfrac{18}{2}=9$."
+     ],
+     "resultado": "\\ro{$120^\\circ$} cada ángulo y \\ro{$9$ diagonales}"
+    }
+   ],
+   "error_frecuente": "Usar $180^\\circ\\cdot n$ para la suma de los ángulos interiores. Un cuadrilátero se divide en $2$ triángulos, no en $4$: sus ángulos suman $360^\\circ$, no $720^\\circ$.",
+   "consejo": "Comprueba con el cuadrado: $n=4$ da $S_i=360^\\circ$ y cada ángulo $90^\\circ$; si tu fórmula no da eso, revisa."
+  },
+  {
+   "subtema": "7B-GEO-ANG-09",
+   "objetivo": "Resolver problemas que integran las relaciones entre ángulos.",
+   "explicacion": [
+    "Para resolver un problema con ángulos: \\textbf{1)} identifica la relación entre los ángulos (¿suman $90^\\circ$, $180^\\circ$ o $360^\\circ$, o son iguales?); \\textbf{2)} plantea la ecuación y resuélvela; \\textbf{3)} calcula cada ángulo, no basta con $x$; y \\textbf{4)} comprueba que las medidas cumplan la relación.",
+    "Muchas situaciones cotidianas involucran ángulos: las manecillas de un reloj, una escalera apoyada en la pared, las calles que se cruzan. El primer paso siempre es hacer un dibujo y marcar los ángulos conocidos."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Sumas clave",
+     "contenido": "\\text{complementarios: }90^\\circ\\qquad\\text{suplementarios: }180^\\circ\\qquad\\text{alrededor de un punto: }360^\\circ"
+    }
+   ],
+   "pasos": [
+    "Haz un dibujo y marca los ángulos conocidos y desconocidos.",
+    "Identifica la relación que los une.",
+    "Plantea y resuelve la ecuación; calcula cada ángulo.",
+    "Comprueba y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Qué ángulo forman las manecillas de un reloj a las 4:00?",
+     "pasos": [
+      "La esfera tiene $12$ divisiones: cada una mide $360^\\circ:12=30^\\circ$.",
+      "A las 4:00 hay $4$ divisiones entre las manecillas: $4\\cdot30^\\circ$."
+     ],
+     "resultado": "\\ro{$120^\\circ$}"
+    },
+    {
+     "enunciado": "Una escalera forma un ángulo de $68^\\circ$ con el suelo. ¿Qué ángulo forma con la pared vertical?",
+     "pasos": [
+      "Suelo y pared forman un ángulo recto: la escalera, el suelo y la pared forman un triángulo rectángulo.",
+      "Los otros dos ángulos son complementarios: $90^\\circ-68^\\circ=22^\\circ$."
+     ],
+     "resultado": "\\ro{$22^\\circ$}"
+    },
+    {
+     "enunciado": "Alrededor de un punto hay tres ángulos que miden $x$, $2x$ y $3x$. ¿Cuánto mide cada uno?",
+     "pasos": [
+      "Alrededor de un punto suman $360^\\circ$: $6x=360^\\circ$, $x=60^\\circ$.",
+      "Los ángulos son $60^\\circ$, $120^\\circ$ y $180^\\circ$."
+     ],
+     "resultado": "\\ro{$60^\\circ$, $120^\\circ$ y $180^\\circ$}"
+    }
+   ],
+   "error_frecuente": "Olvidar dibujar la situación y elegir mal la relación. En la escalera, el ángulo con la pared no es el suplemento ($112^\\circ$), sino el complemento, porque suelo y pared son perpendiculares.",
+   "consejo": "Comprueba si la respuesta es razonable mirando el dibujo: un ángulo que se ve agudo no puede medir más de $90^\\circ$."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
