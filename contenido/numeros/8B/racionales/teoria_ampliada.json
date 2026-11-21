@@ -1,0 +1,374 @@
+{
+ "contenido": "8B-NUM-RAC",
+ "bloques": [
+  {
+   "subtema": "8B-NUM-RAC-01",
+   "objetivo": "Reconocer los números racionales y escribir de distintas formas un racional negativo.",
+   "explicacion": [
+    "Un número \\textbf{racional} es todo número que se puede escribir como fracción $\\dfrac{a}{b}$, con $a$ y $b$ enteros y $b\\neq0$. Incluye a los enteros ($-5=\\dfrac{-5}{1}$), a las fracciones positivas y negativas, y a los decimales finitos ($-0{,}75=-\\dfrac{3}{4}$).",
+    "En un racional negativo, el signo puede escribirse delante de la fracción, en el numerador o en el denominador: $-\\dfrac{3}{4}=\\dfrac{-3}{4}=\\dfrac{3}{-4}$. Las tres escrituras representan el mismo número, porque al dividir enteros de distinto signo el cociente es negativo.",
+    "Si numerador y denominador son ambos negativos, la fracción es positiva: $\\dfrac{-6}{-9}=\\dfrac{6}{9}=\\dfrac{2}{3}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Número racional",
+     "contenido": "\\mathbb{Q}=\\left\\{\\dfrac{a}{b}:\\ a,b\\in\\mathbb{Z},\\ b\\neq0\\right\\}\\qquad-\\dfrac{a}{b}=\\dfrac{-a}{b}=\\dfrac{a}{-b}"
+    }
+   ],
+   "pasos": [
+    "Determina el signo con la regla de los signos de la división.",
+    "Escribe el signo delante de la fracción.",
+    "Simplifica y, si se pide, escribe el decimal."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe $-\\dfrac{3}{4}$ de otras tres formas.",
+     "pasos": [
+      "El signo puede ir en el numerador o en el denominador.",
+      "Como decimal: $3:4=0{,}75$, con signo negativo."
+     ],
+     "resultado": "$\\dfrac{-3}{4}=\\dfrac{3}{-4}=\\ro{-0{,}75}$"
+    },
+    {
+     "enunciado": "Simplifica $\\dfrac{-6}{-9}$.",
+     "pasos": [
+      "Numerador y denominador negativos: la fracción es positiva, $\\dfrac{6}{9}$.",
+      "Simplificando por $3$: $\\dfrac{2}{3}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{2}{3}$}"
+    },
+    {
+     "enunciado": "Escribe $-2{,}4$ como fracción irreductible.",
+     "pasos": [
+      "$2{,}4=\\dfrac{24}{10}=\\dfrac{12}{5}$.",
+      "Con el signo: $-\\dfrac{12}{5}$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{12}{5}$}"
+    }
+   ],
+   "error_frecuente": "Poner el signo en el numerador y en el denominador a la vez para «hacerla negativa»: $\\dfrac{-3}{-4}$ es positiva.",
+   "consejo": "Escribe siempre el signo negativo delante de la fracción: es la forma más clara y evita errores."
+  },
+  {
+   "subtema": "8B-NUM-RAC-02",
+   "objetivo": "Ubicar racionales en la recta numérica y compararlos, incluidos los negativos.",
+   "explicacion": [
+    "En la recta numérica los números negativos están a la izquierda del $0$ y los positivos a la derecha. Un número es mayor que otro si está \\textbf{más a la derecha}.",
+    "Todo positivo es mayor que todo negativo. Entre dos negativos, es mayor el que está más cerca del $0$, es decir, el de \\textbf{menor valor absoluto}: $-\\dfrac{1}{2}>-\\dfrac{5}{6}$, porque $-\\dfrac{1}{2}$ está más cerca del $0$.",
+    "Para comparar fracciones de distinto denominador se igualan denominadores (o se pasan a decimal) y luego se comparan como enteros, cuidando los signos."
+   ],
+   "pasos": [
+    "Separa negativos, cero y positivos.",
+    "Iguala denominadores o escribe los decimales.",
+    "Ordena: entre negativos, el de mayor valor absoluto es el menor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Compara $-\\dfrac{2}{3}$ y $-\\dfrac{3}{4}$.",
+     "pasos": [
+      "Denominador común $12$: $-\\dfrac{8}{12}$ y $-\\dfrac{9}{12}$.",
+      "Como enteros: $-8>-9$ ($-8$ está más a la derecha)."
+     ],
+     "resultado": "\\ro{$-\\dfrac{2}{3}>-\\dfrac{3}{4}$}"
+    },
+    {
+     "enunciado": "Ordena de menor a mayor: $-\\dfrac{1}{2}$, $\\dfrac{1}{3}$, $-\\dfrac{5}{6}$, $0$.",
+     "pasos": [
+      "Negativos: $-\\dfrac{1}{2}=-\\dfrac{3}{6}$ y $-\\dfrac{5}{6}$; el menor es $-\\dfrac{5}{6}$.",
+      "Luego el $0$ y el positivo $\\dfrac{1}{3}$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{5}{6}<-\\dfrac{1}{2}<0<\\dfrac{1}{3}$}"
+    },
+    {
+     "enunciado": "Encuentra un racional entre $-0{,}5$ y $-0{,}4$.",
+     "pasos": [
+      "Entre dos decimales se puede agregar una cifra: $-0{,}50$ y $-0{,}40$.",
+      "Por ejemplo, $-0{,}45$ está entre ellos (es el promedio)."
+     ],
+     "resultado": "\\ro{$-0{,}45$} (hay infinitos)"
+    }
+   ],
+   "error_frecuente": "Comparar negativos como si fueran positivos: $-\\dfrac{3}{4}$ no es mayor que $-\\dfrac{2}{3}$, aunque $\\dfrac{3}{4}>\\dfrac{2}{3}$. Con negativos el orden se invierte.",
+   "consejo": "Piensa en temperaturas: $-9$ °C es más frío (menor) que $-8$ °C."
+  },
+  {
+   "subtema": "8B-NUM-RAC-03",
+   "objetivo": "Calcular el opuesto, el inverso multiplicativo y el valor absoluto de un número racional.",
+   "explicacion": [
+    "El \\textbf{opuesto} de $q$ es $-q$: el número que está a la misma distancia del $0$, al otro lado. Un número y su opuesto \\textbf{suman $0$}.",
+    "El \\textbf{inverso multiplicativo} de $q\\neq0$ es $\\dfrac{1}{q}$: el número que multiplicado por $q$ da \\textbf{$1$}. Para una fracción se obtiene \\textbf{invirtiendo} numerador y denominador, y \\textbf{conserva el signo}. El $0$ no tiene inverso.",
+    "El \\textbf{valor absoluto} $|q|$ es la distancia de $q$ al $0$, por eso nunca es negativo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Opuesto, inverso y valor absoluto",
+     "contenido": "q+(-q)=0\\qquad q\\cdot\\dfrac{1}{q}=1\\qquad\\left(\\dfrac{a}{b}\\right)^{-1}=\\dfrac{b}{a}"
+    }
+   ],
+   "pasos": [
+    "Opuesto: cambia el signo.",
+    "Inverso: invierte la fracción y conserva el signo (escribe los decimales como fracción primero).",
+    "Valor absoluto: quita el signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Para $q=-\\dfrac{3}{7}$, calcula su opuesto, su inverso multiplicativo y su valor absoluto.",
+     "pasos": [
+      "Opuesto: $\\dfrac{3}{7}$ (suma $0$ con $q$).",
+      "Inverso: se invierte y conserva el signo: $-\\dfrac{7}{3}$. Comprobación: $-\\dfrac{3}{7}\\cdot\\left(-\\dfrac{7}{3}\\right)=1$.",
+      "Valor absoluto: $\\dfrac{3}{7}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{3}{7}$}, \\ro{$-\\dfrac{7}{3}$} y \\ro{$\\dfrac{3}{7}$}"
+    },
+    {
+     "enunciado": "Para $q=2{,}5$, calcula su opuesto y su inverso multiplicativo.",
+     "pasos": [
+      "$2{,}5=\\dfrac{5}{2}$.",
+      "Opuesto: $-\\dfrac{5}{2}$. Inverso: $\\dfrac{2}{5}=0{,}4$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{5}{2}$} y \\ro{$\\dfrac{2}{5}$}"
+    },
+    {
+     "enunciado": "¿Qué número es igual a su propio inverso multiplicativo?",
+     "pasos": [
+      "Se busca $q$ con $q\\cdot q=1$.",
+      "$1\\cdot1=1$ y $(-1)\\cdot(-1)=1$."
+     ],
+     "resultado": "\\ro{$1$ y $-1$}"
+    }
+   ],
+   "error_frecuente": "Cambiar el signo al calcular el inverso: el inverso de $-\\dfrac{3}{7}$ es $-\\dfrac{7}{3}$, no $\\dfrac{7}{3}$, porque el producto debe ser $+1$.",
+   "consejo": "Comprueba: opuesto $\\to$ la suma da $0$; inverso $\\to$ el producto da $1$."
+  },
+  {
+   "subtema": "8B-NUM-RAC-04",
+   "objetivo": "Sumar y restar números racionales positivos y negativos.",
+   "explicacion": [
+    "Para sumar o restar racionales en forma de fracción se igualan los denominadores, como con fracciones positivas, y luego los numeradores se operan como \\textbf{números enteros}, aplicando sus reglas de signos.",
+    "\\textbf{Restar es sumar el opuesto}: $\\dfrac{a}{b}-\\left(-\\dfrac{c}{d}\\right)=\\dfrac{a}{b}+\\dfrac{c}{d}$.",
+    "Con decimales se opera igual que con enteros, alineando las comas: si los signos son distintos, se restan los valores absolutos y se conserva el signo del de mayor valor absoluto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Restar es sumar el opuesto",
+     "contenido": "\\dfrac{a}{b}-\\left(-\\dfrac{c}{d}\\right)=\\dfrac{a}{b}+\\dfrac{c}{d}=\\dfrac{a\\cdot d+c\\cdot b}{b\\cdot d}"
+    }
+   ],
+   "pasos": [
+    "Transforma las restas en sumas del opuesto.",
+    "Iguala denominadores (m.c.m.).",
+    "Suma los numeradores como enteros y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $-\\dfrac{2}{3}+\\dfrac{1}{4}$.",
+     "pasos": [
+      "m.c.m. $12$: $-\\dfrac{8}{12}+\\dfrac{3}{12}$.",
+      "$-8+3=-5$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{5}{12}$}"
+    },
+    {
+     "enunciado": "Calcula $-\\dfrac{1}{2}-\\left(-\\dfrac{3}{5}\\right)$.",
+     "pasos": [
+      "Restar el opuesto es sumar: $-\\dfrac{1}{2}+\\dfrac{3}{5}$.",
+      "m.c.m. $10$: $\\dfrac{-5+6}{10}=\\dfrac{1}{10}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{1}{10}$}"
+    },
+    {
+     "enunciado": "Calcula $-2{,}5+1{,}75$.",
+     "pasos": [
+      "Signos distintos: se restan los valores absolutos, $2{,}50-1{,}75=0{,}75$.",
+      "Se conserva el signo del de mayor valor absoluto ($-2{,}5$)."
+     ],
+     "resultado": "\\ro{$-0{,}75$}"
+    }
+   ],
+   "error_frecuente": "Perder el signo del numerador al amplificar: $-\\dfrac{2}{3}=-\\dfrac{8}{12}$, no $\\dfrac{8}{12}$.",
+   "consejo": "Escribe el signo en el numerador ($\\dfrac{-8}{12}$) antes de sumar: así operas directamente con enteros."
+  },
+  {
+   "subtema": "8B-NUM-RAC-05",
+   "objetivo": "Multiplicar números racionales aplicando la regla de los signos.",
+   "explicacion": [
+    "Para multiplicar racionales se multiplican numeradores y denominadores, como en las fracciones positivas. El \\textbf{signo} se determina con la regla de los enteros: igual signo, positivo; distinto signo, negativo.",
+    "Con varios factores se cuentan los negativos: cantidad \\textbf{par}, resultado positivo; \\textbf{impar}, negativo.",
+    "Conviene simplificar en cruz antes de multiplicar. Con decimales, se puede multiplicar como enteros y ubicar la coma después, o pasar a fracción."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto",
+     "contenido": "\\dfrac{a}{b}\\cdot\\dfrac{c}{d}=\\dfrac{a\\cdot c}{b\\cdot d}"
+    }
+   ],
+   "pasos": [
+    "Determina el signo del resultado.",
+    "Simplifica en cruz los valores absolutos.",
+    "Multiplica numeradores y denominadores."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $-\\dfrac{2}{3}\\cdot\\dfrac{9}{4}$.",
+     "pasos": [
+      "Distinto signo: negativo.",
+      "Simplificando $2$ con $4$ y $9$ con $3$: $\\dfrac{1}{1}\\cdot\\dfrac{3}{2}$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{3}{2}$}"
+    },
+    {
+     "enunciado": "Calcula $\\left(-\\dfrac{5}{6}\\right)\\cdot\\left(-\\dfrac{3}{10}\\right)$.",
+     "pasos": [
+      "Igual signo: positivo.",
+      "Simplificando $5$ con $10$ y $3$ con $6$: $\\dfrac{1}{2}\\cdot\\dfrac{1}{2}=\\dfrac{1}{4}$."
+     ],
+     "resultado": "\\ro{$\\dfrac{1}{4}$}"
+    },
+    {
+     "enunciado": "Calcula $(-0{,}4)\\cdot2{,}5$.",
+     "pasos": [
+      "Distinto signo: negativo.",
+      "$0{,}4\\cdot2{,}5=\\dfrac{2}{5}\\cdot\\dfrac{5}{2}=1$."
+     ],
+     "resultado": "\\ro{$-1$}"
+    }
+   ],
+   "error_frecuente": "Aplicar la regla de los signos a cada parte por separado (numerador y denominador) y perder el control. Decide el signo una sola vez para toda la fracción.",
+   "consejo": "Escribe el signo del resultado al principio y luego trabaja solo con valores absolutos."
+  },
+  {
+   "subtema": "8B-NUM-RAC-06",
+   "objetivo": "Dividir números racionales multiplicando por el inverso multiplicativo del divisor.",
+   "explicacion": [
+    "Dividir por un racional es \\textbf{multiplicar por su inverso multiplicativo}: $\\dfrac{a}{b}:\\dfrac{c}{d}=\\dfrac{a}{b}\\cdot\\dfrac{d}{c}$. Esto funciona porque multiplicar por $\\dfrac{d}{c}$ «deshace» la multiplicación por $\\dfrac{c}{d}$.",
+    "El signo sigue la misma regla que en la multiplicación. Recuerda que el inverso conserva el signo: el inverso de $-\\dfrac{3}{5}$ es $-\\dfrac{5}{3}$.",
+    "Con decimales, se amplifican dividendo y divisor por $10$, $100$, … hasta que el divisor sea entero."
+   ],
+   "definiciones": [
+    {
+     "titulo": "División",
+     "contenido": "\\dfrac{a}{b}:\\dfrac{c}{d}=\\dfrac{a}{b}\\cdot\\dfrac{d}{c}\\qquad(c\\neq0)"
+    }
+   ],
+   "pasos": [
+    "Determina el signo del resultado.",
+    "Reemplaza el divisor por su inverso y cambia la división por multiplicación.",
+    "Simplifica y multiplica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $-\\dfrac{4}{5}:\\dfrac{2}{3}$.",
+     "pasos": [
+      "Distinto signo: negativo.",
+      "$\\dfrac{4}{5}\\cdot\\dfrac{3}{2}$; simplificando $4$ con $2$: $\\dfrac{2\\cdot3}{5}=\\dfrac{6}{5}$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{6}{5}$}"
+    },
+    {
+     "enunciado": "Calcula $\\dfrac{9}{10}:\\left(-\\dfrac{3}{5}\\right)$.",
+     "pasos": [
+      "Distinto signo: negativo.",
+      "$\\dfrac{9}{10}\\cdot\\dfrac{5}{3}$; simplificando: $\\dfrac{3}{2}\\cdot\\dfrac{1}{1}$."
+     ],
+     "resultado": "\\ro{$-\\dfrac{3}{2}$}"
+    },
+    {
+     "enunciado": "Calcula $(-1{,}8):0{,}6$.",
+     "pasos": [
+      "Se multiplican ambos por $10$: $(-18):6$.",
+      "$=-3$."
+     ],
+     "resultado": "\\ro{$-3$}"
+    }
+   ],
+   "error_frecuente": "Invertir el dividendo en vez del divisor. Solo se invierte la fracción que está \\textbf{después} del signo de división.",
+   "consejo": "Comprueba: el cociente multiplicado por el divisor debe dar el dividendo."
+  },
+  {
+   "subtema": "8B-NUM-RAC-07",
+   "objetivo": "Resolver operaciones combinadas con números racionales.",
+   "explicacion": [
+    "En las operaciones combinadas con racionales se respeta la prioridad: \\textbf{1)} paréntesis, \\textbf{2)} multiplicaciones y divisiones de izquierda a derecha, \\textbf{3)} adiciones y sustracciones.",
+    "En cada paso se aplican las reglas de signos de los enteros. Si aparecen fracciones y decimales, conviene transformar todo a fracciones antes de operar."
+   ],
+   "pasos": [
+    "Resuelve los paréntesis.",
+    "Resuelve multiplicaciones y divisiones.",
+    "Resuelve sumas y restas, y simplifica."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Calcula $-\\dfrac{1}{2}+\\dfrac{3}{4}\\cdot\\left(-\\dfrac{2}{3}\\right)$.",
+     "pasos": [
+      "Multiplicación: $\\dfrac{3}{4}\\cdot\\left(-\\dfrac{2}{3}\\right)=-\\dfrac{1}{2}$.",
+      "Suma: $-\\dfrac{1}{2}+\\left(-\\dfrac{1}{2}\\right)=-1$."
+     ],
+     "resultado": "\\ro{$-1$}"
+    },
+    {
+     "enunciado": "Calcula $\\left(-\\dfrac{2}{5}+\\dfrac{1}{2}\\right)\\cdot(-10)$.",
+     "pasos": [
+      "Paréntesis: $\\dfrac{-4+5}{10}=\\dfrac{1}{10}$.",
+      "$\\dfrac{1}{10}\\cdot(-10)=-1$."
+     ],
+     "resultado": "\\ro{$-1$}"
+    },
+    {
+     "enunciado": "Calcula $0{,}5-\\dfrac{3}{4}:\\left(-\\dfrac{1}{2}\\right)$.",
+     "pasos": [
+      "División: $\\dfrac{3}{4}\\cdot(-2)=-\\dfrac{3}{2}$.",
+      "$\\dfrac{1}{2}-\\left(-\\dfrac{3}{2}\\right)=\\dfrac{1}{2}+\\dfrac{3}{2}=2$."
+     ],
+     "resultado": "\\ro{$2$}"
+    }
+   ],
+   "error_frecuente": "Restar sin cambiar el signo del resultado negativo: $\\dfrac{1}{2}-\\left(-\\dfrac{3}{2}\\right)$ es una suma, no una resta.",
+   "consejo": "Encierra entre paréntesis cada resultado negativo que vayas obteniendo, para no perder su signo."
+  },
+  {
+   "subtema": "8B-NUM-RAC-08",
+   "objetivo": "Resolver problemas con números racionales siguiendo cuatro pasos.",
+   "explicacion": [
+    "Para resolver un problema conviene seguir cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} identificar los datos útiles, \\textbf{3)} pensar una estrategia y llevarla a cabo, y \\textbf{4)} comprobar la solución.",
+    "Los racionales negativos aparecen en temperaturas, altitudes, saldos y variaciones. Conviene expresar todos los datos en la misma forma (fracción o decimal) y asignarles el signo que corresponde según la situación."
+   ],
+   "pasos": [
+    "Identifica qué se pregunta.",
+    "Escribe los datos con su signo y en la misma forma.",
+    "Plantea y resuelve la operación.",
+    "Comprueba y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En Punta Arenas la temperatura a las 6:00 era $-3{,}2$ °C y subió $\\dfrac{3}{4}$ de grado por hora hasta las 10:00. ¿Qué temperatura marcaba a esa hora?",
+     "pasos": [
+      "Datos: $-3{,}2$ °C; sube $0{,}75$ °C por hora durante $4$ h.",
+      "$-3{,}2+4\\cdot0{,}75=-3{,}2+3=-0{,}2$.",
+      "Comprobación: de $-3{,}2$ a $-0{,}2$ hay $3$ grados, y $3:4=0{,}75$ \\checkmark"
+     ],
+     "resultado": "marcaba \\ro{$-0{,}2$ °C}"
+    },
+    {
+     "enunciado": "Una botella tiene $1{,}5$ L de jugo. Se sirven $4$ vasos de $\\dfrac{1}{4}$ L. ¿Qué fracción de la botella queda?",
+     "pasos": [
+      "Se sirve $4\\cdot\\dfrac{1}{4}=1$ L; quedan $\\dfrac{3}{2}-1=\\dfrac{1}{2}$ L.",
+      "Fracción de la botella: $\\dfrac{1}{2}:\\dfrac{3}{2}=\\dfrac{1}{3}$.",
+      "Comprobación: $\\dfrac{1}{3}$ de $\\dfrac{3}{2}$ L es $\\dfrac{1}{2}$ L \\checkmark"
+     ],
+     "resultado": "queda \\ro{$\\dfrac{1}{3}$ de la botella}"
+    },
+    {
+     "enunciado": "Un buzo está a $-12{,}5$ m. Sube $\\dfrac{2}{5}$ de esa profundidad. ¿A qué profundidad queda?",
+     "pasos": [
+      "Sube $\\dfrac{2}{5}\\cdot12{,}5=5$ m.",
+      "$-12{,}5+5=-7{,}5$."
+     ],
+     "resultado": "queda a \\ro{$-7{,}5$ m}"
+    }
+   ],
+   "error_frecuente": "Responder la cantidad de litros cuando se pide una fracción de la botella: $\\dfrac{1}{2}$ L no es lo mismo que $\\dfrac{1}{2}$ de la botella.",
+   "consejo": "Relee la pregunta al final: ¿pide una cantidad, una fracción o una temperatura?"
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
