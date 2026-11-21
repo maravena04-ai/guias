@@ -1,0 +1,283 @@
+{
+ "contenido": "2M-ALG-EXP",
+ "bloques": [
+  {
+   "subtema": "2M-ALG-EXP-01",
+   "objetivo": "Expresar aumentos y disminuciones porcentuales como multiplicaciones por un factor de cambio.",
+   "explicacion": [
+    "Aumentar una cantidad en un $r\\%$ es sumarle $\\dfrac{r}{100}$ de sí misma: $C+\\dfrac{r}{100}C=C\\left(1+\\dfrac{r}{100}\\right)$. Es decir, es lo mismo que \\textbf{multiplicarla} por el \\textbf{factor de cambio} $1+\\dfrac{r}{100}$.",
+    "Disminuir en un $r\\%$ equivale a multiplicar por $1-\\dfrac{r}{100}$.",
+    "Leyendo el factor se sabe qué pasó: si es mayor que $1$ hubo un aumento; si está entre $0$ y $1$, una disminución. Un factor $0{,}93$ significa que queda el $93\\%$, o sea, una disminución del $7\\%$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Factor de cambio",
+     "contenido": "\\text{aumento de }r\\%:\\ 1+\\dfrac{r}{100}\\qquad\\text{disminución de }r\\%:\\ 1-\\dfrac{r}{100}"
+    }
+   ],
+   "pasos": [
+    "Escribe el porcentaje como decimal.",
+    "Súmalo a $1$ (aumento) o réstalo de $1$ (disminución).",
+    "Multiplica la cantidad por el factor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un producto de $\\$\\,24{.}000$ sube un $15\\%$. ¿Cuál es el nuevo precio?",
+     "pasos": [
+      "Factor: $1+0{,}15=1{,}15$.",
+      "$24{.}000\\cdot1{,}15=27{.}600$."
+     ],
+     "resultado": "\\ro{$\\$\\,27{.}600$}"
+    },
+    {
+     "enunciado": "Un artículo de $\\$\\,8{.}500$ tiene un descuento del $20\\%$. ¿Cuánto se paga?",
+     "pasos": [
+      "Factor: $1-0{,}20=0{,}8$.",
+      "$8{.}500\\cdot0{,}8=6{.}800$."
+     ],
+     "resultado": "\\ro{$\\$\\,6{.}800$}"
+    },
+    {
+     "enunciado": "Una cantidad se multiplica por $0{,}93$. ¿Qué cambio porcentual sufrió?",
+     "pasos": [
+      "$0{,}93<1$: disminución.",
+      "$1-0{,}93=0{,}07$."
+     ],
+     "resultado": "\\ro{disminución de un $7\\%$}"
+    }
+   ],
+   "error_frecuente": "Multiplicar por $0{,}15$ para aumentar un $15\\%$: eso da solo el aumento, no el nuevo valor.",
+   "consejo": "El factor de cambio te da el resultado en un solo paso."
+  },
+  {
+   "subtema": "2M-ALG-EXP-02",
+   "objetivo": "Modelar un cambio porcentual repetido mediante una potencia.",
+   "explicacion": [
+    "Si una cantidad cambia el \\textbf{mismo porcentaje en cada período} (cada año, mes u hora), se multiplica por el mismo factor una y otra vez. Después de $t$ períodos, el factor se aplicó $t$ veces: aparece una potencia.",
+    "La cantidad después de $t$ períodos es $f(t)=C\\left(1+\\dfrac{r}{100}\\right)^t$, donde $C$ es la cantidad inicial.",
+    "Por eso dos aumentos sucesivos del $10\\%$ no equivalen a un aumento del $20\\%$: $1{,}1^2=1{,}21$, es decir, un $21\\%$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Cambio repetido",
+     "contenido": "f(t)=C\\cdot\\left(1+\\dfrac{r}{100}\\right)^t"
+    }
+   ],
+   "pasos": [
+    "Identifica la cantidad inicial $C$ y el factor.",
+    "Escribe $f(t)=C\\cdot(\\text{factor})^t$.",
+    "Reemplaza el número de períodos pedido."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una cantidad de $1{.}000$ crece un $10\\%$ anual. Calcula su valor en los primeros $3$ años y escribe la fórmula.",
+     "pasos": [
+      "$f(1)=1{.}100$; $f(2)=1{.}100\\cdot1{,}1=1{.}210$; $f(3)=1{.}210\\cdot1{,}1=1{.}331$."
+     ],
+     "resultado": "$f(3)=\\ro{1{.}331}$ y $f(t)=1{.}000\\cdot1{,}1^t$"
+    },
+    {
+     "enunciado": "Una cantidad de $800$ disminuye un $25\\%$ por período. Escribe la fórmula y calcula $f(2)$.",
+     "pasos": [
+      "Factor $0{,}75$: $f(t)=800\\cdot0{,}75^t$.",
+      "$f(2)=800\\cdot0{,}5625=450$."
+     ],
+     "resultado": "$f(2)=\\ro{450}$"
+    },
+    {
+     "enunciado": "¿Dos aumentos sucesivos del $10\\%$ equivalen a un aumento del $20\\%$?",
+     "pasos": [
+      "$1{,}1\\cdot1{,}1=1{,}21$."
+     ],
+     "resultado": "\\ro{no}: equivalen a un aumento del $21\\%$"
+    }
+   ],
+   "error_frecuente": "Sumar los porcentajes de cada período en vez de multiplicar los factores.",
+   "consejo": "Calcula los primeros períodos a mano para comprobar la fórmula."
+  },
+  {
+   "subtema": "2M-ALG-EXP-03",
+   "objetivo": "Describir el cambio porcentual constante en forma recursiva.",
+   "explicacion": [
+    "El cambio porcentual constante también se puede describir paso a paso: lo que cambia de un período al siguiente, $f(t+1)-f(t)$, es siempre la misma fracción $a$ de la cantidad que había, $a\\cdot f(t)$.",
+    "Despejando, $f(t+1)=(1+a)f(t)$: cada valor es el anterior multiplicado por el factor $1+a$. Si $a>0$ hay crecimiento; si $a<0$, decrecimiento.",
+    "Para reconocer este tipo de cambio en una tabla, se dividen valores consecutivos: si el cociente es constante, el cambio porcentual es constante."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Forma recursiva",
+     "contenido": "f(t+1)-f(t)=a\\cdot f(t)\\quad\\Longleftrightarrow\\quad f(t+1)=(1+a)\\cdot f(t)"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$ (la fracción de cambio) o calcula el cociente entre valores consecutivos.",
+    "El factor es $1+a$.",
+    "Calcula los valores siguientes multiplicando por el factor."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Si $f(t+1)-f(t)=0{,}05\\cdot f(t)$ y $f(0)=200$, calcula $f(1)$ y $f(2)$.",
+     "pasos": [
+      "Factor $1{,}05$.",
+      "$f(1)=210$; $f(2)=210\\cdot1{,}05=220{,}5$."
+     ],
+     "resultado": "$f(2)=\\ro{220{,}5}$"
+    },
+    {
+     "enunciado": "Los valores de una cantidad son $2{.}000$, $1{.}600$, $1{.}280$. Escribe la relación recursiva.",
+     "pasos": [
+      "$\\dfrac{1{.}600}{2{.}000}=0{,}8$ y $\\dfrac{1{.}280}{1{.}600}=0{,}8$: factor constante.",
+      "$a=0{,}8-1=-0{,}2$."
+     ],
+     "resultado": "$f(t+1)-f(t)=\\ro{-0{,}2}\\cdot f(t)$: disminuye un $20\\%$"
+    },
+    {
+     "enunciado": "¿Tienen cambio porcentual constante los valores $100$, $120$, $140$?",
+     "pasos": [
+      "$\\dfrac{120}{100}=1{,}2$ y $\\dfrac{140}{120}\\approx1{,}17$: no es constante.",
+      "Lo constante es la diferencia ($20$)."
+     ],
+     "resultado": "\\ro{no}: el cambio es lineal, no porcentual"
+    }
+   ],
+   "error_frecuente": "Confundir crecimiento lineal (se suma lo mismo) con crecimiento porcentual (se multiplica por lo mismo).",
+   "consejo": "En una tabla, divide valores consecutivos: cociente constante significa cambio porcentual constante."
+  },
+  {
+   "subtema": "2M-ALG-EXP-04",
+   "objetivo": "Calcular el monto final con interés compuesto y compararlo con el interés simple.",
+   "explicacion": [
+    "En el \\textbf{interés compuesto}, los intereses de cada período se suman al capital y, en el período siguiente, también ganan intereses. Por eso el capital se multiplica por $1+\\dfrac{i}{100}$ en cada período.",
+    "En el \\textbf{interés simple}, los intereses se calculan siempre sobre el capital inicial, y se suma la misma cantidad cada período.",
+    "Con el tiempo, el interés compuesto genera más dinero que el simple, porque crece de forma exponencial."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Interés compuesto",
+     "contenido": "M=C\\cdot\\left(1+\\dfrac{i}{100}\\right)^t"
+    }
+   ],
+   "pasos": [
+    "Identifica capital $C$, tasa $i$ por período y número de períodos $t$.",
+    "Calcula el factor $1+\\dfrac{i}{100}$ y elévalo a $t$.",
+    "Multiplica por el capital."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Se depositan $\\$\\,100{.}000$ al $10\\%$ anual compuesto durante $2$ años. ¿Cuál es el monto final?",
+     "pasos": [
+      "$M=100{.}000\\cdot1{,}1^2=100{.}000\\cdot1{,}21$."
+     ],
+     "resultado": "$M=\\ro{\\$\\,121{.}000}$"
+    },
+    {
+     "enunciado": "Con interés simple, ¿cuánto se tendría? ¿Cuánto más gana el compuesto?",
+     "pasos": [
+      "Interés anual: $10{.}000$; en $2$ años, $20{.}000$.",
+      "Monto simple: $120{.}000$.",
+      "$121{.}000-120{.}000$."
+     ],
+     "resultado": "el compuesto gana \\ro{$\\$\\,1{.}000$} más"
+    },
+    {
+     "enunciado": "¿Cuánto se tendrá con $\\$\\,500{.}000$ al $2\\%$ mensual compuesto en $3$ meses?",
+     "pasos": [
+      "$500{.}000\\cdot1{,}02^3=500{.}000\\cdot1{,}061208$."
+     ],
+     "resultado": "\\ro{$\\$\\,530{.}604$}"
+    }
+   ],
+   "error_frecuente": "Calcular el interés compuesto como $C\\cdot(1+i\\cdot t)$: esa es la fórmula del interés simple.",
+   "consejo": "La tasa y los períodos deben estar en la misma unidad de tiempo."
+  },
+  {
+   "subtema": "2M-ALG-EXP-05",
+   "objetivo": "Reconocer funciones de crecimiento y decrecimiento exponencial.",
+   "explicacion": [
+    "La función $f(t)=C\\cdot b^t$, con $C>0$, $b>0$ y $b\\neq1$, modela el cambio porcentual constante. $C$ es el valor inicial ($f(0)=C$) y $b$ es el factor de cambio.",
+    "Si $b>1$, es un \\textbf{crecimiento exponencial}: la cantidad aumenta un $(b-1)\\cdot100\\%$ por período. Si $0<b<1$, es un \\textbf{decrecimiento exponencial}: disminuye un $(1-b)\\cdot100\\%$.",
+    "A la larga, un crecimiento exponencial supera a cualquier crecimiento lineal, aunque al principio sea más lento."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función exponencial",
+     "contenido": "f(t)=C\\cdot b^t\\qquad b>1:\\ \\text{crece}\\qquad 0<b<1:\\ \\text{decrece}"
+    }
+   ],
+   "pasos": [
+    "Identifica $C$ y $b$.",
+    "Compara $b$ con $1$.",
+    "Calcula el porcentaje de cambio por período."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Analiza $f(t)=500\\cdot1{,}03^t$.",
+     "pasos": [
+      "$b=1{,}03>1$.",
+      "$1{,}03-1=0{,}03$."
+     ],
+     "resultado": "\\ro{crece} un $3\\%$ por período, desde $500$"
+    },
+    {
+     "enunciado": "Analiza $f(t)=2{.}000\\cdot0{,}85^t$.",
+     "pasos": [
+      "$b=0{,}85<1$.",
+      "$1-0{,}85=0{,}15$."
+     ],
+     "resultado": "\\ro{decrece} un $15\\%$ por período"
+    },
+    {
+     "enunciado": "Compara $g(t)=100+50t$ con $h(t)=100\\cdot1{,}5^t$ para $t=1$ y $t=6$.",
+     "pasos": [
+      "$t=1$: $g=150$ y $h=150$.",
+      "$t=6$: $g=400$ y $h\\approx1{.}139$."
+     ],
+     "resultado": "a la larga, \\ro{la exponencial supera a la lineal}"
+    }
+   ],
+   "error_frecuente": "Leer $0{,}85$ como «disminuye un $85\\%$»: en realidad queda el $85\\%$ y disminuye el $15\\%$.",
+   "consejo": "El factor indica cuánto \\textbf{queda}; el cambio es la distancia entre el factor y $1$."
+  },
+  {
+   "subtema": "2M-ALG-EXP-06",
+   "objetivo": "Resolver problemas de cambio porcentual constante.",
+   "explicacion": [
+    "Aplica los cuatro pasos: \\textbf{1)} identificar qué se pregunta, \\textbf{2)} reconocer los datos útiles, \\textbf{3)} plantear una estrategia y llevarla a cabo, \\textbf{4)} comprobar la solución.",
+    "En estos problemas, identifica la cantidad inicial, el factor de cambio por período y la cantidad de períodos; luego aplica $f(t)=C\\cdot b^t$."
+   ],
+   "pasos": [
+    "Determina $C$, el factor $b$ y $t$.",
+    "Calcula $C\\cdot b^t$.",
+    "Redondea según el contexto y responde con unidades."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Una ciudad de $50{.}000$ habitantes crece un $4\\%$ anual. ¿Cuántos habitantes tendrá en $3$ años?",
+     "pasos": [
+      "Factor $1{,}04$.",
+      "$50{.}000\\cdot1{,}04^3=50{.}000\\cdot1{,}124864\\approx56{.}243$."
+     ],
+     "resultado": "\\ro{unos $56{.}243$ habitantes}"
+    },
+    {
+     "enunciado": "Un auto de $\\$\\,12{.}000{.}000$ pierde un $15\\%$ de su valor cada año. ¿Cuánto valdrá en $2$ años?",
+     "pasos": [
+      "Factor $0{,}85$.",
+      "$12{.}000{.}000\\cdot0{,}7225=8{.}670{.}000$."
+     ],
+     "resultado": "\\ro{$\\$\\,8{.}670{.}000$}"
+    },
+    {
+     "enunciado": "Un precio sube un $20\\%$ y luego baja un $20\\%$. ¿Vuelve al valor original?",
+     "pasos": [
+      "$1{,}2\\cdot0{,}8=0{,}96$."
+     ],
+     "resultado": "\\ro{no}: queda un $4\\%$ más bajo"
+    }
+   ],
+   "error_frecuente": "Pensar que subir y bajar el mismo porcentaje deja el valor igual.",
+   "consejo": "Multiplica los factores para obtener el cambio total."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

@@ -1,0 +1,467 @@
+{
+ "contenido": "2M-ALG-ECUAD",
+ "bloques": [
+  {
+   "subtema": "2M-ALG-ECUAD-01",
+   "objetivo": "Reconocer una ecuación cuadrática, llevarla a su forma general e identificar sus coeficientes.",
+   "explicacion": [
+    "Una \\textbf{ecuación cuadrática} (o de segundo grado) es de la forma $ax^2+bx+c=0$, con $a$, $b$ y $c$ números reales y $a\\neq0$. Si $a$ fuera $0$, la ecuación sería lineal.",
+    "Tiene a lo más \\textbf{dos} soluciones reales. Para resolverla, primero se escribe en \\textbf{forma general}: se desarrollan los productos y se reúnen todos los términos en un lado, dejando $0$ en el otro.",
+    "Los coeficientes se leen con su signo: $a$ acompaña a $x^2$, $b$ a $x$, y $c$ es el término libre."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Forma general",
+     "contenido": "ax^2+bx+c=0,\\quad a\\ne0"
+    }
+   ],
+   "pasos": [
+    "Desarrolla productos y paréntesis.",
+    "Pasa todos los términos a un lado.",
+    "Ordena y lee $a$, $b$ y $c$ con su signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe en forma general $3x^2=4x-1$ e identifica los coeficientes.",
+     "pasos": [
+      "$3x^2-4x+1=0$."
+     ],
+     "resultado": "$a=\\ro{3}$, $b=\\ro{-4}$, $c=\\ro{1}$"
+    },
+    {
+     "enunciado": "Escribe en forma general $(x+2)(x-3)=2x$.",
+     "pasos": [
+      "$x^2-x-6=2x$.",
+      "$x^2-3x-6=0$."
+     ],
+     "resultado": "$a=\\ro{1}$, $b=\\ro{-3}$, $c=\\ro{-6}$"
+    },
+    {
+     "enunciado": "¿Es cuadrática la ecuación $x(x+1)=x^2+5$?",
+     "pasos": [
+      "$x^2+x=x^2+5\\Rightarrow x=5$.",
+      "Los términos $x^2$ se cancelan."
+     ],
+     "resultado": "\\ro{no}: es lineal"
+    }
+   ],
+   "error_frecuente": "Leer los coeficientes sin igualar a cero: en $3x^2=4x-1$, $b$ no es $4$.",
+   "consejo": "Antes de leer los coeficientes, asegúrate de tener «$\\ldots=0$»."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-02",
+   "objetivo": "Resolver ecuaciones cuadráticas incompletas.",
+   "explicacion": [
+    "Una ecuación cuadrática es \\textbf{incompleta} si le falta el término en $x$ ($b=0$) o el término libre ($c=0$).",
+    "Si $b=0$, queda $ax^2+c=0$: se despeja $x^2$ y se extrae raíz, recordando las dos soluciones $\\pm$. Si $x^2$ resulta negativo, no hay solución real.",
+    "Si $c=0$, queda $ax^2+bx=0$: se factoriza por $x$, $x(ax+b)=0$, y una de las soluciones siempre es $x=0$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Incompletas",
+     "contenido": "ax^2+c=0:\\ x^2=-\\dfrac{c}{a}\\qquad ax^2+bx=0:\\ x=0\\ \\ \\text{o}\\ \\ x=-\\dfrac{b}{a}"
+    }
+   ],
+   "pasos": [
+    "Identifica qué término falta.",
+    "Si falta $bx$, despeja $x^2$ y saca raíz con $\\pm$.",
+    "Si falta $c$, factoriza por $x$ e iguala cada factor a cero."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $2x^2-18=0$.",
+     "pasos": [
+      "$2x^2=18\\Rightarrow x^2=9$.",
+      "$x=\\pm3$."
+     ],
+     "resultado": "$\\ro{x=3}$ o $\\ro{x=-3}$"
+    },
+    {
+     "enunciado": "Resuelve $5x^2+20=0$.",
+     "pasos": [
+      "$x^2=-4$.",
+      "Ningún real al cuadrado es negativo."
+     ],
+     "resultado": "\\ro{no tiene solución real}"
+    },
+    {
+     "enunciado": "Resuelve $x^2-7x=0$.",
+     "pasos": [
+      "$x(x-7)=0$."
+     ],
+     "resultado": "$\\ro{x=0}$ o $\\ro{x=7}$"
+    }
+   ],
+   "error_frecuente": "Dividir $x^2=7x$ por $x$ y perder la solución $x=0$.",
+   "consejo": "Nunca dividas por $x$: factoriza."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-03",
+   "objetivo": "Resolver ecuaciones cuadráticas por factorización.",
+   "explicacion": [
+    "Si el trinomio $ax^2+bx+c$ se puede factorizar, la ecuación se resuelve usando la propiedad del \\textbf{producto nulo}: si un producto es cero, al menos uno de los factores es cero.",
+    "Así, cada factor se iguala a cero y se obtiene una ecuación lineal por cada factor.",
+    "Es el método más rápido cuando las soluciones son números enteros o fracciones simples."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto nulo",
+     "contenido": "p\\cdot q=0\\ \\Rightarrow\\ p=0\\ \\ \\text{o}\\ \\ q=0"
+    }
+   ],
+   "pasos": [
+    "Escribe la ecuación en forma general.",
+    "Factoriza el trinomio.",
+    "Iguala cada factor a cero y resuelve."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $x^2-5x+6=0$.",
+     "pasos": [
+      "Dos números con producto $6$ y suma $-5$: $-2$ y $-3$.",
+      "$(x-2)(x-3)=0$."
+     ],
+     "resultado": "$\\ro{x=2}$ o $\\ro{x=3}$"
+    },
+    {
+     "enunciado": "Resuelve $2x^2+7x+3=0$.",
+     "pasos": [
+      "$a\\cdot c=6$; números $6$ y $1$: $2x^2+6x+x+3=(2x+1)(x+3)$."
+     ],
+     "resultado": "$\\ro{x=-\\dfrac{1}{2}}$ o $\\ro{x=-3}$"
+    },
+    {
+     "enunciado": "Resuelve $x^2+2x=15$.",
+     "pasos": [
+      "$x^2+2x-15=0$.",
+      "$(x+5)(x-3)=0$."
+     ],
+     "resultado": "$\\ro{x=-5}$ o $\\ro{x=3}$"
+    }
+   ],
+   "error_frecuente": "Factorizar sin igualar a cero: en $x^2+2x=15$ no se puede usar el producto nulo directamente.",
+   "consejo": "Comprueba reemplazando cada solución en la ecuación original."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-04",
+   "objetivo": "Resolver ecuaciones cuadráticas completando cuadrados.",
+   "explicacion": [
+    "La \\textbf{completación de cuadrados} transforma la ecuación para que aparezca un cuadrado de binomio. Se usa que $x^2+px=\\left(x+\\dfrac p2\\right)^2-\\dfrac{p^2}{4}$: se suma y resta el cuadrado de la mitad del coeficiente de $x$.",
+    "Luego se despeja el cuadrado de binomio y se extrae raíz con $\\pm$.",
+    "Este método funciona siempre, incluso cuando el trinomio no se factoriza fácilmente, y es la base de la fórmula general."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Completar el cuadrado",
+     "contenido": "x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\dfrac{p^2}{4}"
+    }
+   ],
+   "pasos": [
+    "Si $a\\neq1$, divide toda la ecuación por $a$.",
+    "Reemplaza $x^2+px$ por $\\left(x+\\dfrac p2\\right)^2-\\dfrac{p^2}{4}$.",
+    "Despeja el cuadrado, saca raíz con $\\pm$ y despeja $x$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $x^2+6x+5=0$ completando cuadrados.",
+     "pasos": [
+      "$x^2+6x=(x+3)^2-9$.",
+      "$(x+3)^2-9+5=0\\Rightarrow(x+3)^2=4$.",
+      "$x+3=\\pm2$."
+     ],
+     "resultado": "$\\ro{x=-1}$ o $\\ro{x=-5}$"
+    },
+    {
+     "enunciado": "Resuelve $x^2-4x-12=0$ completando cuadrados.",
+     "pasos": [
+      "$(x-2)^2-4-12=0\\Rightarrow(x-2)^2=16$.",
+      "$x-2=\\pm4$."
+     ],
+     "resultado": "$\\ro{x=6}$ o $\\ro{x=-2}$"
+    },
+    {
+     "enunciado": "Resuelve $x^2+2x-1=0$.",
+     "pasos": [
+      "$(x+1)^2-1-1=0\\Rightarrow(x+1)^2=2$.",
+      "$x+1=\\pm\\sqrt2$."
+     ],
+     "resultado": "$\\ro{x=-1\\pm\\sqrt{2}}$"
+    }
+   ],
+   "error_frecuente": "Olvidar restar $\\dfrac{p^2}{4}$ después de formar el cuadrado: se cambia la ecuación.",
+   "consejo": "La mitad del coeficiente de $x$ es el número que va dentro del binomio."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-05",
+   "objetivo": "Resolver ecuaciones cuadráticas con la fórmula general.",
+   "explicacion": [
+    "Completando el cuadrado en $ax^2+bx+c=0$ de forma general se obtiene la \\textbf{fórmula general}, que resuelve cualquier ecuación cuadrática: $x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$.",
+    "El signo $\\pm$ da las dos soluciones: una con $+$ y otra con $-$.",
+    "Hay que reemplazar los coeficientes con su signo y usar paréntesis: si $b=-4$, entonces $-b=4$ y $b^2=16$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Fórmula general",
+     "contenido": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
+    }
+   ],
+   "pasos": [
+    "Escribe la ecuación en forma general e identifica $a$, $b$, $c$.",
+    "Calcula $b^2-4ac$.",
+    "Reemplaza en la fórmula y calcula las dos soluciones."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $2x^2-4x-6=0$ con la fórmula general.",
+     "pasos": [
+      "$a=2$, $b=-4$, $c=-6$.",
+      "$b^2-4ac=16+48=64$.",
+      "$x=\\dfrac{4\\pm8}{4}$."
+     ],
+     "resultado": "$\\ro{x=3}$ o $\\ro{x=-1}$"
+    },
+    {
+     "enunciado": "Resuelve $x^2-6x+9=0$.",
+     "pasos": [
+      "$b^2-4ac=36-36=0$.",
+      "$x=\\dfrac{6\\pm0}{2}=3$."
+     ],
+     "resultado": "$\\ro{x=3}$ (solución doble)"
+    },
+    {
+     "enunciado": "Resuelve $x^2-2x-4=0$.",
+     "pasos": [
+      "$b^2-4ac=4+16=20$.",
+      "$x=\\dfrac{2\\pm\\sqrt{20}}{2}=\\dfrac{2\\pm2\\sqrt5}{2}$."
+     ],
+     "resultado": "$\\ro{x=1\\pm\\sqrt{5}}$"
+    }
+   ],
+   "error_frecuente": "Dividir por $2a$ solo la raíz: la fracción abarca todo el numerador $-b\\pm\\sqrt{\\ldots}$.",
+   "consejo": "Calcula primero el discriminante por separado; reduce errores."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-06",
+   "objetivo": "Usar el discriminante para determinar cuántas soluciones reales tiene una ecuación cuadrática.",
+   "explicacion": [
+    "En la fórmula general, la parte que está bajo la raíz, $\\Delta=b^2-4ac$, se llama \\textbf{discriminante}.",
+    "Si $\\Delta>0$, la raíz es un número positivo y el $\\pm$ da \\textbf{dos soluciones reales distintas}. Si $\\Delta=0$, la raíz es $0$ y hay \\textbf{una solución} (doble). Si $\\Delta<0$, la raíz no existe en los reales: \\textbf{no hay soluciones reales}.",
+    "Así se puede saber cuántas soluciones tiene una ecuación sin resolverla."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Discriminante",
+     "contenido": "\\Delta>0:\\ \\text{dos reales distintas};\\quad \\Delta=0:\\ \\text{una real (doble)};\\quad \\Delta<0:\\ \\text{ninguna real}"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$, $b$ y $c$.",
+    "Calcula $\\Delta=b^2-4ac$.",
+    "Compara con cero y concluye."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cuántas soluciones reales tiene $x^2-6x+13=0$?",
+     "pasos": [
+      "$\\Delta=36-52=-16<0$."
+     ],
+     "resultado": "\\ro{ninguna}"
+    },
+    {
+     "enunciado": "¿Cuántas soluciones reales tiene $4x^2-12x+9=0$?",
+     "pasos": [
+      "$\\Delta=144-144=0$.",
+      "$x=\\dfrac{12}{8}=\\dfrac32$."
+     ],
+     "resultado": "\\ro{una} (doble): $x=\\dfrac32$"
+    },
+    {
+     "enunciado": "¿Cuántas soluciones reales tiene $x^2+x-1=0$?",
+     "pasos": [
+      "$\\Delta=1+4=5>0$."
+     ],
+     "resultado": "\\ro{dos distintas}"
+    }
+   ],
+   "error_frecuente": "Calcular $b^2$ con signo negativo cuando $b<0$: $(-6)^2=36$, no $-36$.",
+   "consejo": "Si $a$ y $c$ tienen signos opuestos, $\\Delta$ siempre es positivo."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-07",
+   "objetivo": "Calcular la suma y el producto de las soluciones a partir de los coeficientes.",
+   "explicacion": [
+    "Si $x_1$ y $x_2$ son las soluciones de $ax^2+bx+c=0$, sumando las dos expresiones de la fórmula general las raíces se cancelan y queda $x_1+x_2=-\\dfrac ba$. Multiplicándolas se obtiene $x_1\\cdot x_2=\\dfrac ca$.",
+    "Estas relaciones permiten conocer la suma y el producto de las soluciones sin calcularlas, y también comprobar soluciones ya encontradas."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Relaciones de las soluciones",
+     "contenido": "x_1+x_2=-\\dfrac{b}{a};\\qquad x_1\\cdot x_2=\\dfrac{c}{a}"
+    }
+   ],
+   "pasos": [
+    "Identifica $a$, $b$ y $c$.",
+    "Suma: $-\\dfrac ba$. Producto: $\\dfrac ca$.",
+    "Si conoces las soluciones, comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Sin resolver, calcula la suma y el producto de las soluciones de $2x^2+5x-3=0$.",
+     "pasos": [
+      "Suma: $-\\dfrac52$.",
+      "Producto: $\\dfrac{-3}{2}$."
+     ],
+     "resultado": "$x_1+x_2=\\ro{-\\dfrac{5}{2}}$ y $x_1\\cdot x_2=\\ro{-\\dfrac{3}{2}}$"
+    },
+    {
+     "enunciado": "Calcula la suma y el producto de las soluciones de $x^2-7x+10=0$ y comprueba.",
+     "pasos": [
+      "Suma $7$ y producto $10$.",
+      "Las soluciones son $2$ y $5$: $2+5=7$ y $2\\cdot5=10$ \\checkmark"
+     ],
+     "resultado": "$x_1+x_2=\\ro{7}$ y $x_1\\cdot x_2=\\ro{10}$"
+    },
+    {
+     "enunciado": "Una solución de $x^2-9x+14=0$ es $2$. Encuentra la otra sin resolver.",
+     "pasos": [
+      "Suma: $9$.",
+      "$9-2=7$."
+     ],
+     "resultado": "$x_2=\\ro{7}$"
+    }
+   ],
+   "error_frecuente": "Olvidar el signo menos de la suma: $x_1+x_2=-\\dfrac ba$.",
+   "consejo": "Con $a=1$, la suma es el opuesto de $b$ y el producto es $c$."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-08",
+   "objetivo": "Construir una ecuación cuadrática a partir de sus soluciones.",
+   "explicacion": [
+    "Si las soluciones son $x_1$ y $x_2$, la ecuación $(x-x_1)(x-x_2)=0$ las tiene, porque cada factor se anula en una de ellas.",
+    "Desarrollando, $x^2-(x_1+x_2)x+x_1x_2=0$: el coeficiente de $x$ es el opuesto de la suma y el término libre es el producto.",
+    "Multiplicando por cualquier número distinto de cero se obtienen otras ecuaciones con las mismas soluciones."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuación desde sus soluciones",
+     "contenido": "x^2-(x_1+x_2)x+x_1x_2=0"
+    }
+   ],
+   "pasos": [
+    "Calcula la suma y el producto de las soluciones.",
+    "Escribe $x^2-(\\text{suma})x+(\\text{producto})=0$.",
+    "Si hay fracciones, multiplica para obtener coeficientes enteros."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe una ecuación cuyas soluciones sean $2$ y $5$.",
+     "pasos": [
+      "$(x-2)(x-5)=0$.",
+      "Suma $7$, producto $10$."
+     ],
+     "resultado": "$\\ro{x^2-7x+10=0}$"
+    },
+    {
+     "enunciado": "Escribe una ecuación cuyas soluciones sean $-3$ y $4$.",
+     "pasos": [
+      "$(x+3)(x-4)=0$.",
+      "Suma $1$, producto $-12$."
+     ],
+     "resultado": "$\\ro{x^2-x-12=0}$"
+    },
+    {
+     "enunciado": "Escribe una ecuación con coeficientes enteros cuyas soluciones sean $\\dfrac12$ y $3$.",
+     "pasos": [
+      "Suma $\\dfrac72$, producto $\\dfrac32$: $x^2-\\dfrac72x+\\dfrac32=0$.",
+      "Multiplicando por $2$."
+     ],
+     "resultado": "$\\ro{2x^2-7x+3=0}$"
+    }
+   ],
+   "error_frecuente": "Escribir $(x+2)(x+5)$ para las soluciones $2$ y $5$: los signos del binomio son opuestos a las soluciones.",
+   "consejo": "Comprueba reemplazando cada solución."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-09",
+   "objetivo": "Resolver ecuaciones cuadráticas con parámetro según una condición dada.",
+   "explicacion": [
+    "Cuando un coeficiente depende de un \\textbf{parámetro} (como $b$ o $k$), se usa la condición del problema para encontrarlo.",
+    "Si se conoce una solución, se reemplaza en la ecuación. Si se pide que tenga raíces iguales, distintas o ninguna, se impone una condición al discriminante. Si se habla de la suma o el producto de las raíces, se usan $-\\dfrac ba$ y $\\dfrac ca$."
+   ],
+   "pasos": [
+    "Identifica la condición: solución conocida, discriminante o suma/producto.",
+    "Plantea la ecuación correspondiente en el parámetro.",
+    "Resuelve y comprueba."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "En $x^2+bx+6=0$ una solución es $-3$. Calcula $b$.",
+     "pasos": [
+      "$(-3)^2+b(-3)+6=0\\Rightarrow9-3b+6=0$.",
+      "$3b=15$."
+     ],
+     "resultado": "$\\ro{b=5}$"
+    },
+    {
+     "enunciado": "¿Para qué valor de $k$ la ecuación $x^2-6x+k=0$ tiene raíces iguales?",
+     "pasos": [
+      "$\\Delta=36-4k=0$."
+     ],
+     "resultado": "$\\ro{k=9}$"
+    },
+    {
+     "enunciado": "¿Para qué valores de $k$ la ecuación $x^2+4x+k=0$ no tiene soluciones reales?",
+     "pasos": [
+      "$\\Delta=16-4k<0\\Rightarrow k>4$."
+     ],
+     "resultado": "$\\ro{k>4}$"
+    }
+   ],
+   "error_frecuente": "Imponer $\\Delta>0$ cuando se piden raíces iguales; la condición es $\\Delta=0$.",
+   "consejo": "Traduce la frase a una condición: «iguales» $\\to\\Delta=0$; «no reales» $\\to\\Delta<0$."
+  },
+  {
+   "subtema": "2M-ALG-ECUAD-10",
+   "objetivo": "Resolver problemas de aplicación con ecuaciones cuadráticas.",
+   "explicacion": [
+    "Para resolver un problema: define la incógnita, plantea la ecuación, resuélvela y \\textbf{verifica qué soluciones tienen sentido} en el contexto.",
+    "Una ecuación cuadrática puede dar dos soluciones matemáticas, pero a veces una se descarta: una longitud o una cantidad de personas no puede ser negativa."
+   ],
+   "pasos": [
+    "Define la incógnita.",
+    "Plantea y resuelve la ecuación.",
+    "Descarta soluciones sin sentido y responde con una oración."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un rectángulo tiene un largo $3$ cm mayor que su ancho y un área de $40$ cm$^2$. ¿Cuáles son sus dimensiones?",
+     "pasos": [
+      "Ancho $x$, largo $x+3$: $x(x+3)=40$.",
+      "$x^2+3x-40=0\\Rightarrow(x+8)(x-5)=0$.",
+      "Se descarta $x=-8$."
+     ],
+     "resultado": "\\ro{$5$ cm} de ancho y \\ro{$8$ cm} de largo"
+    },
+    {
+     "enunciado": "El producto de dos números naturales consecutivos es $132$. ¿Cuáles son?",
+     "pasos": [
+      "$n(n+1)=132\\Rightarrow n^2+n-132=0\\Rightarrow(n+12)(n-11)=0$.",
+      "Como son naturales, $n=11$."
+     ],
+     "resultado": "\\ro{$11$ y $12$}"
+    },
+    {
+     "enunciado": "Una pelota se lanza hacia arriba y su altura es $h=20t-5t^2$ metros. ¿En cuántos segundos vuelve al suelo?",
+     "pasos": [
+      "$20t-5t^2=0\\Rightarrow5t(4-t)=0$.",
+      "$t=0$ es el lanzamiento."
+     ],
+     "resultado": "a los \\ro{$4$ segundos}"
+    }
+   ],
+   "error_frecuente": "Dar como respuesta una solución negativa para una longitud o una cantidad.",
+   "consejo": "Verifica la respuesta con los datos del enunciado."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
