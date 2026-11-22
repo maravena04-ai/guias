@@ -1,0 +1,37 @@
+from aplicar import S, V, T
+
+CARPETA = "contenido/algebra/8B/inecuaciones"
+
+ITEMS = [
+    S("01", "B", "A", r"Si $a>b$, ¿cuál de estas desigualdades es verdadera?", r"$a-7>b-7$", (r"$-a>-b$", "no invierte"), (r"$\dfrac{a}{-2}>\dfrac{b}{-2}$", "no invierte al dividir por negativo"), (r"$a+1<b+1$", "invierte sin razón")),
+    S("01", "M", "A", r"Si $x<2$, ¿qué se puede afirmar de $-3x$?", r"$-3x>-6$", (r"$-3x<-6$", "no invierte"), (r"$-3x>6$", "error de signo"), (r"$-3x<6$", "error de signo y sentido")),
+    S("02", "B", "P", r"¿Qué intervalo representa a los números mayores que $-2$ y menores o iguales que $5$?", r"$\left]-2,5\right]$", (r"$\left[-2,5\right[$", "invierte los extremos"), (r"$\left[-2,5\right]$", "cierra ambos"), (r"$\left]-2,5\right[$", "abre ambos")),
+    S("02", "M", "P", r"¿Cómo se escribe «$x$ es a lo sumo $8$» como intervalo?", r"$\left]-\infty,8\right]$", (r"$\left]-\infty,8\right[$", "excluye el $8$"), (r"$\left[8,+\infty\right[$", "invierte"), (r"$\left]8,+\infty\right[$", "invierte y excluye")),
+    S("02", "M", "R", r"¿Cuántos números enteros hay en el intervalo $\left]-3,4\right]$?", r"$7$", (r"$8$", "incluye el $-3$"), (r"$6$", "excluye el $4$"), (r"$5$", "excluye ambos")),
+    S("03", "B", "R", r"¿Cuál es la solución de $4x-3>9$?", r"$x>3$", (r"$x>1{,}5$", "resta $3$ en vez de sumar"), (r"$x<3$", "invierte sin razón"), (r"$x>12$", "no divide")),
+    S("03", "M", "R", r"¿Cuál es la solución de $7-2x\le x-5$?", r"$x\ge4$", (r"$x\le4$", "no invierte"), (r"$x\ge-4$", "error de signo"), (r"$x\ge\dfrac{2}{3}$", "suma mal")),
+    S("03", "M", "R", r"¿Cuál es la solución de $3(x-1)<2(x+4)$?", r"$x<11$", (r"$x<5$", "distribuye mal"), (r"$x>11$", "invierte"), (r"$x<7$", "olvida un término")),
+    S("03", "A", "R", r"¿Cuál es el mayor entero que cumple $5x+2<3x+13$?", r"$5$", (r"$6$", "incluye el borde redondeado"), (r"$5{,}5$", "no es entero"), (r"$11$", "no divide")),
+    S("03", "A", "A", r"¿Cuál es la solución de $2(x+3)>2x+1$?", r"todos los números reales", (r"ningún número", "invierte"), (r"$x>5$", "resta mal"), (r"$x>0$", "confunde")),
+    S("04", "M", "R", r"¿Cuál es la solución de $\dfrac{x-1}{2}\ge3$?", r"$x\ge7$", (r"$x\ge5$", "resta $1$ en vez de sumar"), (r"$x\ge\dfrac72$", "no multiplica todo"), (r"$x\le7$", "invierte")),
+    S("04", "M", "R", r"¿Cuál es la solución de $-\dfrac{x}{3}+1<0$?", r"$x>3$", (r"$x<3$", "no invierte"), (r"$x>-3$", "error de signo"), (r"$x<-3$", "dos errores")),
+    S("04", "A", "R", r"¿Cuál es la solución de $\dfrac{x}{2}-\dfrac{x+1}{3}\le1$?", r"$x\le8$", (r"$x\le6$", "no distribuye el signo"), (r"$x\ge8$", "invierte"), (r"$x\le4$", "error de cálculo")),
+    S("05", "B", "M", r"Para participar en un juego se debe tener al menos $12$ años. ¿Qué desigualdad representa la edad $e$ permitida?", r"$e\ge12$", (r"$e>12$", "excluye el $12$"), (r"$e\le12$", "invierte"), (r"$e<12$", "invierte y excluye")),
+    S("05", "M", "M", r"Un ascensor soporta a lo más $600$ kg. Si va un operario de $80$ kg con cajas de $40$ kg, ¿cuántas cajas puede llevar como máximo?", r"$13$", (r"$15$", "olvida el operario"), (r"$14$", "redondea hacia arriba"), (r"$12$", "resta de más")),
+    S("05", "M", "M", r"Una prueba tiene notas $5{,}2$ y $4{,}6$. ¿Qué nota mínima necesita en la tercera para tener promedio al menos $5{,}0$?", r"$5{,}2$", (r"$5{,}0$", "copia el promedio"), (r"$4{,}9$", "promedia mal"), (r"$15{,}0$", "no resta")),
+    S("05", "A", "M", r"Un gimnasio A cobra $\$\,20.000$ de matrícula y $\$\,15.000$ mensuales; B no cobra matrícula y cobra $\$\,19.000$ mensuales. ¿Desde cuántos meses conviene A?", r"desde $6$ meses", (r"desde $5$ meses", "a los $5$ meses cuestan igual"), (r"desde $4$ meses", "divide mal"), (r"nunca conviene", "no compara")),
+    S("05", "A", "M", r"Un rectángulo tiene largo $12$ cm y su perímetro debe ser menor que $40$ cm. ¿Qué valores puede tener el ancho $a$?", r"$0<a<8$", (r"$a<28$", "olvida duplicar"), (r"$a<16$", "resta solo una vez"), (r"$a>8$", "invierte")),
+    S("05", "M", "M", r"Un taxi cobra $\$\,500$ más $\$\,150$ por cada $200$ m. Con $\$\,5.000$, ¿cuántos tramos de $200$ m se pueden pagar como máximo?", r"$30$", (r"$33$", "olvida la bajada"), (r"$36$", "suma la bajada"), (r"$3$", "error de posición")),
+    S("01", "A", "A", r"Si $a<b<0$, ¿cuál es verdadera?", r"$a^2>b^2$", (r"$a^2<b^2$", "ignora los signos"), (r"$\dfrac1a<\dfrac1b$", "no invierte al tomar recíprocos"), (r"$-a<-b$", "no invierte")),
+    S("02", "A", "A", r"¿Qué intervalo es la intersección de $\left[-1,6\right]$ y $\left]2,9\right[$?", r"$\left]2,6\right]$", (r"$\left[-1,9\right[$", "da la unión"), (r"$\left[2,6\right]$", "cierra mal"), (r"$\left]2,6\right[$", "abre mal")),
+    V("01", "M", r"Si se multiplican ambos lados de una desigualdad por $-1$, el sentido se invierte.", True, r"Por ejemplo, $2<3$ pero $-2>-3$."),
+    V("03", "B", r"$x=5$ es solución de $2x-1>8$.", True, r"$2\cdot5-1=9>8$."),
+    V("04", "M", r"La solución de $\dfrac{x}{2}>-3$ es $x>-6$.", True, r"Se multiplica por $2$, que es positivo."),
+    V("05", "M", r"«No más de $20$» se escribe $x\le20$.", True, r"Incluye el $20$ y los menores."),
+    T("03", "B", "Relaciona cada inecuación con su solución.", [(r"$x+4>6$", r"$x>2$"), (r"$3x\le12$", r"$x\le4$"), (r"$-x<1$", r"$x>-1$"), (r"$2x-1\ge5$", r"$x\ge3$")], [r"$x<-1$"]),
+    T("02", "M", "Relaciona cada intervalo con su desigualdad.", [(r"$\left[0,3\right[$", r"$0\le x<3$"), (r"$\left]-\infty,-1\right]$", r"$x\le-1$"), (r"$\left]4,+\infty\right[$", r"$x>4$")], [r"$x\ge4$"]),
+    T("04", "A", "Relaciona cada inecuación con su solución.", [(r"$\dfrac{x}{3}-1<1$", r"$x<6$"), (r"$-\dfrac{x}{2}\ge2$", r"$x\le-4$"), (r"$\dfrac{x+2}{4}>1$", r"$x>2$")], [r"$x\ge4$"]),
+    T("05", "M", "Relaciona cada expresión con su desigualdad.", [("como mínimo $18$", r"$x\ge18$"), ("menos de $18$", r"$x<18$"), ("más de $18$", r"$x>18$"), ("como máximo $18$", r"$x\le18$")], [r"$x=18$"]),
+    T("01", "M", r"Si $-1<x<3$, relaciona cada expresión con su rango.", [(r"$x+2$", r"entre $1$ y $5$"), (r"$2x$", r"entre $-2$ y $6$"), (r"$-x$", r"entre $-3$ y $1$")], [r"entre $-1$ y $3$"]),
+    T("05", "A", "Relaciona cada problema con su respuesta.", [("máximo de entradas de $\\$\\,3.500$ con $\\$\\,20.000$".replace("\\\\","\\"), "$5$"), ("mínimo de horas a $\\$\\,4.000$ para reunir $\\$\\,50.000$".replace("\\\\","\\"), "$13$"), ("máximo de cajas de $25$ kg en una camioneta de $300$ kg", "$12$")], ["$14$"]),
+]
