@@ -1554,6 +1554,611 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "3M-EST-COND-SM50",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un colegio, de $200$ estudiantes, $80$ usan lentes; de ellos, $50$ son mujeres. Si se elige al azar a alguien que usa lentes, ¿cuál es la probabilidad de que sea mujer?",
+   "alternativas": [
+    "$0{,}25$",
+    "$0{,}4$",
+    "$0{,}625$",
+    "$0{,}5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por el total",
+    "B": "da $P(\\text{lentes})$",
+    "D": "supone mitad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-SM51",
+   "subtema": "3M-EST-COND-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El $30\\%$ de los días llueve. Si llueve, el bus se atrasa con probabilidad $0{,}6$. ¿Cuál es la probabilidad de que llueva y el bus se atrase?",
+   "alternativas": [
+    "$0{,}9$",
+    "$0{,}18$",
+    "$0{,}6$",
+    "$0{,}3$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma",
+    "C": "da la condicional",
+    "D": "da la lluvia"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-SM52",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una fábrica tiene dos máquinas: A produce el $60\\%$ con $2\\%$ de fallas y B el $40\\%$ con $5\\%$ de fallas. ¿Qué porcentaje de la producción total falla?",
+   "alternativas": [
+    "$7\\%$",
+    "$3{,}5\\%$",
+    "$1{,}2\\%$",
+    "$3{,}2\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las tasas",
+    "B": "promedia sin ponderar",
+    "C": "considera solo A"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-SM53",
+   "subtema": "3M-EST-COND-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con los datos anteriores (A: $60\\%$, $2\\%$ fallas; B: $40\\%$, $5\\%$ fallas), si una pieza falla, ¿cuál es la probabilidad de que venga de B?",
+   "alternativas": [
+    "$0{,}625$",
+    "$0{,}4$",
+    "$0{,}05$",
+    "$0{,}375$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la producción de B",
+    "C": "da la tasa de B",
+    "D": "calcula para A"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF08",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "$P(A\\mid B)$ se lee «probabilidad de $A$ dado $B$».",
+   "valor": true,
+   "justificacion": "Es la notación de probabilidad condicional.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF09",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "En una tabla de doble entrada, $P(A\\mid B)$ se calcula dividiendo por el total de la columna o fila de $B$.",
+   "valor": true,
+   "justificacion": "Se restringe el espacio muestral a $B$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF10",
+   "subtema": "3M-EST-COND-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$, con $P(B)>0$.",
+   "valor": true,
+   "justificacion": "Es la definición de probabilidad condicional.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF11",
+   "subtema": "3M-EST-COND-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si $P(A\\cap B)=0{,}12$ y $P(B)=0{,}4$, entonces $P(A\\mid B)=0{,}048$.",
+   "valor": false,
+   "justificacion": "$P(A\\mid B)=\\dfrac{0{,}12}{0{,}4}=0{,}3$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF12",
+   "subtema": "3M-EST-COND-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "En un árbol, las ramas que salen de un mismo nodo suman $1$.",
+   "valor": true,
+   "justificacion": "Representan todos los resultados posibles desde ese punto.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF13",
+   "subtema": "3M-EST-COND-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Para obtener la probabilidad de un camino del árbol se suman las probabilidades de sus ramas.",
+   "valor": false,
+   "justificacion": "Se multiplican.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF14",
+   "subtema": "3M-EST-COND-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Dos eventos mutuamente excluyentes con probabilidades positivas no son independientes.",
+   "valor": true,
+   "justificacion": "$P(A\\cap B)=0\\neq P(A)P(B)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF15",
+   "subtema": "3M-EST-COND-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si $A$ y $B$ son independientes, también lo son $A$ y $B^c$.",
+   "valor": true,
+   "justificacion": "$P(A\\cap B^c)=P(A)-P(A)P(B)=P(A)P(B^c)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF16",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La probabilidad total suma las probabilidades de un evento a través de todos los caminos que llevan a él.",
+   "valor": true,
+   "justificacion": "$P(B)=\\sum P(A_i)P(B\\mid A_i)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF17",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Para usar la probabilidad total, los eventos $A_i$ deben formar una partición del espacio muestral.",
+   "valor": true,
+   "justificacion": "Deben ser excluyentes y cubrir todos los casos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF18",
+   "subtema": "3M-EST-COND-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si una enfermedad es muy rara, un test positivo puede tener baja probabilidad de indicar enfermedad, aunque el test sea bueno.",
+   "valor": true,
+   "justificacion": "Los falsos positivos pueden superar a los verdaderos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF19",
+   "subtema": "3M-EST-COND-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "$P(A\\mid B)$ y $P(B\\mid A)$ son iguales cuando $P(A)=P(B)$.",
+   "valor": true,
+   "justificacion": "Ambas valen $\\dfrac{P(A\\cap B)}{P(A)}$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-VF20",
+   "subtema": "3M-EST-COND-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Confundir $P(A\\mid B)$ con $P(B\\mid A)$ es un error frecuente en la interpretación de pruebas judiciales y médicas.",
+   "valor": true,
+   "justificacion": "Es la llamada falacia del fiscal.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP03",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Tabla: Hombres (fuma $10$, no fuma $40$); Mujeres (fuma $6$, no fuma $44$). Relaciona.",
+   "columna_a": [
+    "$P(\\text{fuma}\\mid\\text{hombre})$",
+    "$P(\\text{fuma}\\mid\\text{mujer})$",
+    "$P(\\text{hombre}\\mid\\text{fuma})$",
+    "$P(\\text{fuma})$"
+   ],
+   "columna_b": [
+    "$0{,}1$",
+    "$0{,}2$",
+    "$0{,}625$",
+    "$0{,}12$",
+    "$0{,}16$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "d",
+    "3": "c",
+    "4": "e"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP04",
+   "subtema": "3M-EST-COND-02",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "$P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\\cap B)=0{,}1$. Relaciona.",
+   "columna_a": [
+    "$P(A\\mid B)$",
+    "$P(B\\mid A)$",
+    "$P(A\\cup B)$"
+   ],
+   "columna_b": [
+    "$0{,}2$",
+    "$0{,}8$",
+    "$0{,}9$",
+    "$0{,}25$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "a",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP05",
+   "subtema": "3M-EST-COND-03",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Urna con $4$ rojas y $6$ azules; se sacan dos sin reposición. Relaciona.",
+   "columna_a": [
+    "roja y luego roja",
+    "azul y luego azul",
+    "roja y luego azul"
+   ],
+   "columna_b": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{4}{15}$",
+    "$\\dfrac{4}{25}$",
+    "$\\dfrac{2}{15}$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "a",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP06",
+   "subtema": "3M-EST-COND-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada condición con su conclusión.",
+   "columna_a": [
+    "$P(A\\mid B)=P(A)$",
+    "$P(A\\cap B)=0$",
+    "$P(A\\mid B)>P(A)$"
+   ],
+   "columna_b": [
+    "$A$ y $B$ son independientes",
+    "$A$ es imposible",
+    "$A$ y $B$ son excluyentes",
+    "$B$ favorece a $A$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "c",
+    "3": "d"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP07",
+   "subtema": "3M-EST-COND-06",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Enfermedad con prevalencia $1\\%$; test con $90\\%$ de sensibilidad y $5\\%$ de falsos positivos. Relaciona.",
+   "columna_a": [
+    "positivos verdaderos (por cada $1.000$)",
+    "falsos positivos (por cada $1.000$)",
+    "$P(\\text{enfermo}\\mid\\text{positivo})$"
+   ],
+   "columna_b": [
+    "$90\\%$",
+    "$\\approx15\\%$",
+    "$9$",
+    "$\\approx50$"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "d",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP08",
+   "subtema": "3M-EST-COND-05",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Dos urnas: se elige una al azar. Urna 1: $P(\\text{roja})=0{,}3$; urna 2: $P(\\text{roja})=0{,}7$. Relaciona.",
+   "columna_a": [
+    "$P(\\text{roja})$",
+    "$P(\\text{urna 1 y roja})$",
+    "$P(\\text{urna 2 y roja})$"
+   ],
+   "columna_b": [
+    "$0{,}5$",
+    "$1$",
+    "$0{,}15$",
+    "$0{,}35$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "c",
+    "3": "d"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP09",
+   "subtema": "3M-EST-COND-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada frase con su notación.",
+   "columna_a": [
+    "probabilidad de $A$ sabiendo que ocurrió $B$",
+    "probabilidad de que ocurran $A$ y $B$",
+    "probabilidad de que ocurra $A$ o $B$"
+   ],
+   "columna_b": [
+    "$P(A\\cap B)$",
+    "$P(A^c)$",
+    "$P(A\\cup B)$",
+    "$P(A\\mid B)$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "a",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-COND-TP10",
+   "subtema": "3M-EST-COND-07",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada situación con el concepto que la explica.",
+   "columna_a": [
+    "un test positivo en una enfermedad rara",
+    "dos lanzamientos de una moneda",
+    "sacar cartas sin devolverlas"
+   ],
+   "columna_b": [
+    "dependencia",
+    "regla de Laplace con reposición",
+    "teorema de Bayes",
+    "independencia"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "d",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
   }
  ]
 }

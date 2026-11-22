@@ -1598,6 +1598,571 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "3M-EST-DISP-SM51",
+   "subtema": "3M-EST-DISP-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan botellas de $500$ mL. La A tiene desviación estándar $2$ mL y la B, $8$ mL, con igual media. ¿Cuál es más confiable?",
+   "alternativas": [
+    "la B, porque varía más",
+    "son iguales, porque tienen igual media",
+    "no se puede saber",
+    "la A, porque sus llenados varían menos"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte",
+    "B": "ignora la dispersión",
+    "C": "no interpreta"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-SM52",
+   "subtema": "3M-EST-DISP-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un curso tiene estatura media $160$ cm ($\\sigma=8$) y masa media $55$ kg ($\\sigma=6$). ¿Qué variable es relativamente más dispersa?",
+   "alternativas": [
+    "la estatura, porque $8>6$",
+    "son iguales",
+    "la masa, con $CV\\approx10{,}9\\%$",
+    "la estatura, con $CV=20\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "compara $\\sigma$ con distinta unidad",
+    "B": "no calcula",
+    "D": "calcula mal"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-SM53",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Dos inversiones tienen rentabilidad media $6\\%$; la A con $\\sigma=1\\%$ y la B con $\\sigma=5\\%$. ¿Qué afirmación es correcta?",
+   "alternativas": [
+    "la B es más riesgosa",
+    "la A es más riesgosa",
+    "la B rinde más",
+    "ambas tienen el mismo riesgo"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte",
+    "C": "confunde dispersión con media",
+    "D": "ignora $\\sigma$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF09",
+   "subtema": "3M-EST-DISP-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "El rango es la diferencia entre el dato mayor y el menor.",
+   "valor": true,
+   "justificacion": "Es su definición.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF10",
+   "subtema": "3M-EST-DISP-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "El rango es muy sensible a los datos atípicos.",
+   "valor": true,
+   "justificacion": "Depende solo de los extremos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF11",
+   "subtema": "3M-EST-DISP-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La desviación media es el promedio de las distancias de los datos a la media.",
+   "valor": true,
+   "justificacion": "$DM=\\dfrac{\\sum|x_i-\\bar x|}{n}$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF12",
+   "subtema": "3M-EST-DISP-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "La suma de las desviaciones $x_i-\\bar x$, sin valor absoluto, siempre es $0$.",
+   "valor": true,
+   "justificacion": "Las desviaciones positivas y negativas se compensan.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF13",
+   "subtema": "3M-EST-DISP-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La varianza de $2$, $4$, $6$ es $\\dfrac83$.",
+   "valor": true,
+   "justificacion": "Media $4$; $\\dfrac{4+0+4}{3}=\\dfrac83$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF14",
+   "subtema": "3M-EST-DISP-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Si cada dato se multiplica por $3$, la varianza se multiplica por $3$.",
+   "valor": false,
+   "justificacion": "Se multiplica por $9$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF15",
+   "subtema": "3M-EST-DISP-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si cada dato se multiplica por $3$, la desviación estándar se multiplica por $3$.",
+   "valor": true,
+   "justificacion": "$\\sigma(3X)=3\\sigma(X)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF16",
+   "subtema": "3M-EST-DISP-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "En una tabla de frecuencias, la varianza se calcula ponderando cada desviación al cuadrado por su frecuencia.",
+   "valor": true,
+   "justificacion": "$\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF17",
+   "subtema": "3M-EST-DISP-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "El coeficiente de variación no tiene unidad de medida.",
+   "valor": true,
+   "justificacion": "Es el cociente entre $\\sigma$ y $\\bar x$, con la misma unidad.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF18",
+   "subtema": "3M-EST-DISP-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Un coeficiente de variación de $5\\%$ indica datos más homogéneos que uno de $25\\%$.",
+   "valor": true,
+   "justificacion": "Menor $CV$ significa menor dispersión relativa.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF19",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Para elegir entre dos proveedores con igual tiempo medio de entrega conviene el de menor desviación estándar.",
+   "valor": true,
+   "justificacion": "Sus entregas son más predecibles.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-VF20",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "A",
+   "enunciado": "Dos conjuntos con la misma media y la misma desviación estándar tienen necesariamente los mismos datos.",
+   "valor": false,
+   "justificacion": "Por ejemplo, $\\{1,3\\}$ y $\\{1,1,3,3\\}$ tienen media $2$ y desviación estándar $1$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP03",
+   "subtema": "3M-EST-DISP-03",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada conjunto con su varianza.",
+   "columna_a": [
+    "$5$, $5$, $5$",
+    "$1$, $3$",
+    "$2$, $4$, $6$",
+    "$0$, $4$"
+   ],
+   "columna_b": [
+    "$4$",
+    "$\\dfrac83$",
+    "$1$",
+    "$0$",
+    "$2$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "c",
+    "3": "b",
+    "4": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP04",
+   "subtema": "3M-EST-DISP-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada varianza con su desviación estándar.",
+   "columna_a": [
+    "$9$",
+    "$16$",
+    "$2{,}25$",
+    "$0{,}04$"
+   ],
+   "columna_b": [
+    "$3$",
+    "$81$",
+    "$0{,}2$",
+    "$4$",
+    "$1{,}5$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "d",
+    "3": "e",
+    "4": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP05",
+   "subtema": "3M-EST-DISP-06",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Relaciona cada caso con su coeficiente de variación.",
+   "columna_a": [
+    "$\\bar x=50$, $\\sigma=5$",
+    "$\\bar x=20$, $\\sigma=5$",
+    "$\\bar x=80$, $\\sigma=4$"
+   ],
+   "columna_b": [
+    "$5\\%$",
+    "$4\\%$",
+    "$25\\%$",
+    "$10\\%$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "c",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP06",
+   "subtema": "3M-EST-DISP-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Datos: $2$, $5$, $7$, $8$, $10$, $13$, $20$. Relaciona.",
+   "columna_a": [
+    "rango",
+    "$Q_1$",
+    "$Q_3$",
+    "rango intercuartílico"
+   ],
+   "columna_b": [
+    "$10$",
+    "$18$",
+    "$8$",
+    "$5$",
+    "$13$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "d",
+    "3": "e",
+    "4": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP07",
+   "subtema": "3M-EST-DISP-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada transformación de los datos con su efecto en $\\sigma$.",
+   "columna_a": [
+    "sumar $10$ a cada dato",
+    "multiplicar cada dato por $2$",
+    "multiplicar cada dato por $-1$"
+   ],
+   "columna_b": [
+    "no cambia (valor absoluto)",
+    "no cambia",
+    "se hace negativa",
+    "se duplica"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "d",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP08",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada decisión con la medida que la apoya.",
+   "columna_a": [
+    "elegir el bus con horario más regular",
+    "comparar dispersión de sueldos en pesos y en dólares",
+    "resumir la dispersión con datos atípicos"
+   ],
+   "columna_b": [
+    "coeficiente de variación",
+    "menor desviación estándar",
+    "rango intercuartílico",
+    "la moda"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "a",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP09",
+   "subtema": "3M-EST-DISP-02",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Datos $1$, $3$, $5$, $7$ (media $4$). Relaciona.",
+   "columna_a": [
+    "desviación media",
+    "varianza",
+    "rango"
+   ],
+   "columna_b": [
+    "$6$",
+    "$5$",
+    "$4$",
+    "$2$"
+   ],
+   "pares": {
+    "1": "d",
+    "2": "b",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "3M-EST-DISP-TP10",
+   "subtema": "3M-EST-DISP-05",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Tabla: valor $1$ con $f=2$, valor $3$ con $f=6$, valor $5$ con $f=2$. Relaciona.",
+   "columna_a": [
+    "media",
+    "varianza",
+    "$n$"
+   ],
+   "columna_b": [
+    "$10$",
+    "$3$",
+    "$1{,}6$",
+    "$2$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "c",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
   }
  ]
 }
