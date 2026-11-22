@@ -46,7 +46,7 @@ ITEMS = [
     # 07 compuestos
     S("07", "M", "R", r"Un cuerpo está formado por dos cubos de $3$ cm puestos uno sobre otro. ¿Cuál es su volumen?", r"$54$ cm$^3$", (r"$27$ cm$^3$", "cuenta uno"), (r"$108$ cm$^3$", "calcula el área"), (r"$18$ cm$^3$", "suma aristas")),
     S("07", "M", "R", r"Una pieza en forma de L se descompone en un paralelepípedo de $4\times2\times3$ y otro de $2\times2\times3$. ¿Cuál es su volumen total?", r"$36$ cm$^3$", (r"$24$ cm$^3$", "cuenta uno"), (r"$12$ cm$^3$", "cuenta solo el pequeño"), (r"$288$ cm$^3$", "multiplica los volúmenes")),
-    S("07", "A", "R", r"A un cubo de $6$ cm se le hace un agujero cilíndrico de radio $1$ cm que lo atraviesa. ¿Cuál es el volumen restante? (usa $\pi\approx3$)", r"$198$ cm$^3$", (r"$216$ cm$^3$", "no resta"), (r"$210$ cm$^3$", r"resta solo $\pi$"), (r"$234$ cm$^3$", "suma")),
+    S("07", "A", "R", r"A un cubo de $6$ cm se le hace un agujero cilíndrico de radio $1$ cm que lo atraviesa. ¿Cuál es el volumen restante? (usa $\pi\approx3$)", r"$198$ cm$^3$", (r"$216$ cm$^3$", "no resta"), (r"$213$ cm$^3$", r"resta solo $\pi$"), (r"$234$ cm$^3$", "suma")),
     S("07", "A", "M", r"Un edificio de juguete es un cubo de $10$ cm con un prisma triangular encima (techo) de base $10$ cm, altura $4$ cm y largo $10$ cm. ¿Volumen total?", r"$1.200$ cm$^3$", (r"$1.400$ cm$^3$", "olvida dividir el techo por $2$"), (r"$1.000$ cm$^3$", "olvida el techo"), (r"$200$ cm$^3$", "da solo el techo")),
     # 08 problemas
     S("08", "M", "M", r"Un acuario de $50\times30\times40$ cm se llena hasta $\dfrac34$. ¿Cuántos litros contiene?", r"$45$ L", (r"$60$ L", "lo llena entero"), (r"$4{,}5$ L", "error de conversión"), (r"$450$ L", "error de conversión")),
