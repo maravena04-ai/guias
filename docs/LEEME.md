@@ -1,4 +1,4 @@
-# @modopaesmate · Eje Números
+# @modopaesmate · Guía técnica (los 4 ejes)
 
 La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se genera a partir de ellos.
 
@@ -19,7 +19,7 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. En `docs/historico/` quedan las propuestas, pendientes e informes de la migración, ya aplicados. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
-Por ahora solo 7° básico está migrado (estado `migrado` en `numeros.json`). Los demás niveles se siguen produciendo con las fábricas.
+Los cuatro ejes y los seis niveles (7° básico a 4° medio) están migrados a datos. La portada del repositorio es `README.md`.
 
 ## Uso diario
 
