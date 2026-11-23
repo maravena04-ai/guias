@@ -39,8 +39,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
    procedimiento se evalúa con puntaje. (`armar_guia.tex_receta`)
 9. **Ajuste al pie de página.** Si una pregunta salta de página, su cuadrícula se achica (hasta la mitad, mínimo
-   1 cm) para que quepa. Si no alcanza, la pregunta anterior crece a lo más 1 cm; el resto del hueco queda en blanco.
-   El espacio no se infla para llenar la página. (`herramientas/ajuste_paginas.py`, `CRECE_MAX`)
+   1 cm) para que quepa. Si no alcanza, la cuadrícula de la pregunta anterior se extiende hasta el pie: el espacio
+   libre queda siempre cuadriculado, nunca en blanco. (`herramientas/ajuste_paginas.py`)
 
 ## Selección de preguntas
 
