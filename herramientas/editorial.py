@@ -57,6 +57,34 @@ def objetivos_guia(r, subs, teo, nom, cats=None):
     return grupos
 
 
+def objetivo_breve(r, cats):
+    """Objetivo de aprendizaje en una oración (pruebas, tickets, alternativas): el del docente (receta "objetivo") o
+    una recomendación desde los contenidos, no desde cada temática, para que el recuadro no ocupe la página."""
+    if r.get("objetivo"):
+        o = r["objetivo"]
+        return o if isinstance(o, str) else " ".join(o)
+    temas = []
+    for c in cats:
+        tit = c["titulo"]
+        if ":" in tit:  # "Números enteros: multiplicación y división" -> "multiplicación y división de números enteros"
+            a, b = (x.strip() for x in tit.split(":", 1))
+            tit = b + " de " + O._baja(a)
+        temas.append(O._baja(tit))
+    temas = list(dict.fromkeys(temas))
+    t = temas[0] if len(temas) == 1 else ", ".join(temas[:-1]) + (", y " if len(temas) == 2 else " y ") + temas[-1]
+    return "Resolver ejercicios y problemas de " + t + "."
+
+
+def bases_breve(r, cats):
+    """Bases Curriculares en una línea: el OA que escribe el docente (receta "oa") o el resumen de cada OA."""
+    if r.get("oa"):
+        return L.tx(r["oa"])
+    niveles = len({c["nivel"] for c in cats}) > 1
+    oas = list(dict.fromkeys((c["oa_numero"] + (f" ({L.NIVEL_TEXTO[c['nivel']]})" if niveles else ""),
+                              c.get("oa_resumen") or c.get("oa_oficial", "")[:120]) for c in cats))
+    return "; ".join(f"\\textbf{{{n}:}} {t.rstrip('.')}" for n, t in oas) + "."
+
+
 def objetivo_texto(grupos):
     """El objetivo de aprendizaje en una línea (recuadro de los tickets, pruebas y guías de alternativas)."""
     return " ".join((f"\\textbf{{{t}:}} " if t else "") + " ".join(a) for t, a in grupos)

@@ -477,13 +477,9 @@ def tex_receta(r, docente):
 def _plataforma(tex, r, cats, sel):
     """Aspecto de la plataforma (solo guías con hoja): ver \\estiloplataforma en modopaes.sty."""
     pre = [r"\estiloplataforma", *L.colores_tex(r)]
-    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", "")) for c in cats))
-    if all(t for _, t in oas):
-        pre.append(r"\def\objetivohoja{" + "; ".join(f"\\textbf{{{n}:}} {t}" for n, t in oas) + "}")
     import editorial as E
-    teo = datos_receta(r)[1]
-    objs = E.objetivos_guia(r, list(dict.fromkeys(r["subtemas"])), teo, nombres_subtemas(), cats)
-    pre.append(r"\def\objetivoguia{" + L.tx(E.objetivo_texto(objs)) + "}")
+    pre.append(r"\def\objetivohoja{" + E.bases_breve(r, cats) + "}")
+    pre.append(r"\def\objetivoguia{" + L.tx(E.objetivo_breve(r, cats)) + "}")
     if r["tipo"] == "prueba":
         pts = len(sel["sm"]) + len(sel["vf"]) + sum(len(t.get("columna_a", [])) for t in sel["tp"]) + 3 * len(sel["ej"])
         pre.append(r"\def\puntajehoja{" + str(pts) + " pts}")
