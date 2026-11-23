@@ -6,8 +6,8 @@ y corrige (todas las de una pasada a la vez, hasta que no quede nada que achicar
 
 1. Si achicando el espacio de respuesta de la pregunta que saltó (como mucho a la mitad y nunca bajo 1 cm) cabe en
    el hueco, se achica y la pregunta sube a la página anterior.
-2. Si no, el hueco se entrega a la pregunta anterior: su espacio de respuesta crece hasta el pie de la página, así
-   no queda blanco sin uso.
+2. Si no, la pregunta anterior crece a lo más 1 cm (CRECE_MAX). El espacio de cada pregunta se anticipa a su
+   respuesta (latex.alto_respuesta): no se infla para tapar el blanco al pie.
 
 3. Si lo que saltó no es una pregunta sino un bloque que no se achica (un título de tema, el apartado de
    construcción, un ejercicio de dibujo), se achican los espacios de respuesta de todas las preguntas de la página
@@ -24,6 +24,7 @@ import subprocess
 CM = 1864679.8  # sp por cm
 MIN_CM, MIN_FRAC = 1.0, 0.5  # un espacio achicado nunca baja de 1 cm ni de la mitad del original
 HUECO_MIN = 1.5  # cm: huecos menores no se tocan
+CRECE_MAX = 1.0  # cm: lo más que crece una cuadrícula para tapar un hueco (el espacio se anticipa a la respuesta)
 PAD = 0.35  # cm: del final de la cuadrícula al borde inferior de la caja de la pregunta
 SEP = 0.65  # cm: separación entre dos preguntas
 TOPE = 2.5  # cm: la pregunta que saltó empieza a lo más a esta distancia del borde superior del texto
@@ -192,7 +193,7 @@ def _bloques_arriba(d, trabajo, pre, esp, orig, env, ampliadas):
     for j, (k, hueco) in fallidos.items():
         if hueco is not None and hueco >= HUECO_MIN:
             ampliadas[k] = (ampliadas.get(k, (None,))[0], esp[k])
-            esp[k] = round(esp[k] + hueco - 0.3, 2)
+            esp[k] = round(esp[k] + min(CRECE_MAX, hueco - 0.3), 2)
             hechos += 1
     return hechos
 
@@ -298,7 +299,7 @@ def ajustar(ruta, env):
         # los huecos que no se pueden cerrar pasan a la pregunta anterior (no mueve nada más)
         for k, hueco in extender:
             ampliadas.setdefault(k, (fin[k][0], esp[k]))
-            esp[k] = round(esp[k] + hueco - 0.3, 2)
+            esp[k] = round(esp[k] + min(CRECE_MAX, hueco - 0.3), 2)
             extendidos.add(k)
         hechos += len(extender)
         if not achicar:

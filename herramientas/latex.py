@@ -164,34 +164,68 @@ ALTO_EST = {"linea": 1.5, "corto": 2.5, "medio": 3.5, "largo": 4.5}
 _UNIR = re.compile(r"^\s*(?:Une|Relaciona|Asocia)\b", re.I)
 
 
+_OPS = re.compile(r"(?<=[\w)\]}²³])\s*[-+·×÷:/=]\s*(?=[\w(\[{-])|[(\[]")
+
+
+def _pasos(enun):
+    """Pasos de cálculo que pide la expresión: operaciones entre términos y paréntesis o corchetes que abrir."""
+    m = re.split(r",?\s+(?:si|para|con|cuando)\s+", enun, maxsplit=1)
+    expr = m[0]
+    return len(_OPS.findall(expr)) + (1 if len(m) > 1 else 0)  # valorizar: reemplazar es un paso más
+
+
+def _redondear(a):
+    return round(max(1.0, a) * 2) / 2
+
+
 def alto_respuesta(e):
-    """Alto (cm) del espacio para responder, según lo que el estudiante debe escribir: el largo de la respuesta del
-    solucionario y el tipo de pregunta. Preguntas directas (representa, escribe, ordena, ¿cuál...?) con respuesta corta
-    llevan una o dos líneas; las que piden explicar llevan al menos 2,5 cm; los cálculos y problemas, lo que estima
-    herramientas/web/estimar.py, sin bajar de lo que ocupa la respuesta. Devuelve "recta" o "grafico" si corresponde."""
+    """Alto (cm) de la cuadrícula para responder, anticipado desde la respuesta del solucionario (regla 7 de
+    docs/REGLAS_GUIAS.md). Se mira la instrucción de la sección y el enunciado:
+    - unir con líneas: sin cuadrícula; recta numérica o plano: se dibujan; dibujar o construir: lo que estima
+      herramientas/web/estimar.py.
+    - respuesta directa (indica, escribe, clasifica, identifica, ¿cuál...?): lo que ocupa la respuesta escrita
+      (1 cm por cada línea de unos 60 caracteres, más medio cm de holgura).
+    - explicar o justificar: la respuesta más una línea, mínimo 2 cm.
+    - cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 0,5 cm por cada paso
+      (operación, paréntesis o reemplazo) que hay que escribir.
+    - problema con contexto: la respuesta, el planteamiento y una línea por paso, mínimo 2 cm.
+    Nunca más que la estimación de estimar.py y siempre en múltiplos de 0,5 cm. Devuelve "recta" o "grafico" si
+    corresponde."""
     if e.get("_esp") in ("recta", "grafico"):
         return e["_esp"]
-    if _UNIR.search(e.get("enunciado", "")) and "(i)" in e.get("enunciado", ""):
-        return 0  # se responde uniendo con líneas: no lleva cuadrícula
-    n = len(_visible(e.get("solucion")))
-    sol = 1.0 if n <= 30 else 1.5 if n <= 70 else 2.5 if n <= 140 else 3.5 if n <= 250 else 4.5
-    est = ALTO_EST.get(e.get("_esp"), 2.5)  # nunca más que la estimación de herramientas/web/estimar.py
     enun = e.get("enunciado", "")
-    if re.search(r"(?:representa|ubica|marca)[^.?]*recta num[ée]rica", enun, re.I) and "[[fig:" not in enun:
+    ins = e.get("instruccion") or ""
+    txt = ins + " " + enun
+    if _UNIR.search(enun) and "(i)" in enun:
+        return 0  # se responde uniendo con líneas: no lleva cuadrícula
+    est = ALTO_EST.get(e.get("_esp"), 2.5)
+    if re.search(r"(?:representa|ubica|marca)[^.?]*recta num[ée]rica", txt, re.I) and "[[fig:" not in enun:
         return "recta"
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
         return est
-    if _EXPLICA.search(enun):
-        return max(2.5, min(sol, est))
-    if _DIRECTO.search(enun) and len(_visible(enun)) < 220:
-        return min(sol, est)
-    if "?" in enun and not _CALCULA.search(enun):  # pregunta de respuesta breve
-        return max(1.5, min(sol, est))
-    return est
+    n = len(_visible(e.get("solucion")))
+    lineas = max(1, -(-n // 60))
+    sol = 0.5 + 1.0 * lineas  # escribir la respuesta
+    venun = _visible(enun)
+    if _EXPLICA.search(txt):
+        return min(est, _redondear(max(2.0, sol + 1.0)))
+    contexto = len(venun) > 90 or "?" in enun
+    if contexto and (_CALCULA.search(txt) or re.search(r"\d", venun)):
+        pasos = max(1, _pasos(venun) // 2)
+        return min(est, _redondear(max(2.0, sol + 0.5 * pasos + 0.5)))
+    if _DIRECTO.search(ins or enun) and not _CALCULA.search(ins or enun):
+        return min(est, _redondear(sol))
+    if _CALCULA.search(txt) or re.search(r"\b(?:valoriza|reduce|elimina|opera)", txt, re.I):
+        return min(est, _redondear(sol + 0.5 * _pasos(venun)))
+    if "?" in enun:  # pregunta de respuesta breve
+        return min(est, _redondear(max(1.5, sol)))
+    return min(est, _redondear(sol + 1.0))
 
 
-def espacio_respuesta(e):
+def espacio_respuesta(e, minimo=0):
     a = alto_respuesta(e)
+    if isinstance(a, (int, float)) and a and minimo:
+        a = max(a, minimo)
     if not a:
         return r"\par\medskip"
     return espacio_tex(a) if isinstance(a, str) else f"\\par\\vspace{{{a}cm}}"

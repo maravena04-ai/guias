@@ -423,7 +423,9 @@ def tex_receta(r, docente):
     if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
         sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
     if not docente and r.get("espacio_respuesta"):
-        sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e) if r.get("hoja") else L.espacio_tex(e["_esp"]))
+        # en una prueba el desarrollo se evalúa con puntaje: al menos 3,5 cm para mostrar el procedimiento
+        minimo = 3.5 if r["tipo"] == "prueba" else 0
+        sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e, minimo) if r.get("hoja") else L.espacio_tex(e["_esp"]))
                     for e in sel["ej"]]
     dur = f" \\textbullet\\ unos {minutos(sel)} minutos" if sel["ej"] and 0 < minutos(sel) <= 120 else ""
     nom = nombres_subtemas()
@@ -587,8 +589,8 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
         if instr:
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
-        parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}\\par\\vspace{{2.5cm}}"
-                  for e in grupo]
+        parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}"
+                  + (r"\par\medskip" if docente else L.espacio_respuesta(e, 3.5)) for e in grupo]
         parte.append(r"\end{enumerate}")
         n += len(grupo)
         orden += grupo
