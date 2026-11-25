@@ -7,6 +7,18 @@ import os
 import re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Ejercicios después de cada explicación (regla 14 de docs/REGLAS_GUIAS.md): los elige el docente, número par de
+# 6 a 20, para que queden en filas completas de dos columnas.
+EJ_MIN, EJ_MAX = 6, 20
+
+
+def cantidad_ejercicios(n, donde="ejercicios_por_subtema"):
+    """Valida la cantidad de ejercicios que el docente pidió tras una explicación; termina con un mensaje claro."""
+    if isinstance(n, bool) or not isinstance(n, int) or not (EJ_MIN <= n <= EJ_MAX) or n % 2:
+        raise SystemExit(f"{donde}: {n!r} no es válido. Elige un número par de {EJ_MIN} a {EJ_MAX} "
+                         f"(6, 8, 10, …, 20) para que los ejercicios queden en dos columnas.")
+    return n
 LETRAS = "ABCD"
 
 # Texto de nivel en las plantillas (tarea 2.5: en los datos solo se guarda el código).
@@ -178,7 +190,7 @@ def _redondear(a):
     return round(max(1.0, a) * 2) / 2
 
 
-def alto_respuesta(e):
+def alto_respuesta(e, ancho=1.0):
     """Alto (cm) de la cuadrícula para responder, anticipado desde la respuesta del solucionario (regla 7 de
     docs/REGLAS_GUIAS.md). Se mira la instrucción de la sección y el enunciado:
     - unir con líneas: sin cuadrícula; recta numérica o plano: se dibujan; dibujar o construir: lo que estima
@@ -190,7 +202,8 @@ def alto_respuesta(e):
       (operación, paréntesis o reemplazo) que hay que escribir.
     - problema con contexto: la respuesta, el planteamiento y una línea por paso, mínimo 2 cm.
     Nunca más que la estimación de estimar.py y siempre en múltiplos de 0,5 cm. Devuelve "recta" o "grafico" si
-    corresponde."""
+    corresponde. ancho: fracción del ancho de la página que tiene la pregunta (0.5 en dos columnas: la mitad de
+    caracteres por línea, así que la respuesta escrita ocupa más líneas)."""
     if e.get("_esp") in ("recta", "grafico"):
         return e["_esp"]
     enun = e.get("enunciado", "")
@@ -204,7 +217,8 @@ def alto_respuesta(e):
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
         return est
     n = len(_visible(e.get("solucion")))
-    lineas = max(1, -(-n // 60))
+    por_linea = max(20, int(60 * ancho))
+    lineas = max(1, -(-n // por_linea))
     sol = 0.5 + 1.0 * lineas  # escribir la respuesta
     venun = _visible(enun)
     if _EXPLICA.search(txt):

@@ -1,9 +1,9 @@
 % =====================================================================
 %  editorial.sty · Estilo editorial de las guías teórico-prácticas de la plataforma
 %  Mezcla la ficha de trabajo del docente (explicación en párrafos, pasos a seguir, ejemplos resueltos paso a paso,
-%  ejercicios en una columna con cuadrícula) con el formato de guía de estudio de editorial: cajas con título
+%  ejercicios en dos columnas con cuadrícula) con el formato de guía de estudio de editorial: cajas con título
 %  (Definición, Propiedad, Ejemplo resuelto, Error frecuente, Estrategia), objetivos al inicio, preguntas en recuadro
-%  numerado, "Ponte a prueba", hoja de respuestas y solucionario comentado. Sin portada, índice ni columnas.
+%  numerado, "Ponte a prueba", hoja de respuestas y solucionario comentado. Sin portada ni índice.
 %  Se carga después de modopaes (armar_guia.py / editorial.py) y se activa con \estiloeditorial{color}.
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
@@ -56,6 +56,54 @@
     at ([xshift=17pt, yshift=-17pt]frame.north west) {\theedpreg};
     \if\relax\detokenize{#1}\relax\else\node[fill=white, inner xsep=3pt, inner ysep=1pt, anchor=east]
       at ([xshift=-10pt]frame.north east) {\tikz{\edpuntos{#1}}};\fi}}
+
+% ---------- Ejercicios en dos columnas (regla 14 de docs/REGLAS_GUIAS.md) ----------
+% \edfila{dif1}{enunciado1}{alto1}{dif2}{enunciado2}{alto2}{alto base}{\espacioresp{alto}}
+% Una fila con dos preguntas lado a lado. Antes de dibujar, mide el alto de cada enunciado en su media columna y
+% calcula la cuadrícula de cada una para que las dos queden con la respuesta que necesitan (alto1, alto2 en cm) y
+% terminen exactamente a la misma altura: el recuadro más bajo completa con cuadrícula, nunca con blanco.
+% El último argumento es el único \espacioresp de la fila, el que mide y corrige ajuste_paginas.py: si lo achica o
+% lo agranda respecto del alto base, las dos cuadrículas cambian en lo mismo. Sin él (versión docente) los dos
+% recuadros solo se igualan en alto.
+\newlength\edcolw \newlength\edfilhA \newlength\edfilhB \newlength\edfilgA \newlength\edfilgB \newlength\edfilD
+\newsavebox\edfilbox
+\newcommand{\edcuad}[1]{\par\nopagebreak\smallskip\noindent\begin{tikzpicture}
+  \draw[uc!16, step=0.5cm, very thin] (0,0) grid (\linewidth, #1);
+  \draw[uc!40, rounded corners=2pt] (0,0) rectangle (\linewidth, #1);\end{tikzpicture}}
+\makeatletter
+% (\penalty0: la fila puede empezar página aunque la marca de ajuste_paginas que la precede lleve \nobreak)
+\newcommand{\edfila}[8]{\par\penalty\z@\begingroup
+  \setlength\edcolw{\dimexpr(\linewidth-0.45cm)/2\relax}%
+  \def\edgrafmax{4cm}% en media columna, la figura va bajo el enunciado, a lo más de 4 cm de alto
+  \renewcommand{\ejfig}[2]{##1\par\smallskip{\centering\adjustbox{max width=\linewidth, max totalheight=4cm}{##2}\par}}%
+  \gdef\edfilalto{}\gdef\edfilmarca{}%
+  {\def\espacioresp##1{\gdef\edfilalto{##1}}\def\edfin##1{\gdef\edfilmarca{\edfin{##1}}}#8}%
+  \edef\edfilcont{\the\c@edpreg}%
+  % 1. medir los dos enunciados en su media columna, sin cuadrícula
+  \sbox\edfilbox{\begin{minipage}[t]{\edcolw}\begin{edpregunta}[#1]#2\end{edpregunta}\end{minipage}}%
+  \setlength\edfilhA{\dimexpr\ht\edfilbox+\dp\edfilbox\relax}%
+  \sbox\edfilbox{\begin{minipage}[t]{\edcolw}\begin{edpregunta}[#4]#5\end{edpregunta}\end{minipage}}%
+  \setlength\edfilhB{\dimexpr\ht\edfilbox+\dp\edfilbox\relax}%
+  \setcounter{edpreg}{\edfilcont}%
+  % 2. repartir la cuadrícula: alto común = el mayor de (enunciado + respuesta); cada una completa hasta ahí
+  \ifx\edfilalto\@empty
+    \setlength\edfilD{\ifdim\edfilhA>\edfilhB\edfilhA\else\edfilhB\fi}%
+    \setlength\edfilgA{\dimexpr\edfilD-\edfilhA\relax}\setlength\edfilgB{\dimexpr\edfilD-\edfilhB\relax}%
+  \else
+    \setlength\edfilD{\dimexpr\edfilalto-#7cm\relax}% lo que ajuste_paginas quitó o agregó a la fila
+    \setlength\edfilgA{\dimexpr\edfilhA+#3cm+\edfilD\relax}\setlength\edfilgB{\dimexpr\edfilhB+#6cm+\edfilD\relax}%
+    \setlength\edfilD{\ifdim\edfilgA>\edfilgB\edfilgA\else\edfilgB\fi}%
+    \setlength\edfilgA{\dimexpr\edfilD-\edfilhA\relax}\setlength\edfilgB{\dimexpr\edfilD-\edfilhB\relax}%
+    \ifdim\edfilgA<1cm\advance\edfilgB by \dimexpr1cm-\edfilgA\relax\setlength\edfilgA{1cm}\fi
+    \ifdim\edfilgB<1cm\advance\edfilgA by \dimexpr1cm-\edfilgB\relax\setlength\edfilgB{1cm}\fi
+  \fi
+  % 3. dibujar la fila
+  \noindent\begin{minipage}[t]{\edcolw}\begin{edpregunta}[#1]#2%
+    \ifx\edfilalto\@empty\par\nointerlineskip\vbox to\edfilgA{}\else\edcuad{\edfilgA}\edfilmarca\fi\end{edpregunta}\end{minipage}%
+  \hfill\begin{minipage}[t]{\edcolw}\begin{edpregunta}[#4]#5%
+    \ifx\edfilalto\@empty\par\nointerlineskip\vbox to\edfilgB{}\else\edcuad{\edfilgB}\fi\end{edpregunta}\end{minipage}%
+  \par\endgroup}
+\makeatother
 
 \newcommand{\edalt}[1]{\tikz[baseline=(x.base)]\node[draw=uc, circle, inner sep=0.8pt, minimum size=14pt,
   font=\footnotesize\bfseries\sffamily, text=uc](x){#1};}

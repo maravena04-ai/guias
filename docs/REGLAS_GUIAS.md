@@ -28,7 +28,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 7. **El espacio se anticipa a la respuesta.** El motor conoce la solución de cada ejercicio y deja solo el espacio
    que se necesita para escribirla (`latex.alto_respuesta`), mirando la instrucción de la sección y el enunciado:
    - Respuesta directa (indica, escribe, clasifica, identifica, ¿cuál…?): lo que ocupa la respuesta escrita,
-     1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm).
+     1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm). En media columna
+     (regla 14) la línea tiene unos 27 caracteres, así que la misma respuesta pide más líneas.
    - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 0,5 cm por cada paso
      (operación, paréntesis o reemplazo) que hay que escribir.
    - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 2 cm.
@@ -50,3 +51,23 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     por pregunta de desarrollo.
 13. **Versiones.** Cada receta produce la versión del estudiante (con espacios) y la del docente (con respuestas y
     sin espacios).
+
+## Ejercicios después de la explicación
+
+14. **Cantidad elegida por el docente, en dos columnas.** Después de la explicación de cada temática van los
+    ejercicios que el docente elige: un número **par de 6 a 20** (`ejercicios_por_subtema` en la receta de una
+    teórico-práctica; `ejercicios` de cada lección en una `guia_tp`). Otro valor detiene la guía con un mensaje
+    claro. En el generador web se elige en el paso «Tipo de guía» y muestra cuántos hay en la temática con menos.
+    (`latex.cantidad_ejercicios`, `armar_guia.elegir_par`)
+    - Si en la dificultad pedida no alcanzan, se completa con otras dificultades de la misma temática; si el banco
+      entero no alcanza, se usa el mayor número par disponible y el motor avisa.
+    - Los ejercicios van en filas de dos recuadros. **Antes de dibujar la cuadrícula se mide** el alto de cada
+      enunciado en su media columna: cada pregunta recibe el espacio que necesita su respuesta (regla 7) y la más
+      baja de la fila completa con cuadrícula hasta que ambos recuadros terminan a la misma altura, sin blanco.
+      (`editorial._ejercicios`, `\edfila` en `plantillas/editorial.sty`)
+    - La figura de un ejercicio va bajo su enunciado, a lo más de 4 cm de alto. La instrucción va sobre la fila
+      que la abre; si la pregunta de la derecha trae otra instrucción, va en cursiva dentro de su recuadro.
+    - Van a todo el ancho, al final de la temática, las preguntas que no caben en media columna (tabla de datos,
+      unir con líneas, recta numérica o plano cartesiano) y la que quede sin pareja.
+    - El ajuste al pie de página (regla 9) trata cada fila como una pregunta: sus dos cuadrículas crecen o se
+      achican juntas.

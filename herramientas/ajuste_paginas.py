@@ -14,6 +14,9 @@ y corrige (todas las de una pasada a la vez, hasta que no quede nada que achicar
    anterior (repartido según lo que cada una puede ceder, sin bajar de la mitad ni de 1 cm) hasta que el bloque
    suba. Si ni así cabe, el hueco pasa a la última pregunta de la página.
 
+Una fila de dos columnas (\\edfila, editorial.sty) lleva un solo \\espacioresp: se trata como una pregunta y sus
+dos cuadrículas crecen o se achican juntas.
+
 Se aplica en armar_guia.compilar a todo documento que tenga \\espacioresp (teórico-prácticas, evaluaciones, tickets
 y talleres). Las versiones docentes no llevan espacio de respuesta y no cambian.
 """
@@ -57,7 +60,7 @@ def _marcar(tex, esp):
                 return f"\\espacioresp{{{esp[k]:.2f}cm}}\\edfin{{{k}}}"
             nueva = ESP.sub(rep, linea)
             s = nueva.lstrip()
-            if s.startswith("\\begin{edpregunta}") or s.startswith("\\item"):
+            if s.startswith(("\\begin{edpregunta}", "\\item", "\\edfila")):
                 # la marca de inicio solo sirve si la línea tiene una sola pregunta
                 if len(ESP.findall(linea)) == 1:
                     nueva = nueva[:len(nueva) - len(s)] + f"\\edini{{{k}}}" + s

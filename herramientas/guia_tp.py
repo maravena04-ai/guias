@@ -125,7 +125,10 @@ def guia(r, cat_contenido, teo, ej, it, docente=True):
                 t += _teoria(bloques[s], k, oscuro)
         # ejercitación
         pool = [e for e in ej["ejercicios"] if e["subtema"] in subs]
-        lista = elegir(pool, lec.get("ejercicios", 16), rng)
+        # cantidad elegida por el docente: par de 6 a 20 (regla 14 de docs/REGLAS_GUIAS.md), en dos columnas
+        lista = elegir(pool, L.cantidad_ejercicios(lec.get("ejercicios", 16), f"lección {n}: ejercicios"), rng)
+        if len(lista) % 2:
+            lista = lista[:-1]
         k += 1
         t.append(f"\\sectitle{{{oscuro}}}{{{k}. Ejercitación de desarrollo}}\n\\worknote")
         t.append("\\begin{multicols}{2}")
