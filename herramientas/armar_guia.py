@@ -433,6 +433,9 @@ def tex_receta(r, docente):
     cab = dict(titulo=titulo_mayuscula(r.get("titulo", "Guía")), tema_corto=r.get("tema_corto", cats[0]["titulo"]),
                subtitulo=r.get("subtitulo", ""), oa=r.get("oa", ", ".join(dict.fromkeys(c["oa_numero"] for c in cats))))
     tipo = r["tipo"]
+    if tipo == "alternativas" and r.get("hoja") and r.get("estilo", "paes") != "clasico":
+        import alternativas as ALT  # formato del docente: recuadros por pregunta y solucionario (alternativas.sty)
+        return ALT.guia(r, cats, teo, sel, nom, docente, nivel, cab)
     if tipo in ("alternativas", "ticket", "prueba") or (tipo == "taller" and not sel["ej"]):
         lista = sel["sm"] + sel["vf"] + sel["tp"]
         partes = ", ".join(x for x in (f"{len(sel['sm'])} de selección múltiple" if sel["sm"] else "",
