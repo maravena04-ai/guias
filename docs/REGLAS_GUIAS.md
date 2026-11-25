@@ -71,3 +71,12 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
       unir con líneas, recta numérica o plano cartesiano) y la que quede sin pareja.
     - El ajuste al pie de página (regla 9) trata cada fila como una pregunta: sus dos cuadrículas crecen o se
       achican juntas.
+
+## Tipos de guía
+
+15. **Guía de ejercicios** (`"tipo": "ejercicios"`). Práctica sin teoría ni ejemplos: por cada temática, un título y
+    `ejercicios_por_subtema` ejercicios (6 por defecto; número par de 6 a 20, como en la teórico-práctica) graduados de básico a avanzado, con cuadrícula para responder. `desarrollo_tipo`
+    elige `problemas`, `ejercicios` o `mixto`; si una temática no tiene suficientes del tipo pedido, se completa con
+    otros de la misma temática. Con `ponte_a_prueba: n` agrega n alternativas al final con hoja de respuestas. Lleva el
+    objetivo breve (reglas 5 y 6). Aprovecha el banco de desarrollo, que es mucho más grande que el de alternativas.
+    (`armar_guia.armar`, `editorial.guia`)
