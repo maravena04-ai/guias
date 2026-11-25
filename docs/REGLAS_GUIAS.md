@@ -53,8 +53,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 
 ## Tipos de guía
 
-14. **Guía de ejercicios** (`"tipo": "ejercicios"`). Práctica sin teoría ni ejemplos: por cada temática, un título y
-    `ejercicios_por_subtema` ejercicios graduados de básico a avanzado, con cuadrícula para responder. `desarrollo_tipo`
+15. **Guía de ejercicios** (`"tipo": "ejercicios"`). Práctica sin teoría ni ejemplos: por cada temática, un título y
+    `ejercicios_por_subtema` ejercicios (6 por defecto; número par de 6 a 20, como en la teórico-práctica) graduados de básico a avanzado, con cuadrícula para responder. `desarrollo_tipo`
     elige `problemas`, `ejercicios` o `mixto`; si una temática no tiene suficientes del tipo pedido, se completa con
     otros de la misma temática. Con `ponte_a_prueba: n` agrega n alternativas al final con hoja de respuestas. Lleva el
     objetivo breve (reglas 5 y 6). Aprovecha el banco de desarrollo, que es mucho más grande que el de alternativas.

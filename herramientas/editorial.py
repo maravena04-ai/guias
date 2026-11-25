@@ -244,7 +244,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
          f"\\estiloeditorial{{{color(cats[0])}}}", *L.colores_tex(r), r"\begin{document}",
          # sin la línea «nivel · OA · n ejercicios y n preguntas» bajo el título (pedido del docente)
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{}}"]
-    solo_ej = r["tipo"] == "ejercicios"  # guía de ejercicios: sin teoría ni ejemplos, objetivo breve (REGLAS_GUIAS 14)
+    solo_ej = r["tipo"] == "ejercicios"  # guía de ejercicios: sin teoría ni ejemplos, objetivo breve (REGLAS_GUIAS 15)
     if solo_ej:
         t += [r"\begin{edobjetivos}{Objetivo de aprendizaje}" + L.tx(objetivo_breve(r, cats)),
               r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize\textbf{\color{uc}Bases Curriculares.} "

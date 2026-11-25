@@ -296,7 +296,7 @@ def armar(r):
         por_sub = r.get("ejercicios_por_subtema")
         if tipo == "ejercicios":  # por temática, del tipo pedido; si no alcanzan, se completa con otros de la temática
             for s in r["subtemas"]:
-                sel["ej"] += elegir_desarrollo([x for x in ejs if x["subtema"] == s], por_sub or 5, r.get("dificultad"), rng,
+                sel["ej"] += elegir_desarrollo([x for x in ejs if x["subtema"] == s], por_sub or 6, r.get("dificultad"), rng,
                                                fijos, excl, vistos, r.get("desarrollo_tipo") or "mixto")
         elif por_sub:
             for s in r["subtemas"]:
