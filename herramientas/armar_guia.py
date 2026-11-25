@@ -10,7 +10,7 @@ Documentos completos de un contenido (los mismos que producían las fábricas):
 
 Guías a pedido, a partir de una receta JSON (ver docs/RECETAS.md y recetas/):
   python3 herramientas/armar_guia.py receta recetas/ejemplo_prueba.json
-  tipos: alternativas · teoria · taller · prueba · ticket. Cada receta produce versión docente y estudiante.
+  tipos: alternativas · teoria · ejercicios · taller · prueba · ticket. Cada receta produce versión docente y estudiante.
 
 Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificultad, que no estén en la guía):
   python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-SM03 recetas/ejemplo_prueba.json
@@ -288,11 +288,17 @@ def armar(r):
         falta = r.get("cantidad", 3) - len(el)
         if falta > 0 and r.get("completar"):  # sin ítems suficientes: preguntas cortas de desarrollo
             sel["ej"] = elegir(ejs, (falta + 1) // 2, r.get("dificultad") or ["B", "M"], rng, fijos, excl, vistos)
-    elif tipo in ("teoria", "taller"):
+    elif tipo in ("teoria", "taller", "ejercicios"):
         acts = r.get("actividades")
+        if not acts and tipo in ("taller", "ejercicios") and r.get("desarrollo_tipo"):  # ejercicios / problemas / mixto
+            acts = DESARROLLO_TIPOS.get(r["desarrollo_tipo"])
         pool = [x for x in ejs if not acts or x["actividad"] in acts]
         por_sub = r.get("ejercicios_por_subtema")
-        if por_sub:
+        if tipo == "ejercicios":  # por temática, del tipo pedido; si no alcanzan, se completa con otros de la temática
+            for s in r["subtemas"]:
+                sel["ej"] += elegir_desarrollo([x for x in ejs if x["subtema"] == s], por_sub or 5, r.get("dificultad"), rng,
+                                               fijos, excl, vistos, r.get("desarrollo_tipo") or "mixto")
+        elif por_sub:
             for s in r["subtemas"]:
                 sel["ej"] += elegir([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng, fijos, excl, vistos)
         else:
@@ -462,7 +468,9 @@ def tex_receta(r, docente):
         if falta:
             raise SystemExit("Guía sin gráficas: estos temas necesitan «Construcción de gráficas» en graficas.json "
                              "de su contenido: " + ", ".join(falta))
-    if tipo == "teoria" and r.get("hoja") and r.get("estilo", "editorial") == "editorial":
+    if tipo == "ejercicios" and not r.get("hoja"):
+        raise SystemExit("La guía de ejercicios es de la plataforma: la receta necesita «hoja».")
+    if tipo in ("teoria", "ejercicios") and r.get("hoja") and r.get("estilo", "editorial") == "editorial":
         import editorial as E
         its = datos_receta(r)[3]
         return E.guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur)[0]

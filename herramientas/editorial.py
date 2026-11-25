@@ -244,7 +244,13 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
          f"\\estiloeditorial{{{color(cats[0])}}}", *L.colores_tex(r), r"\begin{document}",
          # sin la línea «nivel · OA · n ejercicios y n preguntas» bajo el título (pedido del docente)
          f"\\tituloguia{{{cab['titulo']}}}{{{cab['subtitulo']}}}{{}}"]
-    t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
+    solo_ej = r["tipo"] == "ejercicios"  # guía de ejercicios: sin teoría ni ejemplos, objetivo breve (REGLAS_GUIAS 14)
+    if solo_ej:
+        t += [r"\begin{edobjetivos}{Objetivo de aprendizaje}" + L.tx(objetivo_breve(r, cats)),
+              r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize\textbf{\color{uc}Bases Curriculares.} "
+              + bases_breve(r, cats) + "}", r"\end{edobjetivos}"]
+    else:
+        t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
     varios = len(cats) > 1
     cont = None
     for k, s in enumerate(subs, 1):
@@ -256,11 +262,16 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         else:
             banda = ""
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría
-        t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
         grf = b.get("_graf")
+        if solo_ej:
+            t.append(r"\edneed{7cm}" + banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
+            grf = None
+        else:
+            t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
         if grf:  # gráficas obligatorias: construcción con tabla y gráfica (graficas.py)
             t += GR.construccion(grf, r"\edneed{3cm}\edsub{Construcción de gráficas}")
-        t.append(r"\edneed{3cm}\edsub{Ejercicios}")
+        if not solo_ej:
+            t.append(r"\edneed{3cm}\edsub{Ejercicios}")
         for g in (x for x in secs if x["subtema"] == s):
             if g["instruccion"]:
                 t.append(f"\\edneed{{2cm}}\\textit{{{g['instruccion']}}}"
@@ -305,7 +316,7 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             t.append(f"\\edcabsol{{Tema {k} \\textbullet\\ {teo[s]['titulo']}}}")
             t.append(r"\begin{itemize}[leftmargin=1.2cm,itemsep=2pt,labelsep=8pt]")
             t += [f"\\edsol{{{i}}}{{{L.tx(e['solucion'])}}}" for i, e in enumerate(ejs, 1)]
-            if teo[s].get("_graf"):
+            if teo[s].get("_graf") and not solo_ej:
                 t.append(f"\\edsol{{{len(ejs) + 1}}}{{{GR.titulo(teo[s]['_graf'])}.{GR.practica_solucion(teo[s]['_graf'])}}}")
             t.append(r"\end{itemize}")
         if prueba:

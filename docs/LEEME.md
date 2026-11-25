@@ -49,6 +49,7 @@ Una receta es un JSON con `tipo`, `titulo`, `subtemas`, `semilla` y lo propio de
 |---|---|
 | `alternativas` | `cantidad`, `dificultad` (lista `["B","M"]` o cantidades `{"B":3,"M":5,"A":2}`) |
 | `teoria` | `ejercicios_por_subtema`, `dificultad` |
+| `ejercicios` | guía de ejercicios sin teoría (solo con `hoja`): `ejercicios_por_subtema`, `desarrollo_tipo` (`problemas`, `ejercicios`, `mixto`), `dificultad`, `ponte_a_prueba` (opcional) |
 | `taller` | `actividades`, `cantidad`, `items_sm` (opcional) |
 | `prueba` | `cantidad_por_tipo`: `seleccion_multiple`, `verdadero_falso`, `terminos_pareados`, `desarrollo`; `dificultad`; `desarrollo_tipo`: `problemas` (por defecto: problemas rutinarios, no rutinarios y desafíos), `ejercicios` o `mixto` |
 | `ticket` | un solo subtema, `cantidad` de 3 a 5, `tipos` (`SM`, `VF`) |

@@ -1,6 +1,6 @@
 # ModoPAESMate · guías de matemática 7° básico a 4° medio
 
-Plataforma que arma guías de matemática listas para imprimir (teórico-prácticas, alternativas, evaluaciones,
+Plataforma que arma guías de matemática listas para imprimir (teórico-prácticas, guías de ejercicios, alternativas, evaluaciones,
 tickets de salida y talleres) a partir de un banco de contenidos. Cada guía sale en dos PDF: versión del estudiante
 y versión del docente con respuestas.
 
