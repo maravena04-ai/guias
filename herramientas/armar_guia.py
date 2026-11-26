@@ -181,6 +181,21 @@ def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
     return elegidos
 
 
+def elegir_par(pool, n, dificultad, rng, fijos, excl, vistos, subtema):
+    """n ejercicios de un subtema para después de su explicación (n par, regla 14). Si en la dificultad pedida no
+    alcanzan, se completa con las otras dificultades del mismo subtema; si el banco entero no alcanza, se usa el
+    mayor número par disponible (las filas de dos columnas quedan completas) y se avisa."""
+    el = elegir(pool, n, dificultad, rng, fijos, excl, vistos)
+    if len(el) < n and dificultad:
+        ids = {x["id"] for x in el}
+        el += elegir([x for x in pool if x["id"] not in ids], n - len(el), None, rng, (), excl, vistos)
+    if len(el) < n:
+        print(f"  aviso: {subtema} tiene {len(el)} ejercicios disponibles de los {n} pedidos")
+    if len(el) % 2:
+        el = el[:-1]
+    return el
+
+
 def version_b(sel, pools, rng):
     """Versión B de una guía: cada registro se cambia por otro que no esté en la versión A, en este orden de
     preferencia: un hermano (mismo grupo de casi clones), otro de la misma sección y dificultad, otro del mismo
@@ -294,13 +309,17 @@ def armar(r):
             acts = DESARROLLO_TIPOS.get(r["desarrollo_tipo"])
         pool = [x for x in ejs if not acts or x["actividad"] in acts]
         por_sub = r.get("ejercicios_por_subtema")
+        if por_sub or tipo == "ejercicios":
+            por_sub = L.cantidad_ejercicios(por_sub or 6)  # par de 6 a 20, lo elige el docente (regla 14)
         if tipo == "ejercicios":  # por temática, del tipo pedido; si no alcanzan, se completa con otros de la temática
             for s in r["subtemas"]:
-                sel["ej"] += elegir_desarrollo([x for x in ejs if x["subtema"] == s], por_sub or 6, r.get("dificultad"), rng,
-                                               fijos, excl, vistos, r.get("desarrollo_tipo") or "mixto")
+                el = elegir_desarrollo([x for x in ejs if x["subtema"] == s], por_sub, r.get("dificultad"), rng,
+                                       fijos, excl, vistos, r.get("desarrollo_tipo") or "mixto")
+                sel["ej"] += el[:len(el) // 2 * 2]  # filas completas de dos columnas
         elif por_sub:
             for s in r["subtemas"]:
-                sel["ej"] += elegir([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng, fijos, excl, vistos)
+                sel["ej"] += elegir_par([x for x in pool if x["subtema"] == s], por_sub, r.get("dificultad"), rng,
+                                        fijos, excl, vistos, s)
         else:
             sel["ej"] = elegir(pool, r.get("cantidad", 20), r.get("dificultad"), rng, fijos, excl, vistos)
         if tipo == "taller" and r.get("items_sm"):

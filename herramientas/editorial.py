@@ -4,11 +4,12 @@ Mezcla la ficha de trabajo del docente con la guía de estudio de editorial:
   · objetivos al inicio: el OA oficial y el objetivo propio de la guía (uno por subtema, o el de la receta),
   · por subtema: explicación en párrafos, definiciones y propiedades en cajas, pasos a seguir, ejemplos resueltos
     paso a paso, error frecuente y estrategia del experto (de teoria_ampliada.json),
-  · ejercicios del banco en una sola columna, cada uno en un recuadro numerado con su dificultad y cuadrícula,
+  · ejercicios del banco en dos columnas (filas de dos recuadros de igual alto), cada uno numerado con su
+    dificultad y cuadrícula; los que traen figura, tabla, recta o plano van a todo el ancho,
   · "Ponte a prueba" (opcional, solo si la receta trae "ponte_a_prueba": n): n preguntas de selección múltiple del
     banco de ítems; con ella, estudiante: hoja de respuestas y tabla de logro; docente: solucionario comentado (por qué cada distractor es
     incorrecto).
-Sin portada, índice ni columnas. Lo usa armar_guia.tex_receta cuando la receta es tipo teoria, tiene hoja y su
+Sin portada ni índice. Lo usa armar_guia.tex_receta cuando la receta es tipo teoria, tiene hoja y su
 estilo no es "ficha"."""
 import random
 import re
@@ -208,6 +209,69 @@ def _enunciado(txt):
     return txt
 
 
+ANCHO_COL = 0.45  # caracteres por línea de una pregunta en media columna, respecto de una a todo el ancho
+_ANCHA = re.compile(r"\\begin\{tabular\}|\\hspace\{2\.6cm\}")  # tabla de datos o unir con líneas: todo el ancho
+_FIG_OK = re.compile(r"\\ejfig\{|\\adjustbox\{max width=\\linewidth, max totalheight=\\edgrafmax\}")
+
+
+def _pregunta(e, docente):
+    """(enunciado LaTeX, espacio de respuesta a todo el ancho, alto en cm si va en media columna o None si va a todo
+    el ancho: tabla, unir con líneas, recta numérica o plano). Una figura va bajo el enunciado en la media columna."""
+    en = _FIG_CENTRO.sub(lambda m: r"\begin{center}\adjustbox{max width=\linewidth, max totalheight=\edgrafmax}{"
+                         + m.group(1) + "}", _enunciado(L.tx(e['enunciado'])))
+    r = "" if docente else _respuesta(e)
+    a = L.alto_respuesta(e, ANCHO_COL)  # la versión docente se arma igual (mismo orden y numeración), sin cuadrícula
+    figs_sueltas = en.count(r"\begin{tikzpicture}") > len(_FIG_OK.findall(en))
+    if _ANCHA.search(en) or figs_sueltas or not isinstance(a, (int, float)) or not a:
+        return en, r, None
+    return en, r, (0 if docente else a)
+
+
+def _una_linea(x):
+    return re.sub(r"\s*\n\s*\n\s*", r"\\par ", x).replace("\n", " ")
+
+
+def _ejercicios(items, docente):
+    """Ejercicios de un subtema en dos columnas (regla 14): filas de dos recuadros de igual alto. En cada fila TeX
+    mide los dos enunciados y reparte la cuadrícula para que ambos terminen a la misma altura (\\edfila en
+    editorial.sty). Las filas corren de una instrucción a la siguiente: la instrucción va sobre la fila que la abre
+    y, si la pregunta de la derecha trae otra, esa va en cursiva dentro de su recuadro. Las preguntas que necesitan
+    todo el ancho (tabla, unir con líneas, recta o plano) van al final, una por fila, igual que una que quede sin
+    pareja. items: [(instrucción, nota, ejercicio)]. Devuelve (líneas tex, ejercicios en el orden impreso)."""
+    qs = [(ins, nota, e, *_pregunta(e, docente)) for ins, nota, e in items]
+    pares = [q for q in qs if q[5] is not None]
+    anchas = [q for q in qs if q[5] is None]
+    if len(pares) % 2:
+        anchas.insert(0, pares.pop())
+    cab = lambda q: (q[0] + (f" {q[1]}" if q[1] else "")) if q[0] else ""  # noqa: E731
+    out, ultima = [], None
+
+    def instruccion(q):
+        nonlocal ultima
+        if cab(q) and cab(q) != ultima:
+            out.append(f"\\edneed{{2cm}}\\textit{{{cab(q)}}}" + r"\par\nopagebreak")
+        ultima = cab(q)
+
+    for i in range(0, len(pares), 2):
+        izq, der = pares[i], pares[i + 1]
+        instruccion(izq)
+        en1, en2 = izq[3], der[3]
+        if cab(der) and cab(der) != cab(izq):
+            en2 = f"\\textit{{{cab(der)}}}\\par\\smallskip " + en2
+        a1, a2 = izq[5], der[5]
+        alto = max(a1, a2)
+        esp = "" if docente else f"\\espacioresp{{{alto}cm}}"
+        out.append(f"\\edfila{{{izq[2].get('dificultad', 'M')}}}{{{_una_linea(en1)}}}{{{a1}}}"
+                   f"{{{der[2].get('dificultad', 'M')}}}{{{_una_linea(en2)}}}{{{a2}}}{{{alto}}}{{{esp}}}")
+    for q in anchas:
+        instruccion(q)
+        e, en, r, a = q[2], q[3], q[4], q[5]
+        q = f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{en}" + r + r"\end{edpregunta}"
+        # con plano o figura grande: el dibujo se achica (hasta 4 cm) antes de que la pregunta salte de página
+        out.append("\\edcabe{" + q + "}" if "edgrafmax" in r + en else q)
+    return out, [q[2] for q in pares + anchas]
+
+
 def _alternativas(it):
     alts = [L.tx(a) for a in it["alternativas"]]
     return "\\edalternativasL" + "".join(f"{{{a}}}" for a in alts)  # siempre en vertical
@@ -272,17 +336,11 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             t += GR.construccion(grf, r"\edneed{3cm}\edsub{Construcción de gráficas}")
         if not solo_ej:
             t.append(r"\edneed{3cm}\edsub{Ejercicios}")
-        for g in (x for x in secs if x["subtema"] == s):
-            if g["instruccion"]:
-                t.append(f"\\edneed{{2cm}}\\textit{{{g['instruccion']}}}"
-                         + (f" {g['nota']}" if g["nota"] else "") + r"\par\nopagebreak")
-            for e in g["ejercicios"]:
-                r = "" if docente else _respuesta(e)
-                en = _FIG_CENTRO.sub(lambda m: r"\begin{center}\adjustbox{max totalheight=\edgrafmax}{" + m.group(1) + "}",
-                                     _enunciado(L.tx(e['enunciado'])))
-                q = f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{en}" + r + r"\end{edpregunta}"
-                # con plano o figura grande: el dibujo se achica (hasta 4 cm) antes de que la pregunta salte de página
-                t.append("\\edcabe{" + q + "}" if "edgrafmax" in r + en else q)
+        gs = [x for x in secs if x["subtema"] == s]
+        lineas, orden = _ejercicios([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]], docente)
+        t += lineas
+        for k_, g in enumerate(gs):  # el solucionario sigue el orden impreso
+            g["ejercicios"] = orden if k_ == 0 else []
         if grf:
             t.append(r"\edneed{2cm}\textit{" + GR.instruccion(grf) + r"}\par\nopagebreak")
             t.append(f"\\edcabe{{\\begin{{edpregunta}}[{grf['practica'].get('dificultad', 'M')}]{GR.practica_enunciado(grf)}"

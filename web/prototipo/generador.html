@@ -105,6 +105,7 @@ button:focus-visible,.op:focus-within{outline:2px solid var(--azul);outline-offs
 .cantg .op .c{display:block;font-size:.74rem}
 .cantg .op .c.poco{color:#B45309;font-weight:600}
 .cantg input[type=number]{width:64px;padding:4px 6px}
+.cantg select{width:72px;padding:4px 6px}
 .mas{margin-top:12px}
 .crow{border:1px solid var(--line);border-left:4px solid var(--azul);border-radius:12px;background:var(--bg);transition:opacity .2s}
 .crow[data-on=false]{opacity:.55;border-left-color:var(--line)}
@@ -563,7 +564,7 @@ const EJE_IC={"Números":"½","Álgebra y funciones":"x²","Geometría":"△","P
 const TIPO_IC={tp:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 1",al:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",ti:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10",ev:"M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12l3 3 5-6",ej:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"};
 function ico(d){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`}
 
-const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},abTipo:"problemas",subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4,pp:{on:false,n:10},ejN:6,ejTipo:"mixto",ejSm:{on:false,n:6}};
+const st={color:"eje",inst:"#7A1E2C",papel:"carta",nivel:"7B",eje:"Geometría",cont:null,tipo:"tp",ev:{sm:true,vf:true,tp:true,ab:true},evn:{sm:10,vf:5,tp:1,ab:3},abTipo:"problemas",subs:new Set(),conts:[],abiertos:new Set(),modo:"una",dif:"P",logo:null,alN:12,tiN:4,pp:{on:false,n:10},tpN:6,ejTipo:"mixto",ejSm:{on:false,n:6}};
 function lee(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let usados=lee("mpm_usados",{});
@@ -581,8 +582,11 @@ function cantidades(){
   const nota=(n,d)=>`<span class="c${n>d?" poco":""}">${d} disponible${d===1?"":"s"}</span>`;
   const fila=(id,txt,v,min,max,d,chk)=>`<label class="op">${chk!=null?`<input type="checkbox" data-k="${id}" ${chk?"checked":""}>`:""}<span class="t">${txt}${d!=null?nota(v,d):""}</span><input type="number" data-n="${id}" min="${min}" max="${max}" value="${v}" aria-label="Cantidad: ${txt}"></label>`;
   let h="";
-  if(ver.tp){h+=`<div class="h">Guía teórico-práctica: cierre</div><div class="cantg">`+fila("pp","Ponte a prueba: preguntas de alternativas al final (opcional)",st.pp.n,1,30,disp.sm,st.pp.on)+`</div>`}
-  if(ver.ej){h+=`<div class="h">Guía de ejercicios: cantidad</div><div class="cantg">`+fila("ejn","Ejercicios por temática (par, de 6 a 20)",st.ejN,6,20,null)+fila("ejsm","Ponte a prueba: alternativas al final (opcional)",st.ejSm.n,1,20,disp.sm,st.ejSm.on)+`</div>`;
+  const dTp=sel.length?Math.min(...sel.map(s=>{const l=libres(s);return l.B+l.M+l.A})):0;
+  const selN=()=>`<div class="cantg"><label class="op"><span class="t">Ejercicios por temática (par, de 6 a 20: quedan en dos columnas)${sel.length?`<span class="c${st.tpN>dTp?" poco":""}">${dTp} disponibles en la temática con menos</span>`:""}</span><select data-n="tp" aria-label="Ejercicios después de cada explicación">${[6,8,10,12,14,16,18,20].map(v=>`<option value="${v}" ${v===st.tpN?"selected":""}>${v}</option>`).join("")}</select></label></div>`;
+  if(ver.tp){h+=`<div class="h">Guía teórico-práctica: ejercicios después de cada explicación</div>`+selN();
+    h+=`<div class="h">Guía teórico-práctica: cierre</div><div class="cantg">`+fila("pp","Ponte a prueba: preguntas de alternativas al final (opcional)",st.pp.n,1,30,disp.sm,st.pp.on)+`</div>`}
+  if(ver.ej){h+=`<div class="h">Guía de ejercicios: cantidad</div>`+selN()+`<div class="cantg">`+fila("ejsm","Ponte a prueba: alternativas al final (opcional)",st.ejSm.n,1,20,disp.sm,st.ejSm.on)+`</div>`;
     h+=`<div class="h">Tipo de ejercicios</div><div class="seg" role="group" aria-label="Tipo de ejercicios">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ej="${k}" aria-pressed="${st.ejTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.ejTipo)[2]}</p>`}
   if(ver.al||ver.ti){h+=`<div class="h">Cantidad de preguntas</div><div class="cantg">`;
     if(ver.al)h+=fila("al",plan?"Alternativas por clase":"Preguntas de alternativas",st.alN,4,40,disp.sm);
@@ -593,8 +597,9 @@ function cantidades(){
     if(st.ev.ab)h+=`<div class="h">Preguntas abiertas: tipo</div><div class="seg" id="abTipo" role="group" aria-label="Tipo de preguntas abiertas">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ab="${k}" aria-pressed="${st.abTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.abTipo)[2]}</p>`}
   box.innerHTML=h;
   box.querySelectorAll("input[type=number]").forEach(i=>i.oninput=()=>{const k=i.dataset.n,v=Math.max(+i.min,Math.min(+i.max,+i.value||+i.min));
-    if(k==="al")st.alN=v;else if(k==="ti")st.tiN=v;else if(k==="pp")st.pp.n=v;else if(k==="ejn")st.ejN=v%2?v+1:v;else if(k==="ejsm")st.ejSm.n=v;else st.evn[k.slice(3)]=v;
+    if(k==="al")st.alN=v;else if(k==="ti")st.tiN=v;else if(k==="pp")st.pp.n=v;else if(k==="ejsm")st.ejSm.n=v;else st.evn[k.slice(3)]=v;
     const c=i.parentElement.querySelector(".c");if(c){const d=+c.textContent.split(" ")[0];c.classList.toggle("poco",v>d)}resumen()});
+  box.querySelectorAll("select[data-n=tp]").forEach(i=>i.onchange=()=>{st.tpN=+i.value;cantidades();resumen()});
   box.querySelectorAll("input[type=checkbox]").forEach(i=>i.onchange=()=>{if(i.dataset.k==="pp"){st.pp.on=i.checked;resumen();return}if(i.dataset.k==="ejsm"){st.ejSm.on=i.checked;resumen();return}st.ev[i.dataset.k.slice(3)]=i.checked;if(i.dataset.k==="ev_ab")cantidades();resumen()});
   box.querySelectorAll("[data-ej]").forEach(b=>b.onclick=()=>{st.ejTipo=b.dataset.ej;cantidades();resumen()});
   box.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{st.abTipo=b.dataset.ab;cantidades();resumen()});
@@ -665,13 +670,13 @@ function resumen(){
 // --- Planificación clase a clase ---
 function difDe(i,n){if(st.dif!=="P")return[st.dif];if(n<=1)return["B","M","A"];const r=i/(n-1);return r<.34?["B","M"]:r<.67?["M"]:["M","A"]}
 function planificar(sel,n,min){
-  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length,porEj=min>=90?7:4;
+  const clases=[],conEval=n>=3,mm=conEval?n-1:n,k=sel.length;
   // cada subtema recibe al menos una clase; los días extra se asignan como práctica al subtema con más ejercicios
   const reparto=sel.map(()=>1);if(mm<k){/* varios subtemas por clase */}
   else{const tot=s=>s.B+s.M+s.A;let extra=mm-k;const orden=sel.map((s,i)=>[tot(s),i]).sort((a,b)=>b[0]-a[0]);let j=0;while(extra-->0){reparto[orden[j%k][1]]++;j++}}
   if(mm<k){const grupos=Array.from({length:mm},()=>[]);sel.forEach((s,i)=>grupos[Math.floor(i*mm/k)].push(s));
-    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:g.length>1?porEj*g.length:(min>=90?10:6)}))}
-  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?(min>=90?10:6):st.alN})});
+    grupos.forEach((g,i)=>clases.push({foco:g,tipo:"tp",cierre:"ti",dif:difDe(i,n),ej:st.tpN*g.length}))}
+  else sel.forEach((s,i)=>{for(let r=0;r<reparto[i];r++)clases.push({foco:[s],tipo:r===0?"tp":"al",cierre:"ti",dif:null,ej:r===0?st.tpN:st.alN})});
   clases.forEach((cl,i)=>{if(!cl.dif)cl.dif=difDe(i,n)});
   if(conEval)clases.push({foco:sel,tipo:"ev",cierre:null,dif:difDe(n-1,n),ej:0});
   return clases}
@@ -683,16 +688,16 @@ function receta(cl,idx){
   const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
   const subs=cl.foco.map(s=>s.id),tema=(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase(),tit=nombreTipo(cl.tipo)+": "+tema.charAt(0).toUpperCase()+tema.slice(1);
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba",ej:"ejercicios"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
-  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:Math.max(3,Math.round(cl.ej/subs.length)),dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
+  if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:st.tpN,dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
-  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.ejN,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
+  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:st.tiN,dificultad:null,completar:true});
   if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab){q.desarrollo=st.evn.ab;base.desarrollo_tipo=st.abTipo}base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
 function usar(cl){// registra lo usado para que no se repita en la cuenta
   cl.foco.forEach(s=>{const u=usados[s.id]=usados[s.id]||{};const l=libres(s);
-    if(cl.tipo==="tp"){const per=Math.max(3,Math.round(cl.ej/cl.foco.length));cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
-    if(cl.tipo==="ej"){cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(st.ejN/cl.dif.length));u[d]=(u[d]||0)+t});if(st.ejSm.on)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.ejSm.n/cl.foco.length))}
+    if(cl.tipo==="tp"){const per=st.tpN;cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(per/cl.dif.length));u[d]=(u[d]||0)+t})}
+    if(cl.tipo==="ej"){cl.dif.forEach(d=>{const t=Math.min(l[d],Math.ceil(st.tpN/cl.dif.length));u[d]=(u[d]||0)+t});if(st.ejSm.on)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.ejSm.n/cl.foco.length))}
     if(cl.tipo==="tp"&&st.pp.on)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.pp.n/cl.foco.length));
     if(cl.tipo==="al"||cl.tipo==="ti"){const n=Math.ceil((cl.tipo==="al"?st.alN:st.tiN)/cl.foco.length);u.sm=(u.sm||0)+Math.min(l.sm,n);if(cl.tipo==="ti")u.vf=(u.vf||0)+Math.min(l.vf,1)}
     if(cl.tipo==="ev"){const f=cl.foco.length;if(st.ev.sm)u.sm=(u.sm||0)+Math.min(l.sm,Math.ceil(st.evn.sm/f));if(st.ev.vf)u.vf=(u.vf||0)+Math.min(l.vf,Math.ceil(st.evn.vf/f));if(st.ev.tp)u.tp=(u.tp||0)+Math.min(l.tp,Math.ceil(st.evn.tp/f));if(st.ev.ab){const n=Math.ceil(st.evn.ab/f);if(st.abTipo==="problemas")u.pr=(u.pr||0)+Math.min(l.pr,n);else u.A=(u.A||0)+Math.min(l.A,n)}}})}
@@ -709,7 +714,7 @@ $("gen").onclick=()=>{
   const antes=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
   let clases,recetas=[];
   if(st.modo==="plan"){const n=Math.max(2,Math.min(20,+$("dias").value||5)),min=+$("minutos").value;clases=planificar(sel,n,min)}
-  else clases=[{foco:sel,tipo:st.tipo,cierre:null,dif:st.dif==="P"?["B","M","A"]:[st.dif],ej:6*sel.length}];
+  else clases=[{foco:sel,tipo:st.tipo,cierre:null,dif:st.dif==="P"?["B","M","A"]:[st.dif],ej:st.tpN*sel.length}];
   clases.forEach((cl,i)=>{recetas.push(receta(cl,st.modo==="plan"?i:null));usar(cl);if(cl.cierre){const t={foco:cl.foco,tipo:"ti",dif:cl.dif};recetas.push(receta(t,st.modo==="plan"?i:null));usar(t)}});
   guarda("mpm_usados",usados);
   const despues=sel.reduce((a,s)=>{const l=libres(s);return a+l.B+l.M+l.A+l.sm+l.vf+l.tp},0);
