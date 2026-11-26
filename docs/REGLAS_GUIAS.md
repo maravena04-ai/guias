@@ -25,22 +25,25 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 
 ## Espacio para responder
 
-7. **El espacio se anticipa a la respuesta.** El motor conoce la solución de cada ejercicio y deja solo el espacio
-   que se necesita para escribirla (`latex.alto_respuesta`), mirando la instrucción de la sección y el enunciado:
+7. **El espacio se anticipa a la respuesta y alcanza para resolver.** El motor conoce la solución de cada ejercicio y
+   deja el espacio que se necesita para resolverlo (`latex.alto_respuesta`), mirando la instrucción de la sección y
+   el enunciado. Así es por defecto en todas las guías («espacio suficiente», regla 16):
    - Respuesta directa (indica, escribe, clasifica, identifica, ¿cuál…?): lo que ocupa la respuesta escrita,
      1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm). En media columna
      (regla 14) la línea tiene unos 27 caracteres, así que la misma respuesta pide más líneas.
-   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 0,5 cm por cada paso
-     (operación, paréntesis o reemplazo) que hay que escribir.
-   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 2 cm.
-   - Explicar o justificar: la respuesta más una línea; mínimo 2 cm.
-   - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan. Dibujar o construir: lo que
-     estima `herramientas/web/estimar.py`.
-   - Nunca más que la estimación de `estimar.py`, siempre en múltiplos de 0,5 cm.
+   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 1 cm (dos filas de la cuadrícula)
+     por cada paso (operación, paréntesis o reemplazo) que hay que escribir.
+   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 3 cm.
+   - Explicar o justificar: la respuesta más una línea; mínimo 2,5 cm.
+   - Dibujar o construir: lo que estima `herramientas/web/estimar.py`, mínimo 3 cm.
+   - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan.
+   - Ninguna cuadrícula baja de 2 cm; siempre en múltiplos de 0,5 cm.
+   - Con «optimizar espacio» (regla 16) se usa la estimación ajustada: 0,5 cm por paso, mínimos de 2 cm en
+     problemas y justificaciones, y nunca más que la estimación de `estimar.py`.
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
    procedimiento se evalúa con puntaje. (`armar_guia.tex_receta`)
-9. **Ajuste al pie de página.** Si una pregunta salta de página, su cuadrícula se achica (hasta la mitad, mínimo
-   1 cm) para que quepa. Si no alcanza, la cuadrícula de la pregunta anterior se extiende hasta el pie: el espacio
+9. **Ajuste al pie de página.** Con «optimizar espacio», si una pregunta salta de página, su cuadrícula se achica
+   (hasta la mitad, mínimo 1 cm) para que quepa; con el espacio suficiente (por defecto) nunca se achica. Si no alcanza, la cuadrícula de la pregunta anterior se extiende hasta el pie: el espacio
    libre queda siempre cuadriculado, nunca en blanco. (`herramientas/ajuste_paginas.py`)
 
 ## Selección de preguntas
@@ -54,14 +57,16 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 
 ## Ejercicios después de la explicación
 
-14. **Cantidad elegida por el docente, en dos columnas.** Después de la explicación de cada temática van los
+14. **Cantidad elegida por el docente, en dos columnas o a todo el ancho.** Después de la explicación de cada temática van los
     ejercicios que el docente elige: un número **par de 6 a 20** (`ejercicios_por_subtema` en la receta de una
     teórico-práctica; `ejercicios` de cada lección en una `guia_tp`). Otro valor detiene la guía con un mensaje
     claro. En el generador web se elige en el paso «Tipo de guía» y muestra cuántos hay en la temática con menos.
     (`latex.cantidad_ejercicios`, `armar_guia.elegir_par`)
     - Si en la dificultad pedida no alcanzan, se completa con otras dificultades de la misma temática; si el banco
       entero no alcanza, se usa el mayor número par disponible y el motor avisa.
-    - Los ejercicios van en filas de dos recuadros. **Antes de dibujar la cuadrícula se mide** el alto de cada
+    - El docente elige la disposición (`disposicion`): `dos_columnas` (por defecto) o `una_columna` (a todo el
+      ancho, un ejercicio por fila, en su orden). Vale para la teórico-práctica y la guía de ejercicios.
+    - En dos columnas, los ejercicios van en filas de dos recuadros. **Antes de dibujar la cuadrícula se mide** el alto de cada
       enunciado en su media columna: cada pregunta recibe el espacio que necesita su respuesta (regla 7) y la más
       baja de la fila completa con cuadrícula hasta que ambos recuadros terminan a la misma altura, sin blanco.
       (`editorial._ejercicios`, `\edfila` en `plantillas/editorial.sty`)
@@ -80,3 +85,17 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     otros de la misma temática. Con `ponte_a_prueba: n` agrega n alternativas al final con hoja de respuestas. Lleva el
     objetivo breve (reglas 5 y 6). Aprovecha el banco de desarrollo, que es mucho más grande que el de alternativas.
     (`armar_guia.armar`, `editorial.guia`)
+
+## Opciones de espacio
+
+16. **Espacio para responder, elegido por el docente** (`espacio` en la receta; en el generador web, paso «Tipo de
+    guía», junto a la disposición):
+    - `suficiente` (por defecto, criterio para todas las guías): cada ejercicio lleva la cuadrícula que necesita para
+      resolverlo (regla 7) y el ajuste al pie solo la agranda, nunca la achica.
+    - `optimizado`: cuadrícula más justa y el ajuste al pie puede achicarla hasta la mitad, para usar menos hojas.
+    - `solo_enunciados`: sin cuadrícula; la guía se desarrolla en el cuaderno y lo indica bajo el objetivo. En dos
+      columnas los recuadros de cada fila igual quedan del mismo alto.
+    (`latex.modo_espacio`, `latex.alto_respuesta`, `ajuste_paginas.ajustar`, `editorial.guia`)
+17. **Vista previa en el generador web.** Antes de generar, el docente ve páginas reales de una guía de muestra con
+    la disposición, el espacio y el papel que eligió (botón «Ver vista previa de la guía»). Las imágenes se arman con
+    `herramientas/web/previas_generador.py` cada vez que cambia el formato de los ejercicios.

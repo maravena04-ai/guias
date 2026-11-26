@@ -190,6 +190,19 @@ def _redondear(a):
     return round(max(1.0, a) * 2) / 2
 
 
+# Espacio para responder (regla 16): "suficiente" (por defecto), "optimizado" (menos hojas) o "solo_enunciados"
+# (sin espacio: se resuelve en el cuaderno). armar_guia.tex_receta lo fija según la receta antes de armar la guía.
+ESPACIOS = ("suficiente", "optimizado", "solo_enunciados")
+MODO_ESPACIO = "suficiente"
+
+
+def modo_espacio(r):
+    m = r.get("espacio", "suficiente")
+    if m not in ESPACIOS:
+        raise SystemExit(f"espacio: {m!r} no es válido; usa {', '.join(ESPACIOS)}")
+    return m
+
+
 def alto_respuesta(e, ancho=1.0):
     """Alto (cm) de la cuadrícula para responder, anticipado desde la respuesta del solucionario (regla 7 de
     docs/REGLAS_GUIAS.md). Se mira la instrucción de la sección y el enunciado:
@@ -214,26 +227,31 @@ def alto_respuesta(e, ancho=1.0):
     est = ALTO_EST.get(e.get("_esp"), 2.5)
     if re.search(r"(?:representa|ubica|marca)[^.?]*recta num[ée]rica", txt, re.I) and "[[fig:" not in enun:
         return "recta"
+    holgado = MODO_ESPACIO != "optimizado"
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
-        return est
+        return max(est, 3.0) if holgado else est
     n = len(_visible(e.get("solucion")))
     por_linea = max(20, int(60 * ancho))
     lineas = max(1, -(-n // por_linea))
     sol = 0.5 + 1.0 * lineas  # escribir la respuesta
     venun = _visible(enun)
+    # regla 16: por defecto el espacio alcanza para resolver (1 cm por paso, un renglón de cuadrícula doble, mínimo
+    # 2 cm y sin tope); con "optimizado" se usa la estimación ajustada (0,5 cm por paso, tope de estimar.py)
+    paso, minimo = (1.0, 2.0) if holgado else (0.5, 1.0)
+    tope = (lambda a: _redondear(max(minimo, a))) if holgado else (lambda a: min(est, _redondear(a)))  # noqa: E731
     if _EXPLICA.search(txt):
-        return min(est, _redondear(max(2.0, sol + 1.0)))
+        return tope(max(2.5 if holgado else 2.0, sol + 1.0))
     contexto = len(venun) > 90 or "?" in enun
     if contexto and (_CALCULA.search(txt) or re.search(r"\d", venun)):
         pasos = max(1, _pasos(venun) // 2)
-        return min(est, _redondear(max(2.0, sol + 0.5 * pasos + 0.5)))
+        return tope(max(3.0 if holgado else 2.0, sol + paso * pasos + 0.5))
     if _DIRECTO.search(ins or enun) and not _CALCULA.search(ins or enun):
-        return min(est, _redondear(sol))
+        return tope(sol)
     if _CALCULA.search(txt) or re.search(r"\b(?:valoriza|reduce|elimina|opera)", txt, re.I):
-        return min(est, _redondear(sol + 0.5 * _pasos(venun)))
+        return tope(sol + paso * _pasos(venun))
     if "?" in enun:  # pregunta de respuesta breve
-        return min(est, _redondear(max(1.5, sol)))
-    return min(est, _redondear(sol + 1.0))
+        return tope(max(1.5, sol))
+    return tope(sol + 1.0)
 
 
 def espacio_respuesta(e, minimo=0):

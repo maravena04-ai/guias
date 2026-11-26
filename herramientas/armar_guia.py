@@ -444,10 +444,20 @@ def titulo_mayuscula(t):
 
 
 def tex_receta(r, docente):
+    tex = _tex_receta(r, docente)
+    if L.MODO_ESPACIO == "optimizado":  # ajuste_paginas puede achicar espacios para usar menos hojas (regla 16)
+        tex = "% espacio: optimizado\n" + tex
+    return tex
+
+
+def _tex_receta(r, docente):
     cats, teo, sel = armar(r)
+    L.MODO_ESPACIO = L.modo_espacio(r)  # suficiente, optimizado o solo_enunciados (regla 16)
+    if r.get("disposicion", "dos_columnas") not in ("dos_columnas", "una_columna"):
+        raise SystemExit(f"disposicion: {r['disposicion']!r} no es válida; usa dos_columnas o una_columna")
     if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
         sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
-    if not docente and r.get("espacio_respuesta"):
+    if not docente and r.get("espacio_respuesta") and L.MODO_ESPACIO != "solo_enunciados":
         # en una prueba el desarrollo se evalúa con puntaje: al menos 3,5 cm para mostrar el procedimiento
         minimo = 3.5 if r["tipo"] == "prueba" else 0
         sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e, minimo) if r.get("hoja") else L.espacio_tex(e["_esp"]))
@@ -617,7 +627,8 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
         parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}"
-                  + (r"\par\medskip" if docente else L.espacio_respuesta(e, 3.5)) for e in grupo]
+                  + (r"\par\medskip" if docente or L.MODO_ESPACIO == "solo_enunciados" else L.espacio_respuesta(e, 3.5))
+                  for e in grupo]
         parte.append(r"\end{enumerate}")
         n += len(grupo)
         orden += grupo
