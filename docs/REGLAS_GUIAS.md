@@ -99,3 +99,11 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 17. **Vista previa en el generador web.** Antes de generar, el docente ve páginas reales de una guía de muestra con
     la disposición, el espacio y el papel que eligió (botón «Ver vista previa de la guía»). Las imágenes se arman con
     `herramientas/web/previas_generador.py` cada vez que cambia el formato de los ejercicios.
+
+## Figuras en unidades con gráficos
+
+18. **Entre 40 % y 60 % de las preguntas con dibujo.** En unidades de geometría, funciones, gráficos o problemas de
+    aplicación, la guía no puede quedar sin figuras. `armar_guia.py` detecta la unidad (eje geometría, id con `GEO`, o
+    al menos 15 % del banco con figura) y, al sortear, elige al azar entre el 40 % y el 60 % de las preguntas entre las
+    que tienen figura (`[[fig:…]]` o `tikzpicture`). Si el banco no alcanza, la guía se arma igual y el script avisa
+    cuántas lleva, para completar el banco. La receta puede desactivarlo con `"figuras": false`.
