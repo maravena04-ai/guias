@@ -344,12 +344,43 @@ body.dis .nav .pildora{display:none}
 .inst .pre button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .papel.gris,.paginas.gris img,.hojas.gris{filter:grayscale(1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* menú de juegos: lleva a la Sala de juegos y al Duelo en clase (artifacts aparte) */
+.juegosM{position:relative;margin:0}
+.juegosM summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#fff;font-family:var(--f-tit);font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,#E5533D,#E39A12);box-shadow:0 8px 20px -10px rgba(229,83,61,.9);transition:transform .15s}
+.juegosM summary:hover{transform:translateY(-1px)}
+.juegosM summary::-webkit-details-marker{display:none}
+.juegosM summary .fl{transition:transform .2s;font-size:.7rem}
+.juegosM[open] summary .fl{transform:rotate(180deg)}
+.menuJ{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 50px -18px rgba(11,18,32,.55);display:grid;gap:4px;z-index:30;animation:menuJ .18s ease-out}
+@keyframes menuJ{from{opacity:0;transform:translateY(-6px)}}
+.menuJ a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:13px;text-decoration:none;color:var(--ink)}
+.menuJ a:hover,.menuJ a:focus-visible{background:var(--bg)}
+.menuJ i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;font-family:var(--f-tit);font-weight:700;font-size:1.25rem}
+.menuJ b{display:block;font-family:var(--f-tit);font-weight:600}
+.menuJ small{color:var(--muted);font-size:.8rem;line-height:1.3;display:block}
+.juegosS{background:linear-gradient(160deg,#0F2A2D,#163A3E);color:#EEF5F1;border-radius:28px;padding:34px clamp(20px,4vw,40px);margin-top:84px;position:relative;overflow:hidden;background-image:linear-gradient(rgba(214,236,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(214,236,230,.07) 1px,transparent 1px),linear-gradient(160deg,#0F2A2D,#163A3E);background-size:28px 28px,28px 28px,auto}
+.juegosS .eyebrow{color:#FFC94A;background:rgba(255,201,74,.14)}
+.juegosS h2.big{color:#fff;max-width:none}
+.juegosS p.intro{color:#A9C4BD;margin-bottom:24px}
+.juegosG{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.jg{display:grid;gap:8px;align-content:start;border-radius:20px;padding:20px;color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .18s}
+.jg:hover{transform:translateY(-4px) rotate(-.4deg)}
+.jg .sigs{display:flex;gap:6px}
+.jg .sigs i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-family:var(--f-tit);font-weight:700;background:rgba(255,255,255,.2)}
+.jg h3{font-family:var(--f-tit);font-size:1.35rem;margin:4px 0 0}
+.jg p{margin:0;opacity:.92;font-size:.93rem}
+.jg .ir{font-family:var(--f-tit);font-weight:600;margin-top:4px}
+@media (max-width:760px){.juegosM{display:none}} /* en celular se llega por la barra inferior */
 </style>
 
 <div class="land">
 <nav class="nav" aria-label="Principal">
   <a class="logo" href="#inicio"><i>M</i>ModoPAESMate</a>
   <div class="tabs" role="tablist"><a href="#inicio" data-v="inicio">Inicio</a><a href="#disenar" data-v="disenar">Diseñar guía</a></div>
+  <details class="juegosM" id="menuJuegos"><summary aria-label="Juegos"><span aria-hidden="true">🎮</span>Juegos<span class="fl" aria-hidden="true">▼</span></summary><div class="menuJ">
+    <a href="https://claude.ai/artifact/3GePHgqDt5f7eNy5bPTWP6" target="_blank" rel="noopener"><i style="background:#10A08B">+</i><span><b>Sala de juegos</b><small>Escalera PAES, Batalla por equipos, Supervivencia, Memorice y Misión semanal.</small></span></a>
+    <a href="https://claude.ai/artifact/CQCkZgr7eQ7Xxi78AmuK5L" target="_blank" rel="noopener"><i style="background:#4A6CF0">÷</i><span><b>Duelo en clase</b><small>Proyecta y el curso responde desde el celular, con ranking.</small></span></a>
+  </div></details>
   <a class="pildora" href="#disenar">Diseñar mi guía</a>
 </nav>
 <div id="vInicio">
@@ -425,6 +456,16 @@ body.dis .nav .pildora{display:none}
     <blockquote class="rev">“Sabemos cuántas horas toma preparar una guía: buscar ejercicios, insertar imágenes, darle formato. Creamos este generador para que ese tiempo vuelva a lo que importa: enseñar.”<cite>Marcelo Aravena y Fernando Rodríguez</cite></blockquote>
   </div>
 </section>
+
+<section class="sec"><div class="juegosS">
+  <span class="eyebrow">Nuevo · Juegos</span>
+  <h2 class="big">Practica jugando con el mismo banco de preguntas</h2>
+  <p class="intro">Las preguntas de alternativas de las guías, ahora en juegos para la sala de clases y para la casa.</p>
+  <div class="juegosG">
+    <a class="jg" style="background:#10A08B" href="https://claude.ai/artifact/3GePHgqDt5f7eNy5bPTWP6" target="_blank" rel="noopener"><span class="sigs" aria-hidden="true"><i>+</i><i>−</i><i>×</i></span><h3>Sala de juegos</h3><p>Escalera PAES, Batalla por equipos, Supervivencia, Memorice de conceptos y Misión semanal.</p><span class="ir">Abrir la sala ↗</span></a>
+    <a class="jg" style="background:#4A6CF0" href="https://claude.ai/artifact/CQCkZgr7eQ7Xxi78AmuK5L" target="_blank" rel="noopener"><span class="sigs" aria-hidden="true"><i>÷</i></span><h3>Duelo en clase</h3><p>Proyecta la pregunta, el curso responde desde el celular y se arma el ranking en vivo.</p><span class="ir">Abrir el duelo ↗</span></a>
+  </div>
+</div></section>
 
 <section class="ctaF"><div><span><h2>Tu próxima guía, lista para imprimir</h2><p>Elige contenidos, tipo de material, dificultad y colores.</p></span><a class="btnA" href="#disenar">Diseñar mi guía →</a></div></section>
 </div>
@@ -542,7 +583,7 @@ body.dis .nav .pildora{display:none}
 
 </div>
 <footer class="pie"><a class="logo" href="#"><i>M</i>ModoPAESMate</a>Guías de matemática para Chile · prototipo de diseño</footer>
-<nav class="tabbar" aria-label="Secciones"><a href="#inicio" data-v="inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#disenar" data-v="disenar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>Diseñar guía</a></nav>
+<nav class="tabbar" aria-label="Secciones"><a href="#inicio" data-v="inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#disenar" data-v="disenar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>Diseñar guía</a><a href="https://claude.ai/artifact/3GePHgqDt5f7eNy5bPTWP6" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg>Juegos</a></nav>
 </div>
 <script>
 const CAT = __CATALOGO__;
@@ -769,5 +810,7 @@ window.addEventListener("hashchange",ruta);
 cargar();
 pintaPaleta();
 render();
+// el menú de juegos se cierra al tocar fuera
+document.addEventListener("click",e=>{const m=document.getElementById("menuJuegos");if(m&&m.open&&!m.contains(e.target))m.open=false});
 ruta();
 </script>
