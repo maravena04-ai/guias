@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (T) at (0,3);
+  \coordinate (Bt) at (0,0);
+  \coordinate (A) at (-5.196,0);
+  \node[below, inner sep=2pt] at (A) {};
+  \coordinate (B) at (-1.732,0);
+  \node[below, inner sep=2pt] at (B) {};
+  \draw (-5.596,0) -- (0.6,0); \draw[line width=2pt] (Bt) -- (T);
+  \draw[dashed] (A) -- (T); \draw[dashed] (B) -- (T); \fill (A) circle (1.6pt); \fill (B) circle (1.6pt);
+  \pic[angx=9mm] {angle=Bt--A--T};
+  \pic[angx=6mm] {angle=Bt--B--T};
+\end{tikzpicture}\end{center}

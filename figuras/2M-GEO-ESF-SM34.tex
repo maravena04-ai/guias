@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\shade[ball color=azul!12, opacity=0.6] (0,0.3) circle (0.75);
+\draw (0,0.3) circle (0.75);
+\draw (-0.75,0.3) arc (180:360:0.75 and 0.225);
+\draw[oculta] (0.75,0.3) arc (0:180:0.75 and 0.225);
+\begin{scope}[shift={(2.2,0)}]\fill[gray!15] (-0.75,1.25) -- (0,-1.25) -- (0.75,1.25) -- cycle;
+\draw (-0.75,1.25) -- (0,-1.25) -- (0.75,1.25);
+\draw[fill=white] (0,1.25) ellipse (0.75 and 0.225);\end{scope}
+\end{tikzpicture}\end{center}
