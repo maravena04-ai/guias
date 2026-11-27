@@ -58,7 +58,7 @@ def regular(n, r=1.5, nombres=None, exterior=False, interior=None, scale=0.8):
     if exterior:
         (x0, y0), (x1, y1) = F.P["V0"], F.P["V1"]
         F.pt("E", x1 + 0.9 * (x1 - x0) / math.hypot(x1 - x0, y1 - y0), y1 + 0.9 * (y1 - y0) / math.hypot(x1 - x0, y1 - y0))
-        F.draw("\\draw[aux] (V1) -- (E);")
+        F.draw("\\draw[dashed] (V1) -- (E);")
         F.arco("V1", "E", "V2", exterior if isinstance(exterior, str) else "")
     return F.tex()
 
@@ -376,7 +376,7 @@ def _plano_tri(pts, xr, yr):
     s = [f"\\draw[gray!30, very thin] ({xr[0] - 0.4},{yr[0] - 0.4}) grid ({xr[1] + 0.4},{yr[1] + 0.4});",
          f"\\draw[-{{Latex[length=2mm]}}, thick] ({xr[0] - 0.6},0) -- ({xr[1] + 0.7},0) node[right] {{$x$}};",
          f"\\draw[-{{Latex[length=2mm]}}, thick] (0,{yr[0] - 0.6}) -- (0,{yr[1] + 0.7}) node[above] {{$y$}};",
-         "\\draw[line width=1pt, fill=azul!12] " + " -- ".join(f"({x},{y})" for _, x, y, _ in pts) + " -- cycle;"]
+         "\\draw[line width=1pt, fill=azul!12, fill opacity=0.6] " + " -- ".join(f"({x},{y})" for _, x, y, _ in pts) + " -- cycle;"]
     for n, x, y, pos in pts:
         s.append(f"\\fill ({x},{y}) circle (2.2pt); \\node[{pos}] at ({x},{y}) {{${n}$}};")
     return T("\n".join(s), 0.45)
@@ -386,3 +386,237 @@ fig("7B-GEO-SEC-SM11")(lambda: _plano_tri([("A", 0, 0, "below left"), ("B", 9, 0
                                           (0, 9), (0, 6)))
 fig("7B-GEO-SEC-SM43")(lambda: _plano_tri([("A", 1, 2, "below left"), ("B", 5, 2, "below right"), ("C", 3, 8, "above")],
                                           (0, 6), (0, 8)))
+
+
+# ================================================================== 7B-GEO-AREA
+S = 0.32  # escala común: 1 unidad del enunciado = 0,32 cm del dibujo (las proporciones quedan fieles)
+
+
+def _rect(x, y, w, h, op=""):
+    return f"\\draw[{op}] ({_f(x)},{_f(y)}) rectangle ({_f(x + w)},{_f(y + h)});"
+
+
+@fig("7B-GEO-AREA-SM04")
+def _tres_cuadrados():
+    return T("\n".join(_rect(4 * k, 0, 4, 4) for k in range(3)), S)
+
+
+def _paralelogramo(b, h, d, altura=True):
+    s = [f"\\draw (0,0) -- ({_f(b)},0) -- ({_f(b + d)},{_f(h)}) -- ({_f(d)},{_f(h)}) -- cycle;"]
+    if altura:
+        s.append(f"\\draw[dashed] ({_f(d)},{_f(h)}) -- ({_f(d)},0); \\recto{{0,0}}{{{_f(d)},0}}{{{_f(d)},{_f(h)}}}")
+    return T("\n".join(s), S)
+
+
+fig("7B-GEO-AREA-SM06")(lambda: _paralelogramo(9, 4, 3))
+fig("7B-GEO-AREA-SM31")(lambda: _paralelogramo(9, 8, 3))
+
+
+@fig("7B-GEO-AREA-SM33")
+def _rect_a_paralelogramo():
+    return T("\\draw (0,0) rectangle (6,4);\n"
+             "\\draw (9,0) -- (15,0) -- (17.83,2.83) -- (11.83,2.83) -- cycle;\n"
+             "\\draw[-{Latex[length=2mm]}, thin] (6.6,2) -- (8.4,2);", 0.38)
+
+
+def _triangulo_bh(b, h, x, medial=False, rect=False):
+    s = [f"\\draw (0,0) -- ({_f(b)},0) -- ({_f(x)},{_f(h)}) -- cycle;"]
+    if not rect:
+        s.append(f"\\draw[dashed] ({_f(x)},{_f(h)}) -- ({_f(x)},0); \\recto{{0,0}}{{{_f(x)},0}}{{{_f(x)},{_f(h)}}}")
+    else:
+        s.append(f"\\recto{{{_f(b)},0}}{{0,0}}{{0,{_f(h)}}}")
+    if medial:
+        s.append(f"\\draw[fill=azul!15] ({_f(x / 2)},{_f(h / 2)}) -- ({_f((b + x) / 2)},{_f(h / 2)}) -- ({_f(x)},{_f(h)}) -- cycle;")
+    return T("\n".join(s), S)
+
+
+fig("7B-GEO-AREA-SM08")(lambda: _triangulo_bh(10, 6, 3.5))
+fig("7B-GEO-AREA-SM34")(lambda: _triangulo_bh(9, 6, 0, rect=True))
+fig("7B-GEO-AREA-SM37")(lambda: _triangulo_bh(12, 8, 4.5, medial=True))
+fig("7B-GEO-AREA-SM36")(lambda: _triangulo_bh(3, 5, 0, rect=True).replace("scale=0.32", "scale=0.55"))
+
+
+def _rombo(d1, d2):
+    a, b = d1 / 2, d2 / 2
+    return T(f"\\draw (-{_f(a)},0) -- (0,-{_f(b)}) -- ({_f(a)},0) -- (0,{_f(b)}) -- cycle;\n"
+             f"\\draw[dashed] (-{_f(a)},0) -- ({_f(a)},0); \\draw[dashed] (0,-{_f(b)}) -- (0,{_f(b)});\n"
+             f"\\recto{{{_f(a)},0}}{{0,0}}{{0,{_f(b)}}}", S)
+
+
+fig("7B-GEO-AREA-SM10")(lambda: _rombo(10, 6))
+fig("7B-GEO-AREA-SM39")(lambda: _rombo(12, 8))
+
+
+def _trapecio(B, b, h, x=None):
+    x = (B - b) / 2 if x is None else x
+    return T(f"\\draw (0,0) -- ({_f(B)},0) -- ({_f(x + b)},{_f(h)}) -- ({_f(x)},{_f(h)}) -- cycle;\n"
+             f"\\draw[dashed] ({_f(x)},{_f(h)}) -- ({_f(x)},0); \\recto{{0,0}}{{{_f(x)},0}}{{{_f(x)},{_f(h)}}}", S)
+
+
+fig("7B-GEO-AREA-SM11")(lambda: _trapecio(13, 7, 6))
+fig("7B-GEO-AREA-SM38")(lambda: _trapecio(12, 8, 5))
+fig("7B-GEO-AREA-SM40")(lambda: _trapecio(60, 40, 30).replace("scale=0.32", "scale=0.075"))
+fig("7B-GEO-AREA-SM41")(lambda: _trapecio(20, 10, 6, x=3).replace("scale=0.32", "scale=0.22"))
+
+
+def _apotema(n):
+    F = Fig(0.8)
+    r = 1.6
+    rot = -90 - 180 / n
+    for k in range(n):
+        F.polar(f"V{k}", "O", rot + 360 * k / n, r) if False else None
+    F.pt("O", 0, 0)
+    for k in range(n):
+        a = math.radians(rot + 360 * k / n)
+        F.pt(f"V{k}", r * math.cos(a), r * math.sin(a))
+    F.draw("\\draw " + " -- ".join(f"(V{k})" for k in range(n)) + " -- cycle; \\fill (O) circle (1.4pt);")
+    F.pt("M", 0, -r * math.cos(math.pi / n))
+    F.draw("\\draw[dashed] (O) -- (M) node[midway, right, inner sep=2pt] {$a$};")
+    F.arco("M", "O", "V1", recto=True)
+    return F.tex()
+
+
+fig("7B-GEO-AREA-SM12")(lambda: _apotema(5))
+fig("7B-GEO-AREA-SM42")(lambda: _apotema(6))
+
+
+@fig("7B-GEO-AREA-SM14")
+def _jardin():
+    return T("\\draw[fill=gray!15] (0,0) rectangle (15,8);\n\\draw[fill=white] (6,2.5) rectangle (12,5.5);\n"
+             "\\node[font=\\footnotesize] at (9,4) {piscina};", 0.27)
+
+
+@fig("7B-GEO-AREA-SM32")
+def _pared():
+    return T("\\draw[fill=gray!15] (0,0) rectangle (5,2.4);\n\\draw[fill=white] (1.8,0.8) rectangle (3.3,1.8);\n"
+             "\\draw (2.55,0.8) -- (2.55,1.8);", 0.9)
+
+
+@fig("7B-GEO-AREA-SM44")
+def _ele():
+    return T("\\draw[fill=gray!15] (0,0) -- (8,0) -- (8,3) -- (3,3) -- (3,8) -- (0,8) -- cycle;\n"
+             "\\draw[dashed] (0,3) -- (3,3);", S)
+
+
+@fig("7B-GEO-AREA-SM45")
+def _marco():
+    return T("\\draw[fill=gray!15, even odd rule] (0,0) rectangle (30,30) (5,5) rectangle (25,25);", 0.1)
+
+
+@fig("7B-GEO-AREA-SM46")
+def _recorte():
+    return T("\\draw[fill=gray!15] (0,0) -- (6,0) -- (10,3) -- (10,6) -- (0,6) -- cycle;\n"
+             "\\draw[dashed] (6,0) -- (10,0) -- (10,3);", S)
+
+
+# ================================================================== 7B-GEO-CIRC
+def _sector(ang, r=1.6, sombra=True, cuerda=False, radio="r"):
+    s = []
+    rel = "azul!15" if sombra else "white"
+    if cuerda:
+        s.append(f"\\draw (0,0) circle ({r});")
+        s.append(f"\\draw[fill={rel}] ({r},0) arc (0:{ang}:{r}) -- cycle;")
+        s.append(f"\\draw (0,0) -- ({r},0); \\draw (0,0) -- ({ang}:{r});")
+    else:
+        s.append(f"\\draw (0,0) circle ({r});")
+        s.append(f"\\draw[fill={rel}] (0,0) -- ({r},0) arc (0:{ang}:{r}) -- cycle;")
+    s.append("\\fill (0,0) circle (1.4pt);")
+    s.append(f"\\coordinate (O) at (0,0); \\coordinate (P1) at ({r},0); \\coordinate (P2) at ({ang}:{r});")
+    if ang == 90:
+        s.append("\\recto{P1}{O}{P2}")
+    else:
+        s.append("\\pic[angx=4mm] {angle=P1--O--P2};")
+    if radio:
+        s.append(f"\\node[below, inner sep=2pt] at ({r / 2},0) {{${radio}$}};")
+    return T("\n".join(s))
+
+
+fig("7B-GEO-CIRC-SM08")(lambda: _sector(120))
+fig("7B-GEO-CIRC-SM37")(lambda: _sector(45))
+fig("7B-GEO-CIRC-SM39")(lambda: _sector(60, radio="r"))
+fig("7B-GEO-CIRC-SM11")(lambda: _sector(90, cuerda=True))
+
+
+def _corona(R, r, sc):
+    return T(f"\\draw[fill=azul!15, even odd rule] (0,0) circle ({R}) (0,0) circle ({r});\n"
+             f"\\fill (0,0) circle (1.4pt); \\draw (0,0) -- ({R},0);", sc)
+
+
+fig("7B-GEO-CIRC-SM10")(lambda: _corona(5, 3, 0.32))
+fig("7B-GEO-CIRC-SM40")(lambda: _corona(6, 4, 0.27))
+fig("7B-GEO-CIRC-SM41")(lambda: _corona(6, 1, 0.27))
+fig("7B-GEO-CIRC-SM43")(lambda: _corona(4, 3, 0.4).replace("fill=azul!15", "fill=gray!20"))
+
+
+@fig("7B-GEO-CIRC-SM42")
+def _trapecio_circular():
+    return T("\\draw[fill=azul!15] (2,0) -- (4,0) arc (0:90:4) -- (0,2) arc (90:0:2) -- cycle;\n"
+             "\\draw[thin] (0,0) -- (2,0); \\draw[thin] (0,0) -- (0,2); \\fill (0,0) circle (1.4pt);\n"
+             "\\recto{2,0}{0,0}{0,2}", 0.4)
+
+
+@fig("7B-GEO-CIRC-SM12")
+def _cuadrado_inscrito():
+    return T("\\draw[fill=azul!15] (-2,-2) rectangle (2,2);\n\\draw[fill=white] (0,0) circle (2);", 0.4)
+
+
+FIGURAS["7B-GEO-CIRC-SM44"] = T("\\draw (-2,-2) rectangle (2,2);\n\\draw (0,0) circle (2); \\fill (0,0) circle (1.4pt);"
+                                "\n\\draw (0,0) -- (2,0) node[midway, above] {$r$};", 0.4)
+
+
+@fig("7B-GEO-CIRC-SM13")
+def _cuarto():
+    return T("\\draw[fill=azul!15] (0,0) rectangle (6,6);\n\\draw[fill=white] (0,0) -- (6,0) arc (0:90:6) -- cycle;\n"
+             "\\draw (0,0) rectangle (6,6);\n"
+             "\\node[below left] at (0,0) {$A$}; \\node[below right] at (6,0) {$B$};"
+             "\\node[above right] at (6,6) {$C$}; \\node[above left] at (0,6) {$D$};", 0.3)
+
+
+@fig("7B-GEO-CIRC-SM45")
+def _semicirculo():
+    return T("\\draw[fill=azul!15] (-2,0) arc (180:0:2) -- cycle; \\fill (0,0) circle (1.4pt);", 0.5)
+
+
+@fig("7B-GEO-CIRC-SM46")
+def _dos_circulos():
+    return T("\\draw[fill=azul!15] (0,0) circle (6);\n\\draw[fill=white] (-3,0) circle (3); \\draw[fill=white] (3,0) circle (3);",
+             0.25)
+
+
+@fig("7B-GEO-CIRC-SM47")
+def _rect_semicirculos():
+    return T("\\draw[fill=azul!15] (0,0) rectangle (10,4);\n"
+             "\\draw[fill=white] (0,0) arc (-90:90:2) -- cycle; \\draw[fill=white] (10,0) arc (270:90:2) -- cycle;\n"
+             "\\draw (0,0) rectangle (10,4);", 0.3)
+
+
+@fig("7B-GEO-CIRC-SM38")
+def _pizza():
+    return T("\\draw[fill=gray!12] (0,0) circle (1.5);\n" + "\n".join(f"\\draw (0,0) -- ({45 * k}:1.5);" for k in range(8))
+             + "\n\\draw[fill=azul!20] (0,0) -- (1.5,0) arc (0:45:1.5) -- cycle;")
+
+
+@fig("7B-GEO-CIRC-SM50")
+def _mantel():
+    return T("\\draw[fill=gray!12] (0,0) circle (0.8);\n\\draw[fill=azul!15, even odd rule] (0,0) circle (0.8) (0,0) circle (0.6);"
+             "\n\\node[font=\\footnotesize] at (0,0) {mesa};", 1.4)
+
+
+# ================================================================== 7B-GEO-CART
+def _plano_pts(pts, xr, yr, cerrar=True, sc=0.45):
+    s = [f"\\draw[gray!30, very thin] ({xr[0] - 0.4},{yr[0] - 0.4}) grid ({xr[1] + 0.4},{yr[1] + 0.4});",
+         f"\\draw[-{{Latex[length=2mm]}}, thick] ({xr[0] - 0.6},0) -- ({xr[1] + 0.7},0) node[right] {{$x$}};",
+         f"\\draw[-{{Latex[length=2mm]}}, thick] (0,{yr[0] - 0.6}) -- (0,{yr[1] + 0.7}) node[above] {{$y$}};"]
+    if cerrar:
+        s.append("\\draw[line width=1pt, fill=azul!12, fill opacity=0.6] " + " -- ".join(f"({x},{y})" for x, y in pts) + " -- cycle;")
+    for x, y in pts:
+        s.append(f"\\fill ({x},{y}) circle (2.2pt);")
+    return T("\n".join(s), sc)
+
+
+fig("7B-GEO-CART-SM11")(lambda: _plano_pts([(1, 1), (7, 1), (4, 5)], (0, 7), (0, 5)))
+fig("7B-GEO-CART-SM38")(lambda: _plano_pts([(0, 0), (6, 0), (0, 4)], (0, 6), (0, 4)))
+fig("7B-GEO-CART-SM39")(lambda: _plano_pts([(0, 0), (5, 0), (7, 3), (2, 3)], (0, 7), (0, 3)))
+fig("7B-GEO-CART-SM36")(lambda: _plano_pts([(1, 1), (6, 1), (6, 4), (1, 4)], (0, 6), (0, 4)))
+fig("7B-GEO-CART-SM50")(lambda: _plano_pts([(-2, -1), (3, -1), (3, 2), (-2, 2)], (-2, 3), (-1, 2)))
+fig("7B-GEO-CART-SM13")(lambda: _plano_pts([(-3, -1), (5, -1), (5, 4), (-3, 4)], (-3, 5), (-1, 4), sc=0.4))

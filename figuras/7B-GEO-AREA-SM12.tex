@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (V0) at (-0.94,-1.294);
+  \coordinate (V1) at (0.94,-1.294);
+  \coordinate (V2) at (1.522,0.494);
+  \coordinate (V3) at (0,1.6);
+  \coordinate (V4) at (-1.522,0.494);
+  \draw (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- cycle; \fill (O) circle (1.4pt);
+  \coordinate (M) at (0,-1.294);
+  \draw[dashed] (O) -- (M) node[midway, right, inner sep=2pt] {$a$};
+  \recto{O}{M}{V1}
+\end{tikzpicture}\end{center}
