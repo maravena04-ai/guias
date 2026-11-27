@@ -1,0 +1,740 @@
+<title>Sala de juegos PAESMate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Pizarra con cuadrícula de cuaderno; cada juego tiene su color de "ficha"; preguntas en hoja clara. Un solo aspecto oscuro, pensado para proyector y celular. */
+:root {
+  color-scheme: dark;
+  --pizarra: #0f2a2d;
+  --pizarra-2: #163a3e;
+  --pizarra-3: #1f4a4f;
+  --linea: rgba(214, 236, 230, .07);
+  --tiza: #eef5f1;
+  --tiza-suave: #a9c4bd;
+  --hoja: #fbfbf8;
+  --tinta: #15211f;
+  --oro: #ffc94a;
+  --plata: #cfd8dc;
+  --bronce: #d9925b;
+  --ok: #2bc48a;
+  --mal: #ff6b5b;
+  --a: #e5533d;
+  --b: #e39a12;
+  --c: #10a08b;
+  --d: #4a6cf0;
+  --e: #a45ee5;
+  --f-titulo: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radio: 18px;
+}
+html, body { height: 100%; }
+body {
+  background-color: var(--pizarra);
+  background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--tiza); font-family: var(--f-texto); font-size: 16px; line-height: 1.4;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.envoltura { min-height: 100%; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 24px; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.marca { font-family: var(--f-titulo); font-weight: 700; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; }
+.marca .sig { display: inline-grid; grid-template-columns: repeat(2, 14px); gap: 3px; }
+.marca .sig i { width: 14px; height: 14px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-size: 11px; line-height: 1; color: #fff; }
+.chip { background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: .9rem; color: var(--tiza-suave); display: inline-flex; gap: 6px; align-items: center; }
+.chip b { color: var(--tiza); }
+main { flex: 1; display: grid; align-content: start; gap: 20px; width: min(1200px, 100%); margin: 0 auto; }
+.ca { background: var(--a); } .cb { background: var(--b); } .cc { background: var(--c); } .cd { background: var(--d); } .ce { background: var(--e); }
+.btn { border: 0; border-radius: 14px; padding: 13px 22px; font-weight: 800; font-size: 1.05rem; background: var(--oro); color: #2a1d00; box-shadow: 0 4px 0 #b88a1c; transition: transform .08s; text-decoration: none; display: inline-block; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b88a1c; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.sec { background: var(--pizarra-3); color: var(--tiza); box-shadow: 0 4px 0 #0b1f21; }
+.btn.grande { font-size: 1.2rem; padding: 16px 28px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-end; }
+.nota { color: var(--tiza-suave); font-size: .92rem; }
+.nota b { color: var(--tiza); }
+
+/* ---------- Menú ---------- */
+.portada { display: grid; gap: 8px; padding-top: 6px; }
+.portada h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.02; }
+.portada h1 span { color: var(--oro); }
+.portada p { color: var(--tiza-suave); font-size: 1.08rem; max-width: 62ch; }
+.juegos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.juego { position: relative; border: 0; border-radius: 22px; padding: 18px; color: #fff; text-align: left; text-decoration: none; display: grid; grid-template-rows: 130px auto auto auto; gap: 8px; overflow: hidden; transition: transform .18s, box-shadow .18s; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.juego:hover, .juego:focus-visible { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+.juego h2 { font-size: 1.55rem; }
+.juego p { opacity: .93; font-size: .98rem; }
+.juego .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.juego .tags span { background: rgba(0,0,0,.2); border-radius: 999px; padding: 3px 10px; font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
+.escena { position: relative; border-radius: 14px; background: rgba(0,0,0,.16); overflow: hidden; }
+/* escena escalera */
+.esc-peld { position: absolute; left: 14%; right: 14%; height: 10px; border-radius: 4px; background: rgba(255,255,255,.55); }
+.esc-ficha { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 4px rgba(255,201,74,.3); left: calc(50% - 11px); animation: trepa 4s ease-in-out infinite; }
+@keyframes trepa { 0%,10% { bottom: 6px; } 25%,35% { bottom: 36px; } 45%,52% { bottom: 66px; } 62%,70% { bottom: 36px; } 85%,100% { bottom: 96px; } }
+/* escena batalla */
+.mapa-mini { position: absolute; inset: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.mapa-mini i { border-radius: 6px; background: rgba(255,255,255,.22); animation: conquista 6s infinite; }
+@keyframes conquista { 0%, 20% { background: rgba(255,255,255,.22); } 30%, 90% { background: var(--col, #fff); } 100% { background: rgba(255,255,255,.22); } }
+/* escena supervivencia */
+.vidas-mini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 3rem; }
+.vidas-mini span { animation: late 1.2s ease-in-out infinite; display: inline-block; }
+.vidas-mini span:nth-child(2) { animation-delay: .15s; } .vidas-mini span:nth-child(3) { animation-delay: .3s; opacity: .35; animation: none; filter: grayscale(1); }
+@keyframes late { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+/* escena memorice */
+.cartas-mini { position: absolute; inset: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; perspective: 400px; }
+.cartas-mini i { border-radius: 8px; background: rgba(255,255,255,.85); transition: transform .5s; transform-style: preserve-3d; display: grid; place-items: center; font-style: normal; font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); font-size: 1.1rem; }
+.cartas-mini i.dorso { background: rgba(0,0,0,.22); color: transparent; }
+.juego:hover .cartas-mini i.dorso { transform: rotateY(180deg); background: rgba(255,255,255,.85); color: var(--tinta); }
+/* escena misión */
+.semana-mini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.semana-mini i { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; font-size: .8rem; font-weight: 800; }
+.semana-mini i.hecho { background: var(--oro); color: #2a1d00; animation: sello .5s backwards; }
+@keyframes sello { from { transform: scale(0) rotate(-30deg); } to { transform: scale(1); } }
+/* escena duelo */
+.duelo-mini { position: absolute; inset: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duelo-mini i { border-radius: 10px; display: grid; place-items: center; font-style: normal; font-family: var(--f-titulo); font-size: 1.8rem; font-weight: 700; }
+.duelo-mini i:nth-child(1) { background: var(--a); } .duelo-mini i:nth-child(2) { background: var(--b); } .duelo-mini i:nth-child(3) { background: var(--c); } .duelo-mini i:nth-child(4) { background: #2f4fd0; }
+.juego:hover .duelo-mini i:nth-child(3) { box-shadow: 0 0 0 3px #fff; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Configuración ---------- */
+.cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.cabeza h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.cabeza p { color: var(--tiza-suave); max-width: 64ch; }
+.panel { background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: var(--radio); padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.panel h3 { font-size: .95rem; color: var(--tiza-suave); text-transform: uppercase; letter-spacing: .08em; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.tog { border: 2px solid var(--pizarra-3); background: transparent; border-radius: 12px; padding: 8px 14px; font-weight: 800; }
+.tog[aria-pressed="true"] { background: var(--tiza); color: var(--tinta); border-color: var(--tiza); }
+.reglas { display: grid; gap: 6px; padding-left: 1.2em; margin: 0; color: var(--tiza); }
+
+/* ---------- Pregunta ---------- */
+.preg { display: grid; gap: 14px; }
+.hoja { background: var(--hoja); color: var(--tinta); border-radius: var(--radio); padding: clamp(16px, 2.6vw, 28px); font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.45; font-weight: 700; overflow-x: auto; box-shadow: 0 8px 0 rgba(0,0,0,.18); }
+.hoja figure { margin: 10px 0 0; display: flex; justify-content: center; }
+.hoja figure img { height: clamp(140px, 26vh, 280px); width: auto; max-width: 100%; }
+.alts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.alt { border: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; border-radius: var(--radio); padding: 9px 12px 9px 9px; color: #fff; min-height: 64px; text-align: left; transition: opacity .25s, transform .25s, box-shadow .25s; position: relative; }
+.alt:not([disabled]):hover { transform: translateY(-2px); }
+.alt .s { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.2); display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 1.5rem; line-height: 1; }
+.alt .t { background: var(--hoja); color: var(--tinta); border-radius: 10px; padding: 8px 12px; font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 700; min-width: 0; overflow-x: auto; }
+.alt .t img { max-height: 110px; }
+.alt[disabled] { cursor: default; }
+.alts.fin .alt.no { opacity: .35; }
+.alts.fin .alt.si { box-shadow: 0 0 0 4px var(--tiza), 0 0 0 8px var(--ok); }
+.alts.fin .alt.elegida.no { opacity: .8; box-shadow: 0 0 0 4px var(--tiza), 0 0 0 8px var(--mal); }
+.veredicto { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-radius: 14px; padding: 12px 16px; font-weight: 800; font-size: 1.15rem; animation: aparece .3s ease-out; }
+.veredicto.bien { background: var(--ok); color: #05301f; }
+.veredicto.malo { background: var(--mal); color: #3a0500; }
+@keyframes aparece { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tiempo { height: 8px; border-radius: 99px; background: var(--pizarra-3); overflow: hidden; }
+.tiempo i { display: block; height: 100%; width: 100%; background: var(--oro); transition: width .2s linear; }
+.tiempo.apura i { background: var(--mal); }
+.marcador { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+/* ---------- Escalera ---------- */
+.escalera-juego { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
+.torre { display: flex; flex-direction: column-reverse; gap: 3px; background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: var(--radio); padding: 10px; position: sticky; top: 10px; }
+.peld { display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: .78rem; font-weight: 800; color: var(--tiza-suave); border-radius: 6px; padding: 2px 8px; height: 22px; transition: background .4s, color .4s; }
+.peld.nivel-sep { margin-top: 6px; }
+.peld.max { color: var(--tiza); }
+.peld.aqui { background: var(--oro); color: #2a1d00; transform: scale(1.04); }
+.peld .d { opacity: .7; }
+
+/* ---------- Batalla ---------- */
+.equipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.equipo { border-radius: 14px; padding: 10px 14px; display: grid; gap: 2px; color: #fff; opacity: .55; transition: opacity .3s, transform .3s; }
+.equipo.turno { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 3px var(--tiza); }
+.equipo b { font-family: var(--f-titulo); font-size: 1.15rem; }
+.equipo span { font-family: var(--f-titulo); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.tablero { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 8px; }
+.casilla { border: 0; aspect-ratio: 1.25; border-radius: 14px; background: var(--pizarra-2); border: 2px dashed var(--pizarra-3); display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(1rem, 2.6vw, 1.8rem); color: var(--tiza-suave); transition: transform .2s, background .4s; max-width: 100%; }
+.casilla:not([disabled]):hover { transform: scale(1.05); border-color: var(--tiza); color: var(--tiza); }
+.casilla.tomada { border-style: solid; border-color: transparent; color: #fff; }
+.casilla.nueva { animation: planta .45s ease-out; }
+.casilla.fallida { opacity: .35; }
+@keyframes planta { from { transform: scale(.6); } 60% { transform: scale(1.1); } to { transform: scale(1); } }
+
+/* ---------- Supervivencia ---------- */
+.vidas { font-size: 1.8rem; letter-spacing: 4px; }
+.vidas .perdida { filter: grayscale(1); opacity: .3; }
+
+/* ---------- Memorice ---------- */
+.mesa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; perspective: 1200px; }
+.carta { border: 0; padding: 0; background: none; aspect-ratio: 4 / 3; position: relative; transform-style: preserve-3d; transition: transform .5s; min-width: 0; }
+.carta.vuelta, .carta.par { transform: rotateY(180deg); }
+.carta .cara { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; padding: 8px; overflow: hidden; }
+.carta .dorso { background: var(--pizarra-3); border: 2px solid rgba(255,255,255,.08); font-family: var(--f-titulo); font-size: 2.4rem; font-weight: 700; color: var(--tiza-suave); background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,.08) 0 18%, transparent 19%); }
+.carta .frente { transform: rotateY(180deg); background: var(--hoja); color: var(--tinta); font-weight: 700; font-size: clamp(.78rem, 1.5vw, 1.05rem); line-height: 1.3; text-align: center; }
+.carta .frente.resp { background: #fff4d6; font-size: clamp(1rem, 2vw, 1.5rem); }
+.carta .frente .tipo { position: absolute; top: 6px; left: 8px; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7a77; font-weight: 800; }
+.carta.par .frente { box-shadow: inset 0 0 0 4px var(--ok); }
+.carta.error .frente { box-shadow: inset 0 0 0 4px var(--mal); }
+
+/* ---------- Misión ---------- */
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dia { background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: 14px; padding: 10px 4px; display: grid; justify-items: center; gap: 6px; font-weight: 800; font-size: .85rem; color: var(--tiza-suave); }
+.dia.hoy { border-color: var(--oro); color: var(--tiza); }
+.medalla { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; color: #2a1d00; background: var(--pizarra-3); font-size: 1rem; }
+.medalla.oro { background: var(--oro); } .medalla.plata { background: var(--plata); } .medalla.bronce { background: var(--bronce); } .medalla.hecho { background: var(--c); color: #fff; }
+.racha { display: flex; gap: 16px; flex-wrap: wrap; }
+.racha .num { font-family: var(--f-titulo); font-weight: 700; font-size: 2.6rem; color: var(--oro); line-height: 1; }
+
+/* ---------- Resultado ---------- */
+.final { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 26px 18px; background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: 24px; }
+.final .grande { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1; color: var(--oro); }
+.final h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.final p { color: var(--tiza-suave); font-size: 1.1rem; max-width: 56ch; }
+.confeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.confeti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: cae linear forwards; }
+@keyframes cae { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (max-width: 720px) {
+  .alts { grid-template-columns: 1fr; }
+  .escalera-juego { grid-template-columns: 1fr; }
+  .torre { position: static; flex-direction: row-reverse; flex-wrap: wrap-reverse; }
+  .peld { font-size: .7rem; padding: 2px 5px; }
+  .peld .d { display: none; }
+  .mesa { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .semana { gap: 4px; } .medalla { width: 30px; height: 30px; font-size: .8rem; }
+}
+</style>
+
+<script>
+window.MathJax = {
+  loader: { load: ["[tex]/color"] },
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], packages: { "[+]": ["color"] },
+    macros: { ro: ["\\textcolor{#c0392b}{#1}", 1], az: ["\\textcolor{#1f4e8c}{#1}", 1], ci: ["\\textcolor{#0097a7}{#1}", 1] } },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { window.__mjListo = true; (window.__mjPend || []).forEach(el => MathJax.typesetPromise([el]).catch(() => {})); window.__mjPend = []; }); } }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+
+<div class="envoltura">
+  <header class="barra">
+    <button class="marca" id="inicio" type="button"><span class="sig" aria-hidden="true"><i class="ca">+</i><i class="cb">−</i><i class="cc">×</i><i class="cd">÷</i></span>Sala de juegos</button>
+    <div class="fila" id="barraDer"></div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+(() => {
+"use strict";
+const DUELO_URL = "https://claude.ai/artifact/CQCkZgr7eQ7Xxi78AmuK5L";
+const LETRAS = ["A", "B", "C", "D"], SIGNOS = ["+", "−", "×", "÷"], COLOR = ["ca", "cb", "cc", "cd"];
+const NIVELES = ["7B", "8B", "1M", "2M", "3M", "4M"];
+const NOMBRE_NIVEL = { "7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° medio", "3M": "3° medio", "4M": "4° medio" };
+const CORTO_NIVEL = { "7B": "7°B", "8B": "8°B", "1M": "I°M", "2M": "II°M", "3M": "III°M", "4M": "IV°M" };
+const DIFS = ["B", "M", "A"], NOMBRE_DIF = { B: "básico", M: "intermedio", A: "avanzado" };
+const EJES = ["Números", "Álgebra", "Geometría", "Datos y azar"];
+const app = document.getElementById("app");
+const barraDer = document.getElementById("barraDer");
+
+/* ---------- utilidades ---------- */
+const h = (tag, attrs = {}, ...hijos) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v; // solo contenido propio del banco
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of hijos.flat()) if (c != null && c !== false && c !== "") el.append(c.nodeType ? c : String(c));
+  return el;
+};
+const guardar = (k, v) => { try { localStorage.setItem("juegos." + k, JSON.stringify(v)); } catch {} };
+const leer = (k, def) => { try { const v = localStorage.getItem("juegos." + k); return v == null ? def : JSON.parse(v); } catch { return def; } };
+const azar = (arr, rnd = Math.random) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => Math.round(n).toLocaleString("es-CL");
+// Se compone después de que el nodo está en la página: MathJax mide mal lo que aún no está montado.
+function tex(el) {
+  setTimeout(() => {
+    if (window.__mjListo && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {});
+    else (window.__mjPend = window.__mjPend || []).push(el);
+  }, 0);
+}
+let limpiar = [];
+function pantalla(...hijos) {
+  limpiar.forEach(f => f()); limpiar = [];
+  document.querySelectorAll(".confeti").forEach(c => c.remove());
+  app.replaceChildren(...hijos); window.scrollTo(0, 0);
+}
+const cada = (fn, ms) => { const id = setInterval(fn, ms); limpiar.push(() => clearInterval(id)); return id; };
+const luego = (fn, ms) => { const id = setTimeout(fn, ms); limpiar.push(() => clearTimeout(id)); return id; };
+function confeti() {
+  const caja = h("div", { class: "confeti", "aria-hidden": "true" });
+  const cols = ["#e5533d", "#e39a12", "#10a08b", "#4a6cf0", "#ffc94a", "#a45ee5"];
+  for (let i = 0; i < 90; i++) caja.append(h("i", { style: `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-duration:${1.8 + Math.random() * 1.8}s;animation-delay:${Math.random() * .6}s` }));
+  document.body.append(caja); setTimeout(() => caja.remove(), 4500);
+}
+function toggles(opciones, actual, alElegir) {
+  return h("div", { class: "fila" }, opciones.map(([v, txt]) => h("button", { class: "tog", type: "button", "aria-pressed": String(v === actual), onclick: () => alElegir(v) }, txt)));
+}
+
+/* ---------- banco (ítems existentes, sin contenido nuevo) ---------- */
+const banco = { indice: null, niveles: {}, ejeDe: {} };
+async function cargarIndice() {
+  if (!banco.indice) {
+    banco.indice = await (await fetch("datos/indice.json")).json();
+    for (const lv of NIVELES) for (const c of banco.indice[lv] || []) banco.ejeDe[c.id] = c.eje;
+  }
+  return banco.indice;
+}
+async function cargarNivel(lv) {
+  await cargarIndice();
+  if (!banco.niveles[lv]) banco.niveles[lv] = (await (await fetch(`datos/items_${lv}.json`)).json()).map(i => ({ ...i, lv, eje: banco.ejeDe[i.c] }));
+  return banco.niveles[lv];
+}
+async function cargarNiveles(lvs) { const r = []; for (const lv of lvs) r.push(...await cargarNivel(lv)); return r; }
+const filtrar = (lista, eje) => eje === "todos" ? lista : lista.filter(i => i.eje === eje);
+function cargando(txt = "Preparando preguntas…") { pantalla(h("p", { class: "nota" }, txt)); }
+
+/* ---------- tarjeta de pregunta común ---------- */
+function tarjetaPregunta(it, { alResponder, tiempo, textoSeguir = "Siguiente", seguir, encabezado }) {
+  let listo = false;
+  const alts = h("div", { class: "alts" });
+  const pie = h("div");
+  const barra = tiempo ? h("div", { class: "tiempo" }, h("i")) : null;
+  const responder = k => {
+    if (listo) return; listo = true;
+    const ok = k === it.k;
+    alts.classList.add("fin");
+    [...alts.children].forEach((b, i) => { b.disabled = true; b.classList.add(i === it.k ? "si" : "no"); if (i === k) b.classList.add("elegida"); });
+    const extra = alResponder ? alResponder(k, ok) : null;
+    pie.replaceChildren(h("div", { class: "veredicto " + (ok ? "bien" : "malo") },
+      h("span", {}, ok ? "¡Correcta!" : k < 0 ? `Se acabó el tiempo. Era la ${LETRAS[it.k]}.` : `Era la ${LETRAS[it.k]}.`, extra ? " " + extra : ""),
+      seguir ? h("button", { class: "btn", type: "button", onclick: seguir }, textoSeguir) : ""));
+    pie.querySelector("button")?.focus();
+  };
+  it.a.forEach((a, i) => alts.append(h("button", { class: `alt ${COLOR[i]}`, type: "button", onclick: () => responder(i), "aria-label": `Alternativa ${LETRAS[i]}` },
+    h("span", { class: "s" }, LETRAS[i]), h("span", { class: "t", html: a }))));
+  const nodo = h("section", { class: "preg" }, encabezado || "", barra || "", h("div", { class: "hoja" }, h("div", { html: it.e })), alts, pie);
+  tex(nodo);
+  if (tiempo) {
+    const t0 = Date.now();
+    const id = cada(() => {
+      if (listo) return clearInterval(id);
+      const quedan = Math.max(0, tiempo - (Date.now() - t0) / 1000);
+      barra.firstChild.style.width = (100 * quedan / tiempo) + "%";
+      barra.classList.toggle("apura", quedan < 8);
+      if (quedan <= 0) responder(-1);
+    }, 200);
+  }
+  return nodo;
+}
+
+/* =================================================================
+   MENÚ
+   ================================================================= */
+const JUEGOS = [
+  { id: "escalera", nombre: "Escalera PAES", color: "cb", tags: ["Individual", "7° a IV° medio"], txt: "Cada acierto sube un peldaño de dificultad y cada error baja uno. Descubre hasta dónde llegas.",
+    escena: () => h("div", { class: "escena" }, [0, 1, 2, 3].map(i => h("span", { class: "esc-peld", style: `bottom:${14 + i * 30}px` })), h("span", { class: "esc-ficha" })) },
+  { id: "batalla", nombre: "Batalla por equipos", color: "ca", tags: ["Proyector", "2 a 4 equipos"], txt: "El curso se divide en equipos que conquistan casillas del mapa al responder bien.",
+    escena: () => h("div", { class: "escena" }, h("div", { class: "mapa-mini" }, Array.from({ length: 15 }, (_, i) => h("i", { style: `--col:${["#4a6cf0", "#10a08b", "#ffc94a"][i % 3]};animation-delay:${(i * 0.37) % 4}s` })))) },
+  { id: "supervivencia", nombre: "Supervivencia", color: "ce", tags: ["Individual", "Contra el reloj"], txt: "Tres vidas, dificultad que sube y un reloj. Gana quien resista más preguntas.",
+    escena: () => h("div", { class: "escena" }, h("div", { class: "vidas-mini" }, h("span", {}, "❤️"), h("span", {}, "❤️"), h("span", {}, "❤️"))) },
+  { id: "memorice", nombre: "Memorice de conceptos", color: "cc", tags: ["Individual o en parejas"], txt: "Da vuelta las cartas y junta cada pregunta con su respuesta correcta.",
+    escena: () => h("div", { class: "escena" }, h("div", { class: "cartas-mini" }, ["?", "−9", "?", "?", "?", "?", "2³", "?"].map((t, i) => h("i", { class: t === "?" ? "dorso" : "" }, t === "?" ? ["½", "π", "x²", "45°", "25%", "√16"][i % 6] : t)))) },
+  { id: "mision", nombre: "Misión semanal", color: "cd", tags: ["En casa", "5 preguntas al día"], txt: "Cinco preguntas diarias, medallas y racha. Las mismas preguntas para todo el curso cada día.",
+    escena: () => h("div", { class: "escena" }, h("div", { class: "semana-mini" }, ["L", "M", "M", "J", "V", "S", "D"].map((d, i) => h("i", { class: i < 4 ? "hecho" : "", style: `animation-delay:${i * .15}s` }, d)))) },
+];
+function menu() {
+  barraDer.replaceChildren(rachaChip());
+  pantalla(
+    h("section", { class: "portada" },
+      h("h1", {}, "Aprender matemática ", h("span", {}, "jugando")),
+      h("p", {}, "Seis formas de practicar con las preguntas de alternativas del banco ModoPAESMate, de 7° básico a IV° medio.")),
+    h("div", { class: "juegos" },
+      JUEGOS.map(j => h("button", { class: `juego ${j.color}`, type: "button", onclick: () => { location.hash = j.id; } },
+        j.escena(), h("h2", {}, j.nombre), h("p", {}, j.txt), h("div", { class: "tags" }, j.tags.map(t => h("span", {}, t))))),
+      h("a", { class: "juego cd", href: DUELO_URL, target: "_blank", rel: "noopener", style: "background:#2b3f9e" },
+        h("div", { class: "escena" }, h("div", { class: "duelo-mini" }, SIGNOS.map(s => h("i", {}, s)))),
+        h("h2", {}, "Duelo en clase ↗"), h("p", {}, "El docente proyecta y el curso responde desde el celular, con ranking y podio."),
+        h("div", { class: "tags" }, h("span", {}, "En vivo"), h("span", {}, "Celulares"))))
+  );
+}
+function rachaChip() {
+  const r = rachaMision();
+  return h("span", { class: "chip", title: "Días seguidos con la misión completa" }, "🔥 Racha ", h("b", {}, r));
+}
+function cabeza(titulo, texto) {
+  barraDer.replaceChildren(h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"));
+  return h("div", { class: "cabeza" }, h("div", { style: "display:grid;gap:6px" }, h("h1", {}, titulo), texto ? h("p", {}, texto) : ""));
+}
+function ejeYNivel(st, redibujar, { conNivel = true, textoNivel = "Nivel" } = {}) {
+  return h("div", { class: "paneles" },
+    conNivel ? h("div", { class: "panel" }, h("h3", {}, textoNivel), toggles(NIVELES.map(n => [n, NOMBRE_NIVEL[n]]), st.nivel, v => { st.nivel = v; redibujar(); })) : "",
+    h("div", { class: "panel" }, h("h3", {}, "Eje"), toggles([["todos", "Todos"], ...EJES.map(e => [e, e])], st.eje, v => { st.eje = v; redibujar(); })));
+}
+
+/* =================================================================
+   1. ESCALERA PAES
+   ================================================================= */
+const PELDANOS = NIVELES.flatMap(lv => DIFS.map(d => ({ lv, d })));
+const nombrePeldano = p => `${NOMBRE_NIVEL[p.lv]} · ${NOMBRE_DIF[p.d]}`;
+const cfgEsc = leer("escalera.cfg", { nivel: "7B", eje: "todos", n: 15 });
+function escalera() {
+  const dib = () => pantalla(
+    cabeza("Escalera PAES", "Parte en tu curso. Con cada acierto subes un peldaño (básico, intermedio, avanzado y luego el curso siguiente); con cada error bajas uno."),
+    ejeYNivel(cfgEsc, dib, { textoNivel: "Empiezo en" }),
+    h("div", { class: "panel" }, h("h3", {}, "Preguntas"), toggles([[10, "10"], [15, "15"], [20, "20"]], cfgEsc.n, v => { cfgEsc.n = v; dib(); })),
+    h("div", { class: "acciones" }, h("p", { class: "nota" }, "Mejor marca: ", h("b", {}, leer("escalera.mejor", null) ? nombrePeldano(PELDANOS[leer("escalera.mejor", 0)]) : "todavía no juegas")),
+      h("button", { class: "btn grande", type: "button", onclick: jugarEscalera }, "Empezar a subir")));
+  dib();
+}
+async function jugarEscalera() {
+  guardar("escalera.cfg", cfgEsc);
+  cargando();
+  const todo = filtrar(await cargarNiveles(NIVELES), cfgEsc.eje);
+  const usados = new Set();
+  let pos = NIVELES.indexOf(cfgEsc.nivel) * 3, max = pos, q = 0, aciertos = 0;
+  const hist = [];
+  const elegir = () => {
+    const p = PELDANOS[pos];
+    let pool = todo.filter(i => i.lv === p.lv && i.d === p.d && !usados.has(i.id));
+    if (!pool.length) pool = todo.filter(i => i.lv === p.lv && !usados.has(i.id));
+    if (!pool.length) pool = todo.filter(i => !usados.has(i.id));
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    usados.add(it.id); return it;
+  };
+  const torre = () => h("div", { class: "torre", "aria-label": "Escalera de dificultad" }, PELDANOS.map((p, i) =>
+    h("div", { class: "peld" + (i === pos ? " aqui" : "") + (i <= max ? " max" : "") + (p.d === "B" && i ? " nivel-sep" : "") }, h("span", {}, CORTO_NIVEL[p.lv]), h("span", { class: "d" }, NOMBRE_DIF[p.d]))));
+  const turno = () => {
+    if (q >= cfgEsc.n) return finEscalera();
+    q++;
+    const it = elegir();
+    const zona = h("div");
+    const dibTorre = h("div", {}, torre());
+    zona.append(tarjetaPregunta(it, {
+      encabezado: h("div", { class: "marcador" }, h("span", { class: "chip" }, "Pregunta ", h("b", {}, `${q} de ${cfgEsc.n}`)), h("span", { class: "chip" }, "Peldaño ", h("b", {}, nombrePeldano(PELDANOS[pos])))),
+      alResponder: (k, ok) => {
+        hist.push(pos);
+        if (ok) { aciertos++; pos = Math.min(PELDANOS.length - 1, pos + 1); max = Math.max(max, pos); } else pos = Math.max(0, pos - 1);
+        dibTorre.replaceChildren(torre());
+        return ok ? "Subes un peldaño." : "Bajas un peldaño.";
+      },
+      seguir: turno, textoSeguir: q >= cfgEsc.n ? "Ver resultado" : "Siguiente"
+    }));
+    pantalla(h("div", { class: "escalera-juego" }, dibTorre, zona));
+  };
+  const finEscalera = () => {
+    const ultimos = hist.slice(-5).concat(pos);
+    const estable = Math.round(ultimos.reduce((s, x) => s + x, 0) / ultimos.length);
+    const mejor = leer("escalera.mejor", -1);
+    const record = max > mejor;
+    if (record) { guardar("escalera.mejor", max); confeti(); }
+    pantalla(h("section", { class: "final" },
+      h("div", { class: "nota" }, "Tu nivel estable"),
+      h("h2", {}, nombrePeldano(PELDANOS[estable])),
+      h("p", {}, `Llegaste hasta ${nombrePeldano(PELDANOS[max])} y acertaste ${aciertos} de ${cfgEsc.n}.` + (record ? " ¡Es tu nueva mejor marca!" : "")),
+      h("div", { class: "acciones", style: "justify-content:center" },
+        h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"),
+        h("button", { class: "btn", type: "button", onclick: () => { cfgEsc.nivel = PELDANOS[estable].lv; jugarEscalera(); } }, "Jugar desde mi nivel"))));
+  };
+  turno();
+}
+
+/* =================================================================
+   2. BATALLA POR EQUIPOS
+   ================================================================= */
+const EQUIPOS = [
+  { nombre: "Equipo Azul", col: "var(--d)" }, { nombre: "Equipo Verde", col: "var(--c)" },
+  { nombre: "Equipo Naranja", col: "var(--b)" }, { nombre: "Equipo Rojo", col: "var(--a)" }];
+const cfgBat = leer("batalla.cfg", { nivel: "7B", eje: "todos", equipos: 2, casillas: 20, tiempo: 60 });
+function batalla() {
+  const dib = () => pantalla(
+    cabeza("Batalla por equipos", "Para proyectar. En su turno, cada equipo elige una casilla: 100 puntos es básico, 200 intermedio y 300 avanzado. Si responde bien, la conquista; si no, la casilla queda libre y otro equipo puede intentarla."),
+    ejeYNivel(cfgBat, dib),
+    h("div", { class: "paneles" },
+      h("div", { class: "panel" }, h("h3", {}, "Equipos"), toggles([[2, "2"], [3, "3"], [4, "4"]], cfgBat.equipos, v => { cfgBat.equipos = v; dib(); })),
+      h("div", { class: "panel" }, h("h3", {}, "Casillas"), toggles([[12, "12"], [20, "20"], [30, "30"]], cfgBat.casillas, v => { cfgBat.casillas = v; dib(); })),
+      h("div", { class: "panel" }, h("h3", {}, "Tiempo para responder"), toggles([[0, "Sin reloj"], [45, "45 s"], [60, "60 s"], [90, "90 s"]], cfgBat.tiempo, v => { cfgBat.tiempo = v; dib(); }))),
+    h("div", { class: "acciones" }, h("button", { class: "btn grande", type: "button", onclick: jugarBatalla }, "Armar el mapa")));
+  dib();
+}
+async function jugarBatalla() {
+  guardar("batalla.cfg", cfgBat);
+  cargando();
+  const pool = filtrar(await cargarNivel(cfgBat.nivel), cfgBat.eje);
+  const porDif = { B: azar(pool.filter(i => i.d === "B")), M: azar(pool.filter(i => i.d === "M")), A: azar(pool.filter(i => i.d === "A")) };
+  const n = cfgBat.casillas, nB = Math.round(n * .4), nA = Math.round(n * .25);
+  const difs = azar([...Array(nB).fill("B"), ...Array(n - nB - nA).fill("M"), ...Array(nA).fill("A")]);
+  const valor = { B: 100, M: 200, A: 300 };
+  const cas = difs.map(d => ({ d, v: valor[d], dueno: -1, intentos: 0 }));
+  const eq = EQUIPOS.slice(0, cfgBat.equipos).map(e => ({ ...e, pts: 0, cas: 0 }));
+  let turnoEq = 0, recien = -1;
+  const sacar = d => porDif[d].pop() || porDif.M.pop() || porDif.B.pop() || porDif.A.pop();
+  const marcador = () => h("div", { class: "equipos" }, eq.map((e, i) => h("div", { class: "equipo" + (i === turnoEq ? " turno" : ""), style: `background:${e.col}` }, h("b", {}, e.nombre), h("span", {}, fmt(e.pts)), h("small", {}, `${e.cas} casillas`))));
+  const cols = n <= 12 ? 4 : n <= 20 ? 5 : 6;
+  const mapa = () => {
+    const libres = cas.filter(c => c.dueno < 0).length;
+    if (!libres) return finBatalla();
+    pantalla(
+      marcador(),
+      h("div", { class: "marcador" }, h("h2", {}, `Turno de ${eq[turnoEq].nombre}: elijan una casilla`), h("span", { class: "chip" }, "Libres ", h("b", {}, libres))),
+      h("div", { class: "tablero", style: `--cols:${cols}` }, cas.map((c, i) => h("button", {
+        class: "casilla" + (c.dueno >= 0 ? " tomada" : "") + (i === recien ? " nueva" : ""), type: "button", disabled: c.dueno >= 0,
+        style: c.dueno >= 0 ? `background:${eq[c.dueno].col}` : null, onclick: () => preguntar(i), "aria-label": c.dueno >= 0 ? `Casilla de ${eq[c.dueno].nombre}` : `Casilla de ${c.v} puntos` }, c.dueno >= 0 ? "★" : c.v))),
+      h("div", { class: "acciones" }, h("button", { class: "btn sec", type: "button", onclick: finBatalla }, "Terminar la batalla")));
+  };
+  const preguntar = i => {
+    const c = cas[i];
+    const it = sacar(c.d);
+    if (!it) return finBatalla();
+    const e = eq[turnoEq];
+    pantalla(marcador(), tarjetaPregunta(it, {
+      tiempo: cfgBat.tiempo || null,
+      encabezado: h("div", { class: "marcador" }, h("span", { class: "chip", style: `background:${e.col};color:#fff;border-color:transparent` }, e.nombre), h("span", { class: "chip" }, "Casilla de ", h("b", {}, c.v), " puntos"), h("span", { class: "nota" }, "El docente toca la alternativa que dice el equipo.")),
+      alResponder: (k, ok) => {
+        if (ok) { c.dueno = turnoEq; e.pts += c.v; e.cas++; recien = i; return `${e.nombre} conquista la casilla (+${c.v}).`; }
+        c.intentos++; return "La casilla queda libre.";
+      },
+      seguir: () => { turnoEq = (turnoEq + 1) % eq.length; mapa(); recien = -1; }, textoSeguir: "Volver al mapa"
+    }));
+  };
+  const finBatalla = () => {
+    const orden = eq.slice().sort((a, b) => b.pts - a.pts);
+    const empate = orden.length > 1 && orden[0].pts === orden[1].pts;
+    confeti();
+    pantalla(h("section", { class: "final" },
+      h("div", { class: "nota" }, "Fin de la batalla"),
+      h("h2", { style: `color:${empate ? "var(--tiza)" : orden[0].col}` }, empate ? "¡Empate!" : `¡Gana ${orden[0].nombre}!`),
+      h("div", { class: "equipos", style: "width:min(700px,100%)" }, orden.map(e => h("div", { class: "equipo turno", style: `background:${e.col}` }, h("b", {}, e.nombre), h("span", {}, fmt(e.pts)), h("small", {}, `${e.cas} casillas`)))),
+      h("div", { class: "acciones", style: "justify-content:center" },
+        h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"),
+        h("button", { class: "btn", type: "button", onclick: jugarBatalla }, "Revancha"))));
+  };
+  mapa();
+}
+
+/* =================================================================
+   3. SUPERVIVENCIA
+   ================================================================= */
+const cfgSup = leer("supervivencia.cfg", { nivel: "7B", eje: "todos", tiempo: 45 });
+function supervivencia() {
+  const dib = () => pantalla(
+    cabeza("Supervivencia", "Tienes 3 vidas. Cada error o tiempo agotado te quita una. Cada 3 aciertos la dificultad sube y, después del nivel avanzado, pasas al curso siguiente."),
+    ejeYNivel(cfgSup, dib, { textoNivel: "Empiezo en" }),
+    h("div", { class: "panel" }, h("h3", {}, "Tiempo por pregunta"), toggles([[30, "30 s"], [45, "45 s"], [60, "60 s"]], cfgSup.tiempo, v => { cfgSup.tiempo = v; dib(); })),
+    h("div", { class: "acciones" }, h("p", { class: "nota" }, "Récord: ", h("b", {}, leer("supervivencia.record", 0)), " preguntas"),
+      h("button", { class: "btn grande", type: "button", onclick: jugarSupervivencia }, "¡A sobrevivir!")));
+  dib();
+}
+async function jugarSupervivencia() {
+  guardar("supervivencia.cfg", cfgSup);
+  cargando();
+  const todo = filtrar(await cargarNiveles(NIVELES), cfgSup.eje);
+  const usados = new Set();
+  let vidas = 3, puntos = 0, aciertos = 0, pos = NIVELES.indexOf(cfgSup.nivel) * 3;
+  const corazones = () => h("span", { class: "vidas", "aria-label": `${vidas} vidas` }, [0, 1, 2].map(i => h("span", { class: i < vidas ? "" : "perdida" }, "❤️")));
+  const turno = () => {
+    if (vidas <= 0) return fin();
+    const p = PELDANOS[pos];
+    let pool = todo.filter(i => i.lv === p.lv && i.d === p.d && !usados.has(i.id));
+    if (!pool.length) pool = todo.filter(i => !usados.has(i.id));
+    if (!pool.length) return fin();
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    usados.add(it.id);
+    const vid = h("span", {}, corazones());
+    pantalla(tarjetaPregunta(it, {
+      tiempo: cfgSup.tiempo,
+      encabezado: h("div", { class: "marcador" }, vid, h("span", { class: "chip" }, "Sobrevividas ", h("b", {}, aciertos)), h("span", { class: "chip" }, h("b", {}, nombrePeldano(p)))),
+      alResponder: (k, ok) => {
+        if (ok) {
+          aciertos++; puntos += 100 * (pos + 1);
+          if (aciertos % 3 === 0 && pos < PELDANOS.length - 1) { pos++; return "¡Sube la dificultad!"; }
+          return "";
+        }
+        vidas--; vid.replaceChildren(corazones());
+        return vidas ? `Te quedan ${vidas} ${vidas === 1 ? "vida" : "vidas"}.` : "Sin vidas.";
+      },
+      seguir: turno, textoSeguir: "Continuar"
+    }));
+  };
+  const fin = () => {
+    const rec = leer("supervivencia.record", 0);
+    if (aciertos > rec) { guardar("supervivencia.record", aciertos); confeti(); }
+    pantalla(h("section", { class: "final" },
+      h("div", { class: "nota" }, "Resististe"),
+      h("div", { class: "grande" }, aciertos),
+      h("h2", {}, aciertos > rec ? "¡Nuevo récord!" : "preguntas"),
+      h("p", {}, `Llegaste a ${nombrePeldano(PELDANOS[pos])} con ${fmt(puntos)} puntos. Récord anterior: ${rec}.`),
+      h("div", { class: "acciones", style: "justify-content:center" },
+        h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"),
+        h("button", { class: "btn", type: "button", onclick: jugarSupervivencia }, "Otra vez"))));
+  };
+  turno();
+}
+
+/* =================================================================
+   4. MEMORICE
+   ================================================================= */
+const cfgMem = leer("memorice.cfg", { nivel: "7B", eje: "todos", pares: 6 });
+function memorice() {
+  const dib = () => pantalla(
+    cabeza("Memorice de conceptos", "Da vuelta dos cartas por turno. Si una pregunta queda junto a su respuesta correcta, el par se queda a la vista."),
+    ejeYNivel(cfgMem, dib),
+    h("div", { class: "panel" }, h("h3", {}, "Pares"), toggles([[4, "4"], [6, "6"], [8, "8"]], cfgMem.pares, v => { cfgMem.pares = v; dib(); })),
+    h("div", { class: "acciones" }, h("button", { class: "btn grande", type: "button", onclick: jugarMemorice }, "Repartir cartas")));
+  dib();
+}
+async function jugarMemorice() {
+  guardar("memorice.cfg", cfgMem);
+  cargando();
+  const pool = filtrar(await cargarNivel(cfgMem.nivel), cfgMem.eje)
+    .filter(i => !i.e.includes("<figure") && !i.a[i.k].includes("<figure") && i.e.replace(/<[^>]+>/g, "").length < 150 && i.a[i.k].length < 60);
+  const elegidos = [], vistos = new Set(), subs = new Set();
+  const mezcla = azar(pool);
+  for (const distinto of [true, false]) for (const it of mezcla) {
+    if (elegidos.length === cfgMem.pares) break;
+    const r = it.a[it.k].replace(/\s+/g, "");
+    if (vistos.has(r) || (distinto && subs.has(it.s))) continue;
+    vistos.add(r); subs.add(it.s); elegidos.push(it);
+  }
+  if (elegidos.length < 3) { pantalla(cabeza("Memorice de conceptos"), h("p", { class: "nota" }, "No hay suficientes preguntas cortas en ese eje y nivel. Prueba con «Todos».")); return; }
+  const cartas = azar(elegidos.flatMap((it, p) => [{ p, tipo: "Pregunta", html: it.e }, { p, tipo: "Respuesta", html: it.a[it.k] }]));
+  let abiertas = [], pares = 0, jugadas = 0, bloqueo = false;
+  const t0 = Date.now();
+  const info = h("span", { class: "chip" }, "Jugadas ", h("b", {}, "0"));
+  const reloj = h("span", { class: "chip" }, "Tiempo ", h("b", {}, "0:00"));
+  cada(() => { const s = Math.floor((Date.now() - t0) / 1000); reloj.lastChild.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500);
+  const mesa = h("div", { class: "mesa" });
+  if (cartas.length > 12) mesa.style.gridTemplateColumns = "repeat(4, minmax(0,1fr))";
+  cartas.forEach((c, i) => {
+    const el = h("button", { class: "carta", type: "button", "aria-label": `Carta ${i + 1}` },
+      h("span", { class: "cara dorso" }, "?"),
+      h("span", { class: "cara frente" + (c.tipo === "Respuesta" ? " resp" : "") }, h("span", { class: "tipo" }, c.tipo), h("span", { html: c.html })));
+    el.addEventListener("click", () => {
+      if (bloqueo || el.classList.contains("vuelta") || el.classList.contains("par")) return;
+      el.classList.add("vuelta"); abiertas.push({ c, el });
+      if (abiertas.length < 2) return;
+      jugadas++; info.lastChild.textContent = jugadas;
+      const [x, y] = abiertas; abiertas = [];
+      if (x.c.p === y.c.p && x.c.tipo !== y.c.tipo) {
+        luego(() => { [x, y].forEach(o => { o.el.classList.remove("vuelta"); o.el.classList.add("par"); }); pares++; if (pares === elegidos.length) luego(fin, 700); }, 350);
+      } else {
+        bloqueo = true;
+        luego(() => { [x, y].forEach(o => o.el.classList.add("error")); }, 350);
+        luego(() => { [x, y].forEach(o => o.el.classList.remove("vuelta", "error")); bloqueo = false; }, 1700);
+      }
+    });
+    mesa.append(el);
+  });
+  tex(mesa);
+  pantalla(cabeza("Memorice de conceptos"), h("div", { class: "marcador" }, h("span", { class: "nota" }, "Junta cada pregunta con su respuesta."), h("div", { class: "fila" }, info, reloj)), mesa);
+  function fin() {
+    const s = Math.round((Date.now() - t0) / 1000);
+    const clave = `memorice.mejor.${cfgMem.nivel}.${elegidos.length}`;
+    const mejor = leer(clave, null);
+    const record = !mejor || jugadas < mejor.j || (jugadas === mejor.j && s < mejor.s);
+    if (record) guardar(clave, { j: jugadas, s });
+    confeti();
+    luego(() => pantalla(h("section", { class: "final" },
+      h("div", { class: "nota" }, "¡Mesa limpia!"),
+      h("div", { class: "grande" }, jugadas),
+      h("h2", {}, "jugadas" + (record ? " · ¡mejor marca!" : "")),
+      h("p", {}, `Juntaste ${elegidos.length} pares en ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}. Lo mínimo posible son ${elegidos.length} jugadas.` + (mejor && !record ? ` Tu mejor marca: ${mejor.j} jugadas.` : "")),
+      h("div", { class: "acciones", style: "justify-content:center" },
+        h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"),
+        h("button", { class: "btn", type: "button", onclick: jugarMemorice }, "Otra mesa")))), 600);
+  }
+}
+
+/* =================================================================
+   5. MISIÓN SEMANAL
+   ================================================================= */
+const hoyISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function semilla(txt) { let h1 = 1779033703 ^ txt.length; for (let i = 0; i < txt.length; i++) { h1 = Math.imul(h1 ^ txt.charCodeAt(i), 3432918353); h1 = h1 << 13 | h1 >>> 19; } return () => { h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507); h1 = Math.imul(h1 ^ h1 >>> 13, 3266489909); h1 ^= h1 >>> 16; return (h1 >>> 0) / 4294967296; }; }
+const medallaDe = n => n >= 5 ? ["oro", "Oro"] : n === 4 ? ["plata", "Plata"] : n === 3 ? ["bronce", "Bronce"] : ["hecho", "Hecha"];
+function rachaMision() {
+  const reg = leer("mision.registro", {});
+  let r = 0; const d = new Date();
+  if (!reg[hoyISO(d)]) d.setDate(d.getDate() - 1);
+  while (reg[hoyISO(d)]) { r++; d.setDate(d.getDate() - 1); }
+  return r;
+}
+const cfgMis = leer("mision.cfg", { nivel: "7B" });
+function mision() {
+  const reg = leer("mision.registro", {});
+  const hoy = new Date();
+  const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  const dias = Array.from({ length: 7 }, (_, i) => { const d = new Date(lunes); d.setDate(lunes.getDate() + i); return d; });
+  const deHoy = reg[hoyISO(hoy)];
+  const enSemana = dias.filter(d => reg[hoyISO(d)]).length;
+  const dib = () => mision();
+  pantalla(
+    cabeza("Misión semanal", "Cinco preguntas al día de tu curso. Todos los que eligen el mismo curso reciben las mismas preguntas ese día. Completa la misión para sumar medalla y racha."),
+    h("div", { class: "panel" }, h("h3", {}, "Mi curso"), toggles(NIVELES.map(n => [n, NOMBRE_NIVEL[n]]), cfgMis.nivel, v => { cfgMis.nivel = v; guardar("mision.cfg", cfgMis); dib(); })),
+    h("div", { class: "panel" },
+      h("h3", {}, "Esta semana"),
+      h("div", { class: "semana" }, dias.map(d => {
+        const r = reg[hoyISO(d)];
+        const [cls, txt] = r ? medallaDe(r.ok) : ["", ""];
+        return h("div", { class: "dia" + (hoyISO(d) === hoyISO(hoy) ? " hoy" : "") },
+          h("span", {}, ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"][(d.getDay() + 6) % 7]),
+          h("span", { class: "medalla " + cls, title: r ? `${txt}: ${r.ok} de 5` : "Sin misión" }, r ? r.ok : "·"));
+      })),
+      h("div", { class: "racha" },
+        h("div", {}, h("div", { class: "num" }, rachaMision()), h("div", { class: "nota" }, "días de racha")),
+        h("div", {}, h("div", { class: "num" }, enSemana), h("div", { class: "nota" }, "misiones esta semana")),
+        h("div", {}, h("div", { class: "num" }, enSemana >= 5 ? "🏆" : `${Math.max(0, 5 - enSemana)}`), h("div", { class: "nota" }, enSemana >= 5 ? "¡trofeo semanal ganado!" : "faltan para el trofeo semanal")))),
+    h("div", { class: "acciones" },
+      h("p", { class: "nota" }, "Oro con 5 aciertos, plata con 4 y bronce con 3. El avance se guarda en este dispositivo."),
+      deHoy ? h("button", { class: "btn sec", type: "button", onclick: () => jugarMision(true) }, "Repasar la de hoy (sin puntaje)") : "",
+      deHoy ? "" : h("button", { class: "btn grande", type: "button", onclick: () => jugarMision(false) }, "Empezar la misión de hoy")));
+}
+async function jugarMision(repaso) {
+  cargando();
+  const lista = await cargarNivel(cfgMis.nivel);
+  const rnd = semilla(`${hoyISO()}|${cfgMis.nivel}`);
+  const plan = ["B", "B", "M", "M", "A"];
+  const subs = new Set(), elegidos = [];
+  const orden = azar(lista, rnd);
+  for (const d of plan) {
+    const it = orden.find(i => i.d === d && !subs.has(i.s) && !elegidos.includes(i)) || orden.find(i => i.d === d && !elegidos.includes(i));
+    if (it) { elegidos.push(it); subs.add(it.s); }
+  }
+  let q = 0, ok = 0;
+  const turno = () => {
+    if (q >= elegidos.length) return fin();
+    const it = elegidos[q]; q++;
+    pantalla(tarjetaPregunta(it, {
+      encabezado: h("div", { class: "marcador" }, h("span", { class: "chip" }, `Misión del día · ${NOMBRE_NIVEL[cfgMis.nivel]}`), h("span", { class: "chip" }, "Pregunta ", h("b", {}, `${q} de ${elegidos.length}`)), h("span", { class: "chip" }, "Aciertos ", h("b", {}, ok))),
+      alResponder: (k, bien) => { if (bien) ok++; return ""; },
+      seguir: turno, textoSeguir: q >= elegidos.length ? "Terminar" : "Siguiente"
+    }));
+  };
+  const fin = () => {
+    if (!repaso) { const reg = leer("mision.registro", {}); reg[hoyISO()] = { ok, lv: cfgMis.nivel }; guardar("mision.registro", reg); }
+    const [cls, txt] = medallaDe(ok);
+    if (ok >= 3 && !repaso) confeti();
+    pantalla(h("section", { class: "final" },
+      h("div", { class: "medalla " + cls, style: "width:110px;height:110px;font-size:2.6rem" }, ok),
+      h("h2", {}, repaso ? `Repaso: ${ok} de ${elegidos.length}` : `Medalla de ${txt.toLowerCase()}`),
+      h("p", {}, repaso ? "El repaso no cambia tu medalla de hoy." : `Acertaste ${ok} de ${elegidos.length}. Racha: ${rachaMision()} ${rachaMision() === 1 ? "día" : "días"}. Mañana te esperan 5 preguntas nuevas.`),
+      h("div", { class: "acciones", style: "justify-content:center" },
+        h("button", { class: "btn sec", type: "button", onclick: () => { location.hash = ""; } }, "Menú"),
+        h("button", { class: "btn", type: "button", onclick: mision }, "Ver mi semana"))));
+  };
+  turno();
+}
+
+/* ---------- navegación ---------- */
+const RUTAS = { escalera, batalla, supervivencia, memorice, mision };
+function ir() { const r = RUTAS[location.hash.slice(1)]; (r || menu)(); }
+addEventListener("hashchange", ir);
+document.getElementById("inicio").addEventListener("click", () => { if (location.hash) location.hash = ""; else menu(); });
+ir();
+})();
+</script>
