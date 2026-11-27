@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Exporta los ítems de selección múltiple para el modo duelo (web/duelo/).
+"""Exporta los ítems de selección múltiple para los juegos (duelo y sala de juegos) (web/juegos/).
 
 Lee la exportación de la app (salida/app/<eje>.json, que escribe exportar_app.py) y escribe:
 
-  web/duelo/datos/indice.json        niveles -> contenidos (eje, título, cantidad de ítems)
-  web/duelo/datos/items_<NIVEL>.json  una lista de ítems por nivel, uno por línea
-  web/duelo/fig/<CÓDIGO>.svg          las figuras que usan esos ítems
+  web/juegos/datos/indice.json        niveles -> contenidos (eje, título, cantidad de ítems)
+  web/juegos/datos/items_<NIVEL>.json  una lista de ítems por nivel, uno por línea
+  web/juegos/fig/<CÓDIGO>.svg          las figuras que usan esos ítems
 
 No crea contenido: solo copia ítems que ya existen y están verificados.
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 APP = RAIZ / "salida" / "app"
-DESTINO = RAIZ / "web" / "duelo"
+DESTINO = RAIZ / "web" / "juegos"
 EJES = [("numeros", "Números"), ("algebra", "Álgebra"), ("geometria", "Geometría"), ("datos", "Datos y azar")]
 NIVELES = ["7B", "8B", "1M", "2M", "3M", "4M"]
 FIG = re.compile(r'<figure data-fig="([A-Za-z0-9_.-]+)"></figure>')
