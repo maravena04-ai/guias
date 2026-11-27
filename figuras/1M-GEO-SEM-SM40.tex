@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (5,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.8,2.4);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (1.8,0);
+  \node[below, inner sep=2pt] at (D) {$D$};
+  \draw (A) -- (B) -- (C) -- cycle; \draw[dashed] (C) -- (D);
+  \recto{A}{C}{B}
+  \recto{C}{D}{B}
+\end{tikzpicture}\end{center}
