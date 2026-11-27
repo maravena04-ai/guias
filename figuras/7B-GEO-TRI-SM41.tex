@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (K) at (0,0);
+  \node[below, inner sep=2pt] at (K) {$\text{casa}$};
+  \coordinate (S) at (3,0);
+  \node[below, inner sep=2pt] at (S) {$\text{colegio}$};
+  \coordinate (M) at (1.71,4.698);
+  \node[above, inner sep=2pt] at (M) {$\text{mercado}$};
+  \draw (K) -- (S); \draw (K) -- (M); \draw[dashed] (S) -- (M);
+  \fill (K) circle (1.8pt); \fill (S) circle (1.8pt); \fill (M) circle (1.8pt);
+\end{tikzpicture}\end{center}

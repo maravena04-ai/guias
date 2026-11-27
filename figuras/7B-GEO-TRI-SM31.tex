@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (3.6,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (0.842,4.777);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[font=\small] at (0.542,4.827) {$C$};
+  \coordinate (A2) at (-1.2,0);
+  \coordinate (B2) at (4.2,-1.039);
+  \coordinate (C2) at (1.051,5.958);
+  \draw (A) -- (A2); \draw (B) -- (B2); \draw (C) -- (C2);
+  \pic[angx=6mm, "$x$"] {angle=C--A--A2};
+  \pic[angx=6mm, "$x+20^\circ$"] {angle=A--B--B2};
+  \pic[angx=6mm, "$x+40^\circ$"] {angle=B--C--C2};
+\end{tikzpicture}\end{center}

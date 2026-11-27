@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\fill[pattern=north east lines, pattern color=gray] (-2.6,-0.25) rectangle (2.6,0);
+\draw[line width=1.2pt] (-2.6,0) -- (2.6,0) node[right] {espejo};
+\coordinate (O) at (0,0); \coordinate (I) at ({-2.4*cos(35)},{2.4*sin(35)});
+\coordinate (R) at ({2.4*cos(35)},{2.4*sin(35)}); \coordinate (Mi) at (-2,0); \coordinate (Md) at (2,0);
+\draw[-{Latex[length=2.2mm]}] (I) -- ($(I)!0.55!(O)$); \draw (I) -- (O);
+\draw[-{Latex[length=2.2mm]}] (O) -- (R);
+\pic[angx=9mm] {angle=I--O--Mi}; \pic[angx=9mm] {angle=Md--O--R};
+\end{tikzpicture}\end{center}

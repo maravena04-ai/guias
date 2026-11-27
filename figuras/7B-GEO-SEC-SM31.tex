@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4.4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.929,3.955);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \coordinate (H) at (3.164,1.977);
+  \draw[dashed] (A) -- (H) node[midway, auto=left, inner sep=2pt, text=black] {$h_a$};
+  \recto{A}{H}{C}
+  \med{B}{C}{$a$}
+  \med{C}{A}{$b$}
+\end{tikzpicture}\end{center}
