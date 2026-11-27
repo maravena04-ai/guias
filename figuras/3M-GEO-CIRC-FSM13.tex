@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \node[below, inner sep=2pt] at (O) {$O$};
+  \draw (O) circle (1.6);
+  \fill (O) circle (1.3pt);
+  \coordinate (A) at (-1.477,-0.615);
+  \coordinate (B) at (1.477,-0.615);
+  \coordinate (M) at (0,-0.615);
+  \draw (A) -- (B); \fill (A) circle (1.2pt); \fill (B) circle (1.2pt); \draw[dashed] (O) -- (M); \draw[dashed] (O) -- (B);
+  \recto{O}{M}{B}
+\end{tikzpicture}\end{center}

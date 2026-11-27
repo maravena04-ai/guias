@@ -1,0 +1,17 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \node[below, inner sep=2pt] at (O) {$O$};
+  \draw (O) circle (1.6);
+  \fill (O) circle (1.3pt);
+  \coordinate (A) at (-1.6,0);
+  \node[left, inner sep=2pt] at (A) {$A$};
+  \fill (A) circle (1.2pt);
+  \coordinate (B) at (1.6,0);
+  \node[right, inner sep=2pt] at (B) {$B$};
+  \fill (B) circle (1.2pt);
+  \coordinate (C) at (-0.448,1.536);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \fill (C) circle (1.2pt);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \recto{A}{C}{B}
+\end{tikzpicture}\end{center}

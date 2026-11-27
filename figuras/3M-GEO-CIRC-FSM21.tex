@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw (O) circle (1.6);
+  \coordinate (A) at (-1.386,-0.8);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \fill (A) circle (1.2pt);
+  \coordinate (B) at (1.386,-0.8);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \fill (B) circle (1.2pt);
+  \coordinate (C) at (0.547,1.504);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \fill (C) circle (1.2pt);
+  \coordinate (D) at (-0.918,1.311);
+  \node[above left, inner sep=2pt] at (D) {$D$};
+  \fill (D) circle (1.2pt);
+  \draw (A) -- (C) -- (B); \draw (A) -- (D) -- (B);
+  \pic[angx=7mm, "$4x$"] {angle=A--C--B};
+  \pic[angx=9mm, "$x+48^\circ$"] {angle=A--D--B};
+\end{tikzpicture}\end{center}

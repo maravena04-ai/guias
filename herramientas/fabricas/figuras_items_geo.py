@@ -5,8 +5,8 @@ script dibuja una figura para cada ítem que la necesita, con el estándar de do
 nombres y expresiones del enunciado en la figura, proporciones fieles a las medidas (o \\noescala). No se dibuja
 una figura cuando el ítem es de cálculo puro o cuando la figura daría la respuesta.
 
-Cada figura se guarda como figuras/<id del ítem>.tex (por ejemplo figuras/7B-GEO-ANG-SM12.tex) y el enunciado del
-ítem termina con la marca \\\\[[fig:<id>]]. Las figuras viven en los módulos figuras_items_geo_<nivel>.py.
+Cada figura se guarda como figuras/<código>.tex (por ejemplo figuras/7B-GEO-ANG-FSM12.tex) y el enunciado del
+ítem termina con la marca \\\\[[fig:<código>]], con código = id con -SM cambiado por -FSM. Las figuras viven en los módulos figuras_items_geo_<nivel>.py.
 
 Uso (desde la raíz):
     python3 herramientas/fabricas/figuras_items_geo.py              escribe las figuras y marca los ítems
@@ -40,6 +40,11 @@ def todas():
     return figs
 
 
+def codigo(item_id):
+    """Código de la figura de un ítem: 7B-GEO-ANG-SM12 -> 7B-GEO-ANG-FSM12 (distinto del código del ítem)."""
+    return item_id.replace("-SM", "-FSM")
+
+
 def envolver(tikz):
     return tikz if tikz.lstrip().startswith("\\begin{center}") else "\\begin{center}" + tikz + "\\end{center}"
 
@@ -54,9 +59,9 @@ def main():
         for it in d["items"]:
             if it["id"] not in figs:
                 continue
-            with open(os.path.join(RAIZ, "figuras", it["id"] + ".tex"), "w", encoding="utf-8") as fh:
+            with open(os.path.join(RAIZ, "figuras", codigo(it["id"]) + ".tex"), "w", encoding="utf-8") as fh:
                 fh.write(envolver(figs[it["id"]]) + "\n")
-            marca = f"[[fig:{it['id']}]]"
+            marca = f"[[fig:{codigo(it['id'])}]]"
             if marca not in it["enunciado"]:
                 it["enunciado"] = it["enunciado"].rstrip() + "\\\\" + marca
                 cambio = True
@@ -65,7 +70,7 @@ def main():
             with open(f, "w", encoding="utf-8") as fh:
                 json.dump(d, fh, ensure_ascii=False, indent=1)
                 fh.write("\n")
-    faltan = set(figs) - {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(RAIZ, "figuras", "*.tex"))}
+    faltan = {codigo(k) for k in figs} - {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(RAIZ, "figuras", "*.tex"))}
     if faltan:
         print("ids sin ítem:", sorted(faltan))
     print(f"{len(figs)} figuras escritas; {len(marcados)} ítems marcados ahora")
