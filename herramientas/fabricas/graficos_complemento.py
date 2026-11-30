@@ -38,26 +38,30 @@ ROM = ["I", "II", "III", "IV"]
 
 # ------------------------------------------------------------------ registro de figuras -Pnnn
 class RegP:
-    """Figuras de este complemento: <contenido>-Pnnn. Solo borra sus propios archivos al reescribir."""
+    """Figuras de este complemento: <contenido>-Pnnn (otra letra con «letra»). Solo borra sus propios archivos."""
 
-    def __init__(self, cod):
-        self.cod, self.fuentes, self.ix = cod, {}, {}
+    def __init__(self, cod, letra="P"):
+        self.cod, self.letra, self.fuentes, self.ix = cod, letra, {}, {}
 
     def __call__(self, tz):
         k = self.ix.get(tz)
         if k is None:
-            k = f"{self.cod}-P{len(self.fuentes) + 1:03d}"
+            k = f"{self.cod}-{self.letra}{len(self.fuentes) + 1:03d}"
             self.fuentes[k] = tz
             self.ix[tz] = k
         return f"[[fig:{k}]]"
 
-    def escribir(self):
+    def escribir(self, usados=None):
+        """Reescribe las figuras de este registro. usados: códigos que quedaron en alguna pregunta (las figuras de
+        los candidatos descartados no se escriben)."""
         d = os.path.join(RAIZ, "figuras")
-        pat = re.compile(re.escape(self.cod) + r"-P\d{3}\.(tex|svg)$")
+        pat = re.compile(re.escape(self.cod) + "-" + self.letra + r"\d{3}\.(tex|svg)$")
         for f in os.listdir(d):
             if pat.match(f):
                 os.remove(os.path.join(d, f))
         for k, v in self.fuentes.items():
+            if usados is not None and k not in usados:
+                continue
             with open(os.path.join(d, k + ".tex"), "w", encoding="utf-8") as fh:
                 fh.write("\\begin{center}" + v + "\\end{center}\n")
         return len(self.fuentes)
@@ -146,17 +150,19 @@ def plantillas_extra():
 
 
 # ------------------------------------------------------------------ armado de un contenido
-def armar(cod, gens, paneles, meta=META, informe=False):
+def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P", total=None, semilla="complemento"):
+    """Agrega preguntas de las plantillas gens. Con total, completa hasta esa cantidad de alternativas (ampliación);
+    si no, hasta que la parte con figura llegue a meta."""
     carpeta, orden = carpeta_de(cod)
     di = cargar(carpeta, "items.json")
-    base = [i for i in di["items"] if i.get("origen") != ORIGEN]
+    base = [i for i in di["items"] if i.get("origen") != origen]
     base_sm = [i for i in base if i["tipo"] == "seleccion_multiple"]
-    n = faltan(base_sm, meta)
+    n = max(0, total - len(base_sm)) if total else faltan(base_sm, meta)
     antes = sum(map(tiene_figura, base_sm)) / len(base_sm)
     if informe:
         return cod, len(base_sm), antes, n
-    r = random.Random(f"complemento-{cod}")
-    F = RegP(cod)
+    r = random.Random(f"{semilla}-{cod}")
+    F = RegP(cod, letra)
     vistos = {firma(i["enunciado"], None) + "|" + "|".join(sorted(i.get("alternativas", []))) for i in base}
     huellas = set()
     nuevos = []
@@ -182,7 +188,7 @@ def armar(cod, gens, paneles, meta=META, informe=False):
     if len(nuevos) < n:
         print(f"  aviso: {cod} solo admite {len(nuevos)} preguntas nuevas distintas de las {n} buscadas")
     nsm = max([int(mm.group(1)) for i in base if (mm := re.search(r"-SM(\d+)$", i["id"]))] or [0])
-    assert nsm + len(nuevos) <= 99, "los ids SM tienen dos dígitos"
+    assert nsm + len(nuevos) <= 999, "los ids SM tienen a lo más tres dígitos"
     nuevos.sort(key=lambda g: (orden.get(f"{cod}-{g['sub']}", 99), "BMA".index(g["dif"])))
     usadas = {L: sum(1 for i in base_sm if i["clave"] == L) for L in "ABCD"}
     out = []
@@ -204,16 +210,16 @@ def armar(cod, gens, paneles, meta=META, informe=False):
         out.append({"id": f"{cod}-SM{nsm + j + 1:02d}", "subtema": f"{cod}-{g['sub']}", "tipo": "seleccion_multiple",
                     "dificultad": g["dif"], "enunciado": g["enun"], "alternativas": alts, "clave": clave,
                     "errores": errs, "habilidad": g["hab"], "habilidad_verificada": False, "verificado": True,
-                    "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": ORIGEN})
-    assert all(tiene_figura(i) for i in out)
+                    "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": origen})
+    assert total or all(tiene_figura(i) for i in out)
     tipos = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
     todos = base + out
     pos = {i["id"]: k for k, i in enumerate(todos)}
     todos.sort(key=lambda i: (tipos.get(i["tipo"], 9), orden.get(i["subtema"], 99), "BMA".index(i.get("dificultad", "M")),
-                              i.get("origen") == ORIGEN, pos[i["id"]]))
+                              i.get("origen") == origen, pos[i["id"]]))
     di["items"] = todos
     guardar(carpeta, "items.json", di)
-    F.escribir()
+    F.escribir({k for i in out for k in FIG.findall(i["enunciado"] + " ".join(i["alternativas"]))})
     sm = [i for i in todos if i["tipo"] == "seleccion_multiple"]
     return cod, len(sm), sum(map(tiene_figura, sm)) / len(sm), len(out)
 

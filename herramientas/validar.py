@@ -41,7 +41,7 @@ RE_ID = {
     "contenido": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}$"),
     "subtema": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-\d{2}$"),
     "ejercicio": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-E\d{3}$"),
-    "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2}$"),
+    "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2,3}$"),
 }
 POSICION = re.compile(r"\b(primer[oa]s|últim[oa]s|siguientes|anteriores)\b|\(?\b\d+\s+(a|y)\s+\d+\)|\bdel? \d+ al \d+\b", re.I)
 MARCA_FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
