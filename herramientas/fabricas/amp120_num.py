@@ -911,3 +911,76 @@ PLANTILLAS = {
     "3M-NUM-COMP": [co_operar, co_potencia, co_modulo, co_plano, co_division],
     "4M-NUM-FIN": [fi_compuesto, fi_uf, fi_cuotas, fi_ipc, fi_tabla],
 }
+
+
+# ================================================================== 2M-NUM-REAL: más variedad
+def re_orden(r, F):
+    for _ in range(100):
+        n = r.choice([2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15])
+        vals = [("\\sqrt{" + str(n) + "}", math.sqrt(n)), (N(Q(r.randint(10, 40), 10)), None), (FR(Q(r.randint(5, 30), r.choice([3, 4, 7]))), None), ("\\pi", math.pi)]
+        vals = [(t, v if v is not None else float(Q(t.replace("{,}", ".")) if "dfrac" not in t else 0)) for t, v in vals]
+        vals[2] = (vals[2][0], float(eval(vals[2][0].replace("\\dfrac{", "(").replace("}{", ")/(").replace("}", ")"))))
+        if len({round(v, 3) for _, v in vals}) == 4:
+            break
+    else:
+        return None
+    orden = sorted(vals, key=lambda x: x[1])
+    c = m("<".join(t for t, _ in orden))
+    malos = [orden[::-1], [orden[1], orden[0], orden[2], orden[3]], [orden[0], orden[2], orden[1], orden[3]]]
+    return SM("09", "¿Cuál es el orden correcto de menor a mayor?", c, [(m("<".join(t for t, _ in o)), "aproxima mal alguno de los números") for o in malos], "A", AR)
+
+
+def re_conjunto(r, F):
+    casos = [("-\\sqrt{25}", "$\\mathbb{Z}$, $\\mathbb{Q}$ y $\\mathbb{R}$"), ("\\sqrt{3}", "$\\mathbb{I}$ y $\\mathbb{R}$"), ("0{,}\\overline{6}", "$\\mathbb{Q}$ y $\\mathbb{R}$"),
+             ("\\dfrac{12}{4}", "$\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$ y $\\mathbb{R}$"), ("\\pi", "$\\mathbb{I}$ y $\\mathbb{R}$"), ("-\\dfrac{3}{5}", "$\\mathbb{Q}$ y $\\mathbb{R}$")]
+    x, c = r.choice(casos)
+    otros = [v for _, v in casos if v != c]
+    otros = list(dict.fromkeys(otros))[:3]
+    return SM("01", f"¿A qué conjuntos numéricos pertenece ${x}$?", c, [(o, "no identifica si el número es racional o irracional") for o in otros], "M", RE)
+
+
+def re_clausura(r, F):
+    casos = [("La suma de dos números irracionales siempre es irracional.", False), ("El producto de un racional distinto de cero y un irracional es irracional.", True),
+             ("La suma de un racional y un irracional es irracional.", True), ("El producto de dos irracionales siempre es irracional.", False)]
+    verdad = [t for t, v in casos if v]
+    falso = [t for t, v in casos if not v]
+    c = r.choice(verdad)
+    d = [(f, "no busca un contraejemplo como $\\sqrt{2}\\cdot\\sqrt{2}=2$") for f in falso] + [("Ninguna de las otras afirmaciones es verdadera.", "no reconoce la afirmación verdadera")]
+    return SM("11", "¿Cuál de las siguientes afirmaciones es verdadera?", c, d, "A", AR)
+
+
+PLANTILLAS["2M-NUM-REAL"] = PLANTILLAS["2M-NUM-REAL"] + [re_orden, re_conjunto, re_clausura]
+
+
+def re_decimal(r, F):
+    a, b = r.randint(1, 30), r.choice([3, 4, 6, 7, 8, 9, 11, 12, 15, 16, 20, 25, 40])
+    q = Q(a, b)
+    if q.denominator == 1:
+        return None
+    d = q.denominator
+    while d % 2 == 0:
+        d //= 2
+    while d % 5 == 0:
+        d //= 5
+    c = "Decimal finito" if d == 1 else "Decimal periódico"
+    otro = "Decimal periódico" if d == 1 else "Decimal finito"
+    return SM("02", f"¿Qué tipo de expresión decimal tiene ${FR(q)}$?", c,
+              [(otro, "no analiza los factores primos del denominador"), ("Número irracional", "cree que una fracción puede ser irracional"), ("Número entero", "no divide correctamente")], "M", AR)
+
+
+def re_redondeo(r, F):
+    n = r.choice([x for x in range(2, 90) if math.isqrt(x) ** 2 != x])
+    v = math.sqrt(n)
+    k = r.choice([1, 2])
+    red = round(v, k)
+    tru = math.floor(v * 10 ** k) / 10 ** k
+    fmt = lambda x: N(Q(str(round(x, k))), k)  # noqa: E731
+    pide = r.choice(["redondeo", "truncamiento"])
+    c = fmt(red if pide == "redondeo" else tru)
+    otro = fmt(tru if pide == "redondeo" else red)
+    cands = [(m(otro), "confunde redondeo con truncamiento") if otro != c else (m(fmt(red + 10 ** -k)), "redondea hacia arriba siempre"),
+             (m(fmt(red + 10 ** -k * 2)), "aproxima mal la raíz"), (m(fmt(red - 10 ** -k * 2)), "aproxima mal la raíz"), (m(fmt(v * 10 ** -1)), "corre la coma")]
+    return SM("05", f"¿Cuál es la aproximación por {pide} de $\\sqrt{{{n}}}$ a la {'décima' if k == 1 else 'centésima'}?", m(c), opc(m(c), *cands), "A", RP)
+
+
+PLANTILLAS["2M-NUM-REAL"] = PLANTILLAS["2M-NUM-REAL"] + [re_decimal, re_redondeo]

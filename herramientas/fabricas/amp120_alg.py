@@ -571,3 +571,13 @@ PLANTILLAS = {
     "3M-ALG-LOG": [lo_ecuacion],
     "4M-ALG-POT": [po_evaluar],
 }
+
+
+def fe_decae(r, F):
+    c0, t = r.choice([800, 1600, 3200, 6400]), r.randint(1, 4)
+    v = Q(c0, 2 ** t)
+    return SM("06", f"La masa (en g) de una sustancia es $M(t)={c0}\\cdot\\left(\\frac{{1}}{{2}}\\right)^{{t}}$, con $t$ en horas. ¿Qué masa queda a las ${t}$ horas?", m(f"{N(v)}\\text{{ g}}"),
+              opc(m(f"{N(v)}\\text{{ g}}"), (m(f"{N(Q(c0, 2 * t))}\\text{{ g}}"), "divide por $2t$"), (m(f"{N(c0 - 2 ** t)}\\text{{ g}}"), "resta en vez de dividir"), (m(f"{N(Q(c0, 2 ** (t + 1)))}\\text{{ g}}"), "cuenta una hora más")), "M", MO)
+
+
+PLANTILLAS["3M-ALG-FEXP"] = PLANTILLAS["3M-ALG-FEXP"] + [fe_decae]
