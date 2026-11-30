@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, draw, inner sep=1.5pt] (A) at (0,0) {$A$};
+  \node[circle, draw, inner sep=1.5pt] (B) at (2.4,0) {$B$};
+  \node[circle, draw, inner sep=1.5pt] (C) at (4.8,0) {$C$};
+  \draw (A) to[bend left=-22] (B);
+  \draw (A) to[bend left=0] (B);
+  \draw (A) to[bend left=22] (B);
+  \draw (B) to[bend left=-33] (C);
+  \draw (B) to[bend left=-11] (C);
+  \draw (B) to[bend left=11] (C);
+  \draw (B) to[bend left=33] (C);
+  \draw[dashed] (A) to[bend left=48] (C);
+\end{tikzpicture}\end{center}

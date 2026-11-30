@@ -3,7 +3,7 @@
 La auditoría de figuras encontró que, en las unidades de geometría, funciones y gráficos, menos del 40 % de las
 preguntas de selección múltiple traían figura (en Datos y Azar, casi ninguna). Este script agrega preguntas nuevas
 de «leer la figura», con datos al azar (semilla fija) y respuestas calculadas por código, hasta que cada contenido
-tenga alrededor del 45 % de sus alternativas con figura. No modifica ninguna pregunta existente, así que no toca lo
+tenga alrededor del 45 % de sus alternativas con figura (40 % en Datos y Azar, que partía de cero). No modifica ninguna pregunta existente, así que no toca lo
 ya aprobado por el docente.
 
 - Funciones (9 contenidos): reutiliza las plantillas de algebra_graficos.py con otra semilla.
@@ -106,10 +106,10 @@ def firma(texto, F):
     return FIG.sub(lambda m: fuente(m).replace("\\begin{center}", "").replace("\\end{center}", "").strip(), texto)
 
 
-def faltan(base_sm):
-    """Cuántas preguntas con figura hay que agregar para llegar a META."""
+def faltan(base_sm, meta=META):
+    """Cuántas preguntas con figura hay que agregar para llegar a la meta."""
     s, f = len(base_sm), sum(map(tiene_figura, base_sm))
-    return max(0, math.ceil((META * s - f) / (1 - META)))
+    return max(0, math.ceil((meta * s - f) / (1 - meta)))
 
 
 def armar_paneles(g, r, F, letra, paneles):
@@ -128,7 +128,7 @@ def plantillas_algebra():
     """{contenido: ([plantillas], función paneles)} desde algebra_graficos.py."""
     import alg_graficos as A
     import algebra_graficos as AG
-    return {cod: ([g for g, _ in c["sm"]], A.paneles) for cod, c in AG.CONTENIDOS.items()}
+    return {cod: ([g for g, _ in c["sm"]], A.paneles, META) for cod, c in AG.CONTENIDOS.items()}
 
 
 def plantillas_extra():
@@ -140,17 +140,18 @@ def plantillas_extra():
             if e.name == m:
                 continue
             raise
-        out.update(mod.PLANTILLAS)
+        meta = getattr(mod, "META", META)
+        out.update({k: (g, p, meta) for k, (g, p) in mod.PLANTILLAS.items()})
     return out
 
 
 # ------------------------------------------------------------------ armado de un contenido
-def armar(cod, gens, paneles, informe=False):
+def armar(cod, gens, paneles, meta=META, informe=False):
     carpeta, orden = carpeta_de(cod)
     di = cargar(carpeta, "items.json")
     base = [i for i in di["items"] if i.get("origen") != ORIGEN]
     base_sm = [i for i in base if i["tipo"] == "seleccion_multiple"]
-    n = faltan(base_sm)
+    n = faltan(base_sm, meta)
     antes = sum(map(tiene_figura, base_sm)) / len(base_sm)
     if informe:
         return cod, len(base_sm), antes, n
@@ -221,10 +222,10 @@ def main():
     solo = [a for a in sys.argv[1:] if not a.startswith("-")]
     informe = "--informe" in sys.argv
     todas = {**plantillas_algebra(), **plantillas_extra()}
-    for cod, (gens, paneles) in todas.items():
+    for cod, (gens, paneles, meta) in todas.items():
         if solo and cod not in solo:
             continue
-        c, s, p, n = armar(cod, gens, paneles, informe)
+        c, s, p, n = armar(cod, gens, paneles, meta, informe)
         print(f"{c:14} {s:3} alternativas · {p:4.0%} con figura · {'faltan' if informe else 'agregadas'} {n}")
 
 
