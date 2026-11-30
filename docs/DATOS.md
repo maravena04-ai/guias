@@ -58,5 +58,5 @@ python3 herramientas/fabricas/datos_graficos_7b.py
 python3 herramientas/figuras_svg.py
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 3M-EST-DISP --pdf
-python3 herramientas/menu_aprobacion_datos.py
+python3 herramientas/aprobacion/menu_aprobacion_datos.py
 ```

@@ -2,14 +2,15 @@
 
 Una tarjeta por sección completada, en los dos ejes, con solo los ejercicios nuevos. La instrucción es la de la
 sección (ya aprobada); se puede editar como en los otros menús. Las decisiones quedan en la colección "decisiones";
-se aplican con  python3 herramientas/aplicar_aprobacion_numeros.py <decisiones.json>.
+se aplican con  python3 herramientas/aprobacion/aplicar_aprobacion_numeros.py <decisiones.json>.
 
 Con el argumento «equilibrar» hace el menú de equilibrar_niveles.py (origen "equilibrar").
-Uso (desde la raíz):  python3 herramientas/menu_completar.py [equilibrar]  -> salida/menu_<origen>.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_completar.py [equilibrar]  -> salida/menu_<origen>.html"""
 import collections
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_aprobacion_algebra import web  # noqa: E402

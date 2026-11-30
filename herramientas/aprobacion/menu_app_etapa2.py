@@ -5,16 +5,17 @@
 - Una tarjeta por contenido con las pistas de sus secciones (curriculo/app/pistas.json).
 Las decisiones quedan en la colección "decisiones" del artifact.
 
-Uso (desde la raíz):  python3 herramientas/menu_app_etapa2.py  -> salida/menu_app_etapa2.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_app_etapa2.py  -> salida/menu_app_etapa2.html"""
 import collections
 import html
 import json
 import os
 import random
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web"))
 from menu_aprobacion_algebra import web  # noqa: E402
 from errores import CATALOGO, clasificar  # noqa: E402
 

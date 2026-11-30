@@ -2,13 +2,14 @@
 
 Tarjetas: los OA con oa_verificado: false (catálogo de subtemas), las secciones del banco con ejercicios sin
 verificar y los ítems de los 18 contenidos (uno por subtema). Las decisiones quedan en la colección "decisiones"
-del artifact y se aplican con herramientas/aplicar_aprobacion_numeros.py.
+del artifact y se aplican con herramientas/aprobacion/aplicar_aprobacion_numeros.py.
 
-Uso (desde la raíz):  python3 herramientas/menu_aprobacion_numeros.py  -> salida/menu_aprobacion_numeros.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_aprobacion_numeros.py  -> salida/menu_aprobacion_numeros.html"""
 import collections
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_aprobacion_algebra import ACT, web  # noqa: E402

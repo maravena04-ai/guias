@@ -2,10 +2,11 @@
 herramientas/fabricas/algebra_teoria_complemento.py, con lo nuevo marcado. Misma página y misma forma de guardar
 decisiones que el menú del banco (colección "decisiones" del artifact de la teoría).
 
-Uso (desde la raíz):  python3 herramientas/menu_teoria_algebra.py  -> salida/menu_teoria_algebra.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_teoria_algebra.py  -> salida/menu_teoria_algebra.html"""
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_aprobacion_algebra import web  # noqa: E402

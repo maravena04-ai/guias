@@ -8,11 +8,12 @@ Una sola página por contenido migrado de curriculo/geometria.json, con cuatro t
 Las figuras se muestran desde figuras/<código>.svg (comprimidas dentro de la página). Las secciones de la
 ampliación salen como «Nuevas». Las decisiones quedan en la colección "decisiones" del artifact.
 
-Uso (desde la raíz):  python3 herramientas/menu_aprobacion_geometria.py [7B-GEO-ANG ...]  -> salida/menu_aprobacion_geometria.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_aprobacion_geometria.py [7B-GEO-ANG ...]  -> salida/menu_aprobacion_geometria.html"""
 import collections
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import menu_aprobacion_algebra  # noqa: E402

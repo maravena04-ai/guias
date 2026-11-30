@@ -4,12 +4,14 @@ Una tarjeta por contenido (OA y catálogo de subtemas) y una por cada sección d
 En cada sección: instrucción editable, ejercicios con solución, Aprobar o Pedir que se rehaga con comentario.
 Las decisiones quedan en la base de datos del artifact (colección "decisiones") y se leen después desde Claude.
 
-Uso (desde la raíz):  python3 herramientas/menu_aprobacion_algebra.py  -> salida/menu_aprobacion_algebra.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_aprobacion_algebra.py  -> salida/menu_aprobacion_algebra.html"""
 import base64
 import gzip
 import html
 import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 NIV = {"7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° medio", "3M": "3° medio", "4M": "4° medio"}
 ACT = {"practica": "Práctica", "representacion": "Representación", "calculo_mental": "Cálculo mental",

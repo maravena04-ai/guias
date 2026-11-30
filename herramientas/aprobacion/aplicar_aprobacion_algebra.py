@@ -8,11 +8,13 @@
   de los subtemas aprobados.
 
 Es idempotente. Hay que correrlo después de las fábricas y de algebra_ampliacion.py, porque ellas escriben
-verificado: false. Uso (desde la raíz):  python3 herramientas/aplicar_aprobacion_algebra.py"""
+verificado: false. Uso (desde la raíz):  python3 herramientas/aprobacion/aplicar_aprobacion_algebra.py"""
 import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def main():

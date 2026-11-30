@@ -4,16 +4,17 @@ Una tarjeta por contenido con una fila por sección: cuántos ejercicios tiene, 
 el espacio de respuesta que más se repite y dos ejemplos. El docente comenta solo las secciones que quiere ajustar
 (por ejemplo «S03: 3 min, espacio medio»); los ajustes van a curriculo/app/estimaciones.json.
 
-Uso (desde la raíz):  python3 herramientas/menu_estimaciones.py  -> salida/menu_estimaciones.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_estimaciones.py  -> salida/menu_estimaciones.html"""
 import collections
 import json
 import os
 import random
 import statistics
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web"))
 from menu_aprobacion_algebra import web  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
 

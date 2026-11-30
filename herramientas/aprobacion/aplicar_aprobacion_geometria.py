@@ -10,12 +10,13 @@ tipo, estado, instruccion, comentario y los ids que la tarjeta mostraba en "ejer
 - Estado "rehacer": no se aprueba nada y se lista con su comentario, para corregir la fábrica y volver a aprobar.
 Solo agrega aprobaciones (no quita verificado: true). Es idempotente; se corre después de las fábricas, porque ellas
 escriben verificado: false, y al final congela lo aprobado con huellas.py (regla 13).
-Uso (desde la raíz):  python3 herramientas/aplicar_aprobacion_geometria.py [curriculo/aprobaciones/<archivo>.json]"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/aplicar_aprobacion_geometria.py [curriculo/aprobaciones/<archivo>.json]"""
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OK = {"aprobada", "editada"}
 
 

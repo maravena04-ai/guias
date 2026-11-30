@@ -115,10 +115,10 @@ python3 herramientas/fabricas/algebra_7b.py      # (y 8b, 1m, 2m, 2m_cuad, 3m, 4
 python3 herramientas/fabricas/algebra_ampliacion.py   # agrega la ampliación al final de cada banco (idempotente)
 python3 herramientas/fabricas/algebra_teoria_complemento.py  # completa la teoría (idempotente)
 python3 herramientas/fabricas/algebra_items_complemento.py   # equilibra la dificultad de los ítems (idempotente)
-python3 herramientas/aplicar_aprobacion_algebra.py  # vuelve a marcar verificado / oa_verificado según tus decisiones
+python3 herramientas/aprobacion/aplicar_aprobacion_algebra.py  # vuelve a marcar verificado / oa_verificado según tus decisiones
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 1M-ALG-SIST --pdf
-python3 herramientas/revision_algebra.py --pdf         # cuaderno de aprobación de la ampliación
+python3 herramientas/aprobacion/revision_algebra.py --pdf         # cuaderno de aprobación de la ampliación
 ```
 
 Importante: si se vuelve a correr una fábrica de nivel, hay que correr después `algebra_ampliacion.py`, porque la

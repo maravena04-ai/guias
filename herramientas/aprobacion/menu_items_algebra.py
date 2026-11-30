@@ -2,11 +2,12 @@
 una tarjeta por subtema con todos sus ítems, la clave marcada y los ítems nuevos señalados. Misma página y misma
 forma de guardar decisiones que los otros menús (colección "decisiones" del artifact de los ítems).
 
-Uso (desde la raíz):  python3 herramientas/menu_items_algebra.py  -> salida/menu_items_algebra.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_items_algebra.py  -> salida/menu_items_algebra.html"""
 import collections
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_aprobacion_algebra import web  # noqa: E402

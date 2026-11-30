@@ -6,12 +6,13 @@
 - Tarjeta IT-<subtema> aprobada     -> verificado: true en los ítems guardados en la decisión.
 Solo agrega aprobaciones: no quita verificado: true a lo que ya estaba aprobado antes de este menú.
 También sirve para el menú de secciones completadas (los dos ejes): se le pasa la ruta del archivo de decisiones.
-Uso (desde la raíz):  python3 herramientas/aplicar_aprobacion_numeros.py [curriculo/aprobaciones/<archivo>.json]"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/aplicar_aprobacion_numeros.py [curriculo/aprobaciones/<archivo>.json]"""
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OK = {"aprobada", "editada"}
 
 

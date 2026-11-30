@@ -5,13 +5,14 @@ Tres tipos de tarjeta, con el mismo formato que los menús de Álgebra:
 - Banco: las secciones nuevas de la ampliación (herramientas/fabricas/numeros_ampliacion.py), con sus ejercicios.
 - Ítems: los ítems de dificultad baja que agregó herramientas/fabricas/numeros_items_complemento.py, uno por subtema.
 Solo entra lo que no está verificado. Las decisiones quedan en la colección "decisiones" del artifact y se aplican con
-herramientas/aplicar_aprobacion_numeros.py curriculo/aprobaciones/numeros_nuevo.json.
+herramientas/aprobacion/aplicar_aprobacion_numeros.py curriculo/aprobaciones/numeros_nuevo.json.
 
-Uso (desde la raíz):  python3 herramientas/menu_numeros_nuevo.py  -> salida/menu_numeros_nuevo.html"""
+Uso (desde la raíz):  python3 herramientas/aprobacion/menu_numeros_nuevo.py  -> salida/menu_numeros_nuevo.html"""
 import collections
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_aprobacion_algebra import ACT, web  # noqa: E402

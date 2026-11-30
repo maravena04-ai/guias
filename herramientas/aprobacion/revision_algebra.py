@@ -5,14 +5,16 @@ tienen la misma forma y cambian solo los números. Por eso se aprueba la SECCIÓ
 cada dificultad con su solución. El cuaderno muestra, por contenido, cada sección nueva con: subtema, actividad,
 instrucción, cuántos ejercicios tiene por dificultad, un ejemplo B, M y A, y una casilla para marcar.
 
-Uso (desde la raíz):  python3 herramientas/revision_algebra.py [--semilla N]  -> salida/revision/revision_ampliacion_algebra.tex
+Uso (desde la raíz):  python3 herramientas/aprobacion/revision_algebra.py [--semilla N]  -> salida/revision/revision_ampliacion_algebra.tex
 Con --pdf lo compila."""
 import json
 import os
 import random
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # HERRAMIENTAS_EN_PATH: módulos de herramientas/
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from latex import tx  # noqa: E402
 from armar_guia import compilar  # noqa: E402
 
