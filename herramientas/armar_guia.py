@@ -142,14 +142,20 @@ FIG_META = None  # (mínimo, máximo) mientras se arma una guía de una unidad c
 
 
 def tiene_figura(r):
-    t = (r.get("enunciado") or "") + (r.get("complemento") or "")
+    t = (r.get("enunciado") or "") + (r.get("complemento") or "") + " ".join(r.get("alternativas") or [])
     return "[[fig:" in t or "tikzpicture" in t
 
 
 def unidad_con_graficos(cats, pool):
-    """Geometría siempre; otros ejes si al menos el 15 % de su banco (ejercicios e ítems) trae figura o gráfico."""
-    if any(c.get("eje") == "geometria" or c.get("id", "").split("-")[1:2] == ["GEO"] for c in cats):
-        return True
+    """Unidad con gráficos: todo Geometría, los contenidos con gráficas obligatorias (graficas.json: funciones) y los
+    de Datos y Azar de la lista contenidos_con_figuras de curriculo/listas.json. Cualquier otro contenido entra si al
+    menos el 15 % de su banco (ejercicios e ítems) trae figura o gráfico."""
+    lista = set(L.cargar(os.path.join(RAIZ, "curriculo", "listas.json")).get("contenidos_con_figuras", {}).get("lista", []))
+    for c in cats:
+        if c.get("eje") == "geometria" or c.get("id", "").split("-")[1:2] == ["GEO"] or c.get("id") in lista:
+            return True
+        if os.path.exists(os.path.join(RAIZ, c.get("carpeta", ""), "graficas.json")):
+            return True
     return bool(pool) and sum(map(tiene_figura, pool)) >= 0.15 * len(pool)
 
 

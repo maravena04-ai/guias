@@ -103,7 +103,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 ## Figuras en unidades con gráficos
 
 18. **Entre 40 % y 60 % de las preguntas con dibujo.** En unidades de geometría, funciones, gráficos o problemas de
-    aplicación, la guía no puede quedar sin figuras. `armar_guia.py` detecta la unidad (eje geometría, id con `GEO`, o
-    al menos 15 % del banco con figura) y, al sortear, elige al azar entre el 40 % y el 60 % de las preguntas entre las
+    aplicación, la guía no puede quedar sin figuras. `armar_guia.py` detecta la unidad: todo Geometría, los contenidos
+    con gráficas obligatorias (los que tienen `graficas.json`, es decir, funciones), los de Datos y Azar de la lista
+    `contenidos_con_figuras` de `curriculo/listas.json` y cualquier otro con al menos 15 % del banco con figura. Al sortear elige al azar entre el 40 % y el 60 % de las preguntas entre las
     que tienen figura (`[[fig:…]]` o `tikzpicture`). Si el banco no alcanza, la guía se arma igual y el script avisa
     cuántas lleva, para completar el banco. La receta puede desactivarlo con `"figuras": false`.
