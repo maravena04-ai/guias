@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+  \coordinate (O) at (0,0); \coordinate (P) at (0:2); \coordinate (Q) at (270:2);
+  \fill[somb] (O) -- (P) arc[start angle=0, end angle=270, radius=2] -- cycle;
+  \draw (O) circle (2);
+  \draw (O) -- (P) (O) -- (Q);
+  \pic[angx] {angle=P--O--Q};
+  \node at ($(O)+(135.0:0.95)$) {$\alpha$};
+  \fill (O) circle (1.5pt) node[below left, inner sep=2pt] {$O$};
+\end{tikzpicture}\end{center}
