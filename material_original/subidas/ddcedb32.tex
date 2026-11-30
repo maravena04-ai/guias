@@ -1,0 +1,3505 @@
+Ahora prepara los formatos derivados del eje Números. Para cada contenido y nivel, crea un banco de ítems en LaTeX con:
+
+* Selección múltiple: 4 alternativas, con distractores basados en errores típicos (usa los recuadros de Importante como guía).
+* Verdadero o falso, con justificación en el solucionario.
+* Términos pareados.
+
+Cada ítem debe quedar etiquetado con dificultad B/M/A y con su contenido. Parte con racionales 7° básico, muéstramelo para validar el formato y luego sigue con el resto. Al final, actualiza ESTANDAR.md y entrégame el .zip.
+
+\section{Números - M1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{|p{5cm}|p{10cm}| }
+\hline
+\multicolumn{2}{ |c| }{\cellcolor{gray!50}\textbf{Temario eje temático - Números M1}} \\ \hline
+\cellcolor{gray!30}\textbf{Unidades temáticas} & \cellcolor{gray!30}\textbf{Descripción}\\ \hline
+Conjunto de los
+números enteros y
+racionales & \parbox[p][0.23\textwidth][c]{10cm}{
+    \begin{itemize}
+    \item \textit{Operaciones y orden en el conjunto de los números enteros.}
+    \item \textit{Operaciones y comparación entre números en el conjunto de los números racionales.}
+    \item \textit{Problemas que involucren el conjunto de los números enteros y racionales en diversos contextos.}
+    \end{itemize} } \\ \hline
+
+Porcentaje & \parbox[p][0.11\textwidth][c]{10cm}{
+    \begin{itemize}
+    \item \textit{Concepto y cálculo de porcentaje.}
+    \item \textit{Problemas que involucren porcentaje en diversos contextos.}
+    \end{itemize} } \\ \hline
+
+Potencias y raíces enésimas & \parbox[p][0.22\textwidth][c]{10cm}{
+    \begin{itemize}
+    \item \textit{Propiedades de las potencias de base racional y exponente racional.}
+    \item \textit{Descomposición y propiedades de las raíces enésimas en los números reales.}
+    \item \textit{Problemas que involucren potencias y raíces enésimas en los números reales en diversos contextos.}
+    \end{itemize} } \\ \hline
+\end{tabular}
+\caption{Temario M1 - Eje temático números}
+\label{tab:T1M1}
+\end{center}
+\end{table}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Números Enteros $\mathbb{Z}$}
+\label{subsec:1}
+
+\bigskip
+%Pregunta N°1%
+\begin{enumerate}
+    \item \textbf{Al resolver $5-3\cdot(5-9)+2$ se obtiene:}
+    \begin{enumerate}[A)]
+        \item $-6$
+        \item $-5$
+        \item $15$
+        \item $19$
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°2%
+    \item \textbf{Si decido sumar $-4$ unidades al antecesor de $-12$, el resultado corresponde a:}
+    \begin{enumerate}[A)]
+        \item $-17$
+        \item $-16$
+        \item $-15$
+        \item $-9$
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°3%
+    \item \textbf{El doble del sucesor de 45 disminuido en 4 unidades resulta ser:}
+    \begin{enumerate}[A)]
+        \item $82$
+        \item $88$
+        \item $90$
+        \item $98$
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°4%
+    \item \textbf{Dado el conjunto $A=\{-5, 1,9, 12, 0\}$, ¿cuál es el resultado de la suma entre el triple del menor valor en A y el doble del mayor valor en A?}
+    \begin{enumerate}[A)]
+        \item $-15$
+        \item $-9$
+        \item $9$
+        \item $24$
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°5%
+    \item \textbf{Tres corredores tardan 60, 90 y 120 segundos en dar una vuelta en una pista de atletismo. Si los tres inician desde la línea de partida al mismo tiempo, ¿cuántos segundos deben transcurrir para que vuelvan a coincidir en la línea de partida?}
+    \begin{enumerate}[A)]
+        \item Deben transcurrir 240 segundos.
+        \item Deben transcurrir 300 segundos.
+        \item Deben transcurrir 360 segundos.
+        \item Deben transcurrir 450 segundos.
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°6%
+    \item \textbf{Sean $m$ y $n$ dos números enteros tales que $m<0$, y $n>0$. ¿Cuál de las siguientes expresiones siempre representa un número positivo?}
+    \begin{enumerate}[A)]
+        \item $m\cdot n$
+        \item $m+n$
+        \item $m-n$
+        \item $n-m$
+    \end{enumerate}
+    \bigskip
+
+%Pregunta N°7%
+    \item \textbf{Determinar el valor num\'erico para:}
+    $$4\cdot(12:4-2\cdot3)-2\cdot(8:2-3\cdot5)$$
+    \begin{enumerate}[A)]
+        \item $10$
+        \item $-3$
+        \item $-11$
+        \item $-13$
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°8%
+    \item \textbf{Pedro y Renato discuten respecto al orden creciente del siguiente conjunto numérico $Z=\{-10, 8, -7, 9, -11, 2, 13, -6\}$. La tabla que vemos a continuación,  resume el orden que realizo cada uno, ¿cuál de las siguientes alternativas es correcta según lo descrito anteriormente?}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!30} Pedro & $Z=\{13,\ 9,\ 8,\ 2,\ -6,\ -7,\ -10,\ -11 \}$\\ \hline 
+\cellcolor{gray!30} Renato & $Z=\{-6,\ -7,\ -10,\  -11,\ 2,\ 8,\ 9,\ 13\}$\\ \hline  
+\end{tabular}
+\end{table}
+    
+    \begin{enumerate}[A)]
+        \item Pedro está en lo correcto.
+        \item Renato está en lo correcto.
+        \item Ninguno de los dos está en lo correcto.
+        \item Ambos están en lo correcto.
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°9%
+    \item \textbf{Mi cumpleaños este año fue un día jueves. ¿En qué día de la semana caerá mi cumpleaños el próximo año, considerando que no es un año bisiesto?}
+    \begin{enumerate}[A)]
+        \item Mi cumpleaños será un día martes.
+        \item Mi cumpleaños será un día miércoles.
+        \item Mi cumpleaños será un día viernes.
+        \item Mi cumpleaños será un día sábado.
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°10%
+    \item \textbf{Si la suma de tres números consecutivos es cero, ¿cuánto resulta ser la diferencia entre el mayor y el menor de ellos?}
+    \begin{enumerate}[A)]
+        \item $2$
+        \item $1$
+        \item $0$
+        \item $-2$
+    \end{enumerate}
+\newpage
+
+%Pregunta N°11%
+    \item \textbf{¿Cuál de las siguientes alternativas presenta números mayores que -9 y menores que 5?}
+    \begin{enumerate}[A)]
+        \item $A=\{-15, - 19, 5, 7, 12 \}$.
+        \item $A=\{-8, -5, 0, 1, 3, 4 \}$.
+        \item $A=\{-9, -4 -1, 0, 1, 3 \}$.
+        \item $A=\{-9, -7, -3, 1, 3, 5\}$.
+    \end{enumerate}
+\bigskip
+
+%Pregunta N°12%
+    \item \textbf{Si he pagado \$45.360 por la compra de 8 artefactos eléctricos, ¿qué valor tiene cada uno de ellos?}
+    \begin{enumerate}[A)]
+        \item \$5.670
+        \item \$5.370
+        \item \$6.290
+        \item \$6.490
+    \end{enumerate}
+\bigskip
+
+%Pregunta 13%
+\item \textbf{Resolver $$45:15\cdot3-10\cdot4:5$$}
+\begin{enumerate}[A)]
+    \item $-7$
+    \item $-1$
+    \item $1$
+    \item $17$
+\end{enumerate}
+\bigskip
+
+%Pregunta 14%
+\item \textbf{Sean $p$ y $q$, dos números enteros que se representan en la recta numérica. Según la figura, ¿cuál de la siguientes alternativas resulta ser verdadera?}
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=1]{Imagenes sección 2.1/pregunta 14 2-1.pdf}
+\end{figure}
+\begin{enumerate}[A)]
+    \item $p:q \in \mathbb{Z}$
+    \item $p+q \in \mathbb{Z^+}$
+    \item $p-q \in \mathbb{Z^+}$
+    \item $p\cdot q \in \mathbb{Z^-}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 15%
+\item \textbf{El doble del antecesor de menos nueve, disminuido en el triple del sucesor de menos siete, es:}
+\begin{enumerate}[A)]
+    \item $-4$
+    \item $-2$
+    \item $0$
+    \item $2$
+    
+\end{enumerate}
+\newpage
+
+%Pregunta 16%
+\item \textbf{Tengo tres envases con capacidades de 24 litros, 36 litros y 48 litros. ¿Cuál debe ser la capacidad de un cuarto envase para poder medir exactamente el agua de cualquiera de los tres envases, utilizando la menor cantidad de extracciones?}
+\begin{enumerate}[A)]
+    \item $2$ litros.
+    \item $4$ litros.
+    \item $12$ litros.
+    \item $18$ litros.
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{El antecesor de P es $-5$, y el sucesor de P es Q, entonces, el valor de $P\cdot Q$}
+\begin{enumerate}[A)]
+    \item $-7$
+    \item $-4$
+    \item $-3$
+    \item $12$
+\end{enumerate}
+\bigskip
+
+%Pregunta 18%
+\item \textbf{Sea $a=-6$, $b=-3$, $c=a:b$ y $d=a+c$, entonces, el orden de menor a mayor es:}
+\begin{enumerate}[A)]
+    \item $a<b<d<c$
+    \item $a<d<b<c$
+    \item $a<b<c<d$
+    \item $c<b<d<a$  
+\end{enumerate}
+
+\bigskip
+%Pregunta 19%
+\item \textbf{Si Pedro naci\'o el año 403 A.C. y falleci\'o el año 342 A.C. ¿Qu\'e edad ten\'ia cuando falleci\'o?}
+\begin{enumerate}[A)]
+    \item  Falleci\'o a los 60 a\~nos de edad.
+    \item  Falleci\'o a los 61 a\~nos de edad.
+    \item  Falleci\'o a los 70 a\~nos de edad.
+    \item  Falleci\'o a los 71 a\~nos de edad.
+\end{enumerate}
+\bigskip
+
+%Pregunta 20%
+\item \textbf{La temperatura registrada hoy a las 6:00 horas fue de $-5^\circ$C, y a las 17:00 horas fue de $19^\circ$C. ¿Cuánto varió la temperatura durante el día?}
+\begin{enumerate}[A)]
+    \item  La temperatura vari\'o $14^\circ C$.
+    \item  La temperatura vari\'o $23^\circ C$.
+    \item  La temperatura vari\'o $24^\circ C$.
+    \item  La temperatura vari\'o $25^\circ C$.
+\end{enumerate}
+\newpage
+
+%Pregunta 21%
+\item \textbf{En un remate de bodega, compré 20 poleras por \$24.000. Si deseo venderlas, ¿a qué precio debo vender cada polera para obtener una ganancia igual o superior a \$12.000?}
+\begin{enumerate}[A)]
+    \item Cada polera debe venderse por lo menos a \$1.200.
+    \item Cada polera debe venderse por lo menos a \$1.500.
+    \item Cada polera debe venderse por lo menos a \$1.800.
+    \item Cada polera debe venderse por lo menos a \$2.100.
+\end{enumerate}
+\bigskip
+
+\item \textbf{Un avión está cruzando el océano Atlántico a una altitud de 2.361 metros sobre el nivel del mar. En la misma área, un submarino se encuentra sumergido a una profundidad de 837 metros bajo la superficie del agua. ¿Cuál es la distancia entre el avión y el submarino en este momento?}
+\begin{enumerate}[A)]
+    \item Existe una distancia de 1.524 metros.
+    \item Existe una distancia de 2.198 metros.
+    \item Existe una distancia de 2.536 metros.
+    \item Existe una distancia de 3.198 metros.
+\end{enumerate}
+\bigskip
+
+\item \textbf{¿Cuál de los siguientes enunciados es verdadero?}
+\begin{enumerate}[A)]
+    \item La multiplicación entre dos números enteros, es siempre un número entero.
+    \item La diferencia entre dos números enteros es siempre un número natural.
+    \item La suma de dos números enteros es simpre un número natural.
+    \item La división entre dos números enteros, es siempre un número entero.
+\end{enumerate}
+\bigskip
+
+%Pregunta 24%
+\item \textbf{El doble de $(-3)$ disminuido en la suma entre, el sucesor de $4$ y el antecesor de $-1$ es:}
+\begin{enumerate}[A)]
+    \item $-9$
+    \item $-6$
+    \item $3$
+    \item $5$   
+\end{enumerate}
+\bigskip
+
+%Pregunta 25%
+\item \textbf{Hoy he salido de compras con \$50.000. Primero, en una tienda de ropa, gasté \$10.000. Luego, en una librería, gasté el doble de lo que utilicé en la tienda de ropa. Finalmente, compré un helado que me costo la mitad de lo que gaste en la tienda de ropa. ¿Cuánto dinero me queda?}
+\begin{enumerate}[A)]
+    \item \$5.000
+    \item \$10.000
+    \item \$15.000
+    \item \$20.000
+\end{enumerate}
+\newpage
+
+%Pregunta 26%
+\item \textbf{Considera el número 1.92x. ¿Qué valor debe tener la cifra representada por ``x'' para que este número sea divisible por 6?}
+\begin{enumerate}[A)]
+    \item 3
+    \item 4
+    \item 6
+    \item 9
+\end{enumerate}
+\bigskip
+
+%Pregunta 27%
+\item \textbf{La suma de tres números impares consecutivos es siempre divisible por:}
+\begin{enumerate}[A)]
+    \item 2
+    \item 3
+    \item 6
+    \item 9
+\end{enumerate}
+\bigskip
+
+%Pregunta 28%
+\item \textbf{Carlos y Gaspar están organizando una feria escolar y desean donar tarjetas deportivas como premios para las competencias. Gaspar tiene 48 tarjetas y Carlos tiene 72 tarjetas. Quieren crear la mayor cantidad posible de sobres de premios con la misma cantidad de tarjetas en cada uno, sin mezclar las tarjetas de Carlos con las de Gaspar, y sin dejar ninguna tarjeta fuera. ¿Cuántas tarjetas tendrá como máximo cada sobre de premio?}
+\begin{enumerate}[A)]
+    \item Cada premio tendría como máximo 2 tarjetas.
+    \item Cada premio tendría como máximo 8 tarjetas.
+    \item Cada premio tendría como máximo 12 tarjetas.
+    \item Cada premio tendría como máximo 24 tarjetas.
+\end{enumerate}
+\bigskip
+
+%Pregunta 29%
+\item \textbf{En la figura adjunta se cumple que la multiplicación de los valores de los casilleros contiguos de una fila es igual al valor inmediatamente superior a ellos (ejemplo $a\cdot2=6$), entonces el valor de $\left(c+a\right)\cdot b$ resulta ser:}
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=1]{Imagenes sección 2.1/pregunta 29 2-1.pdf}
+   \end{figure}
+\begin{enumerate}[A)]
+    \item $234$
+    \item $432$
+    \item $450$
+    \item $648$
+\end{enumerate}
+\newpage
+
+%Pregunta 30%
+\item \textbf{Un estudiante muestra el desarrollo de un ejercicio de operatoria combinada a su profesor, el docente al revisar su ejercicio detecta un pequeño detalle en uno de sus pasos, ¿En qué paso ha cometido el error?}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{|p{1.5cm}|p{5cm}| }
+\hline
+\multicolumn{2}{ |c| }{\cellcolor{gray!80}\textbf{Enunciado: $-2\cdot(120:2:6-36:9\cdot 2)+4$}} \\ \hline
+\cellcolor{gray!60} Paso 1 & $-2\cdot(60:6-36:18)+4$\\ \hline
+\cellcolor{gray!60} Paso 2 & $-2\cdot(10-2)+4$   \\ \hline
+\cellcolor{gray!60} Paso 3 & $-2\cdot(8)+4$ \\ \hline
+\cellcolor{gray!60} Paso 4 & $-16+4$  \\ \hline
+\cellcolor{gray!60} Paso 5 & $-12$  \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+\begin{enumerate}[A)]
+    \item Paso 1
+    \item Paso 2
+    \item Paso 3
+    \item Paso 4
+\end{enumerate}
+\bigskip
+
+%Pregunta 31%
+\item \textbf{¿Cuántos números primos hay entre 20 y 40?}
+\begin{enumerate}[A)]
+    \item 4
+    \item 5
+    \item 6
+    \item 7
+\end{enumerate}
+\bigskip
+
+%Pregunta 32%
+\item \textbf{En la siguiente secuencia $3, 9, 15, 21, ...,$ donde 3 es el primer término, ¿cuál es la suma entre el sexto y séptimo término?}
+\begin{enumerate}[A)]
+    \item 60
+    \item 68
+    \item 72
+    \item 78
+\end{enumerate}
+\bigskip
+
+%Pregunta 33%
+\item \textbf{La suma de todos los números impares estrictamente mayores que $-9$ y estrictamente menores que $7$ es igual a:}
+\begin{enumerate}[A)]
+    \item $-7$
+    \item $-3$
+    \item $5$
+    \item $7$
+\end{enumerate}
+\newpage
+
+%Pregunta 34%
+\item \textbf{¿Cuál es el resultado de sumar el producto de $-8$ y $-3$ con el cociente entre $-54$ y $6$?}
+\begin{enumerate}[A)]
+    \item $24$
+    \item $15$
+    \item $13$
+    \item $9$
+\end{enumerate}
+\bigskip
+
+%Pregunta 35%
+\item \textbf{Hellem a preparado 123 cupcakes los cuales desea repartir equitativamente entre sus 7 amigos. Después de repartir los cupcakes, ¿cuántos le quedarán sin repartir?}
+\begin{enumerate}[A)]
+    \item 3
+    \item 4
+    \item 5
+    \item 6
+\end{enumerate}
+\bigskip
+
+%Pregunta 36%
+\item \textbf{¿Cuántos números enteros negativos son mayores que $-4$ y menores $6$?}
+\begin{enumerate}[A)]
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $6$
+\end{enumerate}
+\bigskip
+
+%Pregunta 37%
+\item \textbf{Para llevar a cabo una limpieza exhaustiva de una nevera, se procedió a descongelarla por completo. Al momento de reconectarla, la nevera se encontraba a temperatura ambiente, la que en ese preciso instante era de $10^\circ$C. Según las indicaciones del manual, la nevera tiene un funcionamiento óptimo cuando se encuentra a una temperatura de $-14^\circ$C. Además, se especifica que la temperatura dentro de la nevera disminuye 4 grados por cada 3 minutos una vez que está en funcionamiento. ¿Cuánto tiempo tomará alcanzar la temperatura óptima de funcionamiento?}
+\begin{enumerate}[A)]
+    \item Le tomará 8 minutos.
+    \item Le tomará 12 minutos.
+    \item Le tomará 18 minutos.
+    \item Le tomará 24 minutos.
+\end{enumerate}
+\newpage
+
+%Pregunta 38%
+\item \textbf{Sofía está organizando una fiesta de cumpleaños y ha decidido regalar a cada invitado una bolsita con dulces. Ha comprado $72$ dulces en total. Sofía quiere que cada bolsita tenga la misma cantidad de dulces y no quiere que sobre ninguno. Además, desea que cada invitado reciba más de 1 dulce, pero menos de 10 dulces.
+¿Cuántos invitados puede tener Sofía en su fiesta si cada uno debe recibir la misma cantidad de dulces y no puede sobrar ninguno?}
+\begin{enumerate}[A)]
+    \item Puede tener de invitados 36, 24, 18, 12, 9 u 8 amigos.
+    \item Puede tener de invitados 36, 24, 18, 12, o 8 amigos.
+    \item Puede tener de invitados 36, 18, 12, 9 u 8 amigos.
+    \item Puede tener de invitados 36, 24, 18 o 12 amigos.
+\end{enumerate}
+\bigskip
+
+%Pregunta 39%
+\item \textbf{El resultado de $3\cdot(45:9\cdot5-(-2)\cdot4)+12$ es:}
+\begin{enumerate}[A)]
+    \item 27
+    \item 39
+    \item 99
+    \item 111
+\end{enumerate}
+\bigskip
+
+%Pregunta 40%
+\item \textbf{Si al antecesor de $-5$ se le suma un número primo par, ¿cuál es el resultado?}
+\begin{enumerate}[A)]
+    \item $-4$
+    \item $-3$
+    \item $-2$
+    \item $0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 41%
+\item \textbf{En una escuela, se están organizando actividades deportivas y culturales. Las actividades deportivas se realizan cada 6 días y las culturales cada 8 días. Hoy, ambas actividades se realizaron el mismo día. ¿Cuántos días pasarán para que ambas actividades vuelvan a coincidir el mismo día?}
+\begin{enumerate}[A)]
+    \item Deben transcurrir 12 días para volver a coincidir.
+    \item Deben transcurrir 18 días para volver a coincidir.
+    \item Deben transcurrir 24 días para volver a coincidir.
+    \item Deben transcurrir 48 días para volver a coincidir.
+\end{enumerate}
+\bigskip
+
+%Pregunta 42%
+\item \textbf{Si $a$ es un número entero impar y $b$ es un número entero par, ¿cuál de las siguientes afirmaciones es siempre verdadera?}
+\begin{enumerate}[A)]
+    \item $a+b$ es un número par.
+    \item $a-b$ es un número impar.
+    \item $a\cdot b$ es un número impar.
+    \item $a^2+2b^2$ es un número par.
+\end{enumerate}
+\newpage
+
+%Pregunta 43%
+\item \textbf{Si $m$ y $n$ son números enteros tales que $m$ es divisible por 4 y $n$ es divisible por 5, ¿cuál de las siguientes afirmaciones es siempre verdadera?}
+\begin{enumerate}[A)]
+    \item $m+n$ es divisible por 9.
+    \item $m\cdot n$ es divisible por 20.
+    \item $m-n$ es divisible por 2.
+    \item $m+n$ es divisible por 5. 
+\end{enumerate}
+\bigskip
+
+%Pregunta 44%
+\item \textbf{Supongamos que $a=-4$ y que $b=12$, entonces, ¿Cuál de las siguientes alternativas representa el valor absoluto más pequeño?}
+\begin{enumerate}[A)]
+    \item $a+b$
+    \item $b-a$
+    \item $a\cdot b$
+    \item $b:a$
+\end{enumerate}
+\bigskip
+
+%Pregunta 45%
+\item \textbf{Si $x$ es un número entero tal que $x$ es divisible por 12, ¿cuál de las siguientes afirmaciones es siempre verdadera?}
+\begin{enumerate}[A)]
+    \item $x$ es divisible por 3.
+    \item $x$ es divisible por 5.
+    \item $x$ es divisible por 10.
+    \item $x$ es divisible por 18.
+\end{enumerate}
+\bigskip
+
+%Pregunta 46%
+\item \textbf{La figura ilustra una secuencia de configuraciones triangulares, donde la figura 1 contiene 1 triángulo, la figura 2 contiene 4 triángulos, la figura 3 contiene 9 triángulos, y así sucesivamente. }
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=1]{Imagenes sección 2.1/pregunta 46 2-1.pdf}
+\end{figure}
+    
+Según lo anterior, ¿Cuál es la suma de triángulos en la figura 5 y la figura 6?
+\begin{enumerate}[A)]
+    \item 25
+    \item 36
+    \item 49
+    \item 61
+\end{enumerate}
+\newpage
+
+%pregunta 47%
+\item \textbf{¿Cuánto resulta ser la suma de los primeros 5 números primos?}
+\begin{enumerate}[A)]
+    \item $17$
+    \item $26$
+    \item $28$
+    \item $39$
+\end{enumerate}
+\bigskip
+
+%pregunta 48%
+\item \textbf{¿Cuánto resulta ser el valor absoluto del antecesor de $-6$ aumentado con el valor absoluto del sucesor de $-2$?}
+\begin{enumerate}[A)]
+    \item $4$
+    \item $5$
+    \item $7$
+    \item $8$
+\end{enumerate}
+\bigskip
+
+%Pregunta 49%
+\item \textbf{El resultado de $2\cdot\left(4:2\cdot2-1\right)-\left(18:6\cdot3-4\right)$ es:}
+\begin{enumerate}[A)]
+    \item $1$
+    \item $3$
+    \item $6$
+    \item $11$
+\end{enumerate}
+\bigskip
+
+%Pregunta 50%
+\item \textbf{¿Cuántos divisores tiene el número 36?}
+\begin{enumerate}[A)]
+    \item $9$
+    \item $8$
+    \item $7$
+    \item $6$
+\end{enumerate}
+\bigskip
+
+%Pregunta 51%
+\item \textbf{¿A cuánto equivale la suma de todos los divisores de 12?}
+\begin{enumerate}[A)]
+    \item $28$
+    \item $26$
+    \item $22$
+    \item $21$
+\end{enumerate}
+\bigskip
+
+%Pregunta 52%
+\item \textbf{El resultado de $2-\left(5-\left(10:5-8\cdot\left(7-9\right)\right)+4\right)$ es:}
+\begin{enumerate}[A)]
+\item $-21$
+\item $7$
+\item $11$
+\item $17$
+\end{enumerate}
+\newpage
+
+%Pregunta 53%
+\item \textbf{Una fábrica de botellas produce botellas de vidrio. El primer día la fábrica produce 50 botellas de vidrio, si cada día la producción aumenta en 10 botellas. ¿Cuántas botellas de vidrio habrá producido la fábrica solo en el décimo día?}
+\begin{enumerate}[A)]
+    \item Al final del décimo día habrán $70$ botellas.
+    \item Al final del décimo día habrán $90$ botellas.
+    \item Al final del décimo día habrán $140$ botellas.
+    \item Al final del décimo día habrán $170$ botellas.
+\end{enumerate}
+\bigskip
+
+%Pregunta 54%
+\item \textbf{Sea $a=-4$, $b=3$, $c=b-a$ y $d=c-2$, ¿Cuál es el orden correcto?}
+\begin{enumerate}[A)]
+    \item $a<b<c<d$
+    \item $d<c<a<b$
+    \item $a<c<d<b$
+    \item $a<b<d<c$
+\end{enumerate}
+\bigskip
+
+%Pregunta 55%
+\item \textbf{Si $x=y-z$, $z=2y$, con $z=4$, entonces el orden decreciente correcto es:}
+\begin{enumerate}[A)]
+    \item $z>y>x$
+    \item $x>y>z$
+    \item $z>x>y$
+    \item $x>z>y$
+\end{enumerate}
+\bigskip
+
+%Pregunta 56%
+\item \textbf{Juan, María y Pedro tienen diferentes cantidades de canicas. Juan tiene el doble de canicas que María, y Pedro tiene 5 canicas más que Juan. Si entre los tres tienen 55 canicas en total, ¿cuántas canicas tiene cada uno?}
+\begin{enumerate}[A)]
+    \item Juan tiene $10$ canicas, Maria tiene $20$ caninas y finalmente Pedro tiene $25$ canicas.    
+    \item  Juan tiene $15$ canicas, Maria tiene $20$ caninas y finalmente Pedro tiene $20$ canicas.
+    \item Juan tiene $30$ canicas, Maria tiene $15$ caninas y finalmente Pedro tiene $10$ canicas.
+    \item Juan tiene $20$ canicas, Maria tiene $10$ caninas y finalmente Pedro tiene $25$ canicas.
+\end{enumerate}
+\bigskip
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Solucionario números enteros%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Solucionario \ref{subsec:1}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. D & 2. A & 3. B & 4. C  & 5. C  & 6. D & 7. A & 8. C \\ \hline 9. C  & 10. A & 11. B & 12. A & 13. C  & 14. D & 15. B & 16. C \\ \hline 17. D & 18. B & 19. B & 20. C & 21. C & 22. D  & 23. A  & 24. A \\ \hline
+ 25. C & 26. C  & 27. B & 28. D   & 29. C & 30. A & 31. A & 32. C \\ \hline 33. A & 34. B & 35. B & 36. A & 37. C & 38. A & 39. D & 40. A \\ \hline 41. C & 42. B & 43. B & 44. D & 45. A & 46. D & 47. C & 48. D \\ \hline 49. A & 50. A & 51.A & 52. C &53. C & 54. D & 55. A & 56. D  \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Números racionales $\mathbb{Q}$}
+\label{subsec:2}
+
+%Pregunta 1%
+\begin{enumerate}
+\item \textbf{¿Cuál de las siguientes afirmaciones es incorrecta?}
+    \begin{enumerate}[A)]
+    \item La multiplicación entre dos números racionales es siempre un número racional.
+    \item El neutro multiplicativo es el uno.
+    \item Todo número racional puede ser dividido por cero.
+    \item El neutro aditivo es el cero.
+    \end{enumerate}
+\bigskip
+
+%Pregunta 2%
+\item \textbf{
+¿Cuál es el inverso multiplicativo de $-\dfrac{3}{5}$?}
+\begin{enumerate}[A)]
+    \item $-\dfrac{5}{3}$
+    \item $-\dfrac{3}{5}$
+    \item $\dfrac{3}{5}$
+    \item $\dfrac{5}{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 3%
+\item \textbf{Dado que $a=\dfrac{3}{4}$, $b=\dfrac{9}{10}$, $c=\dfrac{7}{8}$ y $d=\dfrac{5}{6}$, ¿cuál es el orden creciente de estos números?}
+\begin{enumerate}[A)]
+    \item $a<d<c<b$
+    \item $b<c<d<a$
+    \item $c<b<d<a$
+    \item $c<d<a<b$   
+\end{enumerate}
+\bigskip
+
+%Pregunta 4%
+\item \textbf{En una fábrica, cuatro máquinas (A, B, C y D) producen tornillos a diferentes velocidades. La cantidad de tornillos producidos por hora es la siguiente:
+\begin{itemize}
+    \item Máquina A: $\dfrac{5}{6}$ tornillos por minuto.
+    \item Máquina B: $\dfrac{3}{4}$ tornillos por minuto.
+    \item Máquina C: $\dfrac{7}{8}$ tornillos por minuto.
+    \item Máquina D: $\dfrac{2}{3}$ tornillos por minuto.
+\end{itemize}
+¿Cuál es el orden decreciente de la producción por hora de las máquinas?}
+\begin{enumerate}[A)]
+    \item $A > C > B > D$
+    \item $C > B > A > D$
+    \item $C > A > B > D$
+    \item $B > C > A > D$
+\end{enumerate}
+\newpage
+
+%Pregunta 5%
+\item \textbf{Sean $P$, $Q$, $R$ y $S$ números racionales. Se sabe que $P<0$, $Q>0$, $R=0$ y $S<0$, entonces, ¿Cuál de las siguientes alternativas cumple con las condiciones anteriores?}
+\begin{enumerate}[A)]
+    \item $P\cdot Q>0$
+    \item $R:P<0$
+    \item $P\cdot Q\cdot S>0$
+    \item $S:R>0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 6%
+\item \textbf{María, Juan y Pedro están comparando las fracciones de tiempo que dedican a estudiar durante la semana. María estudia $\frac{3}{5}$ del tiempo que pasa en la escuela, Juan estudia $\frac{7}{10}$ del tiempo, y Pedro estudia $\frac{2}{3}$ del tiempo. ¿Cuál de las siguientes afirmaciones es correcta respecto al tiempo que dedican a estudiar?}
+\begin{enumerate}[A)]
+    \item María estudia más que Juan pero menos que Pedro.
+    \item Pedro estudia más que María pero menos que Juan.
+    \item Juan estudia más que María pero menos que Pedro.
+    \item Juan estudia más que Pedro pero menos que María.
+\end{enumerate}
+\bigskip
+
+%Pregunta 7%
+\item \textbf{Un chef está preparando tres recetas diferentes de un pastel, cada una requiere diferentes fracciones de una cucharada de vainilla. La primera receta requiere $\frac{1}{2}$ cucharada, la segunda receta requiere 
+$\frac{3}{5}$ cucharada, y la tercera receta requiere $\frac{4}{7}$ cucharada.
+El chef solo tiene 1 cucharada de vainilla. ¿Puede el chef preparar las tres recetas con la vainilla que tiene? Si no puede, ¿cuál es la cantidad total de vainilla que necesitaría adicionalmente?}
+\begin{enumerate}[A)]
+    \item Sí, puede preparar las tres recetas.
+    \item No, necesita $\dfrac{117}{70}$ cucharada más.
+    \item No, necesita $\dfrac{47}{70} $cucharada más.
+    \item No, necesita $\dfrac{17}{70}$ cucharada más.
+\end{enumerate}
+\bigskip
+
+%Pregunta 8%
+\item \textbf{¿Cuál de los siguientes enunciados es correcto?}
+\begin{enumerate}[A)]
+    \item Todo número entero, es también un número natural. 
+    \item Todo número racional, es también un número entero.
+    \item Todo número racional, es  también un número natural.
+    \item Todo número natural, es también un número racional.
+\end{enumerate}
+\newpage
+
+%Pregunta 9%
+\item \textbf{¿Cuál es el valor de $\left(1-\dfrac{1}{2}\right)\cdot\left(1+\dfrac{1}{3}\right)\cdot\left(1-\dfrac{1}{4}\right)\cdot\left(1+\dfrac{1}{5}\right)$?}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{3}{5}$
+    \item $\dfrac{4}{3}$
+    \item $\dfrac{6}{5}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 10%
+\item \textbf{¿Cuál es el valor de $\left(\dfrac{3}{5}:\dfrac{3}{10}\right)+\left(\dfrac{1}{2}+\dfrac{1}{3}\right)$?}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{7}{6}$
+    \item $\dfrac{3}{5}$
+    \item $\dfrac{17}{6}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 11%
+\item \textbf{¿Cuál es el resulta de resolver $\dfrac{1}{1+\dfrac{1}{2}}$?}
+\begin{enumerate}[A)]
+    \item $1$
+    \item $2$
+    \item $\dfrac{3}{2}$
+    \item $\dfrac{2}{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 12%
+\item \textbf{El resultado de $\dfrac{1}{1-\dfrac{1}{1+\dfrac{1}{2}}}$ es:}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{2}{3}$
+    \item $3$
+\end{enumerate}
+\newpage
+
+%Pregunta 13%
+\item \textbf{El resultado de $5\frac{1}{2}-2\frac{1}{3}$ es:}
+\begin{enumerate}[A)]
+    \item $\dfrac{19}{6}$
+    \item $\dfrac{11}{2}$
+    \item $\dfrac{7}{3}$
+    \item $\dfrac{47}{6}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 14%
+\item \textbf{Al realizar la operatoria correspondiente para$-2\frac{3}{4}+4\frac{1}{2}-1\frac{1}{8}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item $1\frac{3}{8}$
+    \item $\frac{5}{8}$
+    \item $2\frac{1}{4}$
+    \item $\frac{3}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 15%
+\item \textbf{Al multiplicar $\dfrac{3}{7}$ por $\dfrac{4}{5}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item Una fracción mayor a $\dfrac{1}{2}$.
+    \item Una fracción menor a $\dfrac{1}{4}$.
+    \item Una fracción mayor a $\dfrac{1}{3}$.
+    \item Una fracción menor a $\dfrac{1}{5}$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 16%
+\item \textbf{¿Qué número debe tomar x para que la fracción sea impropia?
+$$\dfrac{x+4}{6}$$}
+\begin{enumerate}[A)]
+    \item $x=-1$.
+    \item $x=0$.
+    \item $x=1$.
+    \item $x=3$
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{¿Para que valor de $a$, la fracción se podría clasificar como fracción propia?}
+$$\dfrac{2a-3}{5}$$
+\begin{enumerate}[A)]
+    \item $a=3$.
+    \item $a=5$.
+    \item $a=6$.
+    \item $a=7$
+\end{enumerate}
+\newpage
+
+%pregunta 18
+\item \textbf{Un estudiante muestra el desarrollo de un ejercicio de operatoria combinada a su profesor, el docente al revisar su ejercicio detecta un pequeño detalle en uno de sus pasos, ¿En qué paso ha cometido el error?}
+\renewcommand{\arraystretch}{2}
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{|p{1.5cm}|p{5cm}|}
+\hline
+\multicolumn{2}{ |c| }{\cellcolor{gray!80}\textbf{Enunciado: $\dfrac{2}{3}\cdot\left(\dfrac{1}{2}-\dfrac{3}{4}\right)-\dfrac{4}{3}\cdot\left(\dfrac{1}{3}+\dfrac{1}{2}\right)$}} \\ \hline
+\cellcolor{gray!60} Paso 1 & $$\dfrac{2}{3}\cdot\left(\dfrac{1}{4}\right)-\dfrac{4}{3}\cdot\left(\dfrac{5}{6}\right)$$\\ \hline
+\cellcolor{gray!60} Paso 2 &  $$\dfrac{1}{3}-\dfrac{10}{9}$$\\ \hline
+\cellcolor{gray!60} Paso 3 & $$-\dfrac{7}{9}$$ \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+\begin{enumerate}[A)]
+    \item Paso 1
+    \item Paso 2
+    \item Paso 3
+    \item No hay errores en la resolución.
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{¿Qué fracción es mayor a $\dfrac{3}{5}$?}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{1}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 20%
+\item \textbf{¿Cuántos octavos equivalen a $\dfrac{5}{4}$?}
+\begin{enumerate}[A)]
+    \item $2$
+    \item $5$
+    \item $8$
+    \item $10$
+\end{enumerate}
+\newpage
+
+%Pregunta 21%
+\item \textbf{?`Entre qu\'e n\'umeros enteros se ubica la fracci\'on $\dfrac{176}{9}$?}
+\begin{enumerate}[A)]
+    \item 15 y 16 
+    \item 17 y 18
+    \item 19 y 20
+    \item 21 y 22
+\end{enumerate}
+\bigskip
+
+%Pregunta 22%
+\item \textbf{Al resolver $\dfrac{1}{4}+\dfrac{3}{2}-\dfrac{5}{8}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{8}$
+    \item $\dfrac{9}{8}$
+    \item $\dfrac{3}{4}$
+    \item $\dfrac{5}{8}$ 
+\end{enumerate}
+\bigskip
+
+%Pregunta 23%
+\item \textbf{Al resolver $\dfrac{1}{4}:\dfrac{2}{3}-2\cdot \dfrac{5}{4}$ obtenemos:}
+\begin{enumerate}[A)]
+    \item $-\dfrac{17}{8}$
+    \item $-\dfrac{7}{8}$
+    \item $\dfrac{5}{4}$
+    \item $\dfrac{7}{8}$ 
+\end{enumerate}
+\bigskip
+
+%Pregunta 24%
+\item \textbf{Los tres cuartos del doble de 18 corresponden a:}
+\begin{enumerate}[A)]
+    \item $\dfrac{27}{2}$
+    \item $\dfrac{9}{4}$
+    \item $\dfrac{27}{4}$
+    \item $27$
+\end{enumerate}
+\bigskip
+
+%Pregunta 25%
+\item \textbf{Si al número 20 se le añade su cuarta parte, el resultado es:}
+\begin{enumerate}[A)]
+    \item $25$
+    \item $\dfrac{41}{4}$
+    \item $\dfrac{79}{4}$
+    \item $\dfrac{81}{4}$
+\end{enumerate}
+\newpage
+
+%Pregunta 26%
+\item \textbf{La quinta parte de 30, disminuida en la tercera parte de 21, corresponde a:}
+\begin{enumerate}[A)]
+    \item $-2$
+    \item $-1$
+    \item $6$
+    \item $7$
+\end{enumerate}
+\bigskip
+
+%Pregunta 27%
+\item \textbf{Si a $\dfrac{5}{4}$ le sumamos el doble de $\dfrac{2}{3}$, obtenemos}
+\begin{enumerate}[A)]
+    \item $\dfrac{4}{3}$
+    \item $\dfrac{17}{12}$
+    \item $\dfrac{23}{12}$
+    \item $\dfrac{31}{12}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 28%
+\item \textbf{¿Qué número, aumentado en $\dfrac{1}{2}$ y luego disminuido en $\dfrac{5}{4}$, resulta ser 1?}
+\begin{enumerate}[A)]
+    \item $\dfrac{3}{4}$
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{7}{4}$
+    \item $\dfrac{5}{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 29%
+\item \textbf{Una piscina se encuentra a $\dfrac{2}{5}$ de su capacidad, conteniendo ella 10.000 litros, ?`Cu\'antos litros de capacidad m\'axima tiene la piscina?}
+\begin{enumerate}[A)]
+    \item Tiene una capacidad de 15.000 litros.
+    \item  Tiene una capacidad de 25.000 litros.
+    \item  Tiene una capacidad de 50.000 litros.
+    \item  Tiene una capacidad de 75.000 litros.
+\end{enumerate}
+\bigskip
+
+%Pregunta 30%
+\item \textbf{Por los $\dfrac{3}{4}$ de una estufa he pagado \$60.000 ?`Cu\'al es el precio total de la estufa?}
+\begin{enumerate}[A)]
+    \item  El precio total de la estufa es de \$80.000.
+    \item  El precio total de la estufa es de \$90.000.
+    \item  El precio total de la estufa es de \$100.000.
+    \item  El precio total de la estufa es de \$120.000.
+\end{enumerate}
+\newpage
+
+%Pregunta 31%
+\item \textbf{Una botella de leche contiene $1\frac{1}{4}$ litros de leche. Si servimos leche en 4 tazas, cada una con capacidad de $\frac{1}{8}$ litro, ¿cuántos litros de leche quedan en la botella?}
+\begin{enumerate}[A)]
+    \item Después de servir las 4 tazas, quedarán $\dfrac{1}{2}$ litros de leche.
+    \item Después de servir las 4 tazas, quedarán $\dfrac{3}{4}$ litros de leche.
+    \item Después de servir las 4 tazas, quedará $1$ litro de leche.
+    \item Después de servir las 4 tazas, quedarán $\dfrac{5}{4}$ litros de leche.
+\end{enumerate}
+\bigskip
+
+%Pregunta 32%
+\item \textbf{Un empleado part-time recibe un sueldo mensual, él decide ahorrar \$120.000 al principio de cada mes. Si la cantidad que gasta es $\frac{2}{3}$ de su sueldo total, ¿cuál es el sueldo mensual del empleado?}
+
+\begin{enumerate}[A)]
+    \item \$240.000
+    \item \$300.000
+    \item \$360.000
+    \item \$480.000
+\end{enumerate}
+\bigskip
+
+%Pregunta 33%
+\item \textbf{Gaspar dispone de \$30.000 para compras. El jueves gast\'o  $\dfrac{2}{5}$ de esa cantidad y el s\'abado los $\dfrac{3}{4}$ de lo que le quedaba. ?`Cu\'anto dinero tiene Gaspar luego de realizar sus compras?}
+\begin{enumerate}[A)]
+    \item A Gaspar aún le quedan \$13.500
+    \item A Gaspar aún le quedan \$12.000
+    \item A Gaspar aún le quedan \$8.500
+    \item A Gaspar aún le quedan \$4.500
+\end{enumerate}
+\bigskip
+
+%Pregunta 34%
+\item \textbf{Un estudiante destina 4 horas para estudiar durante la semana, la distribución es la siguiente:}
+\begin{itemize}
+    \item $\dfrac{1}{5}$ del tiempo total lo destina para estudiar historia.
+    \item Para inglés destina $\dfrac{3}{10}$ del tiempo total.
+    \item Destina $\dfrac{2}{5}$ para estudiar ciencias.
+    \item El resto del tiempo lo destina a matemáticas
+\end{itemize}
+¿Cuanto tiempo destina a estudiar matemáticas en minutos?
+\begin{enumerate}[A)]
+    \item $12$ minutos.
+    \item $18$ minutos.
+    \item $24$ minutos.
+    \item $30$ minutos
+\end{enumerate}
+\newpage
+
+%Pregunta 35%
+\item \textbf{Se está analizando el rebote que da una pelota nueva de fútbol. Han concluído que cuando la pelota se lanza desde una altura de 160 metros, la altura máxima que alcanza en cada rebote es $\dfrac{3}{4}$ de la altura anterior, ¿Cuál es la altura máxima después del tercer rebote?}
+\begin{enumerate}[A)]
+    \item 120 metros
+    \item 90 metros
+    \item 67.5 metros
+    \item 32.25 metros
+\end{enumerate}
+\bigskip
+
+%Pregunta 36%
+\item \textbf{Sofía y Carlos, discuten respecto al orden correcto (menor a mayor, o bien, mayor a menor) de los siguientes números racionales}
+$$A=\left\{-\dfrac{1}{2}, -\dfrac{3}{5}, \dfrac{1}{5}, \dfrac{2}{3}\right\}$$
+\begin{itemize}
+    \item Sofía $A=\left\{-\dfrac{3}{5}, -\dfrac{1}{2}, \dfrac{1}{5}, \dfrac{2}{3}\right\}$
+    \item Carlos $A=\left\{\dfrac{2}{3}, \dfrac{1}{5}, -\dfrac{1}{2}, -\dfrac{3}{5}, \right\}$
+\end{itemize}
+\begin{enumerate}[A)]
+    \item Carlos y Sofía estan en lo correcto.
+    \item Ninguno está en lo correcto.
+    \item Carlos está en lo correcto
+    \item Sofía está en lo correcto.
+\end{enumerate}
+\bigskip
+
+%Pregunta 37%
+\item \textbf{¿Qué número sumado con $\dfrac{3}{5}$ resulta ser $\dfrac{1}{2}$?}
+\begin{enumerate}[A)]
+    \item $-\dfrac{1}{5}$
+    \item $-\dfrac{1}{10}$
+    \item $-\dfrac{2}{3}$
+    \item $-\dfrac{3}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 38%
+\item \textbf{Considera la siguiente secuencia:
+$$\dfrac{1}{10}, \ \dfrac{1}{100}, \ \dfrac{1}{1000},\  \hdots \ , \ \dfrac{1}{10^n}$$
+¿A qué número se aproxima el término de la secuencia cuando $n=1000$?}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{1}{4}$
+    \item $1$
+\end{enumerate}
+\newpage
+
+%Pregunta 39%
+\item \textbf{Si sumamos el inverso multiplicativo de $\dfrac{2}{3}$ con el inverso aditivo de $\dfrac{7}{4}$, ¿Cuál es el resultado?}
+\begin{enumerate}[A)]
+    \item $-\dfrac{7}{4}$
+    \item $-\dfrac{3}{2}$
+    \item $-\dfrac{1}{2}$
+    \item $-\dfrac{1}{4}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 40%
+\item \textbf{Juan ha salido de su hogar con \$150.000 para comprar artículos de su PS5. En el primer local ha invertido $\dfrac{1}{5}$ de su dinero en un videojuego, en un segundo local ha invertido $\dfrac{1}{3}$ del resto en la compra de un joystick y en un tercer local ha comprado una tarjeta de membresía anual donde invirtió $\dfrac{3}{4}$ de lo que quedaba, ¿Cuánto dinero ha gastado en total?}
+\begin{enumerate}[A)]
+    \item En total ha gastado $\$130{.}000$.
+    \item En total ha gastado $\$60{.}000$.
+    \item En total ha gastado $\$40{.}000$.
+    \item En total ha gastado $\$20{.}000$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 41%
+\item \textbf{¿Cual de las siguientes opciones representa el neutro multiplicativo en $\mathbb{Q}$?}
+\begin{enumerate}[A)]
+    \item $-1$
+    \item $0$
+    \item $1$
+    \item $10$
+\end{enumerate}
+\bigskip
+
+%Pregunta 42%
+\item \textbf{¿Cual de las siguientes opciones representa el neutro aditivo en $\mathbb{Q}$?}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $1$
+    \item $a$, con $a\neq0$.
+    \item No existe el neutro. aditivo.
+\end{enumerate}
+\bigskip
+
+%Pregunta 43%
+\item \textbf{Si dedico $\dfrac{2}{3}$ de hora a estudiar inglés al día, ¿Cuántos minutos estudio a la semana?}
+\begin{enumerate}[A)]
+    \item 40 minutos a la semana.
+    \item 90 minutos a la semana.
+    \item 280 mintuos a la semana.
+    \item 320 minutos a la semana.
+\end{enumerate}
+\newpage
+
+\item \textbf{Gaspar, durante la semana, consume  $\dfrac{2}{5}$ kg en naranjas, cuyo valor por kilo es de $\$900$, ¿Cuánto gasta durante un mes de 4 semanas en naranjas? }
+\begin{enumerate}[A)]
+    \item Gaspar gasta mensualmente \$360 en kilogramos de naranja
+    
+    \item Gaspar gasta mensualmente \$720 en kilogramos de naranja
+
+    \item Gaspar gasta mensualmente \$900 en kilogramos de naranja
+
+    \item Gaspar gasta mensualmente \$1.440 en kilogramos de naranja
+\end{enumerate} 
+\bigskip
+
+%Pregunta 45%
+\item \textbf{El resultado de:
+$$2\cdot\dfrac{3}{4}-3\cdot\dfrac{5}{2}-5\cdot\dfrac{1}{2}$$}
+\begin{enumerate}[A)]
+    \item $-\dfrac{17}{4}$
+    \item $-\dfrac{17}{2}$
+    \item $-\dfrac{9}{4}$
+    \item $-\dfrac{3}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 46%
+\item \textbf{Si $\dfrac{5}{7}$ se disminuye en la unidad, se obtiene:}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{7}$
+    \item $\dfrac{4}{7}$
+    \item $-\dfrac{2}{7}$
+    \item $-1$
+\end{enumerate}
+\bigskip
+
+%Pregunta 47%
+\item \textbf{¿Qué número, sumado a la unidad, da como resultado $\dfrac{13}{17}$?}
+\begin{enumerate}[A)]
+    \item $-\dfrac{14}{17}$
+    \item $-\dfrac{4}{17}$
+    \item $\dfrac{2}{17}$
+    \item $\dfrac{4}{17}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 48%
+\item \textbf{¿Entre qué números enteros está el siguiente número mixto $10\frac{9}{4}$?}
+\begin{enumerate}[A)]
+    \item Entre $9$ y $10$
+    \item Entre $10$ y $11$.
+    \item Entre $11$ y $12$
+    \item Entre $12$ y $13$
+\end{enumerate}
+\newpage
+
+%Pregunta 49%
+\item \textbf{Los $\frac{3}{8}$ de la memoria de un celular están ocupados con fotografías y videos. Si entre fotos y videos el espacio utilizado es de 192 GB, ¿Cuál es la capacidad de la memoria del celular? }
+\begin{enumerate}[A)]
+    \item $256$ GB
+    \item $512$ GB
+    \item $1024$ GB
+    \item $2048$ GB
+\end{enumerate}
+\bigskip
+
+%Pregunta 50%
+\item \textbf{Sea $p$, $q$, $r$ y $s$ $\in \mathbb{Q
+}$. Si $p-q>0$, $p\cdot q<0$, $s-r>0$, $\dfrac{s}{r}<0$, $r-q>0$, y $p-s<0$ ¿Cuál es el orden creciente correcto?}
+\begin{enumerate}[A)]
+    \item $q<r<p<s$
+    \item $s<r<p<q$
+    \item $p<q<r<s$
+    \item $s<r<q<p$
+\end{enumerate}
+\bigskip
+
+%Pregunta 51%
+\item \textbf{Si $x$ es un número racional, tal que, $0<x<1$, ¿cuál de las siguientes afirmaciones es correcta?}
+\begin{enumerate}[A)]
+    \item $x\cdot x >1$
+    \item $\dfrac{1}{x}>1$
+    \item $1-x>1$
+    \item $2x-2>0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 52%
+\item \textbf{¿Cuántos números racionales encontramos entre 1 y 2?}
+\begin{enumerate}[A)]
+    \item $1$
+    \item $10$
+    \item No hay números racionales.
+    \item Existen infinitos números racionales.
+\end{enumerate}
+\bigskip
+
+%Pregunta 53%
+\item \textbf{La batería de mi teléfono está en mal estado. Inicialmente, estaba al 100\%, pero he notado que capacidad de la batería ha disminuido en $\dfrac{1}{10}$ cada semana. ¿Qué capacidad tendrá la batería de mi teléfono al final de la segunda semana después de haber notado esta disminución?}
+\begin{enumerate}[A)]
+    \item $90\%$
+    \item $81\%$
+    \item $80\%$
+    \item $70\%$
+\end{enumerate}
+\newpage
+
+%Pregunta 54%
+\item \textbf{El resultado de $$\dfrac{\dfrac{1}{2}-\dfrac{3}{4}}{\dfrac{1}{2}+\dfrac{3}{4}}$$}
+\begin{enumerate}[A)]
+    \item $-\dfrac{1}{4}$
+    \item $-\dfrac{1}{5}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{1}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 55%
+\item \textbf{Si $(a)$\#$(b)=\dfrac{a}{b}-\dfrac{b}{a}$ y $(c)$\&$(d)=\dfrac{d-c}{d+c}$, entonces el valor de $(3)\# (-2)+ (5)\&(2)$  es:}
+\begin{enumerate}[A)]
+    \item $-\dfrac{35}{42}$
+    \item $-\dfrac{18}{42}$
+    \item $-\dfrac{53}{42}$
+    \item $\dfrac{18}{42}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 56%
+\item \textbf{Se cumple que $a$ \# $b=\dfrac{2a-b}{2b-a}$, entonces, $4$ \# $6$ corresponde a:}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{1}{8}$
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{1}{2}$
+\end{enumerate}
+\bigskip
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Solucionario \ref{subsec:2}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. C & 2. A & 3. A & 4. C & 5. C & 6. B & 7. C & 8. D\\ \hline 
+ 9. B & 10. D & 11. D & 12. D & 13. A & 14. B & 15. C & 16. D \\ \hline 
+ 17. A & 18. A & 19. B & 20. D & 21. C & 22. B & 23. A & 24. D \\ \hline
+ 25. A & 26. B & 27. D & 28. C & 29. B & 30. A & 31. B & 32. C \\ \hline 
+ 33. D & 34. C & 35. C & 36. A & 37. B & 38. A & 39. D & 40. A \\ \hline 
+ 41. C & 42. A & 43. C & 44. D & 45. B & 46. C & 47. B & 48. D  \\ \hline 
+ 49. B & 50. A & 51. B & 52. D & 53. B & 54. B & 55. C & 56. A  \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+
+\subsection{Números decimales}
+\label{subsec:3}
+\bigskip
+%Pregunta 1%
+\begin{enumerate}
+    \item \textbf{¿Cuáles son las fracciones irreducibles que representan los decimales $1,\overline{2}$ y $2,\overline{15}$ respectivamente?}
+    \begin{enumerate}[A)]
+        \item $\dfrac{11}{9}$ y $\dfrac{71}{33}$
+        \item $\dfrac{11}{90}$ y $\dfrac{71}{330}$
+        \item $\dfrac{11}{10}$ y $\dfrac{213}{100}$
+        \item $\dfrac{4}{3}$ y $\dfrac{215}{99}$
+    \end{enumerate}
+    \bigskip
+%Pregunta 2%
+    \item \textbf{Sea $a=3,\overline{5}$ ; $b=3,5$ ; $c=3,5\overline{2}$ y $d=3,5\overline{64}$. Entonces el orden creciente corresponde a:}
+    \begin{enumerate}[A)]
+        \item $b<c<a<d$
+        \item $c<b<a<d$
+        \item $b<a<c<d$
+        \item $d<c<a<b$
+    \end{enumerate}
+    \bigskip
+%Pregunta 3%
+    \item \textbf{La presente tabla entrega los tiempos de llegada de 5 corredores a la línea de meta en una carrera de 400 metros planos,}
+    
+        \begin{table}[h]
+        \centering
+        \begin{tabular}{|c|c|}
+        \hline
+        \cellcolor{gray!30} Corredor & \cellcolor{gray!30} Tiempo en segundos  \\ \hline 
+        Carlos & 30,055 segundos  \\ \hline
+        Sofía & 30,153 segundos  \\ \hline 
+        Gaspar & 30,081 segundos  \\ \hline
+        Francisca & 30,19 segundos   \\ \hline
+        Alonso & 30,05 segundos  \\ \hline
+        \end{tabular}
+        \end{table}
+        
+    \textbf{Según los datos de la tabla, ¿Quién ganó la carrera?} 
+    \begin{enumerate}[A)]
+        \item Carlos
+        \item Alonso
+        \item Gaspar
+        \item Sofía
+    \end{enumerate}
+    \bigskip
+%Pregunta 4%
+    \item \textbf{Si aproximamos por defecto el número decimal $3,6712$ a la centésima, obtenemos:}
+    \begin{enumerate}[A)]
+        \item $3,6$
+        \item $3,67$
+        \item $3,671$
+        \item $3,6721$
+    \end{enumerate}
+    \newpage
+    
+%Pregunta 5%
+    \item \textbf{María está comprando frutas en el mercado. Ella compra 2,5 kg de manzanas, 1,75 kg de peras y 3,4 kg de plátanos. El precio por kilogramo es de \$1.200 para las manzanas, \$1.600 para las peras y \$1.800 para los plátanos. ¿Cuál es el costo total de las frutas que compra María?}
+    \begin{enumerate}[A)]
+        \item \$2.800
+        \item \$8.900
+        \item \$10.120
+        \item \$11.920
+    \end{enumerate}
+    \bigskip
+
+%Pregunta 6%
+\item \textbf{Patricio y Daniel discuten respecto a la resolución del siguiente ejercicio, y para demostrar quién esta en lo correcto han decidido presentar los pasos que realizaron a su profesor. La siguiente tabla muestra el procedimiento de cada uno.}
+\begin{table}[h]
+\centering
+$$0,21\cdot0,3+0,35\cdot0,2$$
+        \begin{tabular}{|c|c|c|}
+        \hline
+        \cellcolor{gray!20} Pasos realizados & \cellcolor{gray!30} Patricio & \cellcolor{gray!30}Daniel  \\ \hline 
+        \cellcolor{gray!20}Paso 1 & $$0,063+0,7$$ & $$0,063+0,07$$ \\ \hline
+        \cellcolor{gray!20}Paso 2 & $$0,07$$ & $$0,133$$\\ \hline 
+        \end{tabular}
+        \end{table}
+
+\textbf{¿Quién ha presentado correctamente la resolución?}
+\begin{enumerate}[A)]
+    \item Patricio está en lo correcto.
+    \item Daniel está en lo correcto.
+    \item Patricio se equivoco en el paso 2.
+    \item Ambos cometieron errores.
+\end{enumerate}
+\bigskip
+
+%Pregunta 7%
+\item \textbf{Para administrar un medicamento a un bebé que pesa 9 kilogramos, se debe multiplicar su peso por 0,15 gramos del medicamento. ¿Cuánto medicamento se debe administrar al bebé?}
+\begin{enumerate}[A)]
+    \item 1,25 gramos
+    \item 1,35 gramos
+    \item 1,75 gramos
+    \item 1,95 gramos
+\end{enumerate}
+\bigskip
+
+%Pregunta 8%
+\item \textbf{El número decimal que representa a la fracción $\dfrac{19}{3}$ es:}
+\begin{enumerate}[A)]
+    \item $6,\overline{3}$
+    \item $6,\overline{6}$
+    \item $6,\overline{7}$
+    \item $6,\overline{9}$
+\end{enumerate}
+\newpage
+
+%Pregunta 9%
+\item \textbf{¿Qué decimal debemos sumar a $3,04\overline{1}$ para obtener el entero más cercano?}
+\begin{enumerate}[A)]
+    \item $-0,04\overline{1}$ 
+    \item $-0,96\overline{8}$
+    \item $0,96\overline{9}$
+    \item $0,95\overline{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 10%
+\item \textbf{El doble de 3,5 disminuido en el triple de 0,4 resulta ser:}
+\begin{enumerate}[A)]
+    \item 6,8
+    \item 6,2
+    \item 5,8
+    \item 5,2
+\end{enumerate}
+\bigskip
+
+%Pregunta 11%
+\item \textbf{Deseo pintar la pared de mi casa, cuyo largo es de 5 metros y un alto de 5,24 metros. Si un tarro de pintura especial rinde 4 metros cuadrados, ¿Cuántos tarros debería comprar?}
+\begin{enumerate}[A)]
+    \item 26 tarros de pintura.
+    \item 8 tarros de pintura.
+    \item 7 tarros de pintura.
+    \item 6 tarros de pintura.
+\end{enumerate}
+\bigskip
+
+%Pregunta 12%
+\item \textbf{¿Cuál de las siguientes alternativas representa la correcta transformación de decimal a fracción para $1,\overline{34}$?}
+\begin{enumerate}[A)]
+    \item $\dfrac{134}{9}$
+    \item $\dfrac{134}{99}$
+    \item $\dfrac{133}{99}$
+    \item $\dfrac{100}{9}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 13%
+\item \textbf{Dagoberto y Marcelo están tratando de ordenar números decimales. La siguiente tabla muestra cómo cada uno ha ordenado los números decimales:
+\begin{equation*}
+    a=3,5 \ \ ; \ \  b=3,05\ \ ; \ \ c=3,0\overline{5} \ \ ; \ \ d=3,\overline{054}.
+\end{equation*}
+\begin{table}[h]
+\centering
+        \begin{tabular}{|c|c|c|}
+        \hline
+        \cellcolor{gray!30}
+        & \cellcolor{gray!30} Dagoberto & \cellcolor{gray!30} Marcelo \\ \hline 
+        \cellcolor{gray!20} Solución & $a>c>d>b$ & $c>d>b>a$ \\ \hline
+        \end{tabular}
+        \end{table}
+    ¿Quién ha ordenado correctamente los números decimales?}
+\begin{enumerate}[A)]
+    \item Dagoberto ha realizado el orden correcto.
+    \item Marcelo ha realizado el orden correcto.
+    \item Ninguno ha realizado el orden correcto.
+    \item Ambos tienen razón, Dagoberto ordeno de mayor a menor y Marcelo de menor a mayor.
+\end{enumerate}
+\newpage
+
+%Pregunta 14%
+\item \textbf{Jorge realiza una compra en el supermercado por \$120.000,9871; Si la cajera realiza una aproximación por redondeo a la unidad, ¿Cuánto dinero debe pagar Jorge?}
+\begin{enumerate}[A)]
+    \item \$120.000,98
+    \item \$120.000,9
+    \item \$120.001
+    \item \$121.000
+\end{enumerate}
+\bigskip
+
+%Pregunta 15%
+\item \textbf{Consideremos $a=-4,62374$. Si aproximamos este número por defecto a la décima más cercana, obtenemos:}
+\begin{enumerate}[A)]
+    \item $-4,6$
+    \item $-4,7$
+    \item $-4,63$
+    \item $-4,62$
+\end{enumerate}
+\bigskip
+
+%Pregunta 16%
+\item \textbf{Al realizar una aproximación por exceso del número $b=-2,39812$ a la milésima, se obtiene:}
+\begin{enumerate}[A)]
+    \item $-2,399$
+    \item $-2,398$
+    \item $-2,40$
+    \item $-2,39$
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{Al resolver $0,45+2\cdot0,42-0,25:(-0,05)$}
+\begin{enumerate}[A)]
+    \item 1,34
+    \item 1,84
+    \item 3,34
+    \item 6,29
+\end{enumerate}
+\bigskip
+
+%Pregunta 18%
+\item \textbf{Al truncar el decimal $4,873$ a la centésima, obtenemos}
+\begin{enumerate}[A)]
+    \item $4$
+    \item $4,8$
+    \item $4,87$
+    \item $4,873$
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{La quinta parte de 0,5 aumentada en la tercera parte de $0,\overline{3}$. Entonces es resultado es:}
+\begin{enumerate}[A)]
+    \item $0,2\overline{1}$
+    \item $0,9$
+    \item $0,1\overline{9}$
+    \item $2$
+\end{enumerate}
+\newpage
+
+%Pregunta 20%
+\item \textbf{El doble de 2,5 disminuido en el triple de 1,5. Entonces el resultado es:}
+\begin{enumerate}[A)]
+    \item $0,5$
+    \item $2$
+    \item $3,5$
+    \item $9,5$
+\end{enumerate}
+\bigskip
+
+%Pregunta 21%
+\item \textbf{He comprado 0,5 kg de tomates; 0,25 kg de arvejas y 2,5 kg de papas. ¿Cuántos kg he comprado en verduras? }
+\begin{enumerate}[A)]
+    \item 10 kg
+    \item 9,5 kg
+    \item 3,25 kg
+    \item 3,75 kg
+\end{enumerate}
+\bigskip    
+
+
+%Pregunta 22%
+\item \textbf{El valor actual de un televisor es de \$120.000. Si mañana su precio aumenta en un 0,25 del valor original, ¿cuál será su precio mañana?}
+\begin{enumerate}[A)]
+    \item \$150.000
+    \item \$120.000,25
+    \item \$90.000
+    \item \$30.000
+\end{enumerate}
+\bigskip
+
+
+%Pregunta 23%
+\item \textbf{La suma del truncamiento de $3,9812$ a la décima y la aproximación por exceso a la décima de $4,1421$ resulta en,}
+\begin{enumerate}[A)]
+    \item $8$
+    \item $8,1$
+    \item $8,12$
+    \item $8,123$
+\end{enumerate}
+\bigskip
+
+
+%Pregunta 24%
+\item \textbf{¿Cuál es el perímetro de un triángulo de lados 2,4; 5,178 y 3,52 ?}
+\begin{enumerate}[A)]
+    \item $9,78$
+    \item $10,624$
+    \item $11,98$
+    \item $11,098$
+\end{enumerate}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Solucionario \ref{subsec:3}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. A & 2. A & 3. B  & 4. B  & 5. D & 6. B & 7. B & 8. A  \\ \hline 9. A & 10. C & 11. C & 12. C & 13. A & 14. C & 15. A & 16. B \\ \hline 17. D & 18. C  & 19. A  & 20. A & 21. C & 22. A & 23. B & 24. D  \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Porcentajes}
+\label{subsec:4}
+\bigskip
+\begin{enumerate}
+
+%Pregunta 1%
+\item \textbf{¿A cuánto equivale el 15\% de 9.860?}
+\begin{enumerate}[A)]
+    \item $986$
+    \item $1.479$
+    \item $1.972$
+    \item $2.465$
+\end{enumerate}
+\bigskip
+
+%Pregunta 2%
+\item \textbf{¿Cuál es el valor obtenido al calcular el 10\% del 25\% de 1.200?}
+\begin{enumerate}[A)]
+    \item $900$
+    \item $300$
+    \item $96$
+    \item $30$
+\end{enumerate}
+\bigskip
+
+%Pregunta 3%
+\item \textbf{¿Cuál de las siguientes alternativas representa el 32\%?}
+\begin{enumerate}[A)]
+    \item $\dfrac{32}{10}$
+    \item $\dfrac{32}{100}$ 
+    \item $3,2$
+    \item $0,032$
+\end{enumerate}
+\bigskip
+
+%Pregunta 4%
+\item \textbf{Si de 40 preguntas, solo he contestado 28, ¿Qué porcentaje de preguntas he contestado?}
+\begin{enumerate}[A)]
+    \item He contestado el 65\% de las preguntas.
+    \item He contestado el 70\% de las preguntas.
+    \item He contestado el 72\% de las preguntas.
+    \item He contestado el 80\% de las preguntas.
+\end{enumerate}
+\bigskip
+
+%Pregunta 5%
+\item \textbf{El precio del combustible es de \$1.350, si este día jueves, las bencinas sufrirán un alza del 8\%, ¿Cuál será el nuevo precio de la bencina?}
+\begin{enumerate}[A)]
+    \item El nuevo precio de la bencina será de \$1.368.
+    \item El nuevo precio de la bencina será de \$1.398.
+    \item El nuevo precio de la bencina será de \$1.438.
+    \item El nuevo precio de la bencina será de \$1.458.
+\end{enumerate}
+\bigskip
+
+%Pregunta 6%
+\item \textbf{¿Qué porcentaje es 27 de 45?}
+\begin{enumerate}[A)]
+    \item $45\%$
+    \item $50\%$
+    \item $60\%$
+    \item $75\%$
+\end{enumerate}
+\newpage
+
+%Pregunta 7%
+\item \textbf{He realizado una encuesta respecto a la preferencia de frutas, un 25\% eligió la naranja, un 10\% frutillas, un 18\% peras, un 30\% manzana y el resto eligió plátano, ¿Qué porcentaje de los encuestados prefiere plátano?}
+\begin{enumerate}[A)]
+    \item $13\%$
+    \item $17\%$
+    \item $23\%$
+    \item $83\%$
+\end{enumerate}
+\bigskip
+
+%Pregunta 8%
+\item \textbf{Pedro realizó una prueba de 40 preguntas. De ellas, omitió el 10\%. Del total de preguntas que respondió, acertó el 75\%, mientras que el resto fueron contestadas incorrectamente. ¿Cuántas preguntas respondió de forma incorrecta?}
+
+\begin{enumerate}[A)]
+    \item 6
+    \item 9
+    \item 12
+    \item 36
+\end{enumerate}
+\bigskip
+
+%Pregunta 9%
+\item \textbf{He comprado un artículo cuyo precio había aumentado un 20\% en relación al día anterior, si hoy he pagado \$7.500, ¿Cuál era el precio que tenía el día de ayer?}
+\begin{enumerate}[A)]
+    \item El precio del día anterior era de \$6.000.
+    \item El precio del día anterior era de \$6.250.
+    \item El precio del día anterior era de \$7.250.
+    \item El precio del día anterior era de \$9.000.
+\end{enumerate}
+\bigskip
+
+%Pregunta 10%
+\item \textbf{El número decimal 
+$0,02$ representa:}
+\begin{enumerate}[A)]
+    \item $200\%$
+    \item $20\%$
+    \item $2\%$
+    \item $0,2\%$
+\end{enumerate}
+\bigskip
+
+%Pregunta 11%
+\item \textbf{La fracción $\dfrac{1}{8}$ representa:}
+\begin{enumerate}[A)]
+    \item $0,125\%$
+    \item $1,25\%$
+    \item $12,5\%$
+    \item $125\%$
+
+\end{enumerate}
+\newpage
+
+%Pregunta 12%
+\item \textbf{El 25\% de 60 sumado al 30\% de 20 es igual a:}
+\begin{enumerate}[A)]
+    \item $6$
+    \item $15$
+    \item $21$
+    \item $24$
+\end{enumerate}
+\bigskip
+
+%Pregunta 13%
+\item \textbf{¿Que tanto porciento es 5 de 80?}
+\begin{enumerate}[A)]
+    \item $6,25\%$
+    \item $8,25\%$
+    \item $12,5\%$
+    \item $16\%$
+\end{enumerate}
+\bigskip
+
+%Pregunta 14%
+\item \textbf{¿Qué porcentaje representa la región sombreada en la figura?}
+\begin{figure}[h]
+    \centering
+\includegraphics[scale=4]{Imagenes sección 2.4/pregunta 14 4-1.pdf}
+\end{figure}
+\begin{enumerate}[A)]
+    \item $37,5\%$
+    \item $45\%$
+    \item $50\%$
+    \item $75\%$
+\end{enumerate}
+\bigskip
+
+%Pregunta 15%
+\item \textbf{Según la imagen presentada, ¿Qué tanto porciento del cuadrado, son los recuadros negros?}
+\begin{figure}[h]
+    \centering
+\includegraphics[scale=5]{Imagenes sección 2.4/pregunta 15 4-1.pdf}
+\end{figure}
+\begin{enumerate}[A)]
+    \item $20\%$
+    \item $25\%$
+    \item $30\%$
+    \item $45\%$
+\end{enumerate}
+\newpage
+
+%Pregunta 16%
+\item \textbf{He comprado un celular usado por \$85.000, si deseo obtener un 20\% de ganancia, ¿a qué precio debo venderlo?}
+\begin{enumerate}[A)]
+    \item $\$17.000$
+    \item $\$97.000$
+    \item $\$102.000$
+    \item $\$125.000$
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{En un evento cultural, durante la mañana asistieron 80 personas, mientras que en la tarde la asistencia fue de 60 personas. ¿En qué porcentaje ha disminuido la asistencia de la mañana a la tarde?}
+\begin{enumerate}[A)]
+    \item La asistencia ha disminuido en un 20\%.
+    \item  La asistencia ha disminuido en un 25\%.
+    \item  La asistencia ha disminuido en un 40\%.
+    \item  La asistencia ha disminuido en un 50\%.
+\end{enumerate}
+\bigskip
+
+%Pregunta 18%
+\item \textbf{Si el lado de un cuadrado es $a$, y cada lado aumenta en un $20\%$, ¿en qué porcentaje aumenta el área del cuadrado?}
+\begin{enumerate}[A)]
+    \item El área aumenta en un $144\%$.
+    \item El área aumenta en un $100\%$.
+    \item El área aumenta en un $72\%$.
+    \item El área aumenta en un $44\%$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{Si la altura 
+$h$ de un triángulo aumenta en un 35\%, ¿cuál será la nueva altura?}
+\begin{enumerate}[A)]
+    \item $0,35\cdot h$
+    \item $0,65\cdot h$
+    \item $1,05\cdot h$
+    \item $1,35\cdot h$
+\end{enumerate}
+\bigskip
+
+%Pregunta 20%
+\item \textbf{El precio de un artículo es de \$29.750 con IVA incluido (19\%), ¿Cuál es el precio del artículo sin IVA?}
+\begin{enumerate}[A)]
+    \item El precio del artículo sin IVA es \$25.000.
+    \item El precio del artículo sin IVA es \$25.500.
+    \item El precio del artículo sin IVA es \$26.250.
+    \item El precio del artículo sin IVA es \$27.750.
+\end{enumerate}
+\bigskip
+
+%Pregunta 21%
+\item \textbf{Después de ingresar al gimnasio con un peso de 80 kg, he logrado reducir mi peso en un 5\%. ¿Cuál es mi peso actual?}
+\begin{enumerate}[A)]
+    \item $4$ kg.
+    \item $70$ kg.
+    \item $74$ kg.
+    \item $76$ kg.
+\end{enumerate}
+\newpage
+
+%Pregunta 22%
+\item \textbf{He pagado por un artículo en oferta \$56.000, si el descuento era de un 30\%, ¿Cuál es era el precio original?}
+\begin{enumerate}[A)]
+    \item $\$100.000$
+    \item $\$90.000$
+    \item $\$80.000$
+    \item $\$60.000$
+\end{enumerate}
+\bigskip
+
+%Pregunta 23%
+\item \textbf{Una oferta especial reduce el precio de un producto de \$152.000 a \$38.000. ¿Qué porcentaje de descuento se ha aplicado a dicho producto?}
+\begin{enumerate}[A)]
+    \item $25\%$
+    \item $45\%$
+    \item $65\%$
+    \item $75\%$
+\end{enumerate}
+\bigskip
+
+%Pregunta 24%
+\item \textbf{En una tienda de electrodomésticos, un televisor tenía un precio de \$250.000. Durante una venta especial, el precio del televisor redujo su valor a solo \$100.000. ¿Cuál es el porcentaje de descuento aplicado al televisor?}
+\begin{enumerate}[A)]
+    \item $60\%$
+    \item $50\%$
+    \item $40\%$
+    \item $30\%$
+\end{enumerate}
+\bigskip
+
+\item \textbf{Un artículo cuesta $\$18.000$ y hoy tiene un descuento del $15\%$. Si mañana se aplica un $20\%$ adicional sobre el precio ya rebajado, ¿cuál será su nuevo valor?}
+\begin{enumerate}[A)]
+    \item \$12.240
+    \item \$14.680
+    \item \$15.300
+    \item \$16.240
+\end{enumerate}
+\bigskip
+
+%Pregunta 26%
+\item \textbf{Un producto tiene un precio base de $\$50.000$. En nuestro país, el IVA es del $19\%$. ¿Cuál será el precio final al incluir este impuesto?}
+\begin{enumerate}[A)]
+    \item \$40.500
+    \item \$55.500
+    \item \$59.500
+    \item \$65.500
+\end{enumerate}
+\newpage
+
+%Pregunta 27%
+\item \textbf{Si el 30\% de un número es 51, ¿cuál es el número? }
+\begin{enumerate}[A)]
+    \item $15,3$
+    \item $81$
+    \item $163$
+    \item $170$
+\end{enumerate}
+\bigskip
+
+%Pregunta 28%
+\item \textbf{¿Cuál es el 25\% de $\dfrac{3}{5}$?}
+\begin{enumerate}[A)]
+    \item $0,15$
+    \item $0,35$
+    \item $0,45$
+    \item $0,5$
+\end{enumerate}
+\bigskip
+
+
+%Pregunta 29%
+\item \textbf{Pedro está buscando una consola de videojuegos y ha visitado varias tiendas para comparar precios. Finalmente, ha reducido sus opciones a dos tiendas:}
+\begin{itemize}
+\item \textbf{Tienda 1:} La consola tiene un costo de \$450.000, con un descuento del 10\%.
+\item \textbf{Tienda 2:} La consola cuesta \$500.000, con un descuento del 20\%.
+\end{itemize}
+\textbf{Si Pedro eligió la tienda que le cobró menos, ¿en cuál tienda compró la consola y cuánto pagó por ella?}
+\begin{enumerate}[A)]
+    \item Tienda 1 y pago $\$400.000$
+    \item Tienda 2 y pago $\$400.000$
+    \item Tienda 1 y pago $\$405.000$
+    \item Tienda 2 y pago $\$405.000$
+\end{enumerate}
+\bigskip
+
+
+%Pregunta 30%
+\item \textbf{Hoy, un artículo con un precio original de $\$60.000$ tiene un descuento del $60\%$. Mañana, las unidades no vendidas sufrirán un aumento del $80\%$ sobre el precio rebajado. ¿Cuál será el nuevo precio de estas unidades?}
+\begin{enumerate}[A)]
+    \item $\$43.200$
+    \item $\$48.000$
+    \item $\$58.000$
+    \item $\$63.200$
+\end{enumerate}
+\bigskip
+
+
+%Pregunta 31%
+\item \textbf{¿Qué porcentaje de números no negativos menores o iguales a 40, son múltiplos de 5?}
+\begin{enumerate}[A)]
+    \item Aproximadamente un $19,5\%$.
+    \item $20\%$
+    \item Aproximadamente un $22\%$
+    \item $25\%$
+\end{enumerate}
+\newpage
+
+%Pregunta 32%
+\item \textbf{Un grupo está compuesto por 600 estudiantes, si el $25\%$ de los estudiantes pertenece al grupo de ciencias, ¿cuántos estudiantes conforman este grupo?}
+\begin{enumerate}[A)]
+    \item 200 estudiantes
+    \item 180 estudiantes
+    \item 150 estudiantes
+    \item 120 estudiantes
+\end{enumerate}
+\bigskip
+
+%Pregunta 33%
+\item \textbf{En una muestra de 800 estudiantes universitarios, se preguntó sobre su medio de transporte principal. El 25\% respondió que utiliza el transporte público. De aquellos que usan el transporte público, el 60\% vive a más de 10 kilómetros de la universidad. ¿Cuántos estudiantes que usan transporte público viven a 10 kilómetros o menos de la universidad?}
+\begin{enumerate}[A)]
+    \item 400 personas
+    \item 200 personas
+    \item 120 personas
+    \item 80 personas
+\end{enumerate}
+\bigskip
+
+%Pregunta 34%
+\item \textbf{En una caja hay 120 frutas. El 40\% son manzanas, el 25\% son peras y el resto son naranjas. ¿Cuántas naranjas hay en la caja?}
+\begin{enumerate}[A)]
+    \item Hay 30 naranjas en la caja.
+    \item Hay 42 naranjas en la caja.
+    \item Hay 48 naranjas en la caja.
+    \item Hay 62 naranjas en la caja.
+\end{enumerate}
+\bigskip
+
+%Pregunta 35%
+\item \textbf{El precio de un televisor aumentó en un 15\% respecto a su valor original, luego, se redujo un 10\% debido a una promoción. Si el precio inicial era de \$800.000, ¿cuál fue el precio final del televisor?}
+\begin{enumerate}[A)]
+    \item $\$680.000$
+    \item $\$612.000$
+    \item $\$828.000$
+    \item $\$920.000$
+\end{enumerate}
+\bigskip
+
+%Pregunta 36%
+\item \textbf{En una fábrica de chocolates, se producen tres tipos de bombones: con relleno de licor (45\%), con relleno de fruta (30\%) y con relleno de trufa (25\%). Se sabe que el 60\% de los bombones con relleno de licor están envueltos en papel dorado, mientras que el 80\% de los bombones con relleno de fruta están envueltos en papel plateado.
+¿Qué porcentaje de todos los bombones están envueltos en papel dorado o plateado?}
+\begin{enumerate}[A)]
+    \item El $48\%$ de los bombones está envuelto en papel dorado o plateado.
+    \item El $51\%$ de los bombones está envuelto en papel dorado o plateado.
+    \item El $61\%$ de los bombones está envuelto en papel dorado o plateado.
+    \item El $85\%$ de los bombones está envuelto en papel dorado o plateado.
+\end{enumerate}
+\newpage
+
+%Pregunta 37%
+\item \textbf{El 10\% del 15\% del 40\% de 400 es:}
+\begin{enumerate}[A)]
+    \item $2,4$
+    \item $3$
+    \item $4,2$
+    \item $5,4$
+\end{enumerate}
+\bigskip
+
+%Pregunta 38%
+\item \textbf{El 15\% del 30\% de $\dfrac{4}{9}$ corresponde a:}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{50}$
+    \item $\dfrac{2}{25}$
+    \item $\dfrac{4}{120}$
+    \item $\dfrac{5}{13}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 39%
+\item \textbf{La diferencia entre el 30\% de 50 y el 25\% de 100 es:}
+\begin{enumerate}[A)]
+    \item $-15$
+    \item $-10$
+    \item $15$
+    \item $25$
+\end{enumerate}
+\bigskip
+
+%Pregunta 40%
+\item \textbf{el 1\% del 5\% de 7 se representa por:}
+\begin{enumerate}[A)]
+    \item $0,35$
+    \item $0,035$
+    \item $0,0035$
+    \item $0,00035$
+\end{enumerate}
+\bigskip
+
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Solucionario \ref{subsec:4}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. B & 2. D & 3. B & 4. B & 5. D  & 6. C & 7. B & 8. B \\ \hline 9. B & 10. C  & 11. C & 12. C & 13. A & 14. A & 15. B & 16. C \\ \hline 17. B & 18. D  & 19. D & 20. A & 21. D & 22. C & 23. D & 24. C \\ \hline
+ 25. A & 26. C & 27. D & 28. A & 29. B & 30. A & 31. C & 32. C \\ \hline 33. D  & 34. B & 35. C & 36. B & 37. A & 38. A & 39. B & 40. C  \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Potencias}
+\label{subsec:5}
+\bigskip
+
+\begin{enumerate}
+
+%pregunta 1
+\item \textbf{¿Cuál es el valor de $2^3+3^2-4^2$?}
+\begin{enumerate}[A)]
+    \item $1$
+    \item $8$
+    \item $9$
+    \item $17$
+\end{enumerate}
+\bigskip
+
+%Pregunta 2%
+\item \textbf{¿Cuál es el valor de $-(-1)^2-(0,1)^2+(-1)^2$?}
+\begin{enumerate}[A)]
+    \item $-0,01$
+    \item $-0,1$
+    \item $-1,1$
+    \item $-1,01$
+\end{enumerate}
+\bigskip
+
+%Pregunta 3%
+\item \textbf{El resultado de $\dfrac{9}{4}\cdot\left( \dfrac{3}{2}\right)^3\cdot\dfrac{81}{16}$ es igual a:}
+\begin{enumerate}[A)]
+    \item $\left(\dfrac{3}{2} \right)^6$
+    \item $\left(\dfrac{3}{2} \right)^7$
+    \item $\left(\dfrac{3}{2} \right)^8$
+    \item $\left(\dfrac{3}{2} \right)^9$
+\end{enumerate}
+\bigskip
+
+%Pregunta 4%
+\item \textbf{Al resolver, $\left(\dfrac{0,02}{2}\right)^{-1}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $0,01$
+    \item $0,1$
+    \item $10$
+    \item $100$
+\end{enumerate}
+\bigskip
+
+%Pregunta 5%
+\item \textbf{Al resolver y simplificar $\dfrac{\left(\dfrac{1}{5}\right)^{-2}+\left(\dfrac{2}{5}\right)^{-1}}{2,5}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item Un número entero.
+    \item Un decimal finito.
+    \item Un decimal infinito periódico.
+    \item Un decimal infinito semiperiódico.
+\end{enumerate}
+\newpage
+
+%Pregunta 6%
+\item \textbf{$3^8+3^9+3^{10}=$}
+\begin{enumerate}[A)]
+    \item $3^{27}$
+    \item $27^{27}$
+    \item $13\cdot3^{8}$
+    \item $37\cdot3^{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 7%
+\item \textbf{$\dfrac{5^4+5^5}{5^6+5^7}$=}
+\begin{enumerate}[A)]
+    \item $5^{-2}$
+    \item $5^{-1}$
+    \item $5$
+    \item $5^{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 8%
+\item \textbf{Si el área de un cuadrado es $81$ $cm^2$, entonces su perímetro es: }
+\begin{enumerate}[A)]
+    \item El perímetro es $9$ $cm$.
+    \item El perímetro es $18$ $cm$.
+    \item El perímetro es $36$ $cm$.
+    \item El perímetro es $54$ $cm$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 9%
+\item \textbf{¿Cuál de las siguientes alternativas representa un divisor de $2^{10}-1$?}
+\begin{enumerate}[A)]
+    \item $2$
+    \item $8$
+    \item $17$
+    \item $31$
+\end{enumerate}
+\bigskip
+
+%Pregunta 10%
+\item \textbf{Al simplificar $\dfrac{27\cdot3^5}{3^2\cdot81}$, obtenemos:}
+\begin{enumerate}[A)]
+    \item $3$
+    \item $9$
+    \item $27$
+    \item $81$
+\end{enumerate}
+\bigskip
+
+%Pregunta 11%
+\item \textbf{Al simplificar $\dfrac{(4\cdot16)^2\cdot32^2}{16^3\cdot(8\cdot16)^4}$, obtenemos:}
+\begin{enumerate}[A)]
+    \item $2^{-18}$
+    \item $2^{-8}$
+    \item $2^{10}$
+    \item $2^{16}$
+\end{enumerate}
+\newpage
+
+%Pregunta 12%
+\item \textbf{¿Cuánto es la mitad de $2^{20}$?}
+\begin{enumerate}[A)]
+    \item $1^{20}$
+    \item $2^{5}$
+    \item $2^{10}$
+    \item $2^{19}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 13%
+\item \textbf{$\dfrac{2^{2x+1}-2^{2x}}{2^{2x}}$}
+\begin{enumerate}[A)]
+    \item $1$
+    \item $2^{2x}$
+    \item $2^{0}$
+    \item $2^{1}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 14%
+\item \textbf{Al simplificar la expresión $\dfrac{9^{2x+1}\cdot27^{x-1}}{81^{x+2}\cdot3^{2x-1}}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item $3^{2x-1}$
+    \item $3^{x-8}$
+    \item $3^{2x-3}$
+    \item $3^{x+6}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 15%
+\item \textbf{El resultado de $7^{3^4}$ es:}
+\begin{enumerate}[A)]
+    \item $7^7$
+    \item $7^{12}$
+    \item $7^{81}$
+    \item $8^4$
+\end{enumerate}
+\bigskip
+
+%Pregunta 16%
+\item \textbf{Si $p=2^{-3}$, entonces $\dfrac{p^3\cdot p^4}{p\cdot p^5 }$ es:}
+\begin{enumerate}[A)]
+    \item $2^{-3}$
+    \item $2^{3}$
+    \item $2^{6}$
+    \item $2^{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{La siguiente suma $2^x+2^{x+1}+2^{x+2}+2^{x+4}$, puede ser expresada como:}
+\begin{enumerate}[A)]
+    \item $2^{x+1}$
+    \item $2^{4x+7}$
+    \item $15\cdot2^{x}$
+    \item $23\cdot2^{x}$
+\end{enumerate}
+\newpage
+
+%Pregunta 18%
+\item \textbf{Si $2^x\cdot3^y\cdot z^2=972$, entonces $2x-y+z$ es:}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $9$
+    \item $10$
+    \item $12$
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{Al resolver $2^3-(5^2-6^2)$, obtenemos:}
+\begin{enumerate}[A)]
+    \item $8$
+    \item $19$
+    \item $25$
+    \item $36$
+\end{enumerate}
+\bigskip
+
+ %Pregunta 20%
+\item \textbf{Gaspar y Carlos, están debatiendo respecto a la resolución de un ejercicio de potencias. El ejercicio a resolver corresponde a: $\dfrac{3^{x+1}}{9^{x}}$. Si cada uno propone una solución, y la representan en la siguiente tabla:}
+\begin{table}[h]
+\centering
+        \begin{tabular}{|c|c|c|}
+        \hline
+        \cellcolor{gray!30} 
+        & \cellcolor{gray!30} Gaspar & \cellcolor{gray!30} Carlos \\ \hline 
+        \cellcolor{gray!20} Solución & \makecell[c]{\\ $3^{1-x}$} & \makecell[c]{\\ $3^{x}$} \\ \hline
+        \end{tabular}
+        \end{table}
+        
+\textbf{¿Quién tendría la razón?}
+\begin{enumerate}[A)]
+    \item Gaspar tiene la razón, ya que presenta la solución correcta.
+    \item Carlos tiene la razón, ya que presenta la solución correcta.
+    \item Ambos tienen la razón, ya que presentan la solución correcta escrita de diferentes formas.
+    \item Ninguno de los dos tiene la razón, dado que ambos resultados son erróneos.
+\end{enumerate}
+\bigskip
+
+%Pregunta 21%
+\item \textbf{Si dejo caer una pelota desde una altura de 10 metros y en cada rebote pierde $\dfrac{1}{5}$ de la altura alcanzada previamente, ¿cuál de las siguientes opciones representa la altura de la pelota después del cuarto rebote?}
+\begin{enumerate}[A)]
+    \item $10\cdot\left(\dfrac{1}{5}\right)^4$
+    \item $10\cdot\left(\dfrac{1}{5}\right)^3$
+    \item $10\cdot\left(\dfrac{4}{5}\right)^4$
+    \item $10\cdot\left(\dfrac{4}{5}\right)^3$
+\end{enumerate}
+\newpage
+
+%Pregunta 22%
+\item \textbf{Un bacteriólogo está estudiando el crecimiento de una colonia de bacterias en un laboratorio. Inicialmente, hay 500 bacterias. Cada hora, la cantidad de bacterias se duplica. ¿Cuál de las siguientes expresiones representa la cantidad de bacterias presentes después de 6 horas?}
+\begin{enumerate}[A)]
+    \item $500\cdot 2^{3}$ bacterias.
+    \item $500\cdot 2^{4}$ bacterias.
+    \item $500\cdot 2^{5}$ bacterias.
+    \item $500\cdot 2^{6}$ bacterias.
+\end{enumerate}
+\bigskip
+
+%Pregunta 23%
+\item \textbf{En una ciudad, el número de árboles plantados se triplica cada año. Si este año se plantaron 200 árboles, ¿cuál de las siguientes expresiones representa la cantidad total de árboles plantados en la ciudad después de 5 años?}
+\begin{enumerate}[A)]
+    \item En 5 años habrá $200\cdot3$ árboles.
+    \item En 5 años habrá $200^5\cdot3$ árboles.
+    \item En 5 años habrá $200\cdot3^5$ árboles.
+    \item En 5 años habrá $600^5$ árboles.
+\end{enumerate}
+\bigskip
+
+%Pregunta 24%
+\item \textbf{Un edificio tiene 8 pisos. En cada piso, hay 4 departamentos. Cada departamento tiene 4 habitaciones. Si en cada habitación hay 2 lámparas, ¿cuántas lámparas hay en total en el edificio?}
+\begin{enumerate}[A)]
+    \item En total hay $16$ lámparas.
+    \item En total hay $18$ lámparas.
+    \item En total hay $128$ lámparas.
+    \item En total hay $256$ lámparas.
+\end{enumerate}
+\bigskip
+
+%Pregunta 25%
+\item \textbf{Un medicamento se administra en una dosis inicial de 80 mg. Cada hora, la cantidad de medicamento en el cuerpo se reduce a la mitad de la cantidad que había una hora antes. ¿Cuál de las siguientes expresiones representa la cantidad de medicamento en el cuerpo después de 4 horas?}
+\begin{enumerate}[A)]
+    \item Luego de 4 horas, la cantidad de medicamento en el cuerpo sera de $80\cdot\left( \dfrac{1}{2}\right)^2$ mg.
+    \item Luego de 4 horas, la cantidad de medicamento en el cuerpo sera de $80\cdot\left( \dfrac{1}{2}\right)^3$ mg.
+    \item Luego de 4 horas, la cantidad de medicamento en el cuerpo sera de $80\cdot\left( \dfrac{1}{2}\right)^4$ mg.
+    \item Luego de 4 horas, la cantidad de medicamento en el cuerpo sera de $80\cdot\left(2\right)^4$ mg.
+\end{enumerate}
+\newpage
+
+%Pregunta 26%
+\item \textbf{Si $0<a<1$, entonces, ¿Cuál de las siguientes alternativas es SIEMPRE verdadera?}
+\begin{enumerate}[A)]
+    \item $a^{-1}>1$
+    \item $1-\left(a^{-1}\right)>0$
+    \item $a^2>1$
+    \item $a^3<0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 27%
+\item \textbf{Si consideramos que $A=\dfrac{\dfrac{1}{4}}{\left(\dfrac{1}{2} \right)^4}$, ¿Cuál de las siguientes alternativas representa el primer valor numérico mayor que A?}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $1$
+    \item $4$
+    \item $9$
+\end{enumerate}
+\bigskip
+
+%Pregunta 28%
+\item \textbf{Me he propuesto un desafío financiero: depositar una cantidad inicial de $\$x$ en mi cuenta bancaria y, cada mes, duplicar el monto del depósito anterior. Si mantengo este reto durante un año, comenzando con un depósito de $\$x$ en el primer mes, ¿cuánto dinero tendré que ahorrar en el mes 12?}
+\begin{enumerate}[A)]
+    \item En el transcurso del año he logrado recaudar $\$4.096\cdot x$.
+    \item  En el transcurso del año he logrado recaudar $\$2.048\cdot x$.
+    \item  En el transcurso del año he logrado recaudar $\$1.024\cdot x$.
+    \item  En el transcurso del año he logrado recaudar $\$512\cdot x$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 29%
+\item \textbf{Si $a<0$, ¿Cuál de las siguientes alternativas SIEMPRE representa un número positivo?}
+\begin{enumerate}[A)]
+    \item $2a+3$
+    \item $a^4-1$
+    \item $a^6+1$
+    \item $a^3+50$
+\end{enumerate}
+\bigskip
+
+%Pregunta 30%
+\item \textbf{Al expresar en una potencia la expresi\'on $4^3\cdot8^4$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $32^7$
+    \item $2^7$
+    \item $2^{18}$
+    \item $4^8$
+\end{enumerate}
+\bigskip
+
+%Pregunta 31%
+\item \textbf{Aplicando las propiedades de potencias a la expresión $\left(8a^3b^2\right)^5$, se obtiene}
+\begin{enumerate}[A)]
+    \item $2^5a^8b^7$
+    \item $2^{15}a^{15}b^{10}$
+    \item $2^{8}a^8b^{7}$
+    \item $2^{15}a^{15}b^{7}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 32%
+\item \textbf{La suma de los términos \( 4^5 + 4^5 + 4^5 + 4^5 \) se puede expresar de la siguiente manera:}
+\begin{enumerate}[A)]
+    \item $4^5$
+    \item $2^5$
+    \item $2^{10}$
+    \item $2^{12}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 33%
+\item \textbf{Resolver: $(0,6)^{-2}$}
+\begin{enumerate}[A)]
+    \item $\dfrac{10}{6}$
+    \item $\dfrac{25}{9}$
+    \item $\dfrac{25}{3}$
+    \item $\dfrac{10}{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 34%
+\item \textbf{$-4^2\cdot5^2$=}
+\begin{enumerate}[A)]
+    \item $-400$
+    \item $-80$
+    \item $80$
+    \item $400$
+\end{enumerate}
+\bigskip
+
+%Pregunta 35%
+\item \textbf{$\left( \dfrac{\left(10^3\right)^4\cdot\left(10^{-3}\right)^{3}}{\left(10^{-2}\right)^4\cdot\left(10^{6}\right)^{2}}\right)^2$}
+\begin{enumerate}[A)]
+    \item $\dfrac{1}{10^2}$
+    \item $\dfrac{1}{10}$
+    \item $10$
+    \item $10^{2}$
+\end{enumerate}
+\newpage
+
+%Pregunta 36%
+\item \textbf{En un caj\'on hay 9 cajas, en cada caja hay 9 bolsas, y en cada bolsa hay 3 tuercas. ?`Cu\'antas tuercas hay en 3 cajones de las mismas caracter\'isticas?}
+\begin{enumerate}[A)]
+    \item $3^5$
+    \item $3^6$
+    \item $3^7$
+    \item $3^8$
+\end{enumerate}
+\bigskip
+
+%Pregunta 37%
+\item \textbf{He decidido ahorrar cada semana cinco veces lo que ahorré la semana anterior. Si comencé mi plan de ahorro con $\$5$, ¿cuánto deberé ahorrar en la cuarta semana?}
+\begin{enumerate}[A)]
+    \item $5^6$
+    \item $5^5$
+    \item $5^4$
+    \item $5^3$
+\end{enumerate}
+\bigskip
+
+%Pregunta 38%
+\item \textbf{El resultado de $\left(-\left(2^4-4^2 \right)^{3}\right)^0$ es:}
+\begin{enumerate}[A)]
+    \item $-1$
+    \item $1$
+    \item $0$
+    \item No es posible determinarlo, dado que no está definido. 
+    \end{enumerate}
+\bigskip
+
+%Pregunta 39%
+\item \textbf{Simplificando la expresión $\dfrac{8^{x+1}\cdot16^x}{4^{x-1}\cdot8^{2}}$ y expresándola como una única potencia, se obtiene:}
+\begin{enumerate}[A)]
+    \item $2^{5x-1}$
+    \item $2^{5x+7}$
+    \item $2^{x-1}$
+    \item $2^{9x+7}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 40%
+\item \textbf{¿Cuál de las siguientes alternativas es SIEMPRE verdadera?}
+\begin{enumerate}[A)]
+    \item Todo número elevado a cero es 1.
+    \item Si $x<0$, entonces $x^{-3}>0$.
+    \item Si $z>0$, entonces $-z^2>0$.
+    \item Si $a<0$ y $b>0$, entonces, $a^4\cdot b>0$.
+\end{enumerate}
+\newpage
+
+%Pregunta 41%
+\item \textbf{Un agricultor distribuye su cosecha de manzanas entre cinco mercados locales durante cinco días a la semana. Cada día, entrega cinco canastas de manzanas en cada mercado, y cada canasta pesa cinco kilogramos. ¿Cuántos kilos ha repartido durante una semana?}
+\begin{enumerate}[A)]
+    \item Ha repartido $5^3$ kg de manzana durante una semana.
+    \item Ha repartido $5^4$ kg de manzana durante una semana.
+    \item Ha repartido $5^5$ kg de manzana durante una semana.
+    \item Ha repartido $5^6$ kg de manzana durante una semana.
+\end{enumerate}
+\bigskip
+
+%Pregunta 41%
+\item \textbf{A continuación, se desarrolla la solución del ejercicio siguiendo los pasos previstos. ¿Qué alternativa es la correcta?}
+$$27^3\cdot18^3\cdot12^4$$
+        
+       \textbf{Paso 1:} $$\left(3^3\right)^3\cdot\left(2\cdot3^2\right)^3\cdot\left(2^2\cdot3\right)^4$$
+       \textbf{Paso 2:} $$\left(3^9\right)\cdot\left(2^3\cdot3^6\right)\cdot\left(2^8\cdot3^4\right)$$
+        \textbf{Paso 3:} $$3^9\cdot2^3\cdot3^6\cdot2^8\cdot2^8\cdot3^4$$
+        \textbf{Paso 4:} $$2^{19}\cdot3^{19}$$
+        \textbf{Paso 5:}
+        $$6^{19}$$
+\begin{enumerate}[A)]
+    \item Presenta un error en el paso 2.
+    \item Presenta un error en el paso 3.
+    \item Presenta un error en el paso 4.
+    \item El problema no presenta errores en la resolución.
+\end{enumerate}
+\bigskip
+
+%Pregunta 43%
+\item \textbf{El resultado de resolver $3^{-1}+2^{-1}-5^{-1}$ es:}
+\begin{enumerate}[A)]
+    \item $\dfrac{19}{30}$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{29}{30}$
+    \item $\dfrac{2}{3}$
+\end{enumerate}
+\newpage
+
+%Pregunta 44%
+\item \textbf{Un rayo de luz atraviesa un cristal de $150$ metros de espesor en $0,0005$ segundos. La velocidad de la luz en el cristal se puede calcular usando la siguiente fórmula:
+$$Velocidad \ de \ la \ luz \ en \ el \ cristal = \dfrac{Distancia \ recorrida \ por \ la \ luz}{Tiempo \ que \ tarda \ en \ recorrer \ esa \ distancia}$$
+¿Cuál es la velocidad de la luz en el cristal medida en kilómetros por segundo?}
+\begin{enumerate}[A)]
+    \item La velocidad de la luz en el cristal es de $3,\overline{3}\cdot10^{-6}$ $km/s$
+    \item La velocidad de la luz en el cristal es de $3\cdot10^5$ $km/s$
+    \item La velocidad de la luz en el cristal es de $3\cdot10^2$ $km/s$
+    \item La velocidad de la luz en el cristal es de $5\cdot10^3$ $km/s$
+\end{enumerate}
+\bigskip
+
+%Pregunta 45%
+\item \textbf{Si aplicamos las propiedades correspondientes en $\left(0,7 \right)^3\cdot\left(0,7 \right)^5$, se tiene:}
+\begin{enumerate}[A)]
+    \item $\left(1,4\right)^8$
+    \item $\left(1,4\right)^{15}$
+    \item$\left(0,7\right)^8$
+    \item $\left(0,7\right)^{15}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 46%
+\item \textbf{¿Cuál es el valor para $1-\left(\dfrac{3}{5}\right)^2$?}
+\begin{enumerate}[A)]
+    \item $\dfrac{2}{5}$
+    \item $\dfrac{6}{5}$
+    \item $\dfrac{9}{25}$
+    \item $\dfrac{16}{25}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 47%
+\item \textbf{¿Cuál es el valor numérico para $1+\left(\dfrac{2}{3}\right)^{-2}$?}
+\begin{enumerate}[A)]
+    \item $-\dfrac{5}{9}$
+    \item $-\dfrac{1}{3}$
+    \item $\dfrac{5}{4}$
+    \item $\dfrac{13}{4}$
+\end{enumerate}
+\newpage
+
+%Pregunta 48%
+\item \textbf{Sabemos que la relación existente entre kilómetros, metros y centímetros puede expresarse como $$1 \ km = 1.000 \ m $$
+$$1 \ m =100 \ cm$$ entonces, ¿a cuantos $cm$ equivalen $10^2 \ km$?}
+\begin{enumerate}[A)]
+    \item $10^2 \ km$ equivalen a $10^5 \ cm$ 
+    \item $10^2 \ km$ equivalen a $10^6 \ cm$ 
+    \item $10^2 \ km$ equivalen a $10^7 \ cm$ 
+    \item $10^2 \ km$ equivalen a $10^8 \ cm$ 
+\end{enumerate}
+\bigskip
+
+%Pregunta 49%
+\item \textbf{¿Qué valor de $x$ satisface la relación propuesta en la siguiente ecuación?
+$$3^x\cdot2^4=6^4$$}
+\begin{enumerate}[A)]
+    \item $x=2$
+    \item $x=3$
+    \item $x=4$
+    \item $x=8$
+\end{enumerate}
+\bigskip
+
+%Pregunta 50%
+\item \textbf{¿Qué alternativa es igual a $(-2)^6$?}
+\begin{enumerate}[A)]
+    \item $(-2)^3\cdot(-2)^3$
+    \item $(-1)^3\cdot(-2)^3$
+    \item $(-2)\cdot(-2)^6$
+    \item $(-1)\cdot(-2)^6$
+\end{enumerate}
+\bigskip
+
+%Pregunta 51%
+\item \textbf{Si una población de bacterias se duplica cada 2 horas, ¿Cuántas bacterias habrá al cabo de 6 horas, si inicialmente habían 10?}
+\begin{enumerate}[A)]
+    \item Al cabo de 6 horas habrá 640 bacterias.
+    \item Al cabo de 6 horas habrá 320 bacterias.
+    \item Al cabo de 6 horas habrá 160 bacterias.
+    \item Al cabo de 6 horas habrá 80 bacterias.
+    \end{enumerate}
+\bigskip
+
+%Pregunta 52%
+\item \textbf{En un paciente, se ha detectado que hay $3^{20}$ bacterias en su cuerpo. Después de aplicar un medicamento, se sabe que la población de bacterias se reduce a un tercio de su valor cada hora. ¿Cuántas horas tardará el medicamento en reducir la población de bacterias a una bacteria por $cm^3$?}
+\begin{enumerate}[A)]
+    \item Tardará 40 horas en reducir la población a 1 bacteria.
+    \item Tardará 20 horas en reducir la población a 1 bacteria.
+    \item Tardará 10 horas en reducir la población a 1 bacteria.
+    \item Tardará 5 horas en reducir la población a 1 bacteria.
+\end{enumerate}
+\newpage
+
+%Pregunta 53%
+\item \textbf{En un laboratorio, una colonia de bacterias comienza con una población de 1.024. Cada hora, su cantidad se reduce a la mitad. ¿Cuántas horas serán necesarias para que la población disminuya hasta 16?}
+\begin{enumerate}[A)]
+    \item Pasarán $6$ horas para que la población se reduzca a $16$ bacterias.
+    \item Pasarán $8$ horas para que la población se reduzca a $16$ bacterias.
+    \item Pasarán $12$ horas para que la población se reduzca a $16$ bacterias.
+    \item Pasarán $15$ horas para que la población se reduzca a $16$ bacterias.
+\end{enumerate}
+\bigskip
+
+%Pregunta 54%
+\item \textbf{Si $a^7<0$, $b^4>0$ y además, $a^2\cdot b^3<0$, entonces, ¿Cuál de las siguientes alternativas es verdadera?}
+\begin{enumerate}[A)]
+    \item $a\cdot b>0$
+    \item $a\cdot b<0$
+    \item $a\cdot b=0$
+    \item $a\cdot b\leq0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 55%
+\item \textbf{Si $-1<p<0$ y $0<q<1$, entonces, ¿Cuál de las siguientes alternativas es verdadera?}
+\begin{enumerate}[A)]
+    \item $-p^2\cdot q^2 >0$
+    \item $\dfrac{p}{q}>1$
+    \item $-\dfrac{q}{p}<0$
+    \item $p^{-4}>1$
+\end{enumerate}
+\bigskip
+
+%Pregunta 56%
+\item \textbf{Sebastián debe repartir 7 cajas, cada una de las cuales contiene 7 revistas. Esta entrega debe realizarla en 7 condominios, y en cada condominio hay 7 casas. Si Sebastián repite esta rutina durante 7 días al mes, ¿cuántas revistas entrega en total cada mes?}
+\begin{enumerate}[A)]
+    \item Entrega $7^4$ revistas mensualmente.
+    \item Entrega $7^5$ revistas mensualmente.
+    \item Entrega $7^6$ revistas mensualmente.
+    \item Entrega $7^7$ revistas mensualmente.
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{enumerate}
+%%%%%
+\subsubsection{Solucionario \ref{subsec:5}}
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. A & 2. A & 3. D  & 4. D  & 5. A  & 6. C & 7. A  & 8. C \\ \hline 9. D  & 10. B & 11. A & 12. D & 13. A & 14. B & 15. C & 16. A \\ \hline 17. D & 18. A & 19. B & 20. A & 21. C & 22. D & 23. C & 24. D \\ \hline
+ 25. C & 26. A & 27. D & 28. B & 29. C & 30. C & 31. B & 32. D \\ \hline 33. B & 34. A & 35. A & 36. B & 37. B & 38. D & 39. A & 40. D \\ \hline 41. B & 42. B & 43. A & 44. C & 45. C & 46. D & 47. D & 48. C \\ \hline 49. C & 50. A & 51. D & 52. B & 53. A & 54. A & 55. D & 56. B  \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Notación Científica}
+\label{subsec:6}
+\bigskip
+\begin{enumerate}
+%Pregunta 1
+\item \textbf{¿Qué alternativa representa al número $0,000871$ en notación científica?}
+\begin{enumerate}[A)]
+    \item $8,71\times 10^{-4}$
+    \item $8,71\times 10^{-3}$
+    \item $8,71\times 10^{-2}$
+    \item $8,71\times 10^{4}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 2
+\item \textbf{¿Qué alternativa representa correctamente un número expresado en notación científica?}
+\begin{enumerate}[A)]
+    \item $23,9\times 10^{-8}$
+    \item $4,1\times 10^{-3}$
+    \item $521,87\times 10^{12}$
+    \item $32\times 10^{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 3
+\item \textbf{Si la distancia al sol es de $149.600.000.000 \ metros$, entonces, ¿cuál de las siguientes alternativas representa la distancia al sol en notación científica y en kilómetros?}
+\begin{enumerate}[A)]
+    \item $1,469\times 10^{11}$
+    \item $1,469\times 10^{10}$
+    \item $1,469\times 10^{9}$
+    \item $1,469\times 10^{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 4
+\item \textbf{Las distancias desde la Tierra a tres estrellas están expresadas en notación científica como sigue:}
+
+\begin{itemize}
+    \item Estrella A: \(4.2 \times 10^{16}\) metros
+    \item Estrella B: \(2.9 \times 10^{17}\) metros
+    \item Estrella C: \(1.5 \times 10^{16}\) metros
+\end{itemize}
+¿Cuál es el orden de las estrellas desde la más  lejana hasta la más cercana?
+\begin{enumerate}[A)]
+    \item $A>B>C$
+    \item $A>C>B$
+    \item $B>A>C$
+    \item $C>A>B$
+\end{enumerate}
+\bigskip
+
+%Pregunta 5
+\item \textbf{Si la masa de la luna es de $7,35\times 10^{22} \ kg$, ¿Cuál de las siguientes alternativas representa correctamente la masa de la luna?}
+\begin{enumerate}[A)]
+    \item $73.500.000.000.000.000.000.000 \ kg$
+    \item $7.350.000.000.000.000.000.000 \ kg$
+    \item $7.350.000.000.000.000.000 \ kg$
+    \item $7.350.000.000.000.000. \ kg$
+\end{enumerate}
+\newpage
+
+%Pregunta 6
+
+\item \textbf{El volumen del planeta X es aproximadamente $2,5\times 10^{17}$ $km^3$, mientras que el del planeta Y es $5\times  10^{14}$ $km^3$. Con estos valores, ¿cuántas veces el volumen del planeta Y es contenido dentro del volumen del planeta X?}
+\begin{enumerate}[A)]
+    \item $0,5$ veces.
+    \item $5$ veces.
+    \item $50$ veces.
+    \item $500$ veces.
+\end{enumerate}
+\bigskip
+
+%Pregunta 7%
+\item \textbf{¿Cuál es el valor de $\dfrac{0,002 \cdot 0,03}{0,00001}$?}
+\begin{enumerate}[A)]
+    \item $0,06$
+    \item $0,6$
+    \item $6$
+    \item $60$
+\end{enumerate}
+\bigskip
+
+%Pregunta 8%
+\item \textbf{El valor de $\left(0,02\right)^3$ se puede expresar como:}
+\begin{enumerate}[A)]
+    \item $8\times 10^{-4}$
+    \item $8\times 10^{-6}$
+    \item $8\times 10^{-8}$
+    \item $8\times 10^{-9}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 9%
+\item \textbf{Si $x=1,5\times 10^3$, entonces, ¿cuál es el valor numérico para $\dfrac{x^5\cdot x^2}{x^4\cdot x^2}$?}
+\begin{enumerate}[A)]
+    \item $1,5\times  10^{-1}$
+    \item $1,5\times  10^{1}$
+    \item $1,5\times  10^{2}$
+    \item $1,5\times  10^{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 10%
+\item \textbf{Al reducir $\dfrac{2\times 10^{-5}\cdot3\times 10^9}{6\times 10^5\cdot 10^{-3}}$}
+\begin{enumerate}[A)]
+    \item $10^2$
+    \item $10^3$
+    \item $10^5$
+    \item $10^6$
+\end{enumerate}
+\newpage
+
+%Pregunta 11%
+\item \textbf{¿Cuál de las siguientes alternativas representa la descomposición de $12.074$?}
+\begin{enumerate}[A)]
+    \item $1\cdot10^5+2\cdot10^3+7\cdot10^2+4\cdot10^1$
+    \item $1\cdot10^5+2\cdot10^4+7\cdot10^3+4\cdot10^2$
+    \item $1\cdot10^4+2\cdot10^3+7\cdot10+4\cdot10^0$
+    \item $1\cdot10^4+2\cdot10^3+7\cdot10^2+4\cdot10^1$
+\end{enumerate}
+\bigskip
+
+%Pregunta 12%
+\item \textbf{La distancia de la Tierra al planeta A es $3,5\times 10^{23}$ metros, mientras que la distancia de la Tierra al planeta B es $3,0\times 10^{23}$ metros. ¿En cuántos metros la distancia al planeta A excede a la del planeta B?}
+\begin{enumerate}[A)]
+    \item $5\times 10^{23}$ metros
+    \item $5\times 10^{22}$ metros
+    \item $0,5\times 10^{20}$ metros
+    \item $0,5$ metros
+\end{enumerate}
+\bigskip
+
+%Pregunta 13%
+\item \textbf{La siguiente tabla muestra la masa de algunos cuerpos celestes.}
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+ Cuerpos & Masa \\ \hline 
+ Sol & $1,99\times 10^{30}$ \\ \hline
+ Luna & $7,35\times 10^{22}$\\ \hline
+ Tierra & $5,97\times 10^{24}$ \\ \hline 
+ Marte & $6,42\times 10^{23}$  \\ \hline 
+ Mercurio &  $3,30\times 10^{23}$\\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Según la tabla, aproximadamente, ¿cuántas veces más grande es la masa del Sol en comparación con la masa de la Luna?}
+\begin{enumerate}[A)]
+    \item Aproximadamente $2,71\times 10^{7}$ veces más grande.
+    \item Aproximadamente $5,36\times 10^{7}$ veces más grande.
+    \item Aproximadamente $14,63\times 10^{7}$ veces más grande.
+    \item Aproximadamente $3,69\times 10^{7}$ veces más grande.
+\end{enumerate}
+\bigskip
+
+%Pregunta 14%
+\item \textbf{$\dfrac{0,004\cdot0,00005}{2000\cdot0,00000001}=$}
+\begin{enumerate}[A)]
+    \item $10^{-4}$
+    \item $10^{-2}$
+    \item $10^{2}$
+    \item $10^{3}$
+\end{enumerate}
+\newpage
+
+%Pregunta 15%
+\item \textbf{La velocidad de la luz en el vacío es aproximadamente \(3 \times 10^8\) metros por segundo. Si un rayo de luz viaja durante \(5 \times 10^2\) segundos, ¿qué distancia recorre en ese tiempo? Expresa tu respuesta en notación científica.}
+\begin{enumerate}[A)]
+    \item \(1{,}5 \times 10^{11}\) metros.
+    \item \(1{,}5 \times 10^{10}\) metros.
+    \item \(1{,}5 \times 10^{12}\) metros.
+    \item \(1{,}5 \times 10^9\) metros.
+\end{enumerate}
+\bigskip
+
+%Pregunta 16%
+\item \textbf{Un átomo de hidrógeno tiene una masa aproximada de \(1{,}67 \times 10^{-27}\) kilogramos. Si tienes \(5 \times 10^{23}\) átomos de hidrógeno, ¿cuál es la masa total en kilogramos?}
+\begin{enumerate}[A)]
+    \item \(8{,}35 \times 10^{-2}\) kilogramos
+    \item \(8{,}35 \times 10^{-3}\) kilogramos
+    \item \(8{,}35 \times 10^{-4}\) kilogramos
+    \item \(8{,}35 \times 10^{-5}\) kilogramos
+\end{enumerate}
+\bigskip
+
+%Pregunta 17%
+\item \textbf{¿Qué alternativa representa una forma de escribir correctamente $9,23\times 10^{-5}$?}
+\begin{enumerate}[A)]
+    \item \(0{,}000923\)
+    \item \(0{,}0000923\)
+    \item \(0{,}00000923\)
+    \item \(0{,}000000923\)
+\end{enumerate}
+\bigskip
+
+%Pregunta 18%
+\item \textbf{Al multiplicar $2,5 \times 10^5$ por $4 \times 10^{2}$ obtenemos:}
+\begin{enumerate}[A)]
+    \item $10^{5}$
+    \item $10^{6}$
+    \item $10^{7}$
+    \item $10^{8}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{¿Cuál de las siguientes alternativas representa una forma de escribir correctamente \(4{,}56 \times 10^3\)?}
+\begin{enumerate}[A)]
+    \item \(456\)
+    \item \(45{,}6\)
+    \item \(4560\)
+    \item \(0{,}456 \times 10^4\)
+\end{enumerate}
+\newpage
+
+%Pregunta 20%
+\item \textbf{La masa de un objeto se determina mediante la ecuación: $m = \rho \cdot V$, donde, $m$ es la masa del objeto en kilogramos, $\rho$ es la densidad del material en kilogramos por metro cúbico y $V$ es el volumen del objeto en metros cúbicos.}
+
+\textbf{Si un material tiene una densidad de $2{,}7 \times 10^3$ kg/m$^3$. Si un cubo fabricado con este material tiene un volumen de $8 \times 10^{-2}$ m$^3$, ¿cuál es su masa?}
+
+\begin{enumerate}[A)]
+    \item \(2{,}16 \times 10^{3}\) kilogramos
+    \item \(2{,}16 \times 10^{2}\) kilogramos
+    \item \(2{,}16 \times 10^{1}\) kilogramos
+    \item \(2{,}16 \times 10^{0}\) kilogramos
+\end{enumerate}
+\bigskip
+
+%Pregunta 21%
+\item \textbf{La masa de una partícula A es \(3{,}2 \times 10^{-3}\) kilogramos y la masa de una partícula B es \(4{,}8 \times 10^{-3}\) kilogramos. ¿Cuál es la masa total de las dos partículas combinadas?}
+\begin{enumerate}[A)]
+    \item \(1{,}6 \times 10^{-3}\) kilogramos
+    \item \(7{,}0 \times 10^{-3}\) kilogramos
+    \item \(8{,}0 \times 10^{-3}\) kilogramos
+    \item \(8{,}2 \times 10^{-3}\) kilogramos
+\end{enumerate}
+\bigskip
+
+%Pregunta 22%
+\item \textbf{La capacidad de una batería A es \(7{,}5 \times 10^{-4}\) amperios-hora (Ah), y la capacidad de una batería B es \(3{,}2 \times 10^{-4}\) amperios-hora (Ah). ¿Cuál es la diferencia en capacidad entre las dos baterías?}
+\begin{enumerate}[A)]
+    \item \(4{,}3 \times 10^{0}\) Ah
+    \item \(3{,}3 \times 10^{0}\) Ah
+    \item \(3{,}3 \times 10^{-4}\) Ah
+    \item \(4{,}3 \times 10^{-4}\) Ah
+  
+\end{enumerate}
+\bigskip
+
+%Pregunta 23%
+\item \textbf{Una investigación mide la concentración de una sustancia en dos muestras diferentes. La primera muestra tiene una concentración de \(4{,}2 \times 10^{-5}\) gramos por litro (g/L) y la segunda muestra tiene una concentración de \(2{,}8 \times 10^{-5}\) gramos por litro (g/L). Después de una reacción química, la concentración en la primera muestra disminuye en \(1{,}5 \times 10^{-5}\) gramos por litro. ¿Cuál es la concentración final de la primera muestra y la diferencia en concentración entre las dos muestras después de la reacción?}
+\begin{enumerate}[A)]
+    
+    \item La concentración final de la primera muestra es \(2{,}7 \times 10^{-6}\) g/L y la diferencia en concentración entre las dos muestras es \(1{,}0 \times 10^{-6}\) g/L.
+    \item La concentración final de la primera muestra es \(2{,}5 \times 10^{-5}\) g/L y la diferencia en concentración entre las dos muestras es \(1{,}2 \times 10^{-5}\) g/L.
+    \item La concentración final de la primera muestra es \(2{,}5 \times 10^{-5}\) g/L y la diferencia en concentración entre las dos muestras es \(1{,}2 \times 10^{-6}\) g/L.
+    \item La concentración final de la primera muestra es \(2{,}7 \times 10^{-5}\) g/L y la diferencia en concentración entre las dos muestras es \(1{,}0 \times 10^{-6}\) g/L.
+
+\end{enumerate}
+\newpage
+
+%Pregunta 24%
+\item \textbf{En un experimento, se mide la cantidad de un compuesto químico en dos soluciones diferentes. La primera solución contiene \(2{,}5 \times 10^{-3}\) litros del compuesto, mientras que la segunda solución contiene \(3{,}8 \times 10^{-4}\) litros. Después de mezclar las dos soluciones, se elimina \(1{,}1 \times 10^{-3}\) litros del compuesto. ¿Cuál es la cantidad final del compuesto en la mezcla? }
+\begin{enumerate}[A)]
+    \item \(1{,}78 \times 10^{-4}\) litros
+    \item \(1{,}78 \times 10^{-3}\) litros
+    \item \(1{,}88 \times 10^{-4}\) litros
+    \item \(1{,}88 \times 10^{-3}\) litros
+\end{enumerate}
+\bigskip
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Solucionario \ref{subsec:6}}
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. A & 2. B & 3.D  & 4. C & 5. A & 6. D & 7. C & 8. B  \\ \hline 9. D & 10. A & 11. C & 12. B & 13. A & 14. B & 15. A  & 16. C \\ \hline 17. B & 18. D & 19. C & 20. B & 21. C & 22. D  & 23. D & 24. B \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Raíces}
+\label{subsec:7}
+\begin{enumerate}
+%Pregunta 1
+    \item \textbf{¿Cuál de las siguientes alternativas representa a $7^{\frac{1}{4}}$?}
+    \begin{enumerate}[A)]
+    \item $\sqrt[7]{4^1}$
+    \item $\sqrt[4]{1^7}$
+    \item $\sqrt[1]{7^4}$
+    \item $\sqrt[4]{7}$
+    \end{enumerate}
+\bigskip
+
+%Pregunta 2
+\item \textbf{La raíz $\sqrt[3]{5^2}$ puede expresarse como:}
+\begin{enumerate}[
+A)]
+    \item $5^{\frac{2}{3}}$
+    \item $3^{\frac{5}{2}}$
+    \item $2^{\frac{5}{3}}$
+    \item $5^{\frac{3}{2}}$
+\end{enumerate}
+\bigskip
+
+%pregunta 3 
+\item \textbf{¿Entre que números enteros se encuentra el valor numérico de $\sqrt[3]{98}$?}
+\begin{enumerate}[A)]
+    \item Entre $1$ y $2$
+    \item Entre $3$ y $4$
+    \item Entre $4$ y $5$
+    \item Entre $5$ y $6$
+\end{enumerate}
+\bigskip
+
+%Pregunta 4
+\item \textbf{Al resolver $\sqrt{2}-2\sqrt{2}+3\sqrt{2}-4\sqrt{2}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $-10\sqrt{2}$
+    \item $-2\sqrt{2}$
+    \item $-\sqrt{2}$
+    \item $4\sqrt{2}$  
+\end{enumerate}
+\bigskip
+
+%Pregunta 5
+\item \textbf{Al resolver $2\sqrt{12}-3\sqrt{27}+\sqrt{75}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $-\sqrt{3}$
+    \item $\sqrt{3}$
+    \item $1$
+    \item $0$  
+\end{enumerate}
+\bigskip
+
+%Pregunta 6
+\item \textbf{¿Cuál es el orden correcto para $a=3\sqrt{5}$, $b=2\sqrt{3}$ y $c=5\sqrt{2}$?}
+\begin{enumerate}[A)]
+    \item $a<b<c$
+    \item $b<a<c$
+    \item $c<a<b$
+    \item $c<b<a$ 
+\end{enumerate}
+\newpage
+
+%Pregunta 7
+\item \textbf{¿Cuál de las siguientes alternativas es correcta?}
+\begin{enumerate}[A)]
+    \item $\sqrt{2}>\sqrt{3}$
+    \item $\sqrt{2}<\sqrt[3]{2}$
+    \item $\sqrt{12}>2\sqrt{2}$
+    \item $\sqrt[3]{-8}<\sqrt[3]{-27}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 8
+\item \textbf{Resolver: $2\sqrt{3}-\sqrt{27}-2\sqrt{12}$}
+\begin{enumerate}[A)]
+    \item $-5\sqrt{3}$
+    \item $-4\sqrt{3}$
+    \item $-3\sqrt{3}$
+    \item $-\sqrt{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 9
+\item \textbf{El resultado de $\sqrt{\left(3-2\sqrt{5}\right)^2}$}
+\begin{enumerate}[A)]
+    \item $3-2\sqrt{5}$
+    \item $\sqrt{5}$
+    \item $5\sqrt{5}$
+    \item $2\sqrt{5}-3$
+\end{enumerate}
+\bigskip
+
+%Pregunta 10
+\item \textbf{$\sqrt{23+\sqrt{1+\sqrt{2+\sqrt{49}}}}$}
+\begin{enumerate}[A)]
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $6$
+\end{enumerate}
+\bigskip
+%Pregunta 11
+\item \textbf{Al racionalizar $\dfrac{1}{\sqrt{5}}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $\dfrac{\sqrt{5}}{2}$ 
+    \item $\dfrac{\sqrt{5}}{5}$
+    \item $\sqrt{5}$ 
+    \item $\dfrac{\sqrt{5}}{25}$
+\end{enumerate}
+\newpage
+
+%Pregunta 12
+\item \textbf{Al racionalizar $\dfrac{2a}{\sqrt[5]{3a^3b^2}}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $\sqrt[5]{3a^2b^3}$ 
+    \item $\dfrac{2\sqrt[5]{3a^2b^3}}{81b}$
+    \item $\dfrac{2\sqrt[5]{3a^2b^3}}{81}$
+    \item $\dfrac{2\sqrt[5]{81a^2b^3}}{3b}$ 
+\end{enumerate}
+\bigskip
+
+%Pregunta 13
+\item \textbf{Al racionalizar $\dfrac{1}{\sqrt{3}-1}$, se obtiene:}
+\begin{enumerate}[A)]
+    \item $\dfrac{\sqrt{3}}{2}$ 
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{\sqrt{3}+1}{2}$
+    \item $-\dfrac{\sqrt{3}+1}{2}$ 
+\end{enumerate}
+
+%Pregunta 14
+\item \textbf{Al componer la siguiente expresión $3a^2b\cdot\sqrt[3]{2ab}$ se obtiene:}
+\begin{enumerate}[A)]
+    \item $\sqrt[3]{54a^7b^4}$
+    \item $\sqrt[3]{6a^3b^2}$
+    \item $\sqrt[3]{6a^7b^3}$
+    \item $\sqrt[3]{54a^3b^2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 15
+\item \textbf{Al descomponer la raíz $\sqrt{81p^5q^4r^7}$, el resultado se expresa como:}
+\begin{enumerate}[A)]
+    \item $pqr\sqrt{81pr}$
+    \item$9p^2q^2r^3$
+    \item $9p^2q^2r^3\sqrt{pqr}$
+    \item $9p^2q^2r^3\sqrt{pr}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 16
+\item \textbf{Si $a=\dfrac{1}{2\sqrt{3}}$, $b=\dfrac{1}{3\sqrt{2}}$ y $c=\dfrac{2}{\sqrt{5}}$, entonces el orden creciente es:}
+\begin{enumerate}[A)]
+    \item $b<c<a$
+    \item $b<a<c$
+    \item $c<a<b$
+    \item $c<b<a$
+\end{enumerate}
+\newpage
+
+%Pregunta 17
+\item \textbf{¿Cuál de las siguientes operatorias se puede reducir a un solo término?}
+\begin{enumerate}[A)]
+    \item $\sqrt{2}+\sqrt{3}$
+    \item $\sqrt[2]{3}+\sqrt[3]{2}$
+    \item $\sqrt[5]{2}\cdot\sqrt[2]{5}$
+    \item $1+\sqrt{10}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 18%
+\item \textbf{¿Para cuál de los siguientes valores de $x$, la raíz $\sqrt{3x-5}$ no tendría solución?}
+\begin{enumerate}[A)]
+    \item $x=4$
+    \item $x=\dfrac{5}{3}$
+    \item $x=\dfrac{7}{4}$
+    \item $x=\dfrac{1}{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 19%
+\item \textbf{¿Cuál de los siguientes enunciados es verdadero?}
+\begin{enumerate}[A)]
+    \item Si el indice de la raíz es par, la cantidad subradical siempre debe ser positiva.
+    \item Si el indice de la raíz es un valor impar, la cantidad subradical solo puede ser un valor de $\mathbb{R}^{+}_{0}$.
+    \item $\sqrt[n]{0}=0$, con $n\geq0$.
+    \item Siempre se cumple que $\sqrt{a^2}=|a|$.
+\end{enumerate}
+\bigskip
+
+%pregunta 20
+\item \textbf{Augusto y Gaspar están debatiendo sobre la resolución del siguiente ejercicio definido en $\mathbb{R}$: $$\sqrt{-2}\cdot\sqrt{-7}$$ Gaspar sostiene que la solución es $\sqrt{14}$, mientras que Augusto argumenta que el ejercicio no tiene solución. Según esta discusión, ¿quién tiene razón?}
+\begin{enumerate}[A)]
+    \item Gaspar tiene la razón.
+    \item Augusto tiene la razón.
+    \item Ambos tienen la razón.
+    \item Ninguno de los dos está en lo correcto.
+\end{enumerate}
+\bigskip
+
+%pregunta 21
+\item \textbf{El valor numérico para $\dfrac{\sqrt{50}+\sqrt{18}}{\sqrt{8}-\sqrt{2}}$}
+\begin{enumerate}[A)]
+    \item $8$
+    \item $8\sqrt{2}$
+    \item $\dfrac{5\sqrt{2}}{2}$
+    \item $\dfrac{\sqrt{2}}{2}$
+\end{enumerate}
+\newpage
+
+%Pregunta 22
+\item \textbf{al resolver y simplificar la expresión:$$\sqrt{12}\cdot\left(\dfrac{2\sqrt{3}}{3}+\sqrt{2} \right)$$
+se obtiene:}
+\begin{enumerate}[A)]
+    \item $10$
+    \item $6+\sqrt{6}$
+    \item $4+2\sqrt{6}$
+    \item $\sqrt{6}$
+\end{enumerate}
+\bigskip
+
+%pregunta 23
+\item \textbf{Si el área de un jardín cuadrado es de \(5 \ \text{m}^2\), ¿cuál es el perímetro de dicho jardín?}
+\begin{enumerate}[A)]
+    \item $20 \ m$
+    \item $10 \ m$
+    \item $2\sqrt{5} \ m$
+    \item $4\sqrt{5} \ m$
+\end{enumerate}
+\bigskip
+
+%pregunta 24
+\item \textbf{El área de una piscina rectángular es de $5\sqrt{2} \ m^2$, si su ancho es de $\sqrt{5}$, ¿Cuánto mide su largo?  }
+\begin{enumerate}[A)]
+    \item $\sqrt{50}$
+    \item $\sqrt{10}$
+    \item $\sqrt{5}$
+    \item $\sqrt{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 25
+\item \textbf{Por definición, el volumen de un cubo se determina como \(a^3\), donde \(a\) es la longitud del lado del cubo. El área total de la superficie de un cubo se calcula como \(6a^2\). Si el volumen de un cubo es de \(343 \ \text{cm}^3\), ¿cuál es su área total?}
+\begin{enumerate}[A)]
+    \item $2.058 \ cm^2$
+    \item $294 \ cm^2$
+    \item $144 \ cm^2$
+    \item $42\ cm^2$
+\end{enumerate}
+\bigskip
+
+%Pregunta 26
+\item \textbf{El área de una circunferencia es determinada por la expresión $\pi\cdot r^2$, donde $\pi$ es una constante y $r$ el radio de la circunferencia. Si el área de una circunferencia es $200\cdot \pi$, entonces, ¿cuánto mide el diametro de la circunferencia?}
+\begin{enumerate}[A)]
+    \item $40\sqrt{2}$
+    \item $20\sqrt{2}$
+    \item $10\sqrt{2}$
+    \item $5\sqrt{2}$
+\end{enumerate}
+\newpage
+
+%pregunta 27
+\item \textbf{El valor de $\sqrt{0,09}-\sqrt[3]{0,216}$ es:}
+\begin{enumerate}[A)]
+    \item $-0,3$
+    \item $-3$
+    \item $0,03$
+    \item $0,003$
+\end{enumerate}
+\bigskip
+
+%Pregunta 28
+\item \textbf{Sean $a,b\in\mathbb{R}$,  con $a>0$ y $b<0$, entonces, $\sqrt[3]{a-b}$ es SIEMPRE:}
+\begin{enumerate}[A)]
+    \item Un real negativo.
+    \item Un real positivo.
+    \item Cero.
+    \item Una raíz que no se puede determinar.
+\end{enumerate}
+\bigskip
+
+%Pregunta 29
+\item \textbf{El valor numérico de resolver $\sqrt{\sqrt{2}-1}\cdot\sqrt{\sqrt{2}+1}$, es:}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $\sqrt{3}$
+    \item $\sqrt{5}$
+    \item $1$
+\end{enumerate}
+\bigskip
+
+%Pregunta 30
+\item \textbf{Si $a<b$ y $n$ es un número impar, entonces, el valor numérico para $\dfrac{\sqrt[n]{a-b}}{\sqrt[n]{b-a}}$ es igual a:}
+\begin{enumerate}[A)]
+    \item $-1$
+    \item $0$
+    \item $1$
+    \item $\dfrac{\sqrt[n]{a}-\sqrt[n]{b}}{\sqrt[n]{b}-\sqrt[n]{a}}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 31
+\item \textbf{Si $x>0$, El resultado para $\sqrt{x^2-6x+9}$ se puede expresar como:}
+\begin{enumerate}[A)]
+    \item $x-3$
+    \item $x+3$
+    \item $|x-3|$
+    \item $|x+3|$    
+\end{enumerate}
+\bigskip
+
+%Pregunta 32
+\item \textbf{¿De qué otra forma es posible expresar la raíz $\sqrt{\sqrt{\sqrt[3]{36}}}$?}
+\begin{enumerate}[A)]
+    \item $\sqrt[12]{6}$
+    \item $\sqrt[6]{36}$
+    \item $\sqrt[6]{6}$
+    \item $\sqrt[3]{2}$
+\end{enumerate}
+\newpage
+
+%Pregunta 33
+\item \textbf{Si $a>0$, entonces $\sqrt{\dfrac{a}{\sqrt[3]{a}}}$ puede expresarse en una sola raíz como:}
+\begin{enumerate}[A)]
+    \item $\sqrt[6]{a}$
+    \item $\sqrt[3]{a}$
+    \item $\sqrt{a}$
+    \item $\sqrt[6]{a^5}$
+\end{enumerate}
+\bigskip
+
+\item \textbf{El resultado de resolver $\sqrt[3]{a^2b}\cdot\sqrt{ab}$ corresponde a:}
+\begin{enumerate}[A)]
+    \item $\sqrt[3]{ab}$
+    \item $\sqrt{a^3b^2}$
+    \item $\sqrt[6]{a^7b^5}$
+    \item $\sqrt[6]{ab^5}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 35
+\item \textbf{Si $a=\sqrt{6}$, $b=\sqrt[3]{7}$ y $c=\sqrt[4]{2}$, entonces el orden creciente es:}
+\begin{enumerate}[A)]
+    \item $a<b<c$
+    \item $c<b<a$
+    \item $b<c<a$
+    \item $b<a<c$
+\end{enumerate}
+\bigskip
+
+%Pregunta 36
+\item \textbf{¿Cuál de las siguientes igualdades es correcta?}
+\begin{enumerate}[A)]
+    \item $\sqrt{5}\cdot\sqrt{15}=3\sqrt{5}$
+    \item $\sqrt{8}+\sqrt{32}=\sqrt{40}$
+    \item $\sqrt{\left(1-x\right)^2}=1-x$, con $x>0$.
+    \item $\sqrt[3]{a^2}\cdot\sqrt{a}=a\sqrt[6]{a}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 37
+\item \textbf{$\sqrt{\dfrac{1}{9}}-\sqrt{\dfrac{1}{3}}$=}
+\begin{enumerate}[A)]
+    \item $0$
+    \item $1-\sqrt{3}$
+    \item $\dfrac{1-\sqrt{3}}{3}$
+    \item $\dfrac{\sqrt{3}-3}{3}$
+\end{enumerate}
+\newpage
+
+%Pregunta 38
+\item \textbf{¿Qué condición debe cumplir $x$, para que $\sqrt{1-(2x-9)}$ esté definida en $\mathbb{R}$?} 
+\begin{enumerate}[A)]
+    \item $x\leq5$
+    \item $x\geq5$
+    \item $x\geq4$
+    \item $x\leq4$
+\end{enumerate}
+\bigskip
+
+%Pregunta 39
+\item \textbf{Sea $\sqrt[3]{\dfrac{1}{x}}$, donde \( x \in \mathbb{R} \). ¿cuál de las siguientes alternativas es matemáticamente imposible?}
+\begin{enumerate}[A)]
+    \item Si $x>0$, entonces $\sqrt[3]{\dfrac{1}{x}}>0$.
+    
+    \item Si $x<0$, entonces $\sqrt[3]{\dfrac{1}{x}}<0$.
+    
+    \item Si $x=0$, entonces $\sqrt[3]{\dfrac{1}{x}}=0$.
+    \item Si $x=1.000$, entonces $\sqrt[3]{\dfrac{1}{x}}=\dfrac{1}{10}$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 40
+\item \textbf{Considere la expresión $\sqrt{a - b}$, donde, \( a \) y \( b \) son números reales. 
+¿Cuál de las siguientes alternativas representa siempre una solución para $\sqrt{a - b}$?}
+\begin{enumerate}[A)]
+    \item Si $a<0$ y $b>0$, entonces, es posible hallar una solución en $\sqrt{a - b}$.
+    \item Si $a<0$ y $b<0$, entonces, es posible hallar una solución en $\sqrt{a - b}$.
+    \item Si $a>0$ y $b>0$, entonces, es posible hallar una solución en $\sqrt{a - b}$.
+    \item Si $a>0$ y $b<0$, entonces, es posible hallar una solución en $\sqrt{a - b}$.
+\end{enumerate}
+\bigskip
+
+%Pregunta 41
+\item \textbf{$\sqrt{4x^2}-\sqrt{9x^2}+\sqrt{36x^2}=$}
+\begin{enumerate}[A)]
+    \item $11x^2$
+    \item $3x^2$
+    \item $3x$
+    \item $5x$
+\end{enumerate}
+\bigskip
+
+%Pregunta 42
+\item \textbf{$\sqrt{\sqrt{16x^{16}}}=$}
+\begin{enumerate}[A)]
+    \item $2x^4$
+    \item $4x^2$
+    \item $\sqrt{2x^2}$
+    \item $\sqrt{2x}$
+\end{enumerate}
+\newpage
+
+%pregunta 43
+\item \textbf{$\dfrac{a-b}{\sqrt{a}-\sqrt{b}}=$}
+\begin{enumerate}[A)]
+    \item $a-b$
+    \item $\sqrt{a}-\sqrt{b}$
+    \item $\sqrt{a}+\sqrt{b}$
+    \item $\dfrac{\sqrt{a}+\sqrt{b}}{a-b}$
+\end{enumerate}
+\bigskip
+
+%pregunta 44
+\item \textbf{$\dfrac{2}{2\sqrt{3}-3}$}
+\begin{enumerate}[A)]
+    \item $\dfrac{2\cdot\left(2\sqrt{3}+3\right)}{3}$
+    \item $\dfrac{2\cdot\left(\sqrt{3}+3\right)}{9}$
+    \item $2\cdot\left(\sqrt{3}+3\right)$
+    \item $\dfrac{2\cdot\left(2\sqrt{3}-3\right)}{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 45
+\item \textbf{$\dfrac{b}{a\sqrt{b}}=$}
+\begin{enumerate}[A)]
+    \item $\dfrac{b}{a}$
+    \item $\dfrac{\sqrt{b}}{a}$
+    \item $\sqrt{ab}$
+    \item $\dfrac{b}{\sqrt{a}}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 46
+\item \textbf{$\dfrac{ab}{\sqrt[4]{a^2b}}$}
+\begin{enumerate}[A)]
+    \item $\sqrt[4]{a^2b^3}$
+    \item $\dfrac{\sqrt[4]{a^2b}}{ab}$
+    \item $\dfrac{ab}{\sqrt[4]{a^2b}}$
+    \item $ab$
+\end{enumerate}
+\newpage
+
+%Pregunta 47
+\item Recordemos que el teorema de pitágoras viene dado por $a^2+b^2=c^2$, donde $a$ y $b$ son los catetos de un triángulo rectángulo y $c$ es la hipotenusa del mismo. Si se sabe que los lados del triángulo rectángulo son iguales y miden 6, ¿cuánto mide la hipotenusa?
+\begin{enumerate}[A)]
+    \item $3\sqrt{2}$
+    \item $3\sqrt{6}$
+    \item $6\sqrt{2}$
+    \item $12\sqrt{2}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 48 
+\item \textbf{¿Cuánto mide la diagonal de un cuadrado de lado $10$ $cm$?}
+\begin{enumerate}[A)]
+    \item $5\sqrt{2} \ cm$
+    \item $10\sqrt{3} \ cm$
+    \item $10\sqrt{2} \ cm$
+    \item $200 \ cm$
+\end{enumerate}
+\bigskip
+
+%Pregunta 49
+\item \textbf{Una imprenta adquirió una máquina para estampar productos de alta calidad. La cantidad de estampados que puede realizar se determina mediante la expresión $E=\sqrt{\dfrac{n+3}{2}}$, donde $n$ representa el número de unidades de un insumo específico utilizado en la producción. Si en un día se dispone de 197 unidades de este insumo, ¿cuántos productos pueden ser estampados en total durante la jornada?}
+\begin{enumerate}[A)]
+    \item 10 productos durante una jornada.
+    \item 80 productos durante una jornada.
+    \item 160 productos durante una jornada.
+    \item 200 productos durante una jornada.
+\end{enumerate}
+\bigskip
+
+%Pregunta 50
+\item \textbf{Una empresa textil ha instalado una nueva máquina que puede tejer $T=\sqrt{\dfrac{3m - 8}{4}}$ metros de tela en un día, donde $m$ representa la cantidad de hilos disponibles para la producción. Si la empresa dispone de un stock de $264$ hilos para la jornada, ¿cuántos metros de tela podrán ser tejidos en total?}
+\begin{enumerate}[A)]
+    \item Puede tejer durante una jornada $264 \ m$.
+    \item Puede tejer durante una jornada $196 \ m$.
+    \item Puede tejer durante una jornada $120
+    \ m$.
+    \item Puede tejer durante una jornada $14 \ m$.
+\end{enumerate}
+\newpage
+
+%Pregunta 51%
+\item \textbf{$\sqrt[3]{-27}+\sqrt[3]{-8}-\sqrt[3]{-125}$}
+\begin{enumerate}[A)]
+    \item $-10$
+    \item $-5$
+    \item $1$
+    \item $0$
+\end{enumerate}
+\bigskip
+
+%Pregunta 52%
+\item \textbf{¿Cual de los siguientes valores cumple la igualdad planteada?}
+$$\sqrt{\dfrac{2x-5}{3}}=1$$
+\begin{enumerate}[A)]
+    \item $x=\dfrac{5}{2}$
+    \item $x=3$
+    \item $x=4$
+    \item $x=\dfrac{4}{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 53%
+\item \textbf{Si $a=2\sqrt{3}$, entonces $a\sqrt{3}$ corresponde a:}
+\begin{enumerate}[A)]
+    \item $2\sqrt{6}$
+    \item $2$
+    \item $6$
+    \item $\sqrt{3}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 54%
+\item \textbf{Si $x^2=5$, con $x>0$, entonces $2x+3\sqrt{5}-\sqrt{4\cdot x^2}$}
+\begin{enumerate}[A)]
+    \item $9\sqrt{5}$
+    \item $7\sqrt{5}$
+    \item $5\sqrt{5}$
+    \item $3\sqrt{5}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 55%
+\item \textbf{Si $a=\sqrt{x}+1$, entonces, $a^2-a$, se expresa como:}
+\begin{enumerate}[A)]
+    \item $x+\sqrt{x}$
+    \item $x-\sqrt{x}+1$
+    \item $x+2\sqrt{x}$
+    \item $x-2\sqrt{x}$
+\end{enumerate}
+\bigskip
+
+%Pregunta 56%
+\item \textbf{Si $x=2\sqrt{2}$, entonces $x^2-x(x-1)+x$ es: }
+\begin{enumerate}[A)]
+    \item $2$
+    \item $4\sqrt{2}$
+    \item $2\sqrt{2}$
+    \item $\sqrt{2}$
+\end{enumerate}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{enumerate}
+\newpage
+
+\subsubsection{Solucionario \ref{subsec:7}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ 1. D & 2. A & 3. C & 4.B   & 5. D & 6. B & 7. C & 8. A \\ \hline 9. D & 10. C & 11. B & 12. D & 13. C & 14. A & 15. D & 16. B \\ \hline 17. C & 18. D & 19. D & 20. B & 21. A & 22. C  & 23. D & 24. B \\ \hline
+ 25. B & 26. B & 27. A & 28. B & 29. D & 30. A & 31. C & 32. C \\ \hline 33. B & 34. C & 35. B & 36. D & 37. C & 38. A & 39. C & 40. D \\ \hline 41. D & 42. A & 43. C & 44. A & 45. B & 46. A & 47. C & 48. C \\ \hline 49. A & 50. D & 51. D & 52. C & 53. C & 54. D & 55. A & 56. B \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+
+este formato de ejercicios para números esta bien, expandelo y adaptalo para los contenidos.

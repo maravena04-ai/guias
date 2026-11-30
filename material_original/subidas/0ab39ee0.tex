@@ -1,0 +1,823 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$5: Circunferencia y círculo}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender la definición de \textbf{circunferencia} y \textbf{círculo} como lugares geométricos, y diferenciarlas.
+    \item Reconocer los elementos de la circunferencia y sus propiedades fundamentales.
+    \item Comprender el significado del número $\pi$ y calcular la \textbf{longitud de la circunferencia} y el \textbf{área del círculo}.
+    \item Calcular longitudes de arco, perímetros y áreas de \textbf{sectores}, \textbf{segmentos circulares} y \textbf{coronas}.
+\end{itemize}
+\bigskip
+
+\section{Definiciones}
+
+\begin{definicion}[Circunferencia]
+Dado un punto $O$ y un número $r>0$, la \textbf{circunferencia} de centro $O$ y radio $r$, denotada $\mathscr{C}(O,r)$, es el conjunto de \textbf{todos los puntos del plano que están a la distancia $r$ del punto $O$}:
+\[
+\mathscr{C}(O,r)=\{\,P \ : \ \overline{OP}=r\,\}.
+\]
+Es una \textbf{línea curva cerrada}: no tiene interior propio.
+\end{definicion}
+
+\begin{definicion}[Círculo]
+El \textbf{círculo} de centro $O$ y radio $r$ es la región del plano formada por la circunferencia y todos los puntos de su interior:
+\[
+\{\,P \ : \ \overline{OP}\leq r\,\}.
+\]
+Un punto $P$ es \textbf{interior} si $\overline{OP}<r$, está \textbf{sobre} la circunferencia si $\overline{OP}=r$, y es \textbf{exterior} si $\overline{OP}>r$.
+\end{definicion}
+
+\begin{observacion}
+A la circunferencia (una línea) le corresponde una \textbf{longitud}; al círculo (una superficie) le corresponde un \textbf{área}. Es incorrecto hablar del ``área de una circunferencia''.
+\end{observacion}
+
+\explicacion{Cuando se dibuja con un \textbf{compás}, la punta queda fija en el centro $O$ y la abertura (el radio $r$) no cambia: por eso todos los puntos trazados están a la misma distancia de $O$. La línea que se dibuja es la \textbf{circunferencia}; si se pinta todo su interior, se obtiene el \textbf{círculo}. Una forma de recordarlo: una moneda es un círculo, y su borde es una circunferencia.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[azul!12] (0,0) circle (1.8); \draw[very thick] (0,0) circle (1.8);
+  \node[pto] at (0,0) {}; \node[below left] at (0,0) {$O$};
+  \draw[thick] (0,0) -- (30:1.8) node[midway, above, font=\scriptsize] {$r$};
+  \node[pto] at (150:0.9) {}; \node[above] at (150:0.9) {\small $P$};
+  \node[pto] at (250:1.8) {}; \node[below] at (250:1.8) {\small $Q$};
+  \node[pto] at (330:2.7) {}; \node[right] at (330:2.7) {\small $R$};
+  \node[right, align=left] at (3.2,0.3) {\small $\overline{OP}<r$: $P$ es interior\\ \small $\overline{OQ}=r$: $Q$ está sobre la circunferencia\\ \small $\overline{OR}>r$: $R$ es exterior};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}
+Una circunferencia tiene centro $O$ y radio $5$ cm. Los puntos $A$, $B$ y $C$ están a $3$ cm, $5$ cm y $7{,}2$ cm de $O$. Ubicarlos.
+\solucion Se compara cada distancia con el radio: $3<5$, luego $A$ es \textbf{interior} (pertenece al círculo, pero no a la circunferencia); $5=5$, luego $B$ está \textbf{sobre} la circunferencia; $7{,}2>5$, luego $C$ es \textbf{exterior}.
+\end{ejemplo}
+
+\section{Elementos de la circunferencia}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (O) at (0,0);
+  \draw[very thick] (O) circle (2);
+  \draw[thick] (180:2) -- (0:2) node[pos=0.25, above, font=\footnotesize] {diámetro};
+  \draw[thick] (O) -- (70:2) node[pos=0.6, right, font=\footnotesize] {radio};
+  \draw[thick] (200:2) -- (265:2) node[midway, above right, font=\footnotesize, inner sep=1pt] {cuerda};
+  \foreach \a in {0,70,180,200,265} \node[pto] at (\a:2) {};
+  \node[pto] at (O) {}; \node[below, font=\small] at (0,-0.05) {$O$};
+  \begin{scope}[xshift=6.5cm]
+    \coordinate (O) at (0,0); \coordinate (A) at (10:2); \coordinate (B) at (75:2);
+    \draw[very thick] (O) circle (2);
+    \draw[line width=2.5pt, naranjo] (10:2) arc (10:75:2);
+    \node[font=\footnotesize] at (42:2.5) {arco $\widehat{AB}$};
+    \draw[thick] (O) -- (A); \draw[thick] (O) -- (B);
+    \pic[angf=6mm]{angle=A--O--B}; \node[font=\scriptsize] at (42:0.85) {$\alpha$};
+    \draw[thick] ($(215:2)!1.35!(130:2)$) node[above, font=\footnotesize] {secante} -- ($(130:2)!1.3!(215:2)$);
+    \coordinate (T) at (300:2); \coordinate (T2) at ($(T)+(30:1)$);
+    \draw[thick] ($(T)+(210:1.4)$) -- ($(T)+(30:1.8)$) node[right, font=\footnotesize] {tangente};
+    \draw[thick, dashed] (O) -- (T); \recto{O}{T}{T2}
+    \foreach \p in {A,B,T} \node[pto] at (\p) {};
+    \node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below right] at (T) {$T$};
+    \node[pto] at (O) {}; \node[left] at (O) {$O$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}[Elementos]
+\mbox{}
+\begin{enumerate}[A)]
+    \item \textbf{Radio} ($r$): segmento que une el centro con un punto de la circunferencia (y también su medida).
+    \item \textbf{Cuerda}: segmento cuyos extremos son dos puntos de la circunferencia.
+    \item \textbf{Diámetro} ($d$): cuerda que pasa por el centro. Mide $d=2r$.
+    \item \textbf{Arco} $\widehat{AB}$: cada una de las dos partes en que dos puntos $A$ y $B$ dividen a la circunferencia (arco menor y arco mayor). Un diámetro la divide en dos \textbf{semicircunferencias}.
+    \item \textbf{Ángulo del centro}: ángulo cuyo vértice es el centro y cuyos lados son dos radios. La \textbf{medida angular de un arco} es la medida de su ángulo del centro.
+    \item \textbf{Recta secante}: recta que corta a la circunferencia en dos puntos.
+    \item \textbf{Recta tangente}: recta que tiene \textbf{un único punto} $T$ en común con la circunferencia (punto de tangencia).
+\end{enumerate}
+\end{definicion}
+
+\begin{teorema}[Propiedades fundamentales]
+\mbox{}
+\begin{enumerate}[A)]
+    \item El diámetro es la \textbf{cuerda de mayor longitud}.
+    \item La recta tangente es \textbf{perpendicular} al radio en el punto de tangencia: $\overline{OT}\perp$ tangente.
+    \item El radio (o diámetro) perpendicular a una cuerda la \textbf{divide en dos partes iguales}, y también divide en dos partes iguales a su arco.
+    \item En una misma circunferencia, cuerdas congruentes determinan arcos y ángulos del centro congruentes, y recíprocamente.
+    \item Las dos tangentes trazadas desde un punto exterior $P$ son \textbf{congruentes}: $\overline{PT_1}=\overline{PT_2}$.
+\end{enumerate}
+\end{teorema}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Posición de una recta $L$} & \textbf{Distancia $d$ del centro a $L$} & \textbf{Puntos comunes} \\
+        \hline
+        Exterior & $d>r$ & Ninguno \\
+        \hline
+        Tangente & $d=r$ & Uno \\
+        \hline
+        Secante & $d<r$ & Dos \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection*{Ángulos en la circunferencia}
+
+\begin{definicion}[Ángulo inscrito]
+Un \textbf{ángulo inscrito} es un ángulo cuyo vértice está \textbf{sobre la circunferencia} y cuyos lados son dos cuerdas. Se dice que \textbf{subtiende} el arco comprendido entre sus lados.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (O) at (0,0); \coordinate (A) at (-30:2); \coordinate (B) at (60:2); \coordinate (P) at (200:2);
+  \draw[thick] (O) circle (2);
+  \draw[line width=2pt, naranjo] (A) arc (-30:60:2);
+  \draw[thick] (P) -- (A); \draw[thick] (P) -- (B); \draw[thick, dashed] (A) -- (O) -- (B);
+  \pic[angf=7mm]{angle=A--P--B}; \pic[ang=5mm]{angle=A--O--B};
+  \node[font=\scriptsize] at ($(P)+(10:1)$) {$\beta$}; \node[font=\scriptsize] at (15:0.75) {$\alpha$};
+  \foreach \p/\n/\pos in {A/A/right, B/B/above right, P/P/left} {\node[pto] at (\p) {}; \node[\pos] at (\p) {$\n$};}
+  \node[pto] at (O) {}; \node[below] at (O) {$O$};
+  \node at (0,-2.6) {\small Inscrito $\beta$ y del centro $\alpha$};
+  \begin{scope}[xshift=6cm]
+    \coordinate (O) at (0,0); \coordinate (A) at (180:2); \coordinate (B) at (0:2); \coordinate (P) at (65:2);
+    \draw[thick] (O) circle (2); \draw[thick] (A) -- (B);
+    \draw[thick] (A) -- (P) -- (B); \recto{A}{P}{B}
+    \foreach \p/\n/\pos in {A/A/left, B/B/right, P/P/above} {\node[pto] at (\p) {}; \node[\pos] at (\p) {$\n$};}
+    \node[pto] at (O) {}; \node[below] at (O) {$O$};
+    \node at (0,-2.6) {\small Inscrito en una semicircunferencia};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Ángulo inscrito]
+\mbox{}
+\begin{enumerate}[A)]
+    \item Todo ángulo inscrito mide la \textbf{mitad} del ángulo del centro que subtiende el mismo arco: $\beta=\dfrac{\alpha}{2}$.
+    \item Todos los ángulos inscritos que subtienden el mismo arco son \textbf{congruentes}.
+    \item \textbf{Teorema de Thales de la semicircunferencia:} todo ángulo inscrito en una semicircunferencia (cuyos lados pasan por los extremos de un diámetro) es \textbf{recto}.
+\end{enumerate}
+\end{teorema}
+
+\begin{ejemplo}
+En una circunferencia de centro $O$, el ángulo del centro $\angle AOB$ mide $110^\circ$. ¿Cuánto mide un ángulo inscrito $\angle APB$ que subtiende el mismo arco?
+\solucion Por el teorema del ángulo inscrito, $\angle APB=\dfrac{110^\circ}{2}=55^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+$\overline{AB}$ es un diámetro de $10$ cm y $P$ es un punto de la circunferencia tal que $\overline{AP}=6$ cm. Calcular $\overline{PB}$.
+\solucion
+\paso{1} Como $\overline{AB}$ es diámetro, el ángulo $\angle APB$ está inscrito en una semicircunferencia: es \textbf{recto}.
+
+\paso{2} El $\triangle APB$ es rectángulo con hipotenusa $10$: $\overline{PB}=\sqrt{10^2-6^2}=\sqrt{64}=8$ cm.
+\end{ejemplo}
+
+\begin{ejemplo}
+Desde un punto exterior $P$, situado a $13$ cm del centro, se traza una tangente a una circunferencia de radio $5$ cm. ¿Cuánto mide el segmento de tangente $\overline{PT}$?
+\solucion El radio es perpendicular a la tangente, así que $\triangle OTP$ es rectángulo en $T$ con hipotenusa $\overline{OP}=13$: $\overline{PT}=\sqrt{13^2-5^2}=12$ cm.
+\end{ejemplo}
+
+\section{El número $\pi$ y la longitud de la circunferencia}
+
+\begin{definicion}[Número $\pi$]
+En toda circunferencia, el cociente entre su longitud $P$ y su diámetro $d$ es \textbf{constante}. Esa constante se llama \textbf{pi}:
+\[
+\pi=\frac{P}{d}=3{,}14159265\dots
+\]
+$\pi$ es un número \textbf{irracional}: tiene infinitas cifras decimales sin período, por lo que no puede escribirse como fracción. En los cálculos se usa $\pi\approx3{,}14$ o se deja expresado.
+\end{definicion}
+
+\begin{teorema}[Longitud de la circunferencia]
+La longitud (perímetro) de una circunferencia de radio $r$ es
+\[
+P=\pi\cdot d=2\pi r.
+\]
+\end{teorema}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Objeto medido} & \textbf{Perímetro $P$} & \textbf{Diámetro $d$} & $P\div d$ \\
+        \hline
+        Moneda de \$100 & $7{,}4$ cm & $2{,}35$ cm & $\approx3{,}15$ \\
+        \hline
+        Tapa de frasco & $25{,}1$ cm & $8$ cm & $\approx3{,}14$ \\
+        \hline
+        Rueda de bicicleta & $207$ cm & $66$ cm & $\approx3{,}14$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Radio $5$ cm: \ $P=2\pi\cdot5=10\pi\approx31{,}4$ cm.
+    \item Si $P=18\pi$ cm, entonces $r=\dfrac{18\pi}{2\pi}=9$ cm.
+    \item Una rueda de radio $35$ cm avanza en cada vuelta $2\pi\cdot35=70\pi\approx219{,}8$ cm.
+\end{enumerate}
+
+\begin{ejemplo}[Perímetro de una figura con semicircunferencias]
+Una pista de atletismo está formada por un rectángulo de $80$ m de largo y dos semicírculos de $30$ m de diámetro en sus extremos. ¿Cuánto mide una vuelta por el borde?
+\begin{center}
+\begin{tikzpicture}[scale=0.06]
+  \fill[gray!15] (0,0) rectangle (80,30); \fill[azul!20] (0,15) circle (15); \fill[azul!20] (80,15) circle (15);
+  \draw[very thick] (0,0) -- (80,0) arc (-90:90:15) -- (0,30) arc (90:270:15);
+  \draw[aux] (0,0) -- (0,30); \draw[aux] (80,0) -- (80,30);
+  \node[below] at (40,0) {$80$ m}; \node[right] at (0,15) {$30$ m};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Los dos tramos rectos miden $80+80=160$ m.
+
+\paso{2} Los dos semicírculos juntos forman una circunferencia completa de diámetro $30$ m: $P=\pi\cdot30\approx94{,}2$ m.
+
+\paso{3} Una vuelta mide $160+30\pi\approx254{,}2$ m.
+\end{ejemplo}
+
+\section{Área del círculo}
+
+\begin{teorema}[Área del círculo]
+El área de un círculo de radio $r$ es
+\[
+A=\pi r^2.
+\]
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \foreach \i in {0,...,11}{
+    \ifodd\i \def\c{rojo!25}\else \def\c{azul!12}\fi
+    \fill[\c, draw=black, thick] (0,0) -- (\i*30:1.2) arc (\i*30:\i*30+30:1.2) -- cycle;}
+  \draw[-{Latex[length=2mm]}, thick] (1.6,0) -- (2.6,0);
+  \begin{scope}[xshift=3cm, yshift=-0.6cm]
+    \foreach \i in {0,...,5}{
+      \fill[azul!12, draw=black, thick] (\i*0.628,0) to[bend right=15] (\i*0.628+0.628,0) -- (\i*0.628+0.314,1.2) -- cycle;
+      \fill[rojo!25, draw=black, thick] (\i*0.628+0.314,1.2) to[bend right=15] (\i*0.628+0.942,1.2) -- (\i*0.628+0.628,0) -- cycle;}
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0,-0.15) -- (3.77,-0.15) node[midway, below=5pt, font=\footnotesize] {$\pi r$};
+    \draw[decorate, decoration={brace, amplitude=5pt}] (-0.1,0) -- (-0.1,1.2) node[midway, left=5pt, font=\footnotesize] {$r$};
+  \end{scope}
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{6.8cm}{\textbf{Justificación.} Se divide el círculo en muchos sectores iguales y se reordenan alternados. Se obtiene una figura casi igual a un paralelogramo de base igual a la mitad de la longitud ($\pi r$) y altura $r$. Mientras más sectores, más exacta es la aproximación: $A=\pi r\cdot r=\pi r^2$.
+\medskip}
+\end{center}
+
+\begin{propiedad}
+\mbox{}
+\begin{enumerate}[A)]
+    \item Si el radio se multiplica por $k$, la longitud se multiplica por $k$ y el área por $k^2$.
+    \item Si se conoce el diámetro, se calcula primero $r=\dfrac{d}{2}$. Con $d=10$: $A=\pi\cdot5^2=25\pi$, \textbf{no} $100\pi$.
+\end{enumerate}
+\end{propiedad}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Radio $6$ cm: \ $A=36\pi\approx113{,}04$ cm$^2$.
+    \item Si $A=49\pi$ m$^2$, entonces $r^2=49$, $r=7$ m y $P=14\pi$ m.
+\end{enumerate}
+
+\begin{ejemplo}
+El área de un círculo es $78{,}5$ cm$^2$. Calcular su radio y su perímetro (usar $\pi\approx3{,}14$).
+\solucion
+\paso{1} $\pi r^2=78{,}5\Rightarrow r^2=\dfrac{78{,}5}{3{,}14}=25\Rightarrow r=5$ cm.
+
+\paso{2} $P=2\pi r=2\cdot3{,}14\cdot5=31{,}4$ cm.
+\end{ejemplo}
+
+\begin{ejemplo}[Comparar áreas]
+¿Cuántas veces es mayor el área de una pizza de $40$ cm de diámetro que la de una de $20$ cm?
+\solucion Los radios son $20$ y $10$ cm; el radio se duplica, por lo que el área se multiplica por $2^2=4$: $\dfrac{\pi\cdot400}{\pi\cdot100}=4$. ¡La pizza grande tiene el área de cuatro pequeñas, no de dos!
+\end{ejemplo}
+
+\section{Arco y sector circular}
+
+\begin{definicion}[Sector circular]
+Un \textbf{sector circular} es la región del círculo limitada por \textbf{dos radios} y el \textbf{arco} comprendido entre ellos. Su ángulo del centro $\alpha$ determina qué fracción del círculo representa: $\dfrac{\alpha}{360^\circ}$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0); \coordinate (A) at (0:2); \coordinate (B) at (75:2);
+  \draw[thick, azul!60] (O) circle (2);
+  \fill[verde!25] (O) -- (A) arc (0:75:2) -- cycle;
+  \draw[very thick] (A) -- (O) -- (B); \draw[line width=2pt] (A) arc (0:75:2);
+  \pic[angf=7mm]{angle=A--O--B}; \node at (37:1) {$\alpha$};
+  \node[font=\footnotesize] at (-0.25,1) {$r$}; \node[font=\footnotesize] at (1,-0.25) {$r$};
+  \node at (40:2.4) {$\ell$};
+  \node[pto] at (O) {}; \node[below left] at (O) {$O$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{8.2cm}{
+\begin{teorema}
+En una circunferencia de radio $r$, para un ángulo del centro $\alpha$ (en grados):
+\begin{itemize}
+    \item Longitud de arco: \ $\ell=\dfrac{\alpha}{360^\circ}\cdot2\pi r$
+    \item Área del sector: \ $A_s=\dfrac{\alpha}{360^\circ}\cdot\pi r^2$
+    \item Perímetro del sector: \ $P_s=2r+\ell$
+\end{itemize}
+\end{teorema}
+\medskip}
+\end{center}
+
+\begin{observacion}
+La longitud de arco y el área del sector son \textbf{directamente proporcionales} al ángulo del centro. Además se cumple $A_s=\dfrac{\ell\cdot r}{2}$.
+\end{observacion}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Ángulo del centro} & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ \\
+        \hline
+        \textbf{Fracción del círculo} & $\frac{1}{12}$ & $\frac{1}{8}$ & $\frac{1}{6}$ & $\frac{1}{4}$ (cuadrante) & $\frac{1}{2}$ (semicírculo) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Ejemplo:} Sector de radio $6$ cm y ángulo $120^\circ$ \ $\left(\frac{120}{360}=\frac13\right)$:
+\[
+\ell=\tfrac13\cdot2\pi\cdot6=4\pi \text{ cm}, \qquad A_s=\tfrac13\cdot\pi\cdot36=12\pi \text{ cm}^2, \qquad P_s=12+4\pi\approx24{,}56 \text{ cm}.
+\]
+
+\begin{ejemplo}[Encontrar el ángulo]
+Un arco de una circunferencia de radio $9$ cm mide $3\pi$ cm. ¿Cuál es su ángulo del centro?
+\solucion
+\paso{1} Se plantea $\dfrac{\alpha}{360^\circ}\cdot2\pi\cdot9=3\pi$, es decir, $\dfrac{\alpha}{360^\circ}\cdot18\pi=3\pi$.
+
+\paso{2} Se divide por $\pi$: $\dfrac{18\alpha}{360^\circ}=3\Rightarrow\alpha=\dfrac{3\cdot360^\circ}{18}=60^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}[El minutero]
+El minutero de un reloj mide $12$ cm. ¿Qué distancia recorre su punta en $20$ minutos y qué área barre?
+\solucion
+\paso{1} En $60$ minutos da una vuelta ($360^\circ$); en $20$ minutos recorre $\frac{20}{60}=\frac13$ de vuelta, es decir, $120^\circ$.
+
+\paso{2} Arco: $\ell=\frac13\cdot2\pi\cdot12=8\pi\approx25{,}1$ cm. \quad Área: $A_s=\frac13\cdot\pi\cdot144=48\pi\approx150{,}7$ cm$^2$.
+\end{ejemplo}
+
+\section{Segmento circular}
+
+\begin{definicion}[Segmento circular]
+Un \textbf{segmento circular} es la región del círculo limitada por una \textbf{cuerda} y el \textbf{arco} que ella subtiende.
+\end{definicion}
+
+\begin{teorema}
+El área de un segmento circular es el área del sector correspondiente \textbf{menos} el área del triángulo formado por los dos radios y la cuerda:
+\[
+A_{\text{seg}}=A_{\text{sector}}-A_{\triangle AOB}.
+\]
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0); \coordinate (A) at (10:2); \coordinate (B) at (100:2);
+  \draw[thick, azul!60] (O) circle (2);
+  \fill[rojo!25] (A) arc (10:100:2) -- cycle; \fill[azul!12] (O) -- (A) -- (B) -- cycle;
+  \draw[very thick] (A) -- (B); \draw[thick, dashed] (A) -- (O) -- (B); \recto{A}{O}{B}
+  \draw[line width=1.5pt] (A) arc (10:100:2);
+  \node[pto] at (O) {}; \node[below] at (O) {$O$}; \node[right] at (A) {$A$}; \node[above] at (B) {$B$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{8.2cm}{\textbf{Casos especiales:}
+\begin{itemize}
+    \item $\alpha=90^\circ$: el triángulo es rectángulo isósceles de catetos $r$:
+    \[A_{\text{seg}}=\frac{\pi r^2}{4}-\frac{r^2}{2}=\frac{r^2(\pi-2)}{4}\]
+    \item $\alpha=60^\circ$: el triángulo es equilátero de lado $r$:
+    \[A_{\text{seg}}=\frac{\pi r^2}{6}-\frac{r^2\sqrt3}{4}\]
+\end{itemize}
+El \textbf{perímetro} del segmento es la longitud del arco más la cuerda.
+\medskip}
+\end{center}
+
+\textbf{Ejemplo:} Segmento de radio $4$ cm y ángulo $90^\circ$: \ $A_{\text{seg}}=4\pi-8\approx4{,}56$ cm$^2$. La cuerda mide $\sqrt{4^2+4^2}=4\sqrt2$ y el arco $2\pi$, por lo que $P=2\pi+4\sqrt2\approx11{,}94$ cm.
+
+\begin{ejemplo}[Segmento de $60^\circ$]
+Calcular el área del segmento circular de radio $6$ cm y ángulo del centro $60^\circ$.
+\solucion
+\paso{1} Sector: $\dfrac{60}{360}\cdot\pi\cdot36=6\pi$ cm$^2$.
+
+\paso{2} El triángulo $AOB$ tiene dos lados iguales ($r$) y ángulo de $60^\circ$ entre ellos: es \textbf{equilátero} de lado $6$. Su área es $\dfrac{36\sqrt3}{4}=9\sqrt3$ cm$^2$.
+
+\paso{3} $A_{\text{seg}}=6\pi-9\sqrt3\approx18{,}85-15{,}59=3{,}26$ cm$^2$.
+\end{ejemplo}
+
+\section{Corona y trapecio circular}
+
+\begin{definicion}[Corona circular]
+Una \textbf{corona circular} es la región comprendida entre dos circunferencias \textbf{concéntricas} (de igual centro) de radios $R>r$. Su área es
+\[
+A=\pi R^2-\pi r^2=\pi(R^2-r^2).
+\]
+Un \textbf{trapecio circular} es la parte de una corona limitada por dos radios; si su ángulo es $\alpha$, su área es $\dfrac{\alpha}{360^\circ}\cdot\pi(R^2-r^2)$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \fill[verde!25, even odd rule] (0,0) circle (1.8) (0,0) circle (1);
+  \draw[very thick] (0,0) circle (1.8); \draw[very thick] (0,0) circle (1);
+  \draw[thick] (0,0) -- (30:1.8) node[pos=0.8, above, font=\scriptsize] {$R$};
+  \draw[thick] (0,0) -- (200:1) node[midway, above, font=\scriptsize] {$r$}; \node[pto] at (0,0) {};
+  \node at (0,-2.3) {\small Corona circular};
+  \begin{scope}[xshift=6cm, yshift=-1.6cm]
+    \fill[verde!25] (0,0) rectangle (3.2,3.2); \fill[white] (0,0) -- (3.2,0) arc (0:90:3.2) -- cycle;
+    \draw[very thick] (0,0) rectangle (3.2,3.2); \draw[very thick] (3.2,0) arc (0:90:3.2);
+    \node[below] at (1.6,0) {$4$};
+    \node at (1.6,-0.9) {\small Sombreado: $16-4\pi$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Regiones sombreadas con círculos}
+
+\begin{ejemplo}
+Calcular el área sombreada: un cuadrado de lado $4$ cm con cuatro cuartos de círculo de radio $2$ cm centrados en sus vértices (se sombrea lo que queda dentro del cuadrado y fuera de los cuartos de círculo).
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \fill[naranjo!35] (0,0) rectangle (4,4);
+  \foreach \x/\y/\a in {0/0/0, 4/0/90, 4/4/180, 0/4/270} \fill[white] (\x,\y) -- ++(\a:2) arc (\a:\a+90:2) -- cycle;
+  \foreach \x/\y/\a in {0/0/0, 4/0/90, 4/4/180, 0/4/270} \draw[thick] (\x,\y) ++(\a:2) arc (\a:\a+90:2);
+  \draw[very thick] (0,0) rectangle (4,4); \node[below] at (2,0) {$4$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Los cuatro cuartos de círculo de radio $2$ forman un círculo completo: área $\pi\cdot2^2=4\pi$.
+
+\paso{2} $A_{\text{sombreada}}=4^2-4\pi=16-4\pi\approx3{,}43$ cm$^2$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Calcular el área sombreada entre un semicírculo grande de diámetro $\overline{AB}=12$ cm y dos semicírculos pequeños de diámetros $\overline{AM}$ y $\overline{MB}$, con $M$ punto medio de $\overline{AB}$ (los pequeños están dentro del grande).
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \fill[naranjo!35] (6,0) arc (0:180:6) -- cycle; \fill[white] (0,0) arc (0:180:3) -- cycle; \fill[white] (6,0) arc (0:180:3) -- cycle;
+  \draw[very thick] (6,0) arc (0:180:6) -- cycle; \draw[thick] (0,0) arc (0:180:3); \draw[thick] (6,0) arc (0:180:3);
+  \node[below] at (-6,0) {$A$}; \node[below] at (0,0) {$M$}; \node[below] at (6,0) {$B$};
+\end{tikzpicture}
+\end{center}
+\solucion Semicírculo grande: $\frac12\pi\cdot6^2=18\pi$. Cada pequeño: $\frac12\pi\cdot3^2=4{,}5\pi$. Área sombreada: $18\pi-9\pi=9\pi\approx28{,}3$ cm$^2$. \textit{Curiosamente, el perímetro de la región es $6\pi+3\pi+3\pi=12\pi$.}
+\end{ejemplo}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Elementos y conceptos}
+\begin{enumerate}
+    \item \textbf{Identifica en la figura cada elemento y escribe su nombre.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \draw[very thick] (O) circle (2);
+  \draw[thick] (150:2) -- (330:2) node[pos=0.2, above, font=\small] {a)};
+  \draw[thick] (O) -- (80:2) node[pos=0.6, right, font=\small] {b)};
+  \draw[thick] (200:2) -- (280:2) node[midway, above right, font=\small] {c)};
+  \draw[thick] (2,-2.5) -- (2,2.5) node[above, font=\small] {d)};
+  \draw[thick] (-3,1.2) -- (3.2,2.4) node[right, font=\small] {e)};
+  \draw[line width=2.5pt, naranjo] (100:2) arc (100:140:2); \node at (120:2.45) {\small f)};
+  \node[pto] at (O) {}; \node[below] at (O) {\small g)};
+\end{tikzpicture}
+\hspace{0.8cm}
+\parbox[b]{5.5cm}{
+a) \resp \\[1.5ex]
+b) \resp \\[1.5ex]
+c) \resp \\[1.5ex]
+d) \resp \\[1.5ex]
+e) \resp \\[1.5ex]
+f) \resp \\[1.5ex]
+g) \resp
+\medskip}
+\end{center}
+
+    \item \textbf{Completa la tabla (expresa en función de $\pi$).}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Radio} & \textbf{Diámetro} & \textbf{Longitud de la circunferencia} & \textbf{Área del círculo} \\
+        \hline
+        $3$ cm & & & \\
+        \hline
+         & $14$ m & & \\
+        \hline
+         & & $20\pi$ cm & \\
+        \hline
+         & & & $81\pi$ cm$^2$ \\
+        \hline
+        $2{,}5$ m & & & \\
+        \hline
+         & $1$ km & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} El diámetro es una cuerda.
+    \item[b)] \underline{\hspace{0.8cm}} Toda cuerda es un diámetro.
+    \item[c)] \underline{\hspace{0.8cm}} Una recta tangente corta a la circunferencia en dos puntos.
+    \item[d)] \underline{\hspace{0.8cm}} $\pi$ es igual a $3{,}14$.
+    \item[e)] \underline{\hspace{0.8cm}} Si el radio de un círculo se duplica, su área se duplica.
+    \item[f)] \underline{\hspace{0.8cm}} Un punto a distancia $5$ del centro de una circunferencia de radio $4$ es exterior.
+    \item[g)] \underline{\hspace{0.8cm}} El área de un semicírculo de radio $r$ es $\frac{\pi r^2}{2}$.
+    \item[h)] \underline{\hspace{0.8cm}} Un ángulo inscrito mide el doble del ángulo del centro que subtiende el mismo arco.
+    \item[i)] \underline{\hspace{0.8cm}} Todo ángulo inscrito en una semicircunferencia es recto.
+\end{itemize}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Ángulos, longitudes y áreas}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{Calcula el valor de $x$ en cada circunferencia de centro $O$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \begin{scope}
+    \draw[thick] (0,0) circle (2); \coordinate (O) at (0,0); \coordinate (A) at (-20:2); \coordinate (B) at (80:2); \coordinate (P) at (220:2);
+    \draw[thick] (A) -- (O) -- (B); \draw[thick] (A) -- (P) -- (B); \node[pto] at (O) {};
+    \node[font=\scriptsize] at (30:0.6) {$100^\circ$}; \node[font=\scriptsize] at ($(P)+(25:0.85)$) {$x$};
+    \node at (0,-2.6) {a)};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm]
+    \draw[thick] (0,0) circle (2); \coordinate (O) at (0,0); \coordinate (A) at (-30:2); \coordinate (B) at (50:2); \coordinate (P) at (190:2);
+    \draw[thick] (A) -- (O) -- (B); \draw[thick] (A) -- (P) -- (B); \node[pto] at (O) {};
+    \node[font=\scriptsize] at (10:0.6) {$x$}; \node[font=\scriptsize] at ($(P)+(10:0.95)$) {$38^\circ$};
+    \node at (0,-2.6) {b)};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[thick] (0,0) circle (2); \coordinate (A) at (180:2); \coordinate (B) at (0:2); \coordinate (P) at (70:2);
+    \draw[thick] (A) -- (B); \draw[thick] (A) -- (P) -- (B); \node[pto] at (0,0) {};
+    \node[font=\scriptsize] at ($(A)+(28:0.9)$) {$35^\circ$}; \node[font=\scriptsize] at ($(B)+(150:0.8)$) {$x$};
+    \node at (0,-2.6) {c)};
+  \end{scope}
+  \begin{scope}[xshift=16.5cm]
+    \draw[thick] (0,0) circle (2); \coordinate (O) at (0,0); \coordinate (T) at (270:2);
+    \draw[thick] (-2.5,-2) -- (2.5,-2); \draw[thick] (O) -- (T); \draw[thick] (O) -- (2.2,-2); \recto{O}{T}{2.2,-2}
+    \node[font=\scriptsize] at (0.3,-0.8) {$x$}; \node[font=\scriptsize] at (1.55,-1.75) {$40^\circ$}; \node[pto] at (O) {};
+    \node at (0,-2.6) {d)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Calcula (expresa en función de $\pi$ y luego aproxima con $\pi\approx3{,}14$).}
+
+\begin{enumerate}
+    \item La longitud y el área de un círculo de radio $8$ cm.
+    \item La longitud y el área de un círculo de diámetro $14$ m.
+    \item El área de un círculo cuya circunferencia mide $30\pi$ cm.
+    \item El radio de un círculo de área $144\pi$ cm$^2$.
+    \item La longitud de arco, el área y el perímetro de un sector de radio $9$ cm y ángulo $40^\circ$.
+    \item El ángulo del centro de un sector de radio $10$ cm y área $25\pi$ cm$^2$.
+    \item El área y el perímetro de un semicírculo de diámetro $20$ cm (el perímetro incluye el diámetro).
+    \item El área de un segmento circular de radio $6$ cm y ángulo del centro $90^\circ$.
+    \item El área de un segmento circular de radio $4$ cm y ángulo del centro $60^\circ$.
+    \item El área de una corona circular de radios $5$ cm y $3$ cm.
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 3: Regiones sombreadas}
+\begin{enumerate}
+    \setcounter{enumi}{5}
+    \item \textbf{Calcula el área y el perímetro de cada región sombreada (medidas en cm).}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \begin{scope}
+    \fill[naranjo!35] (0,0) rectangle (4,4); \fill[white] (2,2) circle (2); \draw[very thick] (0,0) rectangle (4,4); \draw[thick] (2,2) circle (2);
+    \node[below] at (2,0) {$10$}; \node at (2,-1.5) {a)};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \fill[naranjo!35] (0,0) -- (4,0) arc (0:90:4) -- cycle; \draw[very thick] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+    \node[below] at (2,0) {$6$}; \node at (2,-1.5) {b)};
+  \end{scope}
+  \begin{scope}[xshift=12cm]
+    \fill[naranjo!35] (0,0) rectangle (4,4); \fill[white] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+    \draw[very thick] (0,0) rectangle (4,4); \draw[thick] (4,0) arc (0:90:4);
+    \node[below] at (2,0) {$8$}; \node at (2,-1.5) {c)};
+  \end{scope}
+  \begin{scope}[xshift=18cm]
+    \fill[naranjo!35] (2,2) circle (2); \fill[white] (2,3) circle (1); \fill[white] (2,1) circle (1);
+    \draw[very thick] (2,2) circle (2); \draw[thick] (2,3) circle (1); \draw[thick] (2,1) circle (1);
+    \draw[aux] (2,0) -- (2,4); \node[right] at (2,0.5) {\scriptsize $12$}; \node at (2,-1.5) {d)};
+  \end{scope}
+  \begin{scope}[xshift=24cm]
+    \fill[naranjo!35] (0,0) rectangle (6,3); \fill[white] (3,3) circle (3);
+    \draw[very thick] (0,0) rectangle (6,3); \draw[thick] (0,3) arc (180:360:3);
+    \node[below] at (3,0) {$12$}; \node at (3,-1.5) {e)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\textit{En a) el círculo es tangente a los lados; en d) los círculos pequeños tienen como diámetro la mitad del diámetro grande; en e) el semicírculo tiene como diámetro el lado superior del rectángulo de $12\times6$.}
+
+\medskip
+\cuadro[11cm]
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Problemas de aplicación}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Una rueda de bicicleta tiene $35$ cm de radio. ¿Cuántos metros avanza al dar $100$ vueltas? ¿Cuántas vueltas debe dar para recorrer $1$ km?
+
+    \cuadro
+\bigskip
+
+    \item Una pizza de $30$ cm de diámetro se corta en $8$ trozos iguales. Calcula el área y el perímetro de cada trozo.
+
+    \cuadro
+\bigskip
+
+    \item El minutero de un reloj mide $15$ cm. ¿Qué distancia recorre su punta en $45$ minutos? ¿Qué área barre?
+
+    \cuadro
+\newpage
+
+    \item ¿Cuántas veces mayor es el área de un círculo de radio $12$ cm que la de un círculo de radio $4$ cm? Justifica con una propiedad.
+
+    \cuadro
+\bigskip
+
+    \item Desde un punto $P$ exterior se trazan dos tangentes a una circunferencia de radio $5$ cm, cuyo centro está a $13$ cm de $P$. Calcula la longitud de cada tangente.
+
+    \cuadro
+\bigskip
+
+    \item Un triángulo rectángulo de catetos $6$ y $8$ cm está inscrito en una circunferencia. Calcula el área del círculo. \textit{(Sugerencia: ¿qué es la hipotenusa para la circunferencia?)}
+
+    \cuadro
+\newpage
+
+    \item Una plaza circular de $20$ m de radio tiene un camino de $2$ m de ancho alrededor (por fuera). Calcula el área del camino.
+
+    \cuadro
+\bigskip
+
+    \item Un aspersor de riego cubre un sector circular de $120^\circ$ y $6$ m de alcance. ¿Qué área riega? ¿Cuántos aspersores iguales se necesitan para regar un círculo completo?
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

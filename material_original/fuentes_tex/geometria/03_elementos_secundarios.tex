@@ -1,0 +1,804 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$3: Elementos secundarios del triángulo}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender los conceptos de \textbf{punto medio}, \textbf{simetral}, \textbf{bisectriz} y \textbf{distancia de un punto a una recta}.
+    \item Definir y trazar los \textbf{elementos secundarios} del triángulo: alturas, simetrales, bisectrices, transversales de gravedad y medianas.
+    \item Reconocer los \textbf{puntos notables} (ortocentro, circuncentro, incentro y baricentro) y demostrar sus propiedades.
+    \item Aplicar las propiedades de los elementos secundarios en el cálculo de ángulos y segmentos.
+\end{itemize}
+\bigskip
+
+\section{Conceptos previos}
+
+\begin{definicion}[Punto medio]
+El \textbf{punto medio} $M$ de un segmento $\overline{PQ}$ es el punto del segmento que lo divide en dos segmentos congruentes: $\overline{PM}=\overline{MQ}=\dfrac{\overline{PQ}}{2}$.
+\end{definicion}
+
+\begin{definicion}[Distancia de un punto a una recta]
+La \textbf{distancia} de un punto $P$ a una recta $L$ es la longitud del segmento \textbf{perpendicular} trazado desde $P$ hasta $L$. El punto donde la perpendicular corta a $L$ se llama \textbf{pie de la perpendicular}.
+\end{definicion}
+
+\begin{definicion}[Lugar geométrico]
+Un \textbf{lugar geométrico} es el conjunto de \textbf{todos} los puntos del plano que cumplen una misma propiedad.
+\end{definicion}
+
+\begin{definicion}[Simetral]
+La \textbf{simetral} (o mediatriz) de un segmento $\overline{PQ}$ es la recta \textbf{perpendicular} a $\overline{PQ}$ que pasa por su \textbf{punto medio}.
+\end{definicion}
+
+\begin{teorema}[Simetral como lugar geométrico]
+Un punto pertenece a la simetral de $\overline{PQ}$ si y solo si está a la \textbf{misma distancia} de $P$ y de $Q$.
+\end{teorema}
+
+\begin{definicion}[Bisectriz]
+La \textbf{bisectriz} de un ángulo es el rayo que parte del vértice y divide al ángulo en dos ángulos congruentes.
+\end{definicion}
+
+\begin{teorema}[Bisectriz como lugar geométrico]
+Un punto interior de un ángulo pertenece a su bisectriz si y solo si está a la \textbf{misma distancia} de los dos lados del ángulo.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (P) at (0,0); \coordinate (Q) at (4,0); \coordinate (X) at (2,2);
+  \draw[thick] (P) -- (Q); \node[pto] at (P) {}; \node[pto] at (Q) {};
+  \node[below] at (P) {$P$}; \node[below] at (Q) {$Q$};
+  \draw[very thick] (2,-0.8) -- (2,2.7) node[above] {\small simetral};
+  \draw[l1] (P) -- (2,0); \draw[l1] (2,0) -- (Q); \draw (2,0) rectangle (2.2,0.2);
+  \draw[aux] (P) -- (X) -- (Q); \node[pto] at (X) {}; \node[right] at (X) {$X$};
+  \node at (2,-1.3) {\small $\overline{XP}=\overline{XQ}$};
+  \begin{scope}[xshift=7cm]
+    \coordinate (O) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (60:4); \coordinate (Y) at (30:2.6);
+    \draw[thick] (A) -- (O) -- (B); \draw[very thick] (O) -- (30:4.2) node[right] {\small bisectriz};
+    \pic[ang=9mm]{angle=A--O--Y}; \pic[ang=11mm]{angle=Y--O--B};
+    \coordinate (F1) at ($(O)!(Y)!(A)$); \coordinate (F2) at ($(O)!(Y)!(B)$);
+    \draw[aux] (Y) -- (F1); \draw[aux] (Y) -- (F2); \recto{O}{F1}{Y} \recto{O}{F2}{Y}
+    \node[pto] at (Y) {}; \node[right] at (Y) {$Y$};
+    \node at (2,-1.3) {\small $Y$ equidista de ambos lados};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}[Elementos secundarios y puntos notables]
+Los \textbf{elementos secundarios} de un triángulo son rectas o segmentos que se trazan a partir de sus elementos primarios. Hay tres de cada tipo y, en cada caso, las tres son \textbf{concurrentes}: se cortan en un mismo punto, llamado \textbf{punto notable}.
+\end{definicion}
+
+\subsection*{Construcciones con regla y compás}
+
+\textbf{Construcción de la simetral de $\overline{PQ}$:}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (P) at (0,0); \coordinate (Q) at (4,0);
+  \draw[thick] (P) -- (Q); \node[pto] at (P) {}; \node[pto] at (Q) {}; \node[below left] at (P) {$P$}; \node[below right] at (Q) {$Q$};
+  \draw[thin, gray] (P) ++(35:2.8) arc (35:55:2.8); \draw[thin, gray] (P) ++(-35:2.8) arc (-35:-55:2.8);
+  \draw[thin, gray] (Q) ++(125:2.8) arc (125:145:2.8); \draw[thin, gray] (Q) ++(215:2.8) arc (215:235:2.8);
+  \coordinate (X) at (2,1.96); \coordinate (Y) at (2,-1.96);
+  \node[pto] at (X) {}; \node[pto] at (Y) {}; \node[right] at (X) {$X$}; \node[right] at (Y) {$Y$};
+  \draw[very thick] (2,-2.6) -- (2,2.6) node[above] {\small simetral};
+  \node[pto] at (2,0) {}; \node[below right] at (2,0) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\paso{1} Con centro en $P$ y una abertura de compás \textbf{mayor que la mitad} de $\overline{PQ}$, se traza un arco por arriba y otro por abajo del segmento.
+
+\paso{2} Sin cambiar la abertura, se repite con centro en $Q$. Los arcos se cortan en dos puntos $X$ e $Y$.
+
+\paso{3} La recta $\overleftrightarrow{XY}$ es la simetral de $\overline{PQ}$, y su intersección con el segmento es el punto medio $M$.
+
+\textbf{Construcción de la bisectriz de $\angle AOB$:}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (O) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (60:4);
+  \draw[thick] (A) -- (O) -- (B); \node[below left] at (O) {$O$}; \node[below] at (A) {$A$}; \node[left] at (B) {$B$};
+  \draw[thin, gray] (O) ++(-8:1.8) arc (-8:68:1.8);
+  \coordinate (R) at (0:1.8); \coordinate (S) at (60:1.8); \node[pto] at (R) {}; \node[pto] at (S) {};
+  \node[below] at (R) {$R$}; \node[left] at (S) {$S$};
+  \draw[thin, gray] (R) ++(45:1.7) arc (45:80:1.7); \draw[thin, gray] (S) ++(-20:1.7) arc (-20:15:1.7);
+  \coordinate (T) at (30:3); \node[pto] at (T) {}; \node[above] at (T) {$T$};
+  \draw[very thick] (O) -- (30:4.4) node[right] {\small bisectriz};
+\end{tikzpicture}
+\end{center}
+
+\paso{1} Con centro en $O$ se traza un arco que corte a ambos lados en $R$ y $S$.
+
+\paso{2} Con centro en $R$ y luego en $S$, con la misma abertura, se trazan dos arcos que se corten en un punto $T$.
+
+\paso{3} El rayo $\overrightarrow{OT}$ es la bisectriz de $\angle AOB$.
+
+\section{Alturas y ortocentro}
+
+\begin{definicion}[Altura]
+Una \textbf{altura} de un triángulo es el segmento \textbf{perpendicular} trazado desde un vértice hasta la recta que contiene al lado opuesto. Se denotan $h_a$, $h_b$ y $h_c$ (la altura $h_a$ se traza desde $A$ hasta el lado $a$).
+\end{definicion}
+
+\begin{teorema}[Ortocentro]
+Las tres alturas de un triángulo (o sus prolongaciones) se cortan en un mismo punto llamado \textbf{ortocentro}, denotado $H$.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
+  \coordinate (Hc) at (2,0); \coordinate (Ha) at (3,3); \coordinate (Hb) at (1.2,2.4); \coordinate (H) at (2,2);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (C) -- (Hc) node[pos=0.25, right, font=\footnotesize] {$h_c$};
+  \draw[thick] (A) -- (Ha) node[pos=0.75, below right, font=\footnotesize] {$h_a$};
+  \draw[thick] (B) -- (Hb) node[pos=0.3, above, font=\footnotesize] {$h_b$};
+  \recto{B}{Hc}{C} \recto{C}{Ha}{A} \recto{A}{Hb}{B}
+  \node[pto] at (H) {}; \node[left] at (H) {$H$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node at (3,-0.8) {\small Acutángulo: $H$ interior};
+  \begin{scope}[xshift=7.8cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (0,2.4);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \recto{B}{A}{C}
+    \draw[thick] (A) -- ($(B)!(A)!(C)$);
+    \node[pto] at (A) {}; \node[below left] at (A) {$H$};
+    \node[align=center] at (1.5,-0.9) {\small Rectángulo:\\ \small $H$ en el vértice recto};
+  \end{scope}
+  \begin{scope}[xshift=13.6cm, yshift=1.6cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (-1,1.5); \coordinate (H) at (-1,-2.667);
+    \draw[fig] (A) -- (B) -- (C) -- cycle;
+    \draw[aux] (A) -- (-1.3,0); \draw[aux] (A) -- (1.1,-1.65);
+    \draw[thick] (C) -- (H); \draw[thick] (A) -- (H); \draw[thick] (B) -- (H);
+    \node[pto] at (H) {}; \node[left] at (H) {$H$};
+    \node at (1.3,-3.2) {\small Obtusángulo: $H$ exterior};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Propiedad} & \textbf{Expresión} \\
+        \hline
+        Ubicación del ortocentro & \makecell{Interior (acutángulo), en el vértice recto (rectángulo),\\ exterior (obtusángulo)} \\
+        \hline
+        Área del triángulo & $A=\dfrac{a\cdot h_a}{2}=\dfrac{b\cdot h_b}{2}=\dfrac{c\cdot h_c}{2}$ \\
+        \hline
+        Triángulo rectángulo & Los catetos son dos de sus alturas \\
+        \hline
+        Altura del equilátero de lado $a$ & $h=\dfrac{a\sqrt3}{2}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\explicacion{La altura mide ``qué tan alto'' es el triángulo respecto de una base. Para trazarla se apoya la escuadra sobre el lado (o su prolongación) y se desliza hasta que el otro borde pase por el vértice opuesto. En un triángulo obtusángulo, dos de las alturas caen \textbf{fuera} del triángulo, por eso hay que prolongar los lados.}
+
+\begin{ejemplo}
+Un triángulo tiene lados $a=10$ cm y $b=8$ cm, y la altura $h_a$ mide $6$ cm. Calcular su área y la altura $h_b$.
+\solucion
+\paso{1} Área con la base $a$: $A=\dfrac{a\cdot h_a}{2}=\dfrac{10\cdot6}{2}=30$ cm$^2$.
+
+\paso{2} El área es la misma con cualquier base: $30=\dfrac{b\cdot h_b}{2}=\dfrac{8\cdot h_b}{2}$.
+
+\paso{3} $4h_b=30\Rightarrow h_b=7{,}5$ cm. Observa que \textbf{al lado menor le corresponde la altura mayor}.
+\end{ejemplo}
+
+\section{Simetrales y circuncentro}
+
+\begin{definicion}[Simetral de un triángulo]
+Las \textbf{simetrales} de un triángulo son las simetrales de sus tres lados. Se denotan $S_a$, $S_b$ y $S_c$.
+\end{definicion}
+
+\begin{teorema}[Circuncentro]
+Las tres simetrales de un triángulo se cortan en un mismo punto $O$, llamado \textbf{circuncentro}, que está a la misma distancia de los tres vértices. Por eso $O$ es el centro de la \textbf{circunferencia circunscrita} al triángulo (la que pasa por sus tres vértices), cuyo radio es $R=\overline{OA}=\overline{OB}=\overline{OC}$.
+\end{teorema}
+\begin{proof}
+Sea $O$ el punto donde se cortan $S_c$ y $S_b$. Como $O\in S_c$, se tiene $\overline{OA}=\overline{OB}$; como $O\in S_b$, se tiene $\overline{OA}=\overline{OC}$. Luego $\overline{OB}=\overline{OC}$, es decir, $O$ también pertenece a $S_a$. Las tres simetrales pasan por $O$ y este equidista de los tres vértices.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (O) at (3,1);
+  \draw[thick] (O) circle ({sqrt(10)});
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (3,-0.8) -- (3,3.3); \draw[thick] (-0.6,2.8) -- (3.8,0.6); \draw[thick] (1.4,-0.6) -- (5,3);
+  \draw[l1] (A) -- (3,0); \draw[l1] (3,0) -- (B);
+  \draw[l2] (A) -- (1,2); \draw[l2] (1,2) -- (C);
+  \draw[l3] (B) -- (4,2); \draw[l3] (4,2) -- (C);
+  \draw[aux] (O) -- (C) node[midway, right, font=\scriptsize] {$R$};
+  \node[pto] at (O) {}; \node[below right] at (O) {$O$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{7.5cm}{
+\begin{itemize}
+    \item El circuncentro está en el \textbf{interior} si el triángulo es acutángulo, en el \textbf{punto medio de la hipotenusa} si es rectángulo, y en el \textbf{exterior} si es obtusángulo.
+    \item En todo triángulo rectángulo: $R=\dfrac{c}{2}$ (mitad de la hipotenusa).
+    \item Las simetrales \textbf{no necesariamente} pasan por los vértices.
+\end{itemize}
+\medskip}
+\end{center}
+
+\begin{ejemplo}[Aplicación]
+Se quiere ubicar una antena que esté a la \textbf{misma distancia} de tres pueblos $A$, $B$ y $C$. ¿Dónde debe instalarse?
+\solucion Los puntos que equidistan de $A$ y $B$ están en la simetral de $\overline{AB}$; los que equidistan de $B$ y $C$, en la simetral de $\overline{BC}$. El único punto que equidista de los tres es la intersección de las simetrales: el \textbf{circuncentro} del triángulo $ABC$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Un triángulo rectángulo tiene catetos de $5$ y $12$ cm. Calcular el radio de la circunferencia circunscrita.
+\solucion
+\paso{1} Hipotenusa: $c=\sqrt{5^2+12^2}=\sqrt{169}=13$ cm.
+
+\paso{2} En un triángulo rectángulo el circuncentro es el punto medio de la hipotenusa, por lo que $R=\dfrac{c}{2}=6{,}5$ cm.
+\end{ejemplo}
+
+\section{Bisectrices e incentro}
+
+\begin{definicion}[Bisectriz de un triángulo]
+Las \textbf{bisectrices} de un triángulo son las bisectrices de sus tres ángulos interiores, consideradas como segmentos desde el vértice hasta el lado opuesto. Se denotan $b_\alpha$, $b_\beta$ y $b_\gamma$.
+\end{definicion}
+
+\begin{teorema}[Incentro]
+Las tres bisectrices de un triángulo se cortan en un mismo punto $I$, llamado \textbf{incentro}, que está a la misma distancia de los tres lados. Por eso $I$ es el centro de la \textbf{circunferencia inscrita} (tangente a los tres lados), cuyo radio $r$ es esa distancia.
+\end{teorema}
+\begin{proof}
+Sea $I$ el punto donde se cortan $b_\alpha$ y $b_\beta$. Como $I\in b_\alpha$, equidista de los lados $b$ y $c$; como $I\in b_\beta$, equidista de los lados $a$ y $c$. Luego equidista de $a$ y $b$, y por lo tanto pertenece a $b_\gamma$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (I) at (2.408,1.488);
+  \coordinate (D) at (3.708,2.292); \coordinate (E) at (1.029,2.059); \coordinate (F) at (2.649,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (I) circle (1.488);
+  \draw[thick] (A) -- (D); \draw[thick] (B) -- (E); \draw[thick] (C) -- (F);
+  \pic[ang=7mm]{angle=B--A--I}; \pic[ang=8mm]{angle=I--A--C};
+  \pic[ang=7mm]{angle=I--B--A}; \pic[ang=8mm]{angle=C--B--I};
+  \draw[aux] (I) -- (2.408,0) node[midway, right, font=\scriptsize] {$r$}; \recto{A}{2.408,0}{I}
+  \node[pto] at (I) {}; \node[above right] at (I) {$I$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{7.5cm}{
+\begin{itemize}
+    \item El incentro está \textbf{siempre en el interior} del triángulo.
+    \item Radio inscrito: $r=\dfrac{A}{s}$, donde $A$ es el área y $s$ el semiperímetro.
+\end{itemize}
+\medskip}
+\end{center}
+
+\begin{teorema}[Ángulo entre dos bisectrices]
+El ángulo que forman en el incentro las bisectrices de $\alpha$ y $\beta$ mide \quad $\angle AIB=90^\circ+\dfrac{\gamma}{2}$.
+\end{teorema}
+\begin{proof}
+En el $\triangle AIB$: $\angle AIB=180^\circ-\dfrac{\alpha}{2}-\dfrac{\beta}{2}=180^\circ-\dfrac{\alpha+\beta}{2}=180^\circ-\dfrac{180^\circ-\gamma}{2}=90^\circ+\dfrac{\gamma}{2}$.
+\end{proof}
+
+\begin{teorema}[Teorema de la bisectriz]
+La bisectriz de un ángulo interior divide al lado opuesto en dos segmentos proporcionales a los lados que forman dicho ángulo. Si $b_\gamma$ corta a $\overline{AB}$ en $F$: \quad $\dfrac{\overline{AF}}{\overline{FB}}=\dfrac{b}{a}$.
+\end{teorema}
+
+\begin{ejemplo}
+En un $\triangle ABC$, la bisectriz de $\gamma$ corta a $\overline{AB}$ en $F$. Si $a=12$, $b=8$ y $c=15$, calcular $\overline{AF}$ y $\overline{FB}$.
+\solucion
+\paso{1} Por el teorema de la bisectriz: $\dfrac{\overline{AF}}{\overline{FB}}=\dfrac{b}{a}=\dfrac{8}{12}=\dfrac{2}{3}$.
+
+\paso{2} Se reparte $c=15$ en la razón $2:3$: $\overline{AF}=2k$, $\overline{FB}=3k$, con $5k=15\Rightarrow k=3$.
+
+\paso{3} $\overline{AF}=6$ y $\overline{FB}=9$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Calcular el radio de la circunferencia inscrita en un triángulo de lados $13$, $14$ y $15$, sabiendo que su área es $84$.
+\solucion $s=\dfrac{13+14+15}{2}=21$ y $r=\dfrac{A}{s}=\dfrac{84}{21}=4$.
+\end{ejemplo}
+
+\section{Transversales de gravedad y baricentro}
+
+\begin{definicion}[Transversal de gravedad]
+Una \textbf{transversal de gravedad} es el segmento que une un vértice con el \textbf{punto medio del lado opuesto}. Se denotan $t_a$, $t_b$ y $t_c$. Los puntos medios de los lados se denotan $M_a$, $M_b$ y $M_c$.
+\end{definicion}
+
+\begin{teorema}[Baricentro]
+Las tres transversales de gravedad se cortan en un punto $G$, llamado \textbf{centro de gravedad} o \textbf{baricentro}, que divide a cada transversal en la razón $2:1$, medida desde el vértice:
+\[
+\overline{AG}=2\cdot\overline{GM_a}, \qquad \overline{AG}=\frac{2}{3}\,t_a, \qquad \overline{GM_a}=\frac{1}{3}\,t_a.
+\]
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (G) at (2.667,1.333);
+  \coordinate (Ma) at (4,2); \coordinate (Mb) at (1,2); \coordinate (Mc) at (3,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[l1] (A) -- (Mc); \draw[l1] (Mc) -- (B); \draw[l2] (A) -- (Mb); \draw[l2] (Mb) -- (C); \draw[l3] (B) -- (Ma); \draw[l3] (Ma) -- (C);
+  \draw[thick] (A) -- (Ma); \draw[thick] (B) -- (Mb); \draw[thick] (C) -- (Mc);
+  \node[pto] at (G) {}; \node[above left] at (G) {$G$};
+  \foreach \p in {Ma,Mb,Mc} \node[pto] at (\p) {};
+  \node[above right, font=\scriptsize] at (Ma) {$M_a$}; \node[above left, font=\scriptsize] at (Mb) {$M_b$}; \node[below, font=\scriptsize] at (Mc) {$M_c$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (A) -- (G) node[midway, below right, font=\scriptsize] {$2k$};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (G) -- (Ma) node[midway, below right, font=\scriptsize] {$k$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{7.5cm}{
+\begin{itemize}
+    \item El baricentro está \textbf{siempre en el interior} del triángulo; es su \textbf{punto de equilibrio}.
+    \item Cada transversal divide al triángulo en \textbf{dos triángulos de igual área} (igual base y misma altura).
+    \item Las tres transversales lo dividen en \textbf{seis triángulos de igual área}.
+    \item En un triángulo rectángulo, la transversal a la hipotenusa mide $t_c=\dfrac{c}{2}$.
+\end{itemize}
+\medskip}
+\end{center}
+
+\begin{propiedad}[Baricentro en coordenadas]
+Si los vértices son $A(x_1,y_1)$, $B(x_2,y_2)$ y $C(x_3,y_3)$, el baricentro es el \textbf{promedio} de los vértices:
+\[
+G=\left(\frac{x_1+x_2+x_3}{3},\ \frac{y_1+y_2+y_3}{3}\right).
+\]
+\end{propiedad}
+
+\begin{ejemplo}
+Para $A(0,0)$, $B(6,0)$ y $C(2,4)$: $G=\left(\dfrac{0+6+2}{3},\dfrac{0+0+4}{3}\right)=\left(\dfrac83,\dfrac43\right)$, que coincide con el punto marcado en la figura anterior.
+\end{ejemplo}
+
+\begin{ejemplo}
+En el $\triangle ABC$, $G$ es el baricentro y $\overline{GM_b}=5$ cm. Calcular $\overline{BG}$ y $t_b$.
+\solucion
+\paso{1} $G$ divide a $t_b$ en razón $2:1$ desde el vértice: $\overline{BG}=2\cdot\overline{GM_b}=10$ cm.
+
+\paso{2} $t_b=\overline{BG}+\overline{GM_b}=10+5=15$ cm.
+\end{ejemplo}
+
+\section{Medianas (segmentos medios)}
+
+\begin{definicion}[Mediana]
+Una \textbf{mediana} (o segmento medio) de un triángulo es el segmento que une los \textbf{puntos medios de dos lados}. Las tres medianas forman el \textbf{triángulo medial}.
+\end{definicion}
+
+\begin{teorema}[Teorema de la mediana]
+Toda mediana de un triángulo es \textbf{paralela} al tercer lado y mide la \textbf{mitad} de él: \quad $\overline{M_aM_b}\parallel\overline{AB}$ \ y \ $\overline{M_aM_b}=\dfrac{c}{2}$.
+\end{teorema}
+
+\begin{corolario}
+Las tres medianas dividen al triángulo en \textbf{cuatro triángulos congruentes}; cada uno tiene la cuarta parte del área del original, y el perímetro del triángulo medial es la mitad del perímetro original.
+\end{corolario}
+
+\begin{observacion}
+No se debe confundir la \textbf{mediana} (une dos puntos medios) con la \textbf{transversal de gravedad} (une un vértice con el punto medio del lado opuesto). En algunos textos a la transversal de gravedad se le llama ``mediana''.
+\end{observacion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
+  \coordinate (Ma) at (4,2); \coordinate (Mb) at (1,2); \coordinate (Mc) at (3,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \fill[rojo!25] (Ma) -- (Mb) -- (Mc) -- cycle;
+  \draw[very thick, paralela=0.6] (Mb) -- (Ma); \draw[very thick] (Mb) -- (Mc) -- (Ma);
+  \draw[very thick, paralela=0.6] (A) -- (B);
+  \foreach \p in {Ma,Mb,Mc} \node[pto] at (\p) {};
+  \node[above right, font=\scriptsize] at (Ma) {$M_a$}; \node[above left, font=\scriptsize] at (Mb) {$M_b$}; \node[below, font=\scriptsize] at (Mc) {$M_c$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node at (1.5,0.6) {\small I}; \node at (4.5,0.6) {\small II}; \node at (2.2,2.8) {\small III}; \node at (2.7,1.3) {\small IV};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{7cm}{Las tres medianas dividen al triángulo en cuatro triángulos congruentes (I, II, III y IV). El triángulo medial (IV, sombreado) tiene la cuarta parte del área de $ABC$.
+\medskip}
+\end{center}
+
+\begin{ejemplo}
+Los lados de un triángulo miden $8$, $12$ y $14$ cm y su área es $A$. Calcular el perímetro y el área del triángulo medial.
+\solucion Cada mediana mide la mitad del lado paralelo: $4$, $6$ y $7$ cm. El perímetro es $17$ cm (la mitad de $34$) y el área es $\dfrac{A}{4}$.
+\end{ejemplo}
+
+\section{Casos especiales y recta de Euler}
+
+\begin{teorema}[Triángulos isósceles y equiláteros]
+\mbox{}
+\begin{enumerate}[A)]
+    \item En un triángulo isósceles, la altura, la bisectriz, la simetral y la transversal de gravedad correspondientes a la \textbf{base} coinciden.
+    \item En un triángulo equilátero, los cuatro elementos correspondientes a cada lado coinciden, y los cuatro puntos notables son el \textbf{mismo punto}.
+\end{enumerate}
+\end{teorema}
+
+\begin{teorema}[Recta de Euler]
+En todo triángulo no equilátero, el ortocentro $H$, el baricentro $G$ y el circuncentro $O$ son \textbf{colineales}, y además $\overline{HG}=2\cdot\overline{GO}$. La recta que los contiene se llama \textbf{recta de Euler}.
+\end{teorema}
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Elemento} & \textbf{Se traza desde\dots} & \textbf{Punto notable} & \textbf{Propiedad} \\
+        \hline
+        Altura & vértice, $\perp$ al lado opuesto & Ortocentro $H$ & Puede ser exterior \\
+        \hline
+        Simetral & punto medio, $\perp$ al lado & Circuncentro $O$ & Equidista de los vértices \\
+        \hline
+        Bisectriz & vértice, divide al ángulo & Incentro $I$ & Equidista de los lados \\
+        \hline
+        Transversal & vértice al punto medio opuesto & Baricentro $G$ & Razón $2:1$ \\
+        \hline
+        Mediana & punto medio a punto medio & --- & Paralela y mitad del lado \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Si $t_a=18$ cm, entonces $\overline{AG}=\frac{2}{3}\cdot18=12$ cm y $\overline{GM_a}=6$ cm.
+    \item Si $\alpha=70^\circ$ y $\beta=50^\circ$, entonces $\gamma=60^\circ$ y $\angle AIB=90^\circ+30^\circ=120^\circ$.
+    \item En un triángulo rectángulo de catetos $6$ y $8$, la hipotenusa mide $10$; el radio circunscrito es $R=5$ y la transversal a la hipotenusa mide $5$.
+    \item Si los lados de un triángulo miden $8$, $12$ y $14$ cm, el triángulo medial tiene lados $4$, $6$ y $7$ cm y perímetro $17$ cm.
+    \item En el triángulo de lados $6$, $8$ y $10$: $A=24$, $s=12$ y $r=\frac{24}{12}=2$.
+\end{enumerate}
+
+\subsection*{¿Qué elemento uso?}
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|l|l|}
+        \hline
+        \rowcolor{azulC} \textbf{Si el problema pide\dots} & \textbf{Se usa\dots} \\
+        \hline
+        un punto a igual distancia de tres \textbf{puntos} (vértices) & las simetrales (circuncentro) \\
+        \hline
+        un punto a igual distancia de tres \textbf{rectas} (lados) & las bisectrices (incentro) \\
+        \hline
+        el punto de equilibrio o ``centro de masa'' & las transversales de gravedad (baricentro) \\
+        \hline
+        calcular el área o una distancia perpendicular & las alturas \\
+        \hline
+        un segmento paralelo a un lado que mide su mitad & las medianas \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Reconocer los elementos secundarios}
+\begin{enumerate}
+    \item \textbf{Completa la tabla.}
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Punto notable} & \textbf{Elementos que lo forman} & \textbf{¿Equidista de\dots?} & \textbf{Circunferencia asociada} \\
+        \hline
+        Ortocentro & & & \\
+        \hline
+        Circuncentro & & & \\
+        \hline
+        Incentro & & & \\
+        \hline
+        Baricentro & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Identifica qué elemento secundario está trazado en cada triángulo (las marcas indican igualdades).}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \begin{scope}
+    \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1,2.4); \coordinate (D) at (1,0);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick] (C) -- (D); \recto{B}{D}{C}
+    \node at (1.7,-0.7) {a) \resp};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1,2.4); \coordinate (D) at (1.7,0);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick] (C) -- (D); \draw[l1] (A) -- (D); \draw[l1] (D) -- (B);
+    \node at (1.7,-0.7) {b) \resp};
+  \end{scope}
+  \begin{scope}[xshift=9.2cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1,2.4);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick] (1.7,-0.3) -- (1.7,2); \draw[l1] (A) -- (1.7,0); \draw[l1] (1.7,0) -- (B); \draw (1.7,0) rectangle (1.9,0.2);
+    \node at (1.7,-0.7) {c) \resp};
+  \end{scope}
+  \begin{scope}[xshift=13.8cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1,2.4); \coordinate (M) at (0.5,1.2); \coordinate (N) at (2.2,1.2);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick] (M) -- (N);
+    \draw[l1] (A) -- (M); \draw[l1] (M) -- (C); \draw[l2] (C) -- (N); \draw[l2] (N) -- (B);
+    \node at (1.7,-0.7) {d) \resp};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} El incentro puede estar fuera del triángulo.
+    \item[b)] \underline{\hspace{0.8cm}} En un triángulo obtusángulo, el ortocentro es exterior.
+    \item[c)] \underline{\hspace{0.8cm}} La simetral de un lado siempre pasa por el vértice opuesto.
+    \item[d)] \underline{\hspace{0.8cm}} El baricentro divide a cada transversal en dos partes iguales.
+    \item[e)] \underline{\hspace{0.8cm}} En un triángulo rectángulo, el circuncentro es el punto medio de la hipotenusa.
+    \item[f)] \underline{\hspace{0.8cm}} Una mediana mide la mitad del lado al que es paralela.
+    \item[g)] \underline{\hspace{0.8cm}} En un triángulo equilátero los cuatro puntos notables coinciden.
+    \item[h)] \underline{\hspace{0.8cm}} En un triángulo isósceles, la bisectriz del ángulo del vértice es también altura.
+    \item[i)] \underline{\hspace{0.8cm}} El circuncentro equidista de los tres lados.
+\end{itemize}
+
+    \item \textbf{Construcción.} En tu cuaderno, dibuja con regla, compás y escuadra un triángulo acutángulo, uno rectángulo y uno obtusángulo. En cada uno:
+    \begin{enumerate}[a)]
+        \item traza las tres alturas y marca el ortocentro $H$;
+        \item traza las tres simetrales, marca el circuncentro $O$ y dibuja la circunferencia circunscrita;
+        \item traza las tres bisectrices, marca el incentro $I$ y dibuja la circunferencia inscrita.
+    \end{enumerate}
+    ¿Qué puntos quedan siempre dentro del triángulo? ¿Cuáles pueden quedar fuera?
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Cálculos directos}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Calcula.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $t_b=27$ cm. $\overline{BG}=$ \resp
+    \item[b)] $\overline{AG}=10$ cm. $t_a=$ \resp
+    \item[c)] $\overline{GM_c}=4$ cm. $t_c=$ \resp
+    \item[d)] $\gamma=80^\circ$. $\angle AIB=$ \resp
+    \item[e)] $\angle AIB=125^\circ$. $\gamma=$ \resp
+    \item[f)] $c=15$ cm. $\overline{M_aM_b}=$ \resp
+    \item[g)] Hipotenusa $20$. $R=$ \resp
+    \item[h)] $A=60$, $s=15$. $r=$ \resp
+    \item[i)] Lado del equilátero $8$. $h=$ \resp
+    \item[j)] $a=10$, $A=35$. $h_a=$ \resp
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Calcula el baricentro de cada triángulo.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $A(0,0)$, $B(9,0)$, $C(3,6)$: \resp
+    \item[b)] $A(-2,1)$, $B(4,5)$, $C(1,-3)$: \resp
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{En el triángulo de la figura, $\overline{DE}$ es mediana. Calcula $x$ e $y$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (D) at (1,2); \coordinate (E) at (4,2);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick] (D) -- (E);
+  \draw[l1] (A) -- (D); \draw[l1] (D) -- (C); \draw[l2] (C) -- (E); \draw[l2] (E) -- (B);
+  \node[above] at (2.5,2) {\small $2x+1$}; \node[below] at (3,0) {\small $5x-4$};
+  \node[left] at (0.5,1) {\small $y-2$}; \node[left] at (1.5,3) {\small $7$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\nivel{Nivel 3: Ángulos y segmentos}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item En un $\triangle ABC$, $\alpha=64^\circ$ y $\beta=48^\circ$. Calcula el ángulo que forman las bisectrices de $\alpha$ y $\beta$ en el incentro.
+
+    \cuadro
+\newpage
+
+    \item En un triángulo isósceles de base $\overline{AB}$, el ángulo del vértice mide $50^\circ$. ¿Qué ángulo forma la altura $h_c$ con el lado $\overline{AC}$? ¿Y con la base?
+
+    \cuadro
+\bigskip
+
+    \item En un $\triangle ABC$ con $\alpha=70^\circ$ y $\beta=40^\circ$, calcula el ángulo que forman la altura y la bisectriz trazadas desde $C$.
+
+    \cuadro
+\bigskip
+
+    \item En un $\triangle ABC$, la altura $h_c$ forma con el lado $\overline{BC}$ un ángulo de $25^\circ$, y $\alpha=50^\circ$. Calcula $\beta$ y $\gamma$.
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Problemas y demostraciones}
+\begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Un triángulo rectángulo tiene catetos de $9$ y $12$ cm. Calcula el radio de la circunferencia circunscrita, la transversal de gravedad trazada a la hipotenusa y el radio de la circunferencia inscrita.
+
+    \cuadro
+\bigskip
+
+    \item Los lados de un triángulo miden $10$, $14$ y $18$ cm. Calcula el perímetro del triángulo medial. Si el área del triángulo original es $A$, ¿cuál es el área del triángulo medial?
+
+    \cuadro
+\bigskip
+
+    \item En un $\triangle ABC$, la bisectriz de $\gamma$ corta a $\overline{AB}$ en $F$. Si $a=12$, $b=8$ y $c=15$, calcula $\overline{AF}$ y $\overline{FB}$.
+
+    \cuadro
+\newpage
+
+    \item Tres casas están ubicadas en $A(0,0)$, $B(8,0)$ y $C(0,6)$ (en km). Se quiere construir un pozo de agua a la misma distancia de las tres. Encuentra la ubicación del pozo y la distancia a cada casa.
+
+    \cuadro
+\bigskip
+
+    \item Un parque tiene forma de triángulo de lados $13$, $14$ y $15$ m y área $84$ m$^2$. Se quiere construir la fuente circular más grande posible dentro del parque. ¿Dónde se ubica su centro y cuál es su radio?
+
+    \cuadro
+\bigskip
+
+    \item Demuestra que en todo triángulo rectángulo la transversal de gravedad trazada hacia la hipotenusa mide la mitad de ella. \textit{(Sugerencia: usa el circuncentro.)}
+
+    \cuadro
+\newpage
+
+    \item Demuestra que el ángulo formado por las bisectrices de dos ángulos de un triángulo es $\angle AIB=90^\circ+\frac{\gamma}{2}$, para el caso $\alpha=60^\circ$ y $\beta=80^\circ$, y luego en general.
+
+    \cuadro
+\bigskip
+
+    \item Demuestra que cada transversal de gravedad divide al triángulo en dos triángulos de igual área. \textit{(Sugerencia: compara sus bases y sus alturas.)}
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

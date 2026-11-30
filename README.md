@@ -20,6 +20,7 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 
 | Si quieres… | Lee |
 |---|---|
+| Retomar el proyecto desde una cuenta nueva (estado, PR pendientes, próximos pasos) | [`TRASPASO.md`](TRASPASO.md) y [`CLAUDE.md`](CLAUDE.md) |
 | Entender las carpetas, comandos y recetas | [`docs/LEEME.md`](docs/LEEME.md) |
 | Saber cómo se ve y se arma cada guía (encabezado, objetivo, espacios, puntaje) | [`docs/REGLAS_GUIAS.md`](docs/REGLAS_GUIAS.md) |
 | Saber qué calidad debe tener un ejercicio o ítem | [`docs/ESPECIFICACION_MAESTRA.md`](docs/ESPECIFICACION_MAESTRA.md) y [`docs/ESTANDAR.md`](docs/ESTANDAR.md) |
@@ -43,6 +44,7 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 | `figuras/` | Una figura por archivo (TikZ para el PDF y SVG para la web). |
 | `salida/` | Lo generado. No va a Git. |
 | `legado/` | Material antiguo, solo de referencia. |
+| `material_original/` | Fichas `.tex` y archivos originales que entregó el docente (fuente de los bancos). |
 
 ## Uso rápido
 

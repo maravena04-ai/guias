@@ -1,0 +1,832 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$9: Homotecia y semejanza}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender los conceptos de \textbf{razón}, \textbf{proporción} y \textbf{razón de semejanza}.
+    \item Definir la \textbf{homotecia}, aplicarla en el plano cartesiano y reconocer sus propiedades.
+    \item Comprender la definición de \textbf{figuras semejantes} y las relaciones entre sus perímetros, áreas y volúmenes.
+    \item Aplicar los \textbf{criterios de semejanza} de triángulos (AA, LAL, LLL) y demostrar los \textbf{corolarios del criterio AA}.
+    \item Aplicar los teoremas de \textbf{Thales} y de \textbf{Euclides} en la resolución de problemas.
+\end{itemize}
+\bigskip
+
+\section{Razones y proporciones}
+
+\begin{definicion}[Razón y proporción]
+Una \textbf{razón} entre dos cantidades $a$ y $b$ (con $b\neq0$) es su comparación por cociente: $\dfrac{a}{b}$ o $a:b$. Una \textbf{proporción} es una igualdad entre dos razones:
+\[
+\frac{a}{b}=\frac{c}{d},
+\]
+donde $a$ y $d$ son los \textbf{extremos} y $b$ y $c$ son los \textbf{medios}.
+\end{definicion}
+
+\begin{teorema}[Propiedad fundamental de las proporciones]
+En toda proporción, el producto de los extremos es igual al producto de los medios:
+\[
+\frac{a}{b}=\frac{c}{d} \iff a\cdot d=b\cdot c.
+\]
+\end{teorema}
+
+\begin{definicion}[Media proporcional]
+Si $\dfrac{a}{x}=\dfrac{x}{b}$, el número $x$ se llama \textbf{media proporcional} (o geométrica) entre $a$ y $b$, y cumple $x^2=a\cdot b$, es decir, $x=\sqrt{ab}$.
+\end{definicion}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item $\dfrac{3}{5}=\dfrac{x}{20}\ \Rightarrow\ 5x=60\ \Rightarrow\ x=12$.
+    \item La media proporcional entre $4$ y $9$ es $\sqrt{36}=6$, pues $\dfrac{4}{6}=\dfrac{6}{9}$.
+\end{enumerate}
+
+\begin{teorema}[Otras propiedades de las proporciones]
+Si $\dfrac{a}{b}=\dfrac{c}{d}$, entonces también:
+\[
+\frac{a+b}{b}=\frac{c+d}{d}, \qquad \frac{a-b}{b}=\frac{c-d}{d}, \qquad \frac{a}{c}=\frac{b}{d}, \qquad \frac{a+c}{b+d}=\frac{a}{b}.
+\]
+\end{teorema}
+
+\begin{ejemplo}[Repartir en una razón]
+Un segmento de $42$ cm se divide en dos partes que están en la razón $3:4$. ¿Cuánto mide cada parte?
+\solucion
+\paso{1} Las partes se escriben $3k$ y $4k$.
+
+\paso{2} $3k+4k=42\Rightarrow7k=42\Rightarrow k=6$.
+
+\paso{3} Las partes miden $18$ cm y $24$ cm. Comprobación: $\frac{18}{24}=\frac34$ \checkmark
+\end{ejemplo}
+
+\begin{ejemplo}[Escala]
+En un plano a escala $1:200$, una pieza mide $4{,}5$ cm de largo. ¿Cuánto mide en la realidad?
+\solucion La escala $1:200$ significa que $1$ cm del plano representa $200$ cm reales: $4{,}5\cdot200=900$ cm $=9$ m.
+\end{ejemplo}
+
+\explicacion{Cuando se amplía una foto en el computador ``arrastrando una esquina'', la imagen crece sin deformarse: todas las medidas se multiplican por el mismo número. Eso es una \textbf{homotecia}. Si se estira solo hacia un lado, la imagen se deforma y ya no es una homotecia. Lo mismo ocurre con un proyector: la imagen en la pared es una ampliación de la diapositiva, con centro en la lámpara.}
+
+\section{Homotecia}
+
+\begin{definicion}[Homotecia]
+Dados un punto $O$, llamado \textbf{centro de homotecia}, y un número real $k\neq0$, llamado \textbf{razón de homotecia}, la \textbf{homotecia} $H_{(O,k)}$ es la transformación que a cada punto $P$ le asigna el punto $P'$ tal que:
+\begin{enumerate}[A)]
+    \item $O$, $P$ y $P'$ son \textbf{colineales};
+    \item $\overline{OP'}=|k|\cdot\overline{OP}$;
+    \item si $k>0$, $P'$ está en el rayo $\overrightarrow{OP}$ (homotecia \textbf{directa}); si $k<0$, $P'$ está en el rayo opuesto (homotecia \textbf{inversa}).
+\end{enumerate}
+Vectorialmente: $\overrightarrow{OP'}=k\cdot\overrightarrow{OP}$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.52]
+  \plano{-1}{7}{-1}{5}
+  \foreach \x/\y in {6/2,2/4,2/2} \draw[aux] (0,0) -- (\x,\y);
+  \draw[fig] (1,1) coordinate (A) -- (3,1) coordinate (B) -- (1,2) coordinate (C) -- cycle;
+  \draw[img, fill opacity=0.6] (2,2) coordinate (A1) -- (6,2) coordinate (B1) -- (2,4) coordinate (C1) -- cycle;
+  \node[pto] at (0,0) {}; \node[above left] at (0,0) {$O$};
+  \node[font=\scriptsize, below] at (A) {$A$}; \node[font=\scriptsize, below] at (B) {$B$}; \node[font=\scriptsize, left] at (C) {$C$};
+  \node[font=\scriptsize, above left] at (A1) {$A'$}; \node[font=\scriptsize, right] at (B1) {$B'$}; \node[font=\scriptsize, above] at (C1) {$C'$};
+  \node[align=center] at (3,-2) {\small $k=2$ (directa)};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.52]
+  \plano{-4}{6}{-2}{4}
+  \foreach \x/\y in {6/1,2/3,2/1} \draw[aux] (-0.5*\x,-0.5*\y) -- (\x,\y);
+  \draw[fig] (2,1) -- (6,1) -- (2,3) -- cycle;
+  \draw[img] (-1,-0.5) -- (-3,-0.5) -- (-1,-1.5) -- cycle;
+  \node[pto] at (0,0) {}; \node[above left] at (0,0) {$O$};
+  \node[font=\scriptsize] at (3.2,1.6) {$F$}; \node[font=\scriptsize] at (-1.6,-0.8) {$F'$};
+  \node[align=center] at (1,-3) {\small $k=-\frac12$ (inversa)};
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Homotecia en el plano cartesiano]
+\mbox{}
+\begin{enumerate}[A)]
+    \item Con centro en el origen: \quad $H_{(O,k)}(x,y)=(k\cdot x,\ k\cdot y)$.
+    \item Con centro $C(a,b)$: \quad $H_{(C,k)}(x,y)=\big(a+k(x-a),\ b+k(y-b)\big)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Razón $k$} & \textbf{Efecto sobre la figura} & \textbf{Ubicación de la imagen} \\
+        \hline
+        $k>1$ & Ampliación & Mismo lado del centro \\
+        \hline
+        $k=1$ & Identidad (no cambia) & Coincide con la original \\
+        \hline
+        $0<k<1$ & Reducción & Mismo lado del centro \\
+        \hline
+        $-1<k<0$ & Reducción & Lado opuesto (invertida) \\
+        \hline
+        $k=-1$ & Igual tamaño: simetría central & Lado opuesto (invertida) \\
+        \hline
+        $k<-1$ & Ampliación & Lado opuesto (invertida) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{teorema}[Propiedades de la homotecia]
+En una homotecia de razón $k$:
+\begin{enumerate}[A)]
+    \item Cada segmento se transforma en un segmento \textbf{paralelo} (o colineal) a él, y $\overline{A'B'}=|k|\cdot\overline{AB}$.
+    \item Los \textbf{ángulos se conservan}.
+    \item El \textbf{perímetro} se multiplica por $|k|$ y el \textbf{área} por $k^2$.
+    \item El centro es el único punto fijo (si $k\neq1$), y la orientación se conserva.
+    \item Si $|k|\neq1$, la homotecia \textbf{no} es una isometría: la figura y su imagen no son congruentes, sino \textbf{semejantes}.
+\end{enumerate}
+\end{teorema}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Con centro $O(0,0)$ y $k=2$: $A(1,1)\to A'(2,2)$, $B(3,1)\to B'(6,2)$, $C(1,2)\to C'(2,4)$. El área de $ABC$ es $1$ y la de $A'B'C'$ es $2^2\cdot1=4$.
+    \item Con centro $C(1,2)$ y $k=3$: $P(3,1)\to P'=\big(1+3\cdot2,\ 2+3\cdot(-1)\big)=(7,-1)$.
+    \item Si $\overline{OA}=4$ cm y $\overline{OA'}=10$ cm, con $A'$ en el rayo $\overrightarrow{OA}$, entonces $k=\frac{10}{4}=2{,}5$.
+\end{enumerate}
+
+\begin{ejemplo}[Homotecia con centro distinto del origen]
+Aplicar al triángulo $A(4,2)$, $B(6,2)$, $C(4,4)$ una homotecia de centro $O(2,1)$ y razón $k=2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \plano{-1}{11}{-1}{8}
+  \foreach \x/\y in {6/3,10/3,6/7} \draw[aux] (2,1) -- (\x,\y);
+  \draw[fig] (4,2) -- (6,2) -- (4,4) -- cycle; \draw[img, fill opacity=0.6] (6,3) -- (10,3) -- (6,7) -- cycle;
+  \node[pto] at (2,1) {}; \node[below left, font=\scriptsize] at (2,1) {$O$};
+  \node[font=\scriptsize, below] at (4,2) {$A$}; \node[font=\scriptsize, below] at (6,2) {$B$}; \node[font=\scriptsize, left] at (4,4) {$C$};
+  \node[font=\scriptsize, below] at (6,3) {$A'$}; \node[font=\scriptsize, right] at (10,3) {$B'$}; \node[font=\scriptsize, above] at (6,7) {$C'$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Se usa $H(x,y)=\big(2+2(x-2),\ 1+2(y-1)\big)$.
+
+\paso{2} $A'=(2+2\cdot2,\ 1+2\cdot1)=(6,3)$; \ $B'=(2+2\cdot4,\ 1+2)=(10,3)$; \ $C'=(2+2\cdot2,\ 1+2\cdot3)=(6,7)$.
+
+\paso{3} Comprobación: $\overline{AB}=2$ y $\overline{A'B'}=4=2\cdot2$ \checkmark. Los rayos $\overrightarrow{OA}$, $\overrightarrow{OB}$, $\overrightarrow{OC}$ pasan por $A'$, $B'$, $C'$.
+\end{ejemplo}
+
+\begin{ejemplo}[Encontrar el centro y la razón]
+En una homotecia, $A(1,1)\to A'(3,5)$ y $B(2,1)\to B'(5,5)$. Encontrar la razón y el centro.
+\solucion
+\paso{1} $\overline{AB}=1$ y $\overline{A'B'}=2$, y como $\overrightarrow{A'B'}$ tiene el mismo sentido que $\overrightarrow{AB}$, $k=2$.
+
+\paso{2} El centro $O(a,b)$ cumple $A'=O+2(A-O)$: $3=a+2(1-a)=2-a\Rightarrow a=-1$; \ $5=b+2(1-b)=2-b\Rightarrow b=-3$.
+
+\paso{3} El centro es $O(-1,-3)$. Gráficamente, el centro es la intersección de las rectas $\overleftrightarrow{AA'}$ y $\overleftrightarrow{BB'}$.
+\end{ejemplo}
+
+\section{Semejanza}
+
+\begin{definicion}[Polígonos semejantes]
+Dos polígonos son \textbf{semejantes} ($\sim$) si existe una correspondencia entre sus vértices tal que:
+\begin{enumerate}[A)]
+    \item sus \textbf{ángulos correspondientes son congruentes}, y
+    \item sus \textbf{lados correspondientes (homólogos) son proporcionales}.
+\end{enumerate}
+La constante de proporcionalidad $k$ es la \textbf{razón de semejanza}. Para triángulos:
+\[
+\triangle ABC\sim\triangle A'B'C' \iff \alpha=\alpha',\ \beta=\beta',\ \gamma=\gamma' \ \ \text{y} \ \ \frac{a'}{a}=\frac{b'}{b}=\frac{c'}{c}=k.
+\]
+\end{definicion}
+
+\begin{observacion}
+El \textbf{orden} de las letras indica la correspondencia: en $\triangle ABC\sim\triangle PQR$, $A$ corresponde a $P$, $B$ a $Q$ y $C$ a $R$. Los lados homólogos son los \textbf{opuestos a ángulos congruentes}. Las dos condiciones de la definición son necesarias para polígonos en general (un cuadrado y un rectángulo tienen ángulos iguales y no son semejantes); en triángulos, como se verá, basta con menos.
+\end{observacion}
+
+\begin{teorema}[Razones entre figuras semejantes]
+Si dos figuras son semejantes con razón $k$:
+\begin{enumerate}[A)]
+    \item la razón entre sus \textbf{perímetros} y entre todos sus \textbf{elementos lineales homólogos} (alturas, transversales, bisectrices, radios, diagonales) es $k$;
+    \item la razón entre sus \textbf{áreas} es $k^2$;
+    \item si son cuerpos, la razón entre sus \textbf{volúmenes} es $k^3$.
+\end{enumerate}
+\end{teorema}
+
+\textbf{Ejemplo:} Dos triángulos semejantes tienen razón $\frac25$. Si el perímetro del mayor es $60$ cm, el del menor es $\frac25\cdot60=24$ cm; si el área del mayor es $150$ cm$^2$, la del menor es $\frac{4}{25}\cdot150=24$ cm$^2$.
+
+\begin{ejemplo}[¿Son semejantes dos rectángulos?]
+¿Son semejantes un rectángulo de $4\times6$ cm y otro de $6\times9$ cm? ¿Y uno de $4\times6$ con otro de $5\times7$?
+\solucion
+\paso{1} Todos los rectángulos tienen ángulos iguales ($90^\circ$), así que basta comparar los lados homólogos.
+
+\paso{2} $\dfrac{6}{4}=1{,}5$ y $\dfrac{9}{6}=1{,}5$: los lados son proporcionales, \textbf{son semejantes} con $k=1{,}5$.
+
+\paso{3} $\dfrac54=1{,}25$ y $\dfrac76\approx1{,}17$: no son proporcionales, \textbf{no son semejantes}.
+\end{ejemplo}
+
+\begin{ejemplo}[Lados que faltan]
+$\triangle ABC\sim\triangle DEF$, con $\overline{AB}=6$, $\overline{BC}=8$, $\overline{AC}=10$ y $\overline{DE}=9$. Calcular $\overline{EF}$, $\overline{DF}$ y la razón entre sus áreas.
+\solucion
+\paso{1} Por el orden de las letras, $\overline{AB}\leftrightarrow\overline{DE}$, $\overline{BC}\leftrightarrow\overline{EF}$, $\overline{AC}\leftrightarrow\overline{DF}$. La razón es $k=\dfrac{9}{6}=1{,}5$.
+
+\paso{2} $\overline{EF}=1{,}5\cdot8=12$ y $\overline{DF}=1{,}5\cdot10=15$.
+
+\paso{3} La razón entre las áreas es $k^2=2{,}25$.
+\end{ejemplo}
+
+\section{Criterios de semejanza de triángulos}
+
+\begin{teorema}[Criterio AA (ángulo--ángulo)]
+Si dos triángulos tienen \textbf{dos pares de ángulos correspondientes congruentes}, entonces son semejantes.
+\end{teorema}
+\begin{proof}[Justificación]
+Como los ángulos de un triángulo suman $180^\circ$, el tercer par de ángulos también es congruente. Al ubicar uno de los triángulos sobre el otro haciendo coincidir un ángulo, los lados opuestos quedan paralelos, y por el Teorema de Thales los lados resultan proporcionales.
+\end{proof}
+
+\begin{teorema}[Criterio LAL (lado--ángulo--lado)]
+Si dos triángulos tienen \textbf{dos pares de lados proporcionales} y el \textbf{ángulo comprendido} entre ellos congruente, entonces son semejantes.
+\end{teorema}
+
+\begin{teorema}[Criterio LLL (lado--lado--lado)]
+Si dos triángulos tienen sus \textbf{tres pares de lados proporcionales}, entonces son semejantes.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0.8,1.6);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \pic[angf=4mm]{angle=B--A--C}; \pic[ang=4mm]{angle=C--B--A};
+    \coordinate (A) at (3,0); \coordinate (B) at (6.6,0); \coordinate (C) at (4.2,2.4);
+    \draw[img] (A) -- (B) -- (C) -- cycle; \pic[angf=4mm]{angle=B--A--C}; \pic[ang=4mm]{angle=C--B--A};
+    \node at (3.3,-0.9) {\small AA};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (0.6,1.4);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \pic[angf=4mm]{angle=B--A--C};
+    \node[below, font=\scriptsize] at (1,0) {$4$}; \node[left, font=\scriptsize] at (0.3,0.7) {$3$};
+    \coordinate (A) at (2.8,0); \coordinate (B) at (6.8,0); \coordinate (C) at (4,2.8);
+    \draw[img] (A) -- (B) -- (C) -- cycle; \pic[angf=4mm]{angle=B--A--C};
+    \node[below, font=\scriptsize] at (4.8,0) {$8$}; \node[left, font=\scriptsize] at (3.4,1.4) {$6$};
+    \node at (3.4,-0.9) {\small LAL};
+  \end{scope}
+  \begin{scope}[xshift=16.6cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (0.6,1.4);
+    \draw[fig] (A) -- (B) -- (C) -- cycle;
+    \node[below, font=\scriptsize] at (1,0) {$4$}; \node[left, font=\scriptsize] at (0.3,0.7) {$3$}; \node[right, font=\scriptsize] at (1.3,0.8) {$5$};
+    \coordinate (A) at (2.8,0); \coordinate (B) at (6.8,0); \coordinate (C) at (4,2.8);
+    \draw[img] (A) -- (B) -- (C) -- cycle;
+    \node[below, font=\scriptsize] at (4.8,0) {$8$}; \node[left, font=\scriptsize] at (3.4,1.4) {$6$}; \node[right, font=\scriptsize] at (5.4,1.5) {$10$};
+    \node at (3.4,-0.9) {\small LLL};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplo:} Los triángulos de lados $6$, $8$, $12$ y $9$, $12$, $18$ son semejantes por LLL, pues $\frac96=\frac{12}{8}=\frac{18}{12}=1{,}5$.
+
+\begin{ejemplo}[Aplicar AA paso a paso]
+En la figura, $\angle ABC=\angle ADE$. Demostrar que $\triangle ABC\sim\triangle ADE$ y calcular $x$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.6,2.6); \coordinate (D) at (2.5,0); \coordinate (E) at (1.8,1.3);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[thick] (D) -- (E);
+  \pic[angf=4mm]{angle=C--B--A}; \pic[angf=4mm]{angle=E--D--A};
+  \pic[ang=6mm]{angle=B--A--C};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (D) {$D$}; \node[above left] at (E) {$E$};
+  \node[below] at (1.25,0) {\small $4$}; \node[below] at (3.75,0) {\small $4$}; \node[above] at (2.2,0.7) {\small $x$}; \node[right] at (4.3,1.3) {\small $7$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} $\angle A$ es común a ambos triángulos.
+
+\paso{2} $\angle ABC=\angle ADE$ (dato).
+
+\paso{3} Por AA, $\triangle ABC\sim\triangle ADE$, con $A\leftrightarrow A$, $B\leftrightarrow D$, $C\leftrightarrow E$.
+
+\paso{4} Lados homólogos: $\dfrac{\overline{DE}}{\overline{BC}}=\dfrac{\overline{AD}}{\overline{AB}}\Rightarrow\dfrac{x}{7}=\dfrac{4}{8}\Rightarrow x=3{,}5$.
+\end{ejemplo}
+
+\section{Corolarios del criterio AA}
+
+El criterio AA es el más utilizado: basta encontrar \textbf{dos pares de ángulos congruentes}, que suelen provenir de ángulos rectos, ángulos comunes, ángulos opuestos por el vértice o ángulos entre paralelas.
+
+\begin{corolario}[Triángulos equiláteros]
+Dos triángulos equiláteros cualesquiera son semejantes.
+\end{corolario}
+\begin{proof}
+Todos sus ángulos miden $60^\circ$; en particular, tienen dos pares de ángulos congruentes.
+\end{proof}
+
+\begin{corolario}[Triángulos rectángulos]
+Dos triángulos rectángulos son semejantes si tienen \textbf{un ángulo agudo congruente}.
+\end{corolario}
+\begin{proof}
+El ángulo recto es el primer par de ángulos congruentes y el ángulo agudo es el segundo. Por AA son semejantes.
+\end{proof}
+
+\begin{corolario}[Triángulos isósceles]
+Dos triángulos isósceles son semejantes si tienen \textbf{congruentes sus ángulos del vértice} (o uno de sus ángulos basales).
+\end{corolario}
+\begin{proof}
+Si el ángulo del vértice mide $\gamma$ en ambos, cada ángulo basal mide $\frac{180^\circ-\gamma}{2}$ en ambos. Hay dos pares de ángulos congruentes.
+\end{proof}
+
+\begin{corolario}[Teorema fundamental de la semejanza]
+Toda recta paralela a un lado de un triángulo, que corta a los otros dos lados (o sus prolongaciones), determina un triángulo semejante al original.
+\end{corolario}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (5,0); \coordinate (D) at (1,2); \coordinate (E) at (3.5,2);
+  \fill[azul!12] (B) -- (C) -- (E) -- (D) -- cycle; \fill[naranjo!35] (A) -- (D) -- (E) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[very thick, paralela=0.6] (D) -- (E); \draw[very thick, paralela=0.6] (B) -- (C);
+  \pic[draw, fill=morado!35, angle radius=5mm]{angle=D--A--E};
+  \pic[angf=4mm]{angle=E--D--A}; \pic[angf=4mm]{angle=C--B--A};
+  \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+  \node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{8.2cm}{\textbf{Demostración.} Si $\overline{DE}\parallel\overline{BC}$: el ángulo $\angle A$ es \textbf{común} a ambos triángulos, y $\angle ADE=\angle ABC$ por ser \textbf{correspondientes} entre paralelas. Por AA, $\triangle ADE\sim\triangle ABC$, y por lo tanto:
+\[
+\frac{\overline{AD}}{\overline{AB}}=\frac{\overline{AE}}{\overline{AC}}=\frac{\overline{DE}}{\overline{BC}}. \qquad\blacksquare
+\]
+\medskip}
+\end{center}
+
+\begin{corolario}[Configuración ``reloj de arena'']
+Si los segmentos $\overline{AC}$ y $\overline{BD}$ se cortan en $P$ y $\overline{AB}\parallel\overline{DC}$, entonces $\triangle PAB\sim\triangle PCD$.
+\end{corolario}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,3); \coordinate (B) at (2,3); \coordinate (C) at (5,0); \coordinate (D) at (1,0); \coordinate (P) at (1.667,2);
+  \fill[naranjo!35] (A) -- (B) -- (P) -- cycle; \fill[azul!12] (P) -- (C) -- (D) -- cycle;
+  \draw[very thick, paralela=0.6] (A) -- (B); \draw[very thick, paralela=0.6] (D) -- (C);
+  \draw[thick] (A) -- (C); \draw[thick] (B) -- (D);
+  \pic[draw, fill=morado!35, angle radius=3mm]{angle=B--P--A}; \pic[draw, fill=morado!35, angle radius=3mm]{angle=D--P--C};
+  \pic[angf=4mm]{angle=P--A--B}; \pic[angf=5mm]{angle=P--C--D};
+  \node[above left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[below left] at (D) {$D$};
+  \node[right=2pt] at (P) {$P$};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{8.4cm}{\textbf{Demostración.} $\angle APB=\angle CPD$ por ser \textbf{opuestos por el vértice}, y $\angle PAB=\angle PCD$ por ser \textbf{alternos internos} entre paralelas. Por AA:
+\[
+\frac{\overline{PA}}{\overline{PC}}=\frac{\overline{PB}}{\overline{PD}}=\frac{\overline{AB}}{\overline{CD}}. \qquad\blacksquare
+\]
+\medskip}
+\end{center}
+
+\begin{corolario}[Lados paralelos o perpendiculares]
+Dos triángulos cuyos lados son respectivamente \textbf{paralelos}, o respectivamente \textbf{perpendiculares}, son semejantes (sus ángulos correspondientes son congruentes).
+\end{corolario}
+
+\begin{corolario}[Teorema de Thales]
+Si tres o más rectas paralelas son cortadas por dos transversales, los segmentos que determinan en una transversal son proporcionales a los segmentos correspondientes en la otra:
+\[
+L_1\parallel L_2\parallel L_3 \ \Rightarrow\ \frac{a}{b}=\frac{c}{d}.
+\]
+Recíprocamente, si los segmentos son proporcionales, las rectas son paralelas.
+\end{corolario}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \y/\n in {0/L_1,1.5/L_2,3.5/L_3} \draw[thick] (-0.8,\y) -- (7,\y) node[right, font=\footnotesize] {$\n$};
+  \draw[very thick] (0,-0.5) -- (1.5,4); \draw[very thick] (3,-0.5) -- (6.5,4);
+  \node[left] at (0.35,0.75) {$a$}; \node[left] at (0.9,2.5) {$b$};
+  \node[right] at (4.05,0.75) {$c$}; \node[right] at (5.4,2.5) {$d$};
+\end{tikzpicture}
+\end{center}
+
+\begin{corolario}[Teorema de Euclides]
+En un triángulo rectángulo, la altura $h$ trazada desde el ángulo recto divide a la hipotenusa $c$ en dos segmentos $p$ y $q$ (las \textbf{proyecciones} de los catetos $a$ y $b$, respectivamente), y forma dos triángulos semejantes entre sí y al original. En consecuencia:
+\[
+h^2=p\cdot q, \qquad a^2=c\cdot p, \qquad b^2=c\cdot q, \qquad h=\frac{a\cdot b}{c}.
+\]
+\end{corolario}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.8,2.4); \coordinate (D) at (1.8,0);
+  \fill[verde!25] (A) -- (D) -- (C) -- cycle; \fill[azul!12] (D) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle; \draw[thick] (C) -- (D);
+  \recto{A}{C}{B} \recto{B}{D}{C}
+  \pic[angf=5mm]{angle=D--A--C}; \pic[angf=5mm]{angle=D--C--B};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (D) {$D$};
+  \node[left] at (0.9,1.3) {$b$}; \node[right] at (3.5,1.3) {$a$}; \node[right] at (1.8,1) {$h$};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (0,-0.45) -- (1.8,-0.45) node[midway, below=4pt] {$q$};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (1.8,-0.45) -- (5,-0.45) node[midway, below=4pt] {$p$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\parbox[b]{8cm}{\small\textbf{Demostración.} $\triangle ADC$ y $\triangle ACB$ comparten el ángulo $\angle A$ y tienen un ángulo recto: por AA son semejantes. Lo mismo ocurre con $\triangle CDB$ y $\triangle ACB$ (comparten $\angle B$). Además $\angle DCB=\angle A$ (ambos complementarios de $\angle B$), por lo que $\triangle ADC\sim\triangle CDB$. De esta última semejanza:
+\[
+\frac{h}{q}=\frac{p}{h}\ \Rightarrow\ h^2=p\cdot q.
+\]
+De $\triangle CDB\sim\triangle ACB$: $\frac{a}{c}=\frac{p}{a}\Rightarrow a^2=c\cdot p$. \hfill $\blacksquare$
+\medskip}
+\end{center}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item En $\triangle ABC$, $\overline{DE}\parallel\overline{BC}$, $\overline{AD}=4$, $\overline{DB}=6$ y $\overline{BC}=15$. Entonces $\dfrac{4}{10}=\dfrac{\overline{DE}}{15}$, luego $\overline{DE}=6$.
+    \item En Thales, si $a=3$, $b=5$ y $c=4{,}5$: $\dfrac35=\dfrac{4{,}5}{d}\Rightarrow d=7{,}5$.
+    \item Si $q=1{,}8$ y $p=3{,}2$: $c=5$, $h=\sqrt{5{,}76}=2{,}4$, $a=\sqrt{5\cdot3{,}2}=4$ y $b=\sqrt{5\cdot1{,}8}=3$.
+    \item Una persona de $1{,}6$ m proyecta una sombra de $2$ m y, a la misma hora, un árbol proyecta una de $15$ m. Los rayos del sol son paralelos, por lo que los triángulos son semejantes (ángulo recto y misma inclinación): $\dfrac{x}{15}=\dfrac{1{,}6}{2}\Rightarrow x=12$ m.
+\end{enumerate}
+
+\subsection*{Más aplicaciones de los corolarios}
+
+\begin{ejemplo}[Altura con un espejo]
+Para medir la altura de un árbol, Sofía pone un espejo en el suelo a $6$ m del árbol y retrocede $1{,}5$ m hasta ver la copa reflejada. Sus ojos están a $1{,}6$ m del suelo. ¿Cuánto mide el árbol?
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) -- (9,0);
+  \fill[morado!35] (0,0) rectangle (0.3,6.4); \fill[naranjo!35] (0.15,6.8) circle (1);
+  \draw[thick] (8.5,0) -- (8.5,1.6); \fill (8.5,1.8) circle (0.2);
+  \draw[aux] (0.15,6.4) -- (6.5,0) -- (8.5,1.6);
+  \fill (6.3,-0.08) rectangle (6.7,0.08);
+  \node[below] at (3.2,0) {\small $6$ m}; \node[below] at (7.5,0) {\small $1{,}5$ m}; \node[right] at (8.5,0.8) {\small $1{,}6$}; \node[left] at (0,3.2) {\small $x$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} En un espejo, el ángulo de incidencia es igual al de reflexión; además, el árbol y Sofía forman ángulos rectos con el suelo.
+
+\paso{2} Por AA (corolario de los triángulos rectángulos), los dos triángulos son semejantes.
+
+\paso{3} $\dfrac{x}{6}=\dfrac{1{,}6}{1{,}5}\Rightarrow x=\dfrac{6\cdot1{,}6}{1{,}5}=6{,}4$ m.
+\end{ejemplo}
+
+\begin{ejemplo}[Dividir un segmento en partes iguales con Thales]
+Dividir el segmento $\overline{AB}$ en $3$ partes iguales usando solo regla y compás.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0);
+  \draw[very thick] (A) -- (B); \draw[thick] (A) -- (5.4,2.7);
+  \foreach \i in {1,2,3} {\node[pto] at ($(A)!\i/3!(5.4,2.7)$) {}; \node[above, font=\scriptsize] at ($(A)!\i/3!(5.4,2.7)$) {$P_\i$};}
+  \draw[thick] ($(A)!1!(5.4,2.7)$) -- (B);
+  \draw[aux] ($(A)!2/3!(5.4,2.7)$) -- (4,0); \draw[aux] ($(A)!1/3!(5.4,2.7)$) -- (2,0);
+  \node[pto] at (2,0) {}; \node[pto] at (4,0) {};
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+\paso{1} Desde $A$ se traza un rayo auxiliar cualquiera y se marcan con el compás tres segmentos iguales: $P_1$, $P_2$, $P_3$.
+
+\paso{2} Se une $P_3$ con $B$.
+
+\paso{3} Por $P_1$ y $P_2$ se trazan paralelas a $\overline{P_3B}$. Por el Teorema de Thales, cortan a $\overline{AB}$ en tres partes iguales.
+\end{ejemplo}
+
+\begin{ejemplo}[Euclides paso a paso]
+En un triángulo rectángulo, la hipotenusa mide $25$ cm y un cateto mide $15$ cm. Calcular la proyección de ese cateto, la altura y el otro cateto.
+\solucion
+\paso{1} $b^2=c\cdot q\Rightarrow225=25q\Rightarrow q=9$ cm.
+
+\paso{2} $p=c-q=16$ cm, y $h^2=p\cdot q=144\Rightarrow h=12$ cm.
+
+\paso{3} $a^2=c\cdot p=400\Rightarrow a=20$ cm. Comprobación: $15^2+20^2=625=25^2$ \checkmark
+\end{ejemplo}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Proporciones y homotecia}
+\begin{enumerate}
+    \item \textbf{Resuelve las proporciones.}
+
+\begin{multicols}{3}
+\begin{itemize}
+    \item[a)] $\dfrac{x}{8}=\dfrac{15}{24}$
+    \item[b)] $\dfrac{5}{x}=\dfrac{2}{7}$
+    \item[c)] $\dfrac{x+1}{3}=\dfrac{8}{6}$
+    \item[d)] $\dfrac{4}{x}=\dfrac{x}{9}$
+    \item[e)] $\dfrac{2x}{5}=\dfrac{x+3}{4}$
+    \item[f)] $\dfrac{12}{x-2}=\dfrac{9}{6}$
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Aplica una homotecia de centro en el origen al triángulo $A(2,1)$, $B(4,1)$, $C(2,3)$ y completa la tabla.}
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Razón} & $A'$ & $B'$ & $C'$ & \textbf{Área de $A'B'C'$} & \textbf{¿Ampliación o reducción?} \\
+        \hline
+        $k=2$ & & & & & \\
+        \hline
+        $k=\frac12$ & & & & & \\
+        \hline
+        $k=-1$ & & & & & \\
+        \hline
+        $k=-3$ & & & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Dibuja en el plano el triángulo $A(2,1)$, $B(4,1)$, $C(2,3)$ y sus imágenes por las homotecias $k=2$ y $k=-1$ con centro en el origen.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \plano{-5}{9}{-4}{7}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} Dos triángulos equiláteros siempre son semejantes.
+    \item[b)] \underline{\hspace{0.8cm}} Dos triángulos rectángulos siempre son semejantes.
+    \item[c)] \underline{\hspace{0.8cm}} Dos rectángulos siempre son semejantes.
+    \item[d)] \underline{\hspace{0.8cm}} Dos cuadrados siempre son semejantes.
+    \item[e)] \underline{\hspace{0.8cm}} En una homotecia, los lados homólogos son paralelos.
+    \item[f)] \underline{\hspace{0.8cm}} Si la razón de semejanza es $3$, la razón de las áreas es $6$.
+    \item[g)] \underline{\hspace{0.8cm}} Dos triángulos isósceles con igual ángulo del vértice son semejantes.
+    \item[h)] \underline{\hspace{0.8cm}} Una homotecia de razón $-1$ es una simetría central.
+\end{itemize}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Semejanza y criterios}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Determina si los triángulos son semejantes. Indica el criterio y la razón.}
+
+\begin{enumerate}
+    \item Lados $4$, $6$, $8$ y $6$, $9$, $12$.
+    \item Lados $5$, $7$, $9$ y $10$, $14$, $20$.
+    \item Ángulos $40^\circ$ y $75^\circ$, y ángulos $65^\circ$ y $40^\circ$.
+    \item Lados $3$ y $5$ con ángulo comprendido de $50^\circ$, y lados $9$ y $15$ con ángulo comprendido de $50^\circ$.
+    \item Lados $2$, $3$, $4$ y $6$, $9$, $11$.
+\end{enumerate}
+
+    \item \textbf{En cada figura los triángulos son semejantes. Encuentra $x$ (medidas en cm).}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \begin{scope}
+    \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (5,0); \coordinate (D) at (1,2); \coordinate (E) at (3.5,2);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[very thick, paralela=0.6] (D) -- (E); \draw[very thick, paralela=0.6] (B) -- (C);
+    \node[left, font=\scriptsize] at (1.5,3) {$3$}; \node[left, font=\scriptsize] at (0.5,1) {$5$}; \node[above, font=\scriptsize] at (2.25,2) {$x$}; \node[below, font=\scriptsize] at (2.5,0) {$12$};
+    \node at (2.5,-1) {a)};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \coordinate (A) at (0,3); \coordinate (B) at (2,3); \coordinate (C) at (5,0); \coordinate (D) at (1,0); \coordinate (P) at (1.667,2);
+    \draw[thick, paralela=0.6] (A) -- (B); \draw[thick, paralela=0.6] (D) -- (C); \draw[thick] (A) -- (C); \draw[thick] (B) -- (D);
+    \node[above, font=\scriptsize] at (1,3) {$4$}; \node[below, font=\scriptsize] at (3,0) {$x$};
+    \node[font=\scriptsize] at (0.6,2.3) {$3$}; \node[font=\scriptsize] at (3.6,1.3) {$7{,}5$};
+    \node at (2.5,-1) {b)};
+  \end{scope}
+  \begin{scope}[xshift=14cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.8,2.4); \coordinate (D) at (1.8,0);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[thick] (C) -- (D); \recto{A}{C}{B} \recto{B}{D}{C}
+    \node[below, font=\scriptsize] at (0.9,0) {$4$}; \node[below, font=\scriptsize] at (3.4,0) {$9$}; \node[right, font=\scriptsize] at (1.8,1.1) {$x$};
+    \node at (2.5,-1) {c)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{En el triángulo rectángulo $ABC$ (recto en $C$), $h$ es la altura sobre la hipotenusa $c$, y $p$, $q$ son las proyecciones de $a$ y $b$. Completa la tabla.}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} $p$ & $q$ & $c$ & $h$ & $a$ & $b$ \\
+        \hline
+        $16$ & $9$ & & & & \\
+        \hline
+         & & $10$ & & $8$ & $6$ \\
+        \hline
+        $4$ & & & $6$ & & \\
+        \hline
+         & $3{,}6$ & $10$ & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 3: Problemas}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Un cuadrado de lado $3$ cm se transforma con una homotecia de razón $k=-4$. Calcula el lado, el perímetro y el área de la imagen.
+
+    \cuadro
+\bigskip
+
+    \item Un poste de $3$ m proyecta una sombra de $4{,}5$ m. A la misma hora un edificio proyecta una sombra de $27$ m. ¿Cuál es la altura del edificio? Justifica con un corolario.
+
+    \cuadro
+\bigskip
+
+    \item Dos triángulos semejantes tienen perímetros de $18$ cm y $45$ cm. Si el área del menor es $12$ cm$^2$, ¿cuál es el área del mayor?
+
+    \cuadro
+\newpage
+
+    \item En un mapa a escala $1:50\,000$, dos ciudades están a $8$ cm. ¿Cuál es la distancia real en km? Si un terreno mide $2$ cm$^2$ en el mapa, ¿cuál es su área real en km$^2$?
+
+    \cuadro
+\bigskip
+
+    \item Una rampa sube $1{,}2$ m en un recorrido horizontal de $8$ m. ¿A qué altura está un punto de la rampa ubicado a $3$ m (horizontales) del inicio?
+
+    \cuadro
+\bigskip
+
+    \item Para medir el ancho de un río se usaron las medidas de la figura. Calcula el ancho $x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \fill[turquesa!30] (-0.5,2) rectangle (8,4.5); \node at (7,3.8) {\small río};
+  \draw[thick] (0,4.5) -- (0,0) -- (6,0) -- cycle; \draw[thick] (0,2) -- (3.33,2);
+  \node[left] at (0,3.25) {$x$}; \node[left] at (0,1) {$6$ m}; \node[below] at (3,0) {$15$ m}; \node[above] at (1.8,2) {\small $9$ m};
+\end{tikzpicture}
+\end{center}
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Demostraciones}
+\begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Resuelve. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Demuestra que dos triángulos rectángulos isósceles cualesquiera son semejantes. ¿Qué corolario utilizaste?
+
+    \cuadro
+\bigskip
+
+    \item Demuestra la relación $h=\dfrac{a\cdot b}{c}$ del Teorema de Euclides calculando el área del triángulo rectángulo de dos formas distintas.
+
+    \cuadro
+\bigskip
+
+    \item Demuestra que el segmento que une los puntos medios de dos lados de un triángulo es paralelo al tercer lado y mide su mitad. \textit{(Sugerencia: usa el criterio LAL con razón $\frac12$.)}
+
+    \cuadro
+\newpage
+
+    \item Demuestra que si dos triángulos son semejantes con razón $k$, la razón entre sus alturas homólogas también es $k$.
+
+    \cuadro
+\bigskip
+
+    \item Usando el Teorema de Euclides, demuestra el Teorema de Pitágoras: suma $a^2=c\cdot p$ y $b^2=c\cdot q$.
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,723 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$8: Transformaciones isométricas}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender la definición de \textbf{transformación isométrica} y las propiedades que conserva.
+    \item Definir y aplicar \textbf{traslaciones}, \textbf{reflexiones} (axiales y centrales) y \textbf{rotaciones} en el plano cartesiano.
+    \item Reconocer qué isometrías conservan o invierten la \textbf{orientación} de una figura.
+    \item Componer isometrías y reconocer la transformación equivalente.
+    \item Identificar ejes y centros de \textbf{simetría} en figuras planas.
+\end{itemize}
+\bigskip
+
+\section{Definiciones}
+
+\begin{definicion}[Transformación del plano]
+Una \textbf{transformación} del plano es una regla $T$ que asigna a cada punto $P$ un único punto $P'=T(P)$, llamado \textbf{imagen} de $P$. Los puntos $P$ y $P'$ se llaman \textbf{homólogos}. La figura formada por las imágenes de los puntos de una figura $F$ es su imagen $F'$.
+\end{definicion}
+
+\begin{definicion}[Isometría]
+Una transformación es \textbf{isométrica} (o \textbf{isometría}) si \textbf{conserva las distancias}: para todo par de puntos $P$ y $Q$,
+\[
+\overline{P'Q'}=\overline{PQ}.
+\]
+La palabra proviene del griego \textit{iso} (igual) y \textit{metría} (medida).
+\end{definicion}
+
+\begin{teorema}[Propiedades de toda isometría]
+Toda isometría conserva:
+\begin{enumerate}[A)]
+    \item la \textbf{longitud} de los segmentos y la \textbf{medida} de los ángulos;
+    \item la \textbf{colinealidad} (puntos alineados se transforman en puntos alineados) y el \textbf{paralelismo};
+    \item el \textbf{perímetro} y el \textbf{área} de las figuras.
+\end{enumerate}
+En consecuencia, toda figura y su imagen por una isometría son \textbf{congruentes}: $F\cong F'$.
+\end{teorema}
+
+\begin{definicion}[Orientación]
+Una figura $ABC$ y su imagen $A'B'C'$ tienen la \textbf{misma orientación} si al recorrer $A\to B\to C$ y $A'\to B'\to C'$ se gira en el mismo sentido (ambos horario o ambos antihorario). En caso contrario, la isometría \textbf{invierte} la orientación.
+\end{definicion}
+
+\begin{definicion}[Vector]
+Un \textbf{vector} $\vec v=(a,b)$ es un segmento dirigido con \textbf{módulo} (longitud), \textbf{dirección} y \textbf{sentido}. Indica un desplazamiento de $a$ unidades en horizontal y $b$ unidades en vertical. Su módulo es $|\vec v|=\sqrt{a^2+b^2}$, y el vector que va de $P(x_1,y_1)$ a $Q(x_2,y_2)$ es $\overrightarrow{PQ}=(x_2-x_1,\ y_2-y_1)$.
+\end{definicion}
+
+\explicacion{Las isometrías son los movimientos que se pueden hacer con una figura recortada en papel \textbf{sin estirarla ni encogerla}: deslizarla sobre la mesa (\textbf{traslación}), darla vuelta como en un espejo (\textbf{reflexión}) o girarla clavando un alfiler en un punto (\textbf{rotación}). Aparecen en los diseños de baldosas, en los logos, en la naturaleza (alas de mariposa) y en el movimiento de las ruedas.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \def\bandera{(0,0) -- (0,3) -- (1.6,2.4) -- (0,1.8)}
+  \begin{scope} \draw[very thick] \bandera; \node at (0.8,-0.7) {\small Original}; \end{scope}
+  \begin{scope}[xshift=3.5cm] \draw[very thick] \bandera; \draw[very thick, rojo] [shift={(1.6,0.6)}] \bandera; \draw[-{Latex}] (0.3,1) -- (1.9,1.6); \node at (1.4,-0.7) {\small Traslación}; \end{scope}
+  \begin{scope}[xshift=9cm] \draw[very thick] \bandera; \draw[very thick, rojo] [xscale=-1] \bandera; \draw[dashed] (0,-0.3) -- (0,3.4); \node at (0,-0.7) {\small Reflexión}; \end{scope}
+  \begin{scope}[xshift=13.5cm] \draw[very thick] \bandera; \draw[very thick, rojo] [rotate=-90] \bandera; \node[pto] at (0,0) {}; \node at (1.5,-2.3) {\small Rotación de $-90^\circ$}; \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[Vector y módulo]
+Calcular el módulo del vector $\vec v=(-5,12)$ y el vector que va de $P(2,-1)$ a $Q(-3,3)$.
+\solucion
+\paso{1} $|\vec v|=\sqrt{(-5)^2+12^2}=\sqrt{25+144}=\sqrt{169}=13$.
+
+\paso{2} $\overrightarrow{PQ}=(-3-2,\ 3-(-1))=(-5,4)$.
+\end{ejemplo}
+
+\section{Traslación}
+
+\begin{definicion}[Traslación]
+La \textbf{traslación} según el vector $\vec v=(a,b)$, denotada $T_{\vec v}$, es la transformación que a cada punto $P$ le asigna el punto $P'$ tal que $\overrightarrow{PP'}=\vec v$. En coordenadas:
+\[
+T_{\vec v}(x,y)=(x+a,\ y+b).
+\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \plano{-1}{9}{-1}{6}
+  \draw[fig] (1,1) coordinate (A) -- (4,1) coordinate (B) -- (2,3) coordinate (C) -- cycle;
+  \draw[img] (5,3) coordinate (A1) -- (8,3) coordinate (B1) -- (6,5) coordinate (C1) -- cycle;
+  \foreach \p/\q in {A/A1,B/B1,C/C1} \draw[aux, -{Latex[length=2mm]}] (\p) -- (\q);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above left] at (C) {$C$};
+  \node[below left] at (A1) {$A'$}; \node[below right] at (B1) {$B'$}; \node[above left] at (C1) {$C'$};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{6.6cm}{Traslación según $\vec v=(4,2)$:\\ $A(1,1)\to A'(5,3)$\\ $B(4,1)\to B'(8,3)$\\ $C(2,3)\to C'(6,5)$
+\medskip}
+\end{center}
+
+\begin{propiedad}
+\mbox{}
+\begin{enumerate}[A)]
+    \item Los segmentos $\overline{AA'}$, $\overline{BB'}$, $\overline{CC'}$ son \textbf{paralelos} y \textbf{congruentes}: miden $|\vec v|$.
+    \item Cada lado es \textbf{paralelo} a su homólogo: $\overline{AB}\parallel\overline{A'B'}$.
+    \item \textbf{Conserva la orientación} y no tiene puntos fijos (si $\vec v\neq\vec 0$).
+    \item La traslación inversa es $T_{-\vec v}$, con $-\vec v=(-a,-b)$.
+\end{enumerate}
+\end{propiedad}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item $P(3,-2)$ trasladado según $\vec v=(-5,4)$: $P'=(3-5,\ -2+4)=(-2,2)$.
+    \item Si $P(-2,5)$ se trasladó a $P'(3,1)$, el vector es $\vec v=(3-(-2),\ 1-5)=(5,-4)$ y $|\vec v|=\sqrt{41}$.
+\end{enumerate}
+
+\begin{ejemplo}[Traslación de una figura completa]
+Trasladar el triángulo $A(-4,1)$, $B(-1,1)$, $C(-3,4)$ según $\vec v=(5,-2)$ y verificar que $\overline{AB}=\overline{A'B'}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \plano{-5}{5}{-2}{5}
+  \draw[fig] (-4,1) -- (-1,1) -- (-3,4) -- cycle; \draw[img] (1,-1) -- (4,-1) -- (2,2) -- cycle;
+  \foreach \a/\b in {{(-4,1)}/{(1,-1)}, {(-1,1)}/{(4,-1)}, {(-3,4)}/{(2,2)}} \draw[aux, -{Latex[length=1.5mm]}] \a -- \b;
+  \node[font=\scriptsize, above left] at (-4,1) {$A$}; \node[font=\scriptsize, above right] at (-1,1) {$B$}; \node[font=\scriptsize, above] at (-3,4) {$C$};
+  \node[font=\scriptsize, below] at (1,-1) {$A'$}; \node[font=\scriptsize, below] at (4,-1) {$B'$}; \node[font=\scriptsize, above] at (2,2) {$C'$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Se suma el vector a cada vértice: $A'=(-4+5,\ 1-2)=(1,-1)$, $B'=(4,-1)$, $C'=(2,2)$.
+
+\paso{2} $\overline{AB}=|-1-(-4)|=3$ y $\overline{A'B'}=|4-1|=3$ \checkmark. La traslación conserva las longitudes.
+\end{ejemplo}
+
+\begin{ejemplo}[Dos traslaciones seguidas]
+A un punto se le aplica $\vec u=(3,-1)$ y luego $\vec w=(-5,4)$. ¿Qué traslación única produce el mismo efecto?
+\solucion $\vec u+\vec w=(3-5,\ -1+4)=(-2,3)$. Por ejemplo, $P(1,1)\to(4,0)\to(-1,4)$, y también $P(1,1)+(-2,3)=(-1,4)$ \checkmark
+\end{ejemplo}
+
+\section{Reflexión o simetría axial}
+
+\begin{definicion}[Reflexión axial]
+La \textbf{reflexión} respecto de una recta $L$, llamada \textbf{eje de simetría}, es la transformación que a cada punto $P$ le asigna el punto $P'$ tal que $L$ es la \textbf{simetral} del segmento $\overline{PP'}$. Si $P\in L$, entonces $P'=P$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[very thick] (3,-0.5) -- (3,3.3) node[above] {$L$};
+  \draw[fig] (0.3,0.3) coordinate (A) -- (2.1,0.8) coordinate (B) -- (1,2.6) coordinate (C) -- cycle;
+  \draw[img] (5.7,0.3) coordinate (A1) -- (3.9,0.8) coordinate (B1) -- (5,2.6) coordinate (C1) -- cycle;
+  \foreach \p/\q in {A/A1,B/B1,C/C1} \draw[aux] (\p) -- (\q);
+  \draw[thin] (3,0.8) rectangle (3.18,0.98);
+  \node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above left] at (C) {$C$};
+  \node[below right] at (A1) {$A'$}; \node[below] at (B1) {$B'$}; \node[above right] at (C1) {$C'$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.48]
+  \plano{-4}{4}{-3}{4}
+  \draw[thick] (-3,-3) -- (4.3,4.3) node[above right, font=\footnotesize] {$y=x$};
+  \draw[aux] (3,2) -- (3,-2); \draw[aux] (3,2) -- (-3,2); \draw[aux] (3,2) -- (2,3);
+  \node[pto, label={[font=\scriptsize]right:$P(3,2)$}] at (3,2) {};
+  \node[pto, label={[font=\scriptsize]right:$(3,-2)$}] at (3,-2) {};
+  \node[pto, label={[font=\scriptsize]above left:$(-3,2)$}] at (-3,2) {};
+  \node[pto, label={[font=\scriptsize]above left:$(2,3)$}] at (2,3) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Eje de simetría} & \textbf{Imagen de $(x,y)$} & \textbf{Ejemplo con $P(3,2)$} \\
+        \hline
+        Eje $X$ & $(x,\,-y)$ & $(3,-2)$ \\
+        \hline
+        Eje $Y$ & $(-x,\,y)$ & $(-3,2)$ \\
+        \hline
+        Recta $y=x$ & $(y,\,x)$ & $(2,3)$ \\
+        \hline
+        Recta $y=-x$ & $(-y,\,-x)$ & $(-2,-3)$ \\
+        \hline
+        Recta vertical $x=k$ & $(2k-x,\,y)$ & Con $k=1$: $(-1,2)$ \\
+        \hline
+        Recta horizontal $y=k$ & $(x,\,2k-y)$ & Con $k=4$: $(3,6)$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{propiedad}
+\mbox{}
+\begin{enumerate}[A)]
+    \item Cada punto y su imagen están a la \textbf{misma distancia} del eje, y $\overline{PP'}\perp L$.
+    \item Los puntos del eje son \textbf{puntos fijos}.
+    \item \textbf{Invierte la orientación} de las figuras (efecto espejo).
+    \item Aplicar dos veces la misma reflexión devuelve cada punto a su posición original.
+\end{enumerate}
+\end{propiedad}
+
+\begin{definicion}[Simetría central]
+La \textbf{simetría central} (o reflexión respecto de un punto) de centro $C$ asigna a cada punto $P$ el punto $P'$ tal que $C$ es el \textbf{punto medio} de $\overline{PP'}$. En coordenadas:
+\[
+S_O(x,y)=(-x,-y) \ \ \text{(centro en el origen)}, \qquad S_C(x,y)=(2h-x,\ 2k-y) \ \ \text{(centro } C(h,k)\text{)}.
+\]
+Equivale a una \textbf{rotación de $180^\circ$} en torno a $C$; por lo tanto \textbf{conserva la orientación}.
+\end{definicion}
+
+\begin{definicion}[Figura simétrica]
+Una figura tiene un \textbf{eje de simetría} si la reflexión respecto de ese eje la transforma en sí misma. Tiene un \textbf{centro de simetría} si la simetría central respecto de ese punto la transforma en sí misma.
+\end{definicion}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Figura} & \textbf{Ejes de simetría} & \textbf{¿Centro de simetría?} \\
+        \hline
+        Triángulo isósceles / equilátero & $1$ / $3$ & No \\
+        \hline
+        Rectángulo / rombo & $2$ & Sí \\
+        \hline
+        Cuadrado & $4$ & Sí \\
+        \hline
+        Polígono regular de $n$ lados & $n$ & Sí, si $n$ es par \\
+        \hline
+        Círculo & Infinitos & Sí \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item El triángulo $A(1,2)$, $B(4,1)$, $C(2,5)$ reflejado respecto del eje $Y$: $A'(-1,2)$, $B'(-4,1)$, $C'(-2,5)$.
+    \item $M(2,3)$ reflejado respecto de la recta $x=4$: $M'=(2\cdot4-2,\ 3)=(6,3)$.
+    \item $R(5,1)$ por la simetría de centro $C(2,3)$: $R'=(2\cdot2-5,\ 2\cdot3-1)=(-1,5)$.
+\end{enumerate}
+
+\begin{ejemplo}[¿De dónde sale la regla para $x=k$?]
+Deducir la imagen de $P(x,y)$ al reflejarlo respecto de la recta vertical $x=k$.
+\solucion
+\paso{1} La reflexión respecto de una recta vertical no cambia la ordenada: $P'$ tiene la misma $y$.
+
+\paso{2} La recta $x=k$ debe ser la simetral de $\overline{PP'}$, es decir, $k$ es el promedio de las abscisas: $k=\dfrac{x+x'}{2}$.
+
+\paso{3} Despejando: $x'=2k-x$. Luego $P'=(2k-x,\ y)$. Por ejemplo, $(1,5)$ reflejado en $x=3$ da $(5,5)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Simetría central con centro distinto del origen]
+Encontrar la imagen de $A(4,-1)$ por la simetría de centro $C(1,2)$.
+\solucion $C$ es el punto medio de $\overline{AA'}$, así que $A'=(2\cdot1-4,\ 2\cdot2-(-1))=(-2,5)$. Comprobación: el punto medio de $(4,-1)$ y $(-2,5)$ es $(1,2)$ \checkmark
+\end{ejemplo}
+
+\begin{ejemplo}[Ejes de simetría de letras]
+¿Qué letras mayúsculas tienen eje de simetría vertical, horizontal o centro de simetría?
+\solucion Eje vertical: A, H, M, O, T, U, V, W, X, Y. \quad Eje horizontal: B, C, D, E, H, I, K, O, X. \quad Centro de simetría: H, I, N, O, S, X, Z.
+\end{ejemplo}
+
+\section{Rotación}
+
+\begin{definicion}[Rotación]
+La \textbf{rotación} de centro $O$ y ángulo $\alpha$, denotada $R_{(O,\alpha)}$, asigna a cada punto $P$ el punto $P'$ tal que
+\[
+\overline{OP'}=\overline{OP} \qquad \text{y} \qquad \angle POP'=\alpha.
+\]
+Por convención, si $\alpha>0$ el giro es en sentido \textbf{antihorario}, y si $\alpha<0$ es en sentido \textbf{horario}.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \plano{-4}{5}{-1}{5}
+  \draw[fig] (1,1) coordinate (A) -- (4,1) coordinate (B) -- (1,3) coordinate (C) -- cycle;
+  \draw[img] (-1,1) coordinate (A1) -- (-1,4) coordinate (B1) -- (-3,1) coordinate (C1) -- cycle;
+  \draw[aux] (0,0) -- (B); \draw[aux] (0,0) -- (B1);
+  \draw[-{Latex[length=2mm]}, thick] (14.04:1.5) arc (14.04:104.04:1.5);
+  \node[font=\footnotesize] at (59:2.1) {$90^\circ$}; \node[pto] at (0,0) {};
+  \node[font=\scriptsize, below] at (A) {$A$}; \node[font=\scriptsize, below right] at (B) {$B$}; \node[font=\scriptsize, above right] at (C) {$C$};
+  \node[font=\scriptsize, below] at (A1) {$A'$}; \node[font=\scriptsize, above left] at (B1) {$B'$}; \node[font=\scriptsize, below left] at (C1) {$C'$};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{6.4cm}{\centering\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\rowcolor{azulC}\textbf{Rotación (centro $O$)} & \textbf{Imagen de $(x,y)$} \\ \hline
+$90^\circ$ \ (o $-270^\circ$) & $(-y,\,x)$ \\ \hline
+$180^\circ$ \ (o $-180^\circ$) & $(-x,\,-y)$ \\ \hline
+$270^\circ$ \ (o $-90^\circ$) & $(y,\,-x)$ \\ \hline
+$360^\circ$ & $(x,\,y)$ \\ \hline
+\end{tabular}
+\medskip}
+\end{center}
+
+\begin{propiedad}
+\mbox{}
+\begin{enumerate}[A)]
+    \item Cada punto y su imagen equidistan del centro; el centro es el \textbf{único punto fijo} (si $\alpha\neq0^\circ,360^\circ$).
+    \item \textbf{Conserva la orientación}.
+    \item Una rotación de $\alpha$ y otra de $\alpha+360^\circ$ producen la misma imagen; una rotación de $-\alpha$ equivale a una de $360^\circ-\alpha$.
+    \item En general, la rotación en un ángulo $\alpha$ con centro en el origen es \ $(x,y)\mapsto(x\cos\alpha-y\sin\alpha,\ x\sin\alpha+y\cos\alpha)$.
+\end{enumerate}
+\end{propiedad}
+
+\textbf{Ejemplo:} El triángulo $A(1,1)$, $B(4,1)$, $C(1,3)$ rotado en $90^\circ$: $A'(-1,1)$, $B'(-1,4)$, $C'(-3,1)$; rotado en $180^\circ$: $A''(-1,-1)$, $B''(-4,-1)$, $C''(-1,-3)$.
+
+\begin{ejemplo}[Rotar una figura]
+Rotar el triángulo $A(1,1)$, $B(4,1)$, $C(4,3)$ en $-90^\circ$ con centro en el origen.
+\solucion
+\paso{1} Una rotación de $-90^\circ$ equivale a una de $270^\circ$: $(x,y)\mapsto(y,-x)$.
+
+\paso{2} $A'=(1,-1)$, $B'=(1,-4)$, $C'=(3,-4)$.
+
+\paso{3} Comprobación: $\overline{OB}=\sqrt{16+1}=\sqrt{17}$ y $\overline{OB'}=\sqrt{1+16}=\sqrt{17}$ \checkmark
+\end{ejemplo}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \plano{-1}{5}{-5}{4}
+  \draw[fig] (1,1) -- (4,1) -- (4,3) -- cycle; \draw[img] (1,-1) -- (1,-4) -- (3,-4) -- cycle;
+  \draw[aux] (0,0) -- (4,1); \draw[aux] (0,0) -- (1,-4);
+  \draw[-{Latex[length=2mm]}, thick] (14:1.6) arc (14:-76:1.6); \node[font=\scriptsize] at (-30:2.2) {$-90^\circ$};
+  \node[font=\scriptsize, above] at (1,1) {$A$}; \node[font=\scriptsize, right] at (4,1) {$B$}; \node[font=\scriptsize, above] at (4,3) {$C$};
+  \node[font=\scriptsize, left] at (1,-1) {$A'$}; \node[font=\scriptsize, left] at (1,-4) {$B'$}; \node[font=\scriptsize, right] at (3,-4) {$C'$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[Rotación con centro distinto del origen]
+Rotar $P(5,3)$ en $90^\circ$ con centro $C(2,1)$.
+\solucion
+\paso{1} Se ``traslada'' el centro al origen restando $C$: $P-C=(3,2)$.
+
+\paso{2} Se rota en $90^\circ$ con la regla $(x,y)\mapsto(-y,x)$: $(3,2)\mapsto(-2,3)$.
+
+\paso{3} Se devuelve sumando $C$: $P'=(-2+2,\ 3+1)=(0,4)$. Comprobación: $\overline{CP}=\sqrt{9+4}=\sqrt{13}$ y $\overline{CP'}=\sqrt{4+9}=\sqrt{13}$ \checkmark
+\end{ejemplo}
+
+\section{Composición de isometrías}
+
+\begin{definicion}[Composición]
+La \textbf{composición} de dos transformaciones consiste en aplicar la primera y, a la imagen obtenida, aplicarle la segunda. La composición de isometrías es una isometría.
+\end{definicion}
+
+\begin{teorema}[Composiciones notables]
+\mbox{}
+\begin{enumerate}[A)]
+    \item Dos traslaciones $T_{\vec u}$ y $T_{\vec w}$ equivalen a la traslación $T_{\vec u+\vec w}$.
+    \item Dos rotaciones del mismo centro, de ángulos $\alpha$ y $\beta$, equivalen a la rotación de ángulo $\alpha+\beta$.
+    \item Dos reflexiones respecto de ejes \textbf{paralelos} equivalen a una \textbf{traslación} cuyo módulo es el doble de la distancia entre los ejes.
+    \item Dos reflexiones respecto de ejes que se \textbf{cortan} en $O$ formando un ángulo $\theta$ equivalen a una \textbf{rotación} de centro $O$ y ángulo $2\theta$. En particular, $R_X$ seguida de $R_Y$ equivale a la rotación de $180^\circ$.
+\end{enumerate}
+\end{teorema}
+
+\begin{observacion}
+En general la composición \textbf{no es conmutativa}: el orden en que se aplican las transformaciones puede cambiar el resultado.
+\end{observacion}
+
+\textbf{Ejemplo:} Al punto $P(2,5)$ se le aplica $R_X$ y luego $T_{(-3,1)}$:
+\[
+P(2,5)\ \xrightarrow{\ R_X\ }\ (2,-5)\ \xrightarrow{\ T\ }\ (-1,-4).
+\]
+En el orden inverso: $P(2,5)\xrightarrow{\ T\ }(-1,6)\xrightarrow{\ R_X\ }(-1,-6)$. Los resultados son distintos.
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Característica} & \textbf{Traslación} & \textbf{Reflexión axial} & \textbf{Simetría central} & \textbf{Rotación} \\
+        \hline
+        Se determina por & un vector & un eje & un centro & centro y ángulo \\
+        \hline
+        Conserva forma y tamaño & Sí & Sí & Sí & Sí \\
+        \hline
+        Conserva la orientación & Sí & No & Sí & Sí \\
+        \hline
+        Puntos fijos & Ninguno & Los del eje & El centro & El centro \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{ejemplo}[Dos reflexiones en ejes paralelos]
+Reflejar $P(1,2)$ respecto de la recta $x=3$ y luego respecto de $x=7$.
+\solucion
+\paso{1} Respecto de $x=3$: $P'=(2\cdot3-1,\ 2)=(5,2)$.
+
+\paso{2} Respecto de $x=7$: $P''=(2\cdot7-5,\ 2)=(9,2)$.
+
+\paso{3} En total el punto se desplazó $(8,0)$: es una \textbf{traslación} de módulo $8$, el doble de la distancia entre los ejes ($7-3=4$).
+\end{ejemplo}
+
+\subsection*{Teselaciones}
+\begin{definicion}[Teselación]
+Una \textbf{teselación} (o mosaico) es un recubrimiento del plano con figuras que no se superponen ni dejan espacios, obtenido aplicando isometrías a una o más figuras básicas. Los únicos polígonos regulares que teselan el plano por sí solos son el \textbf{triángulo equilátero}, el \textbf{cuadrado} y el \textbf{hexágono regular}, porque sus ángulos interiores ($60^\circ$, $90^\circ$ y $120^\circ$) son divisores de $360^\circ$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \foreach \i in {0,...,3} \foreach \j in {0,...,2} {\draw[fig] (\i*1.2,\j*1.2) rectangle ++(1.2,1.2);}
+  \begin{scope}[xshift=7cm]
+    \foreach \i in {0,...,4} \foreach \j in {0,1,2} {
+      \draw[fig] (\i+0.5*\j, 0.866*\j) -- ++(1,0) -- ++(-0.5,0.866) -- cycle;
+      \draw[img] (\i+0.5*\j+1, 0.866*\j) -- ++(-0.5,0.866) -- ++(1,0) -- cycle;}
+  \end{scope}
+  \begin{scope}[xshift=16cm, yshift=0.9cm]
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+      \draw[fig] ($(\i*1.5,\j*1.732+\i*0.866)$) +(0:1) -- +(60:1) -- +(120:1) -- +(180:1) -- +(240:1) -- +(300:1) -- cycle;}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Reconocer isometrías}
+\begin{enumerate}
+    \item \textbf{Indica qué isometría transforma la figura sombreada clara en la oscura (traslación, reflexión o rotación).}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \def\bandera{(0,0) -- (0,3) -- (1.6,2.4) -- (0,1.8)}
+  \begin{scope} \fill[verde!25] \bandera -- cycle; \draw[thick] \bandera; \begin{scope}[shift={(2.5,-0.5)}] \fill[morado!35] \bandera -- cycle; \draw[thick] \bandera; \end{scope} \node at (1.5,-3.9) {a) \resp}; \end{scope}
+  \begin{scope}[xshift=6cm] \fill[verde!25] \bandera -- cycle; \draw[thick] \bandera; \begin{scope}[shift={(3.4,0)}, xscale=-1] \fill[morado!35] \bandera -- cycle; \draw[thick] \bandera; \end{scope} \node at (1.7,-3.9) {b) \resp}; \end{scope}
+  \begin{scope}[xshift=12cm] \fill[verde!25] \bandera -- cycle; \draw[thick] \bandera; \begin{scope}[rotate=180] \fill[morado!35] \bandera -- cycle; \draw[thick] \bandera; \end{scope} \node[pto] at (0,0) {}; \node at (0.5,-3.9) {c) \resp}; \end{scope}
+  \begin{scope}[xshift=17cm] \fill[verde!25] \bandera -- cycle; \draw[thick] \bandera; \begin{scope}[shift={(0,-0.3)}, yscale=-1] \fill[morado!35] \bandera -- cycle; \draw[thick] \bandera; \end{scope} \node at (1,-3.9) {d) \resp}; \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Completa la tabla con la imagen de cada punto.}
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Punto} & $T_{(-2,5)}$ & $R_X$ & $R_Y$ & $R_{y=x}$ & $R_{x=1}$ & Rot. $90^\circ$ & Rot. $180^\circ$ \\
+        \hline
+        $(3,-2)$ & & & & & & & \\
+        \hline
+        $(-4,1)$ & & & & & & & \\
+        \hline
+        $(0,6)$ & & & & & & & \\
+        \hline
+        $(-5,-3)$ & & & & & & & \\
+        \hline
+        $(2,2)$ & & & & & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} Toda isometría conserva el área de las figuras.
+    \item[b)] \underline{\hspace{0.8cm}} La reflexión axial conserva la orientación.
+    \item[c)] \underline{\hspace{0.8cm}} La simetría central equivale a una rotación de $180^\circ$.
+    \item[d)] \underline{\hspace{0.8cm}} Una traslación tiene exactamente un punto fijo.
+    \item[e)] \underline{\hspace{0.8cm}} Una rotación de $-90^\circ$ equivale a una de $270^\circ$.
+    \item[f)] \underline{\hspace{0.8cm}} La composición de dos traslaciones es una traslación.
+    \item[g)] \underline{\hspace{0.8cm}} El pentágono regular tesela el plano.
+    \item[h)] \underline{\hspace{0.8cm}} Un círculo tiene infinitos ejes de simetría.
+\end{itemize}
+
+    \item \textbf{Dibuja todos los ejes de simetría de cada figura e indica si tiene centro de simetría.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[fig] (0,0) rectangle (2,2); \node at (1,-0.6) {\small a)};
+  \draw[fig] (3,0) rectangle (6.4,2); \node at (4.7,-0.6) {\small b)};
+  \draw[fig] (7.4,0) -- (9.8,0) -- (8.6,2.1) -- cycle; \node at (8.6,-0.6) {\small c)};
+  \draw[fig] (10.8,1) -- (11.9,2) -- (13,1) -- (11.9,0) -- cycle; \node at (11.9,-0.6) {\small d)};
+  \draw[fig] (15,1) +(90:1.1) \foreach \k in {1,...,4} {-- +(90+\k*72:1.1)} -- cycle; \node at (15,-0.6) {\small e)};
+  \draw[fig] (17.6,0) -- (20,0) -- (19.4,1.8) -- (18.2,1.8) -- cycle; \node at (18.8,-0.6) {\small f)};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Aplicar isometrías en el plano}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Resuelve.}
+
+\begin{enumerate}
+    \item $Q'(4,7)$ es la imagen de $Q$ por la traslación $\vec v=(-1,3)$. Encuentra $Q$.
+    \item Determina el vector que traslada $M(-4,-1)$ en $M'(2,-6)$ y calcula su módulo.
+    \item Refleja $P(-4,3)$ respecto de las rectas $x=2$, $y=-1$ e $y=-x$.
+    \item $M'(4,-1)$ es la imagen de $M$ en una rotación de $90^\circ$ con centro en el origen. Encuentra $M$.
+    \item Encuentra la imagen de $R(5,1)$ por la simetría de centro $C(2,3)$.
+    \item Rota $P(3,4)$ en $90^\circ$ con centro $C(1,1)$.
+    \item ¿Qué rotación equivale a aplicar tres veces una de $90^\circ$? ¿Y siete veces? ¿Y $-450^\circ$?
+\end{enumerate}
+
+    \item \textbf{Dibuja el triángulo $A(1,1)$, $B(4,2)$, $C(2,4)$ y cada imagen pedida.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \plano{-6}{6}{-6}{6}
+\end{tikzpicture}
+\hspace{0.4cm}
+\parbox[b]{6.2cm}{
+\begin{enumerate}[a)]
+    \item Su imagen por la traslación $\vec v=(-6,-1)$.
+    \item Su imagen por la reflexión respecto del eje $X$.
+    \item Su imagen por la rotación de $90^\circ$ con centro en el origen.
+    \item Su imagen por la simetría de centro en el origen.
+    \item ¿Cuáles imágenes tienen distinta orientación que $ABC$? Explica.
+\end{enumerate}
+\vspace{1.5cm}}
+\end{center}
+
+    \item \textbf{Dibuja el cuadrilátero $A(1,1)$, $B(4,1)$, $C(4,3)$, $D(2,4)$ y su imagen por la reflexión respecto de la recta $x=-1$. Escribe las coordenadas de la imagen.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \plano{-7}{5}{-1}{5}
+  \draw[thick, dashed] (-1,-1.4) -- (-1,5.4) node[above, font=\scriptsize] {$x=-1$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 3: Composición de isometrías}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item A $A(-3,2)$ se le aplica una rotación de $90^\circ$ y luego una reflexión respecto del eje $Y$. Determina la imagen final. ¿Se obtiene lo mismo si se cambia el orden?
+
+    \cuadro
+\bigskip
+
+    \item Comprueba con el punto $C(5,3)$ que reflejar respecto del eje $X$ y luego respecto del eje $Y$ equivale a rotar en $180^\circ$. Luego demuéstralo para un punto cualquiera $(x,y)$.
+
+    \cuadro
+\bigskip
+
+    \item Un punto se refleja respecto de la recta $x=1$ y luego respecto de la recta $x=4$. Comprueba con $P(0,2)$ que el resultado equivale a una traslación. ¿Cuál es su vector?
+
+    \cuadro
+\newpage
+
+    \item Refleja $P(4,1)$ respecto del eje $X$ y luego respecto de la recta $y=x$. ¿Qué rotación con centro en el origen produce el mismo resultado?
+
+    \cuadro
+\bigskip
+
+    \item ¿Qué composición de dos isometrías transforma $A(1,2)$, $B(3,2)$, $C(1,5)$ en $A'(-3,-1)$, $B'(-5,-1)$, $C'(-3,-4)$? \textit{(Sugerencia: compara las posiciones y la orientación.)}
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\nivel{Nivel 4: Argumentación y demostración}
+\begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Resuelve. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Demuestra que la traslación conserva las distancias: si $P(x_1,y_1)$ y $Q(x_2,y_2)$ se trasladan según $\vec v=(a,b)$, entonces $\overline{P'Q'}=\overline{PQ}$.
+
+    \cuadro
+\newpage
+
+    \item Demuestra que la rotación de $90^\circ$ con centro en el origen conserva la distancia al origen: $\overline{OP'}=\overline{OP}$.
+
+    \cuadro
+\bigskip
+
+    \item Explica por qué el pentágono regular no tesela el plano, pero el hexágono regular sí. \textit{(Sugerencia: ¿cuántos ángulos interiores caben alrededor de un punto?)}
+
+    \cuadro
+\bigskip
+
+    \item Diseña en tu cuaderno un mosaico usando una figura básica y al menos dos isometrías distintas. Describe qué isometrías usaste.
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

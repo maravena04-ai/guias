@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+
+% --- Formato y Diseño ---
+\usepackage[a4paper]{geometry} % Definir tamaño de papel
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\usepackage[table,xcdraw]{xcolor}
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usepackage{pgf-pie}             % Gráficos circulares
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta del logo
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{flushleft}
+\textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+\textsf{{\large Departamento de Matemática} {\hfill {\small \textbf{Temuco}, \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt}
+\end{flushleft}
+
+\begin{center}  
+\textsf{\textbf{\Large Ficha de trabajo N$^\circ$1: Estad\'istica}}\\ 
+\vspace{1ex}
+\end{center}
+
+\section{Tipos de Gr\'aficos y su Utilizaci\'on}
+
+\subsection{Gr\'afico de Barras}
+Un gr\'afico de barras se utiliza para representar datos categ\'oricos o cualitativos. Es \textbf{conveniente} utilizarlo cuando se desea comparar la frecuencia de distintas categor\'ias.
+\bigskip
+
+\textbf{Ejemplo:} En una encuesta sobre el medio de transporte utilizado por estudiantes para llegar al colegio, se obtuvieron los siguientes datos:
+
+\begin{itemize}
+    \item Auto: 30 estudiantes.
+    \item Bus: 50 estudiantes.
+    \item Bicicleta: 15 estudiantes.
+    \item A pie: 25 estudiantes.
+\end{itemize}
+
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            symbolic x coords={Auto, Bus, Bicicleta, A pie},
+            xtick=data,
+            ymin=0, ymax=60,
+            ylabel={Cantidad de estudiantes}
+        ]
+        \addplot coordinates {(Auto,30) (Bus,50) (Bicicleta,15) (A pie,25)};
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+\bigskip
+
+El gráfico de barras se utiliza para representar y comparar \textbf{frecuencias de datos categóricos}. Sus principales aplicaciones incluyen:
+
+\begin{itemize}
+    \item \textbf{Encuestas y Opiniones}: Preferencias de consumidores, satisfacción del cliente y popularidad de candidatos.  
+    \item \textbf{Ventas y Producción}: Comparación de ventas, producción por regiones y productos más vendidos.  
+    \item \textbf{Población y Demografía}: Distribución de habitantes, edades y nivel educativo.  
+    \item \textbf{Rendimiento Académico}: Comparación de calificaciones, desempeño en materias y asistencia escolar.  
+    \item \textbf{Redes Sociales y Tecnología}: Número de usuarios por plataforma, descargas de aplicaciones y tiempo de uso.  
+    \item \textbf{Estadísticas Deportivas}: Rendimiento de equipos, goles anotados y número de victorias.  
+    \item \textbf{Salud y Medicina}: Pacientes atendidos, causas de consulta y tasa de vacunación.  
+    \item \textbf{Finanzas y Economía}: Ingresos por sector, gastos familiares e inflación en distintos periodos.  
+\end{itemize}
+
+El gráfico de barras es una representación ideal cuando se requiere una comparación clara y efectiva entre distintas categorías.
+
+\subsection*{Ejercicio:}
+A partir de la siguiente tabla de datos, construya un gr\'afico de barras que represente la informaci\'on. Luego, responda las preguntas de an\'alisis.
+
+\textbf{Tabla de Datos}
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Categor\'ia & Frecuencia \\
+        \hline
+        A & 12 \\
+        B & 20 \\
+        C & 8 \\
+        D & 15 \\
+        E & 10 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+  \fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+\section*{Preguntas}
+\begin{enumerate}
+    \item \textbf{¿Cuál es la categor\'ia con mayor frecuencia?}
+    \item \textbf{¿Cuál es la diferencia de frecuencia entre la categor\'ia m\'as alta y la m\'as baja?}
+    \item \textbf{Si la frecuencia total es de 65, ¿Cuál es la proporci\'on de la categor\'ia D respecto al total?}
+    \item \textbf{Si se agregara una nueva categor\'ia F con una frecuencia de 18, ¿Co\'mo cambiar\'ia la distribuci\'on en el gr\'afico?}
+    \item \textbf{¿Es posible identificar una tendencia en los datos del gr\'afico? Justifique su respuesta.}
+\end{enumerate}
+
+  \fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+\bigskip
+
+\subsection{Gr\'afico Circular}
+Un gr\'afico circular se utiliza para representar proporciones de un total. Es \textbf{conveniente} utilizarlo cuando se quiere visualizar la participaci\'on de cada categor\'ia en un conjunto de datos.
+\bigskip
+
+\textbf{Ejemplo:} En una encuesta sobre las preferencias de frutas, los resultados fueron:
+
+
+\begin{center}
+    \begin{minipage}[h]{0.45\textwidth}
+        \begin{itemize}
+            \item Manzana: 40\%.
+            \item Pl\'atano: 30\%.
+            \item Naranja: 20\%.
+            \item Uva: 10\%.
+        \end{itemize}
+    \end{minipage}
+    \begin{minipage}[h]{0.45\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[scale=0.7]
+                \pie[text=legend, sum=100]{40/Manzana, 30/Pl\'atano, 20/Naranja, 10/Uva}
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+\end{center}
+\bigskip
+
+El gráfico circular, también conocido como \textbf{gráfico de pastel o de sectores}, permite visualizar \textbf{proporciones} de un total. Se utiliza en diversas áreas, entre ellas:
+
+\begin{itemize}
+    \item \textbf{Encuestas y Opiniones}: Distribución de respuestas en encuestas de satisfacción o preferencia de productos.  
+    \item \textbf{Presupuestos y Finanzas}: Representación del porcentaje de gasto en distintas categorías (alimentación, vivienda, transporte, etc.).  
+    \item \textbf{Mercado Laboral}: Distribución de empleados por sector económico o porcentaje de desempleo en distintas regiones.  
+    \item \textbf{Educación}: Proporción de estudiantes por nivel educativo o área de estudio.  
+    \item \textbf{Salud Pública}: Distribución de enfermedades más comunes o porcentaje de vacunación en una población.  
+    \item \textbf{Redes Sociales y Tecnología}: Participación de distintas plataformas en el mercado o porcentaje de uso de dispositivos electrónicos.  
+\end{itemize}
+
+Este tipo de gráfico es útil cuando se desea mostrar cómo se divide un total entre diferentes partes, facilitando la comparación visual de proporciones.
+\bigskip
+
+\subsection*{Ejercicio:}
+
+A continuación, se presenta una tabla con la cantidad de estudiantes que practican diferentes deportes en un colegio. 
+\begin{enumerate}
+    \item Construya un \textbf{gráfico circular} a partir de los datos de la tabla.
+    \item Responda las preguntas de análisis basadas en la representación gráfica.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+    \hline
+    \cellcolor{gray!20} \textbf{Deporte} & \cellcolor{gray!20} \textbf{Cantidad de estudiantes} \\ \hline
+    Fútbol & 40 \\ \hline
+    Básquetbol & 25 \\ \hline
+    Vóleibol & 15 \\ \hline
+    Natación & 10 \\ \hline
+    Atletismo & 10 \\ \hline
+\end{tabular}
+\end{center}
+\bigskip
+\fbox{\makebox[14cm]{\rule{0cm}{8cm}}}
+\newpage
+
+\section*{Preguntas}
+\begin{enumerate}
+    \item ¿Cuál es la categoría con mayor participación y qué porcentaje del total representa?
+    \item ¿Cuántos grados ocuparía en el gráfico el sector correspondiente a vóleibol?
+    \item ¿Qué dos deportes juntos suman el mismo porcentaje que fútbol?
+    \item ¿Cuál es la diferencia en porcentaje entre fútbol y atletismo?
+    \item Si el total de estudiantes del colegio es de 400, ¿qué porcentaje representa cada deporte respecto al total del colegio?
+\end{enumerate}
+\bigskip
+
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+
+
+
+\subsection{Histograma}
+Un histograma se utiliza para representar datos cuantitativos agrupados en intervalos. Es \textbf{conveniente} utilizarlo cuando se desea visualizar la distribuci\'on de frecuencias de un conjunto de datos.
+\bigskip
+
+\textbf{Ejemplo:} Las calificaciones de un grupo de estudiantes fueron agrupadas en intervalos:
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.3} % Espaciado entre filas
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Intervalo de Notas & $N^\circ$ de Estudiantes \\ \hline
+        $[1.0, 2.0[$  & 5  \\ \hline
+        $[2.0, 3.0[$  & 8  \\ \hline
+        $[3.0, 4.0[$  & 12 \\ \hline
+        $[4.0, 5.0[$  & 15 \\ \hline
+        $[5.0, 6.0[$  & 10 \\ \hline
+        $[6.0, 7.0]$  & 7  \\ \hline
+    \end{tabular}
+\end{center}
+
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar, ymin=0,
+            symbolic x coords={1.0-2.0, 2.0-3.0, 3.0-4.0, 4.0-5.0, 5.0-6.0, 6.0-7.0},
+            xtick=data,
+            xticklabel style={rotate=45, anchor=east}, % Rota las etiquetas para mayor claridad
+            bar width=30pt, % Aumenta el ancho de las barras
+            enlarge x limits=0.152, % Expande el espacio en el eje X
+            ylabel={Número de estudiantes},
+            xlabel={Intervalo de notas},
+            every node near coord/.append style={font=\footnotesize}
+        ]
+            \addplot coordinates {(1.0-2.0,5) (2.0-3.0,8) (3.0-4.0,12) (4.0-5.0,15) (5.0-6.0,10) (6.0-7.0,7)};
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+\bigskip
+
+\subsection*{Ejercicio:}
+\textbf{Un estudio sobre las calificaciones de 60 estudiantes en un examen de matemáticas dio los siguientes resultados:}
+
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Intervalo de Notas & Número de Estudiantes \\ \hline
+        $[1.0, 2.0[$  & 5  \\ \hline
+        $[2.0, 3.0[$  & 8  \\ \hline
+        $[3.0, 4.0[$  & 12 \\ \hline
+        $[4.0, 5.0[$  & 15 \\ \hline
+        $[5.0, 6.0[$  & 10 \\ \hline
+        $[6.0, 7.0]$  & 10  \\ \hline
+    \end{tabular}
+\end{center}
+\bigskip
+
+A partir de estos datos, se solicita, construir un histograma que represente la distribución de notas de los estudiantes.
+\bigskip
+
+\fbox{\makebox[14cm]{\rule{0cm}{6.5cm}}}
+
+\begin{enumerate}
+    \item ¿Cuál es el intervalo de notas con mayor cantidad de estudiantes?
+    \item ¿Cuántos estudiantes obtuvieron una calificación inferior a 4.0?
+    \item ¿Cuál es el porcentaje de estudiantes que obtuvieron una nota igual o superior a 5.0?
+    \item ¿Cómo describirías la distribución de las notas? ¿Es simétrica o sesgada?
+    \item Si se requiere aprobar con al menos 4.0, ¿cuántos estudiantes reprobaron el examen?
+\end{enumerate}
+
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+\subsection{Gr\'afico de L\'ineas}
+Un gr\'afico de l\'ineas se utiliza para representar la evoluci\'on de datos a lo largo del tiempo. Es \textbf{conveniente} utilizarlo cuando se quiere visualizar tendencias y cambios en un conjunto de datos secuenciales.
+\bigskip
+
+\textbf{Ejemplo:} En un estudio sobre la cantidad de visitantes a un parque nacional durante cinco meses, los resultados fueron:
+
+\begin{center}
+    \begin{minipage}[h]{0.45\textwidth}
+        \begin{itemize}
+            \item Enero: 1200 visitantes.
+            \item Febrero: 1500 visitantes.
+            \item Marzo: 1700 visitantes.
+            \item Abril: 1600 visitantes.
+            \item Mayo: 1800 visitantes.
+        \end{itemize}
+    \end{minipage}
+    \begin{minipage}[h]{0.45\textwidth}
+        \begin{center}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=6cm,
+                    height=6cm,
+                    grid=major,
+                    xlabel={Mes},
+                    ylabel={Visitantes},
+                    xtick={1,2,3,4,5},
+                    xticklabels={E,F,M,A,M},
+                    ytick={1200,1400,1600,1800},
+                    ymin=1000, ymax=2000
+                ]
+                \addplot coordinates {(1,1200) (2,1500) (3,1700) (4,1600) (5,1800)};
+                \end{axis}
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+\end{center}
+\bigskip
+
+El gráfico de líneas permite visualizar \textbf{tendencias} en datos continuos a lo largo del tiempo. Se utiliza en diversas áreas, entre ellas:
+
+\begin{itemize}
+    \item \textbf{Análisis Económico}: Representación de la inflación, precios de productos o variaciones del mercado financiero.  
+    \item \textbf{Climatología}: Evolución de la temperatura media a lo largo del año.  
+    \item \textbf{Salud Pública}: Seguimiento de casos de enfermedades en diferentes meses o años.  
+    \item \textbf{Educación}: Evolución del rendimiento académico de los estudiantes a lo largo del tiempo.  
+    \item \textbf{Tecnología}: Análisis de tráfico en una página web durante un periodo determinado.  
+    \item \textbf{Deportes}: Evaluación del desempeño de un atleta en varias competencias.  
+\end{itemize}
+
+Este tipo de gráfico es útil cuando se desea analizar patrones y realizar predicciones basadas en la variación de los datos a lo largo del tiempo.
+\bigskip
+
+\subsection*{Ejercicio:}
+
+A continuación, se presenta una tabla con la temperatura promedio registrada en una ciudad durante seis meses. 
+\begin{enumerate}
+    \item Construya un \textbf{gráfico de líneas} a partir de los datos de la tabla.
+    \item Responda las preguntas de análisis basadas en la representación gráfica.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+    \hline
+    \cellcolor{gray!20} \textbf{Mes} & \cellcolor{gray!20} \textbf{Temperatura Promedio ($^\circ$C)} \\ \hline
+    Enero & 18 \\ \hline
+    Febrero & 20 \\ \hline
+    Marzo & 23 \\ \hline
+    Abril & 21 \\ \hline
+    Mayo & 19 \\ \hline
+    Junio & 17 \\ \hline
+\end{tabular}
+\end{center}
+\bigskip
+\fbox{\makebox[14cm]{\rule{0cm}{8cm}}}
+\newpage
+
+\section*{Preguntas}
+\begin{enumerate}
+    \item ¿En qué mes se registró la temperatura más alta y cuál fue su valor?
+    \item ¿Cuál es la diferencia de temperatura entre marzo y junio?
+    \item ¿Existe alguna tendencia en los datos? Justifique su respuesta.
+    \item ¿Cuántos grados aumentó la temperatura de enero a marzo?
+    \item Si la tendencia continúa, ¿qué temperatura se esperaría en julio? Justifique su respuesta.
+\end{enumerate}
+\bigskip
+
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+\subsection{Pol\'igono de Frecuencias}
+Un pol\'igono de frecuencias se utiliza para representar la distribuci\'on de frecuencias de un conjunto de datos agrupados en intervalos. Es \textbf{conveniente} utilizarlo cuando se quiere visualizar la tendencia y comparar distribuciones de datos.
+\bigskip
+
+\textbf{Ejemplo:} En un estudio sobre la estatura de un grupo de estudiantes, se obtuvieron los siguientes datos:
+
+\begin{center}
+    \begin{minipage}[h]{0.45\textwidth}
+       \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Estaruta & Número de estudiantes \\ \hline
+        $[140, 150[$  & 5  \\ \hline
+        $[150, 160[$  & 12  \\ \hline
+        $[160, 170[$  & 18 \\ \hline
+        $[170, 180[$  & 10 \\ \hline
+        $[180, 190]$  & 5  \\ \hline
+    \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.45\textwidth}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=7cm,
+                    height=6cm,
+                    grid=major,
+                    xlabel={Estatura (cm)},
+                    ylabel={Frecuencia},
+                    xtick={145,155,165,175,185},
+                    xticklabels={(140,150),(150,160),(160,170),(170,180),(180,190)},
+                    enlarge x limits=0.001, % Expande el espacio en el eje X
+                    ymin=0, ymax=20,
+                    xticklabel style={rotate=45, anchor=east}
+                ]
+
+                
+                % Histograma de fondo
+                \addplot[ybar, fill=gray!30, draw=black, bar width=30pt] coordinates 
+                {(145,5) (155,12) (165,18) (175,10) (185,5)};
+                
+                % Polígono de frecuencias
+                \addplot[mark=*, color=blue, thick] coordinates 
+                {(140,0) (145,5) (155,12) (165,18) (175,10) (185,5) (190,0)};
+                
+                \end{axis}
+            \end{tikzpicture}
+       
+    \end{minipage}
+ \end{center}
+\bigskip
+
+El polígono de frecuencias permite visualizar \textbf{tendencias y patrones} en la distribución de datos agrupados en intervalos. Se utiliza en diversas áreas, entre ellas:
+
+\begin{itemize}
+    \item \textbf{Educación}: Distribución de calificaciones en un examen o estaturas de los estudiantes.  
+    \item \textbf{Demografía}: Análisis de rangos de edad en una población.  
+    \item \textbf{Economía}: Representación de ingresos agrupados en intervalos.  
+    \item \textbf{Ciencias de la salud}: Distribución de presión arterial o peso de pacientes en un estudio médico.  
+    \item \textbf{Deportes}: Análisis de tiempos en competencias de atletismo.  
+\end{itemize}
+
+Este tipo de gráfico es útil cuando se desea comparar la distribución de datos y observar su comportamiento general.
+\bigskip
+
+\subsection*{Ejercicio:}
+
+A continuación, se presenta una tabla con los tiempos registrados en una competencia de atletismo. 
+\begin{enumerate}
+    \item Construya un \textbf{polígono de frecuencias} a partir de los datos de la tabla.
+    \item Responda las preguntas de análisis basadas en la representación gráfica.
+\end{enumerate}
+
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Intervalo de Tiempo (segundos) & Número de Corredores \\ \hline
+        $[10, 12[$  & 4  \\ \hline
+        $[12, 14[$  & 8  \\ \hline
+        $[14, 16[$  & 15 \\ \hline
+        $[16, 18[$  & 10 \\ \hline
+        $[18, 20[$  & 3  \\ \hline
+    \end{tabular}
+\end{center}
+\bigskip
+\fbox{\makebox[14cm]{\rule{0cm}{8cm}}}
+\newpage
+
+\section*{Preguntas}
+\begin{enumerate}
+    \item ¿Cuál es el intervalo con la mayor cantidad de corredores?
+    \item ¿Cómo se comporta la frecuencia conforme aumenta el tiempo?
+    \item ¿Cuál es la diferencia de frecuencia entre los intervalos extremos?
+    \item ¿Se puede decir que la mayoría de los corredores terminaron en menos de 16 segundos? Justifique su respuesta.
+    \item ¿Qué se puede inferir sobre la distribución de los tiempos en la competencia?
+\end{enumerate}
+\bigskip
+
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+\subsection{Diagrama de Dispersi\'on}
+Un \textbf{diagrama de dispersión} se utiliza para representar la relación entre dos variables numéricas. Es \textbf{conveniente} utilizarlo cuando se desea analizar si existe una correlación entre las variables y visualizar la tendencia de los datos.
+\bigskip
+
+\textbf{Ejemplo:} En un estudio sobre el tiempo de estudio y el puntaje obtenido en un examen, se obtuvieron los siguientes datos:
+
+\begin{center}
+    \begin{minipage}[h]{0.45\textwidth}
+       \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Horas de Estudio & Puntaje Obtenido \\ \hline
+        1  & 50  \\ \hline
+        2  & 55  \\ \hline
+        3  & 60  \\ \hline
+        4  & 65  \\ \hline
+        5  & 70  \\ \hline
+        6  & 80  \\ \hline
+        7  & 85  \\ \hline
+        8  & 90  \\ \hline
+        9  & 95  \\ \hline
+    \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.45\textwidth}
+        \begin{center}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=7cm,
+                    height=6cm,
+                    grid=major,
+                    xlabel={Horas de estudio},
+                    ylabel={Puntaje en el examen},
+                    xmin=0, xmax=10,
+                    ymin=40, ymax=100,
+                    xtick={1,2,3,4,5,6,7,8,9},
+                    ytick={50,60,70,80,90,100},
+                    xticklabel style={rotate=45, anchor=east}
+                ]
+                \addplot[only marks, mark=*, color=blue] coordinates 
+                {(1,50) (2,55) (3,60) (4,65) (5,70) (6,80) (7,85) (8,90) (9,95)};
+                \end{axis}
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+\end{center}
+\newpage
+
+El diagrama de dispersión permite visualizar la \textbf{relación entre dos variables}. Se utiliza en diversas áreas, entre ellas:
+
+\begin{itemize}
+    \item \textbf{Educación}: Relación entre tiempo de estudio y rendimiento académico.  
+    \item \textbf{Economía}: Comparación entre el ingreso y el gasto de una persona.  
+    \item \textbf{Salud}: Análisis de la relación entre la actividad física y el índice de masa corporal (IMC).  
+    \item \textbf{Ciencias sociales}: Estudio de la relación entre nivel de educación y salario.  
+    \item \textbf{Ciencias ambientales}: Relación entre contaminación y temperatura en una ciudad.  
+\end{itemize}
+
+Este tipo de gráfico es útil cuando se desea identificar patrones y correlaciones en los datos.
+\bigskip
+
+\subsection*{Ejercicio:}
+
+A continuación, se presenta una tabla con datos sobre el número de horas de práctica y el tiempo en completar una prueba atlética. 
+\begin{enumerate}
+    \item Construya un \textbf{diagrama de dispersión} a partir de los datos de la tabla.
+    \item Responda las preguntas de análisis basadas en la representación gráfica.
+\end{enumerate}
+
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{gray!20} Horas de Práctica & Tiempo en completar la prueba (min) \\ \hline
+        1  & 12  \\ \hline
+        2  & 11  \\ \hline
+        3  & 10  \\ \hline
+        4  & 9  \\ \hline
+        5  & 8  \\ \hline
+        6  & 7  \\ \hline
+        7  & 6  \\ \hline
+        8  & 5  \\ \hline
+        9  & 4  \\ \hline
+    \end{tabular}
+\end{center}
+\bigskip
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+\newpage
+
+\section*{Preguntas}
+\begin{enumerate}
+    \item ¿Existe una relación entre el número de horas de práctica y el tiempo en completar la prueba?
+    \item ¿Cómo se comporta la tendencia de los datos?
+    \item ¿Se puede decir que más práctica reduce el tiempo en la prueba?
+    \item ¿Qué tipo de correlación se observa (positiva, negativa o nula)?
+    \item ¿Qué se puede inferir sobre la importancia de la práctica en el rendimiento deportivo?
+\end{enumerate}
+\bigskip
+
+\fbox{\makebox[14cm]{\rule{0cm}{6cm}}}
+
+
+
+\end{document}

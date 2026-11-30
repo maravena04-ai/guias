@@ -1,0 +1,957 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$6: Área y volumen de cuerpos geométricos}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+%-------------------------------------------------------------
+% Dibujos de cuerpos (vista en perspectiva)
+% \prisma{n lados}{radio x}{radio y}{altura}{angulo inicial}
+% \piramide{n lados}{radio x}{radio y}{altura}{angulo inicial}
+%-------------------------------------------------------------
+\newcommand{\prisma}[5]{%
+  \foreach \k in {1,...,#1}{
+    \pgfmathsetmacro{\angA}{#5+360*(\k-1)/#1}\pgfmathsetmacro{\angB}{#5+360*\k/#1}
+    \pgfmathtruncatemacro{\vis}{sin((\angA+\angB)/2)<-0.01 ? 1 : 0}
+    \ifnum\vis=1 \fill[azul!12] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)}) -- ({#2*cos(\angB)},{#3*sin(\angB)+#4}) -- ({#2*cos(\angA)},{#3*sin(\angA)+#4}) -- cycle;\fi}
+  \fill[naranjo!35] ({#2*cos(#5)},{#3*sin(#5)+#4}) \foreach \k in {1,...,#1}{ -- ({#2*cos(#5+360*\k/#1)},{#3*sin(#5+360*\k/#1)+#4})} -- cycle;
+  \foreach \k in {1,...,#1}{
+    \pgfmathsetmacro{\angA}{#5+360*(\k-1)/#1}\pgfmathsetmacro{\angB}{#5+360*\k/#1}\pgfmathsetmacro{\angP}{#5+360*(\k-2)/#1}
+    \pgfmathtruncatemacro{\vis}{sin((\angA+\angB)/2)<-0.01 ? 1 : 0}
+    \ifnum\vis=1 \draw[thick] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)});\else \draw[oculta] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)});\fi
+    \draw[thick] ({#2*cos(\angA)},{#3*sin(\angA)+#4}) -- ({#2*cos(\angB)},{#3*sin(\angB)+#4});
+    \pgfmathtruncatemacro{\ve}{(sin((\angA+\angB)/2)<0.01 || sin((\angP+\angA)/2)<0.01) ? 1 : 0}
+    \ifnum\ve=1 \draw[thick] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angA)},{#3*sin(\angA)+#4});\else \draw[oculta] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angA)},{#3*sin(\angA)+#4});\fi}
+}
+\newcommand{\piramide}[5]{%
+  \foreach \k in {1,...,#1}{
+    \pgfmathsetmacro{\angA}{#5+360*(\k-1)/#1}\pgfmathsetmacro{\angB}{#5+360*\k/#1}
+    \pgfmathtruncatemacro{\vis}{sin((\angA+\angB)/2)<-0.01 ? 1 : 0}
+    \ifnum\vis=1 \fill[verde!25] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)}) -- (0,#4) -- cycle;\fi}
+  \foreach \k in {1,...,#1}{
+    \pgfmathsetmacro{\angA}{#5+360*(\k-1)/#1}\pgfmathsetmacro{\angB}{#5+360*\k/#1}\pgfmathsetmacro{\angP}{#5+360*(\k-2)/#1}
+    \pgfmathtruncatemacro{\vis}{sin((\angA+\angB)/2)<-0.01 ? 1 : 0}
+    \ifnum\vis=1 \draw[thick] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)});\else \draw[oculta] ({#2*cos(\angA)},{#3*sin(\angA)}) -- ({#2*cos(\angB)},{#3*sin(\angB)});\fi
+    \pgfmathtruncatemacro{\ve}{(sin((\angA+\angB)/2)<0.01 || sin((\angP+\angA)/2)<0.01) ? 1 : 0}
+    \ifnum\ve=1 \draw[thick] ({#2*cos(\angA)},{#3*sin(\angA)}) -- (0,#4);\else \draw[oculta] ({#2*cos(\angA)},{#3*sin(\angA)}) -- (0,#4);\fi}
+}
+% caja (cubo o paralelepipedo): \caja{largo}{alto}{fondo x}{fondo y}
+\newcommand{\caja}[4]{%
+  \fill[azul!12] (0,0) rectangle (#1,#2);
+  \fill[naranjo!35] (0,#2) -- (#1,#2) -- (#1+#3,#2+#4) -- (#3,#2+#4) -- cycle;
+  \fill[verde!25] (#1,0) -- (#1+#3,#4) -- (#1+#3,#2+#4) -- (#1,#2) -- cycle;
+  \draw[thick] (0,0) rectangle (#1,#2);
+  \draw[thick] (0,#2) -- (#3,#2+#4) -- (#1+#3,#2+#4) -- (#1,#2);
+  \draw[thick] (#1,0) -- (#1+#3,#4) -- (#1+#3,#2+#4);
+  \draw[oculta] (0,0) -- (#3,#4) -- (#1+#3,#4); \draw[oculta] (#3,#4) -- (#3,#2+#4);
+}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender la definición de \textbf{cuerpo geométrico}, \textbf{poliedro} y \textbf{cuerpo redondo}, y reconocer sus elementos.
+    \item Aplicar la \textbf{fórmula de Euler} y reconocer los poliedros regulares.
+    \item Comprender los conceptos de \textbf{área total} y \textbf{volumen}, y sus unidades de medida.
+    \item Deducir y aplicar las fórmulas de área y volumen de cubos, paralelepípedos, prismas rectos, cilindros, pirámides, conos y esferas.
+    \item Analizar cómo cambian el área y el volumen al ampliar o reducir un cuerpo.
+\end{itemize}
+\bigskip
+
+\section{Cuerpos geométricos}
+
+\begin{definicion}[Cuerpo geométrico]
+Un \textbf{cuerpo geométrico} es una figura de \textbf{tres dimensiones} (largo, ancho y alto) que ocupa una porción limitada del espacio. Su borde está formado por superficies planas o curvas.
+\end{definicion}
+
+\begin{definicion}[Poliedro]
+Un \textbf{poliedro} es un cuerpo geométrico limitado únicamente por \textbf{polígonos}. Sus elementos son:
+\begin{enumerate}[A)]
+    \item \textbf{Caras} ($C$): los polígonos que lo limitan.
+    \item \textbf{Aristas} ($A$): los segmentos donde se intersecan dos caras.
+    \item \textbf{Vértices} ($V$): los puntos donde concurren tres o más aristas.
+    \item \textbf{Diagonal}: segmento que une dos vértices que no están en una misma cara.
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}[Cuerpo redondo o de revolución]
+Un \textbf{cuerpo redondo} es un cuerpo que tiene al menos una superficie curva. Los cuerpos de \textbf{revolución} se generan al \textbf{girar una figura plana} en torno a una recta llamada \textbf{eje de giro}: el cilindro (al girar un rectángulo), el cono (al girar un triángulo rectángulo en torno a un cateto) y la esfera (al girar un semicírculo en torno a su diámetro).
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \caja{2.2}{2.2}{0.9}{0.65}
+  \node[pto] at (2.2,2.2) {}; \node[right, font=\footnotesize] at (2.25,2.05) {vértice};
+  \draw[line width=2pt] (2.2,0) -- (2.2,2.2); \node[font=\footnotesize] at (2.85,0.6) {arista};
+  \node[font=\footnotesize] at (1.1,1.1) {cara};
+  \node[font=\footnotesize] at (1.5,-0.5) {Poliedro (cubo)};
+  \begin{scope}[xshift=6cm]
+    \fill[azul!12] (-1,0) rectangle (1,2.4); \fill[verde!25] (0,2.4) ellipse (1 and 0.32);
+    \draw[thick] (-1,0) -- (-1,2.4) (1,0) -- (1,2.4); \draw[thick] (0,2.4) ellipse (1 and 0.32);
+    \draw[thick] (1,0) arc (0:-180:1 and 0.32); \draw[oculta] (1,0) arc (0:180:1 and 0.32);
+    \draw[dashed] (0,-0.5) -- (0,3); \node[font=\footnotesize] at (0,-0.9) {Cilindro (de revolución)};
+  \end{scope}
+  \begin{scope}[xshift=10.5cm]
+    \fill[azul!12] (-1.2,0) -- (0,2.6) -- (1.2,0) arc (0:-180:1.2 and 0.38);
+    \draw[thick] (-1.2,0) -- (0,2.6) -- (1.2,0); \draw[thick] (1.2,0) arc (0:-180:1.2 and 0.38); \draw[oculta] (1.2,0) arc (0:180:1.2 and 0.38);
+    \node[font=\footnotesize] at (0,-0.9) {Cono};
+  \end{scope}
+  \begin{scope}[xshift=14.2cm, yshift=1.1cm]
+    \shade[ball color=azul!35] (0,0) circle (1.3); \draw[thick] (0,0) circle (1.3);
+    \draw[thick] (1.3,0) arc (0:-180:1.3 and 0.4); \draw[oculta] (1.3,0) arc (0:180:1.3 and 0.4);
+    \node[font=\footnotesize] at (0,-2) {Esfera};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Fórmula de Euler]
+En todo poliedro convexo, el número de caras, vértices y aristas cumple:
+\[
+C+V=A+2.
+\]
+\end{teorema}
+
+\begin{definicion}[Poliedros regulares]
+Un poliedro es \textbf{regular} si todas sus caras son polígonos regulares congruentes y en cada vértice concurre el mismo número de caras. Solo existen \textbf{cinco} poliedros regulares (sólidos platónicos):
+\end{definicion}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Poliedro} & \textbf{Caras} & $C$ & $V$ & $A$ \\
+        \hline
+        Tetraedro & Triángulos equiláteros & $4$ & $4$ & $6$ \\
+        \hline
+        Hexaedro (cubo) & Cuadrados & $6$ & $8$ & $12$ \\
+        \hline
+        Octaedro & Triángulos equiláteros & $8$ & $6$ & $12$ \\
+        \hline
+        Dodecaedro & Pentágonos regulares & $12$ & $20$ & $30$ \\
+        \hline
+        Icosaedro & Triángulos equiláteros & $20$ & $12$ & $30$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{ejemplo}
+Verificar la fórmula de Euler en una pirámide de base pentagonal.
+\solucion
+\paso{1} Caras: la base y $5$ caras laterales triangulares, $C=6$.
+
+\paso{2} Vértices: los $5$ de la base y la cúspide, $V=6$.
+
+\paso{3} Aristas: $5$ de la base y $5$ laterales, $A=10$.
+
+\paso{4} $C+V=6+6=12$ y $A+2=10+2=12$ \checkmark
+\end{ejemplo}
+
+\begin{ejemplo}[Redes del cubo]
+¿Cuáles de estas figuras se pueden doblar para formar un cubo?
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \begin{scope}
+    \foreach \x/\y in {1/0,1/1,1/2,1/3,0/2,2/1} \draw[fig] (\x,\y) rectangle ++(1,1);
+    \node at (1.5,-0.8) {a)};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \foreach \x/\y in {0/0,1/0,2/0,3/0,1/1,2/1} \draw[fig] (\x,\y) rectangle ++(1,1);
+    \node at (2,-0.8) {b)};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \foreach \x/\y in {0/0,1/0,1/1,2/1,2/2,3/2} \draw[fig] (\x,\y) rectangle ++(1,1);
+    \node at (2,-0.8) {c)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\solucion La red a) \textbf{sí} forma un cubo: tiene una columna de cuatro caras y una cara a cada lado, en distintas alturas. La red b) \textbf{no}: al doblarla, las dos caras de arriba se superponen y queda una cara abierta. La red c), en forma de escalera, \textbf{sí} forma un cubo. Existen $11$ redes distintas del cubo.
+\end{ejemplo}
+
+\section{Área y volumen}
+
+\begin{definicion}[Red y área total]
+La \textbf{red} (o desarrollo plano) de un cuerpo es la figura plana que se obtiene al ``desarmarlo'' sobre un plano. El \textbf{área total} ($A_T$) de un cuerpo es el área de toda su superficie: en un poliedro, la suma de las áreas de \textbf{todas sus caras}. Se distingue el \textbf{área basal} ($A_B$, de las bases) y el \textbf{área lateral} ($A_L$, de las caras laterales): $A_T=A_L+A_B$.
+\end{definicion}
+
+\begin{definicion}[Volumen]
+El \textbf{volumen} de un cuerpo es la medida del \textbf{espacio que ocupa}: el número de veces que contiene a la \textbf{unidad cúbica} (un cubo de arista $1$). Se expresa en unidades cúbicas: cm$^3$, dm$^3$, m$^3$.
+\end{definicion}
+
+\begin{teorema}[Principio de Cavalieri]
+Si dos cuerpos tienen la \textbf{misma altura} y al cortarlos con cualquier plano paralelo a la base se obtienen secciones de \textbf{igual área}, entonces tienen \textbf{igual volumen}.
+\end{teorema}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Volumen} & \textbf{Capacidad} & \textbf{Ejemplo} \\
+        \hline
+        $1$ cm$^3$ & $1$ mL & Un dado pequeño \\
+        \hline
+        $1$ dm$^3=1\,000$ cm$^3$ & $1$ L & Un cartón de leche \\
+        \hline
+        $1$ m$^3=1\,000$ dm$^3$ & $1\,000$ L & Un estanque de agua \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\explicacion{El \textbf{área} de un cuerpo responde a ``¿cuánto papel se necesita para \textbf{envolverlo}?'', y se mide en unidades cuadradas. El \textbf{volumen} responde a ``¿cuánto se necesita para \textbf{llenarlo}?'', y se mide en unidades cúbicas. Una caja de $3\times2\times2$ se llena con $12$ cubitos de $1$ cm$^3$: su volumen es $12$ cm$^3$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \foreach \x in {0,1,2} \foreach \y in {0,1} \foreach \z in {0,1} {
+    \begin{scope}[shift={(\x+0.45*\z,\y+0.35*\z)}]
+      \fill[gray!12] (0,0) rectangle (1,1); \draw (0,0) rectangle (1,1);
+    \end{scope}}
+  \draw[thick] (0,0) rectangle (3,2); \draw[thick] (0,2) -- (0.9,2.7) -- (3.9,2.7) -- (3,2); \draw[thick] (3,0) -- (3.9,0.7) -- (3.9,2.7);
+  \foreach \x in {1,2} \draw (\x,2) -- (\x+0.9,2.7); \draw (0.45,2.35) -- (3.45,2.35); \draw (3.45,0.35) -- (3.45,2.35); \draw (3,1) -- (3.9,1.7);
+  \node[below] at (1.5,0) {$3$}; \node[left] at (0,1) {$2$}; \node[right] at (3.6,0.3) {$2$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{7cm}{$V=3\cdot2\cdot2=12$ cubitos de $1$ cm$^3$.
+
+\medskip
+Área: $2(3\cdot2+3\cdot2+2\cdot2)=32$ cuadraditos de $1$ cm$^2$ cubren toda la caja.
+\medskip}
+\end{center}
+
+\begin{ejemplo}
+Un estanque tiene un volumen de $2{,}4$ m$^3$. ¿Cuántos litros de agua caben?
+\solucion Como $1$ m$^3=1\,000$ L, caben $2{,}4\cdot1\,000=2\,400$ litros.
+\end{ejemplo}
+
+\section{Prismas}
+
+\begin{definicion}[Prisma]
+Un \textbf{prisma} es un poliedro con \textbf{dos caras congruentes y paralelas}, llamadas \textbf{bases}, y cuyas demás caras (\textbf{caras laterales}) son paralelogramos. La \textbf{altura} $h$ es la distancia entre las bases. Un prisma es \textbf{recto} si sus aristas laterales son perpendiculares a las bases (sus caras laterales son rectángulos), y es \textbf{regular} si es recto y sus bases son polígonos regulares. Se nombra según el polígono de la base: triangular, cuadrangular, pentagonal, hexagonal, etc.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \begin{scope} \prisma{3}{1.2}{0.5}{2.2}{-90} \node at (0,-1) {\small Triangular}; \end{scope}
+  \begin{scope}[xshift=3.6cm] \prisma{4}{1.2}{0.5}{2.2}{-30} \node at (0,-1) {\small Cuadrangular}; \end{scope}
+  \begin{scope}[xshift=7.2cm] \prisma{5}{1.2}{0.5}{2.2}{-90} \node at (0,-1) {\small Pentagonal}; \end{scope}
+  \begin{scope}[xshift=10.8cm] \prisma{6}{1.2}{0.5}{2.2}{0}
+    \draw[-{Latex[length=1.5mm]}] (1.5,0.1) -- (1.5,2.1) node[midway, right, font=\scriptsize] {$h$};
+    \node at (0,-1) {\small Hexagonal}; \end{scope}
+  \begin{scope}[xshift=13.6cm, yshift=-0.5cm, scale=0.5]
+    \draw[fig] (0,0) rectangle (2,3); \draw[fig] (2,0) rectangle (4,3); \draw[fig] (4,0) rectangle (6,3);
+    \draw[img] (2,3) -- (4,3) -- (3,4.73) -- cycle; \draw[img] (2,0) -- (4,0) -- (3,-1.73) -- cycle;
+    \node at (3,-2.5) {\small Red};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Elementos de un prisma]
+Un prisma cuya base tiene $n$ lados tiene $n+2$ caras, $3n$ aristas y $2n$ vértices.
+\end{teorema}
+
+\begin{teorema}[Área y volumen del prisma recto]
+Sea un prisma recto de altura $h$, cuya base tiene área $A_B$ y perímetro $P_B$. Entonces:
+\[
+A_L=P_B\cdot h, \qquad A_T=2A_B+P_B\cdot h, \qquad V=A_B\cdot h.
+\]
+\end{teorema}
+\begin{proof}
+En la red, las caras laterales forman un rectángulo de base igual al perímetro de la base ($P_B$) y altura $h$; sumando las dos bases se obtiene $A_T$. Para el volumen, el prisma se forma apilando $h$ ``capas'' de altura $1$, cada una con $A_B$ cubos unitarios.
+\end{proof}
+
+\begin{corolario}[Cubo y paralelepípedo]
+\mbox{}
+\begin{enumerate}[A)]
+    \item \textbf{Cubo} de arista $a$: \quad $A_T=6a^2$, \quad $V=a^3$, \quad diagonal $D=a\sqrt3$.
+    \item \textbf{Paralelepípedo} (ortoedro) de aristas $a$, $b$, $c$: \quad $A_T=2(ab+ac+bc)$, \quad $V=abc$, \quad $D=\sqrt{a^2+b^2+c^2}$.
+\end{enumerate}
+\end{corolario}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Base del prisma regular (lado $a$)} & \textbf{Área basal $A_B$} & \textbf{Perímetro basal $P_B$} \\
+        \hline
+        Triángulo equilátero & $\dfrac{a^2\sqrt3}{4}$ & $3a$ \\
+        \hline
+        Cuadrado & $a^2$ & $4a$ \\
+        \hline
+        Pentágono regular (apotema $ap$) & $\dfrac{5a\cdot ap}{2}$ & $5a$ \\
+        \hline
+        Hexágono regular & $6\cdot\dfrac{a^2\sqrt3}{4}=\dfrac{3a^2\sqrt3}{2}$ & $6a$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Cubo de arista $5$ cm: $A_T=150$ cm$^2$ y $V=125$ cm$^3$.
+    \item Caja de $8\times5\times3$ cm: $A_T=2(40+24+15)=158$ cm$^2$ y $V=120$ cm$^3$.
+    \item Prisma de base triángulo rectángulo de catetos $3$ y $4$ cm (hipotenusa $5$) y altura $10$ cm: $A_B=6$, $P_B=12$, $A_T=2\cdot6+12\cdot10=132$ cm$^2$ y $V=60$ cm$^3$.
+    \item Prisma hexagonal regular de lado $2$ cm y altura $10$ cm: $A_B=6\sqrt3$, $A_T=12\sqrt3+120\approx140{,}78$ cm$^2$ y $V=60\sqrt3\approx103{,}92$ cm$^3$.
+\end{enumerate}
+
+\begin{ejemplo}[Prisma triangular regular]
+Calcular el área total y el volumen de un prisma triangular regular de arista basal $6$ cm y altura $10$ cm.
+\solucion
+\paso{1} La base es un triángulo equilátero de lado $6$: $A_B=\dfrac{36\sqrt3}{4}=9\sqrt3\approx15{,}6$ cm$^2$ y $P_B=18$ cm.
+
+\paso{2} $A_L=P_B\cdot h=18\cdot10=180$ cm$^2$.
+
+\paso{3} $A_T=2\cdot9\sqrt3+180=180+18\sqrt3\approx211{,}2$ cm$^2$.
+
+\paso{4} $V=A_B\cdot h=9\sqrt3\cdot10=90\sqrt3\approx155{,}9$ cm$^3$.
+\end{ejemplo}
+
+\begin{ejemplo}[Piscina con fondo inclinado]
+Una piscina mide $10$ m de largo y $4$ m de ancho. Su profundidad varía de $1$ m a $2$ m. ¿Cuántos litros caben?
+\begin{center}
+\begin{tikzpicture}[xscale=0.6, yscale=1.1]
+  \draw[fig] (0,0) -- (10,-1) -- (10,-2) -- (0,-1) -- cycle;
+  \draw[thick] (0,0) -- (10,0) -- (10,-2); \draw[thick] (0,0) -- (0,-1);
+  \fill[verde!25] (0,0) -- (10,0) -- (10,-2) -- (0,-1) -- cycle; \draw[very thick] (0,0) -- (10,0) -- (10,-2) -- (0,-1) -- cycle;
+  \node[above] at (5,0) {$10$ m}; \node[left] at (0,-0.5) {$1$ m}; \node[right] at (10,-1) {$2$ m};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} La piscina es un prisma recto cuya base es la cara lateral: un \textbf{trapecio} de bases $1$ y $2$ m y altura $10$ m.
+
+\paso{2} $A_B=\dfrac{(1+2)\cdot10}{2}=15$ m$^2$; la ``altura'' del prisma es el ancho, $4$ m.
+
+\paso{3} $V=15\cdot4=60$ m$^3=60\,000$ litros.
+\end{ejemplo}
+
+\begin{ejemplo}[Diagonal de una caja]
+¿Cabe un palo de $1{,}2$ m en una caja de $80\times60\times60$ cm?
+\solucion La diagonal mayor de la caja mide $D=\sqrt{80^2+60^2+60^2}=\sqrt{13\,600}\approx116{,}6$ cm. Como $116{,}6<120$, \textbf{no cabe}.
+\end{ejemplo}
+
+\section{Cilindro}
+
+\begin{definicion}[Cilindro recto]
+Un \textbf{cilindro recto} es el cuerpo generado al girar un rectángulo en torno a uno de sus lados. Tiene dos bases circulares congruentes y paralelas de radio $r$, y una superficie lateral curva. Su altura $h$ es la distancia entre las bases.
+\end{definicion}
+
+\begin{teorema}[Área y volumen del cilindro]
+\[
+A_L=2\pi r h, \qquad A_T=2\pi r^2+2\pi r h=2\pi r(r+h), \qquad V=\pi r^2 h.
+\]
+\end{teorema}
+\begin{proof}
+En la red, la superficie lateral es un rectángulo de base igual a la longitud de la circunferencia ($2\pi r$) y altura $h$. El volumen se obtiene igual que en el prisma: área basal por altura.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \fill[azul!12] (-1,0) rectangle (1,2.6); \fill[naranjo!35] (0,2.6) ellipse (1 and 0.3);
+  \draw[thick] (-1,0) -- (-1,2.6) (1,0) -- (1,2.6); \draw[thick] (0,2.6) ellipse (1 and 0.3);
+  \draw[thick] (1,0) arc (0:-180:1 and 0.3); \draw[oculta] (1,0) arc (0:180:1 and 0.3);
+  \draw[thick] (0,0) -- (1,0) node[midway, below, font=\scriptsize] {$r$}; \draw[-{Latex}] (1.3,0) -- (1.3,2.6) node[midway, right, font=\scriptsize] {$h$};
+  \draw[-{Latex}, thick] (2.2,1.3) -- (3.2,1.3);
+  \begin{scope}[xshift=4.2cm]
+    \draw[img] (0,0.2) rectangle (4.4,2.4);
+    \draw[fig] (2.2,2.95) circle (0.55); \draw[fig] (2.2,-0.35) circle (0.55);
+    \node[font=\scriptsize] at (2.2,1.3) {$2\pi r$ (largo)}; \node[font=\scriptsize, right] at (4.4,1.3) {$h$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[Lata de bebida]
+Una lata cilíndrica tiene $3$ cm de radio y $12$ cm de altura. Calcular la cantidad de lámina necesaria y su capacidad en mL (usar $\pi\approx3{,}14$).
+\solucion
+\paso{1} $A_T=2\pi r^2+2\pi rh=2\pi\cdot9+2\pi\cdot36=18\pi+72\pi=90\pi\approx282{,}6$ cm$^2$.
+
+\paso{2} $V=\pi r^2h=\pi\cdot9\cdot12=108\pi\approx339{,}1$ cm$^3\approx339$ mL.
+\end{ejemplo}
+
+\begin{ejemplo}[Tubo hueco]
+Un tubo de $2$ m de largo tiene radio exterior $5$ cm y radio interior $4$ cm. ¿Qué volumen de material tiene?
+\solucion Es la diferencia de dos cilindros: $V=\pi(5^2-4^2)\cdot200=\pi\cdot9\cdot200=1\,800\pi\approx5\,655$ cm$^3$.
+\end{ejemplo}
+
+\section{Pirámides}
+
+\begin{definicion}[Pirámide]
+Una \textbf{pirámide} es un poliedro con una cara poligonal llamada \textbf{base} y caras laterales triangulares que concurren en un punto llamado \textbf{cúspide} (o ápice). La \textbf{altura} $h$ es la distancia de la cúspide al plano de la base. Una pirámide es \textbf{regular} si su base es un polígono regular y la altura cae en el centro de la base; en ese caso, sus caras laterales son triángulos isósceles congruentes, cuya altura se llama \textbf{apotema de la pirámide} ($ap$).
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \piramide{4}{1.6}{0.7}{2.8}{-60}
+  \coordinate (Cu) at (0,2.8); \coordinate (Mf) at ({0.8*(cos(210)+cos(300))},{0.35*(sin(210)+sin(300))});
+  \draw[thick, dashed] (Cu) -- (0,0) node[pos=0.5, left, font=\footnotesize] {$h$};
+  \draw[very thick] (Cu) -- (Mf) node[pos=0.55, right, font=\footnotesize] {$ap$};
+  \draw[thick, dashed] (0,0) -- (Mf) node[pos=0.5, right, font=\scriptsize] {$ap_B$};
+  \node[pto] at (0,0) {}; \node[above, font=\small] at (Cu) {cúspide};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=0.42]
+  \draw[img] (0,0) rectangle (3,3);
+  \draw[fig] (0,3) -- (3,3) -- (1.5,6) -- cycle; \draw[fig] (0,0) -- (3,0) -- (1.5,-3) -- cycle;
+  \draw[fig] (0,0) -- (0,3) -- (-3,1.5) -- cycle; \draw[fig] (3,0) -- (3,3) -- (6,1.5) -- cycle;
+  \draw[aux] (1.5,3) -- (1.5,6) node[midway, right, font=\scriptsize] {$ap$};
+  \node at (1.5,-4) {\small Red};
+\end{tikzpicture}
+\hspace{0.4cm}
+\parbox[b]{6cm}{En una pirámide regular, la altura $h$, la apotema de la base $ap_B$ y la apotema de la pirámide $ap$ forman un \textbf{triángulo rectángulo}:
+\[
+ap^2=h^2+ap_B^2.
+\]
+En una pirámide de base cuadrada de lado $a$: $ap_B=\frac{a}{2}$.
+\medskip}
+\end{center}
+
+\begin{teorema}[Área y volumen de la pirámide]
+\[
+A_L=\frac{P_B\cdot ap}{2}, \qquad A_T=A_B+\frac{P_B\cdot ap}{2}, \qquad V=\frac{A_B\cdot h}{3}.
+\]
+\end{teorema}
+
+\begin{observacion}
+El volumen de una pirámide es \textbf{un tercio} del volumen del prisma de igual base e igual altura: un cubo puede descomponerse en tres pirámides congruentes de base cuadrada y cúspide en un mismo vértice. Una pirámide de base con $n$ lados tiene $n+1$ caras, $2n$ aristas y $n+1$ vértices.
+\end{observacion}
+
+\textbf{Ejemplo:} Pirámide de base cuadrada de lado $6$ cm y altura $4$ cm: $ap=\sqrt{4^2+3^2}=5$ cm,
+\[
+A_T=36+\frac{24\cdot5}{2}=96 \text{ cm}^2, \qquad V=\frac{36\cdot4}{3}=48 \text{ cm}^3.
+\]
+
+\begin{ejemplo}
+Una pirámide de base cuadrada tiene arista basal $10$ cm y altura $12$ cm. Calcular su área total y su volumen.
+\solucion
+\paso{1} Apotema de la base: $ap_B=\dfrac{10}{2}=5$ cm.
+
+\paso{2} Apotema de la pirámide (Pitágoras): $ap=\sqrt{12^2+5^2}=\sqrt{169}=13$ cm.
+
+\paso{3} $A_L=\dfrac{P_B\cdot ap}{2}=\dfrac{40\cdot13}{2}=260$ cm$^2$ y $A_T=100+260=360$ cm$^2$.
+
+\paso{4} $V=\dfrac{A_B\cdot h}{3}=\dfrac{100\cdot12}{3}=400$ cm$^3$.
+\end{ejemplo}
+
+\begin{ejemplo}[Un tercio]
+Un prisma y una pirámide tienen la misma base de $30$ cm$^2$ y la misma altura de $9$ cm. Comparar sus volúmenes.
+\solucion $V_{\text{prisma}}=30\cdot9=270$ cm$^3$ y $V_{\text{pirámide}}=\dfrac{270}{3}=90$ cm$^3$: con el contenido de tres pirámides se llena el prisma.
+\end{ejemplo}
+
+\section{Cono}
+
+\begin{definicion}[Cono recto]
+Un \textbf{cono recto} es el cuerpo generado al girar un triángulo rectángulo en torno a uno de sus catetos. Tiene una base circular de radio $r$, una altura $h$ (el cateto que gira) y una \textbf{generatriz} $g$ (la hipotenusa), que une el vértice con cualquier punto del borde de la base. Por Pitágoras:
+\[
+g^2=r^2+h^2.
+\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \fill[azul!12] (-1.4,0) -- (0,3) -- (1.4,0) arc (0:-180:1.4 and 0.45);
+  \draw[thick] (-1.4,0) -- (0,3) -- (1.4,0); \draw[thick] (1.4,0) arc (0:-180:1.4 and 0.45); \draw[oculta] (1.4,0) arc (0:180:1.4 and 0.45);
+  \draw[thick, dashed] (0,0) -- (0,3) node[pos=0.5, left, font=\footnotesize] {$h$};
+  \draw[thick] (0,0) -- (1.4,0) node[pos=0.5, below, font=\footnotesize] {$r$};
+  \node[font=\footnotesize] at (1,1.6) {$g$}; \recto{0,3}{0,0}{1.4,0} \node[pto] at (0,0) {};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=0.5]
+  \fill[azul!12, draw=black, thick] (0,0) -- (-35:3.4) arc (-35:-145:3.4) -- cycle;
+  \draw[img] (0,-4.6) circle (1.2); \node[font=\scriptsize] at (-0.5,-1.4) {$g$};
+  \node at (0,-6.3) {\small Red: sector y círculo};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{6.2cm}{En la red, la superficie lateral es un \textbf{sector circular} de radio $g$ cuyo arco mide $2\pi r$. Su área es
+\[
+A_L=\frac{\text{arco}\cdot\text{radio}}{2}=\frac{2\pi r\cdot g}{2}=\pi r g.
+\]
+\medskip}
+\end{center}
+
+\begin{teorema}[Área y volumen del cono]
+\[
+A_T=\pi r^2+\pi r g=\pi r(r+g), \qquad V=\frac{\pi r^2 h}{3}.
+\]
+\end{teorema}
+
+\textbf{Ejemplo:} Cono de radio $3$ cm y altura $4$ cm: $g=5$ cm, $A_T=9\pi+15\pi=24\pi$ cm$^2$ y $V=\dfrac{9\pi\cdot4}{3}=12\pi$ cm$^3$.
+
+\begin{ejemplo}
+Un cono tiene generatriz $10$ cm y radio $6$ cm. Calcular su altura, su área total y su volumen.
+\solucion
+\paso{1} $h=\sqrt{g^2-r^2}=\sqrt{100-36}=8$ cm.
+
+\paso{2} $A_T=\pi r(r+g)=\pi\cdot6\cdot16=96\pi\approx301{,}4$ cm$^2$.
+
+\paso{3} $V=\dfrac{\pi r^2h}{3}=\dfrac{\pi\cdot36\cdot8}{3}=96\pi\approx301{,}4$ cm$^3$.
+\end{ejemplo}
+
+\begin{ejemplo}[Ángulo de la red del cono]
+¿Qué ángulo tiene el sector circular de la red del cono anterior?
+\solucion El arco del sector (radio $g=10$) debe medir lo mismo que la circunferencia de la base: $\dfrac{\theta}{360^\circ}\cdot2\pi\cdot10=2\pi\cdot6$. Luego $\theta=360^\circ\cdot\dfrac{r}{g}=360^\circ\cdot\dfrac{6}{10}=216^\circ$.
+\end{ejemplo}
+
+\section{Esfera}
+
+\begin{definicion}[Esfera]
+La \textbf{superficie esférica} de centro $O$ y radio $r$ es el conjunto de todos los puntos del \textbf{espacio} que están a distancia $r$ de $O$. La \textbf{esfera} es el cuerpo limitado por ella. Se genera al girar un semicírculo en torno a su diámetro. Todo plano que pasa por el centro la corta en un \textbf{círculo máximo} de radio $r$.
+\end{definicion}
+
+\begin{teorema}[Área y volumen de la esfera]
+\[
+A=4\pi r^2, \qquad V=\frac{4}{3}\pi r^3.
+\]
+\end{teorema}
+
+\begin{teorema}[Arquímedes]
+Si una esfera de radio $r$ está inscrita en un cilindro (de radio $r$ y altura $2r$), y en ese cilindro se inscribe también un cono, entonces sus volúmenes están en la razón
+\[
+V_{\text{cono}}:V_{\text{esfera}}:V_{\text{cilindro}}=1:2:3,
+\]
+y el área de la esfera es igual al área lateral del cilindro: $4\pi r^2=2\pi r\cdot2r$.
+\end{teorema}
+
+\begin{observacion}
+La esfera \textbf{no tiene red}: su superficie no puede extenderse en un plano sin deformarse. Una semiesfera tiene volumen $\frac{2}{3}\pi r^3$ y área total $3\pi r^2$ (casquete $2\pi r^2$ más el círculo de la base).
+\end{observacion}
+
+\textbf{Ejemplo:} Esfera de radio $3$ cm: $A=36\pi$ cm$^2$ y $V=\frac43\pi\cdot27=36\pi$ cm$^3$.
+
+\begin{ejemplo}
+Un globo esférico tiene volumen $36\pi$ dm$^3$. ¿Cuál es su radio y cuánto material tiene su superficie?
+\solucion
+\paso{1} $\frac43\pi r^3=36\pi\Rightarrow r^3=27\Rightarrow r=3$ dm.
+
+\paso{2} $A=4\pi r^2=36\pi\approx113$ dm$^2$.
+\end{ejemplo}
+
+\begin{ejemplo}[Cúpula semiesférica]
+Una cúpula tiene forma de semiesfera de $5$ m de radio. ¿Cuántos m$^2$ de superficie exterior se deben pintar?
+\solucion Se pinta solo la parte curva: la mitad del área de la esfera, $\frac12\cdot4\pi\cdot25=50\pi\approx157$ m$^2$.
+\end{ejemplo}
+
+\section{Resumen de fórmulas y cuerpos semejantes}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Cuerpo} & \textbf{Área total} & \textbf{Volumen} \\
+        \hline
+        Cubo & $6a^2$ & $a^3$ \\
+        \hline
+        Paralelepípedo & $2(ab+ac+bc)$ & $abc$ \\
+        \hline
+        Prisma recto & $2A_B+P_B\cdot h$ & $A_B\cdot h$ \\
+        \hline
+        Cilindro & $2\pi r^2+2\pi rh$ & $\pi r^2h$ \\
+        \hline
+        Pirámide & $A_B+\dfrac{P_B\cdot ap}{2}$ & $\dfrac{A_B\cdot h}{3}$ \\
+        \hline
+        Cono & $\pi r^2+\pi rg$ & $\dfrac{\pi r^2h}{3}$ \\
+        \hline
+        Esfera & $4\pi r^2$ & $\dfrac{4}{3}\pi r^3$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{propiedad}
+Si todas las medidas lineales de un cuerpo se multiplican por $k>0$, sus áreas se multiplican por $k^2$ y su volumen por $k^3$. Por ejemplo, si la arista de un cubo se duplica, su área se cuadruplica y su volumen se multiplica por $8$.
+\end{propiedad}
+
+\subsection*{Cuerpos compuestos}
+
+\begin{ejemplo}[Silo]
+Un silo está formado por un cilindro de $3$ m de radio y $10$ m de altura, con un techo cónico de $4$ m de altura. Calcular su volumen.
+\begin{center}
+\begin{tikzpicture}[scale=0.35]
+  \fill[gray!12] (-3,0) rectangle (3,10); \fill[verde!25] (-3,10) -- (0,14) -- (3,10) arc (0:-180:3 and 0.8);
+  \draw[thick] (-3,0) -- (-3,10) (3,0) -- (3,10); \draw[thick] (-3,10) -- (0,14) -- (3,10);
+  \draw[thick] (3,10) arc (0:-180:3 and 0.8); \draw[oculta] (3,10) arc (0:180:3 and 0.8);
+  \draw[thick] (3,0) arc (0:-180:3 and 0.8); \draw[oculta] (3,0) arc (0:180:3 and 0.8);
+  \node[right] at (3,5) {$10$}; \node[right] at (1.6,12.2) {$4$}; \draw (0,0) -- (3,0) node[midway, below] {$3$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Cilindro: $V_1=\pi\cdot9\cdot10=90\pi$ m$^3$.
+
+\paso{2} Cono: $V_2=\dfrac{\pi\cdot9\cdot4}{3}=12\pi$ m$^3$.
+
+\paso{3} $V=90\pi+12\pi=102\pi\approx320{,}4$ m$^3$.
+\end{ejemplo}
+
+\begin{ejemplo}[Cápsula]
+Un medicamento tiene forma de cilindro de $1$ cm de largo y $0{,}3$ cm de radio, con dos semiesferas del mismo radio en sus extremos. Calcular su volumen.
+\solucion Las dos semiesferas forman una esfera: $V=\pi\cdot0{,}09\cdot1+\frac43\pi\cdot0{,}027=0{,}09\pi+0{,}036\pi=0{,}126\pi\approx0{,}40$ cm$^3$.
+\end{ejemplo}
+
+\begin{ejemplo}[Cuerpos semejantes]
+Una maqueta de un edificio está a escala $1:100$. Si la maqueta tiene un volumen de $1\,500$ cm$^3$, ¿cuál es el volumen real?
+\solucion La razón de longitudes es $k=100$; los volúmenes se multiplican por $k^3=1\,000\,000$: $V=1\,500\cdot10^6$ cm$^3=1\,500$ m$^3$.
+\end{ejemplo}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Elementos de los cuerpos}
+\begin{enumerate}
+    \item \textbf{Completa la tabla y verifica la fórmula de Euler.}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Poliedro} & \textbf{Caras $C$} & \textbf{Vértices $V$} & \textbf{Aristas $A$} & $C+V-A$ \\
+        \hline
+        Cubo & & & & \\
+        \hline
+        Prisma triangular & & & & \\
+        \hline
+        Prisma pentagonal & & & & \\
+        \hline
+        Prisma hexagonal & & & & \\
+        \hline
+        Pirámide cuadrangular & & & & \\
+        \hline
+        Pirámide hexagonal & & & & \\
+        \hline
+        Octaedro & & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Escribe el nombre del cuerpo que se forma con cada red.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \begin{scope}
+    \draw[fig] (0,0) rectangle (2,3); \draw[fig] (2,0) rectangle (4,3); \draw[fig] (4,0) rectangle (6,3); \draw[fig] (6,0) rectangle (8,3);
+    \draw[img] (2,3) rectangle (4,5); \draw[img] (2,0) rectangle (4,-2);
+    \node at (4,-3) {a) \resp};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[img] (0,0) rectangle (3,3);
+    \draw[fig] (0,3) -- (3,3) -- (1.5,5.5) -- cycle; \draw[fig] (0,0) -- (3,0) -- (1.5,-2.5) -- cycle;
+    \draw[fig] (0,0) -- (0,3) -- (-2.5,1.5) -- cycle; \draw[fig] (3,0) -- (3,3) -- (5.5,1.5) -- cycle;
+    \node at (1.5,-3.5) {b) \resp};
+  \end{scope}
+  \begin{scope}[xshift=20cm]
+    \draw[fig] (0,0) rectangle (6,3); \draw[img] (1.5,4) circle (1); \draw[img] (4.5,-1) circle (1);
+    \node at (3,-3) {c) \resp};
+  \end{scope}
+  \begin{scope}[xshift=30cm, yshift=1cm]
+    \draw[fig] (0,0) -- (-40:3.5) arc (-40:-140:3.5) -- cycle; \draw[img] (0,-4.4) circle (0.9);
+    \node at (0,-6.2) {d) \resp};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} El cilindro es un poliedro.
+    \item[b)] \underline{\hspace{0.8cm}} El volumen de todo prisma es el área basal por la altura.
+    \item[c)] \underline{\hspace{0.8cm}} La generatriz de un cono es igual a su altura.
+    \item[d)] \underline{\hspace{0.8cm}} Si la arista de un cubo se duplica, su volumen se duplica.
+    \item[e)] \underline{\hspace{0.8cm}} $1$ litro equivale a $1\,000$ cm$^3$.
+    \item[f)] \underline{\hspace{0.8cm}} Una pirámide y un prisma de igual base y altura tienen igual volumen.
+    \item[g)] \underline{\hspace{0.8cm}} Existen exactamente cinco poliedros regulares.
+    \item[h)] \underline{\hspace{0.8cm}} El área de la esfera es igual al área de cuatro de sus círculos máximos.
+\end{itemize}
+
+    \needspace{4cm}
+    \item \textbf{Transforma las unidades.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $3$ m$^3=$ \resp L
+    \item[b)] $2\,500$ cm$^3=$ \resp L
+    \item[c)] $0{,}75$ L $=$ \resp cm$^3$
+    \item[d)] $4\,500$ L $=$ \resp m$^3$
+\end{itemize}
+\end{multicols}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Cálculo de áreas y volúmenes}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Calcula el área total y el volumen (deja $\pi$ expresado).}
+
+\begin{enumerate}
+    \item Cubo de arista $7$ cm.
+    \item Paralelepípedo de $10\times4\times6$ cm.
+    \item Prisma triangular regular de lado basal $6$ cm y altura $12$ cm.
+    \item Prisma de base triángulo rectángulo de catetos $5$ y $12$ cm, y altura $20$ cm.
+    \item Prisma pentagonal regular de lado basal $4$ cm, apotema basal $2{,}75$ cm y altura $9$ cm.
+    \item Prisma hexagonal regular de lado basal $2$ cm y altura $8$ cm.
+    \item Cilindro de radio $5$ cm y altura $8$ cm.
+    \item Pirámide de base cuadrada de lado $10$ cm y altura $12$ cm.
+    \item Cono de generatriz $13$ cm y radio $5$ cm.
+    \item Esfera de radio $6$ cm.
+\end{enumerate}
+
+    \item \textbf{Calcula la medida que falta.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] Cubo, $V=343$ cm$^3$: $a=$ \resp
+    \item[b)] Cubo, $A_T=150$ cm$^2$: $a=$ \resp
+    \item[c)] Cilindro, $V=90\pi$, $r=3$: $h=$ \resp
+    \item[d)] Cono, $V=100\pi$, $r=5$: $h=$ \resp
+    \item[e)] Esfera, $V=288\pi$: $r=$ \resp
+    \item[f)] Esfera, $A=100\pi$: $r=$ \resp
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Calcula el volumen de cada cuerpo compuesto (medidas en cm).}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+  \begin{scope}
+    \fill[azul!12] (-2,0) rectangle (2,6); \fill[verde!25] (-2,6) -- (0,9) -- (2,6) arc (0:-180:2 and 0.5);
+    \draw[thick] (-2,0) -- (-2,6) (2,0) -- (2,6); \draw[thick] (-2,6) -- (0,9) -- (2,6); \draw[thick] (2,6) arc (0:-180:2 and 0.5); \draw[oculta] (2,6) arc (0:180:2 and 0.5);
+    \draw[thick] (2,0) arc (0:-180:2 and 0.5); \draw[oculta] (2,0) arc (0:180:2 and 0.5);
+    \node[right] at (2,3) {$6$}; \node[right] at (1,7.6) {$3$}; \draw (0,0) -- (2,0) node[midway, below] {\scriptsize $2$};
+    \node at (0,-2) {a)};
+  \end{scope}
+  \begin{scope}[xshift=8cm]
+    \fill[azul!12] (-2,0) rectangle (2,5); \shade[ball color=azul!35] (2,5) arc (0:180:2) -- cycle;
+    \draw[thick] (-2,0) -- (-2,5) (2,0) -- (2,5); \draw[thick] (2,5) arc (0:180:2); \draw[oculta] (2,5) arc (0:180:2 and 0.5); \draw[thick] (2,5) arc (0:-180:2 and 0.5);
+    \draw[thick] (2,0) arc (0:-180:2 and 0.5); \draw[oculta] (2,0) arc (0:180:2 and 0.5);
+    \node[right] at (2,2.5) {$5$}; \draw (0,0) -- (2,0) node[midway, below] {\scriptsize $2$};
+    \node at (0,-2) {b)};
+  \end{scope}
+  \begin{scope}[xshift=15cm]
+    \caja{6}{3}{2}{1.5}
+    \fill[verde!25] (0,3) -- (4,7.75) -- (6,3) -- cycle; \fill[naranjo!35] (6,3) -- (4,7.75) -- (8,4.5) -- cycle;
+    \draw[thick] (0,3) -- (4,7.75) -- (6,3); \draw[thick] (4,7.75) -- (8,4.5); \draw[oculta] (4,7.75) -- (2,4.5);
+    \node[below] at (3,0) {$6$}; \node[left] at (0,1.5) {$3$}; \node[right] at (7.2,0.6) {$4$}; \draw[aux] (4,3.75) -- (4,7.75); \node[right] at (4,5.6) {\scriptsize $4$};
+    \node at (4,-2) {c) \scriptsize pirámide de altura $4$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 3: Problemas de aplicación}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Una piscina tiene forma de paralelepípedo de $10$ m de largo, $5$ m de ancho y $1{,}6$ m de profundidad. ¿Cuántos litros de agua caben? ¿Cuántos m$^2$ de cerámica se necesitan para revestir el fondo y las paredes?
+
+    \cuadro
+\bigskip
+
+    \item Un vaso cilíndrico tiene $3$ cm de radio y $10$ cm de altura. ¿Cuántos vasos se llenan con $2$ litros de jugo? (Usa $\pi\approx3{,}14$.)
+
+    \cuadro
+\bigskip
+
+    \item Un cono de helado tiene $3$ cm de radio y $12$ cm de altura, y sobre él hay media esfera de helado del mismo radio. Calcula el volumen total de helado si el cono también está lleno.
+
+    \cuadro
+\newpage
+
+    \item Una caja de cartón sin tapa se arma a partir de una lámina de $30\times20$ cm, recortando en cada esquina un cuadrado de $5$ cm de lado y doblando. Calcula el volumen de la caja y el área de cartón utilizada.
+
+    \cuadro
+\bigskip
+
+    \item Se funde una esfera de metal de $6$ cm de radio para fabricar un cilindro de $6$ cm de radio. ¿Qué altura tiene el cilindro?
+
+    \cuadro
+\bigskip
+
+    \item Una carpa tiene forma de pirámide de base cuadrada de $4$ m de lado y $1{,}5$ m de altura. ¿Cuántos m$^2$ de lona se necesitan para las caras laterales?
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Argumentación y demostración}
+\begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Resuelve. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Demuestra, usando el Teorema de Arquímedes, que si un cilindro tiene un volumen de $90\pi$ cm$^3$ y una esfera está inscrita en él, el volumen de la esfera es $60\pi$ cm$^3$.
+
+    \cuadro
+\bigskip
+
+    \item La arista de un cubo mide $a$. Demuestra que la diagonal de una cara mide $a\sqrt2$ y que la diagonal del cubo mide $a\sqrt3$. Si $a=4$ cm, ¿cuánto miden?
+
+    \cuadro
+\bigskip
+
+    \item Dos esferas tienen radios $2$ cm y $6$ cm. ¿Cuántas veces mayor es el área y el volumen de la mayor? Justifica con una propiedad.
+
+    \cuadro
+\newpage
+
+    \item Demuestra que el área lateral de un cilindro de radio $r$ y altura $2r$ es igual al área de la esfera de radio $r$.
+
+    \cuadro
+\bigskip
+
+    \item Si se duplica el radio de un cono y se mantiene su altura, ¿qué ocurre con su volumen? ¿Y si se duplica la altura y se mantiene el radio? Justifica algebraicamente.
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

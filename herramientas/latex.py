@@ -114,6 +114,14 @@ def _esc(t):
     return "".join("\\" + c if c in "&%#_$" else c for c in t)
 
 
+def _ruta_logo(logo):
+    """Un logo con ruta relativa (por ejemplo plantillas/logos/liceo.png) se busca desde la raíz del repositorio,
+    porque pdflatex compila dentro de salida/."""
+    if logo and not os.path.isabs(logo):
+        return os.path.join(RAIZ, logo).replace(os.sep, "/")
+    return logo
+
+
 def clase(hoja=None, pt=11):
     """\\documentclass, márgenes y modopaes. Sin hoja: carta con margen de 2 cm (documentos del repositorio).
     hoja (guía de la plataforma): {papel: carta|oficio, establecimiento, docente, logo (ruta)}; agrega \\datoshoja,
@@ -123,7 +131,7 @@ def clase(hoja=None, pt=11):
     return (f"\\documentclass[{pt}pt]{{article}}\n"
             f"\\usepackage[{PAPEL[hoja.get('papel', 'carta')]},left=1.8cm,right=1.8cm,top=3cm,bottom=1.8cm,"
             "headheight=1.7cm,headsep=0.4cm]{geometry}\n\\usepackage{modopaes}\n"
-            f"\\datoshoja{{{_esc(hoja.get('establecimiento', ''))}}}{{{_esc(hoja.get('docente', ''))}}}{{{hoja.get('logo', '')}}}\n")
+            f"\\datoshoja{{{_esc(hoja.get('establecimiento', ''))}}}{{{_esc(hoja.get('docente', ''))}}}{{{_ruta_logo(hoja.get('logo') or '')}}}\n")
 
 
 def colores_tex(r):
