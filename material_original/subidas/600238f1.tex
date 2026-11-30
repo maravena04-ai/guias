@@ -1,0 +1,616 @@
+\documentclass[letterpaper,11pt]{article}
+
+% =============================================================================
+% PREÁMBULO - PAQUETES Y CONFIGURACIÓN
+% =============================================================================
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+% --- Matemáticas ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm,amstext,amscd}
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{enumerate}
+\usepackage{datetime2}
+\usepackage{mathrsfs}
+\usepackage{siunitx}
+\usepackage{makeidx}
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor}
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+\usepgfplotslibrary{fillbetween,statistics}
+
+% =============================================================================
+% CONFIGURACIÓN DE MÁRGENES Y PÁGINA
+% =============================================================================
+
+\setmargins{2.5cm}    % margen izquierdo
+{2.5cm}               % margen superior  
+{16cm}                % ancho del texto
+{23.42cm}             % alto del texto
+{14.5pt}              % alto del encabezado
+{0.8cm}               % espacio entre texto y encabezado
+{1pt}                 % alto del pie de página
+{0.5cm}               % espacio entre texto y pie de página
+
+% =============================================================================
+% CONFIGURACIÓN DEL ENCABEZADO Y PIE DE PÁGINA
+% =============================================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+
+% Logo institucional (opcional)
+\IfFileExists{cabecera_logo-1.png}{%
+  \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}}%
+}{}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+% =============================================================================
+% ENCABEZADO INSTITUCIONAL
+% =============================================================================
+
+\begin{flushleft}
+  \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+  \textsf{{\large Departamento de Matemática}
+  {\hfill {\small \textbf{Temuco}, \today}}}\\[1mm]
+  \hrule height 2pt \vskip2mm
+  \textsf{Profesor: Marcelo Aravena S.}
+\end{flushleft}
+
+
+\begin{center}
+  {\Large \textbf{Variable aleatoria continua y Distribución Normal}}
+\end{center}
+
+% Datos del estudiante
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{
+  \textbf{Nombre:}\hspace{5.5cm}
+  \textbf{Rut:}\hspace{3cm}
+  \textbf{Curso:} $3^\circ$ Medio 
+}}
+\end{flushleft}
+
+\vspace{0.5cm}
+
+% =============================================================================
+% 1. VARIABLE ALEATORIA CONTINUA
+% =============================================================================
+
+\section*{1. Variable aleatoria continua}
+
+\textbf{Definición:} 
+Una variable aleatoria $X$ es \emph{continua} si existe una función no decreciente 
+$F_X:\mathbb{R}\to[0,1]$ llamada \textbf{función de distribución acumulada (FDA)} tal que
+\[
+F_X(x)=P(X\le x),\qquad 
+\lim_{x\to-\infty}F_X(x)=0,\ 
+\lim_{x\to+\infty}F_X(x)=1,
+\]
+y además $P(X=x)=0$ para todo $x\in\mathbb{R}$. Equivalentemente, $F_X$ es continua en todo punto.
+
+\textbf{Lectura gráfica.} 
+$F_X(x)$ acumula probabilidad hacia la derecha: es una curva ascendente que parte cerca de $0$ 
+y termina en $1$.
+
+\textbf{Ejemplo 1 (conceptual).} 
+El \emph{tiempo de atención} (en minutos) en una caja de supermercado puede tomar infinitos valores 
+en un intervalo real; modelarlo como variable continua tiene sentido.
+
+\medskip
+\textbf{Idea clave.} 
+En continuas, la probabilidad de un punto exacto es $0$ y las probabilidades se calculan en \emph{intervalos}.
+
+
+
+
+% =============================================================================
+% 2. FUNCIÓN DENSIDAD DE PROBABILIDAD Y PROPIEDADES
+% =============================================================================
+
+\section*{2. Función densidad de probabilidad y propiedades}
+
+\textbf{Definición.} 
+Decimos que $X$ tiene \textbf{función densidad} $f:\mathbb{R}\to[0,\infty)$ si:
+\[
+f(x)\ge 0,\qquad 
+\int_{-\infty}^{\infty} f(x)\,dx = 1,
+\]
+y su FDA se obtiene por
+\[
+F_X(x)=\int_{-\infty}^{x} f(t)\,dt.
+\]
+En este caso,
+\[
+P(a\le X\le b)=\int_a^b f(x)\,dx\quad (a<b),
+\]
+y $f$ se interpreta como ``altura'' cuya \emph{área} bajo la curva da probabilidades.
+
+\textbf{Propiedades útiles.}
+\begin{enumerate}
+  \item $P(X=x)=0$ (toda la probabilidad está en áreas, no en puntos).
+  \item Si $A\subseteq\mathbb{R}$ es un intervalo, $P(X\in A)=\int_A f(x)\,dx$.
+\end{enumerate}
+
+
+% =============================================================================
+% 3. DISTRIBUCIÓN NORMAL (DEFINICIÓN COMPLETA Y PROPIEDADES)
+% =============================================================================
+
+\section*{3. Distribución normal}
+
+Una variable continua $X$ tiene \textbf{distribución normal} con media $\mu$ y varianza $\sigma^2>0$ 
+(se escribe $X\sim\mathcal{N}(\mu,\sigma)$) si su densidad es
+\[
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\qquad x\in\mathbb{R}.
+\]
+
+\textbf{Propiedades formales y geométricas.}
+\begin{itemize}
+  \item \textbf{Simetría:} $f(\mu+h)=f(\mu-h)$. Luego $P(X\le \mu)=0{,}5$.
+  \item \textbf{Unimodal:} máximo en $x=\mu$.
+  \item \textbf{Escala y dispersión:} $\sigma$ estira/encoge la campana (más grande $\sigma$, más ancha y baja).
+  \item \textbf{Puntos de inflexión:} en $x=\mu\pm\sigma$.
+\end{itemize}
+
+\subsection*{Ejercicios}
+
+\begin{enumerate}
+\item Escribe la función de densidad de las variables aleatorias que tienen distribución normal con la media y desviación estándar dada.
+
+\begin{enumerate}[a)]
+    \item $X \sim \mathcal{N}(10,2)$
+    \\
+    \\
+    \\
+    \item $X \sim \mathcal{N}(7,3)$
+\\
+    \\
+    \\
+
+    \item $X \sim \mathcal{N}(0,1)$
+\\
+    \\
+    \\
+    \item $X \sim \mathcal{N}(15,7)$
+    \\
+    \\
+    \\
+    \item $X \sim \mathcal{N}(7,\sqrt{2})$
+\\
+    \\
+    \\
+
+    \item $X \sim \mathcal{N}(5,2)$
+\\
+    \\
+    \\
+     \item $X \sim \mathcal{N}(9,\sqrt{5})$
+\\
+    \\
+    \\
+\end{enumerate}
+
+\end{enumerate}
+
+% =============================================================================
+% 4. REGLA EMPÍRICA (68%–95.4%–99.7%)
+% =============================================================================
+\newpage
+\section*{4. Regla 68\%–95{,}4\%–99{,}7\% (Regla empírica)}
+
+La \textbf{regla empírica} describe áreas típicas en una normal: 
+\begin{itemize}
+  \item Aprox. $68{,}2\%$ de los valores están entre $\mu\pm\sigma$
+  \item Aprox. $95{,}4\%$ de los valores están entre $\mu\pm 2\sigma$  
+  \item Aprox. $99{,}7\%$ de los valores están entre $\mu\pm 3\sigma$
+\end{itemize}
+
+% Gráfico de la regla empírica
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15.2cm,
+  height=6.2cm,
+  domain=-3.5:3.5,
+  samples=400,
+  axis lines=left, 
+  ymin=0, 
+  ymax=0.43,
+  xtick={-3,-2,-1,0,1,2,3},
+  xticklabels={
+    $\mu-3\sigma$,
+    $\mu-2\sigma$,
+    $\mu-1\sigma$,
+    $\mu$,
+    $\mu+1\sigma$,
+    $\mu+2\sigma$,
+    $\mu+3\sigma$
+  },
+  ytick=\empty,
+  enlargelimits=false, 
+  clip=false
+]
+
+% Curva gaussiana estándar
+\addplot[name path=gauss, very thick] {exp(-x^2/2)/sqrt(2*pi)};
+
+% Eje horizontal (para rellenos)
+\path[name path=xaxis] (axis cs:-4,0) -- (axis cs:4,0);
+
+% Rellenos por tramos con colores diferenciados
+\addplot[fill=green!70,fill opacity=0.65] 
+  fill between[of=gauss and xaxis, soft clip={domain=-1:1}];
+\addplot[fill=yellow!80,fill opacity=0.65] 
+  fill between[of=gauss and xaxis, soft clip={domain=-2:-1}];
+\addplot[fill=yellow!80,fill opacity=0.65] 
+  fill between[of=gauss and xaxis, soft clip={domain=1:2}];
+\addplot[fill=red!70,fill opacity=0.65] 
+  fill between[of=gauss and xaxis, soft clip={domain=-3:-2}];
+\addplot[fill=red!70,fill opacity=0.65] 
+  fill between[of=gauss and xaxis, soft clip={domain=2:3}];
+
+% Líneas verticales en ±1σ, ±2σ, ±3σ
+\addplot[densely dashed] coordinates {(0,0) (0,0.5)};
+\addplot[densely dashed] coordinates {(-2,0) (-2,0.3)};
+\addplot[densely dashed] coordinates {(2,0)  (2,0.3)};
+\addplot[densely dashed] coordinates {(-1,0) (-1,0.4)};
+\addplot[densely dashed] coordinates {(1,0)  (1,0.4)};
+\addplot[densely dashed] coordinates {(-3,0) (-3,0.2)};
+\addplot[densely dashed] coordinates {(3,0)  (3,0.2)};
+
+% Porcentajes en cada tramo
+\node at (axis cs:-0.5,0.42) {\small 34,1\%};
+\node at (axis cs:0.5,0.42)  {\small 34,1\%};
+\node at (axis cs:-1.5,0.25) {\small 13,6\%};
+\node at (axis cs:1.5,0.25)  {\small 13,6\%};
+\node at (axis cs:-2.5,0.16) {\small 2,1\%};
+\node at (axis cs:2.5,0.16)  {\small 2,1\%};
+\node at (axis cs:-3.25,0.1) {\small 0,1\%};
+\node at (axis cs:3.25,0.1)  {\small 0,1\%};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretación del gráfico:}
+\begin{itemize}
+  \item \textcolor{green!70!black}{\textbf{Verde:}} 68.2\% de los datos entre $\mu\pm\sigma$
+  \item \textcolor{yellow!80!black}{\textbf{Amarillo:}} 27.2\% adicional entre $\mu\pm2\sigma$ y $\mu\pm\sigma$  
+  \item \textcolor{red!70!black}{\textbf{Rojo:}} 4.2\% adicional entre $\mu\pm3\sigma$ y $\mu\pm2\sigma$
+  \item \textbf{Blanco:} 0.3\% restante en las colas (más allá de $\mu\pm3\sigma$)
+\end{itemize}
+
+\bigskip
+
+\textbf{Ejemplo 3.} 
+En una población, alturas $X\sim\mathcal{N}(170,\ 6^2)$. \bigskip
+
+Por simetría, $P(X\le 170)=0{,}5$. 
+\\
+Aproximadamente, el $95\%$ cae entre $170\pm 2\cdot 6$, es decir, entre $158$ y $182$ cm.
+\bigskip
+
+\textbf{Ejemplo 4:} 
+Sea una distribución normal que se encuentra definida como $X\sim\mathcal{N}(500,\ 20^2)$, ¿Cuál es la probabilidad de que un objeto en estudio varié entre 460 y 540?
+\\
+\\
+Primero identificamos que la media es $500$ y la desviasión estándar ($\mu$) es igual a $20$, según lo revisado anteriormente 
+$$\mu-2\sigma=500-2\cdot20=460$$
+y por el otro lado tenemos, $$\mu+2\cdot=500+2\cdot20=540$$
+Si revisamos la gráfica, corresponde a $P(460<x<540)=68,2\%+27,2\%=95,4\%$
+
+\subsection*{Ejercicio}
+
+Si $X \sim \mathcal{N}(12,1)$, calcula las probabilidades solicitadas utilizan los porcentajes de área de la curva de la función de densidad, en relación con el desplazamiento respecto de la media de una, dos o tres desviaciones estándar.
+
+\begin{enumerate}[a)]
+    \item $P(X<12)=$
+    
+    \vspace{1cm}
+    
+    \item $P(11 \le X < 13)=$
+    
+    \vspace{1cm}
+    
+    \item $P(X \ge 14)=$
+    
+    \vspace{1cm}
+    
+    \item $P(X<9)=$
+    
+    \vspace{1cm}
+    
+    \item $P(X = 7)=$
+    
+    \vspace{1cm}
+
+    \item $P(10 \le X < 14)=$
+    
+    \vspace{1cm}
+
+    \item $P(12 \le X < 15)=$
+    
+    \vspace{1cm}
+
+    \item $P(11 \le X \le 12)=$
+    
+    \vspace{1cm}
+
+    \item $P(9 \le X \le 12)=$
+    
+    \vspace{1cm}
+
+    \item $P(8 > X)=$
+    
+    \vspace{1cm}
+
+    \item $P(8 < X)=$
+    
+    \vspace{1cm}
+    
+\end{enumerate}
+
+
+% =============================================================================
+% 5. TABLA DE DISTRIBUCIÓN NORMAL ESTÁNDAR
+% =============================================================================
+
+\section*{5. Tabla de distribución normal estándar (previo teórico y lectura)}
+
+\textbf{Normal estándar.} 
+Definimos $Z\sim\mathcal{N}(0,1)$ con densidad
+\[
+\varphi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2},\qquad
+\Phi(z)=P(Z\le z)=\int_{-\infty}^{z}\varphi(t)\,dt.
+\]
+
+\textbf{Qué trae la tabla.} 
+La \emph{tabla Z} entrega valores de $\Phi(z)$ para $z$ (usualmente $z\ge 0$). 
+Con simetría:
+\[
+\Phi(-z)=1-\Phi(z),\qquad 
+P(|Z|\le z)=2\Phi(z)-1,\qquad 
+P(Z>z)=1-\Phi(z).
+\]
+
+\textbf{Ejemplo 5 (solo Z).} 
+\begin{itemize}
+  \item $P(Z\le 1{,}00)=\Phi(1{,}00)\approx 0{,}8413$  
+  \item $P(Z\le 2{,}00)=\Phi(2{,}00)\approx 0{,}9772$  
+  \item $P(|Z|\le 1{,}96)=2\Phi(1{,}96)-1\approx 0{,}95$
+\end{itemize}
+
+\textbf{Estandarizar para usar tabla.} 
+Si $X\sim\mathcal{N}(\mu,\sigma^2)$, entonces
+\[
+Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)\quad\Rightarrow\quad
+P(X\le a)=\Phi\!\left(\frac{a-\mu}{\sigma}\right).
+\]
+
+\textbf{Ejemplo 6 (de $X$ a $Z$ y lectura).}  
+Sea $X\sim\mathcal{N}(100,\ 15)$. Calcular $P(X\le 130)$.  
+\begin{align*}
+z &= \frac{130-100}{15} = 2{,}00 \\
+P(X\le 130) &= \Phi(2{,}00) \approx 0{,}9772
+\end{align*}
+
+\textbf{Ejemplo 7 (probabilidad entre dos valores).}  
+Con $X\sim\mathcal{N}(100,\ 15^2)$: $P(85\le X\le 115)$.
+\begin{align*}
+z_1 &= \frac{85-100}{15} = -1,\qquad 
+z_2 = \frac{115-100}{15} = 1, \\
+P(85\le X\le115) &= \Phi(1)-\Phi(-1) \\
+&= \Phi(1)-\big(1-\Phi(1)\big) = 2\Phi(1)-1 \approx 0{,}6826.
+\end{align*}
+
+\textbf{Ejemplo 8 (cuantiles usando la tabla).}  
+Buscar $x$ tal que $P(X\le x)=0{,}90$ para $X\sim\mathcal{N}(100,\ 15)$.  
+\begin{align*}
+\text{Buscamos } z_{0.90} &\text{ tal que } \Phi(z_{0.90}) = 0.90 \\
+\Phi(1{,}28) &\approx 0{,}8997,\quad \Phi(1{,}29) \approx 0{,}9015 \\
+z_{0.90} &\approx 1{,}28 \\
+x &= \mu+\sigma z \approx 100+15(1{,}28)=119{,}2.
+\end{align*}
+
+% =============================================================================
+% 6. ESTANDARIZACIÓN (CIERRE)
+% =============================================================================
+\newpage
+\subsection*{Ejercicio: Tabla de distribución normal}
+
+Utiliza la tabla de distribución normal estándar para calcular las probabilidades solicitadas respecto a la v.a.\ $Z \sim \mathcal{N}(0,1)$.
+\begin{enumerate}[a)]
+    \item $P(Z < -3{,}12)=$
+    
+    \vspace{1cm}
+    
+    \item $P(Z \le -0{,}8)=$
+    
+    \vspace{1cm}
+    
+    \item $P(Z > -3{,}06)=$
+    
+    \vspace{1cm}
+    
+    \item $P(Z \ge 1{,}28)=$
+    
+    \vspace{1cm}
+    
+    \item $P(Z \le 3{,}12)=$
+    
+    \vspace{1cm}
+    
+    \item $P(-2{,}21 < Z < -1{,}5)=$
+    
+    \vspace{1cm}
+    
+    \item $P(-1{,}03 < Z \le 1{,}56)=$
+    
+    \vspace{1cm}
+    
+    \item $P(0 < Z \le 2{,}9)=$
+    
+    \vspace{1cm}
+    
+    \item $P(0{,}11 \le Z \le 1{,}34)=$
+    
+    \vspace{1cm}
+    
+    \item $P(-0{,}7 < Z < 0{,}09)=$
+    
+    \vspace{1cm}
+\end{enumerate}
+\newpage
+\subsection*{Ejercicios: Inversión con tabla Z}
+
+Utilizando la tabla de distribución normal estándar, determina cada valor de $x$ para que la v.a.\ $X\sim\mathcal{N}(0,1)$ cumpla con la probabilidad indicada.
+
+\begin{enumerate}[a)]
+    \item $P(X < x)=0{,}0212$
+    
+    \vspace{1cm}
+    
+    \item $P(X \le x)=0{,}0808$
+    
+    \vspace{1cm}
+    
+    \item $P(X > x)=0{,}1841$
+    
+    \vspace{1cm}
+    
+    \item $P(X \ge x)=0{,}9463$
+    
+    \vspace{1cm}
+    
+    \item $P(X > x)=0{,}0918$
+    
+    \vspace{1cm}
+    
+    \item $P(X > x)=0{,}9115$
+    
+\end{enumerate}
+\bigskip
+
+\section*{6. Estandarización}
+
+\textbf{Directa (de $X$ a $Z$):}
+\[
+\boxed{\,Z=\dfrac{X-\mu}{\sigma}\,}\quad \Rightarrow\quad 
+P(X\le a)=\Phi\!\left(\dfrac{a-\mu}{\sigma}\right).
+\]
+
+\textbf{Inversa (de $Z$ a $X$):}
+\[
+\boxed{\,X=\mu+\sigma Z\,}\quad \Rightarrow\quad 
+x_{p}=\mu+\sigma\, z_p,\ \text{donde } \Phi(z_p)=p.
+\]
+
+% =============================================================================
+% EJERCICIOS DE PRÁCTICA
+% =============================================================================
+\subsection*{Ejercicio: Cambio de variable a normal estándar}
+
+Para cada una de las v.a.\ $X$ con distribución normal, realizar el cambio de variable correspondiente para describirla como normal estándar ($Z$).
+
+\begin{enumerate}[a)]
+    \item $X \sim \mathcal{N}(32,2)$
+    
+    \vspace{1cm}
+    
+    \item $X \sim \mathcal{N}(41,3)$
+    
+    \vspace{1cm}
+    
+    \item $X \sim \mathcal{N}(2,\ 0{,}2)$
+    
+    \vspace{1cm}
+\end{enumerate}
+
+\subsection*{Ejercicio: Uso de cambio de variable y tabla Z}
+
+Para cada una de las v.a.\ $X$ con distribución normal, utiliza el cambio de variable correspondiente y la tabla estandarizada para calcular las probabilidades siguientes:
+\bigskip
+
+% --- Primer bloque ---
+$X \sim \mathcal{N}(46,3)$
+\bigskip
+\begin{enumerate}[a)]
+    \item $P(X<45)=$
+    
+    \vspace{0.7cm}
+    
+    \item $P(X>38)=$
+    \vspace{0.7cm}
+    
+    \item $P(37<X<41)=$
+    \vspace{0.7cm}
+\end{enumerate}
+
+% --- Segundo bloque ---
+$X \sim \mathcal{N}(70,7)$
+\bigskip
+\begin{enumerate}[a)]
+    \setcounter{enumii}{0}
+    \item $P(54<X)=$
+    \vspace{0.7cm}
+    
+    \item $P(X<55)=$
+    \vspace{0.7cm}
+    
+    \item $P(61<X<81)=$
+    \vspace{0.7cm}
+\end{enumerate}
+
+% --- Tercer bloque ---
+$X \sim \mathcal{N}(115,5)$
+\bigskip
+\begin{enumerate}[a)]
+    \setcounter{enumii}{0}
+    \item $P(100<X)=$
+    \vspace{0.7cm}
+    
+    \item $P(X\le 110)=$
+    \vspace{0.7cm}
+    
+    \item $P(105\le X\le 125)=$
+    \vspace{0.7cm}
+\end{enumerate}
+
+% --- Cuarto bloque ---
+$X \sim \mathcal{N}(9,\ 0{.}8)$
+\bigskip
+\begin{enumerate}[a)]
+    \setcounter{enumii}{0}
+    \item $P(X>2{,}4)=$
+    \vspace{0.7cm}
+    
+    \item $P(X<3{,}3)=$
+    \vspace{0.7cm}
+    
+    \item $P(2{,}7<X\le 3{,}1)=$
+    \vspace{0.7cm}
+\end{enumerate}
+
+
+\end{document}

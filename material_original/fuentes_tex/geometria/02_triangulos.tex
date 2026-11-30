@@ -1,0 +1,871 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$2: Triángulos y sus características}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender la definición de \textbf{triángulo} y reconocer sus \textbf{elementos primarios} usando la notación correcta.
+    \item \textbf{Clasificar} triángulos según la medida de sus lados y de sus ángulos.
+    \item Demostrar y aplicar los teoremas de los \textbf{ángulos interiores y exteriores}.
+    \item Aplicar la \textbf{desigualdad triangular}, la relación entre lados y ángulos y los \textbf{criterios de congruencia}.
+    \item Aplicar el \textbf{Teorema de Pitágoras} y su recíproco en la resolución de problemas.
+\end{itemize}
+\bigskip
+
+\section{Definición}
+
+\begin{definicion}[Polígono]
+Un \textbf{polígono} es una figura plana cerrada formada por segmentos (lados) que se unen solo por sus extremos (vértices), de modo que dos lados consecutivos no están sobre una misma recta.
+\end{definicion}
+
+\begin{definicion}[Triángulo]
+Dados tres puntos $A$, $B$ y $C$ \textbf{no colineales} (que no están en una misma recta), el \textbf{triángulo} $ABC$, denotado $\triangle ABC$, es el polígono formado por los segmentos $\overline{AB}$, $\overline{BC}$ y $\overline{CA}$. Es el polígono con el menor número de lados.
+\end{definicion}
+
+\explicacion{Para formar un triángulo se necesitan tres puntos que \textbf{no estén en una misma recta}. Si los tres puntos están alineados, al unirlos se obtiene solo un segmento, no una figura cerrada. El triángulo es la figura más usada en construcciones (techos, puentes, grúas) porque es \textbf{rígido}: una vez fijadas las longitudes de sus tres lados, su forma no puede cambiar, a diferencia de un cuadrilátero, que se puede ``aplastar''.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick] (0,0) -- (3,0); \foreach \x/\n in {0/A,1.4/B,3/C} {\node[pto] at (\x,0) {}; \node[below] at (\x,0) {$\n$};}
+  \node at (1.5,-0.9) {\small Puntos colineales: no forman triángulo};
+  \begin{scope}[xshift=5.5cm]
+    \draw[fig] (0,0) -- (3,0) -- (1.2,1.8) -- cycle;
+    \foreach \p/\n/\pos in {{(0,0)}/A/below, {(3,0)}/B/below, {(1.2,1.8)}/C/above} {\node[pto] at \p {}; \node[\pos] at \p {$\n$};}
+    \node at (1.5,-0.9) {\small Puntos no colineales: $\triangle ABC$};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[thick] (0,0) -- (2,0) -- (2.6,1.6) -- (0.6,1.6) -- cycle; \draw[thick, dashed] (0,0) -- (2,0) -- (2,1.6) -- (0,1.6) -- cycle;
+    \node[align=center] at (1.3,-0.9) {\small El cuadrilátero se deforma;\\ \small el triángulo no};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section{Elementos primarios}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.6,3); \coordinate (E) at (6.6,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[thick, dashed] (B) -- (E);
+  \pic[angf=7mm]{angle=B--A--C}; \pic[angf=7mm]{angle=C--B--A}; \pic[angf=6mm]{angle=A--C--B};
+  \pic[ang=6mm]{angle=E--B--C};
+  \node at ($(A)+(31:1.05)$) {$\alpha$}; \node at ($(B)+(159:1.05)$) {$\beta$};
+  \node at ($(C)+(-80:0.95)$) {$\gamma$}; \node at ($(B)+(70:0.95)$) {$\beta'$};
+  \node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[below] at ($(A)!0.5!(B)$) {$c$}; \node[above right] at ($(B)!0.5!(C)$) {$a$}; \node[above left] at ($(A)!0.5!(C)$) {$b$};
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{7.2cm}{
+\begin{itemize}
+    \item \textbf{Vértices:} $A$, $B$, $C$.
+    \item \textbf{Lados:} $a=\overline{BC}$, $b=\overline{CA}$, $c=\overline{AB}$. \textit{Cada lado se nombra con la letra minúscula del vértice opuesto.}
+    \item \textbf{Ángulos interiores:} $\alpha=\angle CAB$, $\beta=\angle ABC$, $\gamma=\angle BCA$.
+    \item \textbf{Ángulos exteriores:} formados por un lado y la prolongación del lado contiguo, como $\beta'$. Se denotan $\alpha'$, $\beta'$, $\gamma'$.
+\end{itemize}
+\medskip}
+\end{center}
+
+\begin{definicion}[Perímetro]
+El \textbf{perímetro} de un triángulo es la suma de las medidas de sus lados: $P=a+b+c$. El \textbf{semiperímetro} es $s=\dfrac{a+b+c}{2}$.
+\end{definicion}
+
+\begin{observacion}
+El lado $a$ es \textbf{opuesto} al ángulo $\alpha$, y los lados $b$ y $c$ son \textbf{adyacentes} a $\alpha$ (lo forman). El ángulo $\alpha$ está \textbf{comprendido} entre los lados $b$ y $c$.
+\end{observacion}
+
+\begin{ejemplo}
+En el $\triangle PQR$, ¿cómo se llama el lado opuesto al vértice $Q$? ¿Qué ángulo está comprendido entre los lados $\overline{PQ}$ y $\overline{QR}$?
+\solucion
+\paso{1} El lado opuesto a $Q$ es el que \textbf{no toca} a $Q$: es $\overline{PR}$, y se denota con la minúscula $q$.
+
+\paso{2} Los lados $\overline{PQ}$ y $\overline{QR}$ se juntan en el vértice $Q$, así que el ángulo comprendido es $\angle PQR$.
+\end{ejemplo}
+
+\section{Clasificación de los triángulos}
+
+\begin{definicion}[Según sus lados]
+Un triángulo es:
+\begin{enumerate}[A)]
+    \item \textbf{Equilátero} si tiene sus tres lados congruentes: $a=b=c$.
+    \item \textbf{Isósceles} si tiene \textbf{al menos} dos lados congruentes. Los lados iguales se llaman \textbf{lados} (o piernas), el tercero es la \textbf{base}, y el ángulo opuesto a la base es el \textbf{ángulo del vértice}.
+    \item \textbf{Escaleno} si sus tres lados tienen medidas distintas.
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}[Según sus ángulos]
+Un triángulo es:
+\begin{enumerate}[A)]
+    \item \textbf{Acutángulo} si sus tres ángulos interiores son agudos.
+    \item \textbf{Rectángulo} si tiene un ángulo recto. Los lados que forman el ángulo recto se llaman \textbf{catetos} y el lado opuesto al ángulo recto se llama \textbf{hipotenusa}.
+    \item \textbf{Obtusángulo} si tiene un ángulo obtuso.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[fig] (0,0) coordinate (A) -- (2.6,0) coordinate (B) -- (1.3,2.25) coordinate (C) -- cycle;
+  \draw[l1] (A) -- (B); \draw[l1] (B) -- (C); \draw[l1] (C) -- (A);
+  \node at (1.3,-0.5) {\small Equilátero};
+  \begin{scope}[xshift=3.6cm]
+    \draw[fig] (0,0) coordinate (A) -- (2.2,0) coordinate (B) -- (1.1,2.6) coordinate (C) -- cycle;
+    \draw[l1] (B) -- (C); \draw[l1] (C) -- (A); \node at (1.1,-0.5) {\small Isósceles};
+  \end{scope}
+  \begin{scope}[xshift=6.8cm]
+    \draw[fig] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (0.8,2) coordinate (C) -- cycle;
+    \draw[l1] (A) -- (B); \draw[l2] (B) -- (C); \draw[l3] (C) -- (A); \node at (1.5,-0.5) {\small Escaleno};
+  \end{scope}
+  \begin{scope}[xshift=10.8cm]
+    \draw[fig] (0,0) coordinate (A) -- (2.8,0) coordinate (B) -- (0,2.1) coordinate (C) -- cycle; \recto{B}{A}{C}
+    \node[font=\scriptsize, rotate=-37] at (1.65,1.25) {hipotenusa};
+    \node at (1.4,-0.5) {\small Rectángulo};
+  \end{scope}
+  \begin{scope}[xshift=15cm]
+    \draw[fig] (0,0) coordinate (A) -- (3.2,0) coordinate (B) -- (-0.7,1.5) coordinate (C) -- cycle;
+    \pic[angf=3mm]{angle=B--A--C}; \node at (1.2,-0.5) {\small Obtusángulo};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} & \textbf{Acutángulo} & \textbf{Rectángulo} & \textbf{Obtusángulo} \\
+        \hline
+        \textbf{Equilátero} & Sí (ángulos de $60^\circ$) & No es posible & No es posible \\
+        \hline
+        \textbf{Isósceles} & Sí & Sí (ángulos $45^\circ, 45^\circ, 90^\circ$) & Sí \\
+        \hline
+        \textbf{Escaleno} & Sí & Sí & Sí \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\explicacion{Todo triángulo recibe \textbf{dos nombres}: uno por sus lados y otro por sus ángulos. Por ejemplo, un triángulo con lados $5$, $5$ y $7$ y un ángulo de $90^\circ$ no existe, pero uno con lados $5$, $5$ y $7{,}07$ sí es \textit{rectángulo isósceles}. Para clasificar por lados se comparan las medidas de los lados; para clasificar por ángulos basta mirar el \textbf{ángulo mayor}: si es agudo, el triángulo es acutángulo; si es recto, rectángulo; si es obtuso, obtusángulo.}
+
+\begin{ejemplo}
+Clasificar el triángulo cuyos ángulos miden $35^\circ$, $35^\circ$ y $110^\circ$.
+\solucion
+\paso{1} Por sus ángulos: el ángulo mayor mide $110^\circ>90^\circ$, por lo tanto es \textbf{obtusángulo}.
+
+\paso{2} Por sus lados: tiene dos ángulos iguales ($35^\circ$), y a ángulos iguales se oponen lados iguales; por lo tanto es \textbf{isósceles}.
+
+\textbf{Respuesta:} es un triángulo obtusángulo isósceles.
+\end{ejemplo}
+
+\section{Teoremas sobre los ángulos de un triángulo}
+
+\begin{teorema}[Suma de los ángulos interiores]
+En todo triángulo, la suma de las medidas de los ángulos interiores es $180^\circ$: \quad $\alpha+\beta+\gamma=180^\circ$.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.8,2.8);
+  \coordinate (L) at (-0.8,2.8); \coordinate (R) at (5.6,2.8);
+  \draw[fig] (A) -- (B) -- (C) -- cycle;
+  \draw[very thick, paralela=0.85] (L) -- (R) node[right] {$L\parallel\overline{AB}$};
+  \draw[paralela=0.85] (-0.8,0) -- (5.6,0);
+  \pic[angf=7mm]{angle=B--A--C}; \pic[ang=7mm]{angle=C--B--A}; \pic[draw, fill=morado!35, angle radius=6mm]{angle=A--C--B};
+  \pic[angf=7mm]{angle=L--C--A}; \pic[ang=7mm]{angle=B--C--R};
+  \node at ($(A)+(28:1)$) {$\alpha$}; \node at ($(B)+(160:1)$) {$\beta$}; \node at ($(C)+(-90:0.85)$) {$\gamma$};
+  \node at ($(C)+(162:1)$) {$\alpha$}; \node at ($(C)+(17:1)$) {$\beta$};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Por $C$ se traza la recta $L$ paralela a $\overline{AB}$. Los ángulos que $L$ forma con $\overline{CA}$ y $\overline{CB}$ son \textbf{alternos internos} con $\alpha$ y con $\beta$, respectivamente, por lo que miden $\alpha$ y $\beta$. En el punto $C$, los ángulos $\alpha$, $\gamma$ y $\beta$ forman un ángulo extendido. Por lo tanto $\alpha+\beta+\gamma=180^\circ$.
+\end{proof}
+
+\begin{teorema}[Ángulo exterior]
+Todo ángulo exterior de un triángulo es igual a la suma de los dos ángulos interiores no adyacentes a él: \quad $\alpha'=\beta+\gamma$, \quad $\beta'=\alpha+\gamma$, \quad $\gamma'=\alpha+\beta$.
+\end{teorema}
+\begin{proof}
+$\beta$ y $\beta'$ son adyacentes, luego $\beta'=180^\circ-\beta$. Por el teorema anterior, $180^\circ-\beta=\alpha+\gamma$. Así, $\beta'=\alpha+\gamma$.
+\end{proof}
+
+\begin{teorema}[Suma de los ángulos exteriores]
+La suma de los tres ángulos exteriores de un triángulo (uno en cada vértice) es $360^\circ$.
+\end{teorema}
+\begin{proof}
+$\alpha'+\beta'+\gamma'=(\beta+\gamma)+(\alpha+\gamma)+(\alpha+\beta)=2(\alpha+\beta+\gamma)=2\cdot180^\circ=360^\circ$.
+\end{proof}
+
+\begin{corolario}
+De los teoremas anteriores se deduce que:
+\begin{enumerate}[A)]
+    \item Un triángulo tiene \textbf{a lo más} un ángulo recto o un ángulo obtuso; por lo tanto, tiene al menos dos ángulos agudos.
+    \item En un triángulo rectángulo, los ángulos agudos son \textbf{complementarios}.
+    \item Cada ángulo exterior es \textbf{mayor} que cualquiera de los ángulos interiores no adyacentes.
+\end{enumerate}
+\end{corolario}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Si $\alpha=48^\circ$ y $\beta=67^\circ$, entonces $\gamma=180^\circ-48^\circ-67^\circ=65^\circ$ y $\gamma'=180^\circ-65^\circ=115^\circ=48^\circ+67^\circ$.
+    \item Los ángulos de un triángulo miden $x$, $2x$ y $3x$: $6x=180^\circ\Rightarrow x=30^\circ$. Los ángulos miden $30^\circ$, $60^\circ$ y $90^\circ$: es un triángulo \textbf{rectángulo escaleno}.
+    \item Un ángulo exterior mide $140^\circ$ y uno de los interiores no adyacentes mide $65^\circ$. El otro interior no adyacente mide $140^\circ-65^\circ=75^\circ$ y el interior adyacente mide $40^\circ$.
+\end{enumerate}
+
+\explicacion{Puedes comprobar el teorema de la suma de ángulos con una hoja: dibuja un triángulo cualquiera, recórtalo, corta sus tres esquinas y júntalas por sus vértices. Siempre formarán un \textbf{ángulo extendido} ($180^\circ$), sin importar la forma del triángulo.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fig] (0,0) -- (4,0) -- (1.2,2.4) -- cycle;
+  \fill[rojo!25] (0,0) -- (0.8,0) arc (0:63.4:0.8) -- cycle; \fill[morado!35] (4,0) -- ++(180:0.8) arc (180:139.4:0.8) -- cycle; \fill[verde!25, draw=black] (1.2,2.4) -- ++(243.4:0.7) arc (243.4:319.4:0.7) -- cycle;
+  \draw[-{Latex}, thick] (4.6,1) -- (5.6,1);
+  \begin{scope}[xshift=8.5cm]
+    \draw[thick] (-2.2,0) -- (2.2,0);
+    \fill[rojo!25, draw=black] (0,0) -- (1.1,0) arc (0:63.4:1.1) -- cycle;
+    \fill[verde!25, draw=black] (0,0) -- (63.4:1.1) arc (63.4:139.4:1.1) -- cycle;
+    \fill[morado!35, draw=black] (0,0) -- (139.4:1.1) arc (139.4:180:1.1) -- cycle;
+    \node[pto] at (0,0) {}; \node at (0,-0.5) {\small $\alpha+\gamma+\beta=180^\circ$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}
+En un triángulo, un ángulo mide el doble de otro y el tercero mide $30^\circ$ más que el menor. Calcular los tres ángulos.
+\solucion
+\paso{1} Se llama $x$ al ángulo menor. Entonces los ángulos son $x$, $2x$ y $x+30^\circ$.
+
+\paso{2} Por la suma de ángulos interiores: $x+2x+x+30^\circ=180^\circ$.
+
+\paso{3} $4x=150^\circ\Rightarrow x=37{,}5^\circ$.
+
+\paso{4} Los ángulos miden $37{,}5^\circ$, $75^\circ$ y $67{,}5^\circ$. Comprobación: $37{,}5+75+67{,}5=180$ \checkmark
+\end{ejemplo}
+
+\begin{ejemplo}
+En la figura, calcular $x$ e $y$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1.5,2.6); \coordinate (E) at (5.5,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[thick, dashed] (B) -- (E);
+  \pic[ang=7mm]{angle=B--A--C}; \pic[ang=6mm]{angle=A--C--B}; \pic[angf=6mm]{angle=E--B--C}; \pic[ang=5mm]{angle=C--B--A};
+  \node at ($(A)+(30:1)$) {\small $52^\circ$}; \node at ($(C)+(-75:0.95)$) {\small $x$};
+  \node at ($(B)+(65:0.95)$) {\small $128^\circ$}; \node at ($(B)+(150:0.85)$) {\small $y$};
+  \node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} $y$ y el ángulo de $128^\circ$ son adyacentes: $y=180^\circ-128^\circ=52^\circ$.
+
+\paso{2} Por el teorema del ángulo exterior: $128^\circ=52^\circ+x\Rightarrow x=76^\circ$.
+
+\paso{3} Comprobación: $52^\circ+52^\circ+76^\circ=180^\circ$ \checkmark. Además, como $\alpha=y=52^\circ$, el triángulo es \textbf{isósceles} con $\overline{AC}=\overline{BC}$.
+\end{ejemplo}
+
+\section{Relaciones entre lados y ángulos}
+
+\begin{teorema}[Triángulo isósceles]
+En un triángulo isósceles, los ángulos opuestos a los lados congruentes (\textbf{ángulos basales}) son congruentes. Recíprocamente, si un triángulo tiene dos ángulos congruentes, entonces es isósceles.
+\end{teorema}
+
+\begin{corolario}
+\mbox{}
+\begin{enumerate}[A)]
+    \item En un triángulo isósceles de ángulo del vértice $\gamma$, cada ángulo basal mide $\dfrac{180^\circ-\gamma}{2}$.
+    \item Un triángulo es equilátero si y solo si sus tres ángulos miden $60^\circ$.
+\end{enumerate}
+\end{corolario}
+
+\begin{teorema}[Desigualdad triangular]
+En todo triángulo, cada lado es menor que la suma de los otros dos y mayor que el valor absoluto de su diferencia:
+\[
+|b-c|<a<b+c \qquad |a-c|<b<a+c \qquad |a-b|<c<a+b
+\]
+Recíprocamente, tres medidas positivas forman un triángulo si y solo si \textbf{la mayor es menor que la suma de las otras dos}.
+\end{teorema}
+
+\begin{teorema}[Lados y ángulos opuestos]
+En todo triángulo, \textbf{a mayor lado se opone mayor ángulo}, y a mayor ángulo se opone mayor lado: \quad $a>b \iff \alpha>\beta$.
+\end{teorema}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item ¿Existe un triángulo de lados $4$, $7$ y $12$? Como $4+7=11<12$, \textbf{no existe}.
+    \item Si dos lados miden $5$ y $9$, el tercer lado $x$ cumple $9-5<x<9+5$, es decir, $4<x<14$.
+    \item En un triángulo con $\alpha=50^\circ$, $\beta=70^\circ$ y $\gamma=60^\circ$, el lado mayor es $b$ (opuesto a $70^\circ$) y el menor es $a$ (opuesto a $50^\circ$).
+\end{enumerate}
+
+\explicacion{La desigualdad triangular dice algo muy intuitivo: \textbf{el camino más corto entre dos puntos es el segmento que los une}. Si se va de $B$ a $C$ pasando por $A$, se recorre $c+b$, que siempre es más que ir directo, $a$. Si los dos lados menores no alcanzan a sumar más que el mayor, sus extremos no se pueden juntar y el triángulo no se cierra.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[very thick] (0,0) -- (5,0) node[midway, below] {$8$};
+  \draw[very thick] (0,0) -- (1.6,1.9) node[midway, above left] {$5$};
+  \draw[very thick] (5,0) -- (1.6,1.9) node[midway, above right] {$6$};
+  \node[align=center] at (2.5,-1.1) {\small $5+6=11>8$: sí se forma};
+  \begin{scope}[xshift=7.5cm]
+    \draw[very thick] (0,0) -- (5,0) node[midway, below] {$9$};
+    \draw[very thick] (0,0) -- (1.5,0.9) node[midway, above left] {$3$};
+    \draw[very thick] (5,0) -- (3.3,1.3) node[midway, above right] {$4$};
+    \node[align=center] at (2.5,-1.1) {\small $3+4=7<9$: no se cierra};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}
+Dos lados de un triángulo miden $6$ cm y $10$ cm. Si el tercer lado mide un número entero de centímetros, ¿cuáles son sus valores posibles?
+\solucion
+\paso{1} Por la desigualdad triangular: $10-6<x<10+6$, es decir, $4<x<16$.
+
+\paso{2} Los enteros que cumplen son $5,6,7,\dots,15$: hay \textbf{$11$ valores posibles}.
+\end{ejemplo}
+
+\section{Congruencia de triángulos}
+
+\begin{definicion}[Triángulos congruentes]
+Dos triángulos son \textbf{congruentes} si existe una correspondencia entre sus vértices tal que los lados y los ángulos correspondientes son congruentes. Se escribe
+\[
+\triangle ABC\cong\triangle DEF,
+\]
+donde el orden de las letras indica la correspondencia: $A$ con $D$, $B$ con $E$ y $C$ con $F$.
+\end{definicion}
+
+Para asegurar que dos triángulos son congruentes basta comprobar uno de los siguientes \textbf{criterios}:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Criterio} & \textbf{Condición suficiente} \\
+        \hline
+        LAL & Dos lados y el ángulo \textbf{comprendido} entre ellos son congruentes \\
+        \hline
+        ALA & Dos ángulos y el lado \textbf{comprendido} entre ellos son congruentes \\
+        \hline
+        LLL & Los tres lados son congruentes \\
+        \hline
+        LLA$>$ & Dos lados y el ángulo opuesto al \textbf{mayor} de ellos son congruentes \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{observacion}
+El caso AAA \textbf{no} es criterio de congruencia: dos triángulos pueden tener los mismos ángulos y distinto tamaño (son \textbf{semejantes}, no congruentes).
+\end{observacion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \begin{scope}
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0.6,1.6);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[l1] (A) -- (B); \draw[l2] (A) -- (C); \pic[angf=4mm]{angle=B--A--C};
+    \node at (1.2,-0.7) {\small \textbf{LAL}};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0.6,1.6);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[l1] (A) -- (B); \pic[angf=4mm]{angle=B--A--C}; \pic[ang=4mm]{angle=C--B--A};
+    \node at (1.2,-0.7) {\small \textbf{ALA}};
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0.6,1.6);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[l1] (A) -- (B); \draw[l2] (A) -- (C); \draw[l3] (B) -- (C);
+    \node at (1.2,-0.7) {\small \textbf{LLL}};
+  \end{scope}
+  \begin{scope}[xshift=12.6cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (0.6,1.6);
+    \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[l1] (A) -- (B); \draw[l3] (B) -- (C); \pic[angf=4mm]{angle=B--A--C};
+    \node at (1.2,-0.7) {\small \textbf{LLA$>$}};
+  \end{scope}
+\end{tikzpicture}
+
+\small\textit{Elementos marcados que deben ser congruentes en cada criterio (las rayitas indican lados iguales).}
+\end{center}
+
+\begin{ejemplo}
+En un triángulo isósceles $ABC$ con $\overline{AC}=\overline{BC}$, se traza el segmento $\overline{CM}$ desde $C$ hasta el punto medio $M$ de la base. Demostrar que $\triangle AMC\cong\triangle BMC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1.7,3); \coordinate (M) at (1.7,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[thick] (C) -- (M);
+  \draw[l1] (A) -- (M); \draw[l1] (M) -- (B); \draw[l2] (A) -- (C); \draw[l2] (B) -- (C);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} $\overline{AC}=\overline{BC}$ (por ser isósceles).
+
+\paso{2} $\overline{AM}=\overline{MB}$ (porque $M$ es punto medio).
+
+\paso{3} $\overline{CM}=\overline{CM}$ (lado común).
+
+\paso{4} Por el criterio \textbf{LLL}, $\triangle AMC\cong\triangle BMC$. Como consecuencia, sus ángulos correspondientes son iguales: $\angle A=\angle B$ (esto demuestra el teorema del triángulo isósceles) y $\angle AMC=\angle BMC=90^\circ$.
+\end{ejemplo}
+
+\section{Teorema de Pitágoras}
+
+\begin{teorema}[Pitágoras]
+En todo triángulo rectángulo, el cuadrado de la medida de la hipotenusa es igual a la suma de los cuadrados de las medidas de los catetos. Si $a$ y $b$ son los catetos y $c$ la hipotenusa:
+\[
+a^2+b^2=c^2
+\]
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  \fill[azul!20] (0,0) rectangle (7,7); \draw[thick] (0,0) rectangle (7,7);
+  \draw[thick, fill=rojo!25] (3,0) -- (7,3) -- (4,7) -- (0,4) -- cycle;
+  \node[below] at (1.5,0) {$a$}; \node[below] at (5,0) {$b$};
+  \node[right] at (7,1.5) {$a$}; \node[right] at (7,5) {$b$};
+  \node at (3.5,3.5) {$c^2$}; \node[font=\scriptsize] at (4.6,1.7) {$c$};
+\end{tikzpicture}
+\hspace{0.8cm}
+\parbox[b]{8.5cm}{\textbf{Demostración (por áreas).} El cuadrado grande tiene lado $a+b$. Contiene cuatro triángulos rectángulos de catetos $a$ y $b$, y un cuadrado interior de lado $c$. Igualando áreas:
+\begin{align*}
+(a+b)^2&=4\cdot\tfrac{ab}{2}+c^2\\
+a^2+2ab+b^2&=2ab+c^2\\
+a^2+b^2&=c^2 \qquad \blacksquare
+\end{align*}
+\medskip}
+\end{center}
+
+\begin{teorema}[Recíproco de Pitágoras]
+Si en un triángulo de lados $a$, $b$ y $c$ (con $c$ el lado mayor) se cumple:
+\begin{enumerate}[A)]
+    \item $a^2+b^2=c^2$, el triángulo es \textbf{rectángulo};
+    \item $a^2+b^2>c^2$, el triángulo es \textbf{acutángulo};
+    \item $a^2+b^2<c^2$, el triángulo es \textbf{obtusángulo}.
+\end{enumerate}
+\end{teorema}
+
+\begin{definicion}[Trío pitagórico]
+Un \textbf{trío pitagórico} es un conjunto de tres números naturales $(a,b,c)$ que cumplen $a^2+b^2=c^2$. Por ejemplo: $(3,4,5)$, $(5,12,13)$, $(8,15,17)$, $(7,24,25)$. Todo múltiplo de un trío pitagórico también lo es: $(6,8,10)$, $(9,12,15)$.
+\end{definicion}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Catetos $6$ y $8$: \ $c=\sqrt{6^2+8^2}=\sqrt{100}=10$.
+    \item Hipotenusa $13$ y un cateto $5$: \ $b=\sqrt{13^2-5^2}=\sqrt{144}=12$.
+    \item Lados $7$, $8$ y $12$: $7^2+8^2=113<144=12^2$, luego el triángulo es \textbf{obtusángulo}.
+    \item La diagonal de un rectángulo de $9$ cm por $12$ cm mide $\sqrt{81+144}=\sqrt{225}=15$ cm.
+\end{enumerate}
+
+\subsection*{Aplicaciones del Teorema de Pitágoras}
+
+\begin{ejemplo}[Altura de un triángulo equilátero]
+Calcular la altura de un triángulo equilátero de lado $6$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2,3.46); \coordinate (M) at (2,0);
+  \draw[fig] (A) -- (B) -- (C) -- cycle; \draw[thick, dashed] (C) -- (M) node[midway, right] {$h$}; \recto{B}{M}{C}
+  \node[below] at (1,0) {$3$}; \node[left] at (1,1.8) {$6$};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} La altura de un equilátero cae en el punto medio de la base, formando un triángulo rectángulo de hipotenusa $6$ y cateto $3$.
+
+\paso{2} Por Pitágoras: $h^2+3^2=6^2\Rightarrow h^2=36-9=27$.
+
+\paso{3} $h=\sqrt{27}=3\sqrt3\approx5{,}2$ cm. En general, la altura de un equilátero de lado $a$ es $h=\dfrac{a\sqrt3}{2}$.
+\end{ejemplo}
+
+\begin{ejemplo}[Escalera]
+Una escalera de $6{,}5$ m se apoya en una pared vertical y su pie está a $2{,}5$ m de la pared. ¿A qué altura llega?
+\solucion La escalera es la hipotenusa: $h=\sqrt{6{,}5^2-2{,}5^2}=\sqrt{42{,}25-6{,}25}=\sqrt{36}=6$ m.
+\end{ejemplo}
+
+\begin{ejemplo}[¿Es rectángulo?]
+¿El triángulo de lados $9$, $40$ y $41$ es rectángulo?
+\solucion El lado mayor es $41$. Se compara: $9^2+40^2=81+1600=1681$ y $41^2=1681$. Como son iguales, por el recíproco de Pitágoras \textbf{sí es rectángulo}, con el ángulo recto opuesto al lado $41$.
+\end{ejemplo}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Elementos y clasificación}
+\begin{enumerate}
+    \item \textbf{Observa el $\triangle MNP$ y completa.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (M) at (0,0); \coordinate (N) at (4.5,0); \coordinate (P) at (1.3,2.6);
+  \draw[fig] (M) -- (N) -- (P) -- cycle;
+  \node[below left] at (M) {$M$}; \node[below right] at (N) {$N$}; \node[above] at (P) {$P$};
+\end{tikzpicture}
+\hspace{0.8cm}
+\parbox[b]{8cm}{
+\begin{itemize}
+    \item[a)] Lado opuesto a $M$: \resp, se denota con la letra \resp
+    \item[b)] Ángulo opuesto al lado $\overline{MN}$: \resp
+    \item[c)] Lados que forman el ángulo $\angle N$: \resp
+    \item[d)] Ángulo comprendido entre $\overline{PM}$ y $\overline{MN}$: \resp
+\end{itemize}
+\medskip}
+\end{center}
+
+    \item \textbf{Completa la tabla calculando el ángulo que falta y clasificando cada triángulo.}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} $\alpha$ & $\beta$ & $\gamma$ & \textbf{Según sus ángulos} & \textbf{Según sus lados} \\
+        \hline
+        $40^\circ$ & $55^\circ$ & & & \\
+        \hline
+        $90^\circ$ & $45^\circ$ & & & \\
+        \hline
+        $60^\circ$ & $60^\circ$ & & & \\
+        \hline
+        $25^\circ$ & $38^\circ$ & & & \\
+        \hline
+        $70^\circ$ & $40^\circ$ & & & \\
+        \hline
+        $30^\circ$ & $60^\circ$ & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Dibuja en tu cuaderno, si es posible, cada triángulo. Si no es posible, explica por qué.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] Rectángulo isósceles.
+    \item[b)] Obtusángulo equilátero.
+    \item[c)] Acutángulo escaleno.
+    \item[d)] Rectángulo con dos ángulos rectos.
+    \item[e)] Obtusángulo isósceles.
+    \item[f)] Rectángulo equilátero.
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} Todo triángulo equilátero es isósceles.
+    \item[b)] \underline{\hspace{0.8cm}} Un triángulo puede tener dos ángulos obtusos.
+    \item[c)] \underline{\hspace{0.8cm}} Un ángulo exterior de un triángulo puede ser agudo.
+    \item[d)] \underline{\hspace{0.8cm}} En un triángulo rectángulo, la hipotenusa es el lado mayor.
+    \item[e)] \underline{\hspace{0.8cm}} Los ángulos exteriores de un triángulo suman $180^\circ$.
+    \item[f)] \underline{\hspace{0.8cm}} Dos triángulos con los tres ángulos iguales son congruentes.
+    \item[g)] \underline{\hspace{0.8cm}} En todo triángulo, al mayor ángulo se opone el mayor lado.
+    \item[h)] \underline{\hspace{0.8cm}} Con tres segmentos cualesquiera siempre se forma un triángulo.
+\end{itemize}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Ángulos interiores y exteriores}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Calcula el valor de $x$ en cada figura.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \begin{scope}
+    \draw[fig] (0,0) -- (3.4,0) -- (1.2,2.4) -- cycle;
+    \node[font=\scriptsize] at (0.65,0.3) {$48^\circ$}; \node[font=\scriptsize] at (2.75,0.3) {$64^\circ$}; \node[font=\scriptsize] at (1.25,1.85) {$x$};
+    \node at (1.7,-0.7) {a)};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \draw[fig] (0,0) -- (3.2,0) -- (0,2.4) -- cycle; \recto{3.2,0}{0,0}{0,2.4}
+    \node[font=\scriptsize] at (2.45,0.25) {$2x$}; \node[font=\scriptsize] at (0.3,1.7) {$x$};
+    \node at (1.6,-0.7) {b)};
+  \end{scope}
+  \begin{scope}[xshift=9cm]
+    \draw[fig] (0,0) -- (3,0) -- (1.5,2.6) -- cycle; \draw[thick, dashed] (3,0) -- (4.3,0);
+    \draw[l1] (0,0) -- (1.5,2.6); \draw[l1] (3,0) -- (1.5,2.6);
+    \node[font=\scriptsize] at (1.5,2.0) {$40^\circ$}; \node[font=\scriptsize] at (3.5,0.3) {$x$};
+    \node at (1.7,-0.7) {c)};
+  \end{scope}
+  \begin{scope}[xshift=14cm]
+    \draw[fig] (0,0) -- (3,0) -- (0.9,2.4) -- cycle; \draw[thick, dashed] (3,0) -- (4.2,0); \draw[thick, dashed] (0,0) -- (-1,0);
+    \node[font=\scriptsize] at (-0.4,0.3) {$3x$}; \node[font=\scriptsize] at (3.5,0.35) {$4x$}; \node[font=\scriptsize] at (0.95,1.85) {$72^\circ$};
+    \node at (1.5,-0.7) {d)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Plantea una ecuación y calcula los ángulos.}
+
+\begin{enumerate}
+    \item Los ángulos interiores de un triángulo miden $x+10^\circ$, $2x-5^\circ$ y $3x+15^\circ$.
+    \item En un triángulo isósceles, uno de los ángulos basales mide $38^\circ$.
+    \item En un triángulo isósceles, el ángulo del vértice mide el doble de cada ángulo basal.
+    \item En un triángulo rectángulo, un ángulo agudo mide $8^\circ$ más que el triple del otro.
+    \item Los ángulos interiores de un triángulo están en la razón $2:3:4$.
+    \item Los ángulos exteriores de un triángulo están en la razón $3:4:5$.
+    \item Un ángulo exterior mide $132^\circ$ y los interiores no adyacentes están en la razón $5:6$.
+\end{enumerate}
+\end{enumerate}
+
+\nivel{Nivel 3: Lados, congruencia y Pitágoras}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item \textbf{Determina si con las medidas dadas se puede construir un triángulo. Si se puede, clasifícalo según sus lados y según sus ángulos (usa el recíproco de Pitágoras).}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $3$, $4$, $5$: \resp
+    \item[b)] $2$, $6$, $9$: \resp
+    \item[c)] $5$, $5$, $10$: \resp
+    \item[d)] $6$, $6$, $6$: \resp
+    \item[e)] $5$, $7$, $9$: \resp
+    \item[f)] $4$, $4$, $7$: \resp
+    \item[g)] $8$, $15$, $17$: \resp
+    \item[h)] $6$, $8$, $9$: \resp
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Ordena los lados de menor a mayor sabiendo que:} \ a) $\alpha=70^\circ$, $\beta=45^\circ$ \quad b) $\alpha=30^\circ$, $\gamma=100^\circ$.
+
+    \item \textbf{Calcula el lado que falta en cada triángulo rectángulo ($c$: hipotenusa).}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $a=9$, $b=12$: \ $c=$ \resp
+    \item[b)] $a=7$, $c=25$: \ $b=$ \resp
+    \item[c)] $a=1$, $b=1$: \ $c=$ \resp
+    \item[d)] $b=15$, $c=17$: \ $a=$ \resp
+    \item[e)] $a=2$, $b=3$: \ $c=$ \resp
+    \item[f)] $a=20$, $c=29$: \ $b=$ \resp
+\end{itemize}
+\end{multicols}
+
+    \needspace{6cm}
+    \item \textbf{Indica qué criterio de congruencia permite asegurar que los triángulos son congruentes.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \foreach \x/\t in {0/a, 6/b, 12/c}{
+    \begin{scope}[xshift=\x cm]
+      \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (0.6,1.5);
+      \draw[fig] (A) -- (B) -- (C) -- cycle;
+      \coordinate (A2) at (2.6,0); \coordinate (B2) at (4.8,0); \coordinate (C2) at (3.2,1.5);
+      \draw[fig] (A2) -- (B2) -- (C2) -- cycle;
+      \node at (2.4,-0.8) {\t)};
+    \end{scope}}
+  \draw[l1] (0,0) -- (2.2,0); \draw[l2] (0,0) -- (0.6,1.5); \draw[l3] (2.2,0) -- (0.6,1.5);
+  \draw[l1] (2.6,0) -- (4.8,0); \draw[l2] (2.6,0) -- (3.2,1.5); \draw[l3] (4.8,0) -- (3.2,1.5);
+  \begin{scope}[xshift=6cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (0.6,1.5);
+    \coordinate (A2) at (2.6,0); \coordinate (B2) at (4.8,0); \coordinate (C2) at (3.2,1.5);
+    \draw[l1] (A) -- (B); \draw[l2] (A) -- (C); \pic[angf=3mm]{angle=B--A--C};
+    \draw[l1] (A2) -- (B2); \draw[l2] (A2) -- (C2); \pic[angf=3mm]{angle=B2--A2--C2};
+  \end{scope}
+  \begin{scope}[xshift=12cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (0.6,1.5);
+    \coordinate (A2) at (2.6,0); \coordinate (B2) at (4.8,0); \coordinate (C2) at (3.2,1.5);
+    \draw[l1] (A) -- (B); \pic[angf=3mm]{angle=B--A--C}; \pic[ang=3mm]{angle=C--B--A};
+    \draw[l1] (A2) -- (B2); \pic[angf=3mm]{angle=B2--A2--C2}; \pic[ang=3mm]{angle=C2--B2--A2};
+  \end{scope}
+\end{tikzpicture}
+
+\medskip
+a) \resp \qquad b) \resp \qquad c) \resp
+\end{center}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Problemas y demostraciones}
+\begin{enumerate}
+    \setcounter{enumi}{10}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Dos lados de un triángulo miden $7$ cm y $11$ cm. ¿Entre qué valores puede estar el tercer lado? Si su medida es un número entero, ¿cuántos triángulos distintos son posibles? ¿Cuál es el mayor perímetro posible?
+
+    \cuadro
+\bigskip
+
+    \item Una escalera de $5$ m se apoya en una pared, con su pie a $1{,}4$ m de ella. ¿A qué altura de la pared llega la escalera? Si el pie se aleja $1{,}6$ m más, ¿cuánto baja la parte superior?
+
+    \cuadro
+\bigskip
+
+    \item Un terreno rectangular mide $40$ m por $30$ m. ¿Cuántos metros se ahorra una persona al cruzarlo en diagonal en vez de bordearlo?
+
+    \cuadro
+\newpage
+
+    \item Demuestra que en un triángulo rectángulo isósceles los ángulos agudos miden $45^\circ$ y que, si cada cateto mide $a$, la hipotenusa mide $a\sqrt{2}$.
+
+    \cuadro
+\bigskip
+
+    \item Calcula la altura y el área de un triángulo equilátero de lado $10$ cm.
+
+    \cuadro
+\bigskip
+
+    \item Una antena de $12$ m de altura se sujeta con un cable desde su punta hasta un punto del suelo ubicado a $5$ m de su base. ¿Cuánto mide el cable?
+
+    \cuadro
+\newpage
+
+    \item Demuestra que la suma de los ángulos interiores de un cuadrilátero es $360^\circ$. \textit{(Sugerencia: traza una diagonal.)}
+
+    \cuadro
+\bigskip
+
+    \item En un triángulo $ABC$, la bisectriz del ángulo $A$ y la del ángulo $B$ se cortan formando un ángulo de $125^\circ$. Si $\alpha=70^\circ$, calcula $\beta$ y $\gamma$.
+
+    \cuadro
+\bigskip
+
+    \item Un barco navega $8$ km hacia el norte y luego $15$ km hacia el este. ¿A qué distancia está del punto de partida?
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

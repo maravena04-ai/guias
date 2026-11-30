@@ -1,0 +1,510 @@
+
+\documentclass[letterpaper,11pt]{article}
+
+% =============================================================================
+% PREÁMBULO - PAQUETES Y CONFIGURACIÓN
+% =============================================================================
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+% --- Matemáticas ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm,amstext,amscd}
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{enumerate}
+\usepackage{datetime2}
+\usepackage{mathrsfs}
+\usepackage{siunitx}
+\usepackage{makeidx}
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor}
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+\usepgfplotslibrary{fillbetween,statistics}
+
+% =============================================================================
+% CONFIGURACIÓN DE MÁRGENES Y PÁGINA
+% =============================================================================
+
+\setmargins{2.5cm}    % margen izquierdo
+{2.5cm}               % margen superior  
+{16cm}                % ancho del texto
+{23.42cm}             % alto del texto
+{14.5pt}              % alto del encabezado
+{0.8cm}               % espacio entre texto y encabezado
+{1pt}                 % alto del pie de página
+{0.5cm}               % espacio entre texto y pie de página
+
+% =============================================================================
+% CONFIGURACIÓN DEL ENCABEZADO Y PIE DE PÁGINA
+% =============================================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+
+% Logo institucional (opcional)
+\IfFileExists{cabecera_logo-1.png}{%
+  \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}}%
+}{}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+% =============================================================================
+% ENCABEZADO INSTITUCIONAL
+% =============================================================================
+
+\begin{flushleft}
+  \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+  \textsf{{\large Departamento de Matemática}
+  {\hfill {\small \textbf{Temuco}, \today}}}\\[1mm]
+  \hrule height 2pt \vskip2mm
+  \textsf{Profesor: Marcelo Aravena S.}
+\end{flushleft}
+
+
+\begin{center}
+  {\Large \textbf{ Distribución Normal}}
+\end{center}
+
+% Datos del estudiante
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{
+  \textbf{Nombre:}\hspace{5.5cm}
+  \textbf{Rut:}\hspace{3cm}
+  \textbf{Curso:} $3^\circ$ Medio 
+}}
+\end{flushleft}
+
+\vspace{0.5cm}
+
+% =============================================================================
+% 1. VARIABLE ALEATORIA CONTINUA
+% =============================================================================
+
+\section*{Aproximación de una Distribución Binomial a una Normal}
+
+\subsection*{Definición}
+
+Cuando una variable aleatoria $X$ sigue una distribución binomial $X \sim \text{Bin}(n,p)$, es posible aproximarla mediante una distribución normal siempre que se cumplan las condiciones:
+\[
+np \ge 5 \qquad \text{y} \qquad n(1-p) \ge 5.
+\]
+
+En ese caso:
+\[
+X \sim N(\mu, \sigma)
+\]
+donde:
+\[
+\mu = np, \qquad \sigma = \sqrt{np(1-p)}.
+\]
+
+
+\subsection*{Ejemplo}
+
+Sea $X \sim \text{B}(80, 0.25)$.  
+Verificamos las condiciones:
+
+\[
+np = 80 \cdot 0.25 = 20 \ge 5, \qquad 
+n(1-p) = 80 \cdot 0.75 = 60 \ge 5.
+\]
+
+Por tanto, se puede aproximar con una normal de parámetros:
+
+\[
+\mu = 20, \qquad \sigma = \sqrt{20 \cdot 0.75} = \sqrt{15} \approx 3.873.
+\]
+\\
+Para calcular $P(X \le 18)$ tenemos $Y \sim N(20, 15)$.
+\\
+
+Estandarizando:
+\[
+Z = \frac{18 - 20}{3.873} \approx -0.52.
+\]
+
+\[
+P(X \le 18) \approx \Phi(-0.52) =1-\Phi(0.52)=1-0.7123= 0.2877
+\]
+
+\newpage
+\subsection*{Nivel de confianza y valor crítico}
+
+El \textbf{nivel de confianza} (por ejemplo 90\%, 95\%, 99\%) indica cuánta seguridad queremos tener en el procedimiento de estimación.  
+Cuanto mayor es el nivel de confianza, más ``conservador'' es el intervalo, es decir, \textbf{más ancho}.
+
+Sea $\alpha$ el \textbf{nivel de significancia}:
+\[
+\alpha = 1 - \text{nivel de confianza}.
+\]
+Por ejemplo:
+\[
+\text{Confianza 95\%} \Rightarrow \alpha = 0.05.
+\]
+
+En la distribución normal estándar $N(0,1)$, el valor $z_{\alpha/2}$ se elige de modo que quede un área $\alpha/2$ en cada cola de la distribución. Ese valor es el \textbf{valor crítico} que se usa en las fórmulas del intervalo.
+
+Algunos niveles de confianza y sus valores $z_{\alpha/2}$ son:
+
+\[
+\begin{array}{c|c}
+\text{Nivel de confianza} & z_{\alpha/2} \\
+\hline
+50\% & 0.67 \\
+68\% & 0.99 \\
+75\% & 1.15 \\
+80\% & 1.28 \\
+90\% & 1.64 \\
+95\% & 1.96 \\
+98\% & 2.32 \\
+99\% & 2.58 \\
+99.7\% & 3.00 \\
+\end{array}
+\]
+
+\subsection*{Estructura general de un intervalo de confianza}
+
+En forma general:
+\[
+IC = \text{Estimación} \;\pm\; z_{\alpha/2} \times \text{Error estándar}.
+\]
+
+\begin{itemize}
+    \item \textbf{Estimación} $\to$ valor central del intervalo (por ejemplo $\hat{p}$ o $\bar{x}$).
+    \item \textbf{Error estándar (EE)} $\to$ medida de dispersión de la estimación:
+    \[
+    \text{EE} = \sqrt{\text{Varianza de la estimación}}.
+    \]
+\end{itemize}
+
+
+\subsubsection*{Intervalo de confianza para la media $\mu$ (desviación estándar conocida)}
+
+Si conocemos la desviación estándar poblacional $\sigma$, y tenemos una muestra de tamaño $n$ con media $\bar{x}$, el intervalo de confianza para la media poblacional es:
+
+\[
+IC_\mu = \bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}.
+\]
+
+Donde:
+\begin{itemize}
+    \item $\bar{x}$ es la media muestral.
+    \item $\sigma$ es la desviación estándar poblacional (supuestamente conocida).
+    \item $\frac{\sigma}{\sqrt{n}}$ es el error estándar de la media.
+\end{itemize}
+
+% ------------------- EJEMPLOS DETALLADOS -------------------
+
+\subsection*{Ejemplo 1: Intervalo de confianza para una media (98\%)}
+
+Un laboratorio controla la concentración de cierto compuesto químico en una solución.  
+Se sabe que la desviación estándar poblacional es $\sigma = 4.5$ mg/L.  
+De una muestra aleatoria de $n = 55$ soluciones, se obtiene una media muestral de:
+\[
+\bar{x} = 37.8 \text{ mg/L}.
+\]
+
+Se solicita construir un intervalo de confianza del 98\% para la concentración media poblacional del compuesto.
+
+\begin{enumerate}
+    \item \textbf{Datos del problema}
+    \[
+    \bar{x} = 37.8, \qquad \sigma = 4.5, \qquad n = 55.
+    \]
+
+    \item \textbf{Nivel de confianza y valor crítico}
+
+    Nivel de confianza: 98\%  
+    \[
+    \alpha = 1 - 0.98 = 0.02 \quad \Rightarrow \quad \frac{\alpha}{2} = 0.01.
+    \]
+
+    De la tabla de valores críticos:
+    \[
+    z_{\alpha/2} = z_{0.01} = 2.32.
+    \]
+
+    \item \textbf{Cálculo del error estándar de la media}
+    \[
+    SE_{\bar{x}} = \frac{\sigma}{\sqrt{n}}
+    = \frac{4.5}{\sqrt{55}}
+    = \frac{4.5}{7.416}
+    \approx 0.6067.
+    \]
+
+    \item \textbf{Margen de error}
+    \[
+    E = z_{\alpha/2} \cdot SE_{\bar{x}}
+    = 2.32 \cdot 0.6067
+    \approx 1.4075.
+    \]
+
+    \item \textbf{Construcción del intervalo de confianza}
+    \[
+    IC_{98\%} = \bar{x} \pm E
+    = 37.8 \pm 1.4075.
+    \]
+
+    \[
+    IC_{98\%} = (36.3925 \; ; \; 39.2075).
+    \]
+
+    \item \textbf{Interpretación}
+
+    Con un 98\% de confianza, se estima que la concentración media poblacional del compuesto químico está entre:
+
+    \[
+    \boxed{36.39 \text{ mg/L} \;\; \text{y} \;\; 39.21 \text{ mg/L}}.
+    \]
+
+    Esto significa que, si muchas muestras de tamaño 55 se tomaran y se construyeran intervalos del 98\%, alrededor del 98\% de esos intervalos contendrían la verdadera concentración media del compuesto.
+\end{enumerate}
+
+\subsection*{Ejemplo 2: Intervalo de confianza para una media (95\%)}
+
+La vida útil de cierto componente electrónico sigue (aproximadamente) una distribución normal con desviación estándar conocida $\sigma = 10$ horas. En una muestra de $n = 40$ componentes, se obtiene una media muestral $\bar{x} = 72$ horas. Construya un intervalo de confianza del 95\% para la vida media poblacional.
+
+\begin{enumerate}
+    \item \textbf{Datos}
+    \[
+    \bar{x} = 72,\quad \sigma = 10,\quad n = 40.
+    \]
+
+    \item \textbf{Nivel de confianza y valor crítico}
+
+    Nivel de confianza: 95\% $\Rightarrow \alpha = 0.05.$  
+
+    De la tabla: $z_{\alpha/2} = 1.96$.
+
+    \item \textbf{Error estándar de la media}
+
+    \[
+    SE_{\bar{x}} = \frac{\sigma}{\sqrt{n}} 
+    = \frac{10}{\sqrt{40}}
+    = \frac{10}{6.3249}
+    \approx 1.581.
+    \]
+
+    \item \textbf{Margen de error}
+
+    \[
+    E = 1.96 \cdot 1.581 \approx 3.10.
+    \]
+
+    \item \textbf{Intervalo de confianza}
+
+    \[
+    IC_{95\%} = \bar{x} \pm E = 72 \pm 3.10.
+    \]
+
+    \[
+    IC_{95\%} = (68.90;\; 75.10).
+    \]
+
+    \item \textbf{Interpretación}
+
+    Con un 95\% de confianza, se estima que la vida media poblacional del componente está entre \textbf{68.9 y 75.1 horas}.
+\end{enumerate}
+
+% -------------------------------------------------------
+% EJERCICIOS PROPUESTOS
+% -------------------------------------------------------
+
+\section*{Aproximación de una Binomial a una Normal}
+
+\begin{enumerate}
+    \item Decide, en cada caso, si es aceptable aproximar la distribución binomial por una normal.
+
+    \begin{enumerate}[a)]
+        \item $B(120;\;0.1)$
+        \item $B(32;\;0.07)$
+        \item $B(46;\;0.5)$
+        \item $B(150;\;0.09)$
+        \item $B(10;\;0.3)$
+    \end{enumerate}
+\newpage
+
+\item[2.] Para cada $X \sim B(n,p)$, calcular las probabilidades pedidas usando la aproximación a una normal y sus valores de la tabla de distribución (usa dos decimales en el cálculo de $\mu, \sigma$).
+
+    \vspace{0.3cm}
+
+    Si $X \sim B(12;\;0.3)$
+
+    \begin{enumerate}[a)]
+        \item $P(X < 42)= \qquad$ \\[0.4cm]
+        \item $P(X > 42)= \qquad$ \\[0.4cm]
+        \item $P(24 < X < 50)= \qquad$
+    \end{enumerate}
+\bigskip
+\bigskip
+
+    \item[] Si $X \sim B(35;\;0.5)$
+
+    \begin{enumerate}[a)]
+        \item $P(X < 14)= \qquad$ \\[0.4cm]
+
+        \item $P(X > 18)= \qquad$ \\[0.4cm]
+
+        \item $P(15 < X \le 17)= \qquad$
+    \end{enumerate}
+    \bigskip
+
+   \item[3.] Si $X \sim B(n,p)$, calcula aproximadamente las siguientes probabilidades con los valores $n$ y $p$ dados, utilizando la tabla de distribución normal estándar.
+
+    \begin{enumerate}[a)]
+        \item $n = 30,\; p = 0.5.$ \quad $P(X < 2)= \qquad$ \\[0.4cm]
+
+        \item $n = 100,\; p = 0.4.$ \quad $P(X > 5)= \qquad$ \\[0.4cm]
+
+        \item $n = 200,\; p = 0.25.$ \quad $P(10 < X < 30)= \qquad$ \\[0.4cm]
+
+        \item $n = 150,\; p = 0.6.$ \quad $P(60 < X < 90)= \qquad$ \\[0.4cm]
+
+        \item $n = 500,\; p = 0.8.$ \quad $P(300 < X < 400)= \qquad$
+    \end{enumerate}
+\newpage
+
+    \item[4.] Resuelve el siguiente problema:
+
+    \vspace{0.2cm}
+
+    En una empresa de turismo desean preparar las actividades y materiales para la época estival, por lo que necesitan estimar la distribución de género que tendrán en sus clientes. Si se eligen 200 personas al azar entre los visitantes:
+
+    \begin{enumerate}[a)]
+        \item ¿Cuál es la probabilidad de que haya al menos 120 hombres si se considera que ambos géneros tienen la misma posibilidad de contratar los servicios de la empresa?
+
+        \vspace{0.8cm}
+
+        \item Si ambos géneros tienen la misma probabilidad de contratar los servicios, ¿Cuál es la probabilidad de que haya entre 50 y 100 mujeres entre los 200 asistentes?
+
+        \vspace{0.8cm}
+
+        \item Si la probabilidad de que una mujer contrate el servicio es de $0.6$, ¿Cuál es la probabilidad de que haya al menos 100 hombres?
+
+    \end{enumerate}
+
+\end{enumerate}
+
+\section*{Intervalos de Confianza para la Media de la Población}
+
+Realiza las actividades siguientes usando la tabla adjunta para los niveles de confianza dados.
+
+\vspace{0.4cm}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nivel de confianza} & $\mathbf{z_{\alpha/2}}$ \\ \hline
+50\%  & 0.67 \\ \hline
+68\%  & 0.99 \\ \hline
+75\%  & 1.15 \\ \hline
+80\%  & 1.28 \\ \hline
+90\%  & 1.64 \\ \hline
+95\%  & 1.96 \\ \hline
+98\%  & 2.32 \\ \hline
+99\%  & 2.58 \\ \hline
+99.7\% & 3.00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+    \item La administración de una res de condominio realizará un informe para futuros compradores o arrendatarios sobre el gasto de energía de departamentos, para lo que seleccionan de manera aleatoria a 50 hogares, de los que se obtiene un uso mensual promedio de 720 kWh. Además, se sabe que este consumo se distribuye normalmente con desviación estándar de 14 kWh.
+
+    \begin{enumerate}[a)]
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 90%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 95%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 90\%, pero seleccionando solo 25 departamentos.
+    \end{enumerate}
+    \newpage
+
+    \item[2.] El administrador del casino de una escuela quiere estimar cuántas colaciones debe preparar. Para esto, ha analizado durante 30 días cuántos niños han asistido al almuerzo, obteniendo un promedio de 71 alumnos diarios. Además, sabe que esta cantidad tiene una distribución normal con desviación estándar de 4 alumnos.
+
+    \begin{enumerate}[a)]
+        \item Determina un intervalo de confianza para la media de asistencia con un nivel de confianza del 80%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 90%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 95\%, pero solo después de haber analizado 15 días la asistencia al almuerzo.
+    \end{enumerate}
+
+    \vspace{0.8cm}
+
+    \item[3.] Un profesor quiere mejorar los hábitos de estudio de sus alumnos, por lo que los ayuda a organizar un tiempo libre entre actividades escolares y las recreativas. Para esto necesita cuantificar cuántos minutos dedican a ver programas de televisión durante las tardes después de la escuela. Realiza una encuesta con cinco niños elegidos aleatoriamente de cada uno de sus diez cursos, y obtiene una distribución normal del tiempo con media de 32.3 horas y desviación estándar de 0.8 horas.
+
+    \begin{enumerate}[a)]
+        \item Determina un intervalo de confianza para la media del tiempo utilizado en ver televisión con un nivel de confianza del 80%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 95%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 90\% después de ampliar la muestra a 8 alumnos elegidos aleatoriamente por curso.
+    \end{enumerate}
+
+
+    \item[4.] Un kinesiólogo tiene su propia consulta. Con el fin de programar sus citas y optimizar su tiempo, desea estimar los minutos de atraso que presentan sus pacientes al llegar al lugar. Se controla la hora de llegada de 10 pacientes elegidos aleatoriamente durante un día, y se concluye que los minutos de retraso tienen una distribución normal con media 12 y desviación estándar 3.
+
+    \begin{enumerate}[a)]
+        \item Determina un intervalo de confianza para la media de los atrasos con un nivel de confianza del 75\%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 90\%.
+
+        \vspace{0.8cm}
+
+        \item Estima un intervalo de confianza para la media con un nivel de confianza del 95\% después de ampliar la muestra a 30 pacientes.
+    \end{enumerate}
+
+    \vspace{0.8cm}
+
+    \item[5.] Uno de los objetivos de un estudio sobre los hábitos deportivos es conocer el promedio de personas que corren diariamente dos horas.
+
+    \begin{enumerate}[a)]
+        \item Para mantener la estimación al 99\% de confianza con un margen de error máximo de 0.01, ¿Cuál es el tamaño necesario de la muestra?
+
+        \vspace{0.8cm}
+
+        \item ¿Qué ocurre con el tamaño muestral si se mantiene el nivel de confianza al 99\%, manteniendo el margen de error?
+
+        \vspace{0.8cm}
+
+        \item ¿Qué sucede con la amplitud del intervalo en el caso anterior?
+    \end{enumerate}
+
+\end{enumerate}
+
+
+
+
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+% --- Matemáticas ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{amstext}
+\usepackage{amscd}
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{fancybox}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{enumerate}
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor}
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{pgf-pie}
+\usepackage[all]{xy}
+
+\begin{document}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta del logo
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{flushleft}
+\textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+\textsf{{\large Departamento de Matemática} {\hfill {\small \textbf{Temuco}, \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.} 
+\end{flushleft}
+
+\begin{center}  
+\textsf{\textbf{\Large Ficha de trabajo N$^\circ$2: Medidas de Posición en Datos Agrupados}}\\ 
+\vspace{1ex}
+\end{center}
+
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6cm}\textbf{Rut:}\hspace{2cm}\textbf{Curso:} $3^\circ$ Medio Electivo}}
+\end{flushleft}
+
+\textbf{Objetivo:}
+\begin{itemize}
+    \item Aplicar la fórmula general de medidas de posición (cuartiles, deciles y percentiles) en datos agrupados y resolver problemas asociados.
+\end{itemize}
+\bigskip
+
+\section*{Fórmula general para medidas de posición en datos agrupados}
+
+Cuando los datos están organizados en intervalos de clase, las medidas de posición como cuartiles, deciles y percentiles no pueden determinarse directamente observando un valor individual. En estos casos, se utiliza una fórmula que permite **interpolar** dentro del intervalo correspondiente para obtener una estimación más precisa de la posición deseada.
+
+\[
+P_i = L_i + \left( \dfrac{k \cdot \dfrac{n}{K} - F_i}{f_i} \right) \cdot A
+\]
+
+\section*{Descripción de la fórmula:}
+
+Esta expresión nos permite calcular el valor de una medida de posición ($P_i$), ya sea un cuartil, decil o percentil, dentro de un conjunto de datos agrupados. A continuación, se explican detalladamente los elementos que componen la fórmula:
+
+\begin{itemize}
+    \item $P_i$: Es el valor que estamos buscando, correspondiente al cuartil, decil o percentil número $k$.
+    \item $L_i$: Límite inferior del intervalo de clase en el cual se encuentra el valor buscado.
+    \item $k$: Número de la medida deseada (por ejemplo, $k = 3$ para el tercer cuartil $Q_3$ o el decil $D_3$).
+    \item $n$: Total de datos en el conjunto (suma de todas las frecuencias).
+    \item $K$: Es el tipo de división que se está realizando:
+    \begin{itemize}
+        \item $K = 4$ para cuartiles.
+        \item $K = 10$ para deciles.
+        \item $K = 100$ para percentiles.
+    \end{itemize}
+    \item $F_i$: Frecuencia acumulada hasta el intervalo anterior al que contiene la posición deseada.
+    \item $f_i$: Frecuencia absoluta del intervalo que contiene la posición deseada.
+    \item $A$: Amplitud del intervalo de clase (se calcula como la diferencia entre el límite inferior del intervalo superior menos el inferior del mismo).
+\end{itemize}
+
+\textbf{¿Qué hace esta fórmula?}
+
+Esta fórmula realiza una \textit{interpolación lineal} dentro del intervalo de clase que contiene la medida de posición deseada. Esto significa que asume que los datos están uniformemente distribuidos dentro de cada clase, permitiendo así estimar el valor buscado con más precisión que simplemente seleccionar un valor representativo del intervalo.
+
+\bigskip
+
+\textbf{Importancia:}
+
+El uso de esta fórmula es fundamental cuando los datos no se presentan individualmente, sino agrupados en intervalos, como sucede habitualmente en estudios estadísticos reales (por ejemplo, distribución de ingresos, resultados de pruebas, tallas de personas, etc.). Permite obtener valores clave para el análisis y toma de decisiones, tales como determinar el 25\%, 50\% o 75\% de la población respecto a una variable.
+
+\bigskip
+
+\section*{Ejemplo: Cálculo del tercer cuartil ($Q_3$)}
+
+La siguiente tabla muestra los puntajes obtenidos en una prueba por un grupo de estudiantes:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+\rowcolor{gray!20}
+\textbf{Intervalo (puntaje)} & \textbf{Frecuencia ($f_i$)} & \textbf{Frecuencia acumulada ($F_i$)} \\ \hline
+$0 - 10$   & 4  & 4  \\ \hline
+$10 - 20$  & 6  & 10 \\ \hline
+$20 - 30$  & 10 & 20 \\ \hline
+$30 - 40$  & 7  & 27 \\ \hline
+$40 - 50$  & 3  & 30 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item Total de datos: $n = 30$
+    \item Para el tercer cuartil: $Q_3 = P_{75}$
+    \item Posición: $3 \cdot \dfrac{n}{4} = 3 \cdot \dfrac{30}{4} = 22.5$
+\end{itemize}
+
+\textbf{Identificamos el intervalo que contiene el $Q_3$:}  
+El valor $22.5$ se encuentra en el intervalo $30 - 40$.
+
+\textbf{Datos para aplicar la fórmula:}
+\begin{itemize}
+    \item $L_i = 30$
+    \item $F_i = 20$
+    \item $f_i = 7$
+    \item $A = 10$
+\end{itemize}
+
+\textbf{Aplicamos la fórmula:}
+
+\[
+Q_3 = 30 + \left( \dfrac{22.5 - 20}{7} \right) \cdot 10 = 30 + \left( \dfrac{2.5}{7} \right) \cdot 10
+\]
+
+\[
+Q_3 = 30 + 3.571 \approx \boxed{33.57}
+\]
+
+\bigskip
+
+\textbf{Conclusión:} El tercer cuartil se encuentra aproximadamente en $33.57$ puntos, lo que indica que el 75\% de los estudiantes obtuvo un puntaje igual o inferior a este valor.
+
+\end{document}

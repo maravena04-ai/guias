@@ -1,0 +1,652 @@
+\documentclass[letterpape, 11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\usepackage{vmargin}
+\setmargins{2.5cm}       % Margen izquierdo
+{2.5cm}                    % Margen superior
+{16cm}                   % Anchura del texto
+{23.42cm}                % Altura del texto
+{14.5 pt}                % Altura de los encabezados
+{0.8cm}                  % Espacio entre texto y encabezado
+{1 pt}                   % Altura del pie de página
+{0.5cm}                  % Espacio entre texto y pie de página 
+
+\begin{document}
+	
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.} 
+	\end{flushleft}
+	
+	\begin{center}  
+		\textbf{\textbf{\Large Ficha de trabajo N°2 - Variable aleatoria discreta}}
+		
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{5.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:} $3^\circ$ Medio }}
+\end{flushleft}
+
+\begin{enumerate}
+  \item \textbf{Valor esperado:} Determinar e interpretar $E(X)$ de una variable aleatoria discreta a partir de su función/tabla de probabilidad, aplicando la linealidad $E(aX+b)=aE(X)+b$ para resolver y justificar decisiones en contexto.
+  \item \textbf{Varianza:} Calcular e interpretar $\mathrm{Var}(X)$ usando $\mathrm{Var}(X)=E(X^2)-[E(X)]^2$ y la propiedad $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$, comparando dispersiones para evaluar riesgo/variabilidad.
+  \item \textbf{Desviación estándar:} Obtener e interpretar $\sigma(X)=\sqrt{\mathrm{Var}(X)}$ (mismas unidades que $X$) y usarla para comparar alternativas y comunicar la variabilidad típica en el contexto del problema.
+\end{enumerate}
+
+\section{Valor esperado en una variable aleatoria discreta}
+
+Sea $X$ una variable aleatoria discreta con posibles valores $x_1, x_2, \dots, x_n$ y probabilidades asociadas $P(X=x_i)=p_i$, con $p_i \geq 0$ y $\sum_{i=1}^n p_i = 1$.  
+
+El \textbf{valor esperado} de $X$, denotado por $E[X]$, se define como:
+
+\[
+E[X] = \sum_{i=1}^n x_i \cdot p_i
+\]
+
+---
+
+\textbf{Ejemplo:}  
+Se lanza una moneda $3$ veces y se define la variable aleatoria $X$ como el \textit{número de sellos obtenidos}.  
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|}
+\hline
+$x$ (número de sellos) & $P(X=x)$ \\ \hline
+0 & $\dfrac{1}{8}$ \\ \hline
+1 & $\dfrac{3}{8}$ \\ \hline
+2 & $\dfrac{3}{8}$ \\ \hline
+3 & $\dfrac{1}{8}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Cálculo del valor esperado:
+
+\[
+E[X] = 0 \cdot \dfrac{1}{8} + 1 \cdot \dfrac{3}{8} + 2 \cdot \dfrac{3}{8} + 3 \cdot \dfrac{1}{8}
+\]
+
+\[
+E[X] = \dfrac{0}{8} + \dfrac{3}{8} + \dfrac{6}{8} + \dfrac{3}{8} = \dfrac{12}{8} = 1,5
+\]
+
+Por lo tanto, el valor esperado es:
+
+\[
+E[X] = 1,5
+\]
+\newpage
+
+\section{Varianza en una variable aleatoria discreta}
+
+Sea $X$ una variable aleatoria discreta con posibles valores $x_1, x_2, \dots, x_n$ y probabilidades $P(X=x_i)=p_i$.  
+La \textbf{varianza} de $X$, denotada por $Var(X)$, se define como:
+
+\[
+Var(X) = \sum_{i=1}^n (x_i - E[X])^2 \cdot p_i
+\]
+
+Otra forma equivalente de calcularla es:
+
+\[
+Var(X) = E[X^2] - \left(E[X]\right)^2
+\]
+
+---
+
+\textbf{Ejemplo:}  
+Se tienen $10$ pelotitas: $2$ rojas, $3$ verdes y $5$ azules.  
+Se extraen al azar $2$ pelotitas (sin reemplazo).  
+Definimos la variable aleatoria $X$: \textit{“número de pelotitas azules extraídas”}.
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|}
+\hline
+$x$ (número de azules) & $P(X=x)$ \\ \hline
+0 & $\dfrac{10}{45}$ \\ \hline
+1 & $\dfrac{25}{45}$ \\ \hline
+2 & $\dfrac{10}{45}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Cálculo del valor esperado:
+
+\[
+E[X] = 0 \cdot \dfrac{10}{45} + 1 \cdot \dfrac{25}{45} + 2 \cdot \dfrac{10}{45}
+\]
+
+\[
+E[X] = \dfrac{25}{45} + \dfrac{20}{45} = \dfrac{45}{45} = 1
+\]
+
+Ahora, para la varianza calculamos $E[X^2]$:
+
+\[
+E[X^2] = 0^2 \cdot \dfrac{10}{45} + 1^2 \cdot \dfrac{25}{45} + 2^2 \cdot \dfrac{10}{45}
+\]
+
+\[
+E[X^2] = \dfrac{25}{45} + \dfrac{40}{45} = \dfrac{65}{45}
+\]
+
+Finalmente:
+
+\[
+Var(X) = E[X^2] - \left(E[X]\right)^2 = \dfrac{65}{45} - (1)^2 = \dfrac{65}{45} - \dfrac{45}{45} = \dfrac{20}{45} = \dfrac{4}{9}
+\]
+
+---
+
+\textbf{Resultado:} La varianza de $X$ es:
+
+\[
+Var(X) = \dfrac{4}{9}
+\]
+
+\textbf{Interpretación:}  
+\[
+\text{En promedio, al extraer dos pelotitas se espera obtener 1 azul,} 
+\]
+\[
+\text{con una variabilidad en torno a ese promedio de } \dfrac{4}{9}.
+\]
+\newpage
+
+\section{Desviación estándar en una variable aleatoria discreta}
+
+Sea $X$ una variable aleatoria discreta con varianza $Var(X)$. La
+\textbf{desviación estándar} de $X$, denotada por $\sigma_X$, se define como:
+\[
+\sigma_X=\sqrt{Var(X)}.
+\]
+Mide, en las mismas unidades de $X$, la dispersión típica de los valores
+alrededor de la media $E[X]$.
+
+\textbf{Ejemplo (tornillos):}
+
+En una caja hay $30$ tornillos; se sabe que $1$ de cada $10$ presenta fallas
+($3$ con fallas y $27$ sin fallas). Se extraen $2$ tornillos \emph{sin
+reemplazo}. Definimos la variable aleatoria
+\[
+X=\text{``número de tornillos \emph{sin fallas} en la muestra de }2\text{''}.
+\]
+Entonces $X\in\{0,1,2\}$ y $X$ tiene distribución hipergeométrica con
+$N=30$, $K=27$ (éxitos = sin fallas) y $n=2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $P(X=x)$ \\ \hline
+$0$ & $\dfrac{1}{145}$ \\ \hline
+$1$ & $\dfrac{27}{145}$ \\ \hline
+$2$ & $\dfrac{117}{145}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Media:}
+\[
+E[X]=0\cdot\dfrac{1}{145}+1\cdot\dfrac{27}{145}+2\cdot\dfrac{117}{145}
+=\dfrac{261}{145}=1.8.
+\]
+
+\textbf{Segundo momento:}
+\[
+E[X^2]=0^2\cdot\dfrac{1}{145}+1^2\cdot\dfrac{27}{145}+2^2\cdot\dfrac{117}{145}
+=\dfrac{495}{145}.
+\]
+
+\textbf{Varianza:}
+\[
+Var(X)=E[X^2]-\big(E[X]\big)^2
+=\dfrac{495}{145}-\left(\dfrac{261}{145}\right)^2
+=\dfrac{3654}{21025}\approx 0,1738.
+\]
+
+\textbf{Desviación estándar:}
+\[
+\sigma_X=\sqrt{Var(X)}=\sqrt{\dfrac{3654}{21025}}
+=\dfrac{\sqrt{3654}}{145}\approx 0,417.
+\]
+
+\textbf{Interpretación:}  
+En promedio, al extraer dos tornillos se esperan aproximadamente $1.8$ tornillos sin fallas.  
+La desviación estándar $\sigma_X \approx 0.417$ indica que la cantidad real de tornillos sin fallas se desvía típicamente en unas $0.4$ unidades respecto a ese promedio.
+\newpage
+
+\section{Ejercicios}
+\begin{enumerate}
+    \item La función de probabilidad de una v.a. $X$ es:
+
+\[
+P(X=x)=
+\begin{cases}
+0,37 & \text{si } X=0 \\[6pt]
+0,37 & \text{si } X=1 \\[6pt]
+0,18 & \text{si } X=2 \\[6pt]
+0,06 & \text{si } X=3 \\[6pt]
+0,02 & \text{si } X=4 \\[6pt]
+0 & \text{en cualquier otro caso}
+\end{cases}
+\]
+
+Calcula:
+
+\begin{enumerate}[a)]
+    \item El valor esperado de $X$.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][4cm][t]{15cm}{%
+        Desarrollo:
+        }
+    }
+    \bigskip
+
+    \item La varianza de $X$.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][4cm][t]{15cm}{%
+        Desarrollo:
+        }
+    }
+    \bigskip
+
+    \item La desviación estándar de $X$.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][4cm][t]{15cm}{%
+        Desarrollo:
+        }
+    }
+    \bigskip
+
+    \item Grafica $P(X=x)$ y $P(X \leq x)$.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][8cm][t]{15cm}{%
+        Espacio para el gráfico.
+        }
+    }
+    \bigskip
+\end{enumerate}
+\bigskip
+
+\item En la siguiente tabla se muestra el pronóstico de la rentabilidad (en millones de pesos) para los próximos 7 meses de los bancos A y B.  
+
+Sea $X$ e $Y$ las variables aleatorias \textit{“rentabilidad en millones de pesos”} para los bancos A y B, respectivamente.  
+Las funciones de probabilidad se denotan por $P(X=x)$ y $P(Y=y)$.  
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|}
+\hline
+$X=Y$ & $P(X=x)$ & $P(Y=y)$ \\ \hline
+44 & 0.04 & 0.02 \\ \hline
+55 & 0.07 & 0.003 \\ \hline
+59 & 0.03 & 0.03 \\ \hline
+62 & 0.04 & 0.04 \\ \hline
+65 & 0.07 & 0.087 \\ \hline
+69 & 0.72 & 0.72 \\ \hline
+71 & 0.03 & 0.1 \\ \hline
+\end{tabular}
+\end{center}
+\newpage
+
+\begin{enumerate}[a)]
+    \item Calcula el valor esperado para ambos bancos.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][4cm][t]{15cm}{%
+        Desarrollo:
+        }
+    }
+    \bigskip
+
+    \item Calcula la varianza y desviación estándar para ambos bancos.
+
+    \bigskip
+    \fbox{%
+        \parbox[c][5cm][t]{15cm}{%
+        Desarrollo:
+        }
+    }
+    \bigskip
+
+    \item ¿Qué banco posee la mayor rentabilidad?
+
+    \bigskip
+    \fbox{%
+        \parbox[c][3cm][t]{15cm}{%
+        Respuesta:
+        }
+    }
+    \bigskip
+\end{enumerate}
+
+\item Una urna contiene varias fichas marcadas con los dígitos $3,4,6,7$ y $13$.
+Al extraer una ficha al azar se define la función probabilidad $P(X=x)$, donde
+$X$ es la v.a. “Número obtenido”.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|}
+\hline
+$X$ & $P(X=x)$ \\ \hline
+3  & 0{,}12 \\ \hline
+4  & 0{,}27 \\ \hline
+6  & 0{,}35 \\ \hline
+7  & 0{,}18 \\ \hline
+13 & 0{,}08 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[a)]
+    \item Calcular el valor esperado de la v.a. $X$.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][4cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Obtener la varianza y desviación estándar de la v.a. $X$.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+% --- Pregunta 5 ---
+\item Un jugador lanza dos monedas. Gana \$150 o \$500 si aparecen una o dos caras respectivamente,
+pero pierde \$1300 si aparece dos sellos.
+
+\begin{enumerate}[a)]
+    \item ¿Es favorable el juego para el jugador?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][4cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\newpage
+
+    \item ¿Cuál es la varianza del juego?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+% --- Pregunta 6 ---
+\item Un juego consiste en lanzar 4 monedas al aire. Si sale una cara se gana \$1000, si salen 2 caras se gana \$1200, si salen 3 caras se ganan \$1500 y si salen 4 caras o ninguna, se pierde \$3000. Según esta información:
+
+\begin{enumerate}[a)]
+    \item ¿Es justo el juego?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][4cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Al jugar muchas veces, ¿cuánto dinero se espera obtener?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][4cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \newpage
+
+    \item ¿Cuál es la varianza y desviación estándar del juego?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][6cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+% --- Pregunta 7 ---
+\item En cierto concurso de un casino, se lanzan un par de dados, y se anota la suma de sus caras en una pantalla. 
+Si el concursante obtiene una suma mayor o igual a 8, gana \$3000, de lo contrario pierde \$1000. Calcular:
+
+\begin{enumerate}[a)]
+    \item La esperanza del juego.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][4cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item La varianza y desviación estándar del juego.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][6cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Según la información obtenida, ¿participarías en el juego?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][3cm][t]{15cm}{%
+      Respuesta:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+% --- Pregunta 8 ---
+\item Una caja contiene 3 bolitas rojas, 5 verdes y 7 negras, con la cual se realiza el siguiente juego:
+un jugador saca al azar una bolita de la caja; si es roja gana \$400, si es verde gana \$180, pero si la bolita es negra pierde \$X.
+
+\begin{enumerate}[a)]
+    \item ¿Cuál es el valor de $X$ para que el juego sea justo?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item ¿Cuál es la varianza si se considera el valor de $X$ de la pregunta anterior?
+
+    \bigskip
+    \fbox{%
+      \parbox[c][6cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+\newpage
+
+\item Una empresa desea fabricar dos nuevos productos. Se sabe que uno de los dos productos genera un ingreso futuro de 2 millones de pesos permanentemente, 
+en cambio el segundo producto tiene las siguientes probabilidades:
+
+\begin{itemize}
+    \item Un ingreso mensual de 3 millones de pesos con probabilidad de 0,2.
+    \item Un ingreso mensual de 2 millones de pesos con probabilidad de 0,8.
+\end{itemize}
+
+¿Cuál de los productos conviene fabricar?
+
+\bigskip
+\fbox{%
+  \parbox[c][6cm][t]{15cm}{%
+  Desarrollo:
+  }
+}
+
+\bigskip
+\item Con la variable aleatoria $X$, cuya función de probabilidad viene dada en la tabla siguiente:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|}
+\hline
+$X$ & $P(X=x)$ \\ \hline
+10 & 0{,}10 \\ \hline
+12 & 0{,}30 \\ \hline
+14 & 0{,}25 \\ \hline
+15 & 0{,}10 \\ \hline
+17 &  \\ \hline
+20 & 0{,}15 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[a)]
+    \item Determine la esperanza y varianza.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Determine la función de distribución de probabilidad $F(x)=P(X\le x)$.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][6cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Determine $F(3)$; $F(14{,}5)$; $F(8)$; $P(10{,}5< X \le 17{,}5)$.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+\item En una muestra de empleados que trabajan en el sector bancario, 
+la probabilidad de que tengan $X$ tarjetas de crédito se muestra en la siguiente tabla:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|}
+\hline
+$X$: número de tarjetas & $P(X=x)$ \\ \hline
+0 & 0{,}15 \\ \hline
+1 & 0{,}35 \\ \hline
+2 & 0{,}25 \\ \hline
+3 & 0{,}15 \\ \hline
+4 & 0{,}10 \\ \hline
+\end{tabular}
+\end{center}
+\newpage
+
+\begin{enumerate}[a)]
+    \item Obtener el número esperado de tarjetas de crédito.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][5cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+
+    \item Calcular la varianza y desviación estándar de la variable $X$.
+
+    \bigskip
+    \fbox{%
+      \parbox[c][6cm][t]{15cm}{%
+      Desarrollo:
+      }
+    }
+    \bigskip
+\end{enumerate}
+
+
+
+\end{enumerate}
+\end{document}

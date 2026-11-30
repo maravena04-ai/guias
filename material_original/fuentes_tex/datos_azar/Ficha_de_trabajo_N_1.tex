@@ -1,0 +1,638 @@
+\documentclass[letterpape, 11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\usepackage{vmargin}
+\setmargins{2.5cm}       % Margen izquierdo
+{2.5cm}                    % Margen superior
+{16cm}                   % Anchura del texto
+{23.42cm}                % Altura del texto
+{14.5 pt}                % Altura de los encabezados
+{0.8cm}                  % Espacio entre texto y encabezado
+{1 pt}                   % Altura del pie de página
+{0.5cm}                  % Espacio entre texto y pie de página 
+
+\begin{document}
+	
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.} 
+	\end{flushleft}
+	
+	\begin{center}  
+		\textsf{\textbf{\Large Ficha de trabajo N$^\circ1$: Probabilidad}}\\ 
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{16.3cm}{\textbf{Nombre:}\hspace{5.5cm}\textbf{Rut:}\hspace{3.5cm}\textbf{Curso:} $3^\circ$ Medio}}
+
+
+\end{flushleft}
+OA:
+\begin{itemize}
+    \item Aplicar la probabilidad clásica para determinar la posibilidad de ocurrencia de un evento en contextos equiprobables, mediante la razón entre el número de casos favorables y el número total de casos posibles.
+
+    \item Determinar la probabilidad de la ocurrencia simultánea de dos eventos (intersección), diferenciando entre eventos dependientes e independientes, mediante el uso del principio multiplicativo.
+
+    \item Calcular la probabilidad de la ocurrencia de al menos uno de dos eventos (unión), distinguiendo entre casos de eventos mutuamente excluyentes y no excluyentes, utilizando las fórmulas correspondientes.
+
+    \item Analizar situaciones de incertidumbre mediante la aplicación de la probabilidad condicionada, reconociendo su dependencia del evento condicionante y aplicando la fórmula correspondiente para resolver problemas en diversos contextos.
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Definiciones básicas:}
+
+\begin{itemize}
+    \item \textbf{Conjunto:} Es una colección bien definida de objetos, llamados elementos, que comparten una característica común. Se representa con letras mayúsculas, por ejemplo: $A$, $B$, $C$.
+    
+    \item \textbf{Subconjunto:} Un conjunto $A$ es subconjunto de otro conjunto $B$ si todos los elementos de $A$ también pertenecen a $B$. Se denota como $A \subseteq B$.
+    
+    \item \textbf{Espacio muestral:} Es el conjunto de todos los resultados posibles de un experimento aleatorio. Se denota usualmente por $\Omega$ o $S$.
+    
+    \item \textbf{Elemento:} Cada uno de los resultados individuales contenidos en un conjunto. Por ejemplo, al lanzar un dado, el número $4$ es un elemento del espacio muestral $S = \{1,2,3,4,5,6\}$.
+    
+    \item \textbf{Evento:} Cualquier subconjunto del espacio muestral. Un evento puede contener uno o varios elementos.
+    
+    \item \textbf{Evento elemental o simple:} Evento formado por un único resultado del experimento aleatorio, como $\{3\}$ al lanzar un dado.
+    
+    \item \textbf{Evento compuesto:} Evento formado por más de un resultado del experimento, como $\{2,4,6\}$ al lanzar un dado.
+\end{itemize}
+
+\section{Probabilidad:}
+
+La \textbf{probabilidad} es una medida numérica que permite cuantificar la certeza o posibilidad de ocurrencia de un evento aleatorio dentro de un espacio muestral. Se representa con una función $P$ que asigna a cada evento $E$ un número real tal que:
+\[
+0 \leq P(E) \leq 1
+\]
+donde:
+\begin{itemize}
+    \item $P(E) = 0$ implica que el evento es imposible.
+    \item $P(E) = 1$ implica que el evento es seguro.
+\end{itemize}
+
+\subsection*{Evento seguro}
+Es aquel evento que siempre ocurre. Su probabilidad es 1.
+
+\begin{itemize}
+    \item[Ej.1:] Al lanzar un dado, el evento ``obtener un número menor que 7'' es seguro. \quad $E = \{1,2,3,4,5,6\}$
+    \item[Ej.2:] Al lanzar una moneda, el evento ``obtener cara o cruz'' es seguro. \quad $E = \{\text{cara}, \text{cruz}\}$
+\end{itemize}
+
+\subsection*{Evento imposible}
+Es aquel evento que nunca ocurre. Su probabilidad es 0.
+
+\begin{itemize}
+    \item[Ej.1:] Al lanzar un dado, el evento ``obtener un 8'' es imposible. \quad $E = \{\}$
+    \item[Ej.2:] Al lanzar una moneda, el evento ``obtener un número primo'' es imposible. \quad $E = \{\}$
+\end{itemize}
+
+\subsection*{Evento aleatorio}
+Es un evento que puede o no ocurrir al realizar el experimento. Su probabilidad está entre 0 y 1.
+
+\begin{itemize}
+    \item[Ej.1:] Al lanzar un dado, el evento ``obtener un número par'' es aleatorio. \quad $E = \{2,4,6\}$
+    \item[Ej.2:] Al extraer una carta de una baraja española de 40 cartas, el evento ``obtener un 7 de oros'' es aleatorio. \quad $E = \{7\text{ de oros}\}$
+\end{itemize}
+
+\section{Probabilidad clásica}
+
+La \textbf{probabilidad clásica} es aquella que se utiliza cuando todos los resultados del espacio muestral son igualmente probables. Se define como:
+\[
+P(E) = \dfrac{\text{Número de casos favorables a } E}{\text{Número total de casos posibles}} = \dfrac{|E|}{|S|}
+\]
+
+Esta definición se relaciona directamente con los conceptos previos:
+\begin{itemize}
+    \item Se aplica a eventos definidos como subconjuntos del espacio muestral.
+    \item Supone que los elementos del espacio muestral tienen igual probabilidad de ocurrencia.
+\end{itemize}
+
+\subsection*{Ejemplo 1:}
+Se lanza un dado. ¿Cuál es la probabilidad de obtener un número mayor que 4?
+
+\begin{itemize}
+    \item Espacio muestral: $S = \{1,2,3,4,5,6\}$
+    \item Evento: $E = \{5,6\}$ (números mayores que 4)
+    \item $P(E) = \dfrac{2}{6} = \dfrac{1}{3}$
+\end{itemize}
+
+\subsection*{Ejemplo 2:}
+Se extrae una carta al azar de una baraja española de 40 cartas. ¿Cuál es la probabilidad de obtener una carta de copas?
+
+\begin{itemize}
+    \item Espacio muestral: $S = 40$
+    \item Evento: $E = \{\text{cartas de copas}\}$, hay 10
+    \item $P(E) = \dfrac{10}{40} = \dfrac{1}{4}$
+\end{itemize}
+
+\section*{Ejercicios de Probabilidad Clásica}
+
+\begin{enumerate}
+
+% Ejercicio 1
+\item En una bolsa hay $5$ bolitas rojas, $3$ azules y $2$ verdes. Se extrae una al azar. ¿Cuál es la probabilidad de que sea azul?
+\bigskip
+
+% Ejercicio 2
+\item Se lanza una ruleta numerada del $1$ al $20$. ¿Cuál es la probabilidad de que el número obtenido sea múltiplo de $4$?
+\bigskip
+
+% Ejercicio 3
+\item En una rifa hay $60$ boletos, de los cuales $5$ son premiados. Si se compra un boleto, ¿cuál es la probabilidad de ganar?
+\bigskip
+
+% Ejercicio 4
+\item Una caja contiene $12$ tornillos, de los cuales $3$ están defectuosos. Si se elige uno al azar, ¿cuál es la probabilidad de que no esté defectuoso?
+\bigskip
+
+% Ejercicio 5
+\item En una encuesta a $80$ personas, $30$ dijeron que prefieren té, $20$ café y el resto jugo. ¿Cuál es la probabilidad de que una persona seleccionada al azar prefiera jugo?
+\bigskip
+
+% Ejercicio 6
+\item En un mazo de 40 cartas españolas, ¿cuál es la probabilidad de sacar una sota?
+\bigskip
+
+% Ejercicio 7
+\item Una urna contiene $6$ papeles numerados del $1$ al $6$. Se extrae uno al azar. ¿Cuál es la probabilidad de que el número sea mayor que $4$?
+\bigskip
+
+% Ejercicio 8
+\item En una clase hay $18$ estudiantes: $10$ mujeres y $8$ hombres. Si se elige uno al azar, ¿cuál es la probabilidad de que sea mujer?
+\bigskip
+
+% Ejercicio 9
+\item Una persona lanza al aire una ficha que tiene una cara azul y otra blanca. ¿Cuál es la probabilidad de que caiga la cara azul?
+\bigskip
+
+%Pregunta 10
+\item \textbf{En una empresa se postulan $40$ personas a un cargo: $18$ son mujeres y $22$ son hombres. De las mujeres, $12$ tienen experiencia previa; y de los hombres, $10$ tienen experiencia. Si se elige una persona al azar, ¿cuál es la probabilidad de que sea una mujer con experiencia?}
+\bigskip
+
+\section*{Probabilidad de la Intersección de Eventos (y)}
+
+\subsection*{Definición general}
+
+La \textbf{probabilidad de la intersección} de dos eventos $A$ y $B$, denotada como $P(A \cap B)$, representa la probabilidad de que ocurran ambos eventos simultáneamente. Su cálculo depende de si los eventos son \textit{independientes} o \textit{dependientes}.
+
+\bigskip
+
+\subsection*{Caso 1: Eventos Independientes}
+
+Dos eventos $A$ y $B$ son \textbf{independientes} si la ocurrencia de uno no afecta la ocurrencia del otro. En este caso, la probabilidad de la intersección se calcula como:
+
+\[
+P(A \cap B) = P(A) \cdot P(B)
+\]
+
+\textbf{Ejemplo:}
+
+Se lanza una moneda y se lanza un dado. ¿Cuál es la probabilidad de obtener cara en la moneda y un número par en el dado?
+
+\begin{itemize}
+    \item $P(\text{cara}) = \dfrac{1}{2}$
+    \item $P(\text{número par}) = \dfrac{3}{6} = \dfrac{1}{2}$
+\end{itemize}
+
+Como los eventos son independientes:
+
+\[
+P(\text{cara} \cap \text{par}) = \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}
+\]
+
+\bigskip
+
+\subsection*{Caso 2: Eventos Dependientes}
+
+Dos eventos $A$ y $B$ son \textbf{dependientes} si la ocurrencia de uno afecta la probabilidad de ocurrencia del otro. En este caso, se usa la probabilidad condicional:
+
+\[
+P(A \cap B) = P(A) \cdot P(B|A)
+\]
+\newpage
+
+\textbf{Ejemplo:}
+
+En una bolsa hay $3$ bolas rojas y $2$ verdes. Se extrae una bola, y sin reemplazarla, se extrae una segunda. ¿Cuál es la probabilidad de que ambas bolas sean rojas?
+
+\begin{itemize}
+    \item $P(\text{1ª roja}) = \dfrac{3}{5}$
+    \item $P(\text{2ª roja} | \text{1ª roja}) = \dfrac{2}{4} = \dfrac{1}{2}$
+\end{itemize}
+
+Entonces:
+
+\[
+P(\text{roja} \cap \text{roja}) = \dfrac{3}{5} \cdot \dfrac{1}{2} = \dfrac{3}{10}
+\]
+
+\begin{enumerate}[1)]
+
+
+\section*{Ejercicios:}
+% Pregunta 1
+\item \textbf{En una fábrica, la probabilidad de que una máquina A funcione correctamente es $\dfrac{9}{10}$, y la probabilidad de que una máquina B funcione correctamente es $\dfrac{4}{5}$. ¿Cuál es la probabilidad de que ambas máquinas funcionen correctamente al mismo tiempo?}
+\bigskip
+
+% Pregunta 2
+\item \textbf{Al lanzar un dado y una moneda, ¿cuál es la probabilidad de obtener un número mayor que 4 en el dado y obtener cara en la moneda?}
+\bigskip
+
+% Pregunta 3
+\item \textbf{En un sorteo, la probabilidad de ganar el premio A es $\dfrac{1}{4}$ y la probabilidad de ganar el premio B es $\dfrac{1}{5}$. ¿Cuál es la probabilidad de ganar ambos premios?}
+\bigskip
+
+% Pregunta 4
+\item \textbf{Una persona lanza dos monedas. ¿Cuál es la probabilidad de que ambas salgan sello?}
+\bigskip
+
+% Pregunta 5
+\item \textbf{En un examen, la probabilidad de que un estudiante conteste bien la pregunta 1 es $\dfrac{3}{5}$, y la probabilidad de que conteste bien la pregunta 2 es $\dfrac{2}{3}$. ¿Cuál es la probabilidad de que conteste bien ambas preguntas?}
+\bigskip
+
+% Pregunta 6
+\item \textbf{Se elige una carta de una baraja inglesa y se lanza un dado. ¿Cuál es la probabilidad de sacar una carta de corazones y obtener un número par?}
+\bigskip
+
+% Pregunta 7
+\item \textbf{La probabilidad de que un cliente compre pan es $\dfrac{7}{10}$ y la de que compre leche es $\dfrac{3}{5}$. ¿Cuál es la probabilidad de que compre ambos productos?}
+\bigskip
+
+% Pregunta 8
+\item \textbf{Una ruleta tiene 8 sectores numerados del 1 al 8. ¿Cuál es la probabilidad de que, al girarla dos veces, el número 2 aparezca en ambas ocasiones?}
+\bigskip
+
+% Pregunta 9
+\item \textbf{En un experimento, la probabilidad de éxito del primer intento es $\dfrac{5}{6}$, y del segundo intento es $\dfrac{2}{3}$. ¿Cuál es la probabilidad de tener éxito en ambos intentos?}
+\bigskip
+
+% Pregunta 10
+\item \textbf{Una persona lanza una moneda y saca una carta al azar de una baraja francesa. ¿Cuál es la probabilidad de obtener cruz en la moneda y una figura (J, Q, K) en la carta?}
+\bigskip
+
+% Ejercicio 1
+\item \textbf{En una bolsa hay $5$ bolas rojas y $3$ bolas verdes. Se extraen dos bolas sin reemplazo. ¿Cuál es la probabilidad de que ambas sean rojas?}
+\bigskip
+
+% Ejercicio 2
+\item \textbf{En una caja hay $6$ lápices, de los cuales $4$ son negros y $2$ azules. Se extraen dos lápices sin reemplazo. ¿Cuál es la probabilidad de que el primero sea negro y el segundo azul?}
+\bigskip
+
+% Ejercicio 3
+\item \textbf{En una urna hay $3$ bolas numeradas con múltiplos de $2$ y $5$ bolas con múltiplos de $3$. Se extraen dos bolas sin reemplazo. ¿Cuál es la probabilidad de que ambas sean múltiplos de $3$?}
+\bigskip
+
+% Ejercicio 4
+\item \textbf{Se eligen dos cartas consecutivas de una baraja de $52$ cartas sin reemplazo. ¿Cuál es la probabilidad de que ambas sean ases?}
+\bigskip
+
+% Ejercicio 5
+\item \textbf{De una urna con $4$ bolas rojas y $6$ negras, se extraen dos bolas sin reemplazo. ¿Cuál es la probabilidad de que la primera sea roja y la segunda negra?}
+\bigskip
+
+% Ejercicio 6
+\item \textbf{En una caja hay $8$ galletas de chocolate y $2$ de vainilla. Se eligen dos sin reemplazo. ¿Cuál es la probabilidad de que una sea de chocolate y la otra de vainilla?}
+\bigskip
+
+% Ejercicio 7
+\item \textbf{En una urna hay $5$ bolas verdes, $3$ rojas y $2$ azules. Se extraen dos bolas sin reemplazo. ¿Cuál es la probabilidad de que la primera sea verde y la segunda azul?}
+\bigskip
+
+% Ejercicio 8
+\item \textbf{Se extraen dos cartas de una baraja sin reemplazo. ¿Cuál es la probabilidad de que la primera sea una figura (J, Q, K) y la segunda también?}
+\bigskip
+
+% Ejercicio 9
+\item \textbf{En un grupo de $20$ personas, $12$ son mujeres. Si se seleccionan dos personas sin reemplazo, ¿cuál es la probabilidad de que ambas sean mujeres?}
+\bigskip
+
+% Ejercicio 10
+\item \textbf{En una caja hay $7$ fichas blancas y $3$ negras. Se extraen dos fichas sin reemplazo. ¿Cuál es la probabilidad de que la primera sea negra y la segunda blanca?}
+\end{enumerate}
+
+\end{enumerate}
+
+\section*{Probabilidad de la unión (ó)}
+
+\subsection*{Definición general}
+La \textbf{probabilidad de la unión} de dos eventos $A$ y $B$, denotada como $P(A \cup B)$, representa la probabilidad de que ocurra al menos uno de los dos eventos.
+
+\[
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\]
+
+Este resultado se conoce como la \textbf{fórmula de la unión} y contempla dos posibles casos:
+
+\begin{itemize}
+    \item Si $A$ y $B$ \textbf{no son excluyentes} (es decir, pueden ocurrir al mismo tiempo), entonces se utiliza la fórmula completa anterior.
+    \item Si $A$ y $B$ \textbf{son mutuamente excluyentes} (es decir, no pueden ocurrir al mismo tiempo), entonces $P(A \cap B) = 0$, y por lo tanto:
+    \[
+    P(A \cup B) = P(A) + P(B)
+    \]
+\end{itemize}
+
+\section*{Eventos Mutuamente Excluyentes}
+
+Dos eventos $A$ y $B$ son \textbf{mutuamente excluyentes} si no pueden ocurrir al mismo tiempo, lo cual implica que:
+
+\[
+P(A \cap B) = 0
+\]
+
+\subsection*{Ejemplo 1: Lanzamiento de un dado}
+
+Sean los eventos:
+\begin{itemize}
+    \item $A$: ``obtener un número par'' $\Rightarrow \{2,4,6\}$
+    \item $B$: ``obtener un número impar'' $\Rightarrow \{1,3,5\}$
+\end{itemize}
+
+Como $A \cap B = \emptyset$, los eventos son excluyentes:
+
+\[
+P(A) = \dfrac{3}{6}, \quad P(B) = \dfrac{3}{6}
+\]
+\[
+P(A \cup B) = \dfrac{3}{6} + \dfrac{3}{6} = 1
+\]
+
+\subsection*{Ejemplo 2: Elección de una carta}
+
+En una baraja de 52 cartas, consideramos:
+
+\begin{itemize}
+    \item $A$: ``elegir un rey'' $\Rightarrow 4$ cartas
+    \item $B$: ``elegir un as'' $\Rightarrow 4$ cartas
+\end{itemize}
+
+Los eventos no tienen cartas en común, por lo que son excluyentes:
+
+\[
+P(A) = \dfrac{4}{52}, \quad P(B) = \dfrac{4}{52}
+\]
+\[
+P(A \cup B) = \dfrac{4}{52} + \dfrac{4}{52} = \dfrac{8}{52} = \dfrac{2}{13}
+\]
+
+\section*{Eventos no excluyentes}
+
+Dos eventos $A$ y $B$ son \textbf{no mutuamente excluyentes} si \textbf{pueden ocurrir al mismo tiempo}, es decir, si hay al menos un resultado que pertenece a ambos eventos.
+
+\[
+A \cap B \neq \emptyset \quad \Rightarrow \quad P(A \cap B) > 0
+\]
+
+En este caso, la probabilidad de que ocurra el evento $A$ o el evento $B$ se calcula con la siguiente fórmula:
+
+\[
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\]
+
+Esta fórmula evita contar dos veces la probabilidad de la intersección, que corresponde a los resultados comunes entre ambos eventos.
+
+\section*{Ejemplo}
+
+En una clase:
+\begin{itemize}
+    \item $20$ estudiantes practican fútbol,
+    \item $15$ practican básquetbol,
+    \item $5$ practican ambos deportes.
+\end{itemize}
+
+Si se elige un estudiante al azar, ¿cuál es la probabilidad de que practique fútbol o básquetbol?
+
+\[
+P(F) = \dfrac{20}{40}, \quad P(B) = \dfrac{15}{40}, \quad P(F \cap B) = \dfrac{5}{40}
+\]
+
+\[
+P(F \cup B) = \dfrac{20}{40} + \dfrac{15}{40} - \dfrac{5}{40} = \dfrac{30}{40} = \dfrac{3}{4}
+\]
+
+\section*{Ejercicios}
+
+\begin{enumerate}
+   \item \textbf{En una urna hay $5$ bolas rojas y $3$ bolas azules. ¿Cuál es la probabilidad de sacar una bola roja o una bola azul?}
+   \bigskip
+   
+   \item \textbf{En una clase, $12$ estudiantes prefieren matemáticas y $8$ prefieren historia. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que prefiera matemáticas o historia?}
+   \bigskip
+
+    \item \textbf{En una encuesta, $30\%$ de las personas dijeron que prefieren café y $20\%$ dijeron que prefieren té. ¿Cuál es la probabilidad de que una persona elegida al azar prefiera café o té?}
+    \bigskip
+
+    \item \textbf{Un dado tiene sus caras numeradas del $1$ al $6$. ¿Cuál es la probabilidad de que al lanzarlo salga un número par o un número primo mayor que $3$?}
+    \bigskip
+
+    \item \textbf{En una baraja de $52$ cartas, ¿cuál es la probabilidad de sacar un rey o un as?}
+    \bigskip
+
+    \item \textbf{En un concurso, $25$ participantes ganan premios de tecnología y $15$ ganan premios de libros, sin que nadie gane ambos. ¿Cuál es la probabilidad de que un ganador seleccionado al azar haya ganado un premio de tecnología o de libros?}
+    \bigskip
+
+    \item \textbf{En una fábrica, el $10\%$ de los productos tiene un defecto en el motor y el $5\%$ tiene un defecto en la carcasa. Suponiendo que ningún producto tiene ambos defectos, ¿cuál es la probabilidad de que un producto tenga algún tipo de defecto?}
+    \bigskip
+
+    \item \textbf{En un juego, la probabilidad de ganar con un dado es $\dfrac{1}{6}$ y con una ruleta es $\dfrac{1}{8}$. Si solo se juega uno de los dos juegos a la vez, ¿cuál es la probabilidad de ganar con cualquiera de los dos?}
+    \bigskip
+
+    \item \textbf{En un parque, el $40\%$ de los visitantes anda en bicicleta y el $35\%$ corre. Si nadie hace ambas actividades, ¿cuál es la probabilidad de que un visitante haga una de las dos?}
+    \bigskip
+
+    \item \textbf{Al lanzar una moneda, ¿cuál es la probabilidad de que salga cara o sello?}
+    \bigskip
+
+% Ejercicio 1
+\item \textbf{En una encuesta, el $55\%$ de las personas dijeron usar redes sociales y el $30\%$ usa plataformas de video. Un $20\%$ usa ambos servicios. ¿Cuál es la probabilidad de que una persona use redes sociales o plataformas de video?}
+\bigskip
+
+% Ejercicio 2
+\item \textbf{En una universidad, el $70\%$ de los estudiantes están inscritos en inglés, el $40\%$ en francés, y el $25\%$ en ambos. ¿Cuál es la probabilidad de que un estudiante esté inscrito en al menos uno de los dos cursos?}
+\bigskip
+
+% Ejercicio 3
+\item \textbf{En una empresa, el $60\%$ de los trabajadores tiene horario flexible, el $35\%$ trabaja desde casa, y el $20\%$ cumple ambas condiciones. ¿Cuál es la probabilidad de que un trabajador tenga al menos una de esas dos condiciones?}
+\bigskip
+
+% Ejercicio 4
+\item \textbf{En una tienda, el $50\%$ de los clientes compran fruta, el $30\%$ compran verduras y el $10\%$ compran ambos. ¿Cuál es la probabilidad de que un cliente compre fruta o verduras?}
+\bigskip
+
+% Ejercicio 5
+\item \textbf{En una muestra, el $48\%$ de los encuestados lee noticias en internet, el $35\%$ en diarios impresos, y el $15\%$ en ambos medios. ¿Cuál es la probabilidad de que una persona lea noticias en al menos uno de los dos medios?}
+\bigskip
+
+% Ejercicio 6
+\item \textbf{En una biblioteca, el $65\%$ de los usuarios prestaron novelas, el $40\%$ libros de historia, y el $25\%$ ambos tipos. ¿Cuál es la probabilidad de que un usuario haya prestado al menos uno de esos dos tipos de libros?}
+\bigskip
+
+% Ejercicio 7
+\item \textbf{En una encuesta a estudiantes, el $50\%$ practica algún deporte, el $45\%$ participa en actividades artísticas y el $30\%$ en ambas. ¿Cuál es la probabilidad de que un estudiante participe en al menos una de esas actividades?}
+\bigskip
+
+% Ejercicio 8
+\item \textbf{En una fábrica, el $25\%$ de los productos tienen defectos estéticos, el $20\%$ defectos funcionales y el $10\%$ ambos tipos. ¿Cuál es la probabilidad de que un producto tenga al menos un defecto?}
+\bigskip
+
+% Ejercicio 9
+\item \textbf{En un grupo de $100$ personas, $60$ saben inglés, $45$ saben francés y $25$ ambos idiomas. ¿Cuál es la probabilidad de que una persona seleccionada al azar sepa al menos uno de los dos idiomas?}
+\bigskip
+
+% Ejercicio 10
+\item \textbf{En una encuesta laboral, el $65\%$ de los encuestados tienen contrato indefinido, el $30\%$ trabajan en modalidad híbrida, y el $15\%$ cumplen ambas condiciones. ¿Cuál es la probabilidad de que un trabajador tenga contrato indefinido o modalidad híbrida?}
+
+\section*{Probabilidad condicionada}
+\subsection*{Definición}
+
+La \textbf{probabilidad condicionada} es un concepto fundamental en la teoría de la probabilidad que permite calcular la probabilidad de que ocurra un evento $A$, bajo la suposición de que ya ha ocurrido un evento $B$.
+
+Esta probabilidad se denota como $P(A \mid B)$ y se interpreta como “la probabilidad de $A$ dado $B$”.
+
+\bigskip
+
+\subsection*{Fórmula general}
+
+Si $P(B) > 0$, entonces:
+
+\[
+P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}
+\]
+
+\bigskip
+
+\noindent Esta fórmula surge del principio de restringir el espacio muestral al evento $B$, ya que se asume que dicho evento ha ocurrido. Por lo tanto, se busca qué proporción del evento $B$ corresponde también al evento $A$.
+
+\subsection*{Interpretación}
+
+La probabilidad condicionada representa un \textbf{ajuste del valor de probabilidad} al contar únicamente con los casos en los que $B$ ha ocurrido. El evento $A$ se analiza sólo dentro del contexto de $B$.
+
+\subsection*{Importancia}
+
+Este concepto es esencial para:
+\begin{itemize}
+    \item Analizar eventos secuenciales o dependientes.
+    \item Construir árboles de probabilidad.
+    \item Resolver problemas de diagnóstico, predicción o clasificación.
+\end{itemize}
+
+\subsection*{Ejemplo ilustrativo}
+
+En una escuela, el $60\%$ de los estudiantes son mujeres ($P(M) = 0{,}60$), y el $36\%$ del total son mujeres que practican deporte ($P(D \cap M) = 0{,}36$).
+
+\medskip
+
+\noindent ¿Cuál es la probabilidad de que una estudiante practique deporte, sabiendo que es mujer?
+
+\[
+P(D \mid M) = \dfrac{P(D \cap M)}{P(M)} = \dfrac{0{,}36}{0{,}60} = 0{,}60
+\]
+
+\medskip
+
+\noindent Es decir, el $60\%$ de las mujeres practica deporte.
+
+
+\section*{Ejercicios}
+
+Responde las siguientes preguntas utilizando la definición de probabilidad condicionada.
+
+\begin{enumerate}[1)]
+
+% Ejercicio 1
+\item \textbf{En una empresa, el $70\%$ de los empleados son hombres y el $40\%$ de todos los empleados son hombres que usan transporte público. ¿Cuál es la probabilidad de que un hombre use transporte público?}
+\bigskip
+
+% Ejercicio 2
+\item \textbf{En una clase, el $60\%$ de los estudiantes aprobaron Matemática, y el $30\%$ aprobaron Matemática y Lenguaje. ¿Cuál es la probabilidad de que un estudiante haya aprobado Lenguaje dado que aprobó Matemática?}
+\bigskip
+
+% Ejercicio 3
+\item \textbf{El $25\%$ de los trabajadores de una fábrica son técnicos, y el $10\%$ son técnicos que fuman. ¿Cuál es la probabilidad de que un trabajador fume, dado que es técnico?}
+\bigskip
+
+% Ejercicio 4
+\item \textbf{En un estudio, el $40\%$ de las personas tienen hipertensión y el $12\%$ tienen hipertensión y obesidad. ¿Cuál es la probabilidad de que una persona tenga obesidad dado que tiene hipertensión?}
+\bigskip
+
+% Ejercicio 5
+\item \textbf{En un grupo de 100 personas, 60 son mujeres, y 36 de ellas practican deporte. ¿Cuál es la probabilidad de que una mujer practique deporte?}
+\bigskip
+
+% Ejercicio 6
+\item \textbf{El $35\%$ de los estudiantes de un curso aprueban Química, y el $15\%$ aprueban Química y Física. ¿Cuál es la probabilidad de que un estudiante apruebe Física dado que aprobó Química?}
+\bigskip
+
+% Ejercicio 7
+\item \textbf{El $50\%$ de los habitantes de un pueblo tiene internet, y el $20\%$ tiene internet y televisión por cable. ¿Cuál es la probabilidad de que una persona tenga televisión por cable, dado que tiene internet?}
+\bigskip
+
+% Ejercicio 8
+\item \textbf{En una encuesta, el $80\%$ de los encuestados tienen teléfono móvil, y el $56\%$ tienen teléfono móvil y conexión a internet. ¿Cuál es la probabilidad de que un encuestado tenga internet, dado que tiene teléfono móvil?}
+\bigskip
+
+% Ejercicio 9
+\item \textbf{En una empresa, el $45\%$ de los trabajadores son administrativos, y el $18\%$ son administrativos que hablan inglés. ¿Cuál es la probabilidad de que un trabajador hable inglés dado que es administrativo?}
+\bigskip
+
+% Ejercicio 10
+\item \textbf{En una universidad, el $70\%$ de los estudiantes estudian en jornada diurna y el $35\%$ estudian en jornada diurna y tienen beca. ¿Cuál es la probabilidad de que un estudiante tenga beca dado que estudia en jornada diurna?}
+
+
+\end{enumerate}
+\end{enumerate}
+
+
+\bigskip
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5\bigskip
+
+\end{document}

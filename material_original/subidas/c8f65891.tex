@@ -1,0 +1,1751 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[left=1.35cm,right=1.35cm,top=1.42cm,bottom=1.35cm,headheight=20pt,headsep=4mm,footskip=8mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{enumitem,multicol,fancyhdr,lastpage,needspace,microtype,array,tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,babel,decorations.pathreplacing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\multicolsep}{2pt}
+\raggedbottom
+
+\definecolor{Ink}{HTML}{21333C}
+\definecolor{Muted}{HTML}{61727A}
+\definecolor{Line}{HTML}{BCC8CC}
+\definecolor{Paper}{HTML}{F8FAF9}
+\definecolor{TealP}{HTML}{DCECEF}
+\definecolor{TealD}{HTML}{4F7883}
+\definecolor{PlumP}{HTML}{ECE5F0}
+\definecolor{PlumD}{HTML}{7A6785}
+\definecolor{SageP}{HTML}{E5EFE7}
+\definecolor{SageD}{HTML}{66816C}
+\definecolor{TerraP}{HTML}{F2E4DC}
+\definecolor{TerraD}{HTML}{936B58}
+\definecolor{RoseP}{HTML}{F4E2E4}
+\definecolor{RoseD}{HTML}{9B626B}
+\definecolor{GoldP}{HTML}{F6EDCF}
+\definecolor{GoldD}{HTML}{92752F}
+\definecolor{SolP}{HTML}{F0F5F1}
+\definecolor{SolD}{HTML}{607164}
+\definecolor{SandP}{HTML}{F3E9DD}
+\definecolor{SandD}{HTML}{8B735D}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{Muted}{Función logarítmica}}
+\rhead{\small\textcolor{Muted}{Guía teórico-práctica}}
+\cfoot{\small\textcolor{Muted}{\thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\lessonheader}[5]{%
+\colorlet{LessonLight}{#3}%
+\colorlet{LessonDark}{#4}%
+\thispagestyle{fancy}%
+\begin{tcolorbox}[enhanced,colback=#3,colframe=#4,boxrule=0pt,arc=0pt,
+  borderline north={3.2mm}{0pt}{#4},left=4mm,right=4mm,top=4.6mm,bottom=3.2mm,
+  before skip=0mm,after skip=2mm]
+\begin{tabularx}{\linewidth}{@{}m{17mm}X@{}}
+\begin{tikzpicture}[baseline=(n.base)]
+\node[circle,fill=white,draw=#4,line width=.9pt,minimum size=13mm,
+      text=#4,font=\bfseries\large] (n) {#1};
+\end{tikzpicture}
+&
+\begin{minipage}[h]{\linewidth}
+{\textcolor{#4}{\bfseries\scriptsize LECCIÓN #1}}\par\vspace{1mm}
+{\textcolor{Ink}{\bfseries\LARGE #2}}\par\vspace{.7mm}
+{\textcolor{Muted}{\small #5}}
+\end{minipage}
+\end{tabularx}
+\end{tcolorbox}
+\vspace{.5mm}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Nombre del estudiante: & \hrulefill\\[3.4mm]
+\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X @{}p{9mm}@{} >{\bfseries}l X@{}}
+Curso: & \hrulefill && Fecha: & \hrulefill
+\end{tabularx}}
+\vspace{2.2mm}
+}
+
+\newcommand{\objective}[1]{%
+\begin{tcolorbox}[enhanced,colback=GoldP!72,colframe=GoldD,boxrule=.5pt,arc=2mm,
+  left=4mm,right=4mm,top=1.7mm,bottom=1.7mm,borderline west={3mm}{0pt}{GoldD},
+  before skip=0mm,after skip=2mm]
+{\textcolor{GoldD}{\bfseries\scriptsize OBJETIVO DE APRENDIZAJE}}\par\vspace{1.2mm}
+{\small #1}
+\end{tcolorbox}}
+
+\newcommand{\sectitle}[2]{\Needspace{3\baselineskip}\vspace{.8mm}\noindent\textcolor{#1}{\large\bfseries #2}\par\vspace{.5mm}\textcolor{#1}{\rule{20mm}{.75pt}}\par\vspace{1.2mm}}
+\newcommand{\exampletitle}[2]{\textcolor{#1}{\bfseries Ejemplo guiado #2}\par\vspace{2mm}}
+\newcommand{\step}[2]{\par\vspace{2.8mm}\textbf{#1}\par\vspace{1.6mm}#2}
+\newcommand{\mathline}[1]{\par\vspace{.8mm}\begin{center}$\displaystyle #1$\end{center}\vspace{.8mm}}
+\newcommand{\solve}[1]{\textbf{Resolver:}\par\vspace{2mm}\mathline{#1}\vspace{1mm}}
+
+\newenvironment{guidedexample}[1]{%
+\Needspace{11\baselineskip}
+\noindent\begin{minipage}[h]{\textwidth}
+\begin{tcolorbox}[enhanced,frame hidden,colback=white,boxrule=0pt,left=4.5mm,right=1mm,
+  top=1.4mm,bottom=1.4mm,borderline west={2.4pt}{0pt}{#1},before skip=.8mm,after skip=.8mm,before upper={\small}]
+}{\end{tcolorbox}\end{minipage}\par\vspace{2.8mm}}
+
+\newtcolorbox{keybox}[1][]{enhanced,colback=GoldP!60,colframe=GoldD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{GoldD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{errorbox}[1][]{enhanced,colback=RoseP!62,colframe=RoseD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{RoseD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{solutionbox}[1][]{enhanced,breakable,colback=SolP!78,colframe=SolD,boxrule=.42pt,arc=1.4mm,
+  left=2.8mm,right=2.8mm,top=1.5mm,bottom=1.5mm,before skip=.9mm,after skip=.9mm,before upper={\small},#1}
+
+\newcommand{\worknote}{\textit{Desarrolla cada ejercicio en tu cuaderno. La guía no deja espacio de resolución para optimizar papel y concentrar el desarrollo escrito en el cuaderno.}}
+\newcommand{\pill}[3]{\tcbox[on line,boxrule=.35pt,arc=1.4mm,left=1.5mm,right=1.5mm,top=.6mm,bottom=.6mm,colback=#1,colframe=#2]{\scriptsize\textbf{#3}}}
+\newcommand{\skill}[1]{\pill{TealP}{TealD}{Habilidad: #1}}
+\newcommand{\diff}[1]{\pill{SandP}{SandD}{Dificultad: #1}}
+\newcommand{\ans}[1]{\pill{SageP}{SageD}{Respuesta: #1}}
+\newcommand{\solhead}[4]{\textbf{Pregunta #1}\par\vspace{.6mm}\skill{#2}\hspace{.7mm}\diff{#3}\hspace{.7mm}\ans{#4}\par\vspace{1.1mm}}
+
+\newcommand{\altqwide}[4]{%
+\begin{tcolorbox}[enhanced,colback=LessonLight!24,colframe=LessonDark,boxrule=.62pt,arc=2.2mm,
+  left=3.6mm,right=3.6mm,top=2.5mm,bottom=2.3mm,borderline west={3.4mm}{0pt}{LessonDark},
+  borderline north={.65pt}{0pt}{LessonDark},before skip=1.8mm,after skip=1.8mm]
+\begin{tabularx}{\linewidth}{@{}m{9mm}Xr@{}}
+\begin{tikzpicture}[baseline=(q.base)]
+\node[circle,fill=LessonDark,text=white,minimum size=8mm,inner sep=0pt,font=\bfseries\small] (q) {#1};
+\end{tikzpicture}
+& {\textcolor{LessonDark}{\bfseries\large PREGUNTA #1}} & \pill{white}{LessonDark}{Habilidad: #2}
+\end{tabularx}
+\vspace{1.0mm}
+{\color{LessonDark!55}\hrule height .35pt}
+\vspace{1.5mm}
+#3
+\vspace{1.2mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\Alph*),itemsep=.8mm,topsep=.4mm,parsep=0pt,leftmargin=6mm]
+#4
+\end{enumerate}
+\end{multicols}
+\end{tcolorbox}}
+
+\pgfplotsset{logaxis/.style={axis lines=middle,grid=both,major grid style={draw=Line!45},xmin=-1,xmax=8,ymin=-4,ymax=4,xtick distance=1,ytick distance=1,width=8cm,height=5.7cm,tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},axis line style={Ink},clip=true}}
+
+\begin{document}
+
+% ==========================================================
+% LECCION 1
+% ==========================================================
+\lessonheader{01}{Concepto y anatomía del logaritmo}{TealP}{TealD}{Equivalencia exponencial-logarítmica, condiciones, gráfica y elementos fundamentales.}
+\objective{Interpretar el significado de un logaritmo y los elementos principales de la función logarítmica a partir de sus representaciones algebraica y gráfica.}
+
+\sectitle{TealD}{1. ¿De dónde nace el logaritmo?}
+Los logaritmos aparecen cuando conocemos el resultado de una potencia y necesitamos determinar el \textbf{exponente}. Por ejemplo, si $2^3=8$, entonces el exponente que debemos colocar sobre la base $2$ para obtener $8$ es $3$.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=14mm]
+\node[rounded corners=2mm,draw=TealD,fill=TealP!55,minimum width=48mm,minimum height=13mm,font=\small] (e) {$2^3=8$};
+\node[rounded corners=2mm,draw=GoldD,fill=GoldP!55,minimum width=48mm,minimum height=13mm,right=28mm of e,font=\small] (l) {$\log_2 8=3$};
+\draw[->,very thick,TealD] (e) -- node[above,font=\scriptsize,text=Muted]{misma relación} (l);
+\draw[<-,very thick,GoldD] ($(e.south)+(0,-3mm)$) -- node[below,font=\scriptsize,text=Muted]{formas equivalentes} ($(l.south)+(0,-3mm)$);
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+\textbf{Definición fundamental.} Para $a>0$, $a\neq1$ y $b>0$,
+\mathline{\log_a b=c\quad\Longleftrightarrow\quad a^c=b.}
+El logaritmo responde a la pregunta: \textit{¿a qué exponente debe elevarse la base $a$ para obtener el número $b$?}
+\end{keybox}
+
+\sectitle{TealD}{2. Partes de un logaritmo y condiciones de existencia}
+En la expresión $\log_a b=c$ distinguimos tres elementos:
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[font=\Large] (log) {$\log_{\color{TealD}{a}}\,\color{GoldD}{b}=\color{PlumD}{c}$};
+\node[text=TealD,below left=10mm and 17mm of log] (base) {base};
+\node[text=GoldD,below=12mm of log] (arg) {argumento};
+\node[text=PlumD,below right=10mm and 16mm of log] (res) {logaritmo};
+\draw[->,TealD] (base) -- ($(log.south west)+(8mm,0mm)$);
+\draw[->,GoldD] (arg) -- ($(log.south)+(1mm,1.3mm)$);
+\draw[->,PlumD] (res) -- ($(log.south east)+(-2.4mm,1.3mm)$);
+\end{tikzpicture}
+\end{center}
+
+Las condiciones no son un detalle técnico; determinan cuándo el logaritmo existe en los números reales:
+\begin{itemize}[itemsep=1mm]
+\item La \textbf{base} debe cumplir $a>0$ y $a\neq1$.
+\item El \textbf{argumento} debe ser estrictamente positivo: $b>0$.
+\item El resultado $c$ puede ser cualquier número real.
+\end{itemize}
+
+\begin{errorbox}
+\textbf{Error común.} Escribir $\log_2(-8)=3$ porque $2^3=8$. El argumento de un logaritmo real no puede ser negativo. Tampoco existe $\log_2 0$.
+\end{errorbox}
+\newpage
+
+\sectitle{TealD}{3. Valores básicos que conviene reconocer}
+A partir de la equivalencia con potencias se obtienen dos resultados fundamentales:
+\mathline{\log_a1=0\qquad\text{porque}\qquad a^0=1,}
+\mathline{\log_a a=1\qquad\text{porque}\qquad a^1=a.}
+También se cumple $\log_a(a^x)=x$ y, para $x>0$, $a^{\log_a x}=x$.
+
+\begin{guidedexample}{TealD}
+\exampletitle{TealD}{1. Pasar de forma exponencial a logarítmica}
+\solve{5^3=125}
+\step{Paso 1. Identificamos la base.}{La base de la potencia es $5$.}
+\step{Paso 2. Identificamos el resultado y el exponente.}{El resultado es $125$ y el exponente es $3$.}
+\step{Paso 3. Escribimos la relación logarítmica equivalente.}{\mathline{\log_5 125=3.}}
+\end{guidedexample}
+
+\begin{guidedexample}{TealD}
+\exampletitle{TealD}{2. Evaluar un logaritmo exacto}
+\solve{\log_3\left(\dfrac1{27}\right)}
+\step{Paso 1. Reformulamos la pregunta.}{Buscamos el exponente $x$ que cumple $3^x=\frac1{27}$.}
+\step{Paso 2. Escribimos el argumento como potencia de la base.}{Como $27=3^3$, entonces $\frac1{27}=3^{-3}$.}
+\step{Paso 3. Identificamos el exponente.}{\mathline{\log_3\left(\dfrac1{27}\right)=-3.}}
+\end{guidedexample}
+\newpage
+\sectitle{TealD}{4. La función logarítmica}
+Una \textbf{función logarítmica} básica tiene la forma
+\mathline{f(x)=\log_a x,\qquad a>0,\quad a\neq1.}
+Su dominio es $]0,+\infty[$, su recorrido es $\mathbb R$, corta el eje $x$ en $(1,0)$ y posee una \textbf{asíntota vertical} en $x=0$. No corta el eje $y$, porque $x=0$ no pertenece a su dominio.
+
+\begin{center}
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[logaxis,xmin=-.5,xmax=7,ymin=-3.5,ymax=3.5,width=7cm,height=5.5cm]
+\addplot[domain=.12:7,samples=180,very thick,TealD] {ln(x)/ln(2)};
+\addplot[dashed,GoldD,thick] coordinates {(0,-3.5) (0,3.5)};
+\addplot[only marks,mark=*,mark size=2pt,TealD] coordinates {(1,0) (2,1) (4,2)};
+\node[font=\scriptsize,text=TealD,anchor=south west] at (axis cs:3.3,1.5) {$y=\log_2x$};
+\end{axis}
+\end{tikzpicture}
+\par{\small Si $a>1$, la función es creciente.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[logaxis,xmin=-.5,xmax=7,ymin=-3.5,ymax=3.5,width=7cm,height=5.5cm]
+\addplot[domain=.12:7,samples=180,very thick,PlumD] {ln(x)/ln(.5)};
+\addplot[dashed,GoldD,thick] coordinates {(0,-3.5) (0,3.5)};
+\addplot[only marks,mark=*,mark size=2pt,PlumD] coordinates {(1,0) (2,-1) (4,-2)};
+\node[font=\scriptsize,text=PlumD,anchor=north west] at (axis cs:3.0,-1.35) {$y=\log_{1/2}x$};
+\end{axis}
+\end{tikzpicture}
+\par{\small Si $0<a<1$, la función es decreciente.}
+\end{minipage}
+\end{center}
+
+\begin{keybox}
+\textbf{Lectura gráfica esencial.} Cambiar la base modifica el crecimiento o decrecimiento de la curva, pero toda función $y=\log_a x$ conserva tres rasgos: pasa por $(1,0)$, tiene dominio $x>0$ y se aproxima a la recta $x=0$ sin tocarla.
+\end{keybox}
+
+\sectitle{TealD}{5. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.2mm]
+\item Escribe $2^5=32$ en forma logarítmica.
+\item Escribe $\log_4 64=3$ en forma exponencial.
+\item Evalúa $\log_2 16$.
+\item Evalúa $\log_5\left(\frac1{25}\right)$.
+\item Evalúa $\log_{10}0{,}001$.
+\item Determina si $\log_3(-9)$ existe en $\mathbb R$ y justifica.
+\item Determina si $\log_1 7$ define un logaritmo real y justifica.
+\item Identifica base, argumento y resultado en $\log_7 49=2$.
+\item Determina dominio y recorrido de $f(x)=\log_3x$.
+\item Indica la asíntota vertical y la intersección con el eje $x$ de $f(x)=\log_5x$.
+\item Decide si $f(x)=\log_{1/4}x$ es creciente o decreciente.
+\item Compara $\log_2x$ y $\log_{1/2}x$ respecto de monotonía.
+\item Explica por qué una función logarítmica básica no corta el eje $y$.
+\item Determina $x$ si $\log_3x=4$.
+\item Determina $x$ si $\log_2x=-3$.
+\item Construye una ficha para $f(x)=\log_4x$ con dominio, recorrido, asíntota, intercepto y monotonía.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{TealD}{6. Preguntas de cierre}
+\altqwide{1}{Representar}{¿Cuál es la forma logarítmica equivalente a $3^4=81$?}{
+\item $\log_3 81=4$
+\item $\log_4 81=3$
+\item $\log_{81}3=4$
+\item $\log_3 4=81$}
+\altqwide{2}{Resolver problemas}{¿Cuál es el valor de $\log_2\left(\frac18\right)$?}{
+\item $3$
+\item $-2$
+\item $-3$
+\item $\frac13$}
+\altqwide{3}{Argumentar}{¿Cuál de las siguientes expresiones no está definida en los números reales?}{
+\item $\log_2 1$
+\item $\log_5(-5)$
+\item $\log_{1/2}4$
+\item $\log_{10}0{,}1$}
+\altqwide{4}{Representar}{Para $f(x)=\log_{1/3}x$, ¿cuál afirmación es correcta?}{
+\item Su dominio es $\mathbb R$.
+\item Corta el eje $y$ en $(0,1)$.
+\item Es creciente.
+\item Es decreciente y pasa por $(1,0)$.}
+\altqwide{5}{Resolver problemas}{Si $\log_5x=3$, entonces $x$ es igual a:}{
+\item $125$
+\item $15$
+\item $8$
+\item $\frac1{125}$}
+
+% ==========================================================
+% LECCION 2
+% ==========================================================
+\newpage
+\lessonheader{02}{Propiedades y cálculo logarítmico}{PlumP}{PlumD}{Producto, cociente, potencia, cambio de base y logaritmos notables.}
+\objective{Aplicar las propiedades de los logaritmos para calcular, desarrollar y condensar expresiones logarítmicas respetando sus condiciones de existencia.}
+
+\sectitle{PlumD}{1. ¿Por qué existen propiedades logarítmicas?}
+Las propiedades de los logaritmos provienen de las propiedades de las potencias. Como el logaritmo transforma una relación exponencial en una relación con exponentes, productos y cocientes pueden convertirse en sumas y restas.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 10mm,every node/.style={font=\small}]
+\node[rounded corners=2mm,draw=PlumD,fill=PlumP!50,minimum width=47mm,minimum height=10mm] (p) {$MN$};
+\node[rounded corners=2mm,draw=PlumD,fill=PlumP!50,minimum width=47mm,minimum height=10mm,below=of p] (q) {$\frac{M}{N}$};
+\node[rounded corners=2mm,draw=PlumD,fill=PlumP!50,minimum width=47mm,minimum height=10mm,below=of q] (r) {$M^k$};
+\node[rounded corners=2mm,draw=GoldD,fill=GoldP!50,minimum width=58mm,minimum height=10mm,right=of p] (ps) {$\log_aM+\log_aN$};
+\node[rounded corners=2mm,draw=GoldD,fill=GoldP!50,minimum width=58mm,minimum height=10mm,right=of q] (qs) {$\log_aM-\log_aN$};
+\node[rounded corners=2mm,draw=GoldD,fill=GoldP!50,minimum width=58mm,minimum height=10mm,right=of r] (rs) {$k\log_aM$};
+\draw[->,very thick,PlumD] (p)--(ps); \draw[->,very thick,PlumD] (q)--(qs); \draw[->,very thick,PlumD] (r)--(rs);
+\end{tikzpicture}
+\end{center}
+
+Siempre que los argumentos involucrados sean positivos:
+\mathline{\log_a(MN)=\log_aM+\log_aN,}
+\mathline{\log_a\left(\frac MN\right)=\log_aM-\log_aN,}
+\mathline{\log_a(M^k)=k\log_aM.}
+
+\begin{errorbox}
+\textbf{Error común.} No existe una propiedad que permita escribir $\log_a(M+N)=\log_aM+\log_aN$. Las propiedades anteriores funcionan para \textbf{producto, cociente y potencia}, no para una suma dentro del argumento.
+\end{errorbox}
+\newpage
+
+\sectitle{PlumD}{2. Desarrollar una expresión logarítmica}
+Desarrollar significa transformar un único logaritmo en una combinación de logaritmos más simples.
+
+\begin{guidedexample}{PlumD}
+\exampletitle{PlumD}{1. Producto, cociente y potencia}
+\solve{\log_2\left(\frac{8x^3}{y}\right)}
+\step{Paso 1. Separamos el cociente.}{\mathline{\log_2(8x^3)-\log_2y.}}
+\step{Paso 2. Separamos el producto.}{\mathline{\log_28+\log_2(x^3)-\log_2y.}}
+\step{Paso 3. Bajamos el exponente.}{\mathline{3+3\log_2x-\log_2y,}}
+porque $\log_28=3$. La expresión requiere $x>0$ y $y>0$ en este desarrollo.
+\end{guidedexample}
+
+\sectitle{PlumD}{3. Condensar una expresión}
+Condensar es el proceso inverso: escribir varios logaritmos como uno solo.
+
+\begin{guidedexample}{PlumD}
+\exampletitle{PlumD}{2. Condensar varios logaritmos}
+\solve{2\log_3x+\log_3y-\log_3z}
+\step{Paso 1. Convertimos el coeficiente en exponente.}{\mathline{\log_3(x^2)+\log_3y-\log_3z.}}
+\step{Paso 2. Unimos la suma como producto.}{\mathline{\log_3(x^2y)-\log_3z.}}
+\step{Paso 3. Unimos la resta como cociente.}{\mathline{\log_3\left(\frac{x^2y}{z}\right).}}
+\end{guidedexample}
+\newpage
+
+\sectitle{PlumD}{4. Cambio de base, logaritmo decimal y logaritmo natural}
+Si necesitamos calcular un logaritmo en una base que la calculadora no posee directamente, podemos usar
+\mathline{\log_a b=\frac{\log_c b}{\log_c a}.}
+Dos bases son especialmente frecuentes:
+\begin{itemize}[itemsep=1mm]
+\item $\log x$ suele representar el \textbf{logaritmo decimal}, de base $10$.
+\item $\ln x$ representa el \textbf{logaritmo natural}, de base $e\approx2{,}71828$.
+\end{itemize}
+
+\begin{keybox}
+\textbf{Sobre el número $e$.} Es una constante irracional que aparece naturalmente en fenómenos de crecimiento continuo. La función $\ln x=\log_e x$ posee las mismas propiedades estructurales que cualquier función logarítmica de base mayor que $1$.
+\end{keybox}
+
+\begin{guidedexample}{PlumD}
+\exampletitle{PlumD}{3. Usar cambio de base}
+\solve{\log_2 7}
+\step{Paso 1. Elegimos una base disponible.}{Podemos usar base $10$ o base $e$.}
+\step{Paso 2. Aplicamos cambio de base.}{\mathline{\log_2 7=\frac{\log 7}{\log 2}.}}
+\step{Paso 3. Aproximamos.}{Con calculadora, $\log_2 7\approx2{,}807$. Esto es coherente porque $2^2<7<2^3$.}
+\end{guidedexample}
+
+\sectitle{PlumD}{5. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.2mm]
+\item Calcula $\log_2 8+\log_2 4$ usando propiedades.
+\item Calcula $\log_3 81-\log_3 9$.
+\item Calcula $\log_5(25^3)$ sin calculadora.
+\item Desarrolla $\log_2(4xy)$.
+\item Desarrolla $\log_3\left(\frac{x^2}{y}\right)$.
+\item Desarrolla $\log_5\sqrt{x}$.
+\item Condensa $\log_2x+\log_2y$.
+\item Condensa $\log_3x-2\log_3y$.
+\item Condensa $\frac12\log_5x+\log_5y$.
+\item Explica por qué $\log_2(x+3)$ no puede separarse como $\log_2x+\log_23$.
+\item Evalúa $\log 10000$.
+\item Evalúa $\ln(e^{-3})$.
+\item Escribe $\log_7 20$ mediante cambio de base decimal.
+\item Estima entre qué enteros se encuentra $\log_3 50$ sin calcularlo exactamente.
+\item Simplifica $\log_2(2^x)$.
+\item Simplifica $5^{\log_5 t}$ indicando la condición sobre $t$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{PlumD}{6. Preguntas de cierre}
+\altqwide{1}{Resolver problemas}{¿Cuál es el valor de $\log_2 8+\log_2 4$?}{
+\item $4$
+\item $5$
+\item $6$
+\item $8$}
+\altqwide{2}{Representar}{¿Cuál expresión es equivalente a $\log_3\left(\frac{x^2}{y}\right)$?}{
+\item $2\log_3x+\log_3y$
+\item $\log_3x-2\log_3y$
+\item $\frac{\log_3x}{\log_3y}$
+\item $2\log_3x-\log_3y$}
+\altqwide{3}{Argumentar}{¿Cuál igualdad es incorrecta en general?}{
+\item $\log_a(M+N)=\log_aM+\log_aN$
+\item $\log_a(MN)=\log_aM+\log_aN$
+\item $\log_a(M^2)=2\log_aM$
+\item $\log_a(M/N)=\log_aM-\log_aN$}
+\altqwide{4}{Resolver problemas}{¿Cuál es el valor de $\ln(e^4)$?}{
+\item $e^4$
+\item $\ln4$
+\item $4$
+\item $e$}
+\altqwide{5}{Representar}{¿Cuál expresión corresponde a $\log_2x+2\log_2y$ condensada?}{
+\item $\log_2(x+2y)$
+\item $\log_2(xy^2)$
+\item $\log_2(x^2y)$
+\item $2\log_2(xy)$}
+
+% ==========================================================
+% LECCION 3
+% ==========================================================
+\newpage
+\lessonheader{03}{Gráfica y transformaciones}{SageP}{SageD}{Traslaciones, reflexiones, escala, dominio, asíntota e interceptos.}
+\objective{Analizar transformaciones y elementos gráficos de funciones logarítmicas de la forma $f(x)=A\log_b(x-h)+k$.}
+
+\sectitle{SageD}{1. La función transformada}
+Una forma útil para estudiar transformaciones es
+\mathline{f(x)=A\log_b(x-h)+k,\qquad b>0,\quad b\neq1,\quad A\neq0.}
+Cada parámetro tiene una función distinta:
+\begin{itemize}[itemsep=1mm]
+\item $h$ desplaza la gráfica horizontalmente y cambia la asíntota a $x=h$.
+\item $k$ desplaza la gráfica verticalmente.
+\item $A$ produce escala vertical; si $A<0$, además refleja la gráfica respecto del eje $x$.
+\item La base $b$ determina la forma básica: creciente si $b>1$ y decreciente si $0<b<1$ antes de considerar el signo de $A$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,grid=both,major grid style={draw=Line!45},xmin=-1,xmax=8,ymin=-4,ymax=5,width=12cm,height=6.4cm,xtick distance=1,ytick distance=1,tick label style={font=\scriptsize},axis line style={Ink},clip=true]
+\addplot[domain=.12:7.5,samples=180,very thick,Muted] {ln(x)/ln(2)};
+\addplot[domain=2.12:7.5,samples=180,very thick,SageD] {ln(x-2)/ln(2)+1};
+\addplot[dashed,GoldD,thick] coordinates {(2,-4) (2,5)};
+\node[font=\scriptsize,text=Muted,anchor=south west] at (axis cs:4.8,2.3) {$y=\log_2x$};
+\node[font=\scriptsize,text=SageD,anchor=south west] at (axis cs:4.8,2.7) {$y=\log_2(x-2)+1$};
+\node[font=\scriptsize,text=GoldD,anchor=west] at (axis cs:2,4.2) {asíntota $x=2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+\textbf{Regla de lectura.} En $\log_b(x-h)$ el signo interior se interpreta de forma opuesta: $x-3$ desplaza $3$ unidades a la derecha, mientras que $x+3=x-(-3)$ desplaza $3$ unidades a la izquierda.
+\end{keybox}
+
+\sectitle{SageD}{2. Dominio y asíntota}
+Para que el logaritmo exista, su argumento debe ser positivo. En
+\mathline{f(x)=A\log_b(x-h)+k}
+se requiere $x-h>0$, es decir,
+\mathline{x>h.}
+Por lo tanto, el dominio es $]h,+\infty[$ y la asíntota vertical es $x=h$.
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{1. Leer dominio, asíntota y traslación}
+\solve{f(x)=\log_3(x-4)+2}
+\step{Paso 1. Identificamos el desplazamiento horizontal.}{$h=4$, por lo que la gráfica se desplaza $4$ unidades a la derecha.}
+\step{Paso 2. Determinamos el dominio.}{Se exige $x-4>0$, entonces $x>4$.}
+\step{Paso 3. Identificamos la asíntota.}{La asíntota vertical es $x=4$.}
+\step{Paso 4. Leemos el desplazamiento vertical.}{$k=2$, por lo que la gráfica sube $2$ unidades.}
+\end{guidedexample}
+
+\sectitle{SageD}{3. Intersecciones con los ejes}
+La intersección con el eje $x$ se determina resolviendo $f(x)=0$. La intersección con el eje $y$ solo existe si $x=0$ pertenece al dominio.
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{2. Determinar el corte con el eje $x$}
+\solve{f(x)=\log_2(x-1)-3}
+\step{Paso 1. Igualamos la función a cero.}{\mathline{\log_2(x-1)-3=0.}}
+\step{Paso 2. Aislamos el logaritmo.}{\mathline{\log_2(x-1)=3.}}
+\step{Paso 3. Pasamos a forma exponencial.}{\mathline{x-1=2^3=8.}}
+\step{Paso 4. Despejamos.}{\mathline{x=9.}}
+La intersección con el eje $x$ es $(9,0)$.
+\end{guidedexample}
+\newpage
+
+\sectitle{SageD}{4. Reflexiones y escala vertical}
+El coeficiente externo $A$ no cambia el dominio ni la asíntota vertical. Sí modifica los valores de salida:
+\begin{itemize}[itemsep=1mm]
+\item Si $|A|>1$, hay un estiramiento vertical.
+\item Si $0<|A|<1$, hay una compresión vertical.
+\item Si $A<0$, aparece una reflexión respecto del eje $x$.
+\end{itemize}
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{3. Analizar una función transformada completa}
+\solve{g(x)=-2\log_3(x+1)+4}
+\step{Paso 1. Determinamos dominio y asíntota.}{$x+1>0\Rightarrow x>-1$. La asíntota es $x=-1$.}
+\step{Paso 2. Interpretamos $A=-2$.}{Hay reflexión respecto del eje $x$ y estiramiento vertical por factor $2$.}
+\step{Paso 3. Interpretamos $k=4$.}{La gráfica se desplaza $4$ unidades hacia arriba.}
+\step{Paso 4. Analizamos monotonía.}{Como $\log_3x$ es creciente y $A<0$, la función transformada es decreciente.}
+\end{guidedexample}
+
+\begin{errorbox}
+\textbf{Error común.} Confundir el parámetro externo $A$ con la base $b$. En $-2\log_3(x+1)+4$, la base sigue siendo $3$; el $-2$ actúa sobre los valores de salida y produce reflexión y escala vertical.
+\end{errorbox}
+
+\sectitle{SageD}{5. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.2mm]
+\item Determina dominio y asíntota de $f(x)=\log_2(x-5)$.
+\item Determina dominio y asíntota de $g(x)=\log_4(x+3)-1$.
+\item Describe las transformaciones de $y=\log_2x$ a $y=\log_2(x-4)+3$.
+\item Describe las transformaciones de $y=\log_5x$ a $y=-\log_5x$.
+\item Analiza la monotonía de $f(x)=-\log_3x$.
+\item Analiza la monotonía de $g(x)=-\log_{1/2}x$.
+\item Determina el corte con $x$ de $f(x)=\log_2x-4$.
+\item Determina el corte con $x$ de $f(x)=\log_3(x+2)-2$.
+\item Determina si $g(x)=\log_2(x+5)$ corta el eje $y$ y, si ocurre, calcula el punto.
+\item Determina si $h(x)=\log_2(x-5)$ corta el eje $y$ y justifica.
+\item Para $f(x)=3\log_2(x-1)+2$, identifica $A$, $b$, $h$ y $k$.
+\item Determina el recorrido de $f(x)=-4\log_3(x+2)+7$.
+\item Escribe una función logarítmica de base $2$ con asíntota $x=3$ y traslación vertical $-1$.
+\item Escribe una función de base $5$ con asíntota $x=-2$, reflejada respecto de $x$ y desplazada $3$ unidades hacia arriba.
+\item Una función $f(x)=\log_2(x-h)$ tiene asíntota $x=6$. Determina $h$.
+\item Analiza completamente $f(x)=-\frac12\log_4(x-2)+1$: dominio, recorrido, asíntota, transformaciones y monotonía.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{SageD}{6. Preguntas de cierre}
+\altqwide{1}{Representar}{¿Cuál es el dominio de $f(x)=\log_2(x-3)+1$?}{
+\item $]3,+\infty[$
+\item $]-\infty,3[$
+\item $[3,+\infty[$
+\item $\mathbb R$}
+\altqwide{2}{Representar}{La función $g(x)=\log_4(x+2)-5$ tiene asíntota vertical en:}{
+\item $x=2$
+\item $x=-2$
+\item $y=-5$
+\item $x=5$}
+\altqwide{3}{Argumentar}{¿Qué efecto produce el coeficiente $-3$ en $f(x)=-3\log_2x$?}{
+\item Solo traslada la gráfica $3$ unidades hacia abajo.
+\item Cambia la base a $-3$.
+\item Produce únicamente una compresión vertical.
+\item Refleja respecto del eje $x$ y estira verticalmente por factor $3$.}
+\altqwide{4}{Resolver problemas}{¿Cuál es la intersección con el eje $x$ de $f(x)=\log_2(x-1)-2$?}{
+\item $(3,0)$
+\item $(4,0)$
+\item $(5,0)$
+\item $(6,0)$}
+\altqwide{5}{Representar}{Si $f(x)=-\log_{1/2}x$, entonces la función es:}{
+\item decreciente, porque la base es menor que $1$.
+\item constante.
+\item creciente, porque la reflexión invierte la monotonía de $\log_{1/2}x$.
+\item indefinida para todo $x>0$.}
+
+% ==========================================================
+% LECCION 4
+% ==========================================================
+\newpage
+\lessonheader{04}{Ecuaciones y modelación logarítmica}{TerraP}{TerraD}{Resolución de ecuaciones, restricciones, escalas logarítmicas y problemas contextualizados.}
+\objective{Modelar situaciones y resolver ecuaciones logarítmicas verificando las restricciones de dominio y la interpretación de las soluciones.}
+
+\sectitle{TerraD}{1. Resolver una ecuación logarítmica}
+El principio central es transformar la ecuación hasta poder utilizar la equivalencia
+\mathline{\log_aM=c\quad\Longleftrightarrow\quad M=a^c.}
+Después de resolver, siempre debemos verificar que los argumentos de todos los logaritmos sean positivos.
+
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{1. Ecuación logarítmica directa}
+\solve{\log_3(x-1)=2}
+\step{Paso 1. Pasamos a forma exponencial.}{\mathline{x-1=3^2.}}
+\step{Paso 2. Resolvemos la ecuación.}{\mathline{x=10.}}
+\step{Paso 3. Verificamos el dominio.}{$x-1>0\Rightarrow x>1$. Como $10>1$, la solución es válida.}
+\end{guidedexample}
+\newpage
+
+\sectitle{TerraD}{2. Usar propiedades antes de resolver}
+Si aparecen varios logaritmos de la misma base, conviene condensarlos antes de pasar a forma exponencial.
+
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{2. Suma de logaritmos}
+\solve{\log_2x+\log_2(x-2)=3}
+\step{Paso 1. Establecemos las restricciones.}{$x>0$ y $x-2>0$, por lo tanto $x>2$.}
+\step{Paso 2. Aplicamos la propiedad del producto.}{\mathline{\log_2[x(x-2)]=3.}}
+\step{Paso 3. Pasamos a forma exponencial.}{\mathline{x(x-2)=8.}}
+\step{Paso 4. Resolvemos.}{\mathline{x^2-2x-8=0\quad\Rightarrow\quad(x-4)(x+2)=0.}}
+Se obtienen $x=4$ y $x=-2$.
+\step{Paso 5. Verificamos el dominio.}{Solo $x=4$ cumple $x>2$. Por lo tanto, la solución es $x=4$.}
+\end{guidedexample}
+
+\begin{errorbox}
+\textbf{Error común.} Aceptar todas las soluciones algebraicas obtenidas al final. En ecuaciones logarítmicas una solución puede ser extraña si hace cero o negativo algún argumento. La verificación de dominio es obligatoria.
+\end{errorbox}
+
+\sectitle{TerraD}{3. Igualdad de logaritmos con la misma base}
+Si $a>0$, $a\neq1$, y ambos argumentos son positivos, entonces
+\mathline{\log_aM=\log_aN\quad\Longrightarrow\quad M=N.}
+
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{3. Igualar argumentos}
+\solve{\log_5(2x-1)=\log_5(x+7)}
+\step{Paso 1. Igualamos los argumentos y despejamos la incógnita}{\mathline{2x-1=x+7 \rightarrow x=8}}
+\step{Paso 2. Verificamos.}{$2(8)-1=15>0$ y $8+7=15>0$. La solución es válida.}
+\end{guidedexample}
+
+\sectitle{TerraD}{4. ¿Por qué se usan escalas logarítmicas?}
+Una escala logarítmica es útil cuando una magnitud puede variar por factores muy grandes. En lugar de comparar directamente números como $10$, $1000$ y $1\,000\,000$, el logaritmo transforma esas diferencias multiplicativas en diferencias aditivas.
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=1cm]
+\draw[very thick,Ink,-{Latex[length=2.2mm]}] (0,0)--(5.25,0);
+\foreach \x/\lab in {0/1,1/10,2/100,3/1000,4/10000,5/100000}{
+  \draw[Ink] (\x,.12)--(\x,-.12);
+  \node[below,font=\scriptsize] at (\x,-.12) {$\lab$};
+  \node[above,font=\scriptsize,text=TerraD] at (\x,.15) {$\log_{10}=\x$};
+}
+\node[below=7mm,font=\small,text=Muted] at (2.5,0) {Cada paso representa multiplicar por $10$, pero el logaritmo aumenta solo en $1$.};
+\end{tikzpicture}
+\end{center}
+
+Tres modelos habituales son:
+\begin{itemize}[itemsep=1mm]
+\item \textbf{pH:} $\mathrm{pH}=-\log[H^+]$.
+\item \textbf{Nivel sonoro:} $L=10\log\left(\frac{I}{I_0}\right)$, medido en decibeles.
+\item \textbf{Modelos de crecimiento:} al despejar el tiempo en una expresión exponencial suele aparecer un logaritmo.
+\end{itemize}
+
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{4. Aplicación: pH}
+\solve{[H^+]=10^{-4}\quad\text{y}\quad \mathrm{pH}=-\log[H^+]}
+\step{Paso 1. Sustituimos la concentración.}{\mathline{\mathrm{pH}=-\log(10^{-4}).}}
+\step{Paso 2. Evaluamos el logaritmo decimal.}{$\log(10^{-4})=-4$.}
+\step{Paso 3. Aplicamos el signo negativo.}{\mathline{\mathrm{pH}=4.}}
+\end{guidedexample}
+\newpage
+
+
+\sectitle{TerraD}{5. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.2mm]
+\item Resuelve $\log_2x=5$.
+\item Resuelve $\log_3(x+1)=2$.
+\item Resuelve $\log_5(2x-3)=1$.
+\item Resuelve $\log_2(x-4)=-1$.
+\item Resuelve $\log_3x+\log_3(x-2)=1$.
+\item Resuelve $\log_2x-\log_2(x-2)=2$.
+\item Resuelve $\log_5(x+4)=\log_5(2x-1)$.
+\item Resuelve $\log_2(3x-1)=\log_2(x+5)$.
+\item Determina si $x=-1$ puede ser solución de $\log_3(x+2)=0$ antes de resolver.
+\item Resuelve $\ln x=2$ dejando la respuesta exacta.
+\item Resuelve $\log x=-2$.
+\item Si $\mathrm{pH}=-\log[H^+]$, calcula el pH cuando $[H^+]=10^{-6}$.
+\item Si $L=10\log(I/I_0)$ y $I=1000I_0$, determina $L$.
+\item Una población cumple $P(t)=200\cdot2^t$. ¿Cuándo alcanza $1600$ individuos?
+\item Una inversión satisface $A(t)=1000(1{,}05)^t$. Plantea una expresión exacta para el tiempo en que alcanza $2000$.
+\item Explica por qué en una ecuación logarítmica es necesario revisar las restricciones aun cuando la ecuación algebraica resultante tenga soluciones reales.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{TerraD}{6. Preguntas de cierre}
+\altqwide{1}{Resolver problemas}{¿Cuál es la solución de $\log_2(x-3)=4$?}{
+\item $x=7$
+\item $x=13$
+\item $x=16$
+\item $x=19$}
+\altqwide{2}{Resolver problemas}{Al resolver $\log_3x+\log_3(x-2)=1$, ¿cuál solución es válida?}{
+\item $x=-1$
+\item $x=1$
+\item $x=3$
+\item $x=4$}
+\altqwide{3}{Argumentar}{Si $\log_5(2x-1)=\log_5(x+4)$, entonces:}{
+\item $x=-5$
+\item $x=5$
+\item $x=\frac53$
+\item no existe solución}
+\altqwide{4}{Modelar}{Una solución tiene $[H^+]=10^{-3}$. Usando $\mathrm{pH}=-\log[H^+]$, su pH es:}{
+\item $3$
+\item $-3$
+\item $10^3$
+\item $\frac13$}
+\altqwide{5}{Modelar}{Si $L=10\log(I/I_0)$ y $I=100I_0$, entonces $L$ es:}{
+\item $2$ dB
+\item $10$ dB
+\item $100$ dB
+\item $20$ dB}
+
+% ==========================================================
+% SOLUCIONARIO
+% ==========================================================
+\newpage
+\sectitle{SolD}{Solucionario}
+{\small Las soluciones siguientes corresponden a los 16 ejercicios de desarrollo de cada lección y a las cinco preguntas de cierre.}
+
+\sectitle{TealD}{Lección 1 - Concepto y anatomía del logaritmo}
+\begin{solutionbox}\solhead{1}{Representar}{Básica}{$\log_2 32=5$}
+\textbf{Resolución.} En $2^5=32$, la base es $2$, el resultado es $32$ y el exponente es $5$. Por equivalencia, $\log_2 32=5$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Representar}{Básica}{$4^3=64$}
+\textbf{Resolución.} $\log_4 64=3$ significa que $4$ elevado a $3$ produce $64$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Resolver problemas}{Básica}{$4$}
+\textbf{Resolución.} $2^4=16$, por lo tanto $\log_2 16=4$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Resolver problemas}{Media}{$-2$}
+\textbf{Resolución.} $\frac1{25}=5^{-2}$, entonces $\log_5(1/25)=-2$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Resolver problemas}{Media}{$-3$}
+\textbf{Resolución.} $0{,}001=10^{-3}$, de modo que $\log_{10}0{,}001=-3$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Argumentar}{Básica}{No existe en $\mathbb R$}
+\textbf{Resolución.} El argumento es $-9<0$. Un logaritmo real exige argumento estrictamente positivo.
+\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Argumentar}{Básica}{No define logaritmo}
+\textbf{Resolución.} La base no puede ser $1$, ya que $1^x=1$ para todo $x$ y no permite una función inversa logarítmica.
+\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Representar}{Básica}{Base $7$, argumento $49$, resultado $2$}
+\textbf{Resolución.} En $\log_7 49=2$, el subíndice es la base, $49$ es el argumento y $2$ es el valor del logaritmo.
+\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Representar}{Básica}{$D=]0,+\infty[$; $R=\mathbb R$}
+\textbf{Resolución.} Toda función básica $\log_a x$ exige $x>0$ y puede tomar cualquier valor real como salida.
+\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Representar}{Básica}{Asíntota $x=0$; corte $(1,0)$}
+\textbf{Resolución.} $\log_5 1=0$, por eso corta el eje $x$ en $(1,0)$. La frontera del dominio es $x=0$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Representar}{Básica}{Decreciente}
+\textbf{Resolución.} Como $0<\frac14<1$, la función $\log_{1/4}x$ es decreciente.
+\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Argumentar}{Media}{Una crece y la otra decrece}
+\textbf{Resolución.} $\log_2x$ tiene base mayor que $1$ y es creciente; $\log_{1/2}x$ tiene base entre $0$ y $1$ y es decreciente.
+\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Argumentar}{Media}{Porque $0$ no pertenece al dominio}
+\textbf{Resolución.} Para cortar el eje $y$ se necesitaría evaluar $f(0)$, pero $\log_a0$ no existe en $\mathbb R$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Resolver problemas}{Básica}{$x=81$}
+\textbf{Resolución.} $\log_3x=4\Longleftrightarrow x=3^4=81$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Resolver problemas}{Media}{$x=\frac18$}
+\textbf{Resolución.} $\log_2x=-3\Longleftrightarrow x=2^{-3}=\frac18$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Representar}{Media}{Dominio $]0,+\infty[$, recorrido $\mathbb R$, asíntota $x=0$, corte $(1,0)$, creciente}
+\textbf{Resolución.} La base $4>1$, por lo tanto la función es creciente. Los demás elementos son comunes a toda función básica $\log_ax$.
+\end{solutionbox}
+\begin{solutionbox}
+\textbf{Preguntas de cierre 1-5.}\par\vspace{1mm}\ans{A - C - B - D - A}\par\vspace{1.5mm}
+\textbf{1.} $3^4=81\Leftrightarrow\log_381=4$. \textbf{2.} $1/8=2^{-3}$. \textbf{3.} El argumento $-5$ no es positivo. \textbf{4.} Base $1/3$ implica decrecimiento y siempre pasa por $(1,0)$. \textbf{5.} $x=5^3=125$.
+\end{solutionbox}
+
+\sectitle{PlumD}{Lección 2 - Propiedades y cálculo logarítmico}
+\begin{solutionbox}\solhead{1}{Resolver problemas}{Básica}{$5$}
+\textbf{Resolución.} $\log_28+\log_24=3+2=5$. También $\log_2(8\cdot4)=\log_232=5$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Resolver problemas}{Básica}{$2$}
+\textbf{Resolución.} $\log_381-\log_39=4-2=2$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Resolver problemas}{Básica}{$6$}
+\textbf{Resolución.} $\log_5(25^3)=3\log_525=3\cdot2=6$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Representar}{Media}{$2+\log_2x+\log_2y$}
+\textbf{Resolución.} $\log_2(4xy)=\log_24+\log_2x+\log_2y=2+\log_2x+\log_2y$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Representar}{Media}{$2\log_3x-\log_3y$}
+\textbf{Resolución.} Se aplica primero cociente y luego potencia.
+\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Representar}{Media}{$\frac12\log_5x$}
+\textbf{Resolución.} $\sqrt{x}=x^{1/2}$ y $\log_5(x^{1/2})=\frac12\log_5x$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Representar}{Básica}{$\log_2(xy)$}
+\textbf{Resolución.} La suma de logaritmos de igual base se condensa como logaritmo del producto.
+\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Representar}{Media}{$\log_3\left(\frac{x}{y^2}\right)$}
+\textbf{Resolución.} $2\log_3y=\log_3(y^2)$ y la resta se transforma en cociente.
+\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Representar}{Media}{$\log_5(\sqrt{x}\,y)$}
+\textbf{Resolución.} $\frac12\log_5x=\log_5(x^{1/2})$; luego se utiliza la propiedad del producto.
+\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Argumentar}{Media}{No existe propiedad para separar una suma}
+\textbf{Resolución.} Las propiedades logarítmicas permiten separar producto, cociente y potencia, pero no una suma $x+3$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Resolver problemas}{Básica}{$4$}
+\textbf{Resolución.} $10000=10^4$, por lo tanto $\log10000=4$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Resolver problemas}{Básica}{$-3$}
+\textbf{Resolución.} $\ln(e^{-3})=-3$ porque $\ln$ y la exponencial de base $e$ son funciones inversas.
+\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Representar}{Básica}{$\dfrac{\log20}{\log7}$}
+\textbf{Resolución.} Por cambio de base, $\log_720=\frac{\log20}{\log7}$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Argumentar}{Media}{Entre $3$ y $4$}
+\textbf{Resolución.} $3^3=27<50<81=3^4$, por lo tanto $3<\log_350<4$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Representar}{Básica}{$x$}
+\textbf{Resolución.} $\log_2(2^x)=x$ por composición de funciones inversas.
+\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Representar}{Media}{$t$, con $t>0$}
+\textbf{Resolución.} $5^{\log_5t}=t$ siempre que $t>0$, condición necesaria para que $\log_5t$ exista.
+\end{solutionbox}
+\begin{solutionbox}
+\textbf{Preguntas de cierre 1-5.}\par\vspace{1mm}\ans{B - D - A - C - B}\par\vspace{1.5mm}
+\textbf{1.} $3+2=5$. \textbf{2.} Cociente y potencia producen $2\log_3x-\log_3y$. \textbf{3.} No se distribuye sobre suma. \textbf{4.} $\ln(e^4)=4$. \textbf{5.} $2\log_2y=\log_2y^2$ y luego se usa producto.
+\end{solutionbox}
+
+\sectitle{SageD}{Lección 3 - Gráfica y transformaciones}
+\begin{solutionbox}\solhead{1}{Representar}{Básica}{$D=]5,+\infty[$; asíntota $x=5$}
+\textbf{Resolución.} $x-5>0\Rightarrow x>5$. La frontera del dominio es la asíntota vertical.
+\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Representar}{Básica}{$D=]-3,+\infty[$; asíntota $x=-3$}
+\textbf{Resolución.} $x+3>0\Rightarrow x>-3$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Representar}{Básica}{4 derecha y 3 arriba}
+\textbf{Resolución.} $x-4$ produce traslación horizontal a la derecha; $+3$ produce traslación vertical hacia arriba.
+\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Representar}{Básica}{Reflexión respecto del eje $x$}
+\textbf{Resolución.} El factor externo $-1$ cambia el signo de todas las salidas.
+\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Argumentar}{Media}{Decreciente}
+\textbf{Resolución.} $\log_3x$ es creciente, pero multiplicarla por $-1$ invierte su monotonía.
+\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Argumentar}{Media}{Creciente}
+\textbf{Resolución.} $\log_{1/2}x$ es decreciente; el signo negativo externo refleja la gráfica y la vuelve creciente.
+\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Resolver problemas}{Media}{$x=16$; corte $(16,0)$}
+\textbf{Resolución.} $\log_2x-4=0\Rightarrow\log_2x=4\Rightarrow x=16$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Resolver problemas}{Media}{$x=7$; corte $(7,0)$}
+\textbf{Resolución.} $\log_3(x+2)=2\Rightarrow x+2=9\Rightarrow x=7$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Resolver problemas}{Media}{$\left(0,\log_25\right)$}
+\textbf{Resolución.} El dominio es $x>-5$, por lo que $x=0$ está permitido. $g(0)=\log_25$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Argumentar}{Básica}{No corta el eje $y$}
+\textbf{Resolución.} El dominio es $x>5$; $x=0$ no pertenece al dominio.
+\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Representar}{Básica}{$A=3$, $b=2$, $h=1$, $k=2$}
+\textbf{Resolución.} Se compara directamente con $A\log_b(x-h)+k$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Representar}{Básica}{$\mathbb R$}
+\textbf{Resolución.} Las transformaciones verticales de una función logarítmica no restringen el recorrido, que continúa siendo $\mathbb R$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Modelar}{Básica}{Por ejemplo $f(x)=\log_2(x-3)-1$}
+\textbf{Resolución.} La asíntota $x=3$ exige $x-3$ dentro del logaritmo y $-1$ produce la traslación vertical solicitada.
+\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Modelar}{Media}{Por ejemplo $f(x)=-\log_5(x+2)+3$}
+\textbf{Resolución.} $x+2$ da asíntota $x=-2$, el signo negativo refleja y $+3$ desplaza hacia arriba.
+\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Representar}{Básica}{$h=6$}
+\textbf{Resolución.} En $\log_2(x-h)$ la asíntota siempre es $x=h$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Representar}{Alta}{$D=]2,+\infty[$, $R=\mathbb R$, asíntota $x=2$, decreciente}
+\textbf{Resolución.} La base $4>1$ produciría crecimiento, pero $A=-1/2$ refleja y la vuelve decreciente. Además hay compresión vertical por $1/2$ y desplazamiento $1$ hacia arriba.
+\end{solutionbox}
+\begin{solutionbox}
+\textbf{Preguntas de cierre 1-5.}\par\vspace{1mm}\ans{A - B - D - C - C}\par\vspace{1.5mm}
+\textbf{1.} $x-3>0\Rightarrow x>3$. \textbf{2.} $x+2=0$ define la asíntota $x=-2$. \textbf{3.} $-3$ refleja y estira. \textbf{4.} $\log_2(x-1)=2\Rightarrow x=5$. \textbf{5.} La base $1/2$ da decrecimiento y el signo negativo lo invierte.
+\end{solutionbox}
+
+\sectitle{TerraD}{Lección 4 - Ecuaciones y modelación logarítmica}
+\begin{solutionbox}\solhead{1}{Resolver problemas}{Básica}{$x=32$}
+\textbf{Resolución.} $\log_2x=5\Rightarrow x=2^5=32$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Resolver problemas}{Básica}{$x=8$}
+\textbf{Resolución.} $x+1=3^2=9$, por lo tanto $x=8$. Además $x>-1$, así que es válida.
+\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Resolver problemas}{Media}{$x=4$}
+\textbf{Resolución.} $2x-3=5\Rightarrow2x=8\Rightarrow x=4$; cumple $2x-3>0$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Resolver problemas}{Media}{$x=\frac92$}
+\textbf{Resolución.} $x-4=2^{-1}=\frac12$, luego $x=4+\frac12=\frac92$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Resolver problemas}{Alta}{$x=3$}
+\textbf{Resolución.} Restricción $x>2$. $\log_3[x(x-2)]=1\Rightarrow x(x-2)=3$. Así, $x^2-2x-3=0=(x-3)(x+1)$; solo $x=3$ cumple el dominio.
+\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Resolver problemas}{Alta}{$x=\frac83$}
+\textbf{Resolución.} Restricción $x>2$. $\log_2\left(\frac{x}{x-2}\right)=2\Rightarrow\frac{x}{x-2}=4$. Entonces $x=4x-8\Rightarrow3x=8\Rightarrow x=8/3$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Resolver problemas}{Media}{$x=5$}
+\textbf{Resolución.} Igualamos argumentos: $x+4=2x-1\Rightarrow x=5$. Ambos argumentos valen $9>0$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Resolver problemas}{Media}{$x=3$}
+\textbf{Resolución.} $3x-1=x+5\Rightarrow2x=6\Rightarrow x=3$; los argumentos resultan positivos.
+\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Argumentar}{Media}{Sí puede; de hecho es la solución}
+\textbf{Resolución.} La restricción es $x+2>0\Rightarrow x>-2$, por lo que $x=-1$ está permitido. Además $\log_31=0$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Resolver problemas}{Básica}{$x=e^2$}
+\textbf{Resolución.} $\ln x=2\Rightarrow x=e^2$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Resolver problemas}{Básica}{$x=0{,}01$}
+\textbf{Resolución.} $\log x=-2$ en base $10$ implica $x=10^{-2}=0{,}01$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Modelar}{Básica}{pH $=6$}
+\textbf{Resolución.} $-\log(10^{-6})=-(-6)=6$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Modelar}{Media}{$30$ dB}
+\textbf{Resolución.} $L=10\log(1000)=10\cdot3=30$ dB.
+\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Modelar}{Media}{$t=3$}
+\textbf{Resolución.} $200\cdot2^t=1600\Rightarrow2^t=8=2^3$, por lo tanto $t=3$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Modelar}{Alta}{$t=\dfrac{\log2}{\log1{,}05}$}
+\textbf{Resolución.} $1000(1{,}05)^t=2000\Rightarrow(1{,}05)^t=2$. Aplicando logaritmo: $t\log1{,}05=\log2$.
+\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Argumentar}{Media}{Las soluciones deben mantener argumentos positivos}
+\textbf{Resolución.} Las manipulaciones algebraicas pueden producir valores que satisfacen la ecuación transformada pero hacen que un argumento original sea cero o negativo. Esos valores no pertenecen al dominio de la ecuación logarítmica y deben descartarse.
+\end{solutionbox}
+\begin{solutionbox}
+\textbf{Preguntas de cierre 1-5.}\par\vspace{1mm}\ans{D - C - B - A - D}\par\vspace{1.5mm}
+\textbf{1.} $x-3=2^4=16\Rightarrow x=19$. \textbf{2.} $x(x-2)=3\Rightarrow(x-3)(x+1)=0$ y solo $3$ cumple $x>2$. \textbf{3.} $2x-1=x+4\Rightarrow x=5$. \textbf{4.} $-\log10^{-3}=3$. \textbf{5.} $10\log100=10\cdot2=20$ dB.
+\end{solutionbox}
+
+\end{document}
+ 
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[left=1.35cm,right=1.35cm,top=1.42cm,bottom=1.35cm,headheight=20pt,headsep=4mm,footskip=8mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{enumitem,multicol,fancyhdr,lastpage,needspace,microtype,array,tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,babel,decorations.pathreplacing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\multicolsep}{2pt}
+\raggedbottom
+
+\definecolor{Ink}{HTML}{21333C}
+\definecolor{Muted}{HTML}{61727A}
+\definecolor{Line}{HTML}{BCC8CC}
+\definecolor{Paper}{HTML}{F8FAF9}
+\definecolor{TealP}{HTML}{DCECEF}
+\definecolor{TealD}{HTML}{4F7883}
+\definecolor{PlumP}{HTML}{ECE5F0}
+\definecolor{PlumD}{HTML}{7A6785}
+\definecolor{SageP}{HTML}{E5EFE7}
+\definecolor{SageD}{HTML}{66816C}
+\definecolor{TerraP}{HTML}{F2E4DC}
+\definecolor{TerraD}{HTML}{936B58}
+\definecolor{RoseP}{HTML}{F4E2E4}
+\definecolor{RoseD}{HTML}{9B626B}
+\definecolor{GoldP}{HTML}{F6EDCF}
+\definecolor{GoldD}{HTML}{92752F}
+\definecolor{SolP}{HTML}{F0F5F1}
+\definecolor{SolD}{HTML}{607164}
+\definecolor{SandP}{HTML}{F3E9DD}
+\definecolor{SandD}{HTML}{8B735D}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{Muted}{Función exponencial}}
+\rhead{\small\textcolor{Muted}{Guía teórico-práctica}}
+\cfoot{\small\textcolor{Muted}{\thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\lessonheader}[5]{%
+\colorlet{LessonLight}{#3}%
+\colorlet{LessonDark}{#4}%
+\thispagestyle{fancy}%
+\begin{tcolorbox}[enhanced,colback=#3,colframe=#4,boxrule=0pt,arc=0pt,
+  borderline north={3.2mm}{0pt}{#4},left=4mm,right=4mm,top=4.6mm,bottom=3.2mm,
+  before skip=0mm,after skip=2mm]
+\begin{tabularx}{\linewidth}{@{}m{17mm}X@{}}
+\begin{tikzpicture}[baseline=(n.base)]
+\node[circle,fill=white,draw=#4,line width=.9pt,minimum size=13mm,
+      text=#4,font=\bfseries\large] (n) {#1};
+\end{tikzpicture}
+&
+\begin{minipage}[h]{\linewidth}
+{\textcolor{#4}{\bfseries\scriptsize LECCIÓN #1}}\par\vspace{1mm}
+{\textcolor{Ink}{\bfseries\LARGE #2}}\par\vspace{.7mm}
+{\textcolor{Muted}{\small #5}}
+\end{minipage}
+\end{tabularx}
+\end{tcolorbox}
+\vspace{.5mm}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Nombre del estudiante: & \hrulefill\\[3.4mm]
+\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X @{}p{9mm}@{} >{\bfseries}l X@{}}
+Curso: & \hrulefill && Fecha: & \hrulefill
+\end{tabularx}}
+\vspace{2.2mm}
+}
+
+\newcommand{\objective}[1]{%
+\begin{tcolorbox}[enhanced,colback=GoldP!72,colframe=GoldD,boxrule=.5pt,arc=2mm,
+  left=4mm,right=4mm,top=1.7mm,bottom=1.7mm,borderline west={3mm}{0pt}{GoldD},
+  before skip=0mm,after skip=2mm]
+{\textcolor{GoldD}{\bfseries\scriptsize OBJETIVO DE APRENDIZAJE}}\par\vspace{1.2mm}
+{\small #1}
+\end{tcolorbox}}
+
+\newcommand{\sectitle}[2]{\Needspace{3\baselineskip}\vspace{.8mm}\noindent\textcolor{#1}{\large\bfseries #2}\par\vspace{.5mm}\textcolor{#1}{\rule{20mm}{.75pt}}\par\vspace{1.2mm}}
+\newcommand{\exampletitle}[2]{\textcolor{#1}{\bfseries Ejemplo guiado #2}\par\vspace{2mm}}
+\newcommand{\step}[2]{\par\vspace{2.4mm}\textbf{#1}\par\vspace{1.2mm}#2}
+\newcommand{\mathline}[1]{\par\vspace{.5mm}\begin{center}$\displaystyle #1$\end{center}\vspace{.5mm}}
+\newcommand{\solve}[1]{\textbf{Resolver:}\par\vspace{2mm}\mathline{#1}\vspace{1mm}}
+
+\newenvironment{guidedexample}[1]{%
+\Needspace{10\baselineskip}
+\noindent\begin{minipage}[h]{\textwidth}
+\begin{tcolorbox}[enhanced,frame hidden,colback=white,boxrule=0pt,left=4.5mm,right=1mm,
+  top=1.4mm,bottom=1.4mm,borderline west={2.4pt}{0pt}{#1},before skip=.8mm,after skip=.8mm,before upper={\small}]
+}{\end{tcolorbox}\end{minipage}\par\vspace{2.6mm}}
+
+\newtcolorbox{keybox}[1][]{enhanced,colback=GoldP!60,colframe=GoldD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{GoldD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{errorbox}[1][]{enhanced,colback=RoseP!62,colframe=RoseD,boxrule=.45pt,arc=1.8mm,
+  left=3.2mm,right=3.2mm,top=2mm,bottom=2mm,borderline west={2.6pt}{0pt}{RoseD},before skip=2mm,after skip=2mm,#1}
+\newtcolorbox{solutionbox}[1][]{enhanced,breakable,colback=SolP!78,colframe=SolD,boxrule=.42pt,arc=1.4mm,
+  left=2.8mm,right=2.8mm,top=1.5mm,bottom=1.5mm,before skip=.9mm,after skip=.9mm,before upper={\small},#1}
+
+\newcommand{\worknote}{\textit{Desarrolla cada ejercicio en tu cuaderno. La guía no deja espacio de resolución para optimizar papel y concentrar el desarrollo escrito en el cuaderno.}}
+\newcommand{\pill}[3]{\tcbox[on line,boxrule=.35pt,arc=1.4mm,left=1.5mm,right=1.5mm,top=.6mm,bottom=.6mm,colback=#1,colframe=#2]{\scriptsize\textbf{#3}}}
+\newcommand{\skill}[1]{\pill{TealP}{TealD}{Habilidad: #1}}
+\newcommand{\diff}[1]{\pill{SandP}{SandD}{Dificultad: #1}}
+\newcommand{\ans}[1]{\pill{SageP}{SageD}{Respuesta: #1}}
+\newcommand{\solhead}[4]{\textbf{Pregunta #1}\par\vspace{.6mm}\skill{#2}\hspace{.7mm}\diff{#3}\hspace{.7mm}\ans{#4}\par\vspace{1.1mm}}
+
+\newcommand{\altqwide}[4]{%
+\begin{tcolorbox}[enhanced,colback=LessonLight!24,colframe=LessonDark,boxrule=.62pt,arc=2.2mm,
+  left=3.6mm,right=3.6mm,top=2.5mm,bottom=2.3mm,borderline west={3.4mm}{0pt}{LessonDark},
+  borderline north={.65pt}{0pt}{LessonDark},before skip=1.8mm,after skip=1.8mm]
+\begin{tabularx}{\linewidth}{@{}m{9mm}Xr@{}}
+\begin{tikzpicture}[baseline=(q.base)]
+\node[circle,fill=LessonDark,text=white,minimum size=8mm,inner sep=0pt,font=\bfseries\small] (q) {#1};
+\end{tikzpicture}
+& {\textcolor{LessonDark}{\bfseries\large PREGUNTA #1}} & \pill{white}{LessonDark}{Habilidad: #2}
+\end{tabularx}
+\vspace{1.0mm}
+{\color{LessonDark!55}\hrule height .35pt}
+\vspace{1.5mm}
+#3
+\vspace{1.2mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\Alph*),itemsep=.8mm,topsep=.4mm,parsep=0pt,leftmargin=6mm]
+#4
+\end{enumerate}
+\end{multicols}
+\end{tcolorbox}}
+
+\pgfplotsset{guideaxis/.style={axis lines=middle,grid=both,minor tick num=0,major grid style={draw=Line!45},xmin=-4,xmax=5,ymin=-2,ymax=10,xtick distance=1,ytick distance=1,width=8.1cm,height=6.2cm,tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},axis line style={Ink},clip=true}}
+
+\begin{document}
+
+% =========================================================
+% LECCION 1
+% =========================================================
+\lessonheader{01}{Anatomía de la función exponencial}{TealP}{TealD}{Base, exponente, puntos de referencia, asíntota, dominio, recorrido y monotonía.}
+\objective{Analizar una función exponencial a partir de su expresión algebraica y su representación gráfica, reconociendo sus elementos estructurales fundamentales.}
+
+\sectitle{TealD}{1. ¿Qué es una función exponencial?}
+Una \textbf{función exponencial} básica tiene la forma
+\mathline{f(x)=b^x,\qquad b>0,\quad b\neq1.}
+La variable se encuentra en el \textbf{exponente}. La base $b$ es positiva y distinta de $1$ para que la función esté definida para todo número real y presente un comportamiento exponencial no constante.
+
+\begin{keybox}
+\textbf{Idea esencial.} En una función exponencial, cambios iguales en $x$ producen \textbf{multiplicaciones por un mismo factor} en los valores de $f(x)$. Si $x$ aumenta una unidad, entonces $f(x)$ se multiplica por la base $b$.
+\end{keybox}
+
+\sectitle{TealD}{2. Las partes de una expresión exponencial}
+Consideremos $f(x)=3^x$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[font=\bfseries\LARGE,text=Ink] (expr) at (0,0) {$f(x)=3^x$};
+\node[font=\small\bfseries,text=TealD] (base) at (-1,-1.25) {BASE};
+\node[font=\small\bfseries,text=GoldD] (expo) at (2.7,-1.25) {EXPONENTE};
+\node[font=\scriptsize,text=Muted,align=center] (basetxt) at (-1,-2.0) {$3$ determina el factor\\de crecimiento.};
+\node[font=\scriptsize,text=Muted,align=center] (expotxt) at (2.7,-2.0) {$x$ es la variable\\independiente.};
+\draw[->,very thick,TealD] (-1,-1.05) -- (0.8,-.20);
+\draw[->,very thick,GoldD] (2.5,-1.05) -- (1.05,0);
+\end{tikzpicture}
+\end{center}
+
+También es importante recordar que los exponentes pueden ser negativos, fraccionarios o decimales. Por ejemplo,
+\mathline{2^{-2}=\frac14,\qquad 9^{1/2}=3,\qquad 4^{0.5}=2.}
+Por esta razón, la función exponencial está definida para \textbf{todos los números reales} cuando $b>0$.
+\newpage
+\sectitle{TealD}{3. Lectura estructural de la gráfica}
+Comparemos dos funciones básicas: $f(x)=2^x$ y $g(x)=\left(\frac12\right)^x$.
+
+\begin{minipage}[h]{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,xmin=-4,xmax=4,ymin=-.6,ymax=9,width=8.5cm,height=6.2cm,
+xtick distance=1,ytick distance=1,grid=both,major grid style={draw=Line!40},tick label style={font=\scriptsize},clip=true]
+\addplot[domain=-3.2:3.05,samples=180,very thick,TealD] {2^x};
+\addplot[domain=-3.05:3.2,samples=180,very thick,PlumD,dashed] {(0.5)^x};
+\addplot[densely dotted,GoldD,thick] coordinates {(-4,0) (4,0)};
+\addplot[only marks,mark=*,mark size=2pt,TealD] coordinates {(0,1) (1,2)};
+\addplot[only marks,mark=*,mark size=2pt,PlumD] coordinates {(0,1) (1,.5)};
+\node[font=\scriptsize,text=TealD,fill=white,inner sep=1pt] at (axis cs:2.45,6.5) {$2^x$};
+\node[font=\scriptsize,text=PlumD,fill=white,inner sep=1pt] at (axis cs:-2.35,6.2) {$\left(\frac12\right)^x$};
+\node[font=\scriptsize,text=GoldD,fill=white,inner sep=1pt] at (axis cs:2.5,.35) {$y=0$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.42\textwidth}
+\begin{tcolorbox}[enhanced,colback=TealP!28,colframe=TealD,boxrule=.5pt,arc=2mm,
+left=3.2mm,right=3.2mm,top=2.5mm,bottom=2.4mm,borderline north={1.2mm}{0pt}{TealD}]
+{\textcolor{TealD}{\bfseries\small FICHA ESTRUCTURAL}}\par\vspace{1.8mm}
+{\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{TealD}}m{27mm}X@{}}
+Dominio & $\mathbb R$\\
+Recorrido & $]0,+\infty[$\\
+Corte con $y$ & $(0,1)$\\
+Corte con $x$ & No existe\\
+Asíntota & $y=0$\\
+Signo & $f(x)>0$\\
+Si $b>1$ & Creciente\\
+Si $0<b<1$ & Decreciente\\
+\end{tabularx}}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{2mm}
+\textcolor{TealD}{\bfseries Tres puntos que conviene reconocer}\par\vspace{1.2mm}
+Para cualquier función $f(x)=b^x$ se cumple
+\mathline{f(-1)=\frac1b,\qquad f(0)=1,\qquad f(1)=b.}
+Por tanto, los puntos $\left(-1,\frac1b\right)$, $(0,1)$ y $(1,b)$ permiten construir rápidamente un bosquejo de la gráfica.
+
+\sectitle{TealD}{4. La base determina el comportamiento}
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=SageP!34,colframe=SageD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2.3mm,bottom=2.3mm]
+{\textcolor{SageD}{\bfseries $b>1$: CRECIMIENTO}}\par\vspace{1.3mm}
+{\Large $2^x,\;3^x,\;10^x$}\par\vspace{1.4mm}
+{\small Al aumentar $x$, los valores de la función aumentan. La función es creciente en todo $\mathbb R$.}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=PlumP!34,colframe=PlumD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2.3mm,bottom=2.3mm]
+{\textcolor{PlumD}{\bfseries $0<b<1$: DECRECIMIENTO}}\par\vspace{1.3mm}
+{\Large $\left(\frac12\right)^x,\;0.3^x$}\par\vspace{1.4mm}
+{\small Al aumentar $x$, los valores de la función disminuyen. La función es decreciente en todo $\mathbb R$.}
+\end{tcolorbox}
+\end{minipage}
+
+\begin{errorbox}
+\textbf{Error común.} Pensar que una base entre $0$ y $1$ produce valores negativos. No ocurre: si $b>0$, entonces $b^x>0$ para todo $x\in\mathbb R$. La gráfica permanece siempre sobre el eje $x$.
+\end{errorbox}
+
+\sectitle{TealD}{5. ¿Por qué $y=0$ es una asíntota?}
+En $f(x)=2^x$, si $x$ toma valores cada vez más negativos, la función se acerca a cero sin alcanzarlo.
+
+{\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{TealD}}m{21mm}*{5}{>{\centering\arraybackslash}X}@{}}
+\rowcolor{TealP!62}
+$x$ & $0$ & $-1$ & $-2$ & $-3$ & $-4$\\
+$2^x$ & $1$ & $\frac12$ & $\frac14$ & $\frac18$ & $\frac1{16}$\\
+\end{tabularx}}
+
+\begin{keybox}
+\textbf{Lectura conceptual.} Los valores se aproximan a $0$, pero nunca son iguales a $0$. Por eso el eje $x$, cuya ecuación es $y=0$, es una \textbf{asíntota horizontal} de la función exponencial básica.
+\end{keybox}
+
+\begin{guidedexample}{TealD}
+\exampletitle{TealD}{1. Analizar una función exponencial básica}
+\solve{f(x)=3^x}
+\step{Paso 1. Identificamos la base.}{$b=3>1$, por lo tanto la función es creciente.}
+\step{Paso 2. Registramos los datos estructurales.}{El dominio es $\mathbb R$, el recorrido es $]0,+\infty[$ y la asíntota horizontal es $y=0$.}
+\step{Paso 3. Obtenemos puntos de referencia.}{\mathline{f(-1)=\frac13,\qquad f(0)=1,\qquad f(1)=3.}}
+\step{Paso 4. Interpretamos.}{La gráfica corta el eje $y$ en $(0,1)$, no corta el eje $x$ y permanece positiva para todo valor real de $x$.}
+\end{guidedexample}
+
+\begin{guidedexample}{TealD}
+\exampletitle{TealD}{2. La función también admite exponentes fraccionarios y decimales}
+\solve{f(x)=4^x}
+\step{Paso 1. Evaluamos en $x=\frac12$.}{\mathline{f\left(\frac12\right)=4^{1/2}=\sqrt4=2.}}
+\step{Paso 2. Evaluamos en $x=0.5$.}{\mathline{f(0.5)=4^{0.5}=2.}}
+\step{Paso 3. Interpretamos.}{Ambos valores representan el mismo número real. Esto refuerza que el dominio de $4^x$ no se limita a los enteros: es todo $\mathbb R$.}
+\end{guidedexample}
+\newpage
+
+\sectitle{TealD}{6. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.0mm]
+\item En $f(x)=5^x$, identifica la base y verifica las condiciones que debe cumplir.
+\item Calcula $2^{-3}$, $2^0$ y $2^4$.
+\item Calcula $9^{1/2}$ y $27^{2/3}$.
+\item Calcula $4^{0.5}$ y $16^{0.25}$.
+\item Construye una ficha de $f(x)=3^x$: dominio, recorrido, asíntota, intersecciones y monotonía.
+\item Construye una ficha de $g(x)=\left(\frac14\right)^x$.
+\item Determina los puntos de referencia de $f(x)=5^x$ para $x=-1,0,1$.
+\item Compara $2^x$ y $4^x$ en $x=2$ y en $x=-1$. ¿Qué observas?
+\item Explica por qué $h(x)=1^x$ no se considera función exponencial en esta definición.
+\item Explica por qué $(-2)^x$ no define una función exponencial real con dominio $\mathbb R$.
+\item Si $f(x)=a^x$ y $f(3)=64$, determina $a$.
+\item Si $f(x)=a^x$ y $f(-1)=5$, determina $a$.
+\item Ordena de menor a mayor: $2^{-2}$, $2^{-1}$, $2^0$, $2^1$.
+\item Usa una tabla para justificar que $2^x$ se aproxima a $0$ cuando $x$ disminuye.
+\item Bosqueja $f(x)=3^x$ usando al menos cuatro puntos de referencia.
+\item Construye la ficha estructural completa de $f(x)=\left(\frac12\right)^x$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{TealD}{7. Cierre de la lección: 5 preguntas de alternativas}
+\altqwide{1}{Representar}{¿Cuál de las siguientes condiciones debe cumplir la base de $f(x)=b^x$ para definir una función exponencial básica?}{\item $b<0$ \item $b>0$ y $b\neq1$ \item $b\in\mathbb Z$ \item $b>1$ exclusivamente}
+\altqwide{2}{Resolver problemas}{¿Cuál es el valor de $3^{-2}$?}{\item $-9$ \item $-\frac19$ \item $\frac19$ \item $9$}
+\altqwide{3}{Representar}{¿Cuál es el recorrido de $f(x)=2^x$?}{\item $]0,+\infty[$ \item $\mathbb R$ \item $[0,+\infty[$ \item $]-\infty,0[$}
+\altqwide{4}{Argumentar}{¿Qué ocurre con $f(x)=\left(\frac13\right)^x$ cuando $x$ aumenta?}{\item Se mantiene constante. \item Toma valores negativos. \item Crece en todo $\mathbb R$. \item Decrece en todo $\mathbb R$.}
+\altqwide{5}{Resolver problemas}{Si $f(x)=a^x$ y $f(3)=27$, ¿cuál es el valor de $a$?}{\item $2$ \item $3$ \item $9$ \item $27$}
+
+% =========================================================
+% LECCION 2
+% =========================================================
+\newpage
+\lessonheader{02}{Transformaciones y parámetros}{PlumP}{PlumD}{Traslaciones, escala vertical, reflexión, asíntota y lectura de $A\cdot b^{x-h}+k$.}
+\objective{Analizar las transformaciones de una función exponencial y relacionar sus parámetros con la gráfica, la asíntota, el recorrido y la monotonía.}
+
+\sectitle{PlumD}{1. Forma transformada de una función exponencial}
+Una forma especialmente útil para analizar transformaciones es
+\mathline{f(x)=A\cdot b^{x-h}+k,\qquad b>0,\quad b\neq1,\quad A\neq0.}
+Cada parámetro cumple una función distinta.
+
+{\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{PlumD}}m{20mm}m{43mm}X@{}}
+\rowcolor{PlumP!64}
+Parámetro & Efecto principal & Lectura estructural\\
+$A$ & Escala vertical y posible reflexión & Si $A<0$, la gráfica se refleja respecto del eje $x$.\\
+$b$ & Factor exponencial & $b>1$ genera crecimiento básico; $0<b<1$ genera decrecimiento básico.\\
+$h$ & Traslación horizontal & $h>0$: desplaza a la derecha; $h<0$: a la izquierda.\\
+$k$ & Traslación vertical & La asíntota horizontal pasa de $y=0$ a $y=k$.\\
+\end{tabularx}}
+
+\begin{keybox}
+\textbf{Dato fundamental.} En la forma $A\cdot b^{x-h}+k$, la asíntota horizontal se lee directamente: \textbf{$y=k$}. Este dato ocupa en la función exponencial un papel estructural semejante al que cumple el eje de simetría en otras familias de funciones.
+\end{keybox}
+
+\sectitle{PlumD}{2. Ficha estructural de la forma transformada}
+\begin{tcolorbox}[enhanced,colback=PlumP!28,colframe=PlumD,boxrule=.5pt,arc=2mm,left=3.5mm,right=3.5mm,top=2.6mm,bottom=2.6mm,borderline north={1.2mm}{0pt}{PlumD}]
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{PlumD}{\bfseries\small ASÍNTOTA}}\par\vspace{1.4mm}
+{\Large $y=k$}\par\vspace{1.2mm}
+{\small La gráfica se aproxima a esta recta sin alcanzarla.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{PlumD}{\bfseries\small DOMINIO}}\par\vspace{1.4mm}
+{\Large $\mathbb R$}\par\vspace{1.2mm}
+{\small Las traslaciones no restringen los valores de $x$.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{PlumD}{\bfseries\small RECORRIDO}}\par\vspace{1.4mm}
+{\Large $y\gtrless k$}\par\vspace{1.2mm}
+{\small Depende del signo de $A$.}
+\end{minipage}
+\end{tcolorbox}
+
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=SageP!32,colframe=SageD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
+{\textcolor{SageD}{\bfseries Si $A>0$}}\par\vspace{1.4mm}
+{\small La gráfica queda \textbf{sobre} la asíntota.}\par\vspace{1mm}
+{\Large $\operatorname{Rec}(f)=]k,+\infty[$}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=RoseP!30,colframe=RoseD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
+{\textcolor{RoseD}{\bfseries Si $A<0$}}\par\vspace{1.4mm}
+{\small La gráfica queda \textbf{bajo} la asíntota.}\par\vspace{1mm}
+{\Large $\operatorname{Rec}(f)=]-\infty,k[$}
+\end{tcolorbox}
+\end{minipage}
+
+\sectitle{PlumD}{3. Cómo leer la monotonía sin memorizar cuatro casos}
+Primero se observa qué hace la función básica $b^x$. Luego se determina si $A$ refleja la gráfica.
+
+{\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}m{31mm}m{34mm}X@{}}
+\rowcolor{PlumP!64}
+\textcolor{PlumD}{\bfseries Base} & \textcolor{Ink}{\bfseries Signo de $A$} & \textcolor{Ink}{\bfseries Monotonía de $A\cdot b^{x-h}+k$}\\
+$b>1$ & $A>0$ & Creciente\\
+$b>1$ & $A<0$ & Decreciente\\
+$0<b<1$ & $A>0$ & Decreciente\\
+$0<b<1$ & $A<0$ & Creciente\\
+\end{tabularx}}
+
+\sectitle{PlumD}{4. Efecto de $A$: estiramiento, compresión y reflexión}
+\begin{center}
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,xmin=-3,xmax=3,ymin=-1,ymax=9,width=7.2cm,height=5.4cm,xtick distance=1,ytick distance=1,grid=both,major grid style={draw=Line!40},clip=true,tick label style={font=\scriptsize}]
+\addplot[domain=-2.5:2.8,samples=140,very thick,PlumD] {2^x};
+\addplot[domain=-2.5:2.0,samples=140,very thick,GoldD,dashed] {2*2^x};
+\node[font=\scriptsize,text=PlumD,fill=white] at (axis cs:2.2,5.0) {$2^x$};
+\node[font=\scriptsize,text=GoldD,fill=white] at (axis cs:1.3,6.2) {$2\cdot2^x$};
+\end{axis}
+\end{tikzpicture}
+\par{\small $|A|>1$: estiramiento vertical.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,xmin=-3,xmax=3,ymin=-5,ymax=5,width=7.2cm,height=5.4cm,xtick distance=1,ytick distance=1,grid=both,major grid style={draw=Line!40},clip=true,tick label style={font=\scriptsize}]
+\addplot[domain=-2.5:2.2,samples=140,very thick,SageD] {.5*2^x};
+\addplot[domain=-2.5:2.2,samples=140,very thick,RoseD,dashed] {-2^x};
+\node[font=\scriptsize,text=SageD,fill=white] at (axis cs:1.8,2.6) {$\frac12\,2^x$};
+\node[font=\scriptsize,text=RoseD,fill=white] at (axis cs:1.35,-3.5) {$-2^x$};
+\end{axis}
+\end{tikzpicture}
+\par{\small $0<|A|<1$: compresión; $A<0$: reflexión.}
+\end{minipage}
+\end{center}
+
+\begin{guidedexample}{PlumD}
+\exampletitle{PlumD}{1. Leer una función transformada}
+\solve{f(x)=2^{x-3}+4}
+\step{Paso 1. Identificamos los parámetros.}{$A=1$, $b=2$, $h=3$ y $k=4$.}
+\step{Paso 2. Determinamos la asíntota y el recorrido.}{La asíntota es $y=4$. Como $A>0$, la gráfica queda sobre ella y el recorrido es $]4,+\infty[$.}
+\step{Paso 3. Analizamos la monotonía.}{$b=2>1$ y $A>0$, por lo tanto la función es creciente en todo $\mathbb R$.}
+\step{Paso 4. Calculamos el corte con el eje $y$.}{\mathline{f(0)=2^{-3}+4=\frac18+4=\frac{33}{8}.}}
+\end{guidedexample}
+
+\begin{guidedexample}{PlumD}
+\exampletitle{PlumD}{2. Base menor que uno y reflexión}
+\solve{g(x)=-2\left(\frac12\right)^{x+1}+4}
+\step{Paso 1. Leemos los parámetros.}{$A=-2$, $b=\frac12$, $h=-1$ y $k=4$.}
+\step{Paso 2. Asíntota y recorrido.}{La asíntota es $y=4$. Como $A<0$, el recorrido es $]-\infty,4[$.}
+\step{Paso 3. Monotonía.}{La función básica con base $\frac12$ es decreciente; la reflexión producida por $A<0$ invierte ese comportamiento. Por tanto, $g$ es creciente.}
+\step{Paso 4. Intersecciones.}{\mathline{g(0)=-2\left(\frac12\right)+4=3.}}
+Para el corte con $x$, resolvemos $g(x)=0$:
+\mathline{-2\left(\frac12\right)^{x+1}+4=0\Longrightarrow \left(\frac12\right)^{x+1}=2=\left(\frac12\right)^{-1},}
+de donde $x=-2$.
+\end{guidedexample}
+
+\begin{errorbox}
+\textbf{Error común.} Confundir $h$ con el signo que aparece dentro del exponente. En $b^{x+3}$ se tiene $x+3=x-(-3)$, por lo tanto $h=-3$: la traslación es tres unidades hacia la izquierda.
+\end{errorbox}
+
+\sectitle{PlumD}{5. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.0mm]
+\item En $f(x)=2^{x-3}+4$, identifica $A$, $b$, $h$ y $k$.
+\item Determina asíntota, dominio, recorrido y monotonía de $f(x)=2^{x-3}+4$.
+\item Analiza $g(x)=-3\cdot2^x+1$.
+\item Compara $h(x)=\frac12\cdot3^x$ con $3^x$.
+\item Describe las transformaciones que llevan $2^x$ a $2^{x+2}-3$.
+\item Determina la intersección con $y$ de $f(x)=2^{x-1}+3$.
+\item Determina la intersección con $y$ de $g(x)=-2\left(\frac12\right)^{x+1}+4$.
+\item Determina el corte con el eje $x$ de $f(x)=2^x-4$.
+\item Determina el corte con el eje $x$ de $g(x)=-2\left(\frac12\right)^{x+1}+4$.
+\item Determina el recorrido de $f(x)=4-3^x$.
+\item Decide si $f(x)=-5\cdot3^x+2$ es creciente o decreciente.
+\item Decide si $g(x)=-2\left(\frac12\right)^x+1$ es creciente o decreciente.
+\item Escribe una función de base $2$, trasladada una unidad a la derecha y con asíntota $y=3$.
+\item Escribe una función de base $4$, reflejada respecto del eje $x$ y comprimida verticalmente por factor $\frac12$.
+\item Compara $f(x)=2^x$ y $g(x)=3\cdot2^x$: indica qué cambia y qué permanece.
+\item Construye una ficha completa de $g(x)=-2\left(\frac12\right)^{x+1}+4$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{PlumD}{6. Cierre de la lección: 5 preguntas de alternativas}
+\altqwide{1}{Representar}{¿Cuál es la asíntota horizontal de $f(x)=2^{x-3}+4$?}{\item $x=3$ \item $y=3$ \item $y=4$ \item $x=4$}
+\altqwide{2}{Representar}{¿Cuál es el recorrido de $f(x)=-3\cdot2^x+1$?}{\item $]-\infty,1[$ \item $]1,+\infty[$ \item $\mathbb R$ \item $[1,+\infty[$}
+\altqwide{3}{Argumentar}{¿Qué efecto produce el factor $\frac12$ en $g(x)=\frac12\cdot3^x$ respecto de $f(x)=3^x$?}{\item Traslada una unidad abajo. \item Refleja la gráfica. \item Traslada a la derecha. \item Produce una compresión vertical.}
+\altqwide{4}{Argumentar}{La función $g(x)=-2\left(\frac12\right)^x+5$ es:}{\item Decreciente, porque la base es menor que $1$. \item Creciente, porque la reflexión invierte el decrecimiento básico. \item Constante. \item Creciente únicamente para $x>0$.}
+\altqwide{5}{Representar}{¿Cuál es el dominio de $f(x)=4\cdot3^{x+2}-7$?}{\item $]-7,+\infty[$ \item $]0,+\infty[$ \item $\mathbb R$ \item $[-2,+\infty[$}
+
+% =========================================================
+% LECCION 3
+% =========================================================
+\newpage
+\lessonheader{03}{Ecuaciones y reconstrucción}{SageP}{SageD}{Igualación de bases, factorización exponencial y determinación de parámetros.}
+\objective{Resolver ecuaciones exponenciales y determinar funciones exponenciales a partir de condiciones algebraicas o valores conocidos.}
+
+\sectitle{SageD}{1. Resolver ecuaciones cuando podemos usar una misma base}
+La propiedad fundamental es simple:
+\mathline{b^u=b^v\quad\Longrightarrow\quad u=v,\qquad b>0,\ b\neq1.}
+Por eso, antes de operar conviene preguntar: \textbf{¿puedo escribir ambos miembros usando una misma base?}
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{1. Igualar exponentes}
+\solve{2^{x+1}=16}
+\step{Paso 1. Escribimos $16$ como potencia de $2$.}{\mathline{16=2^4.}}
+\step{Paso 2. Igualamos los exponentes.}{\mathline{x+1=4.}}
+\step{Paso 3. Resolvemos.}{\mathline{x=3.}}
+\step{Paso 4. Verificamos.}{\mathline{2^{3+1}=2^4=16.}}
+\end{guidedexample}
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{2. Bases diferentes que pueden transformarse}
+\solve{4^x=8}
+\step{Paso 1. Expresamos ambos números con base $2$.}{\mathline{4^x=(2^2)^x=2^{2x},\qquad 8=2^3.}}
+\step{Paso 2. Igualamos exponentes.}{\mathline{2x=3.}}
+\step{Paso 3. Despejamos.}{\mathline{x=\frac32.}}
+\end{guidedexample}
+
+\sectitle{SageD}{2. Cuando aparece la misma potencia más de una vez}
+En algunas ecuaciones conviene \textbf{factorizar} la potencia común en lugar de intentar igualar bases término a término.
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{3. Factorización exponencial}
+\solve{2^x+2^{x+1}=24}
+\step{Paso 1. Reescribimos $2^{x+1}$.}{\mathline{2^{x+1}=2\cdot2^x.}}
+\step{Paso 2. Factorizamos $2^x$.}{\mathline{2^x+2\cdot2^x=3\cdot2^x=24.}}
+\step{Paso 3. Aislamos la potencia.}{\mathline{2^x=8=2^3.}}
+\step{Paso 4. Igualamos exponentes.}{\mathline{x=3.}}
+\end{guidedexample}
+
+\begin{errorbox}
+\textbf{Error común.} Sumar exponentes porque aparecen sumadas dos potencias. En general, $2^x+2^{x+1}$ \textbf{no} es $2^{2x+1}$. Las leyes de exponentes para sumar exponentes se aplican al \textbf{producto} de potencias de igual base, no a una suma.
+\end{errorbox}
+\newpage
+
+\sectitle{SageD}{3. Razonamiento inverso: determinar la base}
+Si conocemos un valor de la función $f(x)=a^x$, podemos recuperar la base.
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{4. Determinar la base a partir de un punto}
+\solve{f(x)=a^x\quad\text{y}\quad f(3)=27}
+\step{Paso 1. Sustituimos el dato conocido.}{\mathline{a^3=27.}}
+\step{Paso 2. Buscamos la base positiva que cumple la igualdad.}{\mathline{a=3.}}
+\step{Paso 3. Reconstruimos la función.}{\mathline{f(x)=3^x.}}
+\end{guidedexample}
+
+\sectitle{SageD}{4. Reconstruir un modelo $f(x)=C\cdot a^x$}
+Cuando existe un factor inicial $C$, el valor $f(0)$ permite encontrarlo inmediatamente:
+\mathline{f(0)=C\cdot a^0=C.}
+Luego, otro punto permite determinar la base $a$.
+
+\begin{guidedexample}{SageD}
+\exampletitle{SageD}{5. Determinar $C$ y $a$ desde dos datos}
+\solve{f(x)=C\cdot a^x,\qquad f(0)=4,\qquad f(2)=36}
+\step{Paso 1. Usamos $f(0)$.}{\mathline{C=4.}}
+\step{Paso 2. Usamos $f(2)=36$.}{\mathline{4a^2=36\Longrightarrow a^2=9.}}
+Como la base debe ser positiva, $a=3$.
+\step{Paso 3. Escribimos la función.}{\mathline{f(x)=4\cdot3^x.}}
+\end{guidedexample}
+
+\sectitle{SageD}{5. Cuando no existe una base común sencilla}
+Por ejemplo, $7^{x-2}=5$ no permite escribir $5$ como una potencia sencilla de $7$. En cursos donde ya se han estudiado logaritmos, se puede usar
+\mathline{x-2=\log_7(5)\quad\Longrightarrow\quad x=2+\log_7(5).}
+También puede escribirse $\log_7(5)=\dfrac{\ln5}{\ln7}$. Esta herramienta conecta directamente las funciones exponencial y logarítmica, que son inversas entre sí.
+
+\sectitle{SageD}{6. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.0mm]
+\item Resuelve $2^x=32$.
+\item Resuelve $3^{x-1}=27$.
+\item Resuelve $5^{2x}=125$.
+\item Resuelve $4^x=8$.
+\item Resuelve $9^{x+1}=27$.
+\item Resuelve $2^x+2^{x+1}=24$.
+\item Resuelve $3^{x+1}-3^x=18$.
+\item Resuelve $5^{x-1}=\dfrac1{25}$.
+\item Si $f(x)=a^x$ y $f(4)=81$, determina $a$.
+\item Si $f(x)=a^x$ y $f(-2)=16$, determina $a$.
+\item Si $f(x)=C\cdot2^x$ y $f(0)=6$, determina $C$.
+\item Si $f(x)=C\cdot3^x$ y $f(2)=45$, determina $C$.
+\item Determina $C$ y $a$ si $f(x)=C\cdot a^x$, $f(0)=4$ y $f(2)=36$.
+\item Determina $C$ y $a$ si $f(x)=C\cdot a^x$, $f(1)=10$ y $f(3)=90$.
+\item Expresa la solución exacta de $7^{x-2}=5$ usando logaritmos.
+\item Resuelve $2^{2x}-5\cdot2^x+4=0$ usando la sustitución $u=2^x$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{SageD}{7. Cierre de la lección: 5 preguntas de alternativas}
+\altqwide{1}{Resolver problemas}{¿Cuál es la solución de $2^{x+1}=16$?}{\item $x=1$ \item $x=2$ \item $x=4$ \item $x=3$}
+\altqwide{2}{Resolver problemas}{¿Cuál es la solución de $4^x=8$?}{\item $x=\frac12$ \item $x=\frac32$ \item $x=2$ \item $x=3$}
+\altqwide{3}{Resolver problemas}{¿Cuál es la solución de $3^{2x-1}=\frac1{27}$?}{\item $x=-2$ \item $x=0$ \item $x=-1$ \item $x=1$}
+\altqwide{4}{Modelar}{Si $f(x)=a^x$ y $f(2)=25$, ¿cuál es la base $a$?}{\item $5$ \item $10$ \item $\sqrt{25^2}$ \item $25$}
+\altqwide{5}{Representar}{Si $f(x)=C\cdot2^x$ y $f(0)=7$, entonces $C$ es:}{\item $1$ \item $2$ \item $14$ \item $7$}
+
+% =========================================================
+% LECCION 4
+% =========================================================
+\newpage
+\lessonheader{04}{Modelación exponencial}{TerraP}{TerraD}{Valor inicial, factor de cambio, crecimiento, decrecimiento, duplicación y base $e$.}
+\objective{Modelar situaciones de crecimiento y decrecimiento exponencial, interpretando el valor inicial, el factor multiplicativo y los parámetros del modelo.}
+
+\sectitle{TerraD}{1. La estructura de un modelo exponencial}
+Una gran cantidad de fenómenos pueden representarse mediante
+\mathline{Q(t)=Q_0\cdot a^t.}
+Aquí $Q_0$ representa el \textbf{valor inicial} y $a$ es el \textbf{factor de cambio por período}.
+
+\begin{tcolorbox}[enhanced,colback=TerraP!28,colframe=TerraD,boxrule=.5pt,arc=2mm,left=3.5mm,right=3.5mm,top=2.6mm,bottom=2.6mm,borderline north={1.2mm}{0pt}{TerraD}]
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{TerraD}{\bfseries\small VALOR INICIAL}}\par\vspace{1.3mm}
+{\Large $Q_0$}\par\vspace{1mm}
+{\small Es $Q(0)$.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{TerraD}{\bfseries\small CRECIMIENTO}}\par\vspace{1.3mm}
+{\Large $a=1+r$}\par\vspace{1mm}
+{\small Si aumenta una tasa $r$.}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.30\textwidth}
+\centering
+{\textcolor{TerraD}{\bfseries\small DECRECIMIENTO}}\par\vspace{1.3mm}
+{\Large $a=1-r$}\par\vspace{1mm}
+{\small Si disminuye una tasa $r$.}
+\end{minipage}
+\end{tcolorbox}
+
+\begin{keybox}
+\textbf{Atención con los porcentajes.} Un crecimiento del $8\%$ no significa multiplicar por $0.08$, sino por $1.08$. Una disminución del $8\%$ significa conservar el $92\%$, es decir, multiplicar por $0.92$.
+\end{keybox}
+
+\sectitle{TerraD}{2. Crecimiento porcentual}
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{1. Construir un modelo de crecimiento}
+Una población inicial de $400$ organismos aumenta un $25\%$ cada hora.
+\step{Paso 1. Identificamos el valor inicial.}{$Q_0=400$.}
+\step{Paso 2. Convertimos la tasa en factor.}{\mathline{a=1+0.25=1.25.}}
+\step{Paso 3. Construimos el modelo.}{\mathline{Q(t)=400(1.25)^t.}}
+\step{Paso 4. Evaluamos a las tres horas.}{\mathline{Q(3)=400(1.25)^3=781.25.}}
+En un contexto de conteo, se interpretaría aproximadamente como $781$ organismos.
+\end{guidedexample}
+
+\sectitle{TerraD}{3. Decrecimiento porcentual}
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{2. Modelar depreciación}
+Un equipo tiene un valor inicial de $\$2\,400\,000$ y conserva cada año el $82\%$ de su valor.
+\step{Paso 1. Identificamos el valor inicial.}{$V_0=2\,400\,000$.}
+\step{Paso 2. Identificamos el factor de permanencia.}{$a=0.82$.}
+\step{Paso 3. Escribimos el modelo.}{\mathline{V(t)=2\,400\,000(0.82)^t.}}
+\step{Paso 4. Interpretamos.}{Como $0<a<1$, el valor disminuye exponencialmente con el tiempo.}
+\end{guidedexample}
+
+\sectitle{TerraD}{4. Duplicación y vida media}
+Si una cantidad se \textbf{duplica} cada $T$ unidades de tiempo, un modelo conveniente es
+\mathline{Q(t)=Q_0\cdot2^{t/T}.}
+Si una cantidad se reduce a la \textbf{mitad} cada $T$ unidades,
+\mathline{Q(t)=Q_0\left(\frac12\right)^{t/T}.}
+
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=SageP!34,colframe=SageD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2.2mm,bottom=2.2mm]
+{\textcolor{SageD}{\bfseries DUPLICACIÓN}}\par\vspace{1.4mm}
+$Q_0\to2Q_0\to4Q_0\to8Q_0$\par\vspace{1mm}
+{\small Cada intervalo $T$ multiplica la cantidad por $2$.}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[h]{0.48\textwidth}
+\centering
+\begin{tcolorbox}[enhanced,colback=PlumP!34,colframe=PlumD,boxrule=.45pt,arc=1.8mm,left=3mm,right=3mm,top=2.2mm,bottom=2.2mm]
+{\textcolor{PlumD}{\bfseries VIDA MEDIA}}\par\vspace{1.4mm}
+$Q_0\to\frac{Q_0}{2}\to\frac{Q_0}{4}\to\frac{Q_0}{8}$\par\vspace{1mm}
+{\small Cada intervalo $T$ multiplica la cantidad por $\frac12$.}
+\end{tcolorbox}
+\end{minipage}
+
+\sectitle{TerraD}{5. El número $e$: una base especial}
+La constante
+\mathline{e\approx2.71828}
+aparece de manera natural en modelos de crecimiento y decrecimiento continuo. Una forma frecuente es
+\mathline{Q(t)=Q_0e^{kt}.}
+Si $k>0$, el modelo representa crecimiento; si $k<0$, representa decrecimiento. Esta forma será especialmente útil al trabajar posteriormente con logaritmos naturales.
+
+\begin{guidedexample}{TerraD}
+\exampletitle{TerraD}{3. Interpretar un modelo con base $e$}
+\solve{Q(t)=500e^{-0.12t}}
+\step{Paso 1. Identificamos el valor inicial.}{\mathline{Q(0)=500e^0=500.}}
+\step{Paso 2. Observamos el parámetro $k$.}{$k=-0.12<0$, por lo tanto el modelo representa decrecimiento.}
+\step{Paso 3. Interpretamos estructuralmente.}{La cantidad permanece positiva y se aproxima a $0$ a medida que aumenta el tiempo.}
+\end{guidedexample}
+
+\sectitle{TerraD}{6. Ejercitación de desarrollo}
+\worknote
+\vspace{1mm}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=3.0mm]
+\item Una cantidad inicial de $800$ aumenta un $12\%$ anual. Escribe el modelo.
+\item Una cantidad inicial de $2500$ disminuye un $8\%$ anual. Escribe el modelo.
+\item Una población inicial de $120$ se duplica cada $3$ horas. Modela la situación.
+\item Una cantidad inicial de $640$ se reduce a la mitad cada $5$ días. Modela la situación.
+\item En $Q(t)=1500(1.06)^t$, identifica valor inicial y tasa de crecimiento.
+\item Calcula el valor después de $4$ períodos en $Q(t)=2000(1.05)^t$.
+\item Un equipo de $\$5\,000\,000$ conserva el $80\%$ de su valor cada año. Calcula su valor después de $3$ años.
+\item Evalúa $Q(3)$ para $Q(t)=400(1.25)^t$.
+\item Si $Q(0)=300$ y $Q(1)=360$, construye un modelo $Q(t)=Q_0a^t$.
+\item Si $Q(0)=500$ y $Q(2)=720$, determina el factor $a$ y construye el modelo.
+\item Compara $A(t)=1000(1.10)^t$ y $B(t)=1200(1.05)^t$ en $t=3$.
+\item Interpreta $Q(t)=75(0.90)^t$: valor inicial y porcentaje de disminución.
+\item Interpreta $Q(t)=200e^{0.04t}$.
+\item Interpreta $Q(t)=500e^{-0.12t}$.
+\item Construye un modelo para una cantidad inicial de $900$ que aumenta $3.5\%$ por período.
+\item Determina el tiempo necesario para que $Q(t)=100\cdot2^{t/4}$ alcance $800$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\sectitle{TerraD}{7. Cierre de la lección: 5 preguntas de alternativas}
+\altqwide{1}{Modelar}{Una cantidad aumenta un $8\%$ por período. ¿Cuál es el factor exponencial correcto?}{\item $1.08$ \item $0.08$ \item $0.92$ \item $8$}
+\altqwide{2}{Modelar}{Una cantidad disminuye un $15\%$ por período. ¿Cuál es el factor que debe utilizarse?}{\item $1.15$ \item $0.15$ \item $1.85$ \item $0.85$}
+\altqwide{3}{Representar}{En $Q(t)=500(1.2)^t$, ¿qué representa el número $500$?}{\item La tasa de crecimiento. \item El valor inicial. \item El valor después de un período. \item El tiempo de duplicación.}
+\altqwide{4}{Modelar}{Una cantidad inicial de $120$ se duplica cada $4$ horas. ¿Cuál modelo es correcto?}{\item $120\cdot4^{t/2}$ \item $120\cdot2^{4t}$ \item $120\cdot2^{t/4}$ \item $120(1.04)^t$}
+\altqwide{5}{Argumentar}{En $Q(t)=Q_0e^{0.03t}$, ¿qué tipo de comportamiento representa el exponente $0.03t$?}{\item Crecimiento exponencial \item Decrecimiento exponencial \item Función constante \item No puede determinarse}
+
+% =========================================================
+% SOLUCIONARIO
+% =========================================================
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Ink] (current page.north west) rectangle ([yshift=-15mm]current page.north east);
+\node[anchor=west,text=white,font=\bfseries\LARGE] at ([xshift=14mm,yshift=-8mm]current page.north west) {Solucionario};
+\end{tikzpicture}
+\vspace{7mm}
+
+\sectitle{TealD}{Lección 1. Anatomía de la función exponencial}
+\begin{solutionbox}\solhead{1}{Representar}{Baja}{--}\textbf{Resolución.} En $f(x)=5^x$, la base es $5$. Cumple $5>0$ y $5\neq1$, por lo que define una función exponencial básica.\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Resolver problemas}{Baja}{--}\textbf{Resolución.} $2^{-3}=\frac1{2^3}=\frac18$, $2^0=1$ y $2^4=16$.\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Resolver problemas}{Media}{--}\textbf{Resolución.} $9^{1/2}=\sqrt9=3$ y $27^{2/3}=(\sqrt[3]{27})^2=3^2=9$.\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Resolver problemas}{Media}{--}\textbf{Resolución.} $4^{0.5}=4^{1/2}=2$ y $16^{0.25}=16^{1/4}=2$.\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Representar}{Media}{--}\textbf{Resolución.} Para $3^x$: dominio $\mathbb R$; recorrido $]0,+\infty[$; asíntota $y=0$; corte con $y$: $(0,1)$; no corta $x$; es creciente porque $3>1$.\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Representar}{Media}{--}\textbf{Resolución.} Para $\left(\frac14\right)^x$: dominio $\mathbb R$; recorrido $]0,+\infty[$; asíntota $y=0$; corte con $y$: $(0,1)$; no corta $x$; es decreciente porque $0<\frac14<1$.\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Representar}{Baja}{--}\textbf{Resolución.} $5^{-1}=\frac15$, $5^0=1$ y $5^1=5$. Los puntos son $(-1,\frac15)$, $(0,1)$ y $(1,5)$.\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Argumentar}{Media}{--}\textbf{Resolución.} En $x=2$: $2^2=4$ y $4^2=16$. En $x=-1$: $2^{-1}=\frac12$ y $4^{-1}=\frac14$. Una base mayor crece más rápido hacia la derecha, pero produce valores más pequeños para exponentes negativos.\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Argumentar}{Media}{--}\textbf{Resolución.} $1^x=1$ para todo $x$, por lo que es una función constante. Por eso se excluye la base $b=1$.\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Argumentar}{Media}{--}\textbf{Resolución.} Una base negativa no permite obtener valores reales para todos los exponentes reales; por ejemplo, $(-2)^{1/2}$ no es real. Por eso se exige $b>0$.\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Resolver problemas}{Media}{--}\textbf{Resolución.} $a^3=64$. Como $a>0$, $a=4$.\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Resolver problemas}{Media}{--}\textbf{Resolución.} $a^{-1}=5\Rightarrow\frac1a=5\Rightarrow a=\frac15$.\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Representar}{Baja}{--}\textbf{Resolución.} $2^{-2}=\frac14$, $2^{-1}=\frac12$, $2^0=1$, $2^1=2$. Por tanto, $\frac14<\frac12<1<2$.\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Argumentar}{Media}{--}\textbf{Resolución.} Por ejemplo, para $x=-1,-2,-3,-4$, los valores son $\frac12,\frac14,\frac18,\frac1{16}$. Se hacen cada vez menores y positivos, aproximándose a $0$ sin alcanzarlo.\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Representar}{Media}{--}\textbf{Resolución.} Puede usarse $(-1,\frac13)$, $(0,1)$, $(1,3)$ y $(2,9)$. La curva es creciente y se aproxima a $y=0$ hacia la izquierda.\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Representar}{Media}{--}\textbf{Resolución.} Para $\left(\frac12\right)^x$: dominio $\mathbb R$; recorrido $]0,+\infty[$; asíntota $y=0$; corte con $y$ $(0,1)$; no hay corte con $x$; es positiva y decreciente.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 1}{Representar}{Baja}{B}\textbf{Justificación.} La base debe cumplir $b>0$ y $b\neq1$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 2}{Resolver problemas}{Baja}{C}\textbf{Justificación.} $3^{-2}=\frac1{9}$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 3}{Representar}{Baja}{A}\textbf{Justificación.} $2^x$ siempre es positiva, por lo que su recorrido es $]0,+\infty[$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 4}{Argumentar}{Baja}{D}\textbf{Justificación.} Una base entre $0$ y $1$ genera una función decreciente.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 5}{Resolver problemas}{Baja}{B}\textbf{Justificación.} $a^3=27$, de modo que $a=3$.\end{solutionbox}
+
+\newpage
+\sectitle{PlumD}{Lección 2. Transformaciones y parámetros}
+\begin{solutionbox}\solhead{1}{Representar}{Baja}{--}\textbf{Resolución.} $A=1$, $b=2$, $h=3$ y $k=4$.\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Representar}{Media}{--}\textbf{Resolución.} Asíntota $y=4$; dominio $\mathbb R$; recorrido $]4,+\infty[$; creciente porque $b=2>1$ y $A>0$.\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Representar}{Media}{--}\textbf{Resolución.} En $-3\cdot2^x+1$: $A=-3$, $b=2$, $h=0$, $k=1$. Asíntota $y=1$, dominio $\mathbb R$, recorrido $]-\infty,1[$ y es decreciente.\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Argumentar}{Media}{--}\textbf{Resolución.} Multiplicar por $\frac12$ comprime verticalmente todos los valores respecto de $3^x$. La asíntota $y=0$, el dominio y la monotonía no cambian.\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Representar}{Baja}{--}\textbf{Resolución.} $2^{x+2}-3$ corresponde a trasladar $2^x$ dos unidades a la izquierda y tres unidades hacia abajo.\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Resolver problemas}{Media}{--}\textbf{Resolución.} $f(0)=2^{-1}+3=\frac12+3=\frac72$. El corte es $(0,\frac72)$.\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Resolver problemas}{Media}{--}\textbf{Resolución.} $g(0)=-2\cdot\frac12+4=3$. El corte es $(0,3)$.\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Resolver problemas}{Media}{--}\textbf{Resolución.} $2^x-4=0\Rightarrow2^x=4=2^2$, por tanto $x=2$.\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Resolver problemas}{Media}{--}\textbf{Resolución.} $-2(\frac12)^{x+1}+4=0\Rightarrow(\frac12)^{x+1}=2=(\frac12)^{-1}$, por tanto $x=-2$.\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Representar}{Media}{--}\textbf{Resolución.} $4-3^x=-3^x+4$ tiene $A=-1$ y $k=4$. Su recorrido es $]-\infty,4[$.\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Argumentar}{Media}{--}\textbf{Resolución.} $3^x$ es creciente, pero $A=-5$ refleja la gráfica; por tanto, la función es decreciente.\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Argumentar}{Media}{--}\textbf{Resolución.} $(\frac12)^x$ es decreciente y $A=-2$ refleja la gráfica; por tanto, $g$ es creciente.\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Modelar}{Media}{--}\textbf{Resolución.} Una posibilidad es $f(x)=2^{x-1}+3$. Tiene base $2$, desplazamiento a la derecha de $1$ y asíntota $y=3$.\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Modelar}{Media}{--}\textbf{Resolución.} Una posibilidad es $f(x)=-\frac12\cdot4^x$. El signo negativo refleja y $|A|=\frac12$ comprime verticalmente.\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Argumentar}{Media}{--}\textbf{Resolución.} $g(x)=3f(x)$ triplica los valores de $f$. Ambas tienen dominio $\mathbb R$, asíntota $y=0$, recorrido positivo y son crecientes.\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Representar}{Alta}{--}\textbf{Resolución.} $A=-2$, $b=\frac12$, $h=-1$, $k=4$; asíntota $y=4$; dominio $\mathbb R$; recorrido $]-\infty,4[$; creciente; corte con $y$: $(0,3)$; corte con $x$: $(-2,0)$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 1}{Representar}{Baja}{C}\textbf{Justificación.} En $A\cdot b^{x-h}+k$, la asíntota es $y=k=4$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 2}{Representar}{Media}{A}\textbf{Justificación.} Como $A=-3<0$ y $k=1$, la gráfica queda por debajo de $y=1$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 3}{Argumentar}{Baja}{D}\textbf{Justificación.} Multiplicar por $\frac12$ produce compresión vertical.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 4}{Argumentar}{Media}{B}\textbf{Justificación.} La base menor que $1$ genera decrecimiento y el signo negativo refleja, transformándolo en crecimiento.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 5}{Representar}{Baja}{C}\textbf{Justificación.} Toda función exponencial transformada de este tipo mantiene dominio $\mathbb R$.\end{solutionbox}
+
+\newpage
+\sectitle{SageD}{Lección 3. Ecuaciones y reconstrucción}
+\begin{solutionbox}\solhead{1}{Resolver problemas}{Baja}{--}\textbf{Resolución.} $2^x=32=2^5$, luego $x=5$.\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Resolver problemas}{Baja}{--}\textbf{Resolución.} $3^{x-1}=27=3^3$, así $x-1=3$ y $x=4$.\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Resolver problemas}{Media}{--}\textbf{Resolución.} $5^{2x}=125=5^3$, entonces $2x=3$ y $x=\frac32$.\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Resolver problemas}{Media}{--}\textbf{Resolución.} $4^x=8\Rightarrow2^{2x}=2^3$, por tanto $x=\frac32$.\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Resolver problemas}{Media}{--}\textbf{Resolución.} $9^{x+1}=27\Rightarrow3^{2x+2}=3^3$. Así $2x+2=3$ y $x=\frac12$.\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Resolver problemas}{Media}{--}\textbf{Resolución.} $2^x+2\cdot2^x=3\cdot2^x=24$, de modo que $2^x=8$ y $x=3$.\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Resolver problemas}{Media}{--}\textbf{Resolución.} $3^{x+1}-3^x=3\cdot3^x-3^x=2\cdot3^x=18$. Entonces $3^x=9$ y $x=2$.\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Resolver problemas}{Media}{--}\textbf{Resolución.} $5^{x-1}=\frac1{25}=5^{-2}$, por lo tanto $x-1=-2$ y $x=-1$.\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Resolver problemas}{Media}{--}\textbf{Resolución.} $a^4=81=3^4$. Como $a>0$, $a=3$.\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Resolver problemas}{Media}{--}\textbf{Resolución.} $a^{-2}=16\Rightarrow a^2=\frac1{16}$. Como $a>0$, $a=\frac14$.\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Representar}{Baja}{--}\textbf{Resolución.} $f(0)=C\cdot2^0=C$, por tanto $C=6$.\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Resolver problemas}{Baja}{--}\textbf{Resolución.} $45=C\cdot3^2=9C$, luego $C=5$.\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Modelar}{Media}{--}\textbf{Resolución.} $f(0)=C=4$. Luego $36=4a^2$, así $a^2=9$ y $a=3$. Entonces $f(x)=4\cdot3^x$.\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Modelar}{Alta}{--}\textbf{Resolución.} $Ca=10$ y $Ca^3=90$. Al dividir, $a^2=9$, así $a=3$. Luego $C=\frac{10}{3}$.\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Resolver problemas}{Alta}{--}\textbf{Resolución.} $7^{x-2}=5\Rightarrow x-2=\log_7(5)$. Por tanto, $x=2+\log_7(5)=2+\frac{\ln5}{\ln7}$.\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Resolver problemas}{Alta}{--}\textbf{Resolución.} Sea $u=2^x>0$. Entonces $u^2-5u+4=0=(u-1)(u-4)$. Así $u=1$ o $u=4$. De $2^x=1$ resulta $x=0$; de $2^x=4$ resulta $x=2$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 1}{Resolver problemas}{Baja}{D}\textbf{Justificación.} $2^{x+1}=2^4$ implica $x=3$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 2}{Resolver problemas}{Media}{B}\textbf{Justificación.} $4^x=8\Rightarrow2^{2x}=2^3$, así $x=\frac32$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 3}{Resolver problemas}{Media}{C}\textbf{Justificación.} $\frac1{27}=3^{-3}$, por lo que $2x-1=-3$ y $x=-1$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 4}{Modelar}{Baja}{A}\textbf{Justificación.} $a^2=25$ y la base es positiva, de modo que $a=5$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 5}{Representar}{Baja}{D}\textbf{Justificación.} $f(0)=C\cdot2^0=C=7$.\end{solutionbox}
+
+\newpage
+\sectitle{TerraD}{Lección 4. Modelación exponencial}
+\begin{solutionbox}\solhead{1}{Modelar}{Baja}{--}\textbf{Resolución.} Factor $1+0.12=1.12$. Modelo: $Q(t)=800(1.12)^t$.\end{solutionbox}
+\begin{solutionbox}\solhead{2}{Modelar}{Baja}{--}\textbf{Resolución.} Se conserva el $92\%$: $Q(t)=2500(0.92)^t$.\end{solutionbox}
+\begin{solutionbox}\solhead{3}{Modelar}{Media}{--}\textbf{Resolución.} Si se duplica cada $3$ horas, $Q(t)=120\cdot2^{t/3}$.\end{solutionbox}
+\begin{solutionbox}\solhead{4}{Modelar}{Media}{--}\textbf{Resolución.} Si se reduce a la mitad cada $5$ días, $Q(t)=640(\frac12)^{t/5}$.\end{solutionbox}
+\begin{solutionbox}\solhead{5}{Representar}{Baja}{--}\textbf{Resolución.} Valor inicial: $1500$. Factor $1.06$, por lo tanto la tasa de crecimiento es $6\%$.\end{solutionbox}
+\begin{solutionbox}\solhead{6}{Resolver problemas}{Media}{--}\textbf{Resolución.} $Q(4)=2000(1.05)^4\approx2000(1.21550625)=2431.01$.\end{solutionbox}
+\begin{solutionbox}\solhead{7}{Resolver problemas}{Media}{--}\textbf{Resolución.} $V(3)=5\,000\,000(0.8)^3=5\,000\,000(0.512)=2\,560\,000$.\end{solutionbox}
+\begin{solutionbox}\solhead{8}{Resolver problemas}{Media}{--}\textbf{Resolución.} $Q(3)=400(1.25)^3=781.25$.\end{solutionbox}
+\begin{solutionbox}\solhead{9}{Modelar}{Media}{--}\textbf{Resolución.} $Q_0=300$ y $a=\frac{360}{300}=1.2$. Modelo: $Q(t)=300(1.2)^t$.\end{solutionbox}
+\begin{solutionbox}\solhead{10}{Modelar}{Alta}{--}\textbf{Resolución.} $720=500a^2$, así $a^2=1.44$ y $a=1.2$. Modelo: $Q(t)=500(1.2)^t$.\end{solutionbox}
+\begin{solutionbox}\solhead{11}{Resolver problemas}{Media}{--}\textbf{Resolución.} $A(3)=1000(1.1)^3=1331$. $B(3)=1200(1.05)^3=1389.15$. En $t=3$, $B$ es mayor.\end{solutionbox}
+\begin{solutionbox}\solhead{12}{Representar}{Baja}{--}\textbf{Resolución.} Valor inicial $75$. Como el factor es $0.90$, disminuye un $10\%$ por período.\end{solutionbox}
+\begin{solutionbox}\solhead{13}{Argumentar}{Media}{--}\textbf{Resolución.} $Q_0=200$ y $k=0.04>0$, por lo tanto representa crecimiento exponencial continuo.\end{solutionbox}
+\begin{solutionbox}\solhead{14}{Argumentar}{Media}{--}\textbf{Resolución.} $Q_0=500$ y $k=-0.12<0$, por lo tanto representa decrecimiento exponencial continuo.\end{solutionbox}
+\begin{solutionbox}\solhead{15}{Modelar}{Baja}{--}\textbf{Resolución.} Factor $1+0.035=1.035$. Modelo: $Q(t)=900(1.035)^t$.\end{solutionbox}
+\begin{solutionbox}\solhead{16}{Resolver problemas}{Media}{--}\textbf{Resolución.} $100\cdot2^{t/4}=800\Rightarrow2^{t/4}=8=2^3$. Entonces $t/4=3$ y $t=12$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 1}{Modelar}{Baja}{A}\textbf{Justificación.} Aumentar $8\%$ equivale a multiplicar por $1+0.08=1.08$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 2}{Modelar}{Baja}{D}\textbf{Justificación.} Se conserva $100\%-15\%=85\%$, es decir, factor $0.85$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 3}{Representar}{Baja}{B}\textbf{Justificaci\input{Función logaritmo}ón.} Al evaluar en $t=0$, $Q(0)=500$.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 4}{Modelar}{Media}{C}\textbf{Justificación.} Cada $4$ horas el exponente aumenta en $1$, por lo que el factor se duplica.\end{solutionbox}
+\begin{solutionbox}\solhead{Alt. 5}{Argumentar}{Baja}{A}\textbf{Justificación.} $0.03>0$, por lo tanto $e^{0.03t}$ modela crecimiento.\end{solutionbox}
+
+\end{document}
+
+
+añade características de la función potencia tu.
+
+
+todos los codigos y guías adjuntos corresponden a todo el eje de álgebra. Puedes hacer el mismo trabajo que con el eje de números, desglozar ejercicios por nivel de dificultad y curso, ajustando los ejercicios según el nivel al cual está enfocado. 
+
+se entiende? Responde esto antes de continuar .

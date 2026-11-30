@@ -1,0 +1,620 @@
+\documentclass[letterpape, 11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\usepackage{vmargin}
+\setmargins{2.5cm}       % Margen izquierdo
+{2.5cm}                    % Margen superior
+{16cm}                   % Anchura del texto
+{23.42cm}                % Altura del texto
+{14.5 pt}                % Altura de los encabezados
+{0.8cm}                  % Espacio entre texto y encabezado
+{1 pt}                   % Altura del pie de página
+{0.5cm}                  % Espacio entre texto y pie de página 
+
+\begin{document}
+	
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.} 
+	\end{flushleft}
+	
+	\begin{center}  
+		\textbf{\textbf{\Large Ficha de trabajo N$^\circ1$: Técnicas de conteo}}
+		
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:} $3^\circ$ Medio}}
+
+
+\end{flushleft}
+
+\begin{itemize}
+    \item \textbf{OA 1: Aplicar técnicas de conteo, como el principio de adición, el principio de multiplicación, permutaciones, combinaciones y variaciones, para determinar la cantidad de resultados posibles en diferentes situaciones problemáticas, con y sin repetición, justificando la elección del procedimiento utilizado.}
+
+
+\end{itemize}
+\bigskip
+
+\section*{Técnicas de conteo}
+
+Las \textbf{técnicas de conteo} son métodos sistemáticos que permiten determinar la \textbf{cantidad total de resultados posibles} en una situación, sin necesidad de enumerar cada caso. Estas técnicas son fundamentales en combinatoria y probabilidad, y permiten resolver problemas de manera eficiente.
+
+\subsection*{1. Principio de la multiplicación (Regla del producto)}
+
+Si una acción puede realizarse de $m$ formas, y una segunda acción puede realizarse de $n$ formas, entonces ambas acciones pueden realizarse en $m \cdot n$ formas distintas.
+\bigskip
+
+\textbf{\textit{Ejemplo:}} Si se tienen 3 camisas y 2 pantalones, se pueden formar $3 \cdot 2 = 6$ combinaciones distintas de vestimenta.
+
+\subsection*{2. Principio de la adición (Regla de la suma)}
+
+Si una tarea puede realizarse de $m$ formas, y otra tarea distinta puede realizarse de $n$ formas, entonces se pueden realizar \textbf{alguna de las dos} en $m + n$ formas, siempre que no se solapen.
+\bigskip
+
+\textbf{\textit{Ejemplo:}} Si hay 4 maneras de tomar desayuno y 3 maneras diferentes de tomar once (pero no ambas), entonces hay $4 + 3 = 7$ formas de elegir una comida.
+
+\subsection*{3. Permutaciones}
+Una \textbf{permutación} es un ordenamiento de elementos. La cantidad de formas en que se pueden ordenar $n$ elementos distintos es:
+
+\[
+P(n) = n!
+\]
+
+Si se desea ordenar solo $k$ elementos de un total de $n$ (sin repetición):
+
+\[
+P(n,k) = \dfrac{n!}{(n-k)!}
+\]
+ 
+\textit{\textbf{Ejemplo 1 (sin repetición):}}  
+¿Cuántas formas hay de ordenar a 5 personas en una fila?
+
+\[
+P(5) = 5! = 120
+\]
+\newpage
+
+\textbf{Ejemplo 2 (con repetición):}  
+¿Cuántas permutaciones pueden formarse con las letras de la palabra \textbf{PAPA}?
+
+\[
+P_{\text{rep}}(4;2,2) = \dfrac{4!}{2! \cdot 2!} = \dfrac{24}{4} = 6
+\]
+
+
+\subsection*{4. Variaciones}
+Las \textbf{variaciones} (también llamadas arreglos) son selecciones de $k$ elementos de un total de $n$, donde \textbf{sí importa el orden}:
+
+\[
+V(n,k) = \dfrac{n!}{(n-k)!}
+\]
+
+Si los elementos pueden repetirse, se usan variaciones con repetición:
+
+\[
+V_{\text{rep}}(n,k) = n^k
+\]
+
+\textbf{Ejemplo 1 (sin repetición):}  
+¿Cuántas claves de 3 dígitos diferentes se pueden formar usando los dígitos del 1 al 9?
+
+\[
+V(9,3) = \dfrac{9!}{(9 - 3)!} = \dfrac{9!}{6!} = 504
+\]
+
+\textbf{Ejemplo 2 (con repetición):}  
+¿Cuántas claves de 3 dígitos se pueden formar usando los dígitos del 1 al 9?
+
+\[
+V_{\text{rep}}(9,3) = 9^3 = 729
+\]
+\subsection*{5. Combinaciones}
+
+Las \textbf{combinaciones} son selecciones de $k$ elementos de un total de $n$, donde \textbf{no importa el orden}.
+
+\[
+C(n, k) = \binom{n}{k} = \dfrac{n!}{k!(n-k)!}
+\]
+
+Si los elementos \textbf{pueden repetirse}, se usan combinaciones con repetición:
+
+\[
+C_{\text{rep}}(n, k) = \binom{n+k-1}{k}=\dfrac{(n+k-1)!}{(n-1)!\cdot k!}
+\]
+\bigskip
+
+\textbf{Ejemplo 1 (sin repetición):}  
+De un grupo de 10 estudiantes, ¿de cuántas formas se pueden elegir 4 para formar un grupo?
+
+\[
+C(10,4) = \dfrac{10!}{4!(10 - 4)!} = \dfrac{10!}{4! \cdot 6!} = 210
+\]
+
+\textbf{Ejemplo 2 (con repetición):}  
+En una heladería hay 6 sabores diferentes. ¿De cuántas formas se pueden elegir 3 bolas de helado si se permiten sabores repetidos y el orden no importa?
+
+\[
+C_{\text{rep}}(6,3) = \dbinom{6 + 3 - 1}{3} = \dbinom{8}{3} = 56
+\]
+\section*{Ejercicios}
+\begin{enumerate}
+    \item ¿De cuántas formas distintas pueden sentarse ocho personas en una fila de butacas?
+
+    \item Un hospital cuenta con 21 cirujanos con los cuales hay que formar ternas para realizar guardias, sin que se repitan. ¿Cuántas ternas se podrán formar?
+
+    \item Se tienen 3 libros: uno de aritmética (A), uno de biología (B) y otro de cálculo (C), y se quiere ver de cuántas maneras se pueden ordenar en un estante.
+
+    \item ¿De cuántas maneras se pueden ordenar las letras de la palabra \textbf{AMASAS}?
+
+    \item ¿De cuántas formas diferentes se pueden cubrir los puestos de presidente, vicepresidente y tesorero de un club de fútbol sabiendo que hay 12 posibles candidatos?
+
+    \item Disponemos de \textbf{8 colores} para pintar un mural dividido en \textbf{3 columnas}; cada una de ellas se ha de pintar de un color distinto. ¿Cuántos murales se pueden confeccionar incluyendo el color verde siempre?
+
+    \item Con los dígitos 1, 2 y 3 forma todos los números de tres cifras que puedas sin que se repita ninguna. ¿Cuántos son?
+
+    \item ¿De cuántas formas se pueden sentar 5 personas alrededor de una mesa circular, de forma que en cada caso haya al menos dos personas sentadas en diferente orden?
+
+        \item En un concurso de radio participan 7 personas, de las cuales, 2 pueden conseguir los premios, que son: una enciclopedia y una radio. Sabiendo que una persona no puede conseguir los dos premios, ¿cuántas posibles distribuciones hay?
+
+    \item Para hacer una transferencia bancaria, Marta tiene que teclear una clave de acceso que consta de 8 cifras con los dígitos 0 y 1. ¿Cuántas claves distintas puede formar?
+
+    \item En el palo de señales de un barco se pueden izar tres banderas rojas, dos azules y cuatro verdes. ¿Cuántas señales distintas pueden indicarse con la colocación de las nueve banderas?
+
+    \item En una clase de 35 alumnos se quiere elegir un comité formado por tres alumnos. ¿Cuántos comités diferentes se pueden formar?
+
+    \item Un amigo le quiere regalar a otro, dos libros y los quiere elegir entre los 15 que le gustan. ¿De cuántas formas puede hacerlo?
+
+    \item Marcos tiene 8 sabores distintos de helado para preparar copas de 3 sabores. ¿Cuántas copas distintas puede preparar?
+
+    \item En una pastelería hay 6 tipos distintos de pasteles. ¿De cuántas formas se pueden elegir 4 pasteles?
+
+    \item Con las letras de la palabra \textbf{libro}, ¿cuántas ordenaciones distintas se pueden hacer que empiecen por vocal?
+
+    \item Con los dígitos 1, 2, 3 y 4 forma todos los números de tres cifras que puedas sin que se repita ninguna. ¿Cuántos son?
+
+    \item ¿Cuántas permutaciones pueden formarse con las letras de la palabra \textbf{BONDAD}?
+
+    \item ¿De cuántas formas diferentes se pueden distribuir cinco bolas distintas en tres cajas diferentes?
+
+    \item Con las cifras 2, 2, 2, 3, 3, 3, 3, 4, 4; ¿\textit{cuántos números de nueve cifras se pueden formar}?
+
+    \item Con los dígitos 8 y 9, forma todos los números de tres cifras que puedas. ¿Cuántos son?
+
+\end{enumerate}
+
+
+\section*{Preguntas de alternativas}
+
+\begin{enumerate}
+
+\item ¿De cuántas maneras se pueden ubicar 5 autos en fila en un estacionamiento?
+
+\begin{enumerate}[A)]
+    \item 5
+    \item 10
+    \item 25
+    \item 120
+    \item 125
+\end{enumerate}
+\bigskip
+
+\item ¿Cuántas palabras con o sin sentido se pueden hacer con todas las letras de la palabra \textbf{ELEMENTO}?
+
+\begin{enumerate}[A)]
+    \item $3!$
+    \item $5!$
+    \item $8!$
+    \item $\dfrac{8!}{5!}$
+    \item $\dfrac{8!}{3!}$
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras distintas se puede sentar una familia de 7 integrantes alrededor de una mesa circular?
+
+\begin{enumerate}[A)]
+    \item $3! + 4!$
+    \item $3! \cdot 4!$
+    \item $6!$
+    \item $7!$
+    \item $7! - 1!$
+\end{enumerate}
+\newpage
+
+\item Si en una micro hay disponibles sólo 3 asientos y 7 personas están de pie, ¿de cuántas maneras distintas podrían ocupar esos asientos?
+
+\begin{enumerate}[A)]
+    \item $7! - 3!$
+    \item $(7 - 3)!$
+    \item $\dfrac{7!}{3!}$
+    \item $\dfrac{7!}{4!}$
+    \item $7^3$
+\end{enumerate}
+\bigskip
+
+\item Si se lanza un dado 3 veces consecutivas y en cada ocasión se anota el resultado, la cantidad de combinaciones posibles es:
+
+\begin{enumerate}[A)]
+    \item $6!$
+    \item $(3 + 6)!$
+    \item $18!$
+    \item $3^6$
+    \item $6^3$
+\end{enumerate}
+\bigskip
+
+\item En un campeonato de fútbol participan 8 equipos locales. ¿De cuántas maneras distintas pueden ser ocupados los tres primeros lugares?
+
+\begin{enumerate}[A)]
+    \item 6
+    \item 21
+    \item 56
+    \item 336
+    \item 512
+\end{enumerate}
+\bigskip
+
+\item Para el mundial de fútbol de Brasil clasificaron 32 países. Si este torneo se jugara con la modalidad ``todos contra todos'', ¿cuántos partidos tendrían que jugar?
+
+\begin{enumerate}[A)]
+    \item $32^2$
+    \item $2^{32}$
+    \item $32!$
+    \item 72
+    \item 496
+\end{enumerate}
+\newpage
+
+\item ¿Cuántos saludos se pueden intercambiar entre sí 12 personas, si cada una sólo saluda una vez a cada una de las otras?
+
+\begin{enumerate}[A)]
+    \item 11
+    \item 12
+    \item 24
+    \item 66
+    \item 132
+\end{enumerate}
+\bigskip
+
+\item En un jardín infantil hay 5 cupos para 8 niños que postulan, ¿de cuántas formas se pueden ocupar esas vacantes?
+
+\begin{enumerate}[A)]
+    \item 13
+    \item 40
+    \item 56
+    \item 168
+    \item 336
+\end{enumerate}
+\bigskip
+
+\item Una señora tiene 9 amigos de confianza, ¿de cuántas maneras puede invitar a comer a 5 de sus amigos?
+
+\begin{enumerate}[A)]
+    \item $5!$
+    \item $9!$
+    \item 45
+    \item 105
+    \item 126
+\end{enumerate}
+\bigskip
+
+\item Dados los dígitos 1, 2, 3, 4, 5, 6, 7, ¿cuántos números de tres cifras se pueden formar?
+
+\begin{enumerate}[A)]
+    \item 168
+    \item 180
+    \item 210
+    \item 294
+    \item 343
+\end{enumerate}
+\newpage
+
+\item Con los dígitos 1, 2, 3, 4, 5, 6, 7, ¿cuántos números de tres cifras distintas se pueden formar?
+
+\begin{enumerate}[A)]
+    \item 168
+    \item 180
+    \item 210
+    \item 294
+    \item 343
+\end{enumerate}
+\bigskip
+
+\item Con los dígitos 1, 2, 3, 4, 5, 6, ¿cuántos números de dos cifras distintas se pueden formar?
+
+\begin{enumerate}[A)]
+    \item 12
+    \item 24
+    \item 30
+    \item 36
+    \item 40
+\end{enumerate}
+\bigskip
+
+\item Sean los dígitos 1, 2, 3, 4, 5, 6. Entonces, ¿cuántos números pares de tres cifras distintas se pueden formar?
+
+\begin{enumerate}[A)]
+    \item 60
+    \item 72
+    \item 90
+    \item 108
+    \item 120
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras se pueden ordenar una niña y tres niños en una fila?
+
+\begin{enumerate}[A)]
+    \item 4
+    \item 8
+    \item 12
+    \item 16
+    \item 24
+\end{enumerate}
+\newpage
+
+\item En una prueba de 24 preguntas, Sofía debe responder solo 22 de ellas. ¿De cuántas formas puede elegir las preguntas a responder?
+
+\begin{enumerate}[A)]
+    \item $22^{24}$
+    \item $24^{22}$
+    \item 46
+    \item 276
+    \item 1.728
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras pueden sentarse en una fila 3 chilenos, 2 argentinos y 4 brasileños si los de una misma nacionalidad deben quedar juntos?
+
+\begin{enumerate}[A)]
+    \item 9
+    \item 91
+    \item $3! \cdot 2! \cdot 4!$
+    \item $3! + 2! + 4!$
+    \item $31 \cdot 21 \cdot 41$
+\end{enumerate}
+\bigskip
+
+\item Si se forman palabras de 5 letras (con o sin significado) con las letras de la palabra \textbf{PROBLEMA}, entonces ¿cuál(es) de las siguientes afirmaciones es (son) verdadera(s)?
+
+\begin{itemize}
+    \item[I)] 120 palabras contienen sólo consonantes.
+    \item[II)] 240 palabras tienen E y A en los extremos.
+    \item[III)] 71 palabras empiezan con L.
+\end{itemize}
+
+\begin{enumerate}[A)]
+    \item Sólo I
+    \item Sólo II
+    \item Sólo III
+    \item Sólo I y III
+    \item Sólo I y II
+\end{enumerate}
+\bigskip
+
+\item En una canastita hay una docena de frutas todas distintas entre sí. ¿De cuántas maneras diferentes se puede escoger 3 de ellas?
+
+\begin{enumerate}[A)]
+    \item 120
+    \item 220
+    \item 240
+    \item 380
+    \item 440
+\end{enumerate}
+\newpage
+
+\item En un bingo, cada cartón puede ser usado para dos juegos, ¿de cuántas maneras se pueden repartir los 2 premios mayores, si hay 10 cartones en total?
+
+\begin{enumerate}[A)]
+    \item 20
+    \item 30
+    \item 45
+    \item 90
+    \item 100
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras pueden sentarse 7 personas alrededor de una mesa, si el abuelo de la familia ya tiene su lugar asignado?
+
+\begin{enumerate}[A)]
+    \item 360
+    \item 720
+    \item 1.440
+    \item 2.520
+    \item 5.040
+\end{enumerate}
+\bigskip
+
+\item Siete libros (todos con tapas de distintos colores) se deben ubicar uno al lado del otro en un estante. Si el libro de tapa roja se debe colocar en uno de los extremos, ¿de cuántas maneras pueden quedar los tres primeros libros de izquierda a derecha?
+
+\begin{enumerate}[A)]
+    \item 30
+    \item 150
+    \item 240
+    \item 720
+    \item 1.440
+\end{enumerate}
+\bigskip
+
+\item Raúl pertenece a un curso que tiene 15 alumnos. Si se debe escoger 3 representantes de este curso, pero Raúl no debe ser uno de los elegidos, ¿de cuántas maneras se puede hacer esta elección?
+
+\begin{enumerate}[A)]
+    \item 91
+    \item 105
+    \item 364
+    \item 455
+    \item 2.184
+\end{enumerate}
+\newpage
+
+\item ¿Cuántas palabras con sentido o sin él, se pueden formar con todas las letras de la palabra PARALELEPÍPEDO?
+
+\begin{enumerate}[A)]
+    \item $14!$
+    \item $\dfrac{14!}{3!\cdot 2! \cdot 2! \cdot 3!} $
+    \item $14! \div (2 \cdot 2 \cdot 3)$
+    \item $14 + 2 + 2 + 3$
+     \item $\dfrac{14!}{3!+ 2! + 2! +3!} $
+\end{enumerate}
+\bigskip
+
+\item Si una línea de buses tiene 11 paradas a lo largo de Chile, y una persona compra un pasaje en que aparece el lugar de origen y de destino, ¿cuántos pasajes distintos habrá?
+
+\begin{enumerate}[A)]
+    \item 55
+    \item 66
+    \item 77
+    \item 110
+    \item 144
+\end{enumerate}
+\bigskip
+
+\item En un supermercado hay 7 cajas funcionando. Si hay 4 clientes que desean pagar su compra, ¿de cuántas maneras podrían ocupar las cajas disponibles, si no hay más de un cliente por caja?
+
+\begin{enumerate}[A)]
+    \item 41
+    \item 71
+    \item 28
+    \item 720
+    \item 840
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras distintas se pueden ordenar 6 personas en una fila?
+
+\begin{enumerate}[A)]
+    \item 40.650
+    \item 720
+    \item 30
+    \item 21
+    \item 6
+\end{enumerate}
+\newpage
+
+\item ¿Cuántos números distintos se pueden escribir con los dígitos 4, 5 y 6, sabiendo que se pueden utilizar una sola vez?
+
+\begin{enumerate}[A)]
+    \item 30
+    \item 27
+    \item 6
+    \item 18
+    \item 9
+\end{enumerate}
+\bigskip
+
+\item Un juego de azar consiste en escoger 3 números distintos del 1 al 7. ¿De cuántas formas se puede realizar esta selección?
+
+\begin{enumerate}[A)]
+    \item 35
+    \item 343
+    \item 64
+    \item 840
+    \item 210
+\end{enumerate}
+\bigskip
+
+\item En una carrera de velocidad participan 9 competidores. ¿De cuántas formas distintas se pueden definir los tres primeros lugares, sabiendo que no hay empates?
+
+\begin{enumerate}[A)]
+    \item 56
+    \item 66
+    \item 168
+    \item 504
+    \item 729
+\end{enumerate}
+\bigskip
+
+\item ¿De cuántas maneras distintas se pueden ordenar 5 personas en un círculo?
+
+\begin{enumerate}[A)]
+    \item 3.125
+    \item 126
+    \item 25
+    \item 24
+    \item 120
+\end{enumerate}
+\bigskip
+
+\item En un paseo, hay helados de cinco sabores distintos a disposición de los asistentes. Si cada persona puede elegir dos helados, de igual o distinto sabor, ¿de cuántas maneras distintas puede realizar esta selección?
+
+\begin{enumerate}[A)]
+    \item 10
+    \item 15
+    \item 20
+    \item 25
+    \item 30
+\end{enumerate}
+\newpage
+
+\item La clave de una caja fuerte corresponde a un número de tres dígitos, todos ellos mayores que 1. ¿Cuántos números distintos podrían ser la clave de la caja fuerte?
+
+\begin{enumerate}[A)]
+    \item 90
+    \item 336
+    \item 512
+    \item 720
+    \item 1.000
+\end{enumerate}
+\bigskip
+
+
+
+
+
+
+
+
+
+\end{enumerate}
+
+
+
+\end{document}
