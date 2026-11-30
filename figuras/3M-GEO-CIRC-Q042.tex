@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \draw (0,0) circle (1.6); \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+  \coordinate (A) at (-0.547,-1.504); \coordinate (B) at (1.596,0.112); \coordinate (C) at (-0.963,1.278); \coordinate (O) at (0,0);
+  \draw (A) -- (O) -- (B) (A) -- (C) -- (B);
+  \pic[angx=5mm] {angle=A--O--B};
+  \pic[angx=7mm] {angle=A--C--B};
+  \node at ($(O)+(307:0.75)$) {$\alpha$}; \node at ($(C)+(307:0.95)$) {$\beta$};
+  \node at ($(A)+(250:0.25)$) {$A$}; \node at ($(B)+(364:0.25)$) {$B$}; \node at ($(C)+(487:0.25)$) {$C$};
+\end{tikzpicture}\end{center}

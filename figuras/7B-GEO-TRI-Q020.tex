@@ -1,0 +1,17 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.2,0);
+  \coordinate (C) at (1.385,2.718);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \coordinate (D) at (5.8,0);
+  \draw (B) -- (D);
+  \pic[angx] {angle=B--A--C};
+  \node at ($(A)+(0.55,0.22)$) {$\alpha$};
+  \pic[angx] {angle=A--C--B};
+  \node at ($(C)+(0,-0.55)$) {$\gamma$};
+  \pic[angx] {angle=D--B--C};
+  \node at ($(B)+(0.6,0.3)$) {$\delta$};
+\end{tikzpicture}\end{center}
