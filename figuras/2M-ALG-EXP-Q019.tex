@@ -1,0 +1,39 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (4.6,4);
+  \draw[gray!28, very thin] (0,0) -- (0,4);
+  \draw[gray!28, very thin] (1.15,0) -- (1.15,4);
+  \draw[gray!28, very thin] (2.3,0) -- (2.3,4);
+  \draw[gray!28, very thin] (3.45,0) -- (3.45,4);
+  \draw[gray!28, very thin] (4.6,0) -- (4.6,4);
+  \draw[gray!28, very thin] (0,0) -- (4.6,0);
+  \draw[gray!28, very thin] (0,0.667) -- (4.6,0.667);
+  \draw[gray!28, very thin] (0,1.333) -- (4.6,1.333);
+  \draw[gray!28, very thin] (0,2) -- (4.6,2);
+  \draw[gray!28, very thin] (0,2.667) -- (4.6,2.667);
+  \draw[gray!28, very thin] (0,3.333) -- (4.6,3.333);
+  \draw[gray!28, very thin] (0,4) -- (4.6,4);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (4.95,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.35);
+  \node[below, inner sep=2pt] at (2.3,-0.42) {Mes};
+  \node[above right, inner sep=2pt] at (-0.3,4.38) {Seguidores};
+  \begin{scope}\clip (0,0) rectangle (4.6,4);
+  \draw[gris, densely dashed, very thin] (0,1.667) -- (0,1.667);
+  \draw[gris, densely dashed, very thin] (0,2) -- (1.15,2);
+  \draw[gris, densely dashed, very thin] (0,2.4) -- (2.3,2.4);
+  \draw[gris, densely dashed, very thin] (0,2.88) -- (3.45,2.88);
+  \end{scope}
+  \draw (1.15,0.06) -- (1.15,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2.3,0.06) -- (2.3,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (3.45,0.06) -- (3.45,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (4.6,0.06) -- (4.6,-0.06) node[below, inner sep=1.5pt] {$4$};
+  \draw (0.06,1.667) -- (-0.06,1.667) node[left, inner sep=1.5pt] {$500$};
+  \draw (0.06,2) -- (-0.06,2) node[left, inner sep=1.5pt] {$600$};
+  \draw (0.06,2.4) -- (-0.06,2.4) node[left, inner sep=1.5pt] {$720$};
+  \draw (0.06,2.88) -- (-0.06,2.88) node[left, inner sep=1.5pt] {$864$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[azul] (0,1.667) circle (2.3pt);
+  \fill[azul] (1.15,2) circle (2.3pt);
+  \fill[azul] (2.3,2.4) circle (2.3pt);
+  \fill[azul] (3.45,2.88) circle (2.3pt);
+\end{tikzpicture}\end{center}

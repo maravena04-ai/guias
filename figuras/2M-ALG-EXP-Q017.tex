@@ -1,0 +1,42 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (4.6,4);
+  \draw[gray!28, very thin] (0,0) -- (0,4);
+  \draw[gray!28, very thin] (1.15,0) -- (1.15,4);
+  \draw[gray!28, very thin] (2.3,0) -- (2.3,4);
+  \draw[gray!28, very thin] (3.45,0) -- (3.45,4);
+  \draw[gray!28, very thin] (4.6,0) -- (4.6,4);
+  \draw[gray!28, very thin] (0,0) -- (4.6,0);
+  \draw[gray!28, very thin] (0,0.444) -- (4.6,0.444);
+  \draw[gray!28, very thin] (0,0.889) -- (4.6,0.889);
+  \draw[gray!28, very thin] (0,1.333) -- (4.6,1.333);
+  \draw[gray!28, very thin] (0,1.778) -- (4.6,1.778);
+  \draw[gray!28, very thin] (0,2.222) -- (4.6,2.222);
+  \draw[gray!28, very thin] (0,2.667) -- (4.6,2.667);
+  \draw[gray!28, very thin] (0,3.111) -- (4.6,3.111);
+  \draw[gray!28, very thin] (0,3.556) -- (4.6,3.556);
+  \draw[gray!28, very thin] (0,4) -- (4.6,4);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (4.95,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.35);
+  \node[below, inner sep=2pt] at (2.3,-0.42) {Año};
+  \node[above right, inner sep=2pt] at (-0.3,4.38) {Valor (miles de \$)};
+  \begin{scope}\clip (0,0) rectangle (4.6,4);
+  \draw[gris, densely dashed, very thin] (0,3.556) -- (0,3.556);
+  \draw[gris, densely dashed, very thin] (0,3.2) -- (1.15,3.2);
+  \draw[gris, densely dashed, very thin] (0,2.88) -- (2.3,2.88);
+  \draw[gris, densely dashed, very thin] (0,2.592) -- (3.45,2.592);
+  \end{scope}
+  \draw (1.15,0.06) -- (1.15,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2.3,0.06) -- (2.3,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (3.45,0.06) -- (3.45,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (4.6,0.06) -- (4.6,-0.06) node[below, inner sep=1.5pt] {$4$};
+  \draw (0.06,3.556) -- (-0.06,3.556) node[left, inner sep=1.5pt] {$2000$};
+  \draw (0.06,3.2) -- (-0.06,3.2) node[left, inner sep=1.5pt] {$1800$};
+  \draw (0.06,2.88) -- (-0.06,2.88) node[left, inner sep=1.5pt] {$1620$};
+  \draw (0.06,2.592) -- (-0.06,2.592) node[left, inner sep=1.5pt] {$1458$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[azul] (0,3.556) circle (2.3pt);
+  \fill[azul] (1.15,3.2) circle (2.3pt);
+  \fill[azul] (2.3,2.88) circle (2.3pt);
+  \fill[azul] (3.45,2.592) circle (2.3pt);
+\end{tikzpicture}\end{center}
