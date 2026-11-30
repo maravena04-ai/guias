@@ -34,7 +34,10 @@ _cache_fig = {}
 
 def figura(cod):
     if cod not in _cache_fig:
-        _cache_fig[cod] = open(os.path.join(RAIZ, "figuras", cod + ".tex"), encoding="utf-8").read().rstrip("\n")
+        fuente = open(os.path.join(RAIZ, "figuras", cod + ".tex"), encoding="utf-8").read().rstrip("\n")
+        # sin líneas en blanco: la figura puede ir dentro de \textbf{...} (enunciado de un ítem) y una línea en blanco
+        # es un fin de párrafo que LaTeX no acepta ahí
+        _cache_fig[cod] = "\n".join(linea for linea in fuente.split("\n") if linea.strip())
     return _cache_fig[cod]
 
 

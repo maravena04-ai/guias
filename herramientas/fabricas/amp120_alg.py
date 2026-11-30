@@ -581,3 +581,33 @@ def fe_decae(r, F):
 
 
 PLANTILLAS["3M-ALG-FEXP"] = PLANTILLAS["3M-ALG-FEXP"] + [fe_decae]
+
+
+def si_grafico(r, F):
+    """Solución gráfica: el punto de intersección de las dos rectas dibujadas (la figura es el dato)."""
+    from graficos_complemento_geo import plano
+    x0, y0 = r.randint(-3, 3), r.randint(-3, 3)
+    m1, m2 = r.sample([Q(-2), Q(-1), Q(-1, 2), Q(1, 2), Q(1), Q(2), Q(3), Q(-3)], 2)
+    n1, n2 = y0 - m1 * x0, y0 - m2 * x0
+
+    def seg(mm, nn):
+        pts = [(x, mm * x + nn) for x in (Q(-5), Q(5))]
+        # recorta al cuadro [-5,5]^2
+        xs = []
+        for yb in (Q(-5), Q(5)):
+            xs.append((yb - nn) / mm)
+        lo, hi = max(Q(-5), min(xs)), min(Q(5), max(xs))
+        return (lo, mm * lo + nn), (hi, mm * hi + nn)
+    (a1, b1), (a2, b2) = seg(m1, n1)
+    (c1, d1), (c2, d2) = seg(m2, n2)
+    f = lambda v: _f(float(v))  # noqa: E731
+    fig = F(plano([f"\\draw[azul, very thick] ({f(a1)},{f(b1)}) -- ({f(a2)},{f(b2)});", f"\\draw[naranjo, very thick] ({f(c1)},{f(d1)}) -- ({f(c2)},{f(d2)});"]))
+    eq = lambda mm, nn: pol((-mm, "x"), (1, "y")) + "=" + N(nn)  # noqa: E731
+    sis = f"\\begin{{cases}}{eq(m1, n1)}\\\\{eq(m2, n2)}\\end{{cases}}"
+    c = m(f"x={x0},\\ y={y0}")
+    return SM("01", f"La gráfica muestra las rectas del sistema ${sis}$. ¿Cuál es su solución?\\\\{fig}", c,
+              opc(c, (m(f"x={y0},\\ y={x0}"), "intercambia las coordenadas del punto de intersección"), (m(f"x=0,\\ y={N(n1)}"), "lee el corte de una recta con el eje $Y$"),
+                  (m(f"x={-x0},\\ y={y0}"), "lee mal el signo de la abscisa"), (m(f"x={x0},\\ y={-y0}") if y0 else m(f"x={x0},\\ y=1"), "lee mal el signo de la ordenada")), "M", RE)
+
+
+PLANTILLAS["1M-ALG-SIST"] = PLANTILLAS["1M-ALG-SIST"] + [si_grafico]

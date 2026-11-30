@@ -34,6 +34,11 @@ SUBTEMA = {
 }
 
 
+# en estas unidades con gráficos la ampliación toma más seguido las plantillas con figura (regla 18: 40 %)
+PESO_FIGURA = {"1M-ALG-SIST": 12, "2M-GEO-ESF": 3, "8B-EST-COMB": 3}
+FIGURA = {"co_arbol_ropa", "si_grafico", "es_volumen", "es_compuesto", "co_arbol_contar", "co_caminos", "co_dos_ruletas", "co_arbol_prob", "co_moneda_dado"}
+
+
 def con_sub(gen, sub):
     def g(r, F):
         x = gen(r, F)
@@ -69,6 +74,8 @@ def plantillas():
                 mezcla.append(gens[k])
             if k < len(g_graf):
                 mezcla.append(g_graf[k])
+        k = PESO_FIGURA.get(cod, 1)
+        mezcla = [g for g in mezcla for _ in range(k if g.__name__ in FIGURA else 1)]
         out[cod] = (mezcla, paneles)
     return out
 

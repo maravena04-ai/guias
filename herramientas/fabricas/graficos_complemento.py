@@ -32,6 +32,7 @@ sys.path.insert(0, AQUI)
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 
 ORIGEN = "graficos_complemento"
+POSTERIORES = {"ampliacion_120"}  # orígenes de fábricas que corren después de esta
 META = 0.45          # parte de las alternativas con figura que se busca en cada contenido
 ROM = ["I", "II", "III", "IV"]
 
@@ -155,7 +156,9 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
     si no, hasta que la parte con figura llegue a meta."""
     carpeta, orden = carpeta_de(cod)
     di = cargar(carpeta, "items.json")
-    base = [i for i in di["items"] if i.get("origen") != origen]
+    # lo que agregan las fábricas posteriores (ampliacion_120.py) no cuenta aquí y se conserva tal cual
+    posteriores = [i for i in di["items"] if i.get("origen") in POSTERIORES and origen not in POSTERIORES]
+    base = [i for i in di["items"] if i.get("origen") != origen and i not in posteriores]
     base_sm = [i for i in base if i["tipo"] == "seleccion_multiple"]
     n = max(0, total - len(base_sm)) if total else faltan(base_sm, meta)
     antes = sum(map(tiene_figura, base_sm)) / len(base_sm)
@@ -213,7 +216,7 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
                     "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": origen})
     assert total or all(tiene_figura(i) for i in out)
     tipos = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
-    todos = base + out
+    todos = base + out + posteriores
     pos = {i["id"]: k for k, i in enumerate(todos)}
     todos.sort(key=lambda i: (tipos.get(i["tipo"], 9), orden.get(i["subtema"], 99), "BMA".index(i.get("dificultad", "M")),
                               i.get("origen") == origen, pos[i["id"]]))

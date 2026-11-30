@@ -634,7 +634,7 @@ def ci_cuadrado(r, F):
 
 
 def es_volumen(r, F):
-    rad = r.choice([3, 6, 9, Q(3, 2)])
+    rad = r.choice([Q(r.randint(1, 15)), Q(3, 2), Q(5, 2)])
     pide = r.choice(["volumen", "área"])
     fig = F("\\begin{tikzpicture}[geo, scale=0.7]\n  \\draw (0,0) circle (1.5);\n  \\draw (-1.5,0) arc[start angle=180, end angle=360, x radius=1.5, y radius=0.45];\n"
             "  \\draw[oculta] (1.5,0) arc[start angle=0, end angle=180, x radius=1.5, y radius=0.45];\n  \\fill (0,0) circle (1.5pt) node[above left, inner sep=2pt] {$O$};\n"

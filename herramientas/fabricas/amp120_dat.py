@@ -288,3 +288,20 @@ def co_moneda_dado(r, F):
 
 
 PLANTILLAS["8B-EST-COMB"] = PLANTILLAS["8B-EST-COMB"] + [co_claves, co_aditivo, co_moneda_dado]
+
+
+def co_arbol_ropa(r, F):
+    """Árbol de dos niveles con opciones al azar: se cuentan las combinaciones (la figura es el dato)."""
+    A = r.choice([("Polera", ["Blanca", "Negra", "Gris", "Azul", "Roja"]), ("Jugo", ["Naranja", "Piña", "Frutilla", "Mango"]), ("Bus", ["Línea 1", "Línea 2", "Línea 3", "Línea 4"])])
+    B = r.choice([("Pantalón", ["Jeans", "Buzo", "Short"]), ("Snack", ["Galletas", "Barra", "Fruta"]), ("Horario", ["7:00", "8:00", "9:00"])])
+    la, lb = r.sample(A[1], r.randint(2, len(A[1]))), r.sample(B[1], r.randint(2, len(B[1])))
+    fig = F(E.arbol([[(x, "") for x in la], [(y, "") for y in lb]], ancho=4.2))
+    extra = r.choice([1, 2, 3])
+    tot = len(la) * len(lb) * extra
+    txt = "" if extra == 1 else f" Además, cada combinación se puede pedir en ${extra}$ tamaños."
+    return SM("02", f"El diagrama muestra las opciones de {A[0].lower()} y {B[0].lower()}.{txt} ¿Cuántas combinaciones distintas hay en total?\\\\{fig}", m(tot),
+              opc(m(tot), (m(len(la) + len(lb) + (extra if extra > 1 else 0)), "suma las opciones"), (m(len(la) * len(lb)) if extra > 1 else m(len(la) * len(lb) + 1), "olvida los tamaños" if extra > 1 else "cuenta una rama de más"),
+                  (m(len(la) + len(lb)), "suma las ramas de cada nivel"), (m(tot * 2), "cuenta dos veces")), "M", MO)
+
+
+PLANTILLAS["8B-EST-COMB"] = PLANTILLAS["8B-EST-COMB"] + [co_arbol_ropa]

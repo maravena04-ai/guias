@@ -717,8 +717,8 @@ def do_dos_grupos(r, F):
     d = [(f"Para las mismas horas de estudio, {g[1]} tiende a tener notas más altas.", "confunde los grupos"),
          ("En ambos grupos, más horas de estudio se relacionan con notas más bajas.", "lee mal la tendencia"),
          ("Los dos grupos tienen exactamente las mismas notas.", "no compara las nubes")]
-    return SM("05", f"La nube compara la relación entre horas de estudio y nota en dos grupos ({g[0]}: puntos de la leyenda azul; "
-                    f"{g[1]}: los otros). ¿Qué afirmación es correcta?\\\\{fig}", c, d, "A", "Argumentar")
+    return SM("05", f"La nube compara la relación entre horas de estudio y nota en dos grupos, {g[0]} y {g[1]} (ver la leyenda del "
+                    f"gráfico). ¿Qué afirmación es correcta?\\\\{fig}", c, d, "A", "Argumentar")
 
 
 # ================================================================== 1M-EST-PROB · Reglas de la probabilidad

@@ -102,3 +102,24 @@ La sección final de selección múltiple («Ponte a prueba», con hoja de respu
 receta trae `"ponte_a_prueba": n` (n preguntas, las que elija el docente). Sin el campo, o con 0, la guía termina en los
 ejercicios. En el diseñador web es la casilla «Ponte a prueba» del paso «Tipo de guía», con su cantidad. Bajo el título
 ya no va la línea «nivel · OA · n ejercicios y n preguntas».
+
+
+## Ampliación de los bancos de alternativas (30-11-2026)
+
+Dos fábricas, que corren en este orden y **después** de todas las demás, agregan preguntas de selección múltiple
+sin modificar ninguna existente (cada una quita lo suyo y lo vuelve a generar igual, con semilla fija):
+
+1. `herramientas/fabricas/graficos_complemento.py` (origen `graficos_complemento`, figuras `-Pnnn`): preguntas de
+   «leer la figura» hasta que las unidades con gráficos tengan al menos 40 % de alternativas con figura. Plantillas
+   en `graficos_complemento_datos.py` y `graficos_complemento_geo.py`; en funciones reutiliza `algebra_graficos.py`.
+2. `herramientas/fabricas/ampliacion_120.py` (origen `ampliacion_120`, figuras `-Qnnn`): completa cada banco hasta
+   **120 alternativas**. Plantillas por eje en `amp120_num.py`, `amp120_alg.py`, `amp120_geo.py` y `amp120_dat.py`
+   (más las plantillas con figura de las fábricas anteriores).
+
+Cada plantilla calcula la respuesta con fracciones exactas, escribe el error de cada distractor y asigna dificultad y
+habilidad; todo lo agregado queda con `revision.estado: pendiente` para la revisión del docente. Después de correrlas:
+`python3 herramientas/figuras_svg.py <contenido>-P <contenido>-Q` y `python3 herramientas/validar.py`.
+
+La regla 18 (40–60 % de preguntas con figura en una guía) se activa en todo Geometría, en los contenidos con
+`graficas.json` y en los de la lista `contenidos_con_figuras` de `curriculo/listas.json`. `validar.py` avisa cuando
+una de esas unidades baja del 40 % (regla 16) y cuando un enunciado menciona una figura que no trae (regla 15).

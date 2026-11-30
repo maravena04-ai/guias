@@ -94,6 +94,8 @@ def en_recta(r, F):
 
 def en_suma(r, F):
     xs = [r.choice([-1, 1]) * r.randint(2, 19) for _ in range(r.choice([3, 4]))]
+    if all(x > 0 for x in xs) or all(x < 0 for x in xs):  # enteros: siempre hay positivos y negativos
+        return None
     s = sum(xs)
     tx = "".join((f"{x}" if i == 0 else (f"+{x}" if x > 0 else f"+({x})")) for i, x in enumerate(xs))
     return SM("10", f"¿Cuál es el resultado de ${tx}$?", m(s),
