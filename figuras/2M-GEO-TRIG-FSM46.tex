@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.6,0);
+  \coordinate (Q) at (3.6,3.6);
+  \draw (-0.3,0) -- (4.1,0);
+  \draw[line width=2pt] (P) -- (3.6,2.16);\draw[fill=gray!25] (3.6,2.88) circle (0.792);
+  \draw[dashed] (O) -- (Q); \fill (O) circle (1.5pt);
+  \pic[angx=7.5mm] {angle=P--O--Q};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\draw (-0.3,0) -- (3.358,0); \fill (0,0) circle (1.5pt);
+\draw (0,0) -- (2.758,2.314);
+\draw[dashed] (2.758,2.314) -- (2.758,0);
+\draw[fill=gray!25] (2.758,2.664) -- (2.978,2.314) -- (2.758,2.014) -- (2.538,2.314) -- cycle;
+\coordinate (O) at (0,0); \coordinate (P) at (1,0); \coordinate (Q) at (2.758,2.314);
+\pic[angx=7mm] {angle=P--O--Q};
+\draw[thin] (2.558,0) -- (2.558,0.2) -- (2.758,0.2);
+\end{tikzpicture}\end{center}

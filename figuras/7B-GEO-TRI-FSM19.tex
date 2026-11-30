@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (3.259,3.022);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \med{B}{C}{$a$} \med{C}{A}{$b$} \med{A}{B}{$c$}
+\end{tikzpicture}\end{center}

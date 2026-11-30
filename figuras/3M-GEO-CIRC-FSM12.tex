@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \node[below, inner sep=2pt] at (O) {$O$};
+  \draw (O) circle (1.6);
+  \fill (O) circle (1.3pt);
+  \coordinate (P) at (2.667,0);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \coordinate (T) at (0.96,1.28);
+  \node[above right, inner sep=2pt] at (T) {$T$};
+  \fill (T) circle (1.2pt);
+  \draw (P) -- (T); \draw[dashed] (O) -- (P); \draw (O) -- (T);
+  \recto{O}{T}{P}
+\end{tikzpicture}\end{center}

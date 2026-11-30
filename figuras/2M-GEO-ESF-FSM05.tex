@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\fill[azul!12] (-1,-1) -- (-1,1) arc (180:360:1 and 0.35) -- (1,-1) arc (0:-180:1 and 0.35) -- cycle;
+\filldraw[fill=azul!5] (0,1) ellipse (1 and 0.35);
+\draw (-1,-1) -- (-1,1) (1,-1) -- (1,1);
+\draw (-1,-1) arc (180:360:1 and 0.35); \draw[oculta] (1,-1) arc (0:180:1 and 0.35);
+\fill (0,1) circle (1.1pt);
+\shade[ball color=azul!12, opacity=0.6] (0,0) circle (1);
+\draw (0,0) circle (1);
+\draw (-1,0) arc (180:360:1 and 0.3);
+\draw[oculta] (1,0) arc (0:180:1 and 0.3);
+\end{tikzpicture}\end{center}

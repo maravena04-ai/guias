@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4.6,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.863,3.503);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \coordinate (Ma) at (3.231,1.752);
+  \node[right, inner sep=2pt] at (Ma) {$M_a$};
+  \coordinate (Mb) at (0.931,1.752);
+  \node[left, inner sep=2pt] at (Mb) {$M_b$};
+  \coordinate (Mc) at (2.3,0);
+  \draw[line width=1.6pt] (Ma) -- (Mb);
+  \med{A}{B}{$c$}
+\end{tikzpicture}\end{center}

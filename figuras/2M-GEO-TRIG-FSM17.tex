@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (4.2,0);
+  \coordinate (B) at (4.2,2.24);
+  \draw (A) -- (C) -- (B) -- cycle;
+  \recto{A}{C}{B}
+  \pic[angx=9mm, "$\alpha$"] {angle=C--A--B};
+\end{tikzpicture}\end{center}

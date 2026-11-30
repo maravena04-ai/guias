@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (-2,0);
+  \node[left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (2,0);
+  \node[right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (-1,1.732);
+  \node[above left, inner sep=2pt] at (C) {$C$};
+  \draw (0,0) circle (2); \draw (A) -- (B) -- (C) -- cycle; \fill (0,0) circle (1.5pt);
+  \recto{A}{C}{B}
+\end{tikzpicture}\end{center}

@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \node[below, inner sep=2pt] at (O) {$O$};
+  \draw (O) circle (1.6);
+  \fill (O) circle (1.3pt);
+  \coordinate (T) at (0,-1.6);
+  \node[below, inner sep=2pt] at (T) {$T$};
+  \fill (T) circle (1.2pt);
+  \coordinate (X) at (2.4,-1.6);
+  \coordinate (Xl) at (-1.6,-1.6);
+  \coordinate (A) at (1.45,0.676);
+  \node[above right, inner sep=2pt] at (A) {$A$};
+  \fill (A) circle (1.2pt);
+  \draw (Xl) -- (X); \draw (T) -- (A);
+  \pic[angx=6mm] {angle=X--T--A};
+\end{tikzpicture}\end{center}

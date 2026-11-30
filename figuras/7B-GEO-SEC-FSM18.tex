@@ -1,0 +1,18 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4.8,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.123,3.085);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \coordinate (H) at (1.123,0);
+  \node[below, inner sep=2pt] at (H) {$H$};
+  \coordinate (D) at (1.95,0);
+  \node[below, inner sep=2pt] at (D) {$D$};
+  \draw[dashed] (C) -- (H); \draw[dashed] (C) -- (D);
+  \recto{C}{H}{B}
+  \pic[angx=6mm, "$\alpha$"] {angle=B--A--C};
+  \pic[angx=7.5mm, "$\beta$"] {angle=C--B--A};
+  \pic[angx=11mm] {angle=H--C--D};
+\end{tikzpicture}\end{center}

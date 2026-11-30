@@ -1,0 +1,17 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.55]
+  \coordinate (O) at (0,0);
+  \node[below, inner sep=2pt] at (O) {$O$};
+  \draw (O) circle (1.6);
+  \fill (O) circle (1.3pt);
+  \coordinate (P) at (4.678,0);
+  \node[right, inner sep=2pt] at (P) {$P$};
+  \coordinate (A) at (0.547,1.504);
+  \node[above, inner sep=2pt] at (A) {$A$};
+  \fill (A) circle (1.2pt);
+  \coordinate (B) at (0.547,-1.504);
+  \node[below, inner sep=2pt] at (B) {$B$};
+  \fill (B) circle (1.2pt);
+  \draw (P) -- (A); \draw (P) -- (B); \draw[thin] (O) -- (A);
+  \recto{O}{A}{P}
+  \pic[angx=7.5mm] {angle=A--P--B};
+\end{tikzpicture}\end{center}

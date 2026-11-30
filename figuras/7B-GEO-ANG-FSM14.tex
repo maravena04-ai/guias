@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (R0) at (2.4,0);
+  \coordinate (R1) at (0.417,2.364);
+  \coordinate (R2) at (-1.839,1.543);
+  \coordinate (R3) at (-2.4,0);
+  \draw (O) -- (R0);
+  \draw (O) -- (R1);
+  \draw (O) -- (R2);
+  \draw (O) -- (R3);
+  
+  \pic[angx=6mm, "$2x$"] {angle=R0--O--R1};
+  \pic[angx=6mm, "$x+20^\circ$"] {angle=R1--O--R2};
+  \pic[angx=7.5mm, "$x$"] {angle=R2--O--R3};
+\end{tikzpicture}\end{center}

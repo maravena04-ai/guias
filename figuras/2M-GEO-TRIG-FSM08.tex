@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.6,0);
+  \coordinate (Q) at (3.6,3.6);
+  \draw (-0.3,0) -- (4.1,0);
+  \draw[fill=gray!20] (3.6,0) rectangle (4.05,3.6);
+  \draw[dashed] (O) -- (Q); \fill (O) circle (1.5pt);
+  \pic[angx=7.5mm] {angle=P--O--Q};
+  \recto{Q}{P}{O}
+\end{tikzpicture}\end{center}

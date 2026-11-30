@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\draw[line width=1.2pt] (-0.5,0) -- (5,0); \draw[line width=1.2pt] (4.2,0) -- (4.2,2.4) node[above] {pared};
+\node[below] at (1,0) {suelo};
+\coordinate (S) at (0.6,0); \coordinate (P) at (4.2,{3.6*tan(18)}); \coordinate (F) at (4.2,0);
+\coordinate (X) at (5,0); \coordinate (U) at (4.2,2.4);
+\draw[line width=1pt] (S) -- (P);
+\recto{S}{F}{U}
+\pic[angx=12mm] {angle=F--S--P};
+\end{tikzpicture}\end{center}

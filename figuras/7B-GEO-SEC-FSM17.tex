@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (0,3);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \recto{B}{A}{C}
+  \coordinate (I) at (1,1);
+  \draw (1,1) circle (1); \fill (I) circle (1.4pt);
+  \draw[dashed] (I) -- (1,0) node[midway, right, text=black] {$r$};
+\end{tikzpicture}\end{center}

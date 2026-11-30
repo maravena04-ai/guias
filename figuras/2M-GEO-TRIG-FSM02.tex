@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (C) at (4.2,0);
+  \node[below right, inner sep=2pt] at (C) {$C$};
+  \coordinate (B) at (4.2,3.15);
+  \node[above right, inner sep=2pt] at (B) {$B$};
+  \draw (A) -- (C) -- (B) -- cycle;
+  \recto{A}{C}{B}
+  \pic[angx=7.5mm, "$\alpha$"] {angle=C--A--B};
+  \path (C) -- node[right, inner sep=3pt] {$a$} (B);
+  \path (A) -- node[below, inner sep=3pt] {$b$} (C);
+  \path (A) -- node[above left, inner sep=2pt] {$c$} (B);
+\end{tikzpicture}\end{center}

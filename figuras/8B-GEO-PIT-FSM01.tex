@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (3.2,0);
+  \coordinate (B) at (0,2.4);
+  \draw (C) -- (A) -- (B) -- cycle;
+  \recto{A}{C}{B}
+  \path (C) -- node[below, inner sep=3pt] {$a$} (A);
+  \path (C) -- node[left, inner sep=3pt] {$b$} (B);
+  \path (A) -- node[above right, inner sep=2pt] {$c$} (B);
+\end{tikzpicture}\end{center}

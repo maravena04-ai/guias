@@ -1,0 +1,755 @@
+<title>Duelo en clase</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Escenario de pizarra con cuadrícula de cuaderno; la pregunta va en una hoja clara; cuatro alternativas con colores y signos de operación. Un solo aspecto oscuro, pensado para proyector. */
+:root {
+  color-scheme: dark;
+  --pizarra: #0f2a2d;
+  --pizarra-2: #163a3e;
+  --pizarra-3: #1f4a4f;
+  --linea: rgba(214, 236, 230, .07);
+  --tiza: #eef5f1;
+  --tiza-suave: #a9c4bd;
+  --hoja: #fbfbf8;
+  --tinta: #15211f;
+  --oro: #ffc94a;
+  --ok: #2bc48a;
+  --mal: #ff6b5b;
+  --a: #e5533d;
+  --b: #e39a12;
+  --c: #10a08b;
+  --d: #4a6cf0;
+  --f-titulo: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radio: 18px;
+}
+html, body { height: 100%; }
+body {
+  background-color: var(--pizarra);
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--tiza);
+  font-family: var(--f-texto);
+  font-size: 16px;
+  line-height: 1.4;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.envoltura {
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 20px;
+  box-sizing: border-box;
+  gap: 18px;
+}
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.marca { font-family: var(--f-titulo); font-weight: 700; font-size: 1.35rem; letter-spacing: .01em; display: flex; align-items: center; gap: 10px; }
+.marca .sig { display: inline-grid; grid-template-columns: repeat(2, 14px); gap: 3px; }
+.marca .sig i { width: 14px; height: 14px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-size: 11px; line-height: 1; color: #fff; }
+.chip { background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; color: var(--tiza-suave); }
+.chip b { color: var(--tiza); }
+.estado-red { font-size: .85rem; color: var(--tiza-suave); }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; margin: 0; text-wrap: balance; }
+.btn {
+  border: 0; border-radius: 14px; padding: 14px 22px; font-weight: 800; font-size: 1.05rem;
+  background: var(--oro); color: #2a1d00; box-shadow: 0 4px 0 #b88a1c; transition: transform .08s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b88a1c; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.sec { background: var(--pizarra-3); color: var(--tiza); box-shadow: 0 4px 0 #0b1f21; }
+.btn.grande { font-size: 1.25rem; padding: 18px 30px; }
+.ca { background: var(--a); } .cb { background: var(--b); } .cc { background: var(--c); } .cd { background: var(--d); }
+
+/* Portada */
+.portada { flex: 1; display: grid; place-items: center; }
+.portada-caja { width: min(900px, 100%); display: grid; gap: 28px; }
+.portada h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; }
+.portada h1 span { color: var(--oro); }
+.portada p.lead { color: var(--tiza-suave); font-size: 1.1rem; max-width: 60ch; margin: 0; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.opcion { text-align: left; border: 0; border-radius: var(--radio); padding: 22px; display: grid; gap: 8px; color: #fff; min-height: 150px; align-content: end; position: relative; overflow: hidden; }
+.opcion h2 { font-size: 1.6rem; }
+.opcion p { margin: 0; opacity: .92; }
+.opcion .fondo-sig { position: absolute; right: 10px; top: -18px; font-family: var(--f-titulo); font-size: 9rem; opacity: .18; line-height: 1; pointer-events: none; }
+.opcion:hover { filter: brightness(1.06); }
+
+/* Configuración docente */
+.config { display: grid; gap: 18px; width: min(1100px, 100%); margin: 0 auto; }
+.panel { background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: var(--radio); padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.panel h3 { font-size: 1.05rem; color: var(--tiza-suave); text-transform: uppercase; letter-spacing: .08em; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.tog { border: 2px solid var(--pizarra-3); background: transparent; border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+.tog[aria-pressed="true"] { background: var(--tiza); color: var(--tinta); border-color: var(--tiza); }
+.tog small { opacity: .65; font-weight: 600; margin-left: 4px; }
+.ejes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.eje { display: grid; gap: 8px; align-content: start; }
+.eje-t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 800; }
+.eje-t button { background: none; border: 0; color: var(--oro); font-weight: 700; font-size: .85rem; padding: 0; }
+.cont { text-align: left; display: flex; justify-content: space-between; gap: 10px; }
+.ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.resumen-config { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.resumen-config p { margin: 0; color: var(--tiza-suave); }
+.resumen-config b { color: var(--tiza); }
+
+/* Sala de espera */
+.sala { flex: 1; display: grid; gap: 22px; align-content: start; width: min(1200px, 100%); margin: 0 auto; }
+.pin-caja { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
+.pin-tarjeta { background: var(--hoja); color: var(--tinta); border-radius: var(--radio); padding: 22px 26px; display: grid; gap: 10px; }
+.pin-tarjeta ol { margin: 0; padding-left: 1.2em; font-size: 1.1rem; display: grid; gap: 4px; }
+.pin { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(4rem, 12vw, 8rem); letter-spacing: .12em; line-height: 1; color: var(--tinta); }
+.pin-lbl { text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .85rem; color: #5b6b68; }
+.contador { display: grid; place-items: center; text-align: center; background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: var(--radio); padding: 18px; }
+.contador .n { font-family: var(--f-titulo); font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 700; color: var(--oro); line-height: 1; }
+.jugadores { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; min-height: 60px; }
+.jugador { background: var(--pizarra-3); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 1.1rem; animation: entra .35s ease-out; }
+.jugador.bot { opacity: .7; font-style: italic; }
+.jugador.off { opacity: .4; }
+@keyframes entra { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; align-items: center; }
+
+/* Pregunta proyectada */
+.juego { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; width: min(1400px, 100%); margin: 0 auto; min-height: 0; }
+.juego-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.progreso { font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem; }
+.progreso small { color: var(--tiza-suave); font-family: var(--f-texto); font-weight: 700; font-size: .95rem; margin-left: 8px; }
+.centro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: stretch; min-height: 0; }
+.hoja { background: var(--hoja); color: var(--tinta); border-radius: var(--radio); padding: clamp(18px, 3vw, 34px); font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.45; font-weight: 700; display: grid; align-content: center; min-width: 0; overflow-x: auto; box-shadow: 0 10px 0 rgba(0,0,0,.18); }
+.hoja figure { margin: 12px 0 0; display: flex; justify-content: center; }
+.hoja figure img { height: clamp(160px, 28vh, 320px); width: auto; max-width: 100%; }
+.lateral { display: grid; gap: 14px; align-content: center; justify-items: center; min-width: 150px; }
+.reloj { position: relative; width: 140px; height: 140px; }
+.reloj svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.reloj .pista { stroke: var(--pizarra-3); }
+.reloj .arco { stroke: var(--oro); transition: stroke-dashoffset .25s linear, stroke .3s; }
+.reloj.apura .arco { stroke: var(--mal); }
+.reloj .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 3rem; }
+.respondieron { text-align: center; }
+.respondieron .n { font-family: var(--f-titulo); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.respondieron span { color: var(--tiza-suave); font-weight: 700; font-size: .9rem; }
+.alts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.alt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; border-radius: var(--radio); padding: 10px 14px 10px 10px; color: #fff; min-height: 76px; transition: opacity .3s, transform .3s; position: relative; }
+.alt .s { width: 56px; height: 56px; border-radius: 14px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 2rem; line-height: 1; }
+.alt .s small { font-size: .9rem; display: block; margin-top: -2px; }
+.alt .t { background: var(--hoja); color: var(--tinta); border-radius: 12px; padding: 10px 14px; font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 700; min-width: 0; overflow-x: auto; }
+.alt .t figure { margin: 0; } .alt .t img { max-height: 120px; }
+.alt .cuenta { font-family: var(--f-titulo); font-weight: 700; font-size: 1.6rem; min-width: 2ch; text-align: right; }
+.alts.revelar .alt.no { opacity: .35; }
+.alts.revelar .alt.si { transform: scale(1.02); box-shadow: 0 0 0 4px var(--tiza), 0 0 0 8px var(--ok); }
+.alt .marca-ok { position: absolute; top: -12px; right: -10px; background: var(--ok); color: #05301f; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: .95rem; }
+
+/* Ranking */
+.ranking { flex: 1; display: grid; gap: 18px; align-content: start; width: min(900px, 100%); margin: 0 auto; }
+.ranking h2 { font-size: clamp(2rem, 5vw, 3.2rem); text-align: center; }
+.tabla { display: grid; gap: 10px; }
+.fila-r { display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: 14px; padding: 12px 18px; font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 800; animation: entra .4s ease-out backwards; }
+.fila-r .pos { font-family: var(--f-titulo); color: var(--oro); }
+.fila-r .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila-r .delta { color: var(--ok); font-size: .8em; }
+.fila-r .pts { font-family: var(--f-titulo); font-variant-numeric: tabular-nums; }
+.fila-r.yo { background: var(--tiza); color: var(--tinta); }
+
+/* Podio */
+.podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; width: min(820px, 100%); margin: 0 auto; }
+.peldano { display: grid; gap: 8px; text-align: center; }
+.peldano .nom { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
+.peldano .pts { color: var(--tiza-suave); font-weight: 800; }
+.bloque { border-radius: 16px 16px 6px 6px; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(2.5rem, 7vw, 4.5rem); color: #fff; animation: sube .7s cubic-bezier(.2,.9,.3,1.2) backwards; transform-origin: bottom; }
+.p1 .bloque { height: 220px; background: var(--b); animation-delay: .9s; }
+.p2 .bloque { height: 160px; background: var(--d); animation-delay: .5s; }
+.p3 .bloque { height: 115px; background: var(--a); animation-delay: .1s; }
+@keyframes sube { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Celular del estudiante */
+.cel { flex: 1; display: grid; gap: 16px; align-content: start; width: min(520px, 100%); margin: 0 auto; }
+.form { display: grid; gap: 12px; background: var(--pizarra-2); border: 1px solid var(--pizarra-3); border-radius: var(--radio); padding: 20px; }
+.form label { font-weight: 800; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tiza-suave); }
+.form input { font: inherit; font-size: 1.4rem; font-weight: 800; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--pizarra-3); background: var(--pizarra); color: var(--tiza); width: 100%; box-sizing: border-box; }
+.form input#pinIn { font-family: var(--f-titulo); letter-spacing: .3em; text-align: center; font-size: 2.2rem; }
+.aviso { margin: 0; color: var(--oro); font-weight: 700; min-height: 1.4em; }
+.mensaje { text-align: center; display: grid; gap: 12px; justify-items: center; padding-block: 30px; }
+.mensaje h2 { font-size: 2rem; }
+.mensaje p { margin: 0; color: var(--tiza-suave); font-size: 1.1rem; }
+.mensaje .big { font-family: var(--f-titulo); font-weight: 700; font-size: 3.4rem; line-height: 1; }
+.cel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; }
+.cel-alts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cel-alt { border: 0; border-radius: var(--radio); padding: 12px; min-height: 150px; display: grid; grid-template-rows: auto 1fr; gap: 8px; color: #fff; text-align: left; }
+.cel-alt .s { font-family: var(--f-titulo); font-weight: 700; font-size: 2.4rem; line-height: 1; display: flex; justify-content: space-between; align-items: center; }
+.cel-alt .s small { font-size: 1.1rem; opacity: .85; }
+.cel-alt .t { background: rgba(255,255,255,.95); color: var(--tinta); border-radius: 10px; padding: 8px; font-weight: 700; font-size: 1rem; overflow-x: auto; align-self: end; }
+.cel-alt .t img { max-height: 80px; }
+.cel-alt:active { transform: scale(.97); }
+.cel-enunciado { background: var(--hoja); color: var(--tinta); border-radius: 14px; padding: 12px 14px; font-weight: 700; overflow-x: auto; }
+.cel-enunciado figure { margin: 8px 0 0; } .cel-enunciado img { max-height: 160px; }
+details.cel-det summary { cursor: pointer; color: var(--tiza-suave); font-weight: 700; }
+.barra-t { height: 8px; border-radius: 99px; background: var(--pizarra-3); overflow: hidden; }
+.barra-t i { display: block; height: 100%; background: var(--oro); width: 100%; transition: width .25s linear; }
+.resultado { border-radius: var(--radio); padding: 28px 18px; text-align: center; display: grid; gap: 8px; }
+.resultado.bien { background: var(--ok); color: #05301f; }
+.resultado.malo { background: var(--mal); color: #3a0500; }
+.resultado.nada { background: var(--pizarra-3); }
+.resultado h2 { font-size: 2.2rem; }
+.resultado .pts { font-family: var(--f-titulo); font-size: 2.6rem; font-weight: 700; }
+.nota { color: var(--tiza-suave); font-size: .9rem; margin: 0; }
+.nota b { color: var(--tiza); }
+
+@media (max-width: 760px) {
+  .pin-caja { grid-template-columns: 1fr; }
+  .centro { grid-template-columns: 1fr; }
+  .lateral { grid-auto-flow: column; justify-content: space-between; min-width: 0; }
+  .reloj { width: 90px; height: 90px; } .reloj .num { font-size: 2rem; }
+  .alts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<script>
+window.MathJax = {
+  loader: { load: ["[tex]/color"] },
+  tex: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    packages: { "[+]": ["color"] },
+    macros: {
+      ro: ["\\textcolor{#c0392b}{#1}", 1],
+      az: ["\\textcolor{#1f4e8c}{#1}", 1],
+      ci: ["\\textcolor{#0097a7}{#1}", 1]
+    }
+  },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: {
+    typeset: false,
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => { window.__mjListo = true; (window.__mjPend || []).forEach(el => MathJax.typesetPromise([el]).catch(() => {})); window.__mjPend = []; });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+
+<div class="envoltura">
+  <header class="barra">
+    <div class="marca"><span class="sig" aria-hidden="true"><i class="ca">+</i><i class="cb">−</i><i class="cc">×</i><i class="cd">÷</i></span>Duelo en clase</div>
+    <div class="fila" id="barraDer"><span class="estado-red" id="estadoRed">Conectando…</span></div>
+  </header>
+  <main id="app" class="envoltura" style="padding:0;flex:1"></main>
+</div>
+
+<script>
+(() => {
+"use strict";
+const LETRAS = ["A", "B", "C", "D"];
+const SIGNOS = ["+", "−", "×", "÷"];
+const COLOR = ["ca", "cb", "cc", "cd"];
+const NIVELES = { "7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° medio", "3M": "3° medio", "4M": "4° medio" };
+const app = document.getElementById("app");
+const estadoRed = document.getElementById("estadoRed");
+const barraDer = document.getElementById("barraDer");
+
+/* ---------- utilidades ---------- */
+const h = (tag, attrs = {}, ...hijos) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v; // solo contenido propio del banco
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of hijos.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+};
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const azar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => Math.round(n).toLocaleString("es-CL");
+function tex(el) {
+  if (window.__mjListo && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {});
+  else (window.__mjPend = window.__mjPend || []).push(el);
+}
+function pantalla(...hijos) { app.replaceChildren(...hijos); window.scrollTo(0, 0); }
+// Un id por pestaña: sobrevive a recargar, pero dos pestañas del mismo navegador son dos estudiantes.
+let miId = null;
+try { miId = sessionStorage.getItem("duelo.u"); } catch {}
+if (!miId) { miId = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("duelo.u", miId); } catch {} }
+
+/* ---------- banco (ítems existentes) ---------- */
+const banco = { indice: null, niveles: {} };
+async function cargarIndice() {
+  if (!banco.indice) banco.indice = await (await fetch("datos/indice.json")).json();
+  return banco.indice;
+}
+async function cargarNivel(nv) {
+  if (!banco.niveles[nv]) {
+    const lista = await (await fetch(`datos/items_${nv}.json`)).json();
+    banco.niveles[nv] = { lista, porId: new Map(lista.map(i => [i.id, i])) };
+  }
+  return banco.niveles[nv];
+}
+
+/* ---------- conexión: sala en vivo del artifact o, sin ella, pestañas del mismo navegador ---------- */
+function salaLocal() {
+  const yo = "t" + Math.random().toString(36).slice(2, 10);
+  const otros = new Map();
+  let mia = {}, foto = [], oyentes = [];
+  let bc = null;
+  try { bc = new BroadcastChannel("duelo-en-clase"); } catch {}
+  const avisar = () => {
+    foto = Object.freeze([{ peer: yo, isMe: true, sameTab: true, presence: mia, updatedAt: Date.now() },
+      ...[...otros].map(([peer, v]) => ({ peer, isMe: false, sameTab: false, presence: v.p, updatedAt: v.t }))]);
+    oyentes.forEach(f => f({ peers: foto }));
+  };
+  if (bc) {
+    bc.onmessage = e => {
+      const m = e.data; if (!m || m.peer === yo) return;
+      if (m.t === "chao") otros.delete(m.peer); else otros.set(m.peer, { p: m.p || {}, t: Date.now() });
+      if (m.t === "hola") bc.postMessage({ t: "estado", peer: yo, p: mia });
+      avisar();
+    };
+    bc.postMessage({ t: "hola", peer: yo, p: mia });
+    addEventListener("pagehide", () => bc.postMessage({ t: "chao", peer: yo }));
+  }
+  return {
+    local: true,
+    presence(patch) {
+      mia = { ...mia };
+      for (const k in patch) { if (patch[k] === null) delete mia[k]; else mia[k] = patch[k]; }
+      if (bc) bc.postMessage({ t: "estado", peer: yo, p: mia });
+      avisar(); return Promise.resolve();
+    },
+    peers: () => foto,
+    onPeers(f) { oyentes.push(f); setTimeout(avisar, 0); return () => { oyentes = oyentes.filter(x => x !== f); }; }
+  };
+}
+let alCambiarSala = () => {};
+const salaLista = (async () => {
+  let sala = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    try { sala = await window.claude.use("room"); } catch { sala = null; }
+  }
+  const enVivo = !!sala;
+  if (!sala) sala = salaLocal();
+  estadoRed.textContent = enVivo ? "En vivo" : "Modo ensayo (este computador)";
+  estadoRed.title = enVivo ? "Conectado: los celulares que abran este enlace entran a la sala." : "Sin sala en vivo: funciona entre pestañas de este navegador y con estudiantes de prueba.";
+  sala.onPeers(cambio => alCambiarSala(cambio.peers), () => { estadoRed.textContent = "Sin conexión con la sala"; });
+  return sala;
+})();
+const presencia = async patch => { const s = await salaLista; try { await s.presence(patch); } catch (e) { console.warn(e); } };
+
+/* =================================================================
+   PORTADA
+   ================================================================= */
+function portada() {
+  barraDer.replaceChildren(estadoRed);
+  alCambiarSala = () => {};
+  presencia({ d: null });
+  pantalla(h("section", { class: "portada" }, h("div", { class: "portada-caja" },
+    h("h1", {}, "¿Quién resuelve ", h("span", {}, "más rápido"), "?"),
+    h("p", { class: "lead" }, "Proyecta preguntas de alternativas del banco de ModoPAESMate. Cada estudiante responde desde su celular y gana puntos por acertar y por rapidez."),
+    h("div", { class: "opciones" },
+      h("button", { class: "opcion cd", onclick: configDocente },
+        h("span", { class: "fondo-sig", "aria-hidden": "true" }, "÷"),
+        h("h2", {}, "Proyectar un duelo"), h("p", {}, "Docente: elige nivel y contenidos, y abre una sala con PIN.")),
+      h("button", { class: "opcion cc", onclick: () => unirse() },
+        h("span", { class: "fondo-sig", "aria-hidden": "true" }, "×"),
+        h("h2", {}, "Unirme con PIN"), h("p", {}, "Estudiante: escribe el PIN que aparece en la pantalla.")))
+  )));
+}
+
+/* =================================================================
+   DOCENTE
+   ================================================================= */
+const cfg = { nivel: lsGet("duelo.nivel") || "7B", conts: new Set(), n: 10, dur: 45 };
+async function configDocente() {
+  const indice = await cargarIndice();
+  const cuerpo = h("div", { class: "config" });
+  const dibujar = () => {
+    const conts = indice[cfg.nivel] || [];
+    const disp = conts.filter(c => cfg.conts.has(c.id)).reduce((s, c) => s + c.n, 0);
+    const ejes = [...new Set(conts.map(c => c.eje))];
+    cuerpo.replaceChildren(
+      h("div", { class: "panel" }, h("h3", {}, "Nivel"),
+        h("div", { class: "fila" }, Object.entries(NIVELES).map(([k, v]) =>
+          h("button", { class: "tog", "aria-pressed": String(cfg.nivel === k), onclick: () => { cfg.nivel = k; cfg.conts.clear(); lsSet("duelo.nivel", k); dibujar(); } }, v)))),
+      h("div", { class: "panel" }, h("h3", {}, "Contenidos"),
+        h("div", { class: "ejes" }, ejes.map(eje => {
+          const delEje = conts.filter(c => c.eje === eje);
+          const todos = delEje.every(c => cfg.conts.has(c.id));
+          return h("div", { class: "eje" },
+            h("div", { class: "eje-t" }, h("span", {}, eje),
+              h("button", { onclick: () => { delEje.forEach(c => todos ? cfg.conts.delete(c.id) : cfg.conts.add(c.id)); dibujar(); } }, todos ? "Quitar todos" : "Todos")),
+            delEje.map(c => h("button", { class: "tog cont", "aria-pressed": String(cfg.conts.has(c.id)), onclick: () => { cfg.conts.has(c.id) ? cfg.conts.delete(c.id) : cfg.conts.add(c.id); dibujar(); } },
+              h("span", {}, c.titulo), h("small", {}, c.n))));
+        }))),
+      h("div", { class: "ajustes" },
+        h("div", { class: "panel" }, h("h3", {}, "Preguntas"),
+          h("div", { class: "fila" }, [5, 10, 15, 20].map(n => h("button", { class: "tog", "aria-pressed": String(cfg.n === n), onclick: () => { cfg.n = n; dibujar(); } }, n)))),
+        h("div", { class: "panel" }, h("h3", {}, "Tiempo por pregunta"),
+          h("div", { class: "fila" }, [20, 30, 45, 60, 90].map(n => h("button", { class: "tog", "aria-pressed": String(cfg.dur === n), onclick: () => { cfg.dur = n; dibujar(); } }, n + " s"))))),
+      h("div", { class: "resumen-config" },
+        h("p", {}, disp ? h("span", {}, "Hay ", h("b", {}, disp), " preguntas disponibles; el duelo usará ", h("b", {}, Math.min(cfg.n, disp)), ", de lo básico a lo avanzado.") : "Elige al menos un contenido."),
+        h("div", { class: "acciones" },
+          h("button", { class: "btn sec", onclick: portada }, "Volver"),
+          h("button", { class: "btn grande", disabled: !disp, onclick: abrirSala }, "Abrir sala")))
+    );
+  };
+  dibujar();
+  pantalla(cuerpo);
+}
+
+function elegirItems(lista, conts, n) {
+  const pool = lista.filter(i => conts.has(i.c));
+  const porSub = new Map();
+  for (const i of azar(pool)) { if (!porSub.has(i.s)) porSub.set(i.s, []); porSub.get(i.s).push(i); }
+  const colas = azar([...porSub.values()]);
+  const elegidos = [];
+  while (elegidos.length < n && colas.some(c => c.length)) for (const c of colas) if (c.length && elegidos.length < n) elegidos.push(c.shift());
+  const orden = { B: 0, M: 1, A: 2 };
+  return elegidos.sort((a, b) => (orden[a.d] ?? 1) - (orden[b.d] ?? 1));
+}
+
+const H = {};
+async function abrirSala() {
+  const nivel = await cargarNivel(cfg.nivel);
+  Object.assign(H, {
+    pin: String(1000 + Math.floor(Math.random() * 9000)),
+    nivel: cfg.nivel, dur: cfg.dur,
+    items: elegirItems(nivel.lista, cfg.conts, cfg.n),
+    qi: -1, fase: "sala", jug: new Map(), resp: new Map(), t0: 0, reloj: null, bots: 0, fin: null
+  });
+  alCambiarSala = salaDocente;
+  publicarDocente();
+  vistaSala();
+  salaDocente((await salaLista).peers());
+}
+function publicarDocente() {
+  const it = H.items[H.qi];
+  const d = { r: "h", pin: H.pin, f: H.fase, lv: H.nivel, n: H.qi + 1, tot: H.items.length, dur: H.dur };
+  if (it) d.id = it.id;
+  if (H.fase !== "q" && it) d.k = it.k;
+  if (H.fase === "rev" || H.fase === "rank" || H.fase === "fin") {
+    const sc = {};
+    ranking().forEach((j, i) => { if (!j.bot) sc[j.u] = [j.pts, i + 1, j.ult, j.ok ? 1 : 0, j.racha]; });
+    d.sc = sc;
+  }
+  presencia({ d });
+}
+function salaDocente(peers) {
+  const vivos = new Set();
+  for (const p of peers) {
+    const d = p.presence && p.presence.d;
+    if (!d || d.r !== "s" || d.pin !== H.pin || typeof d.u !== "string") continue;
+    vivos.add(d.u);
+    let j = H.jug.get(d.u);
+    if (!j) { j = { u: d.u, pts: 0, ult: 0, ok: false, racha: 0, bot: false }; H.jug.set(d.u, j); }
+    j.nm = String(d.nm || "").slice(0, 18) || "Estudiante";
+    const a = d.a;
+    if (H.fase === "q" && a && a.q === H.qi + 1 && !H.resp.has(d.u) && Number.isInteger(a.k) && a.k >= 0 && a.k < 4) {
+      H.resp.set(d.u, { k: a.k, ms: Math.max(0, Math.min(H.dur * 1000, Number(a.ms) || 0)) });
+    }
+  }
+  for (const j of H.jug.values()) if (!j.bot) j.on = vivos.has(j.u);
+  refrescarDocente();
+}
+let refrescarDocente = () => {};
+
+function barraDocente(extra) {
+  barraDer.replaceChildren(h("span", { class: "chip" }, "PIN ", h("b", {}, H.pin)), extra || "", estadoRed);
+}
+function vistaSala() {
+  H.fase = "sala";
+  const lista = h("div", { class: "jugadores" });
+  const pills = new Map();
+  const vacio = h("span", { class: "nota" }, "Aquí aparecerán los nombres a medida que entren.");
+  lista.append(vacio);
+  const num = h("div", { class: "n" }, "0");
+  const comenzar = h("button", { class: "btn grande", onclick: siguientePregunta }, "Comenzar");
+  const pantallaCompleta = h("button", { class: "btn sec", onclick: () => document.documentElement.requestFullscreen?.().catch(() => {}) }, "Pantalla completa");
+  refrescarDocente = () => {
+    const js = [...H.jug.values()].filter(j => j.bot || j.on);
+    num.textContent = js.length;
+    // Solo se agregan o quitan los que cambian, para no reiniciar la animación de entrada.
+    const ids = new Set(js.map(j => j.u));
+    for (const [u, el] of pills) if (!ids.has(u)) { el.remove(); pills.delete(u); }
+    for (const j of js) {
+      if (!pills.has(j.u)) { const el = h("span", { class: "jugador" + (j.bot ? " bot" : "") }); pills.set(j.u, el); lista.append(el); }
+      if (pills.get(j.u).textContent !== j.nm) pills.get(j.u).textContent = j.nm;
+    }
+    vacio.hidden = js.length > 0;
+    comenzar.disabled = !js.length;
+  };
+  barraDocente();
+  pantalla(h("section", { class: "sala" },
+    h("div", { class: "pin-caja" },
+      h("div", { class: "pin-tarjeta" },
+        h("div", { class: "pin-lbl" }, "PIN del duelo"),
+        h("div", { class: "pin" }, H.pin),
+        h("ol", {}, h("li", {}, "Abran este mismo enlace en el celular."), h("li", {}, "Toquen «Unirme con PIN» y escriban el número."), h("li", {}, "Pongan su nombre y miren la pantalla."))),
+      h("div", { class: "contador" }, h("div", {}, num, h("div", { class: "nota" }, "estudiantes conectados")))),
+    h("p", { class: "nota" }, `${NIVELES[H.nivel]} · ${H.items.length} preguntas · ${H.dur} s cada una`),
+    lista,
+    h("div", { class: "acciones" },
+      h("button", { class: "btn sec", onclick: agregarBots, title: "Agrega estudiantes simulados para mostrar el duelo sin celulares." }, "Agregar 5 de prueba"),
+      pantallaCompleta, comenzar)));
+  refrescarDocente();
+}
+const NOMBRES_PRUEBA = ["Prueba Ana", "Prueba Benja", "Prueba Cata", "Prueba Diego", "Prueba Ema", "Prueba Fran", "Prueba Gabo", "Prueba Isi", "Prueba Javi", "Prueba Lu"];
+function agregarBots() {
+  for (let i = 0; i < 5; i++) {
+    const nm = NOMBRES_PRUEBA[H.bots % NOMBRES_PRUEBA.length] + (H.bots >= NOMBRES_PRUEBA.length ? " " + (H.bots + 1) : "");
+    H.bots++;
+    const u = "bot" + H.bots;
+    H.jug.set(u, { u, nm, pts: 0, ult: 0, ok: false, racha: 0, bot: true, on: true, acierto: .45 + Math.random() * .45 });
+  }
+  refrescarDocente();
+}
+
+function siguientePregunta() {
+  H.qi++;
+  if (H.qi >= H.items.length) return podioDocente();
+  H.fase = "q"; H.resp = new Map(); H.t0 = Date.now();
+  publicarDocente();
+  vistaPregunta();
+  const it = H.items[H.qi];
+  for (const j of H.jug.values()) if (j.bot) {
+    const ms = (0.2 + Math.random() * 0.7) * H.dur * 1000;
+    const k = Math.random() < j.acierto ? it.k : azar([0, 1, 2, 3].filter(x => x !== it.k))[0];
+    setTimeout(() => { if (H.fase === "q" && H.items[H.qi] === it && !H.resp.has(j.u)) { H.resp.set(j.u, { k, ms }); refrescarDocente(); } }, ms);
+  }
+}
+function vistaPregunta() {
+  const it = H.items[H.qi];
+  const n = h("div", { class: "num" }, H.dur);
+  const C = 2 * Math.PI * 54;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 120 120");
+  svg.innerHTML = `<circle class="pista" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="arco" cx="60" cy="60" r="54" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/>`;
+  const reloj = h("div", { class: "reloj" }, svg, n);
+  const resp = h("div", { class: "n" }, "0");
+  const alts = h("div", { class: "alts" }, it.a.map((a, i) =>
+    h("div", { class: `alt ${COLOR[i]}` }, h("div", { class: "s" }, h("div", {}, SIGNOS[i], h("small", {}, LETRAS[i]))), h("div", { class: "t", html: a }), h("div", { class: "cuenta" }))));
+  const btnSaltar = h("button", { class: "btn sec", onclick: () => revelar() }, "Cerrar pregunta");
+  barraDocente();
+  pantalla(h("section", { class: "juego" },
+    h("div", { class: "juego-top" },
+      h("div", { class: "progreso" }, `Pregunta ${H.qi + 1} de ${H.items.length}`, h("small", {}, it.id)),
+      btnSaltar),
+    h("div", { class: "centro" },
+      h("div", { class: "hoja" }, h("div", { html: it.e })),
+      h("div", { class: "lateral" }, reloj, h("div", { class: "respondieron" }, resp, h("span", {}, "respuestas")))),
+    alts));
+  tex(app);
+  const activos = () => [...H.jug.values()].filter(j => j.bot || j.on);
+  refrescarDocente = () => {
+    resp.textContent = H.resp.size;
+    if (H.fase === "q" && activos().length && activos().every(j => H.resp.has(j.u))) setTimeout(() => { if (H.fase === "q" && H.items[H.qi] === it) revelar(); }, 600);
+  };
+  clearInterval(H.reloj);
+  H.reloj = setInterval(() => {
+    const quedan = Math.max(0, H.dur - (Date.now() - H.t0) / 1000);
+    n.textContent = Math.ceil(quedan);
+    svg.querySelector(".arco").setAttribute("stroke-dashoffset", String(C * (1 - quedan / H.dur)));
+    reloj.classList.toggle("apura", quedan <= 5);
+    if (quedan <= 0) revelar();
+  }, 200);
+  H.vistaAlts = alts;
+}
+function revelar() {
+  if (H.fase !== "q") return;
+  clearInterval(H.reloj);
+  const it = H.items[H.qi];
+  const cuentas = [0, 0, 0, 0];
+  for (const j of H.jug.values()) {
+    const r = H.resp.get(j.u);
+    j.ult = 0; j.ok = false;
+    if (r) cuentas[r.k]++;
+    if (r && r.k === it.k) {
+      j.ok = true; j.racha++;
+      j.ult = 500 + Math.round(500 * (1 - r.ms / (H.dur * 1000))) + (j.racha >= 2 ? Math.min(j.racha - 1, 4) * 50 : 0);
+      j.pts += j.ult;
+    } else j.racha = 0;
+  }
+  H.fase = "rev";
+  publicarDocente();
+  const alts = H.vistaAlts;
+  alts.classList.add("revelar");
+  [...alts.children].forEach((el, i) => {
+    el.classList.add(i === it.k ? "si" : "no");
+    el.querySelector(".cuenta").textContent = cuentas[i];
+    if (i === it.k) el.append(h("span", { class: "marca-ok" }, "Correcta"));
+  });
+  const top = app.querySelector(".juego-top");
+  const ultima = H.qi + 1 >= H.items.length;
+  top.replaceChildren(h("div", { class: "progreso" }, `Pregunta ${H.qi + 1} de ${H.items.length}`, h("small", {}, `${cuentas[it.k]} de ${H.resp.size} acertaron`)),
+    h("div", { class: "acciones" }, h("button", { class: "btn", onclick: ultima ? podioDocente : vistaRanking }, ultima ? "Ver podio" : "Ver ranking")));
+  app.querySelector(".lateral").replaceChildren(h("div", { class: "respondieron" }, h("div", { class: "n" }, LETRAS[it.k]), h("span", {}, "es la correcta")));
+  refrescarDocente = () => {};
+}
+function ranking() { return [...H.jug.values()].sort((a, b) => b.pts - a.pts || a.nm.localeCompare(b.nm)); }
+function vistaRanking() {
+  H.fase = "rank";
+  publicarDocente();
+  const r = ranking().slice(0, 5);
+  barraDocente();
+  pantalla(h("section", { class: "ranking" },
+    h("h2", {}, "Ranking"),
+    h("div", { class: "tabla" }, r.map((j, i) => {
+      const fila = h("div", { class: "fila-r" }, h("span", { class: "pos" }, i + 1), h("span", { class: "nom" }, j.nm), h("span", { class: "delta" }, j.ult ? "+" + fmt(j.ult) : ""), h("span", { class: "pts" }, fmt(j.pts)));
+      fila.style.animationDelay = (i * 0.08) + "s";
+      return fila;
+    })),
+    r.length ? "" : h("p", { class: "nota" }, "Aún no hay puntajes."),
+    h("div", { class: "acciones" }, h("button", { class: "btn grande", onclick: siguientePregunta }, `Pregunta ${H.qi + 2}`))));
+  refrescarDocente = () => {};
+}
+function podioDocente() {
+  clearInterval(H.reloj);
+  H.fase = "fin";
+  if (H.qi >= H.items.length) H.qi = H.items.length - 1;
+  publicarDocente();
+  const r = ranking();
+  const peldano = (j, p) => j ? h("div", { class: "peldano p" + p }, h("div", { class: "nom" }, j.nm), h("div", { class: "pts" }, fmt(j.pts) + " pts"), h("div", { class: "bloque" }, p)) : h("div");
+  barraDocente();
+  pantalla(h("section", { class: "ranking" },
+    h("h2", {}, "¡Fin del duelo!"),
+    h("div", { class: "podio" }, peldano(r[1], 2), peldano(r[0], 1), peldano(r[2], 3)),
+    h("div", { class: "tabla" }, r.slice(3, 15).map((j, i) => h("div", { class: "fila-r" }, h("span", { class: "pos" }, i + 4), h("span", { class: "nom" }, j.nm), h("span"), h("span", { class: "pts" }, fmt(j.pts))))),
+    h("div", { class: "acciones" },
+      h("button", { class: "btn sec", onclick: () => { cfg.conts = new Set(cfg.conts); configDocente(); } }, "Nuevo duelo"),
+      h("button", { class: "btn", onclick: revancha }, "Revancha con otras preguntas"))));
+  refrescarDocente = () => {};
+}
+async function revancha() {
+  const nivel = await cargarNivel(H.nivel);
+  const usados = new Set(H.items.map(i => i.id));
+  let items = elegirItems(nivel.lista.filter(i => !usados.has(i.id)), cfg.conts, cfg.n);
+  if (items.length < Math.min(cfg.n, 3)) items = elegirItems(nivel.lista, cfg.conts, cfg.n);
+  Object.assign(H, { items, qi: -1, resp: new Map() });
+  for (const j of H.jug.values()) Object.assign(j, { pts: 0, ult: 0, ok: false, racha: 0 });
+  vistaSala();
+  publicarDocente();
+}
+
+/* =================================================================
+   ESTUDIANTE
+   ================================================================= */
+const E = { pin: "", nm: "", host: null, vista: "", n: 0, tq: 0, mias: {} };
+function unirse(aviso) {
+  barraDer.replaceChildren(estadoRed);
+  alCambiarSala = () => {};
+  const pinIn = h("input", { id: "pinIn", inputmode: "numeric", autocomplete: "off", maxlength: "4", placeholder: "0000", value: E.pin || "" });
+  const nmIn = h("input", { id: "nmIn", maxlength: "18", autocomplete: "nickname", placeholder: "Tu nombre o apodo", value: E.nm || lsGet("duelo.nm") || "" });
+  const msg = h("p", { class: "aviso", role: "status" }, aviso || "");
+  const form = h("form", { class: "form", onsubmit: e => {
+    e.preventDefault();
+    const pin = pinIn.value.replace(/\D/g, "");
+    const nm = nmIn.value.trim().slice(0, 18);
+    if (pin.length !== 4) { msg.textContent = "El PIN tiene 4 números."; return; }
+    if (!nm) { msg.textContent = "Escribe tu nombre para aparecer en el ranking."; return; }
+    E.pin = pin; E.nm = nm; E.host = null; E.vista = ""; E.n = 0; E.mias = {};
+    lsSet("duelo.nm", nm);
+    entrar();
+  } },
+    h("label", { for: "pinIn" }, "PIN del duelo"), pinIn,
+    h("label", { for: "nmIn" }, "Tu nombre"), nmIn,
+    msg,
+    h("button", { class: "btn grande", type: "submit" }, "Entrar"));
+  pantalla(h("section", { class: "cel" },
+    h("h2", {}, "Unirme a un duelo"), form,
+    h("button", { class: "btn sec", onclick: portada }, "Volver")));
+  pinIn.focus();
+}
+async function entrar() {
+  alCambiarSala = salaEstudiante;
+  presencia({ d: { r: "s", pin: E.pin, u: miId, nm: E.nm } });
+  mensajeCel("Buscando la sala…", `PIN ${E.pin}`);
+  const sala = await salaLista;
+  salaEstudiante(sala.peers());
+  setTimeout(() => { if (!E.host && alCambiarSala === salaEstudiante) unirse(`No encontramos la sala ${E.pin}. Revisa el número en la pantalla.`); }, 8000);
+}
+function mensajeCel(titulo, texto, grande) {
+  pantalla(h("section", { class: "cel" }, h("div", { class: "mensaje" },
+    grande ? h("div", { class: "big" }, grande) : "",
+    h("h2", {}, titulo), texto ? h("p", {}, texto) : "")));
+}
+function salaEstudiante(peers) {
+  let host = null;
+  for (const p of peers) {
+    const d = p.presence && p.presence.d;
+    if (d && d.r === "h" && d.pin === E.pin && (!host || p.updatedAt > host.t)) host = { d, t: p.updatedAt };
+  }
+  if (!host) return;
+  E.host = host.d;
+  renderEstudiante();
+}
+async function renderEstudiante() {
+  const d = E.host;
+  barraDer.replaceChildren(h("span", { class: "chip" }, h("b", {}, E.nm)), estadoRed);
+  const clave = `${d.f}:${d.n}:${d.id || ""}`;
+  if (clave === E.vista) return;
+  E.vista = clave;
+  if (d.f === "sala") return mensajeCel("¡Estás dentro!", "Mira la pantalla. El duelo parte en un momento.", "✓");
+  if (d.f === "q") {
+    if (E.mias[d.n + ":" + d.id] != null) return mensajeCel("Respuesta enviada", "Espera a que se cierre la pregunta.", SIGNOS[E.mias[d.n + ":" + d.id]]);
+    const nivel = await cargarNivel(d.lv);
+    const it = nivel.porId.get(d.id);
+    if (E.vista !== clave) return;
+    E.n = d.n; E.tq = Date.now();
+    const barra = h("i");
+    const enviar = k => {
+      if (E.mias[d.n + ":" + d.id] != null) return;
+      E.mias[d.n + ":" + d.id] = k;
+      presencia({ d: { r: "s", pin: E.pin, u: miId, nm: E.nm, a: { q: d.n, k, ms: Date.now() - E.tq } } });
+      mensajeCel("Respuesta enviada", "Espera a que se cierre la pregunta.", SIGNOS[k]);
+    };
+    const nodo = h("section", { class: "cel" },
+      h("div", { class: "cel-top" }, h("span", {}, `Pregunta ${d.n} de ${d.tot}`), h("span", { class: "nota" }, "Toca tu respuesta")),
+      h("div", { class: "barra-t" }, barra),
+      it ? h("details", { class: "cel-det" }, h("summary", {}, "Ver la pregunta aquí"), h("div", { class: "cel-enunciado", html: it.e })) : "",
+      h("div", { class: "cel-alts" }, [0, 1, 2, 3].map(i => h("button", { class: `cel-alt ${COLOR[i]}`, onclick: () => enviar(i), "aria-label": `Alternativa ${LETRAS[i]}` },
+        h("div", { class: "s" }, SIGNOS[i], h("small", {}, LETRAS[i])),
+        it ? h("div", { class: "t", html: it.a[i] }) : ""))));
+    pantalla(nodo);
+    tex(nodo);
+    const tic = setInterval(() => {
+      if (E.vista !== clave || E.mias[d.n + ":" + d.id] != null) return clearInterval(tic);
+      const quedan = Math.max(0, d.dur - (Date.now() - E.tq) / 1000);
+      barra.style.width = (100 * quedan / d.dur) + "%";
+    }, 250);
+    return;
+  }
+  const mio = (d.sc || {})[miId];
+  if (d.f === "rev" || d.f === "rank") {
+    if (!mio) return mensajeCel("Pregunta cerrada", "Entra a la siguiente.", "…");
+    const [pts, pos, ult, ok, racha] = mio;
+    const respondio = E.mias[d.n + ":" + d.id] != null;
+    const cls = ok ? "bien" : respondio ? "malo" : "nada";
+    pantalla(h("section", { class: "cel" },
+      h("div", { class: `resultado ${cls}` },
+        h("h2", {}, ok ? "¡Correcta!" : respondio ? "Incorrecta" : "Sin respuesta"),
+        h("div", { class: "pts" }, ok ? "+" + fmt(ult) : "+0"),
+        ok && racha >= 2 ? h("div", {}, `Racha de ${racha} 🔥`) : "",
+        !ok ? h("div", {}, `La correcta era la ${LETRAS[d.k]} (${SIGNOS[d.k]})`) : ""),
+      h("div", { class: "mensaje" }, h("div", { class: "big" }, `#${pos}`), h("p", {}, `${fmt(pts)} puntos en total`))));
+    return;
+  }
+  if (d.f === "fin") {
+    if (!mio) return mensajeCel("¡Fin del duelo!", "Mira el podio en la pantalla.", "🏁");
+    const [pts, pos] = mio;
+    mensajeCel(pos <= 3 ? "¡Estás en el podio!" : "¡Fin del duelo!", `${fmt(pts)} puntos`, `#${pos}`);
+  }
+}
+
+portada();
+})();
+</script>

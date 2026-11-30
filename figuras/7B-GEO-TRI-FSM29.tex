@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \coordinate (B) at (4.6,0);
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \coordinate (C) at (1.501,2.6);
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw (A) -- (B) -- (C) -- cycle;
+  \pic[angx=6mm, "$2x$"] {angle=B--A--C};
+  \pic[angx=7.5mm, "$x+10^\circ$"] {angle=C--B--A};
+  \pic[angx=6mm, "$3x-10^\circ$"] {angle=A--C--B};
+\end{tikzpicture}\end{center}

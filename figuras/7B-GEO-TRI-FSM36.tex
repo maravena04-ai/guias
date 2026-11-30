@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (2.5,1.751);
+  \fill[gray!12] (A) rectangle (5,-1.6); \draw (A) rectangle (5,-1.6);
+  \draw[line width=1.1pt, fill=gray!20] (A) -- (B) -- (C) -- cycle;
+  \coordinate (D) at (-0.9,0);
+  \draw[dashed] (D) -- (A);
+  \pic[angx=6mm] {angle=A--C--B};
+\end{tikzpicture}\end{center}
