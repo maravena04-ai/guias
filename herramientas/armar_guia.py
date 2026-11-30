@@ -136,7 +136,40 @@ def grupo(r):
     return _grupo("-".join(r["id"].split("-")[:3]), r)
 
 
+# Regla 18: en unidades con gráficos o figuras (geometría, funciones, gráficos de datos, problemas con dibujo)
+# entre el 40 y el 60 % de las preguntas elegidas lleva figura. armar() lo activa según el banco de la guía.
+FIG_META = None  # (mínimo, máximo) mientras se arma una guía de una unidad con gráficos
+
+
+def tiene_figura(r):
+    t = (r.get("enunciado") or "") + (r.get("complemento") or "")
+    return "[[fig:" in t or "tikzpicture" in t
+
+
+def unidad_con_graficos(cats, pool):
+    """Geometría siempre; otros ejes si al menos el 15 % de su banco (ejercicios e ítems) trae figura o gráfico."""
+    if any(c.get("eje") == "geometria" or c.get("id", "").split("-")[1:2] == ["GEO"] for c in cats):
+        return True
+    return bool(pool) and sum(map(tiene_figura, pool)) >= 0.15 * len(pool)
+
+
 def _muestra(cand, n, rng, vistos):
+    """n registros de cand. En una unidad con gráficos (FIG_META), entre el 40 y el 60 % con figura (el porcentaje
+    exacto varía con la semilla), si el banco las tiene."""
+    if not FIG_META or n <= 0:
+        return _muestra_base(cand, n, rng, vistos)
+    figs = [r for r in cand if tiene_figura(r)]
+    otras = [r for r in cand if not tiene_figura(r)]
+    lo, hi = -(-n * int(FIG_META[0] * 10) // 10), n * int(FIG_META[1] * 10) // 10
+    nf = min(len(figs), rng.randint(lo, max(lo, hi)))
+    out = _muestra_base(figs, nf, rng, vistos)
+    out += _muestra_base(otras, n - len(out), rng, vistos)
+    if len(out) < n:  # no alcanzan las preguntas sin figura: se completa con más figuras
+        out += _muestra_base([r for r in figs if r not in out], n - len(out), rng, vistos)
+    return out
+
+
+def _muestra_base(cand, n, rng, vistos):
     """n registros de cand, a lo más uno por grupo de casi clones (vistos: grupos ya usados en la guía). Si no
     alcanzan los grupos distintos, completa con hermanos y avisa."""
     cand = list(cand)
@@ -283,8 +316,10 @@ def elegir_desarrollo(ejs, n, dif, rng, fijos, excl, vistos, tipo="problemas"):
 
 def armar(r):
     """Devuelve (registros elegidos por tipo) para una receta. Determinista según la semilla."""
+    global FIG_META
     rng = random.Random(r.get("semilla", 1))
     cats, teo, ejs, its, orden = datos_receta(r)
+    FIG_META = (0.4, 0.6) if r.get("figuras", True) and unidad_con_graficos(cats, ejs + its) else None
     fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
     tipo = r["tipo"]
     vistos = set()
@@ -350,6 +385,12 @@ def armar(r):
         if banco:  # sin teoría: etiqueta y tabla de especificaciones con la temática del banco
             sel[t] = [dict(x, subtema=x.get("_subtema_banco", x["subtema"])) for x in sel[t]]
         sel[t].sort(key=k)
+    if FIG_META:
+        todas = [x for t in ("sm", "vf", "ej") for x in sel[t]]
+        con = sum(map(tiene_figura, todas))
+        if todas and con < FIG_META[0] * len(todas):
+            print(f"  aviso: unidad con gráficos, pero solo {con} de {len(todas)} preguntas traen figura "
+                  f"(regla 18: entre 40 y 60 %); faltan preguntas con figura en el banco")
     return cats, teo, sel
 
 
@@ -444,10 +485,20 @@ def titulo_mayuscula(t):
 
 
 def tex_receta(r, docente):
+    tex = _tex_receta(r, docente)
+    if L.MODO_ESPACIO == "optimizado":  # ajuste_paginas puede achicar espacios para usar menos hojas (regla 16)
+        tex = "% espacio: optimizado\n" + tex
+    return tex
+
+
+def _tex_receta(r, docente):
     cats, teo, sel = armar(r)
+    L.MODO_ESPACIO = L.modo_espacio(r)  # suficiente, optimizado o solo_enunciados (regla 16)
+    if r.get("disposicion", "dos_columnas") not in ("dos_columnas", "una_columna"):
+        raise SystemExit(f"disposicion: {r['disposicion']!r} no es válida; usa dos_columnas o una_columna")
     if r.get("hoja"):  # plataforma: incisos en línea (a), b), ...) pasan a dos columnas bajo el enunciado
         sel["ej"] = [dict(e, enunciado=L.incisos(e["enunciado"])) for e in sel["ej"]]
-    if not docente and r.get("espacio_respuesta"):
+    if not docente and r.get("espacio_respuesta") and L.MODO_ESPACIO != "solo_enunciados":
         # en una prueba el desarrollo se evalúa con puntaje: al menos 3,5 cm para mostrar el procedimiento
         minimo = 3.5 if r["tipo"] == "prueba" else 0
         sel["ej"] = [dict(e, _espacio_tex=L.espacio_respuesta(e, minimo) if r.get("hoja") else L.espacio_tex(e["_esp"]))
@@ -617,7 +668,8 @@ def _agregar_desarrollo(tex, sel, nom, docente, hay_items):
             parte.append(f"\\textit{{{instr}}}" + (f"\\par\\textit{{Ayuda: {ayuda}}}" if ayuda else "") + "\\par\\smallskip")
         parte.append(f"\\begin{{enumerate}}[start={n}]")
         parte += [f"\\item \\dif{{{e['dificultad']}}} \\bloque{{{L.tx(e['enunciado'])} \\etiq{{{nom[e['subtema']]}}}{{{e['dificultad']}}}}}"
-                  + (r"\par\medskip" if docente else L.espacio_respuesta(e, 3.5)) for e in grupo]
+                  + (r"\par\medskip" if docente or L.MODO_ESPACIO == "solo_enunciados" else L.espacio_respuesta(e, 3.5))
+                  for e in grupo]
         parte.append(r"\end{enumerate}")
         n += len(grupo)
         orden += grupo

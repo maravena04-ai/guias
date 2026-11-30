@@ -231,16 +231,18 @@ def _una_linea(x):
     return re.sub(r"\s*\n\s*\n\s*", r"\\par ", x).replace("\n", " ")
 
 
-def _ejercicios(items, docente):
+def _ejercicios(items, docente, dos_columnas=True):
     """Ejercicios de un subtema en dos columnas (regla 14): filas de dos recuadros de igual alto. En cada fila TeX
     mide los dos enunciados y reparte la cuadrícula para que ambos terminen a la misma altura (\\edfila en
     editorial.sty). Las filas corren de una instrucción a la siguiente: la instrucción va sobre la fila que la abre
     y, si la pregunta de la derecha trae otra, esa va en cursiva dentro de su recuadro. Las preguntas que necesitan
     todo el ancho (tabla, unir con líneas, recta o plano) van al final, una por fila, igual que una que quede sin
-    pareja. items: [(instrucción, nota, ejercicio)]. Devuelve (líneas tex, ejercicios en el orden impreso)."""
+    pareja. Con dos_columnas=False (el docente eligió «a todo el ancho») van todas una por fila, en su orden.
+    docente: sin cuadrícula (versión docente o «solo enunciados»).
+    items: [(instrucción, nota, ejercicio)]. Devuelve (líneas tex, ejercicios en el orden impreso)."""
     qs = [(ins, nota, e, *_pregunta(e, docente)) for ins, nota, e in items]
-    pares = [q for q in qs if q[5] is not None]
-    anchas = [q for q in qs if q[5] is None]
+    pares = [q for q in qs if q[5] is not None] if dos_columnas else []
+    anchas = [q for q in qs if q[5] is None] if dos_columnas else qs
     if len(pares) % 2:
         anchas.insert(0, pares.pop())
     cab = lambda q: (q[0] + (f" {q[1]}" if q[1] else "")) if q[0] else ""  # noqa: E731
@@ -315,6 +317,12 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
               + bases_breve(r, cats) + "}", r"\end{edobjetivos}"]
     else:
         t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
+    # disposición (regla 14) y espacio para responder (regla 16), elegidos por el docente
+    dos_col = r.get("disposicion", "dos_columnas") != "una_columna"
+    cuaderno = L.MODO_ESPACIO == "solo_enunciados"
+    if cuaderno and not docente:
+        t.append(r"\par\smallskip{\small\itshape\color{uc} Guía para desarrollar en el cuaderno: copia cada ejercicio "
+                 r"y resuélvelo mostrando tu procedimiento.}\par")
     varios = len(cats) > 1
     cont = None
     for k, s in enumerate(subs, 1):
@@ -337,7 +345,8 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         if not solo_ej:
             t.append(r"\edneed{3cm}\edsub{Ejercicios}")
         gs = [x for x in secs if x["subtema"] == s]
-        lineas, orden = _ejercicios([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]], docente)
+        lineas, orden = _ejercicios([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]],
+                                    docente or cuaderno, dos_col)
         t += lineas
         for k_, g in enumerate(gs):  # el solucionario sigue el orden impreso
             g["ejercicios"] = orden if k_ == 0 else []

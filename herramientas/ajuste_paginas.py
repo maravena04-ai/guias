@@ -255,6 +255,10 @@ def ajustar(ruta, env):
     tex = open(ruta, encoding="utf-8").read()
     if "\\espacioresp{" not in tex or "\\begin{document}" not in tex:
         return 0
+    # regla 16: por defecto el espacio de cada pregunta es el que necesita para resolverla y no se achica (solo
+    # crece para cuadricular un hueco); con "% espacio: optimizado" se puede achicar a la mitad para ahorrar hojas
+    global MIN_FRAC
+    MIN_FRAC = 0.5 if tex.startswith("% espacio: optimizado") else 1.0
     orig = [float(x) for x in ESP.findall(tex)]
     if not orig:
         return 0
