@@ -65,13 +65,14 @@ Mapa completo en [`README.md`](README.md) y [`docs/LEEME.md`](docs/LEEME.md). Lo
 - `recetas/`: ejemplos de cada tipo de guía; `recetas/plataforma/usuario/` son las que pidió marcelo.
 - `web/prototipo/generador.html`: el diseñador de guías (exporta una receta JSON).
 - `web/juegos/` (llega con el PR #6): Sala de juegos y Duelo en clase.
-- `docs/`: reglas y especificaciones; `docs/historico/` es contexto ya aplicado, no regla vigente;
-  `docs/negocio/` tiene la propuesta de planes y precios.
-- `material_original/`: fichas `.tex` y archivos originales que entregó marcelo (fuente de los bancos).
+- `docs/`: reglas y especificaciones; `docs/negocio/` tiene la propuesta de planes y precios.
+  Lo ya usado (menús ya respondidos, migración, fábricas antiguas, `docs/historico/`) se retiró el 01-12-2026 y
+  sigue en la historia de Git (ver «Limpieza del repositorio» en `docs/LEEME.md`).
+- `material_original/`: fichas `.tex` y PDF que entregó marcelo, referencias y pendientes (índice en su `LEEME.md`).
 
 ## Forma de trabajo con git
 
 - `main` es la versión estable. Trabaja en una rama y abre un PR; marcelo fusiona. No existe rama `develop`
-  (aunque `docs/LEEME.md` la mencione).
+
 - Antes de empezar algo nuevo, revisa los PR abiertos (ver `TRASPASO.md`): varios tocan los mismos archivos
   (`docs/REGLAS_GUIAS.md`, `herramientas/armar_guia.py`, `herramientas/latex.py`).

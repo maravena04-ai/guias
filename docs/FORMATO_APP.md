@@ -28,8 +28,8 @@ venía como `x=…`, la parte trae `incognita`.
 ## Ids congelados (regla 13 del validador)
 
 `curriculo/huellas.json` guarda una huella de cada ejercicio e ítem aprobado. Si un generador cambia algo aprobado,
-el validador da error. Para cambiarlo a propósito: `python3 herramientas/huellas.py --liberar ID`. Los scripts
-`aplicar_aprobacion_*.py` congelan solos lo que se aprueba.
+el validador da error. Para cambiarlo a propósito: `python3 herramientas/huellas.py --liberar ID`. Después de
+aplicar una aprobación del docente, `python3 herramientas/huellas.py` congela lo recién aprobado.
 
 ## Cómo se decide la respuesta
 

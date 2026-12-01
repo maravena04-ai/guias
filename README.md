@@ -28,8 +28,6 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 | Ver el estado del banco en números | [`docs/DIAGNOSTICO_BANCO.md`](docs/DIAGNOSTICO_BANCO.md) |
 | Particularidades de Geometría o de Datos y Azar | [`docs/GEOMETRIA.md`](docs/GEOMETRIA.md), [`docs/DATOS.md`](docs/DATOS.md) |
 
-`docs/historico/` guarda propuestas e informes ya aplicados; sirve como contexto, no como regla vigente.
-
 ## Carpetas principales
 
 Cada carpeta tiene su propio `README.md` con el detalle.
@@ -38,15 +36,15 @@ Cada carpeta tiene su propio `README.md` con el detalle.
 |---|---|
 | `curriculo/` | Catálogo de cada eje (contenidos, OA, subtemas con código como `7B-ALG-EXPR-03`) y listas cerradas. |
 | `contenido/<eje>/<nivel>/<contenido>/` | Los datos: `teoria.json`, `ejercicios.json`, `items.json`. |
-| `herramientas/` | El motor (`armar_guia.py`), el validador (`validar.py`) y utilidades; `aprobacion/` guarda los menús de aprobación ya usados. |
-| `herramientas/fabricas/` | Scripts que crearon o ampliaron contenido (por ejemplo `bancos/` amplió los ítems). |
-| `plantillas/` | `modopaes.sty`: el único estilo LaTeX de todos los PDF. |
+| `herramientas/` | El motor (`armar_guia.py`), el validador (`validar.py`) y utilidades; `web/` exporta para la app, el diseñador y los juegos. |
+| `herramientas/fabricas/` | Las fábricas que amplían los bancos (plantillas con la respuesta calculada por código). |
+| `plantillas/` | Estilos LaTeX: `modopaes.sty` (todas las guías), `editorial.sty` y `guiatp.sty` (teórico-práctica); logos. |
 | `recetas/` | Ejemplos de receta de cada tipo de guía. |
 | `web/prototipo/` | El generador web y su catálogo. |
 | `figuras/` | Una figura por archivo (TikZ para el PDF y SVG para la web). |
 | `salida/` | Lo generado. No va a Git. |
-| `legado/` | Material antiguo, solo de referencia. |
-| `material_original/` | Fichas `.tex` y archivos originales que entregó el docente (fuente de los bancos). |
+| `legado/` | Banco de enteros de 1° medio escrito a mano, aún sin pasar a datos. |
+| `material_original/` | Fichas `.tex` y PDF que entregó el docente, referencias y pendientes por revisar (índice en su `LEEME.md`). |
 
 ## Uso rápido
 

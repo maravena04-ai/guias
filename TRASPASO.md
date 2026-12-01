@@ -113,7 +113,8 @@ raíz del repositorio).
 6. Decidir planes, precios y límites de descarga (`docs/negocio/PLANES_Y_LIMITES.md`) y, con eso, construir el
    servicio real: PDF compilado en servidor, cuentas, cupos y pagos. Hoy el diseñador trae el banco completo dentro
    de la página, así que no sirve todavía para vender.
-7. `legado/bancos_a_mano/`: los bancos de enteros de 8° y 1° medio escritos a mano siguen sin pasar a datos.
+7. `legado/bancos_a_mano/`: el banco de enteros de 1° medio escrito a mano sigue sin pasar a datos (el de 8° ya está en
+   `contenido/numeros/8B/enteros/`).
 
 ## 7. Qué NO quedó en el repositorio (descargar antes de cerrar la cuenta)
 
@@ -137,13 +138,14 @@ Lo que **sí se copió** al repositorio desde la carpeta del proyecto:
 
 - Las fichas originales `.tex` de Geometría y Datos y Azar → `material_original/fuentes_tex/`.
 - Los 77 archivos que marcelo subió a los chats (fichas `.tex`, PDF de referencia, imágenes, un `.docx` y un `.zip`
-  con los bancos originales de Números) → `material_original/subidas/`.
+  con los bancos originales de Números) → `material_original/` (el 01-12-2026 se ordenaron en `fichas_docente/`,
+  `referencias/`, `fuentes_tex/` y `proyecto/`, y se quitaron las copias repetidas y las capturas).
 - Logo del liceo → `plantillas/logos/`; `diagnostico.json` → `docs/`; propuestas pendientes de revisión →
   `material_original/pendientes/`; la propuesta de planes y precios → `docs/negocio/`.
 - Los documentos de la carpeta (`README.md`, `REGLAS_GUIAS.md`, `ESPECIFICACION_MAESTRA.md`,
   `DIAGNOSTICO_BANCO.md`, `ESTRUCTURA_GEOMETRIA.md`) ya estaban en `docs/`, en una versión igual o más nueva.
 
-**Importante:** el repositorio debe seguir siendo **privado**. `material_original/subidas/` incluye material de
+**Importante:** el repositorio debe seguir siendo **privado**. `material_original/referencias/` incluye material de
 terceros (preuniversitarios y textos) usado solo como referencia.
 
 ## 8. Para empezar en la cuenta nueva

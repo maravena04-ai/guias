@@ -14,9 +14,9 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `figuras/` | Una figura por archivo: `<código>.tex` (fuente TikZ, la usa el PDF) y `<código>.svg` (la usa la web). |
 | `plantillas/` | La única copia de `modopaes.sty` y las plantillas base. |
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
-| `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (los scripts originales); `migracion/` (cómo se migró 7°). |
-| `legado/bancos_a_mano/` | Bancos de enteros escritos a mano. El de 7° ya está en datos; los de 8° y 1° medio, pendientes. |
-| `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. En `docs/historico/` quedan las propuestas, pendientes e informes de la migración, ya aplicados. |
+| `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (las fábricas que se siguen usando para ampliar bancos); `web/` (app, diseñador y juegos). |
+| `legado/bancos_a_mano/` | Banco de enteros de 1° medio escrito a mano (pendiente: no tiene contenido de destino). Los de 7° y 8° ya están en datos. |
+| `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
 Los cuatro ejes y los seis niveles (7° básico a 4° medio) están migrados a datos. La portada del repositorio es `README.md`.
@@ -66,17 +66,23 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 
 ## Fábricas
 
-`herramientas/fabricas/construir.py` regenera todo con los scripts originales en `salida/fabricas/` (y `--pdf` compila). Además deja en `salida/fabricas/crudo/` el contenido completo de cada documento (texto, soluciones, alternativas), que es lo que leyó la migración. Sirven para crear contenido nuevo y para los niveles no migrados.
+Desde que los cuatro ejes están en datos, la fuente es `contenido/`; las fábricas que crearon el banco original ya se
+retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` quedan solo las que se siguen usando:
+`graficos_complemento.py` y `ampliacion_120.py` (amplían los bancos de alternativas, ver más abajo),
+`evaluaciones_docente.py` (preguntas de las evaluaciones del docente), `graficas_funciones.py` y
+`graficas_geometria.py` (arman `graficas.json`), `verificar_graficos.py` (revisa lo agregado con gráficos) y los
+módulos que ellas usan (`alg_graficos.py`, `algebra_graficos.py`, `algebra_2m.py`, `est.py`, `est_graficos.py`,
+`geo.py`, `figuras_geo.py`, `mp.py` y las plantillas `amp120_*.py`, `graficos_complemento_*.py`).
 
 ## Ramas
 
-`main` (estable), `develop` (integración) y `feature/...` para cada cambio.
+`main` es la versión estable. Cada cambio va en una rama `claude/...` con su PR; el docente fusiona.
 
 ## Campos de cada ejercicio (ejercicios.json)
 
 `id`, `subtema`, `actividad`, `dificultad`, `instruccion`, `instruccion_original`, `enunciado`, `solucion`, `figura` (opcional), `ayuda` (opcional), `verificado`, `seccion`.
 
-- `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/historico/PENDIENTES_INSTRUCCIONES_7B.md`). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
+- `instruccion`: la instrucción aprobada por el docente, completa y que se entiende sola (criterio en `docs/ESTANDAR.md`, «Instrucción completa»). Mientras esté vacía, las guías usan `instruccion_original` (la de la sección del banco) y la versión docente la marca como pendiente.
 - `ayuda` (opcional): estrategia o recordatorio ("Simplifica antes de multiplicar"). Se imprime en cursiva bajo la instrucción.
 
 ## Campos de teoría en modo matemático (teoria.json)
@@ -135,3 +141,26 @@ gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `figuras/
 comprueba con cálculo numérico al correr el script (`verificado: true`); las conceptuales se revisaron a mano
 (`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
 volver a correrlas no cambia nada.
+
+## Limpieza del repositorio (01-12-2026)
+
+Se revisó que cada contenido esté en su carpeta (los 66 coinciden con el catálogo, en su eje y nivel, y todos los
+códigos y subtemas tienen el prefijo de su contenido) y se ordenaron los bancos: cada `items.json` va por tipo
+(alternativas, V o F, pareados), subtema y dificultad, y cada `ejercicios.json` por sección. Se retiró lo que ya se
+había usado y nada lee:
+
+- `herramientas/auditoria/`, `migracion/` y `validacion/`, y los menús de aprobación ya respondidos: auditorías,
+  validación de instrucciones y migración a datos, ya aplicadas. En `herramientas/aprobacion/` quedan solo los dos
+  menús que siguen pendientes (pistas y errores de la app, tiempo y espacio del generador).
+- Las fábricas que crearon el banco original y sus ampliaciones antiguas (`fabricas/bancos/`, `fabricas/ampliada/`,
+  `construir.py` y otros 96 scripts): su resultado ya está en `contenido/` y volver a correrlas lo pisaría.
+- `curriculo/aprobaciones/`: respuestas del docente a los menús, ya aplicadas y protegidas con huellas (la de la app
+  pasó a `curriculo/app/aprobacion_etapa2.json`, que sí se usa).
+- `docs/historico/` (el criterio de instrucción completa pasó a `docs/ESTANDAR.md`), las plantillas `banco.tex` y
+  `ficha.tex` (el motor ya no las usa), los bancos a mano de 7° y 8° (ya en datos) y 8 figuras que ninguna pregunta usa.
+- En `material_original/`: 23 archivos repetidos (copias exactas de las fichas de `fuentes_tex/`), las capturas de
+  pantalla de los chats, la instrucción técnica de la fase 6 y la tabla de instrucciones SM ya aplicada. Lo demás se
+  ordenó en carpetas con nombres que dicen qué es (ver `material_original/LEEME.md`).
+
+Nada se pierde: todo sigue en la historia de Git. Para recuperar un archivo:
+`git checkout 443d208 -- <ruta>` (el último estado antes de la limpieza).

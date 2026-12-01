@@ -5,7 +5,7 @@ Estado: propuesta del 17-11-2026, por aprobar. El catálogo está en `curriculo/
 ## Orden
 Se sigue `curriculo/progresion.json` y las Bases Curriculares (`referencia/progresion_matematica.pdf`). Hay 14 contenidos y 95 subtemas:
 
-| Nivel | Contenido | OA | Fábrica |
+| Nivel | Contenido | OA | Fábrica (ya retirada) |
 |---|---|---|---|
 | 7° básico | 7B-EST-TABL Tablas de frecuencia y gráficos | 15 | `est_7b.py` |
 | 7° básico | 7B-EST-MTC Medidas de tendencia central y rango | 16 | `est_7b.py` |
@@ -50,13 +50,13 @@ Reglas de dibujo (pedidas por el docente): ningún texto tapa el gráfico. Las b
 Lo agregado lleva `"origen": "graficos"`, figuras `-Hnnn` y `verificado: true` (el docente pidió agregarlo directo; las respuestas son calculadas). `datos_items.py` y la ampliación lo apartan y lo devuelven al final, así que no cambian su numeración.
 
 ## Regenerar
+Las fábricas de cada nivel (`est_7b.py` a `est_4m.py`), `datos_items.py`, `datos_ampliacion.py` y
+`datos_graficos_7b.py` ya se aplicaron y se retiraron el 01-12-2026 (siguen en la historia de Git): la fuente es
+`contenido/datos/`. Las preguntas nuevas con gráficos se agregan con `graficos_complemento.py` (plantillas en
+`graficos_complemento_datos.py`) y `ampliacion_120.py` (`amp120_dat.py`); los dibujos siguen en `est.py` y
+`est_graficos.py`. Después:
 ```
-python3 herramientas/fabricas/est_7b.py      # y est_8b, est_1m, est_2m, est_3m, est_4m
-python3 herramientas/fabricas/datos_items.py
-python3 herramientas/fabricas/datos_ampliacion.py
-python3 herramientas/fabricas/datos_graficos_7b.py
 python3 herramientas/figuras_svg.py
 python3 herramientas/validar.py
 python3 herramientas/armar_guia.py banco 3M-EST-DISP --pdf
-python3 herramientas/aprobacion/menu_aprobacion_datos.py
 ```

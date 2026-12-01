@@ -33,6 +33,13 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 - Cada contenido tiene código `nivel-eje-tema` (`7B-NUM-FRAC`) y cada subtema `contenido-número` (`7B-NUM-FRAC-03`). Un código no cambia aunque cambie el nombre.
 - Los subtemas del catálogo son los subtemas de la ficha (un bloque de teoría por subtema), incluido el bloque final de resolución de problemas.
 - Cada ejercicio del banco lleva `subtema`, `actividad`, `dificultad` e `instruccion` propia (completa, sin depender de la posición ni del título de la sección; la aprueba el docente). Las estrategias van en el campo opcional `ayuda`. Las secciones del banco quedan solo como orden de impresión del banco completo.
+- **Instrucción completa** (criterio definido por el docente). Cada instrucción cumple cinco condiciones:
+  1. una acción concreta (calcula, escribe, ordena, representa, explica);
+  2. sobre qué se hace (el producto de las fracciones, el porcentaje indicado de la cantidad);
+  3. cómo se entrega la respuesta (como fracción irreductible, con su unidad, con una oración, mostrando el procedimiento);
+  4. se entiende sola: no depende de la posición («en los seis primeros», «1 a 6») ni del título de la sección;
+  5. no es solo una ayuda: una estrategia o un recordatorio («Recuerda que…», «Usa el m.c.m.») va en `ayuda`.
+  Ejemplo: «Calcula.» no sirve; «Calcula el porcentaje indicado de la cantidad y escribe el resultado con su unidad.» sí.
 - Actividades (lista cerrada en `curriculo/listas.json`): práctica, representación, cálculo mental, número que falta, detecta el error, problema rutinario, problema no rutinario, desafío.
 - Cada ítem lleva el código del subtema; la etiqueta docente imprime su nombre del catálogo.
 - `validar.py` aplica las 10 reglas del plan de mejoras; con errores, el contenido no pasa a la app.

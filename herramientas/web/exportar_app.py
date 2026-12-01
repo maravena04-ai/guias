@@ -151,7 +151,7 @@ def main():
                         "bloques_teoria": sum(len(c["teoria"]) for c in d["contenidos"])}
     resumen["latex_fuera_de_formula"] = {k: {"n": len(v), "ejemplos": v[:5]} for k, v in sorted(R.items(), key=lambda x: -len(x[1]))}
     resumen["formulas"] = len(F)
-    apr = os.path.join(RAIZ, "curriculo", "aprobaciones", "app_etapa2.json")
+    apr = os.path.join(RAIZ, "curriculo", "app", "aprobacion_etapa2.json")
     ok = {k[4:] for k, d in (json.load(open(apr, encoding="utf-8"))["decisiones"].items() if os.path.exists(apr) else [])
           if k.startswith("ERR-") and d["estado"] == "aprobada"}
     cat = {k: {"grupo": v["grupo"], "nombre": v["nombre"], "mensaje": texto_web(v["mensaje"]), "aprobado": k in ok}
