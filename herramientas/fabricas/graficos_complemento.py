@@ -160,6 +160,8 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
     # lo que agregan las fábricas posteriores (ampliacion_120.py) no cuenta aquí y se conserva tal cual
     posteriores = [i for i in di["items"] if i.get("origen") in POSTERIORES and origen not in POSTERIORES]
     base = [i for i in di["items"] if i.get("origen") != origen and i not in posteriores]
+    # la revisión del docente se conserva si la pregunta vuelve a salir igual (mismo id, enunciado, alternativas y clave)
+    previas = {i["id"]: i for i in di["items"] if i.get("origen") == origen}
     base_sm = [i for i in base if i["tipo"] == "seleccion_multiple" and i.get("origen") not in NO_CUENTAN]
     n = max(0, total - len(base_sm)) if total else faltan(base_sm, meta)
     antes = sum(map(tiene_figura, base_sm)) / len(base_sm)
@@ -218,6 +220,10 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
                     "dificultad": g["dif"], "enunciado": g["enun"], "alternativas": alts, "clave": clave,
                     "errores": errs, "habilidad": g["hab"], "habilidad_verificada": False, "verificado": True,
                     "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": origen, "plantilla": g["_plantilla"]})
+    for i in out:
+        antes_i = previas.get(i["id"])
+        if antes_i and all(antes_i.get(c) == i[c] for c in ("enunciado", "alternativas", "clave")):
+            i["revision"] = antes_i["revision"]
     assert total or all(tiene_figura(i) for i in out)
     tipos = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
     todos = base + out + posteriores
