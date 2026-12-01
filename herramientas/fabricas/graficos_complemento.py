@@ -33,6 +33,7 @@ RAIZ = os.path.dirname(os.path.dirname(AQUI))
 
 ORIGEN = "graficos_complemento"
 POSTERIORES = {"ampliacion_120"}  # orígenes de fábricas que corren después de esta
+NO_CUENTAN = {"evaluaciones_docente"}  # preguntas del docente (evaluaciones_docente.py): no cuentan para completar
 META = 0.45          # parte de las alternativas con figura que se busca en cada contenido
 ROM = ["I", "II", "III", "IV"]
 
@@ -159,14 +160,15 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
     # lo que agregan las fábricas posteriores (ampliacion_120.py) no cuenta aquí y se conserva tal cual
     posteriores = [i for i in di["items"] if i.get("origen") in POSTERIORES and origen not in POSTERIORES]
     base = [i for i in di["items"] if i.get("origen") != origen and i not in posteriores]
-    base_sm = [i for i in base if i["tipo"] == "seleccion_multiple"]
+    base_sm = [i for i in base if i["tipo"] == "seleccion_multiple" and i.get("origen") not in NO_CUENTAN]
     n = max(0, total - len(base_sm)) if total else faltan(base_sm, meta)
     antes = sum(map(tiene_figura, base_sm)) / len(base_sm)
     if informe:
         return cod, len(base_sm), antes, n
     r = random.Random(f"{semilla}-{cod}")
     F = RegP(cod, letra)
-    vistos = {firma(i["enunciado"], None) + "|" + "|".join(sorted(i.get("alternativas", []))) for i in base}
+    vistos = {firma(i["enunciado"], None) + "|" + "|".join(sorted(i.get("alternativas", []))) for i in base
+              if i.get("origen") not in NO_CUENTAN}
     huellas = set()
     nuevos = []
     activos = list(gens)
@@ -191,7 +193,8 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
         nuevos.append(g)
     if len(nuevos) < n:
         print(f"  aviso: {cod} solo admite {len(nuevos)} preguntas nuevas distintas de las {n} buscadas")
-    nsm = max([int(mm.group(1)) for i in base if (mm := re.search(r"-SM(\d+)$", i["id"]))] or [0])
+    nsm = max([int(mm.group(1)) for i in base if i.get("origen") not in NO_CUENTAN
+               and (mm := re.search(r"-SM(\d+)$", i["id"]))] or [0])
     assert nsm + len(nuevos) <= 999, "los ids SM tienen a lo más tres dígitos"
     nuevos.sort(key=lambda g: (orden.get(f"{cod}-{g['sub']}", 99), "BMA".index(g["dif"])))
     usadas = {L: sum(1 for i in base_sm if i["clave"] == L) for L in "ABCD"}

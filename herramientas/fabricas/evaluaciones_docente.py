@@ -1,0 +1,121 @@
+"""Preguntas de alternativas tomadas de las evaluaciones y fichas de marcelo (eje Números).
+
+Cada pregunta se ajustó a 4 alternativas, se corrigió cuando la original tenía un error (anotado en "nota") y se
+clasificó por contenido, subtema, dificultad y habilidad. La respuesta se comprueba con código (cálculo numérico) antes de
+escribirla. Se guardan con "origen": "evaluaciones_docente", códigos SM201 en adelante y revision.estado pendiente.
+
+Las fábricas (graficos_complemento.py y ampliacion_120.py) no cuentan estas preguntas, así que volver a correrlas
+no cambia nada de lo que se agregó aquí.
+
+Uso:  python3 herramientas/fabricas/evaluaciones_docente.py      (idempotente: reemplaza solo lo de este origen)
+"""
+import collections
+import json
+import os
+import sys
+
+import math
+import random
+from fractions import Fraction
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from evaluaciones_docente_datos import PREGUNTAS  # noqa: E402
+
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+ORIGEN = "evaluaciones_docente"
+PRIMER_ID = 201
+LETRAS = "abcmnpqrxyz"
+
+
+def _root(x, n):
+    x = float(x)
+    return -((-x) ** (1 / n)) if x < 0 and n % 2 else x ** (1 / n)
+
+
+def _log(x, b=10):
+    return math.log(float(x)) / math.log(float(b))
+
+
+BASE = {"sqrt": lambda x: math.sqrt(float(x)), "root": _root, "log": _log, "R": Fraction, "Abs": abs,
+        "__builtins__": {}}
+PRUEBAS = [{c: 1.3 + 0.7 * k + 0.37 * j for j, c in enumerate(LETRAS)} for k in range(3)]
+
+
+def valores(e):
+    """Valor numérico de una expresión (en las letras se prueban tres juegos de valores positivos)."""
+    return [float(eval(e, dict(BASE, **p))) for p in PRUEBAS]
+
+
+def iguales(u, v):
+    return all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-30) for a, b in zip(u, v))
+
+
+def verificar(q):
+    """Comprueba la clave: con 'v' (valor de cada alternativa) y 'ans' (cálculo del enunciado), solo la clave
+    coincide y no hay dos alternativas con el mismo valor; con 'ok', una condición calculada aparte. Las marcadas
+    'manual' (afirmaciones conceptuales) se revisaron a mano y quedan con verificado: false."""
+    if "ok" in q and not q["ok"]:
+        raise AssertionError(f"{q['en'][:60]}: la condición de verificación falla")
+    if q.get("v"):
+        vals = [valores(x) for x in q["v"]]
+        ans = valores(q["ans"])
+        for k, x in enumerate(vals):
+            assert iguales(x, ans) == (k == q["k"]), f"{q['en'][:70]} | alternativa {'ABCD'[k]}"
+        for i in range(4):
+            for j in range(i + 1, 4):
+                assert not iguales(vals[i], vals[j]), f"{q['en'][:70]} | alternativas {'ABCD'[i]}={'ABCD'[j]}"
+    assert len(q["alts"]) == 4 and len(set(q["alts"])) == 4, q["en"][:60]
+    assert len(q["err"]) == 4 and not q["err"][q["k"]] and all(q["err"][i] for i in range(4) if i != q["k"])
+    return bool(q.get("v") or "ok" in q) and not q.get("manual")
+
+
+def carpeta_de(cod):
+    for raiz, _, archivos in os.walk(f"{RAIZ}/contenido"):
+        if "items.json" in archivos:
+            with open(f"{raiz}/items.json", encoding="utf-8") as f:
+                if json.load(f)["contenido"] == cod:
+                    return raiz
+    raise KeyError(cod)
+
+
+def main():
+    por_cod = collections.defaultdict(list)
+    for q in PREGUNTAS:
+        q["verificado"] = verificar(q)
+        por_cod[q["cod"]].append(q)
+    total = 0
+    for cod, qs in sorted(por_cod.items()):
+        ruta = f"{carpeta_de(cod)}/items.json"
+        with open(ruta, encoding="utf-8") as f:
+            di = json.load(f)
+        resto = [i for i in di["items"] if i.get("origen") != ORIGEN]
+        claves = collections.Counter(i["clave"] for i in resto if i["tipo"] == "seleccion_multiple")
+        nuevos = []
+        for n, q in enumerate(qs):
+            alts, err, k = list(q["alts"]), list(q["err"]), q["k"]
+            if not q.get("fijo"):  # reparte las claves: mueve la correcta a la letra menos usada
+                meta = min("ABCD", key=lambda L: (claves[L], L))
+                j = "ABCD".index(meta)
+                alts[k], alts[j] = alts[j], alts[k]
+                err[k], err[j] = err[j], err[k]
+                k = j
+            claves["ABCD"[k]] += 1
+            item = {"id": f"{cod}-SM{PRIMER_ID + n}", "subtema": f"{cod}-{q['sub']}", "tipo": "seleccion_multiple",
+                    "dificultad": q["dif"], "enunciado": q["en"], "alternativas": alts, "clave": "ABCD"[k],
+                    "errores": {"ABCD"[i]: err[i] for i in range(4) if i != k},
+                    "habilidad": q["hab"], "habilidad_verificada": False, "verificado": q["verificado"],
+                    "revision": {"estado": "pendiente", "fecha": "", "obs": q.get("nota", "")},
+                    "origen": ORIGEN, "fuente": q["fuente"]}
+            nuevos.append(item)
+        di["items"] = resto + nuevos
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(di, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        total += len(nuevos)
+        print(f"{cod}: {len(nuevos)} preguntas")
+    print(f"Total: {total} preguntas de las evaluaciones del docente")
+
+
+if __name__ == "__main__":
+    main()

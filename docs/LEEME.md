@@ -123,3 +123,13 @@ habilidad; todo lo agregado queda con `revision.estado: pendiente` para la revis
 La regla 18 (40–60 % de preguntas con figura en una guía) se activa en todo Geometría, en los contenidos con
 `graficas.json` y en los de la lista `contenidos_con_figuras` de `curriculo/listas.json`. `validar.py` avisa cuando
 una de esas unidades baja del 40 % (regla 16) y cuando un enunciado menciona una figura que no trae (regla 15).
+
+## Preguntas de las evaluaciones del docente (30-11-2026)
+
+`herramientas/fabricas/evaluaciones_docente.py` (datos en `evaluaciones_docente_datos.py`) agrega 213 preguntas de
+alternativas tomadas de nueve evaluaciones y fichas de marcelo (eje Números, 7° básico a 4° medio): ajustadas a 4
+alternativas, sin repetidas, corregidas cuando la original tenía un error (anotado en `revision.obs`) y clasificadas
+por contenido, subtema, dificultad y habilidad. Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de
+donde salen) y códigos `SM201` en adelante. La respuesta de 185 se comprueba con cálculo numérico al correr el
+script (`verificado: true`); las 28 conceptuales se revisaron a mano (`verificado: false`). Las fábricas de
+ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que volver a correrlas no cambia nada.
