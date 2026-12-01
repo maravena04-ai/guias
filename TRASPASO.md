@@ -88,6 +88,8 @@ raíz del repositorio).
 | #10 | README por carpeta, `herramientas/aprobacion/`, conteos del diseñador web. | Listo; va sobre el #9. |
 | #3 | Nuevo formato de guías de alternativas. | Conflicto de `docs/REGLAS_GUIAS.md` resuelto (sus reglas pasan a ser 19 a 22). |
 | #7 | Este traspaso. | Listo. |
+| #11 | 633 preguntas de las evaluaciones del docente (Números, Álgebra y recta). | Listo; va sobre el #7. |
+| #12 | Limpieza y orden del repositorio: bancos ordenados, se retira lo ya usado, `material_original/` por carpetas. | Listo; va sobre el #11. |
 
 - Hilo que quedó esperando a marcelo, «Permitir elegir cantidad de ejercicios por guía»: lo único pendiente era que
   marcelo aprobara y fusionara el PR #5, y revisara las 16 preguntas nuevas con figura de semejanza (1M-GEO-SEM).
@@ -101,7 +103,7 @@ raíz del repositorio).
 
 ## 6. Pendientes y próximos pasos
 
-1. Fusionar los PR #9, #10, #3 y este traspaso (#7), en ese orden.
+1. Fusionar los PR #9, #10, #3, este traspaso (#7), #11 y #12, en ese orden (y cerrar el #8, incluido en el #9).
 2. Configurar el entorno nuevo de Claude Code con LaTeX y conectar GitHub a la cuenta nueva.
 3. Volver a publicar desde la cuenta nueva las páginas que se usaban en claude.ai: el diseñador
    (`web/prototipo/generador.html`), la Sala de juegos (`web/juegos/juegos.html`) y el Duelo (`web/juegos/duelo.html`).
