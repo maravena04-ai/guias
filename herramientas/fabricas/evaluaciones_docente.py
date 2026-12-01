@@ -137,6 +137,8 @@ def main():
         with open(ruta, encoding="utf-8") as f:
             di = json.load(f)
         resto = [i for i in di["items"] if i.get("origen") != ORIGEN]
+        # La revisión del docente se conserva si la pregunta no cambió (mismo enunciado, alternativas y clave).
+        previas = {i["id"]: i for i in di["items"] if i.get("origen") == ORIGEN}
         claves = collections.Counter(i["clave"] for i in resto if i["tipo"] == "seleccion_multiple")
         nuevos = []
         for n, q in enumerate(qs):
@@ -154,6 +156,9 @@ def main():
                     "habilidad": q["hab"], "habilidad_verificada": False, "verificado": q["verificado"],
                     "revision": {"estado": "pendiente", "fecha": "", "obs": q.get("nota", "")},
                     "origen": ORIGEN, "fuente": q["fuente"]}
+            antes = previas.get(item["id"])
+            if antes and all(antes.get(c) == item[c] for c in ("enunciado", "alternativas", "clave")):
+                item["revision"] = antes["revision"]
             nuevos.append(item)
         di["items"] = ordenar(cod, resto + nuevos)
         with open(ruta, "w", encoding="utf-8") as f:
