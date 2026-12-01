@@ -126,10 +126,12 @@ una de esas unidades baja del 40 % (regla 16) y cuando un enunciado menciona una
 
 ## Preguntas de las evaluaciones del docente (30-11-2026)
 
-`herramientas/fabricas/evaluaciones_docente.py` (datos en `evaluaciones_docente_datos.py`) agrega 213 preguntas de
-alternativas tomadas de nueve evaluaciones y fichas de marcelo (eje Números, 7° básico a 4° medio): ajustadas a 4
-alternativas, sin repetidas, corregidas cuando la original tenía un error (anotado en `revision.obs`) y clasificadas
-por contenido, subtema, dificultad y habilidad. Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de
-donde salen) y códigos `SM201` en adelante. La respuesta de 185 se comprueba con cálculo numérico al correr el
-script (`verificado: true`); las 28 conceptuales se revisaron a mano (`verificado: false`). Las fábricas de
-ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que volver a correrlas no cambia nada.
+`herramientas/fabricas/evaluaciones_docente.py` agrega 633 preguntas de alternativas tomadas de las evaluaciones,
+fichas y guías de marcelo: 213 de Números (datos en `evaluaciones_docente_datos.py`) y 420 de Álgebra y de la recta
+en el plano (`evaluaciones_docente_alg1.py` a `alg4.py`). Quedaron con 4 alternativas, sin repetidas, corregidas cuando
+la original tenía un error (anotado en `revision.obs`) y clasificadas por contenido, subtema, dificultad y habilidad.
+Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de donde salen) y códigos `SM201` en adelante. Las
+gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `figuras/<contenido>-DOCnnn`. La respuesta se
+comprueba con cálculo numérico al correr el script (`verificado: true`); las conceptuales se revisaron a mano
+(`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
+volver a correrlas no cambia nada.

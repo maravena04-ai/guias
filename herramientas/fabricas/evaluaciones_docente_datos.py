@@ -11,6 +11,18 @@ from fractions import Fraction as Fr
 from math import isqrt, log10
 
 PREGUNTAS = []
+FIGS = {}  # figuras propias de estas preguntas: <contenido>-DOCnnn -> TikZ
+
+
+def fig(cod, tikz):
+    """Registra una figura y devuelve la marca para el enunciado (en una línea aparte, como en las fábricas)."""
+    for k, v in FIGS.items():
+        if v == tikz and k.startswith(cod + "-DOC"):
+            return f"\\\\[[fig:{k}]]"
+    n = sum(1 for k in FIGS if k.startswith(cod + "-DOC")) + 1
+    k = f"{cod}-DOC{n:03d}"
+    FIGS[k] = tikz
+    return f"\\\\[[fig:{k}]]"
 
 A = "Evaluación N°1 Números enteros, 7° básico"
 B = "Evaluación N°1 Números enteros, 8° básico"

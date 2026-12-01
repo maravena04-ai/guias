@@ -20,12 +20,16 @@ from fractions import Fraction
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from evaluaciones_docente_datos import PREGUNTAS  # noqa: E402
+from evaluaciones_docente_datos import FIGS, PREGUNTAS  # noqa: E402
+import evaluaciones_docente_alg1  # noqa: E402,F401  (agregan sus preguntas a PREGUNTAS al importarse)
+import evaluaciones_docente_alg2  # noqa: E402,F401
+import evaluaciones_docente_alg3  # noqa: E402,F401
+import evaluaciones_docente_alg4  # noqa: E402,F401
 
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 ORIGEN = "evaluaciones_docente"
 PRIMER_ID = 201
-LETRAS = "abcmnpqrxyz"
+LETRAS = "abcdhkmnpqrstuvwxyz"
 
 
 def _root(x, n):
@@ -79,7 +83,30 @@ def carpeta_de(cod):
     raise KeyError(cod)
 
 
+def escribir_figuras():
+    """Escribe figuras/<contenido>-DOCnnn.tex (quita las de este origen que ya no se usan) y genera los .svg."""
+    import re
+    import subprocess
+    d = f"{RAIZ}/figuras"
+    patron = re.compile(r"^[0-9][BM]-[A-Z]+-[A-Z]+-DOC\d{3}\.(tex|svg)$")
+    for f in os.listdir(d):
+        if patron.match(f) and f.rsplit(".", 1)[0] not in FIGS:
+            os.remove(f"{d}/{f}")
+    cambiadas = []
+    for k, tz in FIGS.items():
+        texto = "\\begin{center}" + tz + "\\end{center}\n"
+        ruta = f"{d}/{k}.tex"
+        if not (os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto and os.path.exists(f"{d}/{k}.svg")):
+            with open(ruta, "w", encoding="utf-8") as fh:
+                fh.write(texto)
+            cambiadas.append(k)
+    if cambiadas:
+        subprocess.run([sys.executable, f"{RAIZ}/herramientas/figuras_svg.py", *cambiadas], check=True)
+    print(f"Figuras propias: {len(FIGS)} ({len(cambiadas)} nuevas o cambiadas)")
+
+
 def main():
+    escribir_figuras()
     por_cod = collections.defaultdict(list)
     for q in PREGUNTAS:
         q["verificado"] = verificar(q)
