@@ -187,6 +187,7 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
         fallas[gen] = 0
         huellas.add(h)
         vistos.add(limpio)
+        g["_plantilla"] = gen.__name__
         nuevos.append(g)
     if len(nuevos) < n:
         print(f"  aviso: {cod} solo admite {len(nuevos)} preguntas nuevas distintas de las {n} buscadas")
@@ -213,7 +214,7 @@ def armar(cod, gens, paneles, meta=META, informe=False, origen=ORIGEN, letra="P"
         out.append({"id": f"{cod}-SM{nsm + j + 1:02d}", "subtema": f"{cod}-{g['sub']}", "tipo": "seleccion_multiple",
                     "dificultad": g["dif"], "enunciado": g["enun"], "alternativas": alts, "clave": clave,
                     "errores": errs, "habilidad": g["hab"], "habilidad_verificada": False, "verificado": True,
-                    "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": origen})
+                    "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": origen, "plantilla": g["_plantilla"]})
     assert total or all(tiene_figura(i) for i in out)
     tipos = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
     todos = base + out + posteriores
