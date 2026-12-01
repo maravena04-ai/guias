@@ -83,6 +83,26 @@ def carpeta_de(cod):
     raise KeyError(cod)
 
 
+TIPOS = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
+# Dentro de cada grupo (tipo, subtema, dificultad) el orden es el que dejan las fábricas al correr en su orden:
+# originales y fábricas antiguas, luego estas preguntas, luego graficos_complemento y al final ampliacion_120.
+RANGO_ORIGEN = {ORIGEN: 1, "graficos_complemento": 2, "ampliacion_120": 3}
+
+
+def ordenar(cod, items):
+    """Orden del banco: tipo (alternativas, V o F, pareados), subtema según el catálogo y dificultad B, M, A."""
+    orden = {}
+    for f in ("numeros", "algebra", "geometria", "datos"):
+        with open(f"{RAIZ}/curriculo/{f}.json", encoding="utf-8") as fh:
+            for c in json.load(fh)["contenidos"]:
+                if c["id"] == cod:
+                    orden = {s["id"]: k for k, s in enumerate(c["subtemas"])}
+    pos = {i["id"]: k for k, i in enumerate(items)}
+    return sorted(items, key=lambda i: (TIPOS.get(i["tipo"], 9), orden.get(i["subtema"], 99),
+                                        "BMA".index(i.get("dificultad", "M")), RANGO_ORIGEN.get(i.get("origen"), 0),
+                                        pos[i["id"]]))
+
+
 def escribir_figuras():
     """Escribe figuras/<contenido>-DOCnnn.tex (quita las de este origen que ya no se usan) y genera los .svg."""
     import re
@@ -135,7 +155,7 @@ def main():
                     "revision": {"estado": "pendiente", "fecha": "", "obs": q.get("nota", "")},
                     "origen": ORIGEN, "fuente": q["fuente"]}
             nuevos.append(item)
-        di["items"] = resto + nuevos
+        di["items"] = ordenar(cod, resto + nuevos)
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(di, f, ensure_ascii=False, indent=1)
             f.write("\n")
