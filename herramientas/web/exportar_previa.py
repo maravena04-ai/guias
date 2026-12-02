@@ -22,6 +22,7 @@ KATEX = os.environ.get("KATEX", "/opt/npm-tools/node_modules/katex/dist")
 sys.path[:0] = [os.path.join(RAIZ, "herramientas"), os.path.join(RAIZ, "herramientas", "web")]
 import latex as L  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
+import ilustraciones  # noqa: E402
 
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
 
@@ -71,8 +72,22 @@ def main():
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]
-        texto = json.dumps(datos, ensure_ascii=False)
+        # ilustraciones con varios dibujos: un cuadro por dibujo, con su rótulo (ver ilustraciones.py)
         svg = {}
+        cods = [m for b in datos.get("teo", []) for m in FIG.findall(b.get("ilustracion", ""))]
+        cuadros = ilustraciones.preparar(cods)
+        for b in datos.get("teo", []):
+            m = FIG.findall(b.get("ilustracion", ""))
+            if len(m) == 1 and m[0] in cuadros and b["ilustracion"].strip() == f"[[fig:{m[0]}]]":
+                b["ilus"] = []
+                for q in cuadros[m[0]]:
+                    t = ilustraciones.svg(q["_k"])
+                    if t:
+                        svg[q["c"]] = svg_limpio(t)
+                        b["ilus"].append({"c": q["c"], "p": q["p"]})
+                if len(b["ilus"]) < 2:
+                    del b["ilus"]
+        texto = json.dumps(datos, ensure_ascii=False)
         for k in sorted(set(FIG.findall(texto))):
             ruta = os.path.join(RAIZ, "figuras", k + ".svg")
             if os.path.exists(ruta):

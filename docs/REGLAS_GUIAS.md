@@ -109,6 +109,13 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
       tamaño en pantalla) y su cuadrícula (hasta 2 cm, nunca bajo 1,5 cm); y, si aún sobra, alargar las cuadrículas de
       la página (a lo más 1 cm cada una).
     - Un título (tema, «Ejercicios», instrucción) nunca queda solo al pie.
+    - **Dos columnas parejas** (pedido del docente): en dos columnas los ejercicios van por filas de dos, del mismo
+      grupo (misma instrucción) y de alto parecido (se emparejan por el espacio que pide cada uno); los dos recuadros de
+      una fila terminan a la misma altura. La instrucción va a todo el ancho; si un grupo queda impar, el último
+      ejercicio ocupa la fila completa.
+    - **Numeración por temática:** cada tema numera sus ejercicios desde 1 (6 por temática → del 1 al 6).
+    - **Ilustraciones de la teoría en cuadros:** cada dibujo en su propio cuadro con un rótulo breve debajo (el nombre
+      que trae el dibujo o el de `curriculo/rotulos_ilustraciones.json`; un solo dibujo lleva el nombre del tema).
     - Las figuras se agrandan para que se lean (al menos 1,3 veces, unos 5 cm de ancho; tope 4,8 cm de alto) y van
       centradas bajo el enunciado.
 

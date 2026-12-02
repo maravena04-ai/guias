@@ -411,6 +411,11 @@ body.dis .nav .pildora{display:none}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
 .pro{color:#B3261E}.paz{color:#1F5FA8}.pci{color:#0E7490}.pfbox{border:1px solid #333;padding:0 3px}.plist{margin:2px 0;padding-left:1.3em}.pcen{text-align:center}
+.pfila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.45cm;align-items:stretch}
+.pfila>.pq.pe{display:flex;flex-direction:column}.pfila>.pq:only-child{grid-column:1/-1}.pfila>.pq.pe>.pc{flex:1;display:flex;flex-direction:column}.pfila .pc>.pcaja{flex:1 0 auto}
+.pilus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 2px}.pilu{margin:0;flex:1 1 0;min-width:3.2cm;max-width:8cm;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:4px;background:color-mix(in srgb,var(--pc) 3%,#fff);padding:6px 8px 4px;display:flex;flex-direction:column}
+.pilus.uno .pilu{flex:0 1 auto;max-width:11cm}.pilf{flex:1;display:flex;align-items:center;justify-content:center;min-height:1.5cm}.pilf img.pfig{max-height:4.2cm;width:auto;max-width:100%}
+.pilu figcaption{border-top:.6px dotted color-mix(in srgb,var(--pc) 50%,#fff);margin-top:4px;padding-top:3px;text-align:center;font:italic 8.8pt/1.25 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:#374151}
 .phoja .katex{font-size:1.05em}.phoja .katex-display{margin:.4em 0}
 .pvf{display:inline-block;min-width:2.2em;font-weight:700}.phoja.gris img{filter:grayscale(1)}
 </style>
@@ -960,7 +965,23 @@ function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k
 function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
   const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
-  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<div class="pc">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+// Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
+function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];
+  if(!q[0].c||!svgs[q[0].c])return`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`;
+  return`<div class="pilus${q.length>1?"":" uno"}">${q.map(x=>`<figure class="pilu"><div class="pilf">${pvFig(x.c,svgs)}</div>${x.p?`<figcaption>${pvTexto(x.p,svgs)}</figcaption>`:""}</figure>`).join("")}</div>`}
+// Dos columnas = filas de dos ejercicios del mismo grupo, de alto parecido; los dos recuadros de una fila quedan del
+// mismo alto (la cuadrícula del más corto se alarga). Las instrucciones van a todo el ancho.
+function pvFilas(bl){if(!bl.some(b=>b.cols===2))return bl;const out=[];let i=0;
+  while(i<bl.length){const b=bl[i];if(b.cols!==2){out.push(b);i++;continue}
+    if(b.titulo){out.push(Object.assign(b,{cols:1}));i++;continue}
+    let j=i;while(j<bl.length&&bl[j].cols===2&&!bl[j].titulo&&bl[j].grupo===b.grupo)j++;const run=bl.slice(i,j);i=j;
+    const ord=run.map((x,k)=>k).sort((p,q)=>run[p].h-run[q].h),pares=[];
+    for(let k=0;k<ord.length;k+=2)pares.push(ord.slice(k,k+2).sort((p,q)=>p-q));
+    pares.sort((p,q)=>(p[0]+p[p.length-1])-(q[0]+q[q.length-1]));
+    pares.forEach(pr=>{const xs=pr.map(k=>run[k]);out.push({html:`<div class="pfila">${xs.map(x=>x.html).join("")}</div>`,cols:1,titulo:false,
+      grupo:b.grupo,sec:b.sec,tit:b.tit,fila:xs.length,claves:xs.map(x=>x.clave)})})}
+  return out}
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
@@ -995,7 +1016,7 @@ async function pvBloques(r){
         if(t.explicacion)bl.push(B(`<p>${pvTexto(t.explicacion,svgs)}</p>`));
         if(t.definicion)bl.push(B(`<div class="pcj pdef"><i>Definición</i>${pvMath(t.definicion,true)}</div>`));
         if(t.recordemos)bl.push(B(`<div class="pcj pdef"><i>Recordemos que</i>${pvMath(t.recordemos,true)}</div>`));
-        if(t.ilustracion)bl.push(B(`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`));
+        if(t.ilustracion)bl.push(B(pvIlus(t,svgs)));
         (t.importante||[]).forEach(x=>bl.push(B(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`)));
         (t.ejemplos||[]).forEach((x,j)=>bl.push(B(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}<div class="pres">${pvTexto(x.resolucion,svgs)}</div></div>`)));
         bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}))}
@@ -1019,7 +1040,8 @@ function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" 
 function pvCabecera(r,c){const oa=c&&c.oa?`<div class="pobj"><i>Objetivo de aprendizaje</i><div>Resolver ejercicios y problemas de ${pvEsc((c.t||"").charAt(0).toLowerCase()+(c.t||"").slice(1))}.<small><b>Bases Curriculares.</b> ${pvEsc(c.oa)} · ${pvEsc(c.nt)}</small></div></div>`:"";
   return`<h2 class="ptit">${pvEsc(r.titulo||"Guía")}</h2><div class="pdat"><b>Nombre:</b><span></span><b>RUT:</b><span class="r"></span><b>Curso:</b><span class="c"></span><b>Fecha:</b><span class="f"></span></div>${oa}`}
 async function pvPaginas(r){
-  const d=pvDims(),{bl}=await pvBloques(r),{m,reMide}=await pvMide(bl,d),c=principal();
+  const d=pvDims(),{bl:bl0}=await pvBloques(r),m0=await pvMide(bl0,d),bl=pvFilas(bl0);let med=m0;if(bl!==bl0){m0.m.remove();med=await pvMide(bl,d)}
+  const{m,reMide}=med,c=principal();
   const cab=document.createElement("div");cab.style.width=d.W+"px";cab.innerHTML=pvCabecera(r,c);m.appendChild(cab);
   await Promise.all([...cab.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0));const hCab=cab.getBoundingClientRect().height+8;
   const pags=[];let pag=null,y=0;
@@ -1030,7 +1052,7 @@ async function pvPaginas(r){
     const w0=imgs.map(i=>i.getBoundingClientRect().width),s0=imgs.map(i=>i.style.width);for(let f=0.92;f>=0.64;f-=0.07){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
     imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};// si no cabe, vuelve exactamente al tamaño que tenía
   // achica la cuadrícula de un ejercicio (a lo más 2 cm y nunca bajo 1,5 cm) para que quepa al pie
-  const encoge=(b,cabe)=>{const c=b.el&&b.el.querySelector(".pcaja");if(!c)return false;const alto=parseFloat(c.style.height)*CM-(b.menos||0),quita=b.h-cabe;
+  const encoge=(b,cabe)=>{const cs=b.el?[...b.el.querySelectorAll(".pcaja")]:[];if(!cs.length)return false;const alto=Math.max(...cs.map(c=>parseFloat(c.style.height)))*CM-(b.menos||0),quita=b.h-cabe;
     if(quita>0&&quita<=Math.min(2*CM,alto-1.5*CM)){b.menos=(b.menos||0)+quita;b.h-=quita;return true}return false};
   // las dos cosas juntas: figura al 64 % y cuadrícula hasta 2 cm más corta
   const ajusta=(b,cabe)=>{if(achica(b,cabe)||encoge(b,cabe))return true;const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
@@ -1092,11 +1114,12 @@ function pvRellena(pags,d){const META=0.5*CM;
     const llenos=p.items.filter(it=>it.tipo===1).flatMap(it=>it.bl);
     let falta=g-META;if(llenos.filter(b=>!b.titulo).length>1)falta-=pvEstira(llenos,falta,1);
     if(falta>0.2*CM)p.items.filter(it=>it.tipo===2&&!it.sigue).forEach(it=>{if(falta<=0.2*CM)return;const u=Math.min(pvEstira(it.a,falta,1),pvEstira(it.b,falta,1));falta-=u})})}
-function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style="padding-bottom:calc(.3cm + ${b.pad.toFixed(1)}px)"`:""}>${(b.extra||b.menos)?b.html.replace(/(<div class="pcaja" style="height:)([\d.]+)cm/,(s,p,v)=>p+(+v+((b.extra||0)-(b.menos||0))/CM).toFixed(2)+"cm"):b.html}</div>`}
+function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style="padding-bottom:calc(.3cm + ${b.pad.toFixed(1)}px)"`:""}>${(b.extra||b.menos)?b.html.replace(/(<div class="pcaja" style="height:)([\d.]+)cm/g,(s,p,v)=>p+(+v+((b.extra||0)-(b.menos||0))/CM).toFixed(2)+"cm"):b.html}</div>`}
 function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
   // numeración y hoja de respuestas en el orden final (la regla de los 2,5 cm puede adelantar una pregunta)
   pags.forEach(p=>p.items.forEach(it=>(it.tipo===1?it.bl:it.a.concat(it.b)).forEach(b=>{
-    if(b.sec){cnt[b.sec]=(cnt[b.sec]||0)+1;b.html=b.html.replace(/<span class="pn">[^<]*<\/span>/,`<span class="pn">${cnt[b.sec]}${/class="pq pe"/.test(b.html)?"":"."}</span>`);if(b.clave)(cl[b.sec]=cl[b.sec]||[]).push(b.clave)}
+    if(b.sec){const card=/class="pq pe"/.test(b.html);b.html=b.html.replace(/<span class="pn">[^<]*<\/span>/g,()=>{cnt[b.sec]=(cnt[b.sec]||0)+1;return`<span class="pn">${cnt[b.sec]}${card?"":"."}</span>`});
+      (b.claves||(b.clave?[b.clave]:[])).forEach(k=>{if(k)(cl[b.sec]=cl[b.sec]||[]).push(k)})}
     if(b.hr)b.html=b.html.replace(/@C(\d+)@/g,(s,k)=>PV.docente?(cl[b.hr]||[])[+k]||"":"&nbsp;")})));
   const c=principal(),pc=st.color==="gris"?"#3F3F46":st.color==="eje"?(c?EJE_C[c.eje]:"#1F5FA8"):st.inst;
   return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
