@@ -130,7 +130,8 @@
 % Nombre, RUT, Curso y Fecha, y cambia el encabezado de \estilobanco por el del establecimiento: logo a la izquierda,
 % establecimiento, docente, nivel y tema a la derecha. Lo escribe el preámbulo de cada guía de la plataforma.
 \newcommand{\lineaestudiante}{\vspace{4pt}\noindent Nombre: \rule{8cm}{0.4pt}\hfill Curso: \rule{2cm}{0.4pt}\hfill Fecha: \rule{2.5cm}{0.4pt}\vspace{6pt}}
-\newcommand{\logohoja}[1]{\IfFileExists{#1}{\includegraphics[height=1.3cm,width=3.4cm,keepaspectratio]{#1}}{}}
+% sin logo (campo vacío) no se dibuja nada: \IfFileExists{} daba verdadero y \includegraphics{} detenía la compilación
+\newcommand{\logohoja}[1]{\if\relax\detokenize{#1}\relax\else\IfFileExists{#1}{\includegraphics[height=1.3cm,width=3.4cm,keepaspectratio]{#1}}{}\fi}
 \newcommand{\datoshoja}[3]{%
   \renewcommand{\estilobanco}[2]{%
     \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}

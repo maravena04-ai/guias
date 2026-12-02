@@ -114,6 +114,8 @@ def exportar_eje(eje, F, R):
             cont["ejercicios"].append(x)
         cont["items"] = []
         for i in (it or {}).get("items", []):
+            if i.get("revision", {}).get("estado") == "rechazado":
+                continue  # rechazado por el docente: no va a la app ni a los juegos
             x = {"id": i["id"], "subtema": i["subtema"], "tipo": i["tipo"], "dificultad": i["dificultad"],
                  "enunciado": tw(i["enunciado"], i["id"]), "verificado": i.get("verificado", False)}
             if i["tipo"] == "seleccion_multiple":

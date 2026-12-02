@@ -48,7 +48,12 @@ def contenido(cod):
     if c is None or c.get("estado") != "migrado":
         sys.exit(f"{cod}: no existe o todavía no está migrado a datos")
     d = os.path.join(RAIZ, c["carpeta"])
-    return c, L.cargar(f"{d}/teoria.json"), L.cargar(f"{d}/ejercicios.json"), L.cargar(f"{d}/items.json")
+    ej, it = L.cargar(f"{d}/ejercicios.json"), L.cargar(f"{d}/items.json")
+    # lo que el docente rechazó no entra en ninguna guía (queda en el banco como registro)
+    vivo = lambda x: x.get("revision", {}).get("estado") != "rechazado"
+    ej = dict(ej, ejercicios=[x for x in ej["ejercicios"] if vivo(x)])
+    it = dict(it, items=[x for x in it["items"] if vivo(x)])
+    return c, L.cargar(f"{d}/teoria.json"), ej, it
 
 
 def nombres_subtemas():
