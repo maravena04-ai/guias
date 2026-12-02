@@ -377,6 +377,7 @@ body.dis .nav .pildora{display:none}
 <style id="pvCss">
 /* Vista previa con el estilo editorial de las guías en PDF (plantillas/editorial.sty): Palatino, banda de título,
    recuadro de datos, «Tema n», preguntas en recuadro numerado con puntos de dificultad y cuadrícula de 0,5 cm */
+.phoja,.phoja *{box-sizing:border-box}
 .phoja{background:#fff;color:#1F2937;box-sizing:border-box;padding:2.25cm 1.5cm .5cm;position:relative;font:11pt/1.4 "TeX Gyre Pagella","Palatino Linotype","Book Antiqua",Palatino,KaTeX_Main,serif;overflow:hidden;--pc:#1F5FA8;text-align:left}
 .phoja p{margin:0}.pbl{padding-bottom:.3cm;box-sizing:border-box;display:flow-root}.pbl.pt{padding-bottom:.12cm}
 .phoja .psf,.pcab2,.ptema span,.pdat,.pcj>i,.pobj>i,.pnum{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
@@ -970,8 +971,8 @@ async function pvBloques(r){
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols,grupo,sec:grupo,clave:it.clave})))};
-  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,n=0;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;if(t)bl.push(B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols}))}
-    bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo}))})};
+  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,tit=null;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;tit=null;if(t){tit=B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols,sub:grupo});bl.push(tit)}}
+    bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo,tit}))})};
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
     const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
     bl.push(B(`<table class="phr">${filas.join("")}</table>`,{hr:sec}))};
@@ -1026,18 +1027,40 @@ async function pvPaginas(r){
   const cola=bl.slice();
   // achica la figura de un bloque hasta que quepa (mínimo 60 %); devuelve true si lo logró
   const achica=(b,cabe)=>{const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
-    const w0=imgs.map(i=>i.getBoundingClientRect().width);for(let f=0.92;f>=0.78;f-=0.07){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
-    imgs.forEach(i=>i.style.width="");reMide(b);return false};
+    const w0=imgs.map(i=>i.getBoundingClientRect().width),s0=imgs.map(i=>i.style.width);for(let f=0.92;f>=0.64;f-=0.07){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
+    imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};// si no cabe, vuelve exactamente al tamaño que tenía
+  // achica la cuadrícula de un ejercicio (a lo más 2 cm y nunca bajo 1,5 cm) para que quepa al pie
+  const encoge=(b,cabe)=>{const c=b.el&&b.el.querySelector(".pcaja");if(!c)return false;const alto=parseFloat(c.style.height)*CM-(b.menos||0),quita=b.h-cabe;
+    if(quita>0&&quita<=Math.min(2*CM,alto-1.5*CM)){b.menos=(b.menos||0)+quita;b.h-=quita;return true}return false};
+  // las dos cosas juntas: figura al 64 % y cuadrícula hasta 2 cm más corta
+  const ajusta=(b,cabe)=>{if(achica(b,cabe)||encoge(b,cabe))return true;const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
+    const s0=imgs.map(i=>i.style.width),w0=imgs.map(i=>i.getBoundingClientRect().width);imgs.forEach((i,k)=>i.style.width=w0[k]*0.64+"px");reMide(b);
+    if(encoge(b,cabe)){b.html=b.el.innerHTML;return true}imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};
+  // adelanta otro grupo de ejercicios de la misma temática (su instrucción y sus ejercicios) que sí quepa al pie;
+  // el orden de los grupos dentro de una temática no importa (se ordenan por instrucción)
+  const adelanta=(p,disp)=>{const t0=cola[p];if(!t0||!t0.titulo||!t0.sub)return false;
+    for(let j=p+1;j<cola.length&&j<p+60;j++){const t=cola[j];if(!t.titulo)continue;if(t.sub!==t0.sub)break;const c=cola[j+1];if(!c||c.titulo)continue;
+      if(t.h+c.h<=disp){let e=j+1;while(e<cola.length&&!cola[e].titulo&&cola[e].grupo===c.grupo)e++;cola.splice(p,0,...cola.splice(j,e-j));return true}}return false};
+  // con un hueco grande al pie y un ejercicio que no cabe: trae el primer ejercicio de otro grupo de la misma temática
+  // (con su instrucción) que sí quepa, y repite la instrucción del grupo interrumpido antes de sus ejercicios restantes
+  const intercala=resto=>{const b=cola[0];for(let i=1;i<cola.length&&i<60;i++){const t=cola[i];if(!t.titulo)continue;if(t.sub!==b.sec)break;
+      const c=cola[i+1];if(!c||c.titulo||t.h+c.h>resto)continue;cola.splice(i,2);
+      if(cola[i]&&!cola[i].titulo&&cola[i].grupo===c.grupo)cola.splice(i,0,Object.assign({},t));
+      cola.splice(0,0,t,c,Object.assign({},b.tit));return true}return false};
   // llena una columna (o la página completa, con ancho 1) desde la cola; devuelve los bloques puestos y el alto usado
-  const llena=(alto,cols)=>{const puestos=[];let h=0;
-    while(cola.length&&cola[0].cols===cols){const b=cola[0],resto=alto-h;
+  const llena=(alto,cols)=>{const puestos=[];let h=0,vueltas=0;
+    while(cola.length&&cola[0].cols===cols&&vueltas++<200){const b=cola[0],resto=alto-h;
       if(b.titulo){// un título nunca queda solo: debe caber junto con los títulos que le siguen y el primer bloque de contenido
-        let k=0,nec=0;while(cola[k]&&cola[k].titulo){nec+=cola[k].h;k++}if(cola[k])nec+=cola[k].h>0.5*d.H?0.3*d.H:cola[k].h;if(nec>resto)break}
+        let k=0,nec=0;while(cola[k]&&cola[k].titulo){nec+=cola[k].h;k++}const c=cola[k],ec=c?(c.h>0.5*d.H?0.3*d.H:c.h):0;
+        if(nec+ec>resto){if(resto<=HUECO||!c)break;// sin hueco grande: pasa a la página siguiente
+          const p=k-1;if(cola[p]&&cola[p].sub&&adelanta(p,resto-(nec-cola[p].h)))continue;
+          if(ajusta(c,resto-nec))continue;break}}
       if(b.h<=resto){puestos.push(cola.shift());h+=b.h;continue}
       if(resto>HUECO){// regla de los 2,5 cm
         const j=cola.findIndex((x,k)=>k>0&&k<10&&x.grupo&&x.grupo===b.grupo&&!x.titulo&&x.h<=resto);
         if(j>0){const x=cola.splice(j,1)[0];puestos.push(x);h+=x.h;continue}
-        if(achica(b,resto)){puestos.push(cola.shift());h+=b.h;continue}
+        if(ajusta(b,resto)){puestos.push(cola.shift());h+=b.h;continue}
+        if(b.tit&&intercala(resto))continue
         const ult=puestos[puestos.length-1];if(ult&&ult.el.querySelector(".pcaja")){const x=Math.min(resto,0.5*CM);ult.extra=(ult.extra||0)+x;h+=x}}
       break}
     if(!puestos.length&&cola.length&&cola[0].cols===cols&&alto>=pvDims().H-1){puestos.push(cola.shift());h+=puestos[0].h}// bloque más alto que una página
@@ -1058,18 +1081,18 @@ async function pvPaginas(r){
     else{pag.items.push({tipo:2,a:colA,b:colB,alto,sigue:true});y=d.H;nueva()}}
   pag.usado=y;m.remove();pvRellena(pags,d);return{pags,d,cabHtml:pvCabecera(r,c)}}
 // Ningún blanco de más de 2,5 cm al pie: el espacio que sobra se reparte en los cuadros de respuesta o entre los bloques
-function pvEstira(col,cant){if(cant<=0)return 0;const cajas=col.filter(b=>b.el&&b.el.querySelector(".pcaja"));
+function pvEstira(col,cant,tope){if(cant<=0)return 0;const T=(tope||0.5)*CM;const cajas=col.filter(b=>b.el&&b.el.querySelector(".pcaja"));
   // tope moderado: cada cuadro crece a lo más 0,5 cm y cada separación 0,6 cm, para que la hoja no quede «inflada»
-  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,0.5*CM-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
+  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,T-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
   const cand=col.slice(0,-1).filter(b=>!b.titulo);if(!cand.length)return 0;let u=0;cand.forEach(b=>{const x=Math.max(0,Math.min(cant/cand.length,0.6*CM-(b.pad||0)));b.pad=(b.pad||0)+x;u+=x});return u}
 function pvRellena(pags,d){const META=0.5*CM;
   pags.forEach((p,k)=>{if(k===pags.length-1)return;
-    p.items.forEach(it=>{if(it.tipo===2&&it.sigue)[it.a,it.b].forEach(col=>{const h=col.reduce((s,b)=>s+b.h+(b.extra||0),0);if(it.alto-h>HUECO)pvEstira(col,it.alto-h-META)})});
+    p.items.forEach(it=>{if(it.tipo===2&&it.sigue)[it.a,it.b].forEach(col=>{const h=col.reduce((s,b)=>s+b.h+(b.extra||0),0);if(it.alto-h>HUECO)pvEstira(col,it.alto-h-META,1)})});
     const g=d.H-p.usado;if(g<=HUECO)return;
     const llenos=p.items.filter(it=>it.tipo===1).flatMap(it=>it.bl);
-    let falta=g-META;if(llenos.filter(b=>!b.titulo).length>1)falta-=pvEstira(llenos,falta);
-    if(falta>0.2*CM)p.items.filter(it=>it.tipo===2&&!it.sigue).forEach(it=>{if(falta<=0.2*CM)return;const u=Math.min(pvEstira(it.a,falta),pvEstira(it.b,falta));falta-=u})})}
-function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style="padding-bottom:calc(.3cm + ${b.pad.toFixed(1)}px)"`:""}>${b.extra?b.html.replace(/(<div class="pcaja" style="height:)([\d.]+)cm/,(s,p,v)=>p+(+v+b.extra/CM).toFixed(2)+"cm"):b.html}</div>`}
+    let falta=g-META;if(llenos.filter(b=>!b.titulo).length>1)falta-=pvEstira(llenos,falta,1);
+    if(falta>0.2*CM)p.items.filter(it=>it.tipo===2&&!it.sigue).forEach(it=>{if(falta<=0.2*CM)return;const u=Math.min(pvEstira(it.a,falta,1),pvEstira(it.b,falta,1));falta-=u})})}
+function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style="padding-bottom:calc(.3cm + ${b.pad.toFixed(1)}px)"`:""}>${(b.extra||b.menos)?b.html.replace(/(<div class="pcaja" style="height:)([\d.]+)cm/,(s,p,v)=>p+(+v+((b.extra||0)-(b.menos||0))/CM).toFixed(2)+"cm"):b.html}</div>`}
 function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
   // numeración y hoja de respuestas en el orden final (la regla de los 2,5 cm puede adelantar una pregunta)
   pags.forEach(p=>p.items.forEach(it=>(it.tipo===1?it.bl:it.a.concat(it.b)).forEach(b=>{

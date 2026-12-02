@@ -101,6 +101,16 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 17. **Vista previa en el generador web.** Antes de generar, el docente ve páginas reales de una guía de muestra con
     la disposición, el espacio y el papel que eligió (botón «Ver vista previa de la guía»). Las imágenes se arman con
     `herramientas/web/previas_generador.py` cada vez que cambia el formato de los ejercicios.
+    Además, la vista previa real (botón de vista previa con las preguntas del banco) arma la guía con el mismo estilo
+    editorial del PDF y es lo que se imprime al descargarla. Sus reglas de armado (`generador_plantilla.html`, pvPaginas):
+    - **Sin saltos que pierdan hoja** (pedido del docente, 02-12-2026): una página no puede terminar con más de 2,5 cm
+      en blanco si queda material. Antes de pasar a la hoja siguiente se intenta, en este orden: traer otro grupo de
+      ejercicios de la misma temática (con su instrucción) que quepa; achicar la figura del ejercicio (hasta 64 % de su
+      tamaño en pantalla) y su cuadrícula (hasta 2 cm, nunca bajo 1,5 cm); y, si aún sobra, alargar las cuadrículas de
+      la página (a lo más 1 cm cada una).
+    - Un título (tema, «Ejercicios», instrucción) nunca queda solo al pie.
+    - Las figuras se agrandan para que se lean (al menos 1,3 veces, unos 5 cm de ancho; tope 4,8 cm de alto) y van
+      centradas bajo el enunciado.
 
 ## Figuras en unidades con gráficos
 
