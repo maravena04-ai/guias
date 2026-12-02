@@ -12,8 +12,9 @@ ModoPAESMate arma material de matemática para 7° básico a 4° medio, alineado
 - **Guías imprimibles** en dos PDF (estudiante y docente con respuestas): teórico-prácticas, guías de ejercicios,
   alternativas (formato PAES), evaluaciones, tickets de salida, talleres y planificaciones.
 - **Un banco de contenidos** de 4 ejes (Números, Álgebra, Geometría, Datos y Azar) y 6 niveles: 66 contenidos, unos
-  18.000 ejercicios con solución y unos 5.500 ítems (alternativas, verdadero o falso, términos pareados). Todo
-  aprobado por el docente salvo lo marcado como pendiente.
+  18.200 ejercicios con solución y unos 11.100 ítems (alternativas, verdadero o falso, términos pareados). Todos los
+  ítems quedaron aprobados por el docente el 02-12-2026 (página «Revisión de preguntas»); quedan 247 ejercicios
+  pendientes en 2M-ALG-EXP y 2M-ALG-INV.
 - **Un diseñador web de guías** (`web/prototipo/generador.html`): el docente elige nivel, contenidos, tipo de guía,
   cantidad, dificultad, disposición y colores, y obtiene una «receta» JSON.
 - **Un motor** (`herramientas/armar_guia.py`) que convierte la receta en los PDF.
@@ -110,8 +111,8 @@ raíz del repositorio).
    Las direcciones antiguas dejarán de funcionar.
 4. Revisar las 16 alternativas nuevas de semejanza y aprobar las 150 alternativas propuestas de 4M geometría
    analítica (`material_original/pendientes/propuesta_alternativas_4M_geometria_analitica.pdf`).
-5. Revisar las preguntas nuevas de la ampliación (origen `graficos_complemento` y `ampliacion_120`, revisión pendiente)
-   y las ~30 preguntas originales que mencionan una figura que no traen (aviso de la regla 15 de `validar.py`).
+5. ~~Revisar las preguntas nuevas de la ampliación~~ (aprobadas el 02-12-2026; falta proteger sus huellas con
+   `python3 herramientas/huellas.py`, que debe correr el docente). Siguen pendientes las ~30 preguntas originales que mencionan una figura que no traen (aviso de la regla 15 de `validar.py`).
 6. Decidir planes, precios y límites de descarga (`docs/negocio/PLANES_Y_LIMITES.md`) y, con eso, construir el
    servicio real: PDF compilado en servidor, cuentas, cupos y pagos. Hoy el diseñador trae el banco completo dentro
    de la página, así que no sirve todavía para vender.

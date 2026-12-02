@@ -916,13 +916,15 @@ function pvMath(m,disp){try{return window.katex.renderToString(m,{throwOnError:f
 function pvEscala(w,h){if(!w||!h)return 1;const s=Math.max(1.3,Math.min(142/w,1.8)),tope=Math.min(136/h,213/w);return Math.max(1,Math.min(s,tope))}
 function pvFig(cod,svgs,cls){const s=svgs[cod];if(!s)return"";const m=/<svg[^>]*?\swidth="([\d.]+)"[^>]*?\sheight="([\d.]+)"/.exec(s);
   const w=m?(+m[1]*pvEscala(+m[1],+m[2])).toFixed(1):0;return`<img class="${cls||"pfig"}" alt=""${w?` style="width:${w}pt"`:""} src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}">`}
+// cierre de una fórmula: el siguiente $ que no sea \$ (signo peso dentro de la fórmula)
+function pvCierre(s,d,i){for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s.startsWith(d,j))return j}return -1}
 function pvTexto(s,svgs){
   if(!s)return"";s=String(s);let out="",i=0;
   const cmd=(nombre,abre,cierra)=>{const re=new RegExp("^\\\\"+nombre+"\\{");return re};
   while(i<s.length){
     const c=s[i];
     if(s.startsWith("[[fig:",i)){const j=s.indexOf("]]",i);out+=`<span class="pfigb">${pvFig(s.slice(i+6,j),svgs)}</span>`;i=j+2;continue}
-    if(c==="$"){const dd=s[i+1]==="$";const fin=s.indexOf(dd?"$$":"$",i+(dd?2:1));if(fin<0){out+="$";i++;continue}
+    if(c==="$"){const dd=s[i+1]==="$";const fin=pvCierre(s,dd?"$$":"$",i+(dd?2:1));if(fin<0){out+="$";i++;continue}
       out+=pvMath(s.slice(i+(dd?2:1),fin),dd);i=fin+(dd?2:1);continue}
     if(c==="\\"){
       const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
@@ -1019,7 +1021,7 @@ async function pvBloques(r){
     const n=r.ejercicios_por_subtema||6,cols=r.tipo==="teoria"&&r.disposicion!=="una_columna"?2:1,esp=r.espacio||"suficiente";// solo la teórico-práctica va en dos columnas
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
     subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
-      bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvEsc(nom)}</h3>`,{titulo:true}));
+      bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvTexto(nom,svgs)}</h3>`,{titulo:true}));
       if(r.tipo==="teoria"&&t){
         if(t.explicacion)bl.push(B(`<p>${pvTexto(t.explicacion,svgs)}</p>`));
         if(t.definicion)bl.push(B(`<div class="pcj pdef"><i>Definición</i>${pvMath(t.definicion,true)}</div>`));
