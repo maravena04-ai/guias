@@ -34,6 +34,12 @@ CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "recordemos", "r
               "ejemplos", "ilustracion")
 
 
+def con_complemento(i):
+    """El complemento (fórmula o figura bajo el enunciado) va dentro del enunciado en la web: sin él, preguntas como
+    «El valor de la expresión es:» quedaban sin la expresión."""
+    return dict(i, enunciado=i["enunciado"] + "\\\\" + i["complemento"]) if i.get("complemento") else i
+
+
 def recorta(d, campos):
     return {k: d[k] for k in campos if d.get(k) not in (None, "", [])}
 
@@ -64,7 +70,7 @@ def main():
         d = os.path.dirname(f)
         its = json.load(open(f, encoding="utf-8"))
         cod = its["contenido"]
-        datos = {"c": cod, "items": [recorta(i, CAMPOS_ITEM) for i in its["items"]
+        datos = {"c": cod, "items": [recorta(con_complemento(i), CAMPOS_ITEM) for i in its["items"]
                                      if i.get("revision", {}).get("estado") != "rechazado"]}
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
