@@ -90,7 +90,7 @@ def carpeta_de(cod):
 TIPOS = {"seleccion_multiple": 0, "verdadero_falso": 1, "terminos_pareados": 2}
 # Dentro de cada grupo (tipo, subtema, dificultad) el orden es el que dejan las fábricas al correr en su orden:
 # originales y fábricas antiguas, luego estas preguntas, luego graficos_complemento y al final ampliacion_120.
-RANGO_ORIGEN = {ORIGEN: 1, "graficos_complemento": 2, "ampliacion_120": 3}
+RANGO_ORIGEN = {ORIGEN: 1, "graficos_complemento": 2, "ampliacion_120": 3, "equilibrio_geo": 4}
 
 
 def ordenar(cod, items):
@@ -143,7 +143,9 @@ def main():
         resto = [i for i in di["items"] if i.get("origen") != ORIGEN]
         # La revisión del docente se conserva si la pregunta no cambió (mismo enunciado, alternativas y clave).
         previas = {i["id"]: i for i in di["items"] if i.get("origen") == ORIGEN}
-        claves = collections.Counter(i["clave"] for i in resto if i["tipo"] == "seleccion_multiple")
+        # equilibrio_geo.py corre después: sus preguntas no cuentan, para que las claves de aquí no cambien
+        claves = collections.Counter(i["clave"] for i in resto if i["tipo"] == "seleccion_multiple"
+                                     and i.get("origen") != "equilibrio_geo")
         nuevos = []
         for n, q in enumerate(qs):
             alts, err, k = list(q["alts"]), list(q["err"]), q["k"]

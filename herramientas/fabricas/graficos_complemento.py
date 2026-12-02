@@ -33,7 +33,7 @@ RAIZ = os.path.dirname(os.path.dirname(AQUI))
 
 ORIGEN = "graficos_complemento"
 POSTERIORES = {"ampliacion_120"}  # orígenes de fábricas que corren después de esta
-NO_CUENTAN = {"evaluaciones_docente"}  # preguntas del docente (evaluaciones_docente.py): no cuentan para completar
+NO_CUENTAN = {"evaluaciones_docente", "equilibrio_geo"}  # preguntas del docente y de equilibrio_geo.py: no cuentan
 META = 0.45          # parte de las alternativas con figura que se busca en cada contenido
 ROM = ["I", "II", "III", "IV"]
 
