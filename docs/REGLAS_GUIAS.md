@@ -11,7 +11,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 2. **Título.** El que escribe el docente en la receta (`titulo`), en la banda de color. Para una evaluación por eje
    basta el nombre del eje, por ejemplo «Geometría».
 3. **Color.** `color` de la receta: `eje` (color de cada eje, por defecto), `gris` (fotocopia) o un `#RRGGBB`
-   institucional. (`latex.colores_tex`)
+   institucional. (`latex.colores_tex`) En las guías de alternativas también se aceptan varios colores institucionales
+   (ver regla 14).
 4. **Logo.** `hoja.logo` con la ruta de la imagen. Si el archivo no existe, la guía sale sin logo.
 
 ## Objetivo y Bases Curriculares
@@ -130,3 +131,21 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     `contenidos_con_figuras` de `curriculo/listas.json` y cualquier otro con al menos 15 % del banco con figura. Al sortear elige al azar entre el 40 % y el 60 % de las preguntas entre las
     que tienen figura (`[[fig:…]]` o `tikzpicture`). Si el banco no alcanza, la guía se arma igual y el script avisa
     cuántas lleva, para completar el banco. La receta puede desactivarlo con `"figuras": false`.
+
+## Guías de alternativas
+
+19. **Formato del docente.** Las guías de alternativas con hoja usan el formato entregado por el docente
+    (`plantillas/alternativas.sty`, `herramientas/alternativas.py`): recuadro de encabezado (eje y nivel, título,
+    contenidos, objetivo y Bases Curriculares, con Nombre, Curso y Fecha), indicaciones, cada pregunta en un recuadro
+    con «Pregunta n» arriba y su habilidad abajo, y las alternativas a la izquierda del gráfico cuando la pregunta lo
+    trae. La versión docente agrega el solucionario: tabla de claves y, por pregunta, habilidad, dificultad, respuesta
+    y el error que lleva a cada distractor. `"estilo": "clasico"` en la receta vuelve al formato anterior.
+20. **Sin fórmulas; resumen breve al inicio.** No lleva recuadro de fórmulas. Al inicio va un resumen del tema: una
+    idea por temática de las preguntas elegidas (primeras oraciones de la explicación de `teoria.json`). La receta
+    puede traer su propio `resumen` (texto o lista) o `"resumen": false` para omitirlo.
+21. **Colores de la paleta, nunca fijos.** Sin color (o `eje`): la paleta azul y morado del diseño original.
+    `"#RRGGBB"`: color institucional principal; secundario y acento se derivan de él. `["#principal", "#secundario",
+    "#acento"]` o `{"principal": …, "secundario": …, "acento": …}`: varios colores institucionales. `gris`: fotocopia.
+    (`alternativas.paleta`)
+22. **Tiempo sugerido.** 2 minutos por pregunta en las indicaciones; `minutos_por_pregunta` lo cambia y 0 lo omite.
+    `indicaciones` reemplaza el texto completo.
