@@ -422,7 +422,9 @@ body.dis .nav .pildora{display:none}
 <style>
 #pvBox{margin-top:6px}.pvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pvbar .chips{margin:0!important}
 #pvDoc[aria-pressed=true]{font-weight:700;text-decoration:underline}
-.pvhojas{zoom:var(--z,1);display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 4px}
+.pvhojas{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 4px;overflow:hidden}
+/* escala con transform (no con zoom: en el celular el zoom descuadra las flechas y otros símbolos de las fórmulas) */
+.pvhojas>.phoja{transform:scale(var(--z,1));transform-origin:top center;margin:0 calc(var(--w) * (var(--z,1) - 1) / 2) calc(var(--h) * (var(--z,1) - 1))}
 .pvhojas .phoja{box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -16px rgba(17,28,51,.45);flex:none}
 </style>
 
@@ -1122,7 +1124,7 @@ function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
       (b.claves||(b.clave?[b.clave]:[])).forEach(k=>{if(k)(cl[b.sec]=cl[b.sec]||[]).push(k)})}
     if(b.hr)b.html=b.html.replace(/@C(\d+)@/g,(s,k)=>PV.docente?(cl[b.hr]||[])[+k]||"":"&nbsp;")})));
   const c=principal(),pc=st.color==="gris"?"#3F3F46":st.color==="eje"?(c?EJE_C[c.eje]:"#1F5FA8"):st.inst;
-  return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
+  return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--w:${d.ancho}px;--h:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
 async function previa(recetas){
   PV.recetas=recetas.filter(Boolean);PV.act=Math.min(PV.act,PV.recetas.length-1);if(!PV.recetas.length)return;
   const v=$("vista");v.hidden=false;$("paginas").hidden=true;$("vistaTipos").innerHTML="";const box=$("pvBox");box.hidden=false;
