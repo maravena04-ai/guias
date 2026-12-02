@@ -28,6 +28,7 @@ import evaluaciones_docente_alg4  # noqa: E402,F401
 import evaluaciones_docente_geo1  # noqa: E402,F401
 import evaluaciones_docente_geo2  # noqa: E402,F401
 import evaluaciones_docente_geo3  # noqa: E402,F401
+import evaluaciones_docente_dat1  # noqa: E402,F401
 
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 ORIGEN = "evaluaciones_docente"

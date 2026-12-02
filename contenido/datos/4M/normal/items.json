@@ -34,6 +34,35 @@
    }
   },
   {
+   "id": "4M-EST-NORM-SM201",
+   "subtema": "4M-EST-NORM-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál de las siguientes situaciones corresponde a una variable aleatoria continua?",
+   "alternativas": [
+    "Las horas que tarda un programa en actualizarse.",
+    "El número de libros vendidos en un día.",
+    "El número de autos que pasan por un peaje en $10$ minutos.",
+    "La cantidad de correos recibidos en una mañana."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "es discreta",
+    "C": "es discreta",
+    "D": "es discreta"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
    "id": "4M-EST-NORM-SM53",
    "subtema": "4M-EST-NORM-01",
    "tipo": "seleccion_multiple",
@@ -177,6 +206,35 @@
    },
    "origen": "ampliacion_120",
    "plantilla": "nm_simetria"
+  },
+  {
+   "id": "4M-EST-NORM-SM202",
+   "subtema": "4M-EST-NORM-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La función $f(x)=k(3-x)$, con $0\\leq x\\leq 3$, es una función de densidad. ¿Cuál es el valor de $k$?",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{2}{9}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula mal el área",
+    "C": "usa el largo del intervalo",
+    "D": "olvida dividir por $2$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "En la original estaba marcada la alternativa $\\frac23$; el valor correcto es $\\frac29$."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM57",
@@ -349,6 +407,35 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-NORM-SM203",
+   "subtema": "4M-EST-NORM-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim N(10;\\,5)$, con media $10$ y desviación estándar $5$, ¿cuál es su función de densidad?",
+   "alternativas": [
+    "$\\dfrac{1}{25\\sqrt{2\\pi}}\\exp\\left(-\\dfrac{(x-10)^2}{25}\\right)$",
+    "$\\dfrac{1}{\\sqrt{2\\pi}}\\exp\\left(-\\dfrac{(x-10)^2}{2}\\right)$",
+    "$\\dfrac{1}{5\\sqrt{2\\pi}}\\exp\\left(-\\dfrac{(x-10)^2}{50}\\right)$",
+    "$\\dfrac{1}{5}\\exp\\left(-(x-10)^2\\right)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa la varianza mal",
+    "B": "usa $\\sigma=1$",
+    "D": "no es normal"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM09",
@@ -572,6 +659,93 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "4M-EST-NORM-SM204",
+   "subtema": "4M-EST-NORM-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim N(120;\\,8)$, según la regla empírica, ¿cuál es aproximadamente $P(X<112)$?",
+   "alternativas": [
+    "$13{,}59\\%$",
+    "$49{,}86\\%$",
+    "$34{,}13\\%$",
+    "$15{,}87\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "solo una franja",
+    "B": "calcula mal",
+    "C": "da la franja central"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "La alternativa $15{,}73\\%$ se corrigió a $15{,}87\\%$ ($50\\%-34{,}13\\%$)."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM205",
+   "subtema": "4M-EST-NORM-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $Y\\sim N(300;\\,20)$, según la regla empírica, ¿cuál es aproximadamente $P(Y>340)$?",
+   "alternativas": [
+    "$2{,}28\\%$",
+    "$34{,}13\\%$",
+    "$15{,}87\\%$",
+    "$13{,}59\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa la central",
+    "C": "usa una desviación",
+    "D": "usa una franja"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "La alternativa $2{,}14\\%$ se corrigió a $2{,}28\\%$ (incluye lo que queda más allá de $3\\sigma$)."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM206",
+   "subtema": "4M-EST-NORM-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La duración de un dispositivo sigue $T\\sim N(500;\\,50)$. Según la regla empírica, ¿cuál es aproximadamente $P(450<T<600)$?",
+   "alternativas": [
+    "$34{,}13\\%$",
+    "$81{,}85\\%$",
+    "$68{,}26\\%$",
+    "$47{,}72\\%$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "una franja",
+    "C": "solo $\\pm\\sigma$",
+    "D": "solo el lado derecho"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM61",
@@ -1154,6 +1328,35 @@
    "plantilla": "nm_regla"
   },
   {
+   "id": "4M-EST-NORM-SM209",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es $P(Z<0{,}58)$?",
+   "alternativas": [
+    "$0{,}7190$",
+    "$0{,}2810$",
+    "$0{,}5620$",
+    "$0{,}6413$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da el complemento",
+    "C": "calcula mal",
+    "D": "lee mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
    "id": "4M-EST-NORM-SM04",
    "subtema": "4M-EST-NORM-04",
    "tipo": "seleccion_multiple",
@@ -1405,6 +1608,209 @@
    }
   },
   {
+   "id": "4M-EST-NORM-SM207",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es $P(Z<-0{,}92)$?",
+   "alternativas": [
+    "$0{,}3622$",
+    "$0{,}8212$",
+    "$0{,}1788$",
+    "$0{,}0894$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula mal",
+    "B": "olvida el complemento",
+    "D": "divide por $2$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM208",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es $P(Z>1{,}47)$?",
+   "alternativas": [
+    "$0{,}9292$",
+    "$0{,}1470$",
+    "$0{,}0301$",
+    "$0{,}0708$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "olvida el complemento",
+    "B": "confunde con $z$",
+    "C": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM210",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $Z\\sim N(0;\\,1)$, ¿cuál es la probabilidad de obtener un valor mayor que $-0{,}33$?",
+   "alternativas": [
+    "$0{,}3707$",
+    "$0{,}6293$",
+    "$0{,}7413$",
+    "$0{,}2810$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da $P(Z<-0{,}33)$",
+    "C": "lee mal",
+    "D": "lee mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM211",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es $P(0{,}75<Z<2{,}04)$?",
+   "alternativas": [
+    "$0{,}9793$",
+    "$0{,}7734$",
+    "$0{,}2059$",
+    "$0{,}4108$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da $P(Z<2{,}04)$",
+    "B": "da $P(Z<0{,}75)$",
+    "D": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM212",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es el valor de $z$ tal que $P(Z<z)=0{,}9154$?",
+   "alternativas": [
+    "$1{,}26$",
+    "$1{,}62$",
+    "$1{,}48$",
+    "$1{,}37$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "lee mal",
+    "B": "lee mal",
+    "C": "lee mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM213",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Usando la tabla de la normal estándar, ¿cuál es el valor de $z$ tal que $P(Z>z)=0{,}0675$?",
+   "alternativas": [
+    "$1{,}49$",
+    "$1{,}42$",
+    "$1{,}33$",
+    "$1{,}58$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "lee mal",
+    "C": "lee mal",
+    "D": "lee mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM215",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un entrenador selecciona a los deportistas sobre el percentil $70$. ¿Qué valor de $z$ es ese límite?",
+   "alternativas": [
+    "$0{,}42$",
+    "$0{,}67$",
+    "$0{,}52$",
+    "$0{,}74$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "lee mal",
+    "B": "usa el percentil $75$",
+    "D": "lee mal"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
    "id": "4M-EST-NORM-SM23",
    "subtema": "4M-EST-NORM-04",
    "tipo": "seleccion_multiple",
@@ -1431,6 +1837,64 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-NORM-SM214",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "En una prueba, el $8\\%$ de los estudiantes supera el puntaje de un estudiante destacado. ¿Qué valor de $z$ lo representa?",
+   "alternativas": [
+    "$1{,}28$",
+    "$1{,}41$",
+    "$1{,}34$",
+    "$1{,}55$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa el $10\\%$",
+    "C": "lee mal",
+    "D": "lee mal"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM216",
+   "subtema": "4M-EST-NORM-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una empresa rechaza el $3\\%$ de los productos con mayor impureza. ¿Qué valor de $z$ es el punto de corte?",
+   "alternativas": [
+    "$1{,}65$",
+    "$1{,}75$",
+    "$2{,}05$",
+    "$1{,}88$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa el $5\\%$",
+    "B": "lee mal",
+    "C": "usa el $2\\%$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM05",
@@ -1712,6 +2176,35 @@
    }
   },
   {
+   "id": "4M-EST-NORM-SM217",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Si $X\\sim N(82;\\,7)$, ¿cuál es el cambio de variable correcto para obtener la normal estándar $Z$?",
+   "alternativas": [
+    "$Z=\\dfrac{X-82}{7}$",
+    "$Z=\\dfrac{X-82}{49}$",
+    "$Z=\\dfrac{82-X}{7}$",
+    "$Z=\\dfrac{X-7}{82}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por la varianza",
+    "C": "invierte la resta",
+    "D": "intercambia los parámetros"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
    "id": "4M-EST-NORM-SM12",
    "subtema": "4M-EST-NORM-05",
    "tipo": "seleccion_multiple",
@@ -1990,6 +2483,122 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "4M-EST-NORM-SM218",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim N(64;\\,6)$, usando la estandarización y la tabla, ¿cuál es aproximadamente $P(X<60)$?",
+   "alternativas": [
+    "$0{,}1587$",
+    "$0{,}2514$",
+    "$0{,}3085$",
+    "$0{,}4013$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa $z=-1$",
+    "C": "usa $z=-0{,}5$",
+    "D": "usa $z=-0{,}25$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM219",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim N(95;\\,9)$, ¿cuál es aproximadamente $P(X>110)$?",
+   "alternativas": [
+    "$0{,}0918$",
+    "$0{,}0668$",
+    "$0{,}0475$",
+    "$0{,}1587$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula mal",
+    "B": "usa $z=1{,}5$",
+    "D": "usa $z=1$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM221",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La masa de un producto sigue $X\\sim N(500;\\,20)$. ¿Cuál es la probabilidad de que pese menos de $480$ g?",
+   "alternativas": [
+    "$0{,}1587$",
+    "$0{,}1056$",
+    "$0{,}2266$",
+    "$0{,}3085$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa $z=-1{,}25$",
+    "C": "usa $z=-0{,}75$",
+    "D": "usa $z=-0{,}5$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM222",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Los puntajes de un examen siguen $X\\sim N(300;\\,25)$. ¿Cuál es la probabilidad de obtener más de $350$ puntos?",
+   "alternativas": [
+    "$0{,}0475$",
+    "$0{,}0228$",
+    "$0{,}0668$",
+    "$0{,}0918$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa $z=1{,}67$",
+    "C": "usa $z=1{,}5$",
+    "D": "calcula mal"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM73",
@@ -2570,6 +3179,64 @@
    }
   },
   {
+   "id": "4M-EST-NORM-SM220",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Si $X\\sim N(180;\\,15)$, ¿cuál es aproximadamente $P(170<X<210)$?",
+   "alternativas": [
+    "$0{,}6247$",
+    "$0{,}7422$",
+    "$0{,}9030$",
+    "$0{,}7258$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula mal",
+    "B": "resta mal",
+    "C": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "En la original estaba marcada la alternativa $0{,}7422$; el valor correcto es $0{,}7258$."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM223",
+   "subtema": "4M-EST-NORM-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La frecuencia cardiaca de un grupo sigue $X\\sim N(120;\\,12)$. ¿Cuál es aproximadamente $P(110<X<150)$?",
+   "alternativas": [
+    "$0{,}6826$",
+    "$0{,}7340$",
+    "$0{,}7905$",
+    "$0{,}9544$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa $\\pm\\sigma$",
+    "B": "calcula mal",
+    "D": "usa $\\pm 2\\sigma$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
    "id": "4M-EST-NORM-SM07",
    "subtema": "4M-EST-NORM-06",
    "tipo": "seleccion_multiple",
@@ -2595,6 +3262,64 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-NORM-SM224",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una variable binomial tiene $n=120$ y $p=0{,}06$. Para aproximarla por una normal se exige $np\\geq 5$ y $n(1-p)\\geq 5$. ¿Cuál afirmación es correcta?",
+   "alternativas": [
+    "No se puede, porque $n(1-p)$ no cumple la condición.",
+    "No se puede, porque $np<5$.",
+    "Siempre se puede cuando $n>100$.",
+    "Sí se puede, porque se cumplen ambas condiciones."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "$n(1-p)=112{,}8$",
+    "B": "$np=7{,}2\\geq5$",
+    "C": "depende de $p$"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "En la original estaba marcada la alternativa B; como $np=7{,}2$, la correcta es C."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM225",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El $12\\%$ de los lápices de una fábrica tiene una falla. Si se eligen $300$ y $X$ es la cantidad defectuosa, ¿qué normal aproxima mejor a $X$?",
+   "alternativas": [
+    "$N(36;\\,5{,}63)$",
+    "$N(36;\\,3{,}46)$",
+    "$N(264;\\,5{,}63)$",
+    "$N(264;\\,3{,}46)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula mal la desviación",
+    "C": "usa los no defectuosos",
+    "D": "usa los no defectuosos"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM41",
@@ -2623,6 +3348,93 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-NORM-SM226",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El $25\\%$ de una población tiene alergias. Se eligen $200$ personas y $X$ es la cantidad con alergias. Usando la aproximación normal (sin corrección de continuidad), ¿cuál es aproximadamente $P(X>62)$?",
+   "alternativas": [
+    "$0{,}0107$",
+    "$0{,}0250$",
+    "$0{,}0668$",
+    "$0{,}1587$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula mal",
+    "C": "calcula mal",
+    "D": "usa $z=1$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM227",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El $35\\%$ de los usuarios presenta reclamos. Se eligen $300$ y $X$ es la cantidad con reclamos. Usando la aproximación normal (sin corrección de continuidad), ¿cuál es aproximadamente $P(95<X<120)$?",
+   "alternativas": [
+    "$0{,}6222$",
+    "$0{,}7389$",
+    "$0{,}8525$",
+    "$0{,}9123$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula mal",
+    "B": "calcula mal",
+    "D": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "La alternativa $0{,}8544$ se ajustó al valor obtenido con la tabla, $0{,}8525$."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
+  },
+  {
+   "id": "4M-EST-NORM-SM228",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $100$ mediciones, la media muestral es $60$ y $\\sigma=10$. ¿Cuál es el intervalo de confianza del $95\\%$ para $\\mu$?",
+   "alternativas": [
+    "$(57{,}50;\\,62{,}50)$",
+    "$(56{,}20;\\,63{,}80)$",
+    "$(59{,}00;\\,61{,}00)$",
+    "$(58{,}04;\\,61{,}96)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa $z=2{,}5$",
+    "B": "calcula mal",
+    "C": "usa $z=1$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación Distribución normal, 3° medio"
   },
   {
    "id": "4M-EST-NORM-SM08",
