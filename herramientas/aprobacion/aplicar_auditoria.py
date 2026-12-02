@@ -2,8 +2,10 @@
 
 Entrada:
 - salida/revision/auditoria.json (lo arma auditoria_fina.py);
-- un JSON con las decisiones de la página «Correcciones propuestas»: lista de {k: "grupo|ID", estado: "aplicar"|"no"}.
+- un JSON con las decisiones de la página «Correcciones propuestas»: lista de {k: "grupo|ID", estado, valores}, con
+  estado «aplicar», «editar» (el docente escribió su propia versión en valores: {campo: texto}) o «no».
 
+Una propuesta «editar» se aplica como «corregir» con el texto del docente, incluso si la propuesta era rechazar.
 Para cada propuesta con estado «aplicar»:
 - «corregir»: cambia los campos propuestos, solo si el texto actual sigue igual al que vio el docente;
 - «rechazar»: deja revision.estado en «rechazado» (el registro queda en el banco, pero no entra en guías, app ni juegos).
@@ -29,7 +31,17 @@ def main():
     props = {f"{p['grupo']}|{p['k']}": p for p in json.load(open(os.path.join(RAIZ, "salida", "revision", "auditoria.json"), encoding="utf-8"))}
     dec = json.load(open(sys.argv[1], encoding="utf-8"))
     dec = dec.values() if isinstance(dec, dict) else dec
-    elegidas = [props[d["k"]] for d in dec if d.get("estado") == "aplicar" and d.get("k") in props]
+    elegidas = []
+    for d in dec:
+        p = props.get(d.get("k"))
+        if not p or d.get("estado") not in ("aplicar", "editar"):
+            continue
+        if d["estado"] == "editar" and d.get("valores"):
+            actual = {c: a for c, (a, _) in p["cambios"].items()}
+            actual.update({c: p.get(c) for c in d["valores"] if c not in actual})
+            p = dict(p, accion="corregir", problema=p["problema"] + " (versión del docente)",
+                     cambios={c: (actual.get(c), v) for c, v in d["valores"].items()})
+        elegidas.append(p)
     hoy = datetime.date.today().isoformat()
     por_archivo = collections.defaultdict(list)
     for p in elegidas:
