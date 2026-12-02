@@ -144,6 +144,18 @@ comprueba con cálculo numérico al correr el script (`verificado: true`); las c
 (`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
 volver a correrlas no cambia nada.
 
+## Vista previa real del generador (01-12-2026)
+
+Al presionar «Generar», el generador web arma la guía en el navegador con las preguntas reales del banco y la muestra
+página por página (carta u oficio, colores, logo, versión docente con respuestas y «Otras preguntas» para barajar).
+«Descargar para imprimir» entrega un HTML que abre el cuadro de impresión (imprimir o guardar como PDF), sin copiar
+la receta. Reglas de página: ningún salto deja más de 2,5 cm en blanco al pie (se adelanta una pregunta de la misma
+sección que quepa, se achica la figura hasta 60 %, se agranda el cuadro de respuesta o se reparte el espacio entre los
+bloques) y ningún título queda solo al final de una página o columna; las dos columnas terminan a la misma altura.
+Los datos salen de `python3 herramientas/web/exportar_previa.py` (`web/prototipo/previa/`, uno comprimido por
+contenido más KaTeX; es generado y no va a Git). El código está en `generador_plantilla.html` (sección «Vista previa
+real»). El PDF con LaTeX (`armar_guia.py receta`) sigue siendo la versión de referencia.
+
 ## Equilibrio de los bancos de geometría (01-12-2026)
 
 `herramientas/fabricas/equilibrio_geo.py` (datos en `equilibrio_geo_datos.py`) agrega preguntas escritas para corregir

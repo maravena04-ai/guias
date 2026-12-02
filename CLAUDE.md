@@ -47,6 +47,7 @@ python3 herramientas/armar_guia.py receta recetas/ejemplo_prueba.json --pdf   # 
 python3 herramientas/armar_guia.py nivel 7B --pdf                       # fichas, bancos e ítems de un nivel
 python3 herramientas/figuras_svg.py                                     # tras agregar o cambiar una figura
 python3 herramientas/web/actualizar_conteos_generador.py                # conteos del generador web
+python3 herramientas/web/exportar_previa.py                            # datos de la vista previa del generador (previa/)
 python3 herramientas/web/exportar_app.py && python3 herramientas/web/exportar_juegos.py   # datos de la app y los juegos
 python3 herramientas/publicar_biblioteca.py --destino <carpeta>         # arma la carpeta «vigente» de entrega
 ```
