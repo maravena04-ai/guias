@@ -34,21 +34,379 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-VF01",
+   "id": "1M-EST-AGRU-SM48",
    "subtema": "1M-EST-AGRU-01",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "El dato $155$ pertenece al intervalo $[150,155)$.",
-   "valor": false,
-   "justificacion": "El paréntesis excluye el $155$, que va en $[155,160)$.",
-   "habilidad": "Argumentar",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Las estaturas de un curso van de $148$ a $177$ cm y se quieren agrupar en $6$ intervalos de igual amplitud. ¿Qué amplitud conviene?",
+   "alternativas": [
+    "$29$ cm",
+    "$6$ cm",
+    "$4{,}8$ cm",
+    "$5$ cm"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa el rango",
+    "B": "usa el número de intervalos",
+    "C": "divide sin redondear hacia arriba"
+   },
+   "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
     "obs": ""
-   }
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM49",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un intervalo tiene marca de clase $32{,}5$ y amplitud $5$. ¿Cuál es el intervalo?",
+   "alternativas": [
+    "$[32{,}5;37{,}5)$",
+    "$[30,35)$",
+    "$[27{,}5;32{,}5)$",
+    "$[25,40)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "empieza en la marca",
+    "C": "termina en la marca",
+    "D": "usa amplitud $15$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM214",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra los puntajes de $50$ estudiantes. ¿Cuál enunciado es verdadero? \\newline $\\begin{array}{|c|c|}\\hline \\text{Puntaje} & \\text{Frecuencia} \\\\ \\hline [10,20[ & 5 \\\\ \\hline [20,30[ & 10 \\\\ \\hline [30,40[ & 15 \\\\ \\hline [40,50[ & 18 \\\\ \\hline [50,60[ & 2 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "La marca de clase de $[30,40[$ es $35$.",
+    "El intervalo modal es $[30,40[$.",
+    "La frecuencia acumulada hasta $[20,30[$ es $25$.",
+    "La frecuencia relativa porcentual de $[50,60[$ es $10\\%$."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "el modal es $[40,50[$",
+    "C": "es $15$",
+    "D": "es $4\\%$"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM56",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P004]]",
+   "alternativas": [
+    "$75$",
+    "$11$",
+    "$70$",
+    "$80$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la frecuencia del intervalo",
+    "C": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM57",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P011]]",
+   "alternativas": [
+    "$12$",
+    "$22{,}5$",
+    "$20$",
+    "$25$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "C": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM58",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P018]]",
+   "alternativas": [
+    "$12$",
+    "$80$",
+    "$90$",
+    "$85$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "B": "da el límite inferior",
+    "C": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM59",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P025]]",
+   "alternativas": [
+    "$12$",
+    "$165$",
+    "$167{,}5$",
+    "$170$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "B": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM60",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P032]]",
+   "alternativas": [
+    "$157{,}5$",
+    "$12$",
+    "$155$",
+    "$160$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la frecuencia del intervalo",
+    "C": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM61",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-P039]]",
+   "alternativas": [
+    "$11$",
+    "$70$",
+    "$75$",
+    "$80$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "B": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM93",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-Q004]]",
+   "alternativas": [
+    "$12$",
+    "$3$",
+    "$2$",
+    "$4$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "C": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM94",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-Q011]]",
+   "alternativas": [
+    "$172{,}5$",
+    "$12$",
+    "$170$",
+    "$175$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la frecuencia del intervalo",
+    "C": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM95",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-Q018]]",
+   "alternativas": [
+    "$12$",
+    "$165$",
+    "$167{,}5$",
+    "$170$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "B": "da el límite inferior",
+    "D": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_marca"
+  },
+  {
+   "id": "1M-EST-AGRU-SM96",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuál es la marca de clase del intervalo con más datos?\\\\[[fig:1M-EST-AGRU-Q025]]",
+   "alternativas": [
+    "$12$",
+    "$4$",
+    "$6$",
+    "$5$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la frecuencia del intervalo",
+    "B": "da el límite inferior",
+    "C": "da el límite superior"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_marca» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_marca"
   },
   {
    "id": "1M-EST-AGRU-SM02",
@@ -78,6 +436,759 @@
    }
   },
   {
+   "id": "1M-EST-AGRU-SM210",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Según la tabla, ¿cuál es la frecuencia acumulada de la clase $[2,3[$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Clase} & \\text{Frecuencia} \\\\ \\hline [0,1[ & 6 \\\\ \\hline [1,2[ & 7 \\\\ \\hline [2,3[ & 8 \\\\ \\hline [3,4[ & 9 \\\\ \\hline [4,5[ & 4 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$19$",
+    "$21$",
+    "$20$",
+    "$22$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma mal",
+    "C": "suma mal",
+    "D": "suma mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM213",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La tabla muestra los minutos que $100$ estudiantes usaron redes sociales en un día. ¿Cuál es la frecuencia relativa porcentual acumulada hasta el intervalo $[60,90[$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & \\text{Frecuencia} \\\\ \\hline [0,30[ & 10 \\\\ \\hline [30,60[ & 15 \\\\ \\hline [60,90[ & 30 \\\\ \\hline [90,120[ & 25 \\\\ \\hline [120,150[ & 20 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$25\\%$",
+    "$40\\%$",
+    "$55\\%$",
+    "$65\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "acumula hasta el anterior",
+    "B": "suma mal",
+    "D": "suma mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM62",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos hay en el intervalo $[150,155)$?\\\\[[fig:1M-EST-AGRU-P001]]",
+   "alternativas": [
+    "$10$",
+    "$4$",
+    "$150$",
+    "$5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "C": "da el límite del intervalo en vez de su frecuencia",
+    "D": "lee mal la escala"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM63",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P002]]",
+   "alternativas": [
+    "$34$",
+    "$5$",
+    "$12$",
+    "$27$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM64",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos hay en el intervalo $[6,8)$?\\\\[[fig:1M-EST-AGRU-P008]]",
+   "alternativas": [
+    "$3$",
+    "$17$",
+    "$6$",
+    "$10$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "B": "da la frecuencia acumulada",
+    "C": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM65",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P009]]",
+   "alternativas": [
+    "$5$",
+    "$12$",
+    "$40$",
+    "$28$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "B": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM66",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos hay en el intervalo $[6,8)$?\\\\[[fig:1M-EST-AGRU-P015]]",
+   "alternativas": [
+    "$11$",
+    "$9$",
+    "$27$",
+    "$6$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "lee la barra del intervalo siguiente",
+    "C": "da la frecuencia acumulada",
+    "D": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM67",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P016]]",
+   "alternativas": [
+    "$5$",
+    "$11$",
+    "$31$",
+    "$41$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "B": "da la frecuencia mayor",
+    "C": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM68",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos hay en el intervalo $[160,165)$?\\\\[[fig:1M-EST-AGRU-P022]]",
+   "alternativas": [
+    "$6$",
+    "$11$",
+    "$24$",
+    "$160$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "C": "da la frecuencia acumulada",
+    "D": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM69",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P023]]",
+   "alternativas": [
+    "$5$",
+    "$12$",
+    "$44$",
+    "$34$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "B": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM70",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos hay en el intervalo $[150,155)$?\\\\[[fig:1M-EST-AGRU-P029]]",
+   "alternativas": [
+    "$9$",
+    "$150$",
+    "$11$",
+    "$10$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "B": "da el límite del intervalo en vez de su frecuencia",
+    "C": "lee mal la escala"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM71",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P030]]",
+   "alternativas": [
+    "$34$",
+    "$5$",
+    "$9$",
+    "$26$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM72",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuántos datos hay en el intervalo $[50,60)$?\\\\[[fig:1M-EST-AGRU-P036]]",
+   "alternativas": [
+    "$2$",
+    "$7$",
+    "$16$",
+    "$50$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "C": "da la frecuencia acumulada",
+    "D": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM73",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-P037]]",
+   "alternativas": [
+    "$5$",
+    "$26$",
+    "$12$",
+    "$24$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM97",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos hay en el intervalo $[160,165)$?\\\\[[fig:1M-EST-AGRU-Q001]]",
+   "alternativas": [
+    "$8$",
+    "$14$",
+    "$160$",
+    "$7$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "B": "da la frecuencia acumulada",
+    "C": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM98",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-Q002]]",
+   "alternativas": [
+    "$5$",
+    "$33$",
+    "$10$",
+    "$28$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM99",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos hay en el intervalo $[165,170)$?\\\\[[fig:1M-EST-AGRU-Q008]]",
+   "alternativas": [
+    "$12$",
+    "$3$",
+    "$31$",
+    "$165$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "lee la barra del intervalo siguiente",
+    "C": "da la frecuencia acumulada",
+    "D": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM100",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-Q009]]",
+   "alternativas": [
+    "$5$",
+    "$9$",
+    "$35$",
+    "$26$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "B": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM101",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos hay en el intervalo $[2,4)$?\\\\[[fig:1M-EST-AGRU-Q015]]",
+   "alternativas": [
+    "$11$",
+    "$9$",
+    "$2$",
+    "$12$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "lee la barra del intervalo siguiente",
+    "C": "da el límite del intervalo en vez de su frecuencia",
+    "D": "lee mal la escala"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM102",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-Q016]]",
+   "alternativas": [
+    "$5$",
+    "$12$",
+    "$40$",
+    "$46$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "B": "da la frecuencia mayor",
+    "C": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM103",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Cuántos datos hay en el intervalo $[60,70)$?\\\\[[fig:1M-EST-AGRU-Q022]]",
+   "alternativas": [
+    "$11$",
+    "$24$",
+    "$2$",
+    "$60$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "B": "da la frecuencia acumulada",
+    "D": "da el límite del intervalo en vez de su frecuencia"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM104",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-Q023]]",
+   "alternativas": [
+    "$5$",
+    "$38$",
+    "$12$",
+    "$36$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM105",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuántos datos hay en el intervalo $[0,5)$?\\\\[[fig:1M-EST-AGRU-Q029]]",
+   "alternativas": [
+    "$12$",
+    "$0$",
+    "$10$",
+    "$11$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "lee la barra del intervalo siguiente",
+    "B": "da el límite del intervalo en vez de su frecuencia",
+    "D": "lee mal la escala"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_leer» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_leer"
+  },
+  {
+   "id": "1M-EST-AGRU-SM106",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuántos datos se registraron en total?\\\\[[fig:1M-EST-AGRU-Q030]]",
+   "alternativas": [
+    "$5$",
+    "$33$",
+    "$9$",
+    "$24$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta los intervalos",
+    "C": "da la frecuencia mayor",
+    "D": "omite el último intervalo"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_total» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_total"
+  },
+  {
+   "id": "1M-EST-AGRU-SM50",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Los tiempos de traslado al colegio (en minutos) se agrupan: $[0,10)$: $8$; $[10,20)$: $14$; $[20,30)$: $6$; $[30,40)$: $2$. ¿Qué porcentaje tarda menos de $20$ minutos?",
+   "alternativas": [
+    "$\\approx47\\%$",
+    "$22\\%$",
+    "$\\approx73\\%$",
+    "$\\approx27\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma solo $[10,20)$",
+    "B": "usa la cantidad como porcentaje",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM206",
+   "subtema": "1M-EST-AGRU-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra la frecuencia relativa de los libros leídos por estudiantes en un mes. ¿Cuál afirmación es correcta? \\newline $\\begin{array}{|c|c|}\\hline \\text{Libros} & \\text{Frec. relativa} \\\\ \\hline [0,1[ & 0{,}12 \\\\ \\hline [1,3[ & 0{,}28 \\\\ \\hline [3,5[ & 0{,}30 \\\\ \\hline [5,7[ & 0{,}25 \\\\ \\hline [7,9[ & 0{,}05 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "La mayoría leyó entre $3$ y $5$ libros.",
+    "Menos del $10\\%$ leyó entre $0$ y $1$ libro.",
+    "La mayor frecuencia relativa es la de $[1,3[$.",
+    "Exactamente un cuarto leyó entre $5$ y $7$ libros."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "$0{,}30$ no es mayoría",
+    "B": "es el $12\\%$",
+    "C": "la mayor es $[3,5[$"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
    "id": "1M-EST-AGRU-SM03",
    "subtema": "1M-EST-AGRU-03",
    "tipo": "seleccion_multiple",
@@ -97,505 +1208,6 @@
    },
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF02",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "La media calculada con datos agrupados siempre es exactamente igual a la de los datos originales.",
-   "valor": false,
-   "justificacion": "Es una aproximación: se usan las marcas de clase.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM04",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "En una tabla con $n=40$ y $F_i$: $5$, $13$, $27$, $36$, $40$, el intervalo mediano es el:",
-   "alternativas": [
-    "segundo",
-    "cuarto",
-    "primero",
-    "tercero"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "busca $F_i$ menor que $20$",
-    "B": "busca $F_i$ mayor que $30$",
-    "C": "toma el primero"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM05",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Intervalo modal $[12,16)$ con $f_m=14$, $f_a=8$ y $f_b=9$. La moda es aproximadamente:",
-   "alternativas": [
-    "$14{,}18$",
-    "$14$",
-    "$12$",
-    "$13{,}82$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "da la marca de clase",
-    "C": "da el límite inferior",
-    "D": "intercambia $f_a$ y $f_b$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM06",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Con $n=40$, $Q_3$ está en $[16,20)$ con $F_a=27$ y $f_i=9$. Entonces $Q_3$ es aproximadamente:",
-   "alternativas": [
-    "$16{,}33$",
-    "$17{,}33$",
-    "$18$",
-    "$30$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "olvida multiplicar por la amplitud",
-    "C": "da la marca de clase",
-    "D": "da la posición"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF03",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "Para el percentil $P_{90}$ con $n=60$ la posición es $54$.",
-   "valor": true,
-   "justificacion": "$90\\cdot\\frac{60}{100}=54$.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM07",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Si un histograma tiene una cola larga a la derecha, entonces:",
-   "alternativas": [
-    "la media es menor que la mediana",
-    "la media y la mediana son iguales",
-    "la media es mayor que la mediana",
-    "no tiene moda"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "invierte el efecto de la cola",
-    "B": "supone simetría",
-    "D": "confunde forma con moda"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF04",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "La ojiva representa las frecuencias acumuladas.",
-   "valor": true,
-   "justificacion": "Une las $F_i$ en los límites superiores.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-TP01",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "terminos_pareados",
-   "dificultad": "M",
-   "enunciado": "Relaciona cada medida con su intervalo de referencia.",
-   "columna_a": [
-    "moda",
-    "mediana",
-    "$Q_1$"
-   ],
-   "columna_b": [
-    "último intervalo",
-    "intervalo de mayor frecuencia",
-    "primer intervalo con $F_i\\ge\\frac{n}{2}$",
-    "primer intervalo con $F_i\\ge\\frac{n}{4}$"
-   ],
-   "pares": {
-    "1": "b",
-    "2": "c",
-    "3": "d"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-TP02",
-   "subtema": "1M-EST-AGRU-01",
-   "tipo": "terminos_pareados",
-   "dificultad": "B",
-   "enunciado": "Relaciona cada término con su cálculo para $[20,30)$.",
-   "columna_a": [
-    "amplitud",
-    "marca de clase",
-    "límite inferior"
-   ],
-   "columna_b": [
-    "$10$",
-    "$20$",
-    "$25$",
-    "$50$"
-   ],
-   "pares": {
-    "1": "a",
-    "2": "c",
-    "3": "b"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF05",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "El dato $25$ pertenece al intervalo $[20,25)$.",
-   "valor": false,
-   "justificacion": "El paréntesis lo excluye.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM08",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $4$, $10$, $14$, $4$ y $3$. En la ojiva, el valor en $40$ es:",
-   "alternativas": [
-    "$4$",
-    "$35$",
-    "$3$",
-    "$32$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "da la frecuencia absoluta",
-    "B": "toma la acumulada siguiente",
-    "C": "cuenta los mayores"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM09",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $5$, $6$, $10$, $7$ y $2$. En la ojiva, el valor en $8$ es:",
-   "alternativas": [
-    "$11$",
-    "$6$",
-    "$21$",
-    "$19$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "da la frecuencia absoluta",
-    "C": "toma la acumulada siguiente",
-    "D": "cuenta los mayores"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM10",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $5$, $8$, $12$, $4$ y $5$. En la ojiva, el valor en $80$ es:",
-   "alternativas": [
-    "$12$",
-    "$25$",
-    "$29$",
-    "$9$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "da la frecuencia absoluta",
-    "C": "toma la acumulada siguiente",
-    "D": "cuenta los mayores"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF06",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "La media de datos agrupados es exactamente la de los datos originales.",
-   "valor": false,
-   "justificacion": "Es una aproximación con las marcas de clase.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM11",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $2$, $10$, $12$, $8$ y $2$. En la ojiva, el valor en $30$ es:",
-   "alternativas": [
-    "$10$",
-    "$24$",
-    "$12$",
-    "$22$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "da la frecuencia absoluta",
-    "B": "toma la acumulada siguiente",
-    "D": "cuenta los mayores"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF07",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Si un histograma tiene cola a la derecha, la media es mayor que la mediana.",
-   "valor": true,
-   "justificacion": "Los valores altos arrastran la media.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM12",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $5$, $9$, $11$, $9$ y $5$. El intervalo modal es:",
-   "alternativas": [
-    "$[35,40)$",
-    "$[40,45)$",
-    "$11$",
-    "$[30,35)$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "C": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM13",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Con $n=33$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
-   "alternativas": [
-    "$6{,}6$",
-    "$6{,}8$",
-    "$20$",
-    "$0{,}33$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "usa $n+1$ como con datos sueltos",
-    "C": "da el número de la medida",
-    "D": "olvida multiplicar por $k$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM14",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $3$, $9$, $14$, $5$ y $4$. El intervalo mediano es:",
-   "alternativas": [
-    "$[4,8)$",
-    "$[8,12)$",
-    "$[0,4)$",
-    "$[16,20)$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "busca $F_i$ menor que $\\frac n2$",
-    "C": "elige el primero",
-    "D": "elige el último"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM15",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[140,145)$, $[145,150)$, $[150,155)$, $[155,160)$, $[160,165)$ con frecuencias $2$, $8$, $12$, $7$ y $1$. El intervalo modal es:",
-   "alternativas": [
-    "$[155,160)$",
-    "$[160,165)$",
-    "$[150,155)$",
-    "$12$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "D": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
    "verificado": true,
    "revision": {
     "estado": "pendiente",
@@ -660,78 +1272,22 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-SM18",
-   "subtema": "1M-EST-AGRU-05",
+   "id": "1M-EST-AGRU-SM36",
+   "subtema": "1M-EST-AGRU-03",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Con $n=35$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $3$, $8$, $9$, $9$ y $5$. La media es aproximadamente:",
    "alternativas": [
-    "$7{,}2$",
-    "$7$",
-    "$20$",
-    "$0{,}35$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "usa $n+1$ como con datos sueltos",
-    "C": "da el número de la medida",
-    "D": "olvida multiplicar por $k$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM19",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $3$, $9$, $15$, $4$ y $5$. El intervalo modal es:",
-   "alternativas": [
-    "$[40,50)$",
-    "$[50,60)$",
-    "$[30,40)$",
-    "$15$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "D": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM20",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$, $[20,24)$ con frecuencias $4$, $10$, $15$, $4$ y $2$. El intervalo mediano es:",
-   "alternativas": [
-    "$[8,12)$",
-    "$[4,8)$",
-    "$[20,24)$",
-    "$[12,16)$"
+    "$75$",
+    "$6{,}8$",
+    "$71{,}5$",
+    "$76{,}5$"
    ],
    "clave": "D",
    "errores": {
-    "A": "busca $F_i$ menor que $\\frac n2$",
-    "B": "elige el primero",
-    "C": "elige el último"
+    "A": "promedia las marcas sin frecuencias",
+    "B": "promedia las frecuencias",
+    "C": "usa los límites inferiores"
    },
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
@@ -744,32 +1300,61 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-SM21",
-   "subtema": "1M-EST-AGRU-05",
+   "id": "1M-EST-AGRU-SM51",
+   "subtema": "1M-EST-AGRU-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Con $n=29$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "dificultad": "M",
+   "enunciado": "Una tienda agrupa el gasto de $50$ clientes: $[0,10)$ mil: $20$; $[10,20)$ mil: $25$; $[20,30)$ mil: $5$. ¿Cuál es el gasto medio aproximado?",
    "alternativas": [
-    "$5{,}8$",
-    "$6$",
-    "$20$",
-    "$0{,}29$"
+    "$\\$12.000$",
+    "$\\$15.000$",
+    "$\\$10.000$",
+    "$\\$600.000$"
    ],
    "clave": "A",
    "errores": {
-    "B": "usa $n+1$ como con datos sueltos",
-    "C": "da el número de la medida",
-    "D": "olvida multiplicar por $k$"
+    "B": "promedia las marcas sin ponderar",
+    "C": "usa el intervalo más frecuente",
+    "D": "no divide por $n$"
    },
-   "habilidad": "Resolver problemas",
+   "habilidad": "Modelar",
    "habilidad_verificada": false,
-   "origen": "generado",
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
     "obs": ""
-   }
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM203",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra los minutos diarios que un grupo de niños dedica a leer. ¿Cuál es el promedio de minutos por niño? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & \\text{Frecuencia} \\\\ \\hline [0,20[ & 4 \\\\ \\hline [20,40[ & 6 \\\\ \\hline [40,60[ & 3 \\\\ \\hline [60,80[ & 2 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$31{,}5$",
+    "$32{,}1$",
+    "$34$",
+    "$36$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa límites inferiores",
+    "B": "redondea mal",
+    "D": "usa límites mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
   },
   {
    "id": "1M-EST-AGRU-SM22",
@@ -856,16 +1441,1785 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-SM25",
+   "id": "1M-EST-AGRU-SM41",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $2$, $8$, $10$, $6$ y $4$. La media es aproximadamente:",
+   "alternativas": [
+    "$35{,}7$",
+    "$35$",
+    "$6$",
+    "$30{,}7$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "promedia las marcas sin frecuencias",
+    "C": "promedia las frecuencias",
+    "D": "usa los límites inferiores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM43",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $2$, $8$, $9$, $5$ y $2$. La media es aproximadamente:",
+   "alternativas": [
+    "$10$",
+    "$5{,}2$",
+    "$9{,}5$",
+    "$7{,}5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "promedia las marcas sin frecuencias",
+    "B": "promedia las frecuencias",
+    "D": "usa los límites inferiores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM74",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P005]]",
+   "alternativas": [
+    "$160$",
+    "$158{,}5$",
+    "$161$",
+    "$163{,}5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "B": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM75",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P012]]",
+   "alternativas": [
+    "$10$",
+    "$6{,}8$",
+    "$11{,}8$",
+    "$9{,}3$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "B": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "C": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM76",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P019]]",
+   "alternativas": [
+    "$157{,}3$",
+    "$160$",
+    "$154{,}8$",
+    "$159{,}8$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM77",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P026]]",
+   "alternativas": [
+    "$60$",
+    "$59{,}8$",
+    "$54{,}8$",
+    "$64{,}8$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM78",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P033]]",
+   "alternativas": [
+    "$58$",
+    "$60$",
+    "$53$",
+    "$63$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM79",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-P040]]",
+   "alternativas": [
+    "$10$",
+    "$8{,}8$",
+    "$11{,}3$",
+    "$13{,}8$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "B": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM107",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-Q005]]",
+   "alternativas": [
+    "$158{,}5$",
+    "$160$",
+    "$156$",
+    "$161$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM108",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-Q012]]",
+   "alternativas": [
+    "$60$",
+    "$53$",
+    "$63$",
+    "$58$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "B": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "C": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM109",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-Q019]]",
+   "alternativas": [
+    "$161{,}5$",
+    "$160$",
+    "$159$",
+    "$164$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM110",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. Usando las marcas de clase, ¿cuál es la media aproximada?\\\\[[fig:1M-EST-AGRU-Q026]]",
+   "alternativas": [
+    "$10$",
+    "$9$",
+    "$6{,}5$",
+    "$11{,}5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "promedia las marcas de clase sin ponderar por la frecuencia",
+    "C": "usa el límite inferior de cada intervalo en vez de la marca de clase",
+    "D": "usa el límite superior de cada intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_media» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_media"
+  },
+  {
+   "id": "1M-EST-AGRU-SM80",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuál es el intervalo modal?\\\\[[fig:1M-EST-AGRU-P010]]",
+   "alternativas": [
+    "$[0,5)$",
+    "$[15,20)$",
+    "$[5,10)$",
+    "$[20,25)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "elige el primer intervalo",
+    "B": "elige el último intervalo",
+    "C": "elige la barra más baja"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_modal» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_modal"
+  },
+  {
+   "id": "1M-EST-AGRU-SM81",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuál es el intervalo modal?\\\\[[fig:1M-EST-AGRU-P017]]",
+   "alternativas": [
+    "$[2,4)$",
+    "$[10,12)$",
+    "$[6,8)$",
+    "$[4,6)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "elige el primer intervalo",
+    "B": "elige el último intervalo",
+    "C": "elige la barra más baja"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_modal» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_modal"
+  },
+  {
+   "id": "1M-EST-AGRU-SM82",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Cuál es el intervalo modal?\\\\[[fig:1M-EST-AGRU-P024]]",
+   "alternativas": [
+    "$[5,10)$",
+    "$[0,5)$",
+    "$[20,25)$",
+    "$[15,20)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "elige el primer intervalo",
+    "C": "elige el último intervalo",
+    "D": "elige la barra más baja"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_modal» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_modal"
+  },
+  {
+   "id": "1M-EST-AGRU-SM111",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Cuál es el intervalo modal?\\\\[[fig:1M-EST-AGRU-Q010]]",
+   "alternativas": [
+    "$[155,160)$",
+    "$[170,175)$",
+    "$[150,155)$",
+    "$[165,170)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "elige el primer intervalo",
+    "B": "elige el último intervalo",
+    "D": "elige la barra más baja"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_modal» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_modal"
+  },
+  {
+   "id": "1M-EST-AGRU-SM112",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿Cuál es el intervalo modal?\\\\[[fig:1M-EST-AGRU-Q031]]",
+   "alternativas": [
+    "$[4,6)$",
+    "$[10,12)$",
+    "$[8,10)$",
+    "$[2,4)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "elige el primer intervalo",
+    "B": "elige el último intervalo",
+    "C": "elige la barra más baja"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_modal» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_modal"
+  },
+  {
+   "id": "1M-EST-AGRU-SM04",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En una tabla con $n=40$ y $F_i$: $5$, $13$, $27$, $36$, $40$, el intervalo mediano es el:",
+   "alternativas": [
+    "segundo",
+    "cuarto",
+    "primero",
+    "tercero"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "busca $F_i$ menor que $20$",
+    "B": "busca $F_i$ mayor que $30$",
+    "C": "toma el primero"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM12",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $5$, $9$, $11$, $9$ y $5$. El intervalo modal es:",
+   "alternativas": [
+    "$[35,40)$",
+    "$[40,45)$",
+    "$11$",
+    "$[30,35)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "C": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM14",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $3$, $9$, $14$, $5$ y $4$. El intervalo mediano es:",
+   "alternativas": [
+    "$[4,8)$",
+    "$[8,12)$",
+    "$[0,4)$",
+    "$[16,20)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "busca $F_i$ menor que $\\frac n2$",
+    "C": "elige el primero",
+    "D": "elige el último"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM15",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[140,145)$, $[145,150)$, $[150,155)$, $[155,160)$, $[160,165)$ con frecuencias $2$, $8$, $12$, $7$ y $1$. El intervalo modal es:",
+   "alternativas": [
+    "$[155,160)$",
+    "$[160,165)$",
+    "$[150,155)$",
+    "$12$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "D": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM19",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $3$, $9$, $15$, $4$ y $5$. El intervalo modal es:",
+   "alternativas": [
+    "$[40,50)$",
+    "$[50,60)$",
+    "$[30,40)$",
+    "$15$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "D": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM20",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$, $[20,24)$ con frecuencias $4$, $10$, $15$, $4$ y $2$. El intervalo mediano es:",
+   "alternativas": [
+    "$[8,12)$",
+    "$[4,8)$",
+    "$[20,24)$",
+    "$[12,16)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "busca $F_i$ menor que $\\frac n2$",
+    "B": "elige el primero",
+    "C": "elige el último"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM31",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $6$, $5$, $12$, $4$ y $3$. El intervalo modal es:",
+   "alternativas": [
+    "$[80,90)$",
+    "$[90,100)$",
+    "$[70,80)$",
+    "$12$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "D": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM32",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $6$, $6$, $11$, $4$ y $2$. El intervalo modal es:",
+   "alternativas": [
+    "$[35,40)$",
+    "$[40,45)$",
+    "$11$",
+    "$[30,35)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "C": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM35",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $5$, $5$, $10$, $5$ y $5$. El intervalo modal es:",
+   "alternativas": [
+    "$[40,50)$",
+    "$[50,60)$",
+    "$[30,40)$",
+    "$10$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "D": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM37",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $5$, $8$, $12$, $6$ y $4$. El intervalo mediano es:",
+   "alternativas": [
+    "$[30,40)$",
+    "$[20,30)$",
+    "$[10,20)$",
+    "$[50,60)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "busca $F_i$ menor que $\\frac n2$",
+    "C": "elige el primero",
+    "D": "elige el último"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM38",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $4$, $10$, $9$, $8$ y $2$. El intervalo mediano es:",
+   "alternativas": [
+    "$[25,30)$",
+    "$[30,35)$",
+    "$[20,25)$",
+    "$[40,45)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "busca $F_i$ menor que $\\frac n2$",
+    "C": "elige el primero",
+    "D": "elige el último"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM39",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $3$, $10$, $13$, $8$ y $1$. El intervalo modal es:",
+   "alternativas": [
+    "$[80,90)$",
+    "$[90,100)$",
+    "$[70,80)$",
+    "$13$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el siguiente",
+    "B": "no compara frecuencias",
+    "D": "da la frecuencia"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM201",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra la frecuencia acumulada de las horas semanales de estudio de un grupo. ¿Cuál es el intervalo modal? \\newline $\\begin{array}{|c|c|}\\hline \\text{Horas} & \\text{Frec. acumulada} \\\\ \\hline [0,5[ & 3 \\\\ \\hline [5,10[ & 10 \\\\ \\hline [10,15[ & 22 \\\\ \\hline [15,20[ & 40 \\\\ \\hline [20,25[ & 50 \\\\ \\hline [25,30[ & 55 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$[15,20[$",
+    "$[10,15[$",
+    "$[5,10[$",
+    "$[25,30[$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "lee mal",
+    "C": "lee mal",
+    "D": "toma la acumulada mayor"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM202",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra los minutos diarios de actividad física de un grupo. ¿Cuál es el intervalo mediano? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & \\text{Frecuencia} \\\\ \\hline [0,10[ & 2 \\\\ \\hline [10,20[ & 4 \\\\ \\hline [20,30[ & 7 \\\\ \\hline [30,40[ & 12 \\\\ \\hline [40,50[ & 16 \\\\ \\hline [50,60[ & 10 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$[20,30[$",
+    "$[40,50[$",
+    "$[30,40[$",
+    "$[50,60[$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "acumula mal",
+    "C": "se queda en $25$ datos",
+    "D": "acumula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM211",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra la estatura de $50$ estudiantes. ¿Cuál(es) de las afirmaciones es (son) verdadera(s)? \\newline $\\begin{array}{|c|c|}\\hline \\text{Estatura (cm)} & \\text{Frecuencia} \\\\ \\hline [150,155[ & 5 \\\\ \\hline [155,160[ & 10 \\\\ \\hline [160,165[ & 15 \\\\ \\hline [165,170[ & 12 \\\\ \\hline [170,175[ & 8 \\\\ \\hline\\end{array}$ \\newline \\newline I) El intervalo modal es $[160,165[$.\\newline II) La mediana está en el intervalo $[160,165[$.\\newline III) La frecuencia relativa de los que miden menos de $165$ cm es $60\\%$.",
+   "alternativas": [
+    "Solo I",
+    "Solo II",
+    "Solo I y II",
+    "I, II y III"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "II y III también",
+    "B": "I y III también",
+    "C": "III también"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM212",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra las horas semanales de entrenamiento de $50$ estudiantes. ¿Cuál(es) de las afirmaciones es (son) verdadera(s)? \\newline $\\begin{array}{|c|c|}\\hline \\text{Horas} & \\text{Frecuencia} \\\\ \\hline [0,2[ & 2 \\\\ \\hline [2,4[ & 6 \\\\ \\hline [4,6[ & 7 \\\\ \\hline [6,8[ & 8 \\\\ \\hline [8,10[ & 15 \\\\ \\hline [10,12[ & 12 \\\\ \\hline\\end{array}$ \\newline \\newline I) El intervalo modal es $[6,8[$ y coincide con el de la mediana.\\newline II) Los que entrenan menos de $4$ horas son el $16\\%$.\\newline III) La frecuencia acumulada hasta $[6,8[$ es $23$.",
+   "alternativas": [
+    "Solo I",
+    "Solo III",
+    "Solo I y III",
+    "Solo II y III"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "el modal es $[8,10[$",
+    "B": "II también",
+    "C": "I es falsa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM05",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Intervalo modal $[12,16)$ con $f_m=14$, $f_a=8$ y $f_b=9$. La moda es aproximadamente:",
+   "alternativas": [
+    "$14{,}18$",
+    "$14$",
+    "$12$",
+    "$13{,}82$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la marca de clase",
+    "C": "da el límite inferior",
+    "D": "intercambia $f_a$ y $f_b$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM42",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $3$, $6$, $11$, $6$ y $5$. El intervalo mediano es:",
+   "alternativas": [
+    "$[20,30)$",
+    "$[30,40)$",
+    "$[10,20)$",
+    "$[50,60)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "busca $F_i$ menor que $\\frac n2$",
+    "C": "elige el primero",
+    "D": "elige el último"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM52",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "¿Por qué la moda de datos agrupados es solo una estimación?",
+   "alternativas": [
+    "porque la fórmula está mal",
+    "porque siempre hay dos modas",
+    "porque depende de la media",
+    "porque se desconocen los valores exactos dentro del intervalo modal"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "sin razón",
+    "B": "confunde",
+    "C": "confunde"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM204",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra las horas diarias que un grupo de estudiantes usa herramientas tecnológicas. ¿Cuál(es) de las siguientes afirmaciones es (son) verdadera(s)? \\newline $\\begin{array}{|c|c|}\\hline \\text{Horas} & \\text{Frecuencia} \\\\ \\hline [0,2[ & 2 \\\\ \\hline [2,4[ & 5 \\\\ \\hline [4,6[ & 9 \\\\ \\hline [6,8[ & 7 \\\\ \\hline [8,10[ & 2 \\\\ \\hline\\end{array}$ \\newline \\newline I) El intervalo modal es $[4,6[$.\\newline II) El intervalo mediano es igual al intervalo modal.\\newline III) El promedio es mayor que $5{,}5$ horas.",
+   "alternativas": [
+    "Solo I",
+    "Solo I y II",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "II también",
+    "C": "I es verdadera y III falsa",
+    "D": "III es falsa: $5{,}16$"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "En la tabla original el encabezado decía «minutos»; se corrigió a «horas»."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM208",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Las notas de un curso están agrupadas en la tabla. ¿Cuál es la moda? \\newline $\\begin{array}{|c|c|}\\hline \\text{Nota} & \\text{Frecuencia} \\\\ \\hline [3{,}5;4{,}0[ & 5 \\\\ \\hline [4{,}0;4{,}5[ & 12 \\\\ \\hline [4{,}5;5{,}0[ & 9 \\\\ \\hline [5{,}0;5{,}5[ & 4 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$4{,}21$",
+    "$4{,}52$",
+    "$4{,}47$",
+    "$4{,}35$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa mal las diferencias",
+    "B": "usa mal",
+    "C": "usa la mitad del intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM209",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra los puntajes de un grupo en una prueba. ¿Cuál es la mediana? \\newline $\\begin{array}{|c|c|}\\hline \\text{Puntaje} & \\text{Frecuencia} \\\\ \\hline [50,54[ & 4 \\\\ \\hline [54,58[ & 6 \\\\ \\hline [58,62[ & 10 \\\\ \\hline [62,66[ & 5 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$59$",
+    "$58{,}25$",
+    "$59{,}25$",
+    "$59{,}75$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula mal la fracción",
+    "C": "usa $13$ datos",
+    "D": "usa mal la amplitud"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM215",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra las horas semanales en redes sociales de $30$ adolescentes (A) y $25$ adultos jóvenes (AJ). ¿Cuál(es) de las afirmaciones es (son) verdadera(s)? \\newline $\\begin{array}{|c|c|c|c|c|}\\hline \\text{Horas} & \\text{[5,10[} & \\text{[10,15[} & \\text{[15,20[} & \\text{[20,25[} \\\\ \\hline A & 5 & 8 & 12 & 5 \\\\ \\hline AJ & 6 & 10 & 7 & 2 \\\\ \\hline\\end{array}$ \\newline \\newline I) El intervalo modal de A es $[15,20[$ y el de AJ es $[10,15[$.\\newline II) El promedio de AJ es $12{,}5$ horas.\\newline III) La mediana de A está en $[10,15[$.",
+   "alternativas": [
+    "Solo I",
+    "Solo II",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "el promedio es $13{,}5$",
+    "C": "la mediana está en $[15,20[$",
+    "D": "II y III son falsas"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°1 Medidas de tendencia central, 4° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM217",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Las edades de los asistentes a una charla están agrupadas así: $[20,25[$: $5$; $[25,30[$: $8$; $[30,35[$: $12$; $[35,40[$: $10$; $[40,45[$: $5$. ¿Cuál es aproximadamente la mediana?",
+   "alternativas": [
+    "$30$",
+    "$35$",
+    "$32{,}9$",
+    "$37{,}5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el límite",
+    "B": "toma el límite",
+    "D": "usa otro intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "El histograma de la original se escribió como datos."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Medidas de posición y dispersión, 3° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM83",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-P007]]",
+   "alternativas": [
+    "$[50,60)$",
+    "$[60,70)$",
+    "$[40,50)$",
+    "$[80,90)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "C": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM84",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-P021]]",
+   "alternativas": [
+    "$[150,155)$",
+    "$[155,160)$",
+    "$[160,165)$",
+    "$[170,175)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "B": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM85",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-P035]]",
+   "alternativas": [
+    "$[150,155)$",
+    "$[155,160)$",
+    "$[170,175)$",
+    "$[160,165)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "B": "elige el intervalo del centro del eje",
+    "C": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM86",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-P042]]",
+   "alternativas": [
+    "$[5,10)$",
+    "$[10,15)$",
+    "$[0,5)$",
+    "$[20,25)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "C": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM113",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-Q007]]",
+   "alternativas": [
+    "$[2,4)$",
+    "$[6,8)$",
+    "$[10,12)$",
+    "$[4,6)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "B": "elige el intervalo del centro del eje",
+    "C": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM114",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-Q014]]",
+   "alternativas": [
+    "$[60,70)$",
+    "$[70,80)$",
+    "$[40,50)$",
+    "$[80,90)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde el intervalo de la mediana con el intervalo modal",
+    "C": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM115",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-Q021]]",
+   "alternativas": [
+    "$[5,10)$",
+    "$[10,15)$",
+    "$[0,5)$",
+    "$[20,25)$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "C": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM116",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "El histograma muestra las masas (en kg) de un grupo de mochilas. ¿En qué intervalo está la mediana?\\\\[[fig:1M-EST-AGRU-Q028]]",
+   "alternativas": [
+    "$[10,12)$",
+    "$[2,4)$",
+    "$[6,8)$",
+    "$[8,10)$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde el intervalo de la mediana con el intervalo modal",
+    "B": "elige el intervalo del centro del eje",
+    "D": "acumula mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_mediana_iv» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_mediana_iv"
+  },
+  {
+   "id": "1M-EST-AGRU-SM13",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $n=33$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$6{,}6$",
+    "$6{,}8$",
+    "$20$",
+    "$0{,}33$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa $n+1$ como con datos sueltos",
+    "C": "da el número de la medida",
+    "D": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM18",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $n=35$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$7{,}2$",
+    "$7$",
+    "$20$",
+    "$0{,}35$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa $n+1$ como con datos sueltos",
+    "C": "da el número de la medida",
+    "D": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM33",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $n=35$ datos agrupados, la posición de $Q_{3}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$26{,}25$",
+    "$27$",
+    "$3$",
+    "$8{,}75$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa $n+1$ como con datos sueltos",
+    "C": "da el número de la medida",
+    "D": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM34",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $n=32$ datos agrupados, la posición de $P_{90}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$29{,}7$",
+    "$28{,}8$",
+    "$90$",
+    "$0{,}32$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa $n+1$ como con datos sueltos",
+    "C": "da el número de la medida",
+    "D": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM53",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En una tabla de puntajes, $P_{80}=620$. ¿Cómo se interpreta?",
+   "alternativas": [
+    "$80$ estudiantes obtuvieron $620$",
+    "el $80\\%$ de los estudiantes obtuvo menos de $620$ puntos",
+    "el $80\\%$ obtuvo más de $620$",
+    "el puntaje máximo es $620$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde con frecuencia",
+    "C": "invierte",
+    "D": "confunde"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-SM06",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $n=40$, $Q_3$ está en $[16,20)$ con $F_a=27$ y $f_i=9$. Entonces $Q_3$ es aproximadamente:",
+   "alternativas": [
+    "$16{,}33$",
+    "$17{,}33$",
+    "$18$",
+    "$30$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "olvida multiplicar por la amplitud",
+    "C": "da la marca de clase",
+    "D": "da la posición"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM21",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $n=29$ datos agrupados, la posición de $P_{20}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$5{,}8$",
+    "$6$",
+    "$20$",
+    "$0{,}29$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa $n+1$ como con datos sueltos",
+    "C": "da el número de la medida",
+    "D": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM40",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $n=35$ datos agrupados, la posición de $P_{90}$ según $k\\cdot\\frac{n}{K}$ es:",
+   "alternativas": [
+    "$32{,}4$",
+    "$90$",
+    "$0{,}35$",
+    "$31{,}5$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa $n+1$ como con datos sueltos",
+    "B": "da el número de la medida",
+    "C": "olvida multiplicar por $k$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM207",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra la frecuencia relativa porcentual acumulada de los minutos diarios de actividad física de un grupo. ¿Cuál afirmación es correcta? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & F_r\\% \\\\ \\hline [45,60[ & 8\\% \\\\ \\hline [60,75[ & 32\\% \\\\ \\hline [75,90[ & 68\\% \\\\ \\hline [90,105[ & 90\\% \\\\ \\hline [105,120[ & 100\\% \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "Menos del $75\\%$ hace hasta $90$ minutos.",
+    "El $50\\%$ realiza hasta $75$ minutos.",
+    "El intervalo $[90,105[$ contiene al último $10\\%$.",
+    "La mayor concentración está en $[105,120[$."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "hasta $75$ es el $32\\%$",
+    "C": "el último $10\\%$ es $[105,120[$",
+    "D": "la mayor es $[75,90[$"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM216",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra los minutos que tardaron los estudiantes en una prueba. ¿Cuál es el percentil $80$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & f_i \\\\ \\hline 40-45 & 4 \\\\ \\hline 45-50 & 6 \\\\ \\hline 50-55 & 10 \\\\ \\hline 55-60 & 8 \\\\ \\hline 60-65 & 2 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$53{,}5$",
+    "$57{,}5$",
+    "$56{,}0$",
+    "$55{,}2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa otro intervalo",
+    "C": "calcula mal",
+    "D": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Medidas de posición y dispersión, 3° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM218",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra los minutos de estudio de $50$ estudiantes. ¿Cuál es aproximadamente el percentil $40$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & \\text{Frecuencia} \\\\ \\hline [20,25[ & 6 \\\\ \\hline [25,30[ & 12 \\\\ \\hline [30,35[ & 18 \\\\ \\hline [35,40[ & 9 \\\\ \\hline [40,45[ & 5 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$32{,}8$",
+    "$30{,}6$",
+    "$33$",
+    "$33{,}2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula mal",
+    "C": "calcula mal",
+    "D": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "La alternativa $30{,}5$ se ajustó a $30{,}6$ (valor exacto $30{,}56$)."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Ficha de trabajo N°4 Medidas de posición y dispersión, 3° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM219",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "La tabla muestra las horas semanales de deporte de $40$ estudiantes. ¿Cuál es el percentil $25$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Horas} & \\text{Frecuencia} \\\\ \\hline [4,6[ & 6 \\\\ \\hline [6,8[ & 10 \\\\ \\hline [8,10[ & 12 \\\\ \\hline [10,12[ & 8 \\\\ \\hline [12,14[ & 4 \\\\ \\hline\\end{array}$ \\newline ",
+   "alternativas": [
+    "$6{,}0$",
+    "$6{,}5$",
+    "$6{,}8$",
+    "$7{,}0$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "toma el límite",
+    "B": "calcula mal",
+    "D": "calcula mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Ficha de trabajo N°4 Medidas de posición y dispersión, 3° medio"
+  },
+  {
+   "id": "1M-EST-AGRU-SM08",
    "subtema": "1M-EST-AGRU-06",
    "tipo": "seleccion_multiple",
    "dificultad": "B",
-   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $2$, $6$, $9$, $4$ y $2$. En la ojiva, el valor en $70$ es:",
+   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $4$, $10$, $14$, $4$ y $3$. En la ojiva, el valor en $40$ es:",
    "alternativas": [
-    "$8$",
+    "$4$",
+    "$35$",
+    "$3$",
+    "$32$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la frecuencia absoluta",
+    "B": "toma la acumulada siguiente",
+    "C": "cuenta los mayores"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM09",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $5$, $6$, $10$, $7$ y $2$. En la ojiva, el valor en $8$ es:",
+   "alternativas": [
+    "$11$",
     "$6$",
-    "$17$",
-    "$15$"
+    "$21$",
+    "$19$"
    ],
    "clave": "A",
    "errores": {
@@ -884,14 +3238,80 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-VF08",
-   "subtema": "1M-EST-AGRU-01",
-   "tipo": "verdadero_falso",
+   "id": "1M-EST-AGRU-SM10",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
    "dificultad": "B",
-   "enunciado": "La ojiva nunca baja.",
-   "valor": true,
-   "justificacion": "Representa frecuencias acumuladas.",
-   "habilidad": "Argumentar",
+   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $5$, $8$, $12$, $4$ y $5$. En la ojiva, el valor en $80$ es:",
+   "alternativas": [
+    "$12$",
+    "$25$",
+    "$29$",
+    "$9$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la frecuencia absoluta",
+    "C": "toma la acumulada siguiente",
+    "D": "cuenta los mayores"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM11",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $2$, $10$, $12$, $8$ y $2$. En la ojiva, el valor en $30$ es:",
+   "alternativas": [
+    "$10$",
+    "$24$",
+    "$12$",
+    "$22$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la frecuencia absoluta",
+    "B": "toma la acumulada siguiente",
+    "D": "cuenta los mayores"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-SM25",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $2$, $6$, $9$, $4$ y $2$. En la ojiva, el valor en $70$ es:",
+   "alternativas": [
+    "$8$",
+    "$6$",
+    "$17$",
+    "$15$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la frecuencia absoluta",
+    "C": "toma la acumulada siguiente",
+    "D": "cuenta los mayores"
+   },
+   "habilidad": "Representar",
    "habilidad_verificada": false,
    "origen": "generado",
    "verificado": true,
@@ -1042,370 +3462,6 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-SM31",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $6$, $5$, $12$, $4$ y $3$. El intervalo modal es:",
-   "alternativas": [
-    "$[80,90)$",
-    "$[90,100)$",
-    "$[70,80)$",
-    "$12$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "D": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM32",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $6$, $6$, $11$, $4$ y $2$. El intervalo modal es:",
-   "alternativas": [
-    "$[35,40)$",
-    "$[40,45)$",
-    "$11$",
-    "$[30,35)$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "C": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM33",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Con $n=35$ datos agrupados, la posición de $Q_{3}$ según $k\\cdot\\frac{n}{K}$ es:",
-   "alternativas": [
-    "$26{,}25$",
-    "$27$",
-    "$3$",
-    "$8{,}75$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "usa $n+1$ como con datos sueltos",
-    "C": "da el número de la medida",
-    "D": "olvida multiplicar por $k$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM34",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Con $n=32$ datos agrupados, la posición de $P_{90}$ según $k\\cdot\\frac{n}{K}$ es:",
-   "alternativas": [
-    "$29{,}7$",
-    "$28{,}8$",
-    "$90$",
-    "$0{,}32$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "usa $n+1$ como con datos sueltos",
-    "C": "da el número de la medida",
-    "D": "olvida multiplicar por $k$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM35",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $5$, $5$, $10$, $5$ y $5$. El intervalo modal es:",
-   "alternativas": [
-    "$[40,50)$",
-    "$[50,60)$",
-    "$[30,40)$",
-    "$10$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "D": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM36",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $3$, $8$, $9$, $9$ y $5$. La media es aproximadamente:",
-   "alternativas": [
-    "$75$",
-    "$6{,}8$",
-    "$71{,}5$",
-    "$76{,}5$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "promedia las marcas sin frecuencias",
-    "B": "promedia las frecuencias",
-    "C": "usa los límites inferiores"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM37",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $5$, $8$, $12$, $6$ y $4$. El intervalo mediano es:",
-   "alternativas": [
-    "$[30,40)$",
-    "$[20,30)$",
-    "$[10,20)$",
-    "$[50,60)$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "busca $F_i$ menor que $\\frac n2$",
-    "C": "elige el primero",
-    "D": "elige el último"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM38",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[20,25)$, $[25,30)$, $[30,35)$, $[35,40)$, $[40,45)$ con frecuencias $4$, $10$, $9$, $8$ y $2$. El intervalo mediano es:",
-   "alternativas": [
-    "$[25,30)$",
-    "$[30,35)$",
-    "$[20,25)$",
-    "$[40,45)$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "busca $F_i$ menor que $\\frac n2$",
-    "C": "elige el primero",
-    "D": "elige el último"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM39",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Intervalos $[50,60)$, $[60,70)$, $[70,80)$, $[80,90)$, $[90,100)$ con frecuencias $3$, $10$, $13$, $8$ y $1$. El intervalo modal es:",
-   "alternativas": [
-    "$[80,90)$",
-    "$[90,100)$",
-    "$[70,80)$",
-    "$13$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "toma el siguiente",
-    "B": "no compara frecuencias",
-    "D": "da la frecuencia"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM40",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Con $n=35$ datos agrupados, la posición de $P_{90}$ según $k\\cdot\\frac{n}{K}$ es:",
-   "alternativas": [
-    "$32{,}4$",
-    "$90$",
-    "$0{,}35$",
-    "$31{,}5$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "usa $n+1$ como con datos sueltos",
-    "B": "da el número de la medida",
-    "C": "olvida multiplicar por $k$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM41",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $2$, $8$, $10$, $6$ y $4$. La media es aproximadamente:",
-   "alternativas": [
-    "$35{,}7$",
-    "$35$",
-    "$6$",
-    "$30{,}7$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "promedia las marcas sin frecuencias",
-    "C": "promedia las frecuencias",
-    "D": "usa los límites inferiores"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM42",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Intervalos $[10,20)$, $[20,30)$, $[30,40)$, $[40,50)$, $[50,60)$ con frecuencias $3$, $6$, $11$, $6$ y $5$. El intervalo mediano es:",
-   "alternativas": [
-    "$[20,30)$",
-    "$[30,40)$",
-    "$[10,20)$",
-    "$[50,60)$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "busca $F_i$ menor que $\\frac n2$",
-    "C": "elige el primero",
-    "D": "elige el último"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-SM43",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Intervalos $[0,4)$, $[4,8)$, $[8,12)$, $[12,16)$, $[16,20)$ con frecuencias $2$, $8$, $9$, $5$ y $2$. La media es aproximadamente:",
-   "alternativas": [
-    "$10$",
-    "$5{,}2$",
-    "$9{,}5$",
-    "$7{,}5$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "promedia las marcas sin frecuencias",
-    "B": "promedia las frecuencias",
-    "D": "usa los límites inferiores"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
    "id": "1M-EST-AGRU-SM44",
    "subtema": "1M-EST-AGRU-06",
    "tipo": "seleccion_multiple",
@@ -1424,24 +3480,6 @@
     "C": "cuenta los mayores"
    },
    "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "1M-EST-AGRU-VF09",
-   "subtema": "1M-EST-AGRU-06",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "La amplitud de $[20,25)$ es $5$.",
-   "valor": true,
-   "justificacion": "$25-20=5$.",
-   "habilidad": "Argumentar",
    "habilidad_verificada": false,
    "origen": "generado",
    "verificado": true,
@@ -1536,134 +3574,22 @@
    }
   },
   {
-   "id": "1M-EST-AGRU-SM48",
-   "subtema": "1M-EST-AGRU-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Las estaturas de un curso van de $148$ a $177$ cm y se quieren agrupar en $6$ intervalos de igual amplitud. ¿Qué amplitud conviene?",
-   "alternativas": [
-    "$29$ cm",
-    "$6$ cm",
-    "$4{,}8$ cm",
-    "$5$ cm"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "usa el rango",
-    "B": "usa el número de intervalos",
-    "C": "divide sin redondear hacia arriba"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-SM49",
-   "subtema": "1M-EST-AGRU-01",
+   "id": "1M-EST-AGRU-SM07",
+   "subtema": "1M-EST-AGRU-06",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Un intervalo tiene marca de clase $32{,}5$ y amplitud $5$. ¿Cuál es el intervalo?",
+   "enunciado": "Si un histograma tiene una cola larga a la derecha, entonces:",
    "alternativas": [
-    "$[32{,}5;37{,}5)$",
-    "$[30,35)$",
-    "$[27{,}5;32{,}5)$",
-    "$[25,40)$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "empieza en la marca",
-    "C": "termina en la marca",
-    "D": "usa amplitud $15$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-SM50",
-   "subtema": "1M-EST-AGRU-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Los tiempos de traslado al colegio (en minutos) se agrupan: $[0,10)$: $8$; $[10,20)$: $14$; $[20,30)$: $6$; $[30,40)$: $2$. ¿Qué porcentaje tarda menos de $20$ minutos?",
-   "alternativas": [
-    "$\\approx47\\%$",
-    "$22\\%$",
-    "$\\approx73\\%$",
-    "$\\approx27\\%$"
+    "la media es menor que la mediana",
+    "la media y la mediana son iguales",
+    "la media es mayor que la mediana",
+    "no tiene moda"
    ],
    "clave": "C",
    "errores": {
-    "A": "toma solo $[10,20)$",
-    "B": "usa la cantidad como porcentaje",
-    "D": "calcula el complemento"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-SM51",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Una tienda agrupa el gasto de $50$ clientes: $[0,10)$ mil: $20$; $[10,20)$ mil: $25$; $[20,30)$ mil: $5$. ¿Cuál es el gasto medio aproximado?",
-   "alternativas": [
-    "$\\$12.000$",
-    "$\\$15.000$",
-    "$\\$10.000$",
-    "$\\$600.000$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "promedia las marcas sin ponderar",
-    "C": "usa el intervalo más frecuente",
-    "D": "no divide por $n$"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-SM52",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "¿Por qué la moda de datos agrupados es solo una estimación?",
-   "alternativas": [
-    "porque la fórmula está mal",
-    "porque siempre hay dos modas",
-    "porque depende de la media",
-    "porque se desconocen los valores exactos dentro del intervalo modal"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "sin razón",
-    "B": "confunde",
-    "C": "confunde"
+    "A": "invierte el efecto de la cola",
+    "B": "supone simetría",
+    "D": "confunde forma con moda"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -1672,36 +3598,7 @@
     "estado": "pendiente",
     "fecha": "",
     "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-SM53",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "En una tabla de puntajes, $P_{80}=620$. ¿Cómo se interpreta?",
-   "alternativas": [
-    "$80$ estudiantes obtuvieron $620$",
-    "el $80\\%$ de los estudiantes obtuvo menos de $620$ puntos",
-    "el $80\\%$ obtuvo más de $620$",
-    "el puntaje máximo es $620$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "confunde con frecuencia",
-    "C": "invierte",
-    "D": "confunde"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
+   }
   },
   {
    "id": "1M-EST-AGRU-SM54",
@@ -1732,6 +3629,325 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-SM205",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La tabla muestra los minutos de lectura de un grupo de estudiantes durante un día. ¿Cuál(es) de las siguientes afirmaciones es (son) verdadera(s)? \\newline $\\begin{array}{|c|c|}\\hline \\text{Minutos} & \\text{Frecuencia} \\\\ \\hline [0,20[ & 2 \\\\ \\hline [20,40[ & 5 \\\\ \\hline [40,60[ & 9 \\\\ \\hline [60,80[ & 6 \\\\ \\hline [80,100] & 3 \\\\ \\hline\\end{array}$ \\newline \\newline I) La amplitud de cada intervalo es $10$.\\newline II) La frecuencia relativa de $[20,40[$ es $0{,}2$.\\newline III) El rango de los datos es $100$ minutos.",
+   "alternativas": [
+    "Solo I",
+    "Solo I y II",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "la amplitud es $20$",
+    "B": "la amplitud es $20$",
+    "D": "I es falsa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "El gráfico de barras de la original se escribió como tabla."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Guía de ejercitación Medidas de tendencia central, 3° medio electivo"
+  },
+  {
+   "id": "1M-EST-AGRU-SM87",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Qué porcentaje de los datos es menor que $60$?\\\\[[fig:1M-EST-AGRU-P006]]",
+   "alternativas": [
+    "$65\\%$",
+    "$14\\%$",
+    "$35\\%$",
+    "$30\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "B": "da la cantidad de datos como porcentaje",
+    "D": "considera solo el último intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM88",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Qué porcentaje de los datos es menor que $80$?\\\\[[fig:1M-EST-AGRU-P013]]",
+   "alternativas": [
+    "$76\\%$",
+    "$24\\%$",
+    "$19\\%$",
+    "$40\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula el porcentaje de los datos mayores",
+    "C": "da la cantidad de datos como porcentaje",
+    "D": "considera solo el último intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM89",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Qué porcentaje de los datos es menor que $155$?\\\\[[fig:1M-EST-AGRU-P020]]",
+   "alternativas": [
+    "$30\\%$",
+    "$70\\%$",
+    "$12\\%$",
+    "$40\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula el porcentaje de los datos mayores",
+    "C": "da la cantidad de datos como porcentaje",
+    "D": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM90",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Qué porcentaje de los datos es menor que $60$?\\\\[[fig:1M-EST-AGRU-P027]]",
+   "alternativas": [
+    "$60\\%$",
+    "$8\\%$",
+    "$15\\%$",
+    "$40\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "B": "da la cantidad de datos como porcentaje",
+    "C": "considera solo el último intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM91",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Qué porcentaje de los datos es menor que $70$?\\\\[[fig:1M-EST-AGRU-P034]]",
+   "alternativas": [
+    "$30\\%$",
+    "$70\\%$",
+    "$14\\%$",
+    "$20\\%$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "C": "da la cantidad de datos como porcentaje",
+    "D": "considera solo el último intervalo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM92",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Qué porcentaje de los datos es menor que $5$?\\\\[[fig:1M-EST-AGRU-P041]]",
+   "alternativas": [
+    "$60\\%$",
+    "$10\\%$",
+    "$40\\%$",
+    "$50\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "B": "da la cantidad de datos como porcentaje",
+    "D": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM117",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Qué porcentaje de los datos es menor que $10$?\\\\[[fig:1M-EST-AGRU-Q006]]",
+   "alternativas": [
+    "$20\\%$",
+    "$25\\%$",
+    "$60\\%$",
+    "$50\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la cantidad de datos como porcentaje",
+    "B": "considera solo el último intervalo",
+    "C": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM118",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra las estaturas (en cm) de estudiantes de 1.° medio. ¿Qué porcentaje de los datos es menor que $155$?\\\\[[fig:1M-EST-AGRU-Q013]]",
+   "alternativas": [
+    "$30\\%$",
+    "$70\\%$",
+    "$12\\%$",
+    "$40\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula el porcentaje de los datos mayores",
+    "C": "da la cantidad de datos como porcentaje",
+    "D": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM119",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los puntajes de un grupo de postulantes. ¿Qué porcentaje de los datos es menor que $80$?\\\\[[fig:1M-EST-AGRU-Q020]]",
+   "alternativas": [
+    "$15\\%$",
+    "$85\\%$",
+    "$34\\%$",
+    "$95\\%$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "C": "da la cantidad de datos como porcentaje",
+    "D": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_porcentaje"
+  },
+  {
+   "id": "1M-EST-AGRU-SM120",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El histograma muestra los tiempos (en minutos) de espera en un consultorio. ¿Qué porcentaje de los datos es menor que $5$?\\\\[[fig:1M-EST-AGRU-Q027]]",
+   "alternativas": [
+    "$92\\%$",
+    "$2\\%$",
+    "$8\\%$",
+    "$18\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula el porcentaje de los datos mayores",
+    "B": "da la cantidad de datos como porcentaje",
+    "D": "suma mal las frecuencias"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «ag_porcentaje» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "ag_porcentaje"
+  },
+  {
    "id": "1M-EST-AGRU-SM55",
    "subtema": "1M-EST-AGRU-06",
    "tipo": "seleccion_multiple",
@@ -1760,6 +3976,24 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-VF08",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "La ojiva nunca baja.",
+   "valor": true,
+   "justificacion": "Representa frecuencias acumuladas.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "1M-EST-AGRU-VF10",
    "subtema": "1M-EST-AGRU-01",
    "tipo": "verdadero_falso",
@@ -1776,6 +4010,23 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-VF01",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "El dato $155$ pertenece al intervalo $[150,155)$.",
+   "valor": false,
+   "justificacion": "El paréntesis excluye el $155$, que va en $[155,160)$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "1M-EST-AGRU-VF11",
@@ -1832,6 +4083,59 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-VF05",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "El dato $25$ pertenece al intervalo $[20,25)$.",
+   "valor": false,
+   "justificacion": "El paréntesis lo excluye.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-VF06",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "La media de datos agrupados es exactamente la de los datos originales.",
+   "valor": false,
+   "justificacion": "Es una aproximación con las marcas de clase.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-VF02",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "La media calculada con datos agrupados siempre es exactamente igual a la de los datos originales.",
+   "valor": false,
+   "justificacion": "Es una aproximación: se usan las marcas de clase.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "1M-EST-AGRU-VF14",
    "subtema": "1M-EST-AGRU-03",
    "tipo": "verdadero_falso",
@@ -1886,6 +4190,23 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-VF03",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Para el percentil $P_{90}$ con $n=60$ la posición es $54$.",
+   "valor": true,
+   "justificacion": "$90\\cdot\\frac{60}{100}=54$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "1M-EST-AGRU-VF17",
    "subtema": "1M-EST-AGRU-05",
    "tipo": "verdadero_falso",
@@ -1922,6 +4243,59 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-VF04",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "La ojiva representa las frecuencias acumuladas.",
+   "valor": true,
+   "justificacion": "Une las $F_i$ en los límites superiores.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-VF07",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Si un histograma tiene cola a la derecha, la media es mayor que la mediana.",
+   "valor": true,
+   "justificacion": "Los valores altos arrastran la media.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-VF09",
+   "subtema": "1M-EST-AGRU-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "La amplitud de $[20,25)$ es $5$.",
+   "valor": true,
+   "justificacion": "$25-20=5$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "1M-EST-AGRU-VF19",
    "subtema": "1M-EST-AGRU-06",
    "tipo": "verdadero_falso",
@@ -1956,6 +4330,37 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-TP02",
+   "subtema": "1M-EST-AGRU-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada término con su cálculo para $[20,30)$.",
+   "columna_a": [
+    "amplitud",
+    "marca de clase",
+    "límite inferior"
+   ],
+   "columna_b": [
+    "$10$",
+    "$20$",
+    "$25$",
+    "$50$"
+   ],
+   "pares": {
+    "1": "a",
+    "2": "c",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "1M-EST-AGRU-TP03",
@@ -2060,6 +4465,136 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "1M-EST-AGRU-TP10",
+   "subtema": "1M-EST-AGRU-03",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Relaciona cada situación con la medida más adecuada.",
+   "columna_a": [
+    "ingresos con algunos muy altos",
+    "talla de polera más vendida",
+    "notas sin valores extremos"
+   ],
+   "columna_b": [
+    "moda",
+    "rango",
+    "mediana",
+    "media"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "a",
+    "3": "d"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-TP01",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada medida con su intervalo de referencia.",
+   "columna_a": [
+    "moda",
+    "mediana",
+    "$Q_1$"
+   ],
+   "columna_b": [
+    "último intervalo",
+    "intervalo de mayor frecuencia",
+    "primer intervalo con $F_i\\ge\\frac{n}{2}$",
+    "primer intervalo con $F_i\\ge\\frac{n}{4}$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "c",
+    "3": "d"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-AGRU-TP09",
+   "subtema": "1M-EST-AGRU-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Relaciona cada medida con el intervalo de referencia.",
+   "columna_a": [
+    "moda",
+    "mediana",
+    "primer cuartil"
+   ],
+   "columna_b": [
+    "intervalo donde $F_i$ alcanza $n/2$",
+    "intervalo de mayor frecuencia",
+    "intervalo donde $F_i$ alcanza $n/4$",
+    "el último intervalo"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "a",
+    "3": "c"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "1M-EST-AGRU-TP08",
+   "subtema": "1M-EST-AGRU-05",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Con $n=80$, relaciona cada medida con su posición.",
+   "columna_a": [
+    "$Q_1$",
+    "$Q_3$",
+    "$P_{90}$",
+    "$D_3$"
+   ],
+   "columna_b": [
+    "$60$",
+    "$24$",
+    "$72$",
+    "$80$",
+    "$20$"
+   ],
+   "pares": {
+    "1": "e",
+    "2": "a",
+    "3": "c",
+    "4": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
    "id": "1M-EST-AGRU-TP06",
    "subtema": "1M-EST-AGRU-06",
    "tipo": "terminos_pareados",
@@ -2112,105 +4647,6 @@
     "1": "b",
     "2": "c",
     "3": "a"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-TP08",
-   "subtema": "1M-EST-AGRU-05",
-   "tipo": "terminos_pareados",
-   "dificultad": "M",
-   "enunciado": "Con $n=80$, relaciona cada medida con su posición.",
-   "columna_a": [
-    "$Q_1$",
-    "$Q_3$",
-    "$P_{90}$",
-    "$D_3$"
-   ],
-   "columna_b": [
-    "$60$",
-    "$24$",
-    "$72$",
-    "$80$",
-    "$20$"
-   ],
-   "pares": {
-    "1": "e",
-    "2": "a",
-    "3": "c",
-    "4": "b"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-TP09",
-   "subtema": "1M-EST-AGRU-04",
-   "tipo": "terminos_pareados",
-   "dificultad": "A",
-   "enunciado": "Relaciona cada medida con el intervalo de referencia.",
-   "columna_a": [
-    "moda",
-    "mediana",
-    "primer cuartil"
-   ],
-   "columna_b": [
-    "intervalo donde $F_i$ alcanza $n/2$",
-    "intervalo de mayor frecuencia",
-    "intervalo donde $F_i$ alcanza $n/4$",
-    "el último intervalo"
-   ],
-   "pares": {
-    "1": "b",
-    "2": "a",
-    "3": "c"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "1M-EST-AGRU-TP10",
-   "subtema": "1M-EST-AGRU-03",
-   "tipo": "terminos_pareados",
-   "dificultad": "A",
-   "enunciado": "Relaciona cada situación con la medida más adecuada.",
-   "columna_a": [
-    "ingresos con algunos muy altos",
-    "talla de polera más vendida",
-    "notas sin valores extremos"
-   ],
-   "columna_b": [
-    "moda",
-    "rango",
-    "mediana",
-    "media"
-   ],
-   "pares": {
-    "1": "c",
-    "2": "a",
-    "3": "d"
    },
    "habilidad": "Representar",
    "habilidad_verificada": false,

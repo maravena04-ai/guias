@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+\coordinate (O) at (0,0); \coordinate (A) at (-1.662,-0.692); \coordinate (B) at (1.662,-0.692); \coordinate (M) at (0,-0.692);
+\draw (O) circle (1.8);
+\filldraw[somb] (O) -- (A) -- (B) -- cycle;
+\draw[] (O) -- (A) -- (B) -- cycle;
+\draw[aux] (O) -- (M);
+\recto{O}{M}{B};
+\fill (O) circle (1.3pt);
+\node[inner sep=1pt] at (0,0.3) {$O$};
+\node[inner sep=1pt] at (-1.938,-0.808) {$A$};
+\node[inner sep=1pt] at (1.938,-0.808) {$B$};
+\end{tikzpicture}\end{center}

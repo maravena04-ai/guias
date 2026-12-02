@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.24]
+\coordinate (A) at (0,0); \coordinate (B) at (21,0); \coordinate (C) at (6,8); \coordinate (D) at (6,0);
+\draw[] (A) -- (B) -- (C) -- cycle;
+\draw[aux] (C) -- (D);
+\path ($(D)!0.917cm!(C)$) coordinate (rr1) ($(D)!0.917cm!(B)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(D)$) -- (rr2);
+\node[inner sep=1pt] at (-1.233,-0.411) {$A$};
+\node[inner sep=1pt] at (22.261,-0.315) {$B$};
+\node[inner sep=1pt] at (5.331,9.115) {$C$};
+\node[inner sep=1pt] at (6,-1.1) {$D$};
+\end{tikzpicture}\end{center}

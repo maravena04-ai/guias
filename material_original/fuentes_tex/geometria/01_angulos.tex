@@ -1,0 +1,987 @@
+\documentclass[11pt]{article}
+
+% =====================================================================
+%  Guía N°1 · Ángulos  ·  Liceo Bicentenario de Temuco
+% =====================================================================
+
+% --- Codificación y lenguaje ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{\usepackage[spanish,es-nodecimaldot]{babel}}{\usepackage[english]{babel}}
+
+% --- Matemáticas ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm,amstext}
+\usepackage{mathrsfs}
+
+% --- Formato ---
+\usepackage{vmargin}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{enumerate}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,babel}
+\setlength{\emergencystretch}{2em}
+
+\setpapersize{A4}
+\setmargins{2.5cm}{1cm}{16cm}{23.42cm}{8pt}{1.3cm}{4pt}{0.5cm}
+\setlength{\columnsep}{1cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% --- Un solo color de acento (como en la guía de números racionales) ---
+\colorlet{acento}{blue!60!black}
+
+% --- Títulos de sección ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% --- Cajas sobrias: un color + gris ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{Definición}[section]
+\newtheorem{teorema}[definicion]{Teorema}
+\newtheorem{propiedad}[definicion]{Propiedad}
+\newtheorem{corolario}[definicion]{Corolario}
+\newtheorem{ejemplo}[definicion]{Ejemplo}
+\newtheorem*{observacion}{Observación}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=2.5pt, arc=0pt, outer arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=7pt, after skip=7pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=acento!5, colframe=acento}
+\tcolorboxenvironment{teorema}{cajabase, colback=acento!5, colframe=acento}
+\tcolorboxenvironment{propiedad}{cajabase, colback=acento!5, colframe=acento}
+\tcolorboxenvironment{corolario}{cajabase, colback=acento!5, colframe=acento}
+\tcolorboxenvironment{observacion}{cajabase, colback=white, colframe=gray!50}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=white, colframe=acento!45}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\AtBeginDocument{\renewcommand{\proofname}{\textsf{\textbf{Demostración}}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textsf{\textbf{Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textsf{\textbf{Solución.}}\ }
+
+% --- Objetivo de Aprendizaje ---
+\newcommand{\oa}[1]{\begin{tcolorbox}[enhanced, colback=acento!5, colframe=acento, boxrule=0.6pt, arc=0pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, fonttitle=\sffamily\bfseries, coltitle=white, colbacktitle=acento,
+  title={Objetivo de Aprendizaje}]#1\end{tcolorbox}}
+
+% --- Bloque de ejercitación (aparece después de cada tema) ---
+\newcounter{ejer}[section]
+\newenvironment{ejercita}[1][]{\stepcounter{ejer}\par\needspace{6\baselineskip}\medskip\noindent
+  \colorbox{gray!15}{\parbox{\dimexpr\linewidth-2\fboxsep}{\sffamily\bfseries Ejercita \thesection.\theejer\ifx\relax#1\relax\else\ \textmd{· #1}\fi}}\par\smallskip}
+  {\par\nopagebreak\noindent{\color{gray!60}\rule{\linewidth}{0.5pt}}\par\medskip}
+\newcommand{\instr}[1]{\noindent\textit{#1}\par\smallskip}
+\newcommand{\resp}{\underline{\hspace{2cm}}}
+\newcommand{\cuadro}[1][3cm]{\par\noindent\fbox{\makebox[\dimexpr\linewidth-2\fboxsep-2\fboxrule]{\rule{0pt}{#1}}}\par}
+
+% --- Estilos de figuras (monocromáticos) ---
+\tikzset{
+  pto/.style={circle, fill, inner sep=1.2pt},
+  ang/.style={draw=black, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=acento, fill=acento!18, angle radius=#1}, angf/.default=5mm,
+  aux/.style={dashed, thin, gray},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55
+}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco}, \rule{3cm}{0.4pt}}} \hrule height 0.1pt width 6.3in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+\end{flushleft}
+
+\begin{center}
+\textsf{\textbf{\Large Guía N$^\circ$1: Ángulos}}\\[2pt]
+\textsf{7$^\circ$ Básico · Geometría}
+\end{center}
+
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\oa{\textbf{OA 10 (7$^\circ$ básico):} Descubrir relaciones que involucran ángulos exteriores o interiores de diferentes polígonos.
+
+\smallskip
+\small\textit{Para lograrlo, en esta guía se repasan los ángulos y sus propiedades, y los ángulos entre rectas paralelas, que son la herramienta para demostrar las relaciones en los polígonos.}}
+
+% =====================================================================
+\section{Conceptos fundamentales}
+% =====================================================================
+
+En geometría hay tres \textbf{conceptos primitivos}, que no se definen sino que se aceptan a partir de la intuición: el \textbf{punto} (una ubicación exacta, sin tamaño), la \textbf{recta} (una línea derecha que se extiende sin fin en ambos sentidos) y el \textbf{plano} (una superficie plana sin bordes). Los puntos se nombran con mayúsculas ($A$, $B$, $P$), las rectas con minúsculas o con dos de sus puntos ($L$, $\overleftrightarrow{AB}$) y los planos con letras griegas o mayúsculas ($\Pi$, $\mathscr{P}$).
+
+\begin{definicion}[Rayo y segmento]
+Un \textbf{rayo} (o semirrecta) $\overrightarrow{OA}$ es la parte de una recta formada por un punto $O$, llamado \textbf{origen}, y todos los puntos que están al mismo lado de $O$ que $A$. Tiene origen, pero no tiene fin.
+
+Un \textbf{segmento} $\overline{AB}$ es la parte de una recta comprendida entre dos de sus puntos $A$ y $B$, llamados \textbf{extremos}, incluyéndolos. Su medida (longitud) se denota $\overline{AB}$ o $AB$.
+\end{definicion}
+
+\begin{definicion}[Posiciones de dos rectas en el plano]
+Dos rectas $L_1$ y $L_2$ de un mismo plano pueden ser:
+\begin{enumerate}[a)]
+\item \textbf{Paralelas} ($L_1 \parallel L_2$): no tienen ningún punto en común (o son la misma recta).
+\item \textbf{Secantes}: tienen exactamente un punto en común, llamado \textbf{punto de intersección}.
+\item \textbf{Perpendiculares} ($L_1 \perp L_2$): son secantes y forman cuatro ángulos rectos.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+\draw[thick, -{Latex}] (0,0) -- (3,0); \node[pto] at (0,0) {}; \node[below] at (0,0) {$O$}; \node[pto] at (1.8,0) {}; \node[below] at (1.8,0) {$A$};
+\node at (1.5,-0.9) {\small Rayo $\overrightarrow{OA}$};
+\begin{scope}[xshift=4cm]
+\draw[thick] (0,0) -- (2.4,0); \node[pto] at (0,0) {}; \node[pto] at (2.4,0) {};
+\node[below] at (0,0) {$A$}; \node[below] at (2.4,0) {$B$};
+\node at (1.2,-0.9) {\small Segmento $\overline{AB}$};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw[thick, paralela] (0,0.6) -- (2.6,0.6) node[right] {\small $L_1$}; \draw[thick, paralela] (0,-0.1) -- (2.6,-0.1) node[right] {\small $L_2$};
+\node at (1.3,-0.9) {\small $L_1\parallel L_2$};
+\end{scope}
+\begin{scope}[xshift=11.6cm]
+\draw[thick] (0,-0.3) -- (2.4,0.9); \draw[thick] (1.2,-0.4) -- (1.2,1.1);
+\draw[thick] (2.9,-0.3) -- (5.1,-0.3); \draw[thick] (4,-0.4) -- (4,1.1); \draw (4,-0.3) rectangle (4.2,-0.1);
+\node at (1.2,-0.9) {\small Secantes}; \node at (4,-0.9) {\small $L_1\perp L_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{gray!12} \textbf{Objeto} & \textbf{Símbolo} & \textbf{¿Tiene inicio?} & \textbf{¿Tiene fin?} \\ \hline
+Recta & $\overleftrightarrow{AB}$ & No & No \\ \hline
+Rayo & $\overrightarrow{AB}$ & Sí (en $A$) & No \\ \hline
+Segmento & $\overline{AB}$ & Sí (en $A$) & Sí (en $B$) \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{ejemplo}
+Sobre una recta se marcan, en ese orden, los puntos $A$, $B$ y $C$. ¿Son iguales los rayos $\overrightarrow{AB}$ y $\overrightarrow{AC}$? ¿Y los rayos $\overrightarrow{BA}$ y $\overrightarrow{BC}$?
+\solucion $\overrightarrow{AB}$ y $\overrightarrow{AC}$ son el \textbf{mismo} rayo: tienen el mismo origen $A$ y apuntan hacia el mismo lado. En cambio, $\overrightarrow{BA}$ y $\overrightarrow{BC}$ tienen el mismo origen pero apuntan en sentidos contrarios: son \textbf{rayos opuestos}, y juntos forman la recta.
+\end{ejemplo}
+
+\begin{ejercita}[conceptos y notación]
+\begin{enumerate}
+\item Escribe el símbolo que corresponde.
+\begin{enumerate}[a)]
+\setlength\itemsep{2pt}
+\item Recta que pasa por $P$ y $Q$: \underline{\hspace{1.5cm}}
+\item Rayo de origen $M$ que pasa por $N$: \underline{\hspace{1.5cm}}
+\item Segmento de extremos $R$ y $S$: \underline{\hspace{1.5cm}}
+\end{enumerate}
+\item Escribe V (verdadero) o F (falso). Justifica las falsas.
+\begin{enumerate}[a)]
+\setlength\itemsep{2pt}
+\item \underline{\hspace{0.8cm}} Un rayo tiene dos extremos.
+\item \underline{\hspace{0.8cm}} Dos rectas perpendiculares siempre son secantes.
+\item \underline{\hspace{0.8cm}} Dos rectas paralelas distintas tienen un punto en común.
+\item \underline{\hspace{0.8cm}} Un segmento tiene una medida finita.
+\end{enumerate}
+\item Sobre una recta se marcan cuatro puntos $A$, $B$, $C$ y $D$. ¿Cuántos segmentos distintos quedan determinados por esos puntos? Nómbralos.
+\vspace{1.2cm}
+\end{enumerate}
+\end{ejercita}
+
+% =====================================================================
+\section{El ángulo y su medida}
+% =====================================================================
+
+\begin{definicion}[Ángulo]
+Un \textbf{ángulo} es la figura formada por \textbf{dos rayos que tienen el mismo origen}. Los rayos son los \textbf{lados} del ángulo y el origen común es el \textbf{vértice}. La \textbf{medida} del ángulo indica la amplitud de la abertura (el giro) entre sus lados.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (O) at (0,0); \coordinate (A) at (3.2,0); \coordinate (B) at (40:3.2);
+\draw[thick, -{Latex}] (O) -- (A); \draw[thick, -{Latex}] (O) -- (B);
+\pic[angf=9mm]{angle=A--O--B};
+\node[pto] at (O) {}; \node[below left] at (O) {$O$ (vértice)};
+\node[pto] at (2.5,0) {}; \node[below] at (2.5,0) {$A$};
+\node[pto] at (40:2.5) {}; \node[above left] at (40:2.5) {$B$};
+\node at (20:1.25) {$\alpha$};
+\end{tikzpicture}
+\hspace{1cm}
+\parbox[b]{7.6cm}{\textbf{Notación:}
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item $\angle AOB$ o $\angle BOA$ (el \textbf{vértice va al centro});
+\item $\angle O$, si no hay confusión;
+\item una letra griega: $\alpha$, $\beta$, $\gamma$, $\delta$, $\varepsilon$.
+\end{itemize}
+Su medida se escribe $m(\angle AOB)=\alpha$ o $\angle AOB=\alpha$.
+\medskip}
+\end{center}
+
+\begin{definicion}[Sistema sexagesimal]
+La unidad de medida de ángulos es el \textbf{grado sexagesimal} ($1^\circ$), que es $\dfrac{1}{360}$ de una vuelta completa. Cada grado tiene $60$ \textbf{minutos} y cada minuto $60$ \textbf{segundos}:
+\[
+1 \text{ vuelta} = 360^\circ \qquad\qquad 1^\circ = 60' \qquad\qquad 1' = 60''
+\]
+\end{definicion}
+
+\begin{definicion}[Ángulos congruentes y bisectriz]
+Dos ángulos son \textbf{congruentes} ($\cong$) si tienen la misma medida. La \textbf{bisectriz} de un ángulo es el rayo que parte del vértice y lo divide en \textbf{dos ángulos congruentes}.
+\end{definicion}
+
+\begin{observacion}
+La medida de un ángulo \textbf{no depende del largo de sus lados}: si se prolongan los lados, el ángulo no cambia.
+\end{observacion}
+
+\subsection*{¿Cómo se mide un ángulo con transportador?}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\fill[gray!8] (3,0) arc (0:180:3) -- cycle;
+\draw[thick] (-3,0) -- (3,0); \draw[thick] (3,0) arc (0:180:3);
+\foreach \a in {0,10,...,180}{\draw (\a:2.7) -- (\a:3); \node[font=\tiny] at (\a:2.45) {\a};}
+\foreach \a in {5,15,...,175}{\draw (\a:2.85) -- (\a:3);}
+\draw[very thick, -{Latex}] (0,0) -- (3.6,0) node[right] {$\overrightarrow{OA}$};
+\draw[very thick, -{Latex}] (0,0) -- (50:3.6) node[above right] {$\overrightarrow{OB}$};
+\coordinate (O1) at (0,0); \coordinate (A1) at (3,0); \coordinate (B1) at (50:3);
+\pic[angf=8mm]{angle=A1--O1--B1};
+\node[pto] at (0,0) {}; \node[below] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\paso{1} Se ubica el \textbf{centro} del transportador sobre el vértice $O$.
+\paso{2} Se alinea la línea del $0^\circ$ con uno de los lados ($\overrightarrow{OA}$).
+\paso{3} Se lee la escala por donde pasa el otro lado, contando desde el $0^\circ$. En la figura, $\angle AOB=50^\circ$ (un error frecuente es leer $130^\circ$ en la otra escala).
+
+\subsection*{Operaciones en el sistema sexagesimal}
+Para \textbf{sumar}, se suman grados con grados y minutos con minutos; si los minutos llegan a $60$ o más, se cambian $60'$ por $1^\circ$. Para \textbf{restar}, si faltan minutos, se ``pide prestado'' $1^\circ=60'$.
+
+\begin{ejemplo}
+Calcular $90^\circ-37^\circ 24'$.
+\solucion
+\paso{1} Se escribe $90^\circ$ como $89^\circ 60'$.
+\paso{2} Se resta por separado: $89^\circ-37^\circ=52^\circ$ y $60'-24'=36'$.
+\paso{3} Resultado: $90^\circ-37^\circ 24'=52^\circ 36'$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Transformar $45^\circ 30'$ a grados decimales y $27{,}25^\circ$ a grados y minutos.
+\solucion $45^\circ 30' = 45^\circ + \left(\tfrac{30}{60}\right)^\circ = 45{,}5^\circ$. \quad Por otro lado, $27{,}25^\circ = 27^\circ + 0{,}25\cdot 60' = 27^\circ 15'$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Calcular $3\cdot(25^\circ 40')$.
+\solucion $3\cdot25^\circ=75^\circ$ y $3\cdot40'=120'=2^\circ$. Luego, $3\cdot(25^\circ 40')=77^\circ$.
+\end{ejemplo}
+
+\begin{ejercita}[medir y operar]
+\begin{enumerate}
+\item Transforma u opera según se indica.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\setlength\itemsep{0.7cm}
+\item $52^\circ 30'$ a grados decimales
+\item $18{,}4^\circ$ a grados y minutos
+\item $33^\circ 15' + 41^\circ 50'$
+\item $180^\circ - 72^\circ 38'$
+\item $4\cdot(22^\circ 45')$
+\item $(100^\circ 20')\div 2$
+\end{enumerate}
+\end{multicols}
+\vspace{0.4cm}
+\item Mide cada ángulo con tu transportador y anota su medida.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\foreach \x/\a/\l in {0/35/a, 4.3/120/b, 9.3/75/c, 13.3/160/d}{
+\begin{scope}[xshift=\x cm]
+\coordinate (O) at (0,0); \coordinate (A) at (2.2,0); \coordinate (B) at (\a:2.2);
+\draw[thick] (A) -- (O) -- (B); \pic[ang=5mm]{angle=A--O--B};
+\node at (0.4,-0.6) {\small \l) \underline{\hspace{1.2cm}}};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\item ¿Cuánto miden los ángulos que forma la bisectriz de un ángulo de $125^\circ$? Expresa el resultado en grados y minutos.
+\vspace{0.8cm}
+\end{enumerate}
+\end{ejercita}
+
+% =====================================================================
+\section{Clasificación de los ángulos}
+% =====================================================================
+
+\subsection*{Según su medida}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|c||l|c|}
+\hline
+\rowcolor{gray!12} \textbf{Nombre} & \textbf{Medida} & \textbf{Nombre} & \textbf{Medida} \\ \hline
+Nulo & $\alpha = 0^\circ$ & Extendido (llano) & $\alpha = 180^\circ$ \\ \hline
+Agudo & $0^\circ < \alpha < 90^\circ$ & Cóncavo (reflejo) & $180^\circ < \alpha < 360^\circ$ \\ \hline
+Recto & $\alpha = 90^\circ$ & Completo & $\alpha = 360^\circ$ \\ \hline
+Obtuso & $90^\circ < \alpha < 180^\circ$ & & \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\foreach \x/\a/\n in {0/50/Agudo, 4/90/Recto, 8/135/Obtuso, 12.4/180/Extendido}{
+\begin{scope}[xshift=\x cm]
+\coordinate (O) at (0,0); \coordinate (A) at (1.8,0); \coordinate (B) at (\a:1.8);
+\draw[thick] (A) -- (O) -- (B); \pic[angf=5mm]{angle=A--O--B};
+\node at (0.2,-0.7) {\small \n};
+\end{scope}}
+\begin{scope}[xshift=16.6cm]
+\coordinate (O) at (0,0); \coordinate (A) at (1.4,0); \coordinate (B) at (50:1.4);
+\draw[thick] (A) -- (O) -- (B); \pic[angf=4mm]{angle=B--O--A};
+\node at (0.2,-0.9) {\small Cóncavo};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Los ángulos agudos, rectos y obtusos (menores que $180^\circ$) se llaman \textbf{convexos}.
+
+\subsection*{Según su posición}
+
+\begin{definicion}[Ángulos consecutivos, adyacentes y opuestos por el vértice]
+\begin{enumerate}[a)]
+\item Dos ángulos son \textbf{consecutivos} si tienen el mismo vértice y un lado común, y sus interiores no se superponen.
+\item Dos ángulos consecutivos son \textbf{adyacentes} (forman un \textbf{par lineal}) si sus lados no comunes son rayos opuestos, es decir, forman una recta.
+\item Dos ángulos son \textbf{opuestos por el vértice} si los lados de uno son las prolongaciones de los lados del otro. Se forman siempre que dos rectas se cortan.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+\coordinate (O) at (0,0); \coordinate (A) at (2.4,0); \coordinate (M) at (35:2.4); \coordinate (B) at (80:2.4);
+\draw[thick] (A) -- (O) -- (B); \draw[thick] (O) -- (M);
+\pic[angf=8mm]{angle=A--O--M}; \pic[ang=6mm]{angle=M--O--B};
+\node at (17:1.15) {\small $\alpha$}; \node at (58:0.95) {\small $\beta$};
+\node at (1,-0.7) {\small Consecutivos};
+\begin{scope}[xshift=5cm]
+\coordinate (O) at (0,0); \coordinate (A) at (2,0); \coordinate (M) at (55:2); \coordinate (B) at (-2,0);
+\draw[thick] (A) -- (B); \draw[thick] (O) -- (M);
+\pic[angf=6mm]{angle=A--O--M}; \pic[ang=6mm]{angle=M--O--B};
+\node at (27:0.95) {\small $\alpha$}; \node at (118:0.95) {\small $\beta$};
+\node at (0,-0.7) {\small Adyacentes};
+\end{scope}
+\begin{scope}[xshift=11cm, yshift=0.6cm]
+\coordinate (O) at (0,0);
+\coordinate (A) at (25:2); \coordinate (B) at (205:2); \coordinate (C) at (140:2); \coordinate (D) at (320:2);
+\draw[thick] (A) -- (B); \draw[thick] (C) -- (D);
+\pic[angf=6mm]{angle=A--O--C}; \pic[angf=6mm]{angle=B--O--D};
+\pic[ang=4mm]{angle=C--O--B}; \pic[ang=4mm]{angle=D--O--A};
+\node at (82:0.95) {\small $\alpha$}; \node at (262:0.95) {\small $\alpha'$};
+\node at (172:0.7) {\small $\beta$}; \node at (352:0.7) {\small $\beta'$};
+\node at (0,-1.3) {\small Opuestos por el vértice};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Según la suma de sus medidas}
+
+\begin{definicion}[Complementarios, suplementarios y conjugados]
+Dos ángulos $\alpha$ y $\beta$ son:
+\begin{enumerate}[a)]
+\item \textbf{complementarios} si $\alpha+\beta=90^\circ$. El \textbf{complemento} de $\alpha$ es $C(\alpha)=90^\circ-\alpha$;
+\item \textbf{suplementarios} si $\alpha+\beta=180^\circ$. El \textbf{suplemento} de $\alpha$ es $S(\alpha)=180^\circ-\alpha$;
+\item \textbf{conjugados} (o explementarios) si $\alpha+\beta=360^\circ$.
+\end{enumerate}
+\end{definicion}
+
+\begin{observacion}
+Solo los ángulos agudos tienen complemento, y solo los convexos tienen suplemento. Dos ángulos complementarios o suplementarios \textbf{no necesitan estar juntos}: basta que sus medidas sumen $90^\circ$ o $180^\circ$.
+\end{observacion}
+
+\begin{ejemplo}
+¿Cuál es el complemento del suplemento de $130^\circ$?
+\solucion
+\paso{1} Se resuelve primero lo de ``más adentro'': $S(130^\circ)=180^\circ-130^\circ=50^\circ$.
+\paso{2} Luego, el complemento de ese resultado: $C(50^\circ)=90^\circ-50^\circ=40^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+¿Puede un ángulo de $100^\circ$ tener complemento?
+\solucion No. Sería $90^\circ-100^\circ=-10^\circ$, y no existen ángulos de medida negativa.
+\end{ejemplo}
+
+\begin{ejercita}[clasificar]
+\begin{enumerate}
+\item Clasifica cada ángulo según su medida.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\setlength\itemsep{4pt}
+\item $72^\circ$: \resp
+\item $179^\circ$: \resp
+\item $181^\circ$: \resp
+\item $0^\circ$: \resp
+\item $95^\circ 10'$: \resp
+\item $305^\circ$: \resp
+\end{enumerate}
+\end{multicols}
+\item Completa la tabla. Si el ángulo no existe, escribe ``no tiene''.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!12} \textbf{Ángulo} & $18^\circ$ & $63^\circ$ & $89^\circ$ & $120^\circ$ & $32^\circ 40'$ & $x$ \\ \hline
+\textbf{Complemento} & \hspace{1.1cm} & \hspace{1.1cm} & \hspace{1.1cm} & \hspace{1.1cm} & \hspace{1.1cm} & \hspace{1.1cm} \\ \hline
+\textbf{Suplemento} & & & & & & \\ \hline
+\textbf{Conjugado} & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\item Observa la figura ($\angle AOB=40^\circ$, $\overrightarrow{OC}\perp\overrightarrow{OA}$ y $\angle COD=60^\circ$) y responde.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);
+\foreach \a/\n in {0/A,40/B,90/C,150/D,180/E} {\draw[thick, -{Latex}] (O) -- (\a:2.6); \node at (\a:2.95) {$\n$};}
+\node[pto] at (O) {}; \node[below] at (O) {$O$};
+\draw (0,0) rectangle (0.25,0.25);
+\end{tikzpicture}
+\hspace{0.6cm}
+\parbox[b]{7.6cm}{
+\begin{enumerate}[a)]
+\setlength\itemsep{3pt}
+\item Medida de $\angle BOC$: \resp
+\item Medida de $\angle BOD$: \resp
+\item Medida de $\angle DOE$: \resp
+\item Dos ángulos complementarios: \resp
+\item Dos ángulos adyacentes: \resp
+\end{enumerate}
+\medskip}
+\end{center}
+\item Calcula: el complemento del suplemento de $140^\circ$, y el suplemento del complemento de $25^\circ$.
+\vspace{1cm}
+\end{enumerate}
+\end{ejercita}
+
+% =====================================================================
+\section{Propiedades de los ángulos}
+% =====================================================================
+
+\begin{teorema}[Ángulos adyacentes]
+Dos ángulos adyacentes son suplementarios: si $\alpha$ y $\beta$ forman un par lineal, entonces $\alpha+\beta=180^\circ$.
+\end{teorema}
+\begin{proof}
+Los lados no comunes forman una recta, es decir, un ángulo extendido de $180^\circ$, que el lado común divide en $\alpha$ y $\beta$. Luego $\alpha+\beta=180^\circ$.
+\end{proof}
+
+\begin{teorema}[Ángulos opuestos por el vértice]
+Los ángulos opuestos por el vértice son congruentes.
+\end{teorema}
+\begin{proof}
+En la figura de opuestos por el vértice, $\alpha$ y $\beta$ son adyacentes: $\alpha+\beta=180^\circ$. También $\beta$ y $\alpha'$ son adyacentes: $\beta+\alpha'=180^\circ$. Igualando, $\alpha+\beta=\beta+\alpha'$, y restando $\beta$ se obtiene $\alpha=\alpha'$.
+\end{proof}
+
+\begin{propiedad}[Resumen]
+Par lineal: $\alpha+\beta=180^\circ$. \quad Opuestos por el vértice: $\alpha=\alpha'$. \quad Ángulos alrededor de un punto: suman $360^\circ$. \quad Ángulos sobre una recta, a un mismo lado: suman $180^\circ$.
+\end{propiedad}
+
+\subsection*{Estrategia para resolver problemas con ecuaciones}
+\begin{enumerate}[1.]
+\setlength\itemsep{0pt}
+\item Identificar la \textbf{relación} entre los ángulos (¿suman $90^\circ$, $180^\circ$, $360^\circ$ o son iguales?).
+\item Plantear la \textbf{ecuación} y resolverla.
+\item Reemplazar $x$ para obtener la medida de \textbf{cada ángulo} (¡no basta con dar $x$!).
+\item \textbf{Comprobar} que se cumple la relación del paso 1.
+\end{enumerate}
+
+\begin{ejemplo}
+Dos ángulos suplementarios están en la razón $2:7$. Calcular cada ángulo.
+\solucion
+\paso{1} Si están en razón $2:7$, se escriben como $2k$ y $7k$.
+\paso{2} Como son suplementarios: $2k+7k=180^\circ\ \Rightarrow\ 9k=180^\circ\ \Rightarrow\ k=20^\circ$.
+\paso{3} Los ángulos miden $40^\circ$ y $140^\circ$. \textit{Comprobación:} $40^\circ+140^\circ=180^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Dos ángulos opuestos por el vértice miden $5x-12^\circ$ y $2x+27^\circ$. Calcular su medida.
+\solucion Son congruentes: $5x-12^\circ=2x+27^\circ\ \Rightarrow\ 3x=39^\circ\ \Rightarrow\ x=13^\circ$. Cada ángulo mide $5\cdot13^\circ-12^\circ=53^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+El suplemento de un ángulo es el triple de su complemento. Calcular el ángulo.
+\solucion $180^\circ-\alpha=3(90^\circ-\alpha)\ \Rightarrow\ 180^\circ-\alpha=270^\circ-3\alpha\ \Rightarrow\ 2\alpha=90^\circ\ \Rightarrow\ \alpha=45^\circ$.
+\end{ejemplo}
+
+\begin{ejercita}[plantear y resolver]
+\instr{Plantea una ecuación y calcula la medida de los ángulos. Recuerda comprobar.}
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\setlength\itemsep{1.3cm}
+\item Dos ángulos complementarios están en la razón $2:7$.
+\item Dos ángulos suplementarios se diferencian en $36^\circ$.
+\item Un ángulo mide $24^\circ$ más que su complemento.
+\item Un ángulo es el cuádruple de su suplemento.
+\item Dos ángulos adyacentes miden $2x+15^\circ$ y $4x-15^\circ$.
+\item Dos ángulos opuestos por el vértice miden $7x-20^\circ$ y $4x+25^\circ$.
+\item El complemento de un ángulo es la cuarta parte de su suplemento.
+\item Tres ángulos sobre una recta, a un mismo lado, miden $x$, $x+20^\circ$ y $2x$.
+\end{enumerate}
+\end{multicols}
+\vspace{0.8cm}
+\begin{enumerate}[a)]
+\setcounter{enumi}{8}
+\item Dos rectas se cortan como muestra la figura. Calcula $x$ y la medida de los cuatro ángulos.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);
+\coordinate (A) at (20:2.4); \coordinate (B) at (200:2.4); \coordinate (C) at (130:2.4); \coordinate (D) at (310:2.4);
+\draw[thick] (A) -- (B); \draw[thick] (C) -- (D);
+\node at (75:0.95) {\small $3x+10^\circ$}; \node at (255:0.95) {\small $5x-30^\circ$};
+\node at (165:0.9) {\small $\alpha$}; \node at (345:0.9) {\small $\beta$};
+\end{tikzpicture}
+\end{center}
+\vspace{1cm}
+\end{enumerate}
+\end{ejercita}
+
+% =====================================================================
+\section{Ángulos entre rectas paralelas}
+% =====================================================================
+
+\begin{definicion}[Transversal]
+Una \textbf{transversal} es una recta que corta a dos o más rectas en puntos distintos. Al cortar a dos rectas $L_1$ y $L_2$ se forman \textbf{ocho ángulos}, cuatro en cada punto de intersección.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\coordinate (Q) at (2.5,2); \coordinate (P) at (1.5,0);
+\fill[gray!8] (-1,0) rectangle (5.5,2);
+\node[font=\scriptsize] at (4.7,1) {zona interior};
+\node[font=\scriptsize] at (4.7,2.6) {zona exterior};
+\node[font=\scriptsize] at (4.7,-0.6) {zona exterior};
+\draw[very thick, paralela] (-1,2) -- (5.5,2) node[right] {$L_1$};
+\draw[very thick, paralela] (-1,0) -- (5.5,0) node[right] {$L_2$};
+\draw[very thick] (0.75,-1.5) -- (3.25,3.5) node[above] {$T$};
+\node at ($(Q)+(31.7:0.5)$) {$1$}; \node at ($(Q)+(121.7:0.45)$) {$2$};
+\node at ($(Q)+(211.7:0.5)$) {$3$}; \node at ($(Q)+(301.7:0.45)$) {$4$};
+\node at ($(P)+(31.7:0.5)$) {$5$}; \node at ($(P)+(121.7:0.45)$) {$6$};
+\node at ($(P)+(211.7:0.5)$) {$7$}; \node at ($(P)+(301.7:0.45)$) {$8$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}[Pares de ángulos formados por una transversal]
+\begin{enumerate}[a)]
+\setlength\itemsep{1pt}
+\item \textbf{Correspondientes:} ocupan la misma posición en cada intersección ($1$ y $5$; $2$ y $6$; $3$ y $7$; $4$ y $8$).
+\item \textbf{Alternos internos:} están entre las rectas, a distinto lado de $T$ ($3$ y $5$; $4$ y $6$).
+\item \textbf{Alternos externos:} están fuera de las rectas, a distinto lado de $T$ ($1$ y $7$; $2$ y $8$).
+\item \textbf{Colaterales internos:} están entre las rectas, al mismo lado de $T$ ($3$ y $6$; $4$ y $5$).
+\item \textbf{Colaterales externos:} están fuera de las rectas, al mismo lado de $T$ ($1$ y $8$; $2$ y $7$).
+\end{enumerate}
+\end{definicion}
+
+\begin{teorema}[Ángulos correspondientes]
+Si dos rectas paralelas son cortadas por una transversal, los ángulos correspondientes son congruentes. Recíprocamente, si los ángulos correspondientes son congruentes, las rectas son paralelas.
+\end{teorema}
+
+\begin{teorema}[Alternos internos y colaterales internos]
+Si $L_1\parallel L_2$, los ángulos alternos internos son congruentes y los colaterales internos son suplementarios.
+\end{teorema}
+\begin{proof}
+$\angle 3=\angle 1$ (opuestos por el vértice) y $\angle 1=\angle 5$ (correspondientes); luego $\angle 3=\angle 5$. Además, $\angle 3+\angle 4=180^\circ$ (adyacentes) y $\angle 4=\angle 6$ (alternos internos); luego $\angle 3+\angle 6=180^\circ$.
+\end{proof}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{gray!12} \textbf{Par de ángulos} & \textbf{Forma que dibujan} & \textbf{Relación si $L_1\parallel L_2$} \\ \hline
+Correspondientes & ``F'' & Congruentes \\ \hline
+Alternos internos y externos & ``Z'' & Congruentes \\ \hline
+Colaterales internos y externos & ``C'' & Suplementarios ($180^\circ$) \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{observacion}
+Si $L_1\parallel L_2$, de los ocho ángulos solo hay \textbf{dos medidas}: $\angle1=\angle3=\angle5=\angle7=\alpha$ y $\angle2=\angle4=\angle6=\angle8=180^\circ-\alpha$. Esto \textbf{no se cumple} si las rectas no son paralelas.
+\end{observacion}
+
+\begin{teorema}[Ángulo entre paralelas o ``zigzag'']
+Si un punto $P$ está entre dos rectas paralelas y se une con $A\in L_1$ y $B\in L_2$, entonces $\angle APB=\alpha+\beta$, donde $\alpha$ y $\beta$ son los ángulos que $\overline{PA}$ y $\overline{PB}$ forman con las paralelas.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (1,3); \coordinate (P) at (3.5,1.5); \coordinate (B) at (1,0);
+\coordinate (A2) at (5,3); \coordinate (B2) at (5,0); \coordinate (P2) at (-0.5,1.5);
+\draw[very thick, paralela] (-0.5,3) -- (5.5,3) node[right] {$L_1$};
+\draw[very thick, paralela] (-0.5,0) -- (5.5,0) node[right] {$L_2$};
+\draw[aux] (-0.5,1.5) -- (5.5,1.5) node[right, font=\footnotesize] {$L\parallel L_1$};
+\draw[thick] (A) -- (P) -- (B);
+\pic[angf=9mm]{angle=P--A--A2}; \pic[ang=9mm]{angle=B2--B--P};
+\pic[angf=6mm]{angle=A--P--P2}; \pic[ang=6mm]{angle=P2--P--B};
+\node[font=\footnotesize] at ($(A)+(-15:1.25)$) {$\alpha$}; \node[font=\footnotesize] at ($(B)+(15:1.25)$) {$\beta$};
+\node[font=\scriptsize] at ($(P)+(165:0.85)$) {$\alpha$}; \node[font=\scriptsize] at ($(P)+(195:0.85)$) {$\beta$};
+\node[above] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Por $P$ se traza la recta auxiliar $L\parallel L_1$. El ángulo $\angle APB$ queda dividido en dos partes: una es alterna interna con $\alpha$ y la otra es alterna interna con $\beta$. Por lo tanto, $\angle APB=\alpha+\beta$.
+\end{proof}
+
+\begin{ejemplo}
+$L_1\parallel L_2$, $\angle 2=3x+15^\circ$ y $\angle 6=x+75^\circ$. Calcular $x$ y los ocho ángulos.
+\solucion
+\paso{1} $\angle2$ y $\angle6$ son \textbf{correspondientes}, luego son iguales.
+\paso{2} $3x+15^\circ=x+75^\circ\ \Rightarrow\ 2x=60^\circ\ \Rightarrow\ x=30^\circ$.
+\paso{3} $\angle2=\angle4=\angle6=\angle8=105^\circ$ y $\angle1=\angle3=\angle5=\angle7=180^\circ-105^\circ=75^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+Dos ángulos colaterales internos miden $3x+15^\circ$ y $2x+15^\circ$. Calcular su medida.
+\solucion Son suplementarios: $5x+30^\circ=180^\circ\ \Rightarrow\ x=30^\circ$. Miden $105^\circ$ y $75^\circ$.
+\end{ejemplo}
+
+\begin{ejercita}[ángulos entre paralelas]
+\begin{enumerate}
+\item En la figura de las ocho posiciones, $L_1\parallel L_2$ y $\angle 1=58^\circ$. Completa.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!12} $\angle2$ & $\angle3$ & $\angle4$ & $\angle5$ & $\angle6$ & $\angle7$ & $\angle8$ \\ \hline
+\hspace{1.2cm} & \hspace{1.2cm} & \hspace{1.2cm} & \hspace{1.2cm} & \hspace{1.2cm} & \hspace{1.2cm} & \hspace{1.2cm} \\ \hline
+\end{tabular}
+\end{center}
+\item En cada caso $L_1\parallel L_2$. Encuentra $x$ y nombra la propiedad utilizada. \textit{(Las figuras no están a escala.)}
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+\begin{scope}
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (0.5,-0.8) -- (2.5,2.8);
+\node[font=\scriptsize] at ($(2.056,2)+(30:0.55)$) {$70^\circ$};
+\node[font=\scriptsize] at ($(0.944,0)+(210:0.55)$) {$x$};
+\node at (1.5,-1.3) {a)};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (0.5,-0.8) -- (2.5,2.8);
+\node[font=\scriptsize] at ($(2.056,2)+(215:0.8)$) {$3x$};
+\node[font=\scriptsize] at ($(0.944,0)+(120:0.85)$) {$x+20^\circ$};
+\node at (1.5,-1.3) {b)};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (0.3,2) -- (2.6,1) -- (0.3,0);
+\node[font=\scriptsize] at (1.05,1.75) {$32^\circ$}; \node[font=\scriptsize] at (1.05,0.25) {$48^\circ$};
+\node[font=\scriptsize] at (2.95,1) {$x$};
+\node at (1.5,-1.3) {c)};
+\end{scope}
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=0.78]
+\begin{scope}
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (0.5,-0.8) -- (2.5,2.8);
+\node[font=\scriptsize] at ($(2.056,2)+(120:0.8)$) {$2x+10^\circ$};
+\node[font=\scriptsize] at ($(0.944,0)+(300:0.8)$) {$4x-50^\circ$};
+\node at (1.5,-1.3) {d)};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (2.8,2) -- (0.6,1) -- (2.8,0);
+\node[font=\scriptsize] at (2.05,1.75) {$x$}; \node[font=\scriptsize] at (2.05,0.25) {$x$};
+\node[font=\scriptsize] at (0.15,1) {$110^\circ$};
+\node at (1.5,-1.3) {e)};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\draw[thick, paralela] (-0.5,2) -- (3.5,2) node[right, font=\scriptsize] {$L_1$};
+\draw[thick, paralela] (-0.5,0) -- (3.5,0) node[right, font=\scriptsize] {$L_2$};
+\draw[thick] (0.3,0) -- (1.7,2) -- (3,0);
+\node[font=\scriptsize] at (0.75,0.25) {$65^\circ$}; \node[font=\scriptsize] at (2.55,0.25) {$55^\circ$};
+\node[font=\scriptsize] at (1.7,1.5) {$x$};
+\node at (1.5,-1.3) {f)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Si $L_1\parallel L_2$, plantea una ecuación y calcula los ángulos.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\setlength\itemsep{1.2cm}
+\item Dos alternos externos miden $5x-30^\circ$ y $3x+14^\circ$.
+\item Dos colaterales externos miden $2x+40^\circ$ y $3x-10^\circ$.
+\item Dos correspondientes miden $\frac{x}{2}+30^\circ$ y $x-10^\circ$.
+\item Dos colaterales internos están en la razón $4:5$.
+\end{enumerate}
+\end{multicols}
+\vspace{1cm}
+\end{enumerate}
+\end{ejercita}
+
+% =====================================================================
+\section{Ángulos en los polígonos}
+% =====================================================================
+
+\begin{definicion}[Polígono, ángulo interior y ángulo exterior]
+Un \textbf{polígono} es una figura plana cerrada formada por segmentos (\textbf{lados}) que se unen solo en sus extremos (\textbf{vértices}). Es \textbf{convexo} si todos sus ángulos interiores miden menos de $180^\circ$. En cada vértice:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item el \textbf{ángulo interior} es el formado por los dos lados que llegan a ese vértice;
+\item el \textbf{ángulo exterior} es el formado por un lado y la prolongación del lado vecino.
+\end{itemize}
+Como el ángulo interior y el exterior de un mismo vértice son \textbf{adyacentes}, suman $180^\circ$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4.8,2.2); \coordinate (D) at (2.2,3.4); \coordinate (E) at (-0.4,2);
+\draw[thick, fill=gray!6] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+\draw[aux] (B) -- ($(A)!1.35!(B)$) coordinate (Bx);
+\pic[angf=6mm]{angle=C--B--A};
+\pic[ang=6mm]{angle=Bx--B--C};
+\node[font=\footnotesize] at ($(B)+(125:0.95)$) {$i$};
+\node[font=\footnotesize] at ($(B)+(35:0.95)$) {$e$};
+\node[right, font=\footnotesize, align=left] at (5.6,0.6) {$i$: ángulo interior en $B$\\ $e$: ángulo exterior en $B$\\ $i+e=180^\circ$};
+\foreach \p/\pos in {A/below left,B/below,C/right,D/above,E/left} \node[\pos] at (\p) {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Suma de los ángulos interiores de un triángulo]
+En todo triángulo, los ángulos interiores suman $180^\circ$: $\ \alpha+\beta+\gamma=180^\circ$.
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.8,2.6);
+\coordinate (I) at (-0.8,2.6); \coordinate (D) at (5.5,2.6);
+\draw[aux] (I) -- (D) node[right, font=\footnotesize] {$L\parallel\overline{AB}$};
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\pic[angf=6mm]{angle=B--A--C}; \pic[ang=6mm]{angle=C--B--A}; \pic[draw=black, angle radius=4mm]{angle=A--C--B};
+\pic[angf=6mm]{angle=I--C--A}; \pic[ang=6mm]{angle=B--C--D};
+\node[font=\scriptsize] at ($(A)+(28:0.95)$) {$\alpha$}; \node[font=\scriptsize] at ($(B)+(160:0.95)$) {$\beta$};
+\node[font=\scriptsize] at ($(C)+(270:0.75)$) {$\gamma$};
+\node[font=\scriptsize] at ($(C)+(200:0.95)$) {$\alpha$}; \node[font=\scriptsize] at ($(C)+(-20:0.95)$) {$\beta$};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Por $C$ se traza la recta $L$ paralela a $\overline{AB}$. Los ángulos que $L$ forma con $\overline{CA}$ y $\overline{CB}$ son alternos internos con $\alpha$ y $\beta$, respectivamente. Junto con $\gamma$, esos tres ángulos están sobre la recta $L$, a un mismo lado, así que suman $180^\circ$: $\alpha+\gamma+\beta=180^\circ$.
+\end{proof}
+
+\begin{corolario}[Ángulo exterior de un triángulo]
+Cada ángulo exterior de un triángulo es igual a la suma de los dos ángulos interiores no adyacentes a él: $\ \gamma' = \alpha+\beta$.
+\end{corolario}
+
+\begin{teorema}[Suma de los ángulos interiores de un polígono]
+La suma de los ángulos interiores de un polígono convexo de $n$ lados es
+\[
+S_i = 180^\circ\cdot(n-2).
+\]
+\end{teorema}
+\begin{proof}
+Desde un vértice se trazan todas las diagonales posibles: son $n-3$, y dividen al polígono en $n-2$ triángulos. Los ángulos de esos triángulos forman exactamente los ángulos interiores del polígono, y cada triángulo aporta $180^\circ$. Luego $S_i=180^\circ(n-2)$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\foreach \n/\x in {4/0, 5/4.2, 6/8.6}{
+\begin{scope}[xshift=\x cm]
+\foreach \k in {1,...,\n} \coordinate (P\k) at ({90+360/\n*(\k-1)}:1.5);
+\draw[thick, fill=gray!6] (P1) \foreach \k in {2,...,\n}{ -- (P\k)} -- cycle;
+\pgfmathtruncatemacro{\ult}{\n-1}
+\foreach \k in {3,...,\ult} \draw[aux] (P1) -- (P\k);
+\pgfmathtruncatemacro{\tri}{\n-2}
+\node[font=\scriptsize] at (0,-2) {$n=\n$: $\tri$ triángulos};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Suma de los ángulos exteriores]
+En todo polígono convexo, los ángulos exteriores (uno por vértice) suman $360^\circ$, sin importar el número de lados.
+\end{teorema}
+\begin{proof}
+En cada uno de los $n$ vértices, interior $+$ exterior $=180^\circ$, así que todos juntos suman $180^\circ\cdot n$. Restando la suma de los interiores: $S_e=180^\circ n-180^\circ(n-2)=360^\circ$.
+\end{proof}
+
+\begin{propiedad}[Polígonos regulares]
+Un polígono es \textbf{regular} si tiene todos sus lados y todos sus ángulos congruentes. En un polígono regular de $n$ lados:
+\[
+\text{ángulo interior} = \frac{180^\circ(n-2)}{n} \qquad\qquad \text{ángulo exterior} = \frac{360^\circ}{n}
+\]
+Además, el número total de diagonales de un polígono de $n$ lados es $\dfrac{n(n-3)}{2}$.
+\end{propiedad}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{gray!12} \textbf{Polígono regular} & $n$ & \textbf{Suma interiores} & \textbf{Ángulo interior} & \textbf{Ángulo exterior} \\ \hline
+Triángulo equilátero & $3$ & $180^\circ$ & $60^\circ$ & $120^\circ$ \\ \hline
+Cuadrado & $4$ & $360^\circ$ & $90^\circ$ & $90^\circ$ \\ \hline
+Pentágono & $5$ & $540^\circ$ & $108^\circ$ & $72^\circ$ \\ \hline
+Hexágono & $6$ & $720^\circ$ & $120^\circ$ & $60^\circ$ \\ \hline
+Octógono & $8$ & $1080^\circ$ & $135^\circ$ & $45^\circ$ \\ \hline
+Decágono & $10$ & $1440^\circ$ & $144^\circ$ & $36^\circ$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{ejemplo}
+Calcular la suma de los ángulos interiores de un heptágono.
+\solucion $n=7$: $\ S_i=180^\circ(7-2)=180^\circ\cdot5=900^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+El ángulo exterior de un polígono regular mide $24^\circ$. ¿Cuántos lados tiene?
+\solucion $\dfrac{360^\circ}{n}=24^\circ\ \Rightarrow\ n=\dfrac{360^\circ}{24^\circ}=15$. Tiene $15$ lados.
+\end{ejemplo}
+
+\begin{ejemplo}
+Los ángulos interiores de un pentágono miden $x$, $x+10^\circ$, $x+20^\circ$, $x+30^\circ$ y $x+40^\circ$. Calcular cada ángulo.
+\solucion
+\paso{1} Suma de interiores del pentágono: $180^\circ\cdot3=540^\circ$.
+\paso{2} $5x+100^\circ=540^\circ\ \Rightarrow\ 5x=440^\circ\ \Rightarrow\ x=88^\circ$.
+\paso{3} Los ángulos miden $88^\circ$, $98^\circ$, $108^\circ$, $118^\circ$ y $128^\circ$. \textit{Comprobación:} suman $540^\circ$.
+\end{ejemplo}
+
+\begin{ejemplo}
+¿Existe un polígono regular cuyo ángulo interior mida $130^\circ$?
+\solucion Su ángulo exterior mediría $180^\circ-130^\circ=50^\circ$, y entonces $n=\dfrac{360^\circ}{50^\circ}=7{,}2$. Como el número de lados debe ser natural, \textbf{no existe}.
+\end{ejemplo}
+
+\begin{ejercita}[ángulos en polígonos]
+\begin{enumerate}
+\item Calcula la suma de los ángulos interiores de cada polígono.
+\begin{multicols}{4}
+\begin{enumerate}[a)]
+\item Hexágono
+\item Octógono
+\item Decágono
+\item $20$ lados
+\end{enumerate}
+\end{multicols}
+\vspace{0.6cm}
+\item ¿Cuántos lados tiene el polígono cuyos ángulos interiores suman: a) $1260^\circ$ \quad b) $1980^\circ$?
+\vspace{1cm}
+\item Calcula el ángulo interior y el ángulo exterior de cada polígono regular.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item Eneágono ($9$ lados)
+\item Dodecágono ($12$ lados)
+\item Polígono de $18$ lados
+\end{enumerate}
+\end{multicols}
+\vspace{1cm}
+\item ¿Cuántos lados tiene un polígono regular si: a) su ángulo exterior mide $20^\circ$; b) su ángulo interior mide $156^\circ$?
+\vspace{1cm}
+\item En un triángulo, dos ángulos miden $47^\circ$ y $68^\circ$. ¿Cuánto mide el tercero? ¿Cuánto mide el ángulo exterior adyacente a él?
+\vspace{1cm}
+\item Los ángulos interiores de un cuadrilátero miden $x$, $2x$, $3x$ y $4x$. Calcula cada ángulo.
+\vspace{1cm}
+\item Cinco de los ángulos exteriores de un hexágono miden $50^\circ$, $60^\circ$, $70^\circ$, $80^\circ$ y $40^\circ$. ¿Cuánto mide el sexto?
+\vspace{1cm}
+\item ¿Existe un polígono regular con ángulo interior de: a) $100^\circ$; b) $150^\circ$? Justifica.
+\vspace{1cm}
+\end{enumerate}
+\end{ejercita}
+
+\newpage
+% =====================================================================
+\section{Problemas de integración}
+% =====================================================================
+
+\instr{Resuelve en el recuadro. Justifica cada paso nombrando la propiedad que usas.}
+
+\begin{enumerate}
+\item ¿Qué ángulo forman las manecillas de un reloj a las 3:00, a las 6:00 y a las 4:00? ¿Y a las 3:30? \textit{(Cada hora corresponde a $30^\circ$; la manecilla de la hora avanza $0{,}5^\circ$ por minuto.)}
+\cuadro
+\item Una escalera apoyada en una pared vertical forma con el suelo un ángulo de $68^\circ$. ¿Qué ángulo forma con la pared?
+\cuadro
+\item Demuestra que las bisectrices de dos ángulos adyacentes son perpendiculares. \textit{(Sugerencia: llama $\alpha$ y $\beta$ a los ángulos adyacentes.)}
+\cuadro
+\item Dos calles paralelas son cortadas por una avenida que forma con una de ellas un ángulo de $57^\circ$. Dibuja la situación y determina los ocho ángulos.
+\cuadro
+\item El suplemento del complemento de un ángulo es igual al triple del ángulo. Calcula el ángulo.
+\cuadro
+\item Un rayo de luz se refleja en un espejo de modo que forma el mismo ángulo con el espejo al llegar y al salir. Si el rayo incidente forma $35^\circ$ con el espejo, ¿qué ángulo forman el rayo incidente y el reflejado?
+\cuadro
+\item En un polígono regular, el ángulo interior es el cuádruple del ángulo exterior. ¿Cuántos lados tiene?
+\cuadro
+\item Para cubrir un piso sin dejar huecos, alrededor de cada vértice los ángulos de las baldosas deben sumar $360^\circ$. ¿Con cuáles polígonos regulares de un solo tipo se puede cubrir un piso: triángulos equiláteros, cuadrados, pentágonos o hexágonos? Justifica.
+\cuadro
+\end{enumerate}
+
+\newpage
+% =====================================================================
+\begin{center}\textsf{\textbf{\Large Solucionario}}\end{center}
+% =====================================================================
+{\small
+\setlength{\columnsep}{0.8cm}
+
+\textbf{Ejercita 1.1} \quad
+1. a) $\overleftrightarrow{PQ}$ \ b) $\overrightarrow{MN}$ \ c) $\overline{RS}$. \quad
+2. a) F (tiene un solo extremo, su origen) \ b) V \ c) F (no tienen puntos en común) \ d) V. \quad
+3. $6$ segmentos: $\overline{AB}$, $\overline{AC}$, $\overline{AD}$, $\overline{BC}$, $\overline{BD}$, $\overline{CD}$.
+
+\medskip
+\textbf{Ejercita 2.1} \quad
+1. a) $52{,}5^\circ$ \ b) $18^\circ 24'$ \ c) $75^\circ 5'$ \ d) $107^\circ 22'$ \ e) $91^\circ$ \ f) $50^\circ 10'$. \quad
+2. a) $35^\circ$ \ b) $120^\circ$ \ c) $75^\circ$ \ d) $160^\circ$. \quad
+3. Dos ángulos de $62^\circ 30'$.
+
+\medskip
+\textbf{Ejercita 3.1} \quad
+1. a) agudo \ b) obtuso \ c) cóncavo \ d) nulo \ e) obtuso \ f) cóncavo.
+
+2. \begin{tabular}[t]{|c|c|c|c|c|c|c|}
+\hline
+Ángulo & $18^\circ$ & $63^\circ$ & $89^\circ$ & $120^\circ$ & $32^\circ 40'$ & $x$ \\ \hline
+Complemento & $72^\circ$ & $27^\circ$ & $1^\circ$ & no tiene & $57^\circ 20'$ & $90^\circ-x$ \\ \hline
+Suplemento & $162^\circ$ & $117^\circ$ & $91^\circ$ & $60^\circ$ & $147^\circ 20'$ & $180^\circ-x$ \\ \hline
+Conjugado & $342^\circ$ & $297^\circ$ & $271^\circ$ & $240^\circ$ & $327^\circ 20'$ & $360^\circ-x$ \\ \hline
+\end{tabular}
+
+3. a) $50^\circ$ \ b) $110^\circ$ \ c) $30^\circ$ \ d) $\angle AOB$ y $\angle BOC$ \ e) $\angle AOD$ y $\angle DOE$ (también $\angle AOC$ y $\angle COE$). \quad
+4. $50^\circ$ y $115^\circ$.
+
+\medskip
+\textbf{Ejercita 4.1} \quad
+a) $20^\circ$ y $70^\circ$ \ b) $72^\circ$ y $108^\circ$ \ c) $57^\circ$ (complemento $33^\circ$) \ d) $144^\circ$ (suplemento $36^\circ$) \ e) $x=30^\circ$: $75^\circ$ y $105^\circ$ \ f) $x=15^\circ$: $85^\circ$ \ g) $60^\circ$ \ h) $x=40^\circ$: $40^\circ$, $60^\circ$, $80^\circ$ \ i) $x=20^\circ$: $70^\circ$, $70^\circ$, $\alpha=\beta=110^\circ$.
+
+\medskip
+\textbf{Ejercita 5.1} \quad
+1. $\angle2=\angle4=\angle6=\angle8=122^\circ$; $\angle3=\angle5=\angle7=58^\circ$. \quad
+2. a) $70^\circ$ (alternos externos) \ b) $x=40^\circ$ (colaterales internos) \ c) $80^\circ$ (zigzag) \ d) $x=30^\circ$ (alternos externos) \ e) $55^\circ$ (zigzag: $2x=110^\circ$) \ f) $60^\circ$ (alternos internos en $L_1$: $65^\circ+x+55^\circ=180^\circ$). \quad
+3. a) $x=22^\circ$: $80^\circ$ \ b) $x=30^\circ$: $100^\circ$ y $80^\circ$ \ c) $x=80^\circ$: $70^\circ$ \ d) $80^\circ$ y $100^\circ$.
+
+\medskip
+\textbf{Ejercita 6.1} \quad
+1. a) $720^\circ$ \ b) $1080^\circ$ \ c) $1440^\circ$ \ d) $3240^\circ$. \quad
+2. a) $9$ lados \ b) $13$ lados. \quad
+3. a) $140^\circ$ y $40^\circ$ \ b) $150^\circ$ y $30^\circ$ \ c) $160^\circ$ y $20^\circ$. \quad
+4. a) $18$ \ b) $15$. \quad
+5. $65^\circ$; exterior $115^\circ$. \quad
+6. $36^\circ$, $72^\circ$, $108^\circ$, $144^\circ$. \quad
+7. $60^\circ$. \quad
+8. a) No ($360^\circ/80^\circ=4{,}5$) \ b) Sí, el dodecágono ($360^\circ/30^\circ=12$).
+
+\medskip
+\textbf{Problemas de integración} \quad
+1. $90^\circ$, $180^\circ$, $120^\circ$; a las 3:30, $75^\circ$. \quad
+2. $22^\circ$ (los ángulos agudos de un triángulo rectángulo son complementarios). \quad
+3. $\frac{\alpha}{2}+\frac{\beta}{2}=\frac{\alpha+\beta}{2}=\frac{180^\circ}{2}=90^\circ$. \quad
+4. Cuatro ángulos de $57^\circ$ y cuatro de $123^\circ$. \quad
+5. $90^\circ+\alpha=3\alpha\Rightarrow\alpha=45^\circ$. \quad
+6. $180^\circ-2\cdot35^\circ=110^\circ$. \quad
+7. $5e=180^\circ\Rightarrow e=36^\circ\Rightarrow n=10$. \quad
+8. Triángulos ($6\cdot60^\circ$), cuadrados ($4\cdot90^\circ$) y hexágonos ($3\cdot120^\circ$); los pentágonos no, porque $360^\circ/108^\circ$ no es entero.
+}
+
+\end{document}

@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+  \draw[paralela] (-2.5,0) -- (3,0); \draw[paralela] (-2.5,1.6) -- (3,1.6);
+  \draw (-0.67,-0.8) -- (-0.39,2.4);
+  \coordinate (P) at (-0.6,0); \coordinate (Q) at (-0.46,1.6); \coordinate (R) at (3,0); \coordinate (S) at (-2.5,1.6);
+  \pic[angx] {angle=R--P--Q};
+  \node at ($(P)+(42.5:0.95)$) {$\alpha$};
+  \pic[angx] {angle=S--Q--P};
+  \node at ($(Q)+(222.5:0.95)$) {$\beta$};
+  \node[right] at (3,0) {$L_1$}; \node[right] at (3,1.6) {$L_2$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,134 @@
+% =====================================================================
+%  alternativas.sty  ·  Formato de las guías de alternativas de la plataforma
+%  (herramientas/alternativas.py). Se carga después de modopaes.sty.
+%  Diseño entregado por el docente (noviembre de 2026): recuadro de encabezado, indicaciones, resumen del
+%  tema, cada pregunta en un recuadro con su número y su habilidad, alternativas al lado del gráfico y
+%  solucionario con tabla de claves y etiquetas de habilidad, dificultad y respuesta.
+%  Los colores NO van fijos: el motor define la paleta con los colores institucionales de la receta.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{alternativas}[2026/11/25 v1.0 Guías de alternativas @modopaesmate]
+
+% ---------- Tipografía: Source Sans Pro si está instalada; si no, la sans de Latin Modern ----------
+\IfFileExists{sourcesanspro.sty}{\RequirePackage[default]{sourcesanspro}}{\renewcommand{\familydefault}{\sfdefault}}
+\IfFileExists{sansmathfonts.sty}{\RequirePackage{sansmathfonts}}{}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{multicol,enumitem,adjustbox,lastpage,fancyhdr,needspace}
+\setlength{\parskip}{0pt}
+
+% ---------- Paleta ----------
+% Seis colores con nombre. El motor los redefine según la receta ("color"):
+%   alPrincipal  recuadros, número de pregunta, título          (AzulProfundo del diseño original)
+%   alSecundario subtítulo, indicaciones, resumen de claves     (AzulMedio)
+%   alAcento     texto de la etiqueta de habilidad y antetítulo (MoradoTexto)
+%   alAcentoC    fondo de la etiqueta de habilidad              (MoradoPastel)
+%   alGrisSuave, alGrisTexto  cuadrícula y textos secundarios
+% Por defecto, la paleta azul y morado del diseño original.
+\definecolor{alPrincipal}{HTML}{0B2D73}
+\definecolor{alSecundario}{HTML}{315C9B}
+\definecolor{alAcento}{HTML}{76549A}
+\definecolor{alAcentoC}{HTML}{EDE4F7}
+\definecolor{alGrisSuave}{HTML}{D9DDE4}
+\definecolor{alGrisTexto}{HTML}{4B5563}
+
+% ---------- Encabezado y pie ----------
+% \hojaalt{establecimiento}{docente}{logo}{texto del pie}
+\newcommand{\pieizq}{}
+\newcommand{\hojaalt}[4]{%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrule}{{\color{alPrincipal}\hrule height .6pt}}%
+  \lhead{\logohoja{#3}}%
+  \rhead{\begin{tabular}[b]{@{}r@{}}{\color{alPrincipal}\bfseries #1}\\\small\color{alGrisTexto}Prof.\ #2\end{tabular}}%
+  \renewcommand{\pieizq}{#4}%
+  \fancyfoot[L]{\scriptsize\color{alGrisTexto}\pieizq}%
+  \fancyfoot[R]{\scriptsize\color{alGrisTexto}Página \thepage\ de \pageref{LastPage}}}
+
+% ---------- Recuadros del inicio ----------
+% \encabezadoalt{antetítulo}{título}{subtítulo}{línea gris}{línea pequeña}{datos del estudiante: 1 o 0}
+\newcommand{\encabezadoalt}[6]{%
+  \begin{tcolorbox}[enhanced,blanker,borderline={.8pt}{0pt}{alPrincipal},arc=2mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+  \ifnum#6=1\begin{minipage}[c]{.58\linewidth}\else\begin{minipage}[c]{\linewidth}\fi
+  {\color{alAcento}\bfseries\small #1}\par\vspace{1mm}
+  {\color{alPrincipal}\bfseries\LARGE #2}\par
+  \if\relax\detokenize{#3}\relax\else\vspace{.7mm}{\color{alSecundario}\bfseries\Large #3}\par\fi
+  \if\relax\detokenize{#4}\relax\else\vspace{1.6mm}{\small\color{alGrisTexto}#4}\par\fi
+  \if\relax\detokenize{#5}\relax\else\vspace{1mm}{\scriptsize\color{alGrisTexto}#5}\par\fi
+  \end{minipage}\ifnum#6=1\hfill
+  \begin{minipage}[c]{.37\linewidth}\raggedleft
+  \textbf{Nombre:} \rule{4cm}{.35pt}\\[2mm]
+  \textbf{Curso:} \rule{1.4cm}{.35pt}\hspace{2mm}\textbf{Fecha:} \rule{1.5cm}{.35pt}
+  \end{minipage}\fi
+  \end{tcolorbox}}
+\newtcolorbox{cajaalt}{enhanced,blanker,borderline={.55pt}{0pt}{alSecundario},arc=1.6mm,left=4mm,right=4mm,
+  top=2.5mm,bottom=2.5mm}
+\newcommand{\indicaciones}[1]{\begin{cajaalt}\textbf{Indicaciones.} #1\end{cajaalt}}
+% Resumen del tema (breve, al inicio). #1: columnas (1 o 2)
+\newenvironment{resumenalt}[1]{\begin{cajaalt}{\color{alPrincipal}\textbf{Resumen.}}\par\vspace{1mm}\small\raggedright
+  \ifnum#1>1\begin{multicols}{#1}\raggedcolumns\fi\def\colsresumen{#1}}
+  {\ifnum\colsresumen>1\end{multicols}\fi\end{cajaalt}}
+\newcommand{\punto}[2]{\needspace{2\baselineskip}{\color{alSecundario}\bfseries #1.} #2\par\vspace{1.2mm}}
+
+% ---------- Preguntas ----------
+\newcommand{\alternativas}[4]{%
+\begin{enumerate}[label=\textbf{\Alph*)},leftmargin=8mm,itemsep=1.4mm,topsep=2mm]
+\item #1
+\item #2
+\item #3
+\item #4
+\end{enumerate}}
+% Alternativas a la izquierda y gráfico a la derecha
+\newcommand{\altgraf}[5]{%
+\begin{minipage}[c]{.52\linewidth}
+\alternativas{#1}{#2}{#3}{#4}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\centering
+\adjustbox{max width=\linewidth,max totalheight=6.5cm}{#5}
+\end{minipage}\par\vspace{4mm}}
+
+\tikzset{etiquetaalt/.style={anchor=east,fill=alAcentoC,text=alAcento,font=\bfseries\scriptsize,
+    rounded corners=1.4mm,inner xsep=2.7mm,inner ysep=1.1mm}}
+\newtcolorbox{pregunta}[2]{
+  enhanced,
+  blanker,
+  borderline={.65pt}{0pt}{alPrincipal},
+  left=4mm,right=4mm,top=5mm,bottom=4mm,
+  before skip=3.5mm,after skip=3.5mm,
+  overlay={
+    \node[anchor=west,fill=alPrincipal,text=white,font=\bfseries\small,
+    rounded corners=1.4mm,inner xsep=3.2mm,inner ysep=1.2mm]
+    at ([xshift=2.5mm]frame.north west) {Pregunta #1};
+    \if\relax\detokenize{#2}\relax\else
+    \node[etiquetaalt] at ([xshift=-3mm,yshift=4mm]frame.south east) {Habilidad: #2};\fi
+  }
+}
+
+% ---------- Solucionario ----------
+\newcommand{\insigniaalt}[3]{\tcbox[on line,colback=#1,colframe=#2,boxrule=.45pt,arc=1.3mm,left=1.5mm,right=1.5mm,
+  top=.7mm,bottom=.7mm]{\scriptsize\bfseries #3}}
+\newtcolorbox{solucion}[4]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=alPrincipal,
+  boxrule=.65pt,
+  arc=1.8mm,
+  left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
+  before skip=3.5mm,after skip=3.5mm,
+  title={\textbf{Pregunta #1}},
+  colbacktitle=alPrincipal,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  before upper={%
+    \if\relax\detokenize{#2}\relax\else\insigniaalt{alAcentoC}{alAcento}{Habilidad: #2}\hspace{1.4mm}\fi
+    \insigniaalt{alSecundario!10}{alSecundario}{Dificultad: #3}\hspace{1.4mm}%
+    \insigniaalt{alPrincipal!8}{alPrincipal}{Respuesta: #4}%
+    \par\vspace{2mm}
+  }
+}
+\newcommand{\claves}[1]{%
+  \begin{tcolorbox}[enhanced,blanker,borderline={.55pt}{0pt}{alSecundario},arc=1.6mm,left=4mm,right=4mm,top=3mm,
+    bottom=3mm,title=\textbf{Resumen de claves},coltitle=white,colbacktitle=alSecundario]
+  \renewcommand{\arraystretch}{1.4}\centering #1
+  \end{tcolorbox}}
+
+\endinput

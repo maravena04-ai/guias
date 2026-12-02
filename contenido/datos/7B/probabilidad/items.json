@@ -34,13 +34,194 @@
    }
   },
   {
-   "id": "7B-EST-PROB-VF01",
+   "id": "7B-EST-PROB-SM32",
    "subtema": "7B-EST-PROB-01",
-   "tipo": "verdadero_falso",
+   "tipo": "seleccion_multiple",
    "dificultad": "B",
-   "enunciado": "Obtener un número menor que $7$ al lanzar un dado común es un evento seguro.",
-   "valor": true,
-   "justificacion": "Todos los resultados posibles son menores que $7$.",
+   "enunciado": "¿Cuál de estos es un experimento aleatorio?",
+   "alternativas": [
+    "calentar agua a $100^\\circ$C a nivel del mar",
+    "soltar una piedra en el aire",
+    "sumar $2+3$",
+    "sacar una carta de un mazo revuelto"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "es determinista",
+    "B": "es determinista",
+    "C": "es determinista"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM202",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál de los siguientes enunciados representa un evento seguro?",
+   "alternativas": [
+    "Lanzar un dado de seis caras y obtener un número mayor que $6$.",
+    "Que después del lunes venga el martes.",
+    "Elegir al azar una vocal del conjunto $\\{a, e, i, o, u\\}$ y obtener una consonante.",
+    "Lanzar una moneda y obtener cruz."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "es imposible",
+    "C": "es imposible",
+    "D": "es posible, no seguro"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM203",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál de los siguientes enunciados representa un suceso imposible?",
+   "alternativas": [
+    "Que una persona respire aire al caminar por la calle.",
+    "Que un estudiante asista a clases un lunes.",
+    "Que una semana tenga más de $10$ días.",
+    "Que un animal beba agua para hidratarse."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "es seguro",
+    "B": "es posible",
+    "D": "es seguro"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM33",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una ruleta con los números del $1$ al $8$. ¿Cuántos elementos tiene el evento «sale un número par mayor que $3$»?",
+   "alternativas": [
+    "$4$",
+    "$5$",
+    "$2$",
+    "$3$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "cuenta todos los pares",
+    "B": "cuenta los mayores que $3$",
+    "C": "olvida el $8$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM34",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una moneda y un dado. ¿Cuántos resultados tiene el espacio muestral?",
+   "alternativas": [
+    "$12$",
+    "$8$",
+    "$6$",
+    "$36$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma $2+6$",
+    "C": "olvida la moneda",
+    "D": "usa dos dados"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM209",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Considera las siguientes afirmaciones:\\newline I) En el experimento «lanzar tres veces una moneda», el espacio muestral tiene $3$ elementos.\\newline II) En el experimento «lanzar dos monedas distintas», el espacio muestral tiene $6$ elementos.\\newline III) El suceso complementario del espacio muestral es el conjunto vacío.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo III",
+    "Solo II y III",
+    "Ninguna de ellas"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "tiene $4$ elementos",
+    "C": "II es falsa",
+    "D": "III es verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM35",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Al sacar una bolita de una urna con solo bolitas azules, el evento «sale azul» es:",
+   "alternativas": [
+    "imposible",
+    "seguro",
+    "probable pero no seguro",
+    "aleatorio con probabilidad $\\dfrac12$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte",
+    "C": "no lo reconoce",
+    "D": "asume equiprobabilidad"
+   },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
    "verificado": true,
@@ -48,7 +229,8 @@
     "estado": "pendiente",
     "fecha": "",
     "obs": ""
-   }
+   },
+   "origen": "ampliacion_bancos"
   },
   {
    "id": "7B-EST-PROB-SM02",
@@ -70,548 +252,6 @@
    },
    "habilidad": "Modelar",
    "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM03",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Una urna tiene $3$ bolitas rojas y $5$ azules. La probabilidad de sacar una roja es:",
-   "alternativas": [
-    "$\\dfrac35$",
-    "$\\dfrac58$",
-    "$\\dfrac38$",
-    "$\\dfrac13$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "divide rojas por azules",
-    "B": "calcula la de azul",
-    "D": "usa $1$ de $3$ colores"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM04",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Al lanzar un dado, la probabilidad de obtener un número primo es:",
-   "alternativas": [
-    "$\\dfrac23$",
-    "$\\dfrac13$",
-    "$\\dfrac16$",
-    "$\\dfrac12$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "cuenta el $1$ como primo",
-    "B": "olvida el $2$",
-    "C": "cuenta un solo caso"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF02",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "Si una chinche puede caer de dos formas, la probabilidad de cada una es $\\dfrac12$.",
-   "valor": false,
-   "justificacion": "Las dos formas no son igualmente probables; Laplace no aplica.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM05",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "La probabilidad $\\dfrac38$ escrita como porcentaje es:",
-   "alternativas": [
-    "$37{,}5\\%$",
-    "$38\\%$",
-    "$3{,}8\\%$",
-    "$0{,}375\\%$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "junta los números",
-    "C": "corre mal la coma",
-    "D": "no multiplica por $100$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF03",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Una probabilidad puede ser mayor que $1$.",
-   "valor": false,
-   "justificacion": "Toda probabilidad está entre $0$ y $1$.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM06",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "La probabilidad de lluvia es $35\\%$. La de que no llueva es:",
-   "alternativas": [
-    "$0{,}35$",
-    "$0{,}65$",
-    "$65$",
-    "$1{,}35$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "repite la probabilidad dada",
-    "C": "omite el porcentaje",
-    "D": "suma en vez de restar"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM07",
-   "subtema": "7B-EST-PROB-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Al lanzar dos monedas, la probabilidad de obtener al menos una cara es:",
-   "alternativas": [
-    "$\\dfrac12$",
-    "$\\dfrac14$",
-    "$\\dfrac34$",
-    "$\\dfrac23$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera una moneda",
-    "B": "cuenta solo $CC$",
-    "D": "usa $3$ resultados posibles"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM08",
-   "subtema": "7B-EST-PROB-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Al lanzar dos dados, la probabilidad de que la suma sea $7$ es:",
-   "alternativas": [
-    "$\\dfrac{7}{36}$",
-    "$\\dfrac{1}{11}$",
-    "$\\dfrac{1}{12}$",
-    "$\\dfrac16$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "usa la suma como casos favorables",
-    "B": "cuenta $11$ sumas posibles",
-    "C": "cuenta solo $3$ pares"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF04",
-   "subtema": "7B-EST-PROB-06",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "Si una moneda salió cara cinco veces seguidas, es más probable que la próxima sea sello.",
-   "valor": false,
-   "justificacion": "Cada lanzamiento es independiente: sigue siendo $\\frac12$.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF05",
-   "subtema": "7B-EST-PROB-06",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Al aumentar las repeticiones, la frecuencia relativa se acerca a la probabilidad teórica.",
-   "valor": true,
-   "justificacion": "Es la ley de los grandes números.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM09",
-   "subtema": "7B-EST-PROB-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Una moneda se lanza $10$ veces y sale cara $7$ veces. Se puede afirmar que:",
-   "alternativas": [
-    "es normal; con más lanzamientos la frecuencia se acercará a $0{,}5$",
-    "la moneda está cargada",
-    "la probabilidad de cara es $0{,}7$",
-    "el próximo será sello"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "concluye con pocos datos",
-    "C": "confunde frecuencia con probabilidad",
-    "D": "cree en la «memoria» de la moneda"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM10",
-   "subtema": "7B-EST-PROB-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se lanza un dado $60$ veces. ¿Cuántas veces se espera obtener un número par?",
-   "alternativas": [
-    "$10$",
-    "$30$",
-    "$3$",
-    "$20$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "usa $\\frac16$",
-    "C": "cuenta los pares del dado",
-    "D": "usa $\\frac13$"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM11",
-   "subtema": "7B-EST-PROB-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Con dos dados, Carla gana si la suma es $7$ y Diego si es $6$ u $8$. ¿Qué se puede afirmar?",
-   "alternativas": [
-    "Carla tiene más probabilidad",
-    "El juego es justo",
-    "Diego tiene más probabilidad de ganar",
-    "Nadie puede ganar"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "compara $7$ con $6$ y $8$ por separado",
-    "B": "no cuenta los casos",
-    "D": "no entiende el juego"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-TP01",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "terminos_pareados",
-   "dificultad": "B",
-   "enunciado": "Relaciona cada probabilidad con su porcentaje.",
-   "columna_a": [
-    "$\\dfrac14$",
-    "$\\dfrac15$",
-    "$0{,}6$",
-    "$\\dfrac38$"
-   ],
-   "columna_b": [
-    "$20\\%$",
-    "$25\\%$",
-    "$38\\%$",
-    "$60\\%$",
-    "$37{,}5\\%$"
-   ],
-   "pares": {
-    "1": "b",
-    "2": "a",
-    "3": "d",
-    "4": "e"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-TP02",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "terminos_pareados",
-   "dificultad": "M",
-   "enunciado": "Relaciona cada evento al lanzar un dado con su clasificación.",
-   "columna_a": [
-    "obtener $7$",
-    "obtener un número natural",
-    "obtener un $4$"
-   ],
-   "columna_b": [
-    "seguro",
-    "posible",
-    "imposible",
-    "cierto e imposible"
-   ],
-   "pares": {
-    "1": "c",
-    "2": "a",
-    "3": "b"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF06",
-   "subtema": "7B-EST-PROB-02",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Si se lanza una moneda muchas veces, la frecuencia relativa de cara se acerca a $\\frac12$.",
-   "valor": true,
-   "justificacion": "Es la ley de los grandes números.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM12",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Al lanzar un dado, la probabilidad de obtener un múltiplo de $3$ es:",
-   "alternativas": [
-    "$\\dfrac{1}{6}$",
-    "$\\dfrac{2}{3}$",
-    "$2$",
-    "$\\dfrac{1}{3}$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "cuenta un solo caso favorable",
-    "B": "calcula el complemento",
-    "C": "da los casos favorables"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF07",
-   "subtema": "7B-EST-PROB-05",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Al lanzar dos dados, la suma $7$ es la más probable.",
-   "valor": true,
-   "justificacion": "Tiene $6$ de los $36$ casos.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM13",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "La probabilidad $\\dfrac{1}{4}$ expresada como porcentaje es:",
-   "alternativas": [
-    "$25\\%$",
-    "$1\\%$",
-    "$75\\%$",
-    "$0{,}25$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "escribe el numerador como porcentaje",
-    "C": "da el complemento",
-    "D": "escribe el decimal"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM14",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Al lanzar un dado, la probabilidad de obtener un número mayor que $4$ es:",
-   "alternativas": [
-    "$\\dfrac{1}{6}$",
-    "$\\dfrac{1}{3}$",
-    "$\\dfrac{2}{3}$",
-    "$2$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "cuenta un solo caso favorable",
-    "C": "calcula el complemento",
-    "D": "da los casos favorables"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF08",
-   "subtema": "7B-EST-PROB-07",
-   "tipo": "verdadero_falso",
-   "dificultad": "B",
-   "enunciado": "Al lanzar dos monedas, el espacio muestral tiene $3$ resultados.",
-   "valor": false,
-   "justificacion": "Son $4$: CC, CS, SC, SS.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM15",
-   "subtema": "7B-EST-PROB-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "La probabilidad $\\dfrac{3}{4}$ expresada como porcentaje es:",
-   "alternativas": [
-    "$3\\%$",
-    "$25\\%$",
-    "$75\\%$",
-    "$0{,}75$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "escribe el numerador como porcentaje",
-    "B": "da el complemento",
-    "D": "escribe el decimal"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
    "verificado": true,
    "revision": {
     "estado": "pendiente",
@@ -648,42 +288,6 @@
    }
   },
   {
-   "id": "7B-EST-PROB-VF09",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "Una probabilidad puede ser $1{,}5$.",
-   "valor": false,
-   "justificacion": "Toda probabilidad está entre $0$ y $1$.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-VF10",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "verdadero_falso",
-   "dificultad": "M",
-   "enunciado": "Después de tres caras seguidas, es más probable que salga sello.",
-   "valor": false,
-   "justificacion": "Cada lanzamiento es independiente.",
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
    "id": "7B-EST-PROB-SM17",
    "subtema": "7B-EST-PROB-02",
    "tipo": "seleccion_multiple",
@@ -700,34 +304,6 @@
     "B": "usa los otros resultados",
     "C": "supone dos resultados equiprobables",
     "D": "divide por los fracasos"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM18",
-   "subtema": "7B-EST-PROB-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se lanza un dado $300$ veces. ¿Cuántas veces se espera obtener un $6$?",
-   "alternativas": [
-    "$6$",
-    "$50$",
-    "$150$",
-    "$250$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "da el número de caras",
-    "C": "supone probabilidad $\\frac12$",
-    "D": "calcula los que no son $6$"
    },
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
@@ -824,60 +400,640 @@
    }
   },
   {
-   "id": "7B-EST-PROB-SM22",
-   "subtema": "7B-EST-PROB-03",
+   "id": "7B-EST-PROB-SM36",
+   "subtema": "7B-EST-PROB-02",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Una bolsa tiene $7$ fichas rojas, $5$ azules y $4$ verdes. La probabilidad de sacar una azul es:",
+   "enunciado": "En un curso, $18$ de $30$ estudiantes prefieren fútbol. Si se elige uno al azar en otro curso parecido, ¿qué probabilidad experimental se estima?",
    "alternativas": [
-    "$\\dfrac{5}{11}$",
-    "$\\dfrac{5}{16}$",
-    "$\\dfrac{1}{3}$",
-    "$5$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "divide por las que no son azules",
-    "C": "supone colores equiprobables",
-    "D": "da los casos favorables"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM23",
-   "subtema": "7B-EST-PROB-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Se lanza un dado $120$ veces. ¿Cuántas veces se espera obtener un $6$?",
-   "alternativas": [
-    "$6$",
-    "$60$",
-    "$20$",
-    "$100$"
+    "$0{,}18$",
+    "$0{,}3$",
+    "$0{,}6$",
+    "$1{,}67$"
    ],
    "clave": "C",
    "errores": {
-    "A": "da el número de caras",
-    "B": "supone probabilidad $\\frac12$",
-    "D": "calcula los que no son $6$"
+    "A": "usa el número de casos",
+    "B": "divide mal",
+    "D": "divide al revés"
    },
-   "habilidad": "Resolver problemas",
+   "habilidad": "Modelar",
    "habilidad_verificada": false,
-   "origen": "generado",
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
     "obs": ""
-   }
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM37",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un dado cargado se lanzó $50$ veces y salió $6$ en $20$ ocasiones. ¿Cuál es la probabilidad experimental de obtener $6$?",
+   "alternativas": [
+    "$20\\%$",
+    "$\\dfrac16$",
+    "$40\\%$",
+    "$2{,}5\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa los casos como porcentaje",
+    "B": "usa la teórica",
+    "D": "divide al revés"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM51",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 3?\\\\[[fig:7B-EST-PROB-P003]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$8$",
+    "$\\dfrac{4}{21}$",
+    "$\\dfrac{4}{25}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM52",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 3?\\\\[[fig:7B-EST-PROB-P007]]",
+   "alternativas": [
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{1}{6}$",
+    "$5$",
+    "$\\dfrac{1}{9}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM53",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 1?\\\\[[fig:7B-EST-PROB-P010]]",
+   "alternativas": [
+    "$\\dfrac{7}{30}$",
+    "$\\dfrac{1}{6}$",
+    "$14$",
+    "$\\dfrac{7}{23}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM54",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 5?\\\\[[fig:7B-EST-PROB-P014]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$10$",
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM55",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 6?\\\\[[fig:7B-EST-PROB-P018]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{6}{25}$",
+    "$12$",
+    "$\\dfrac{6}{19}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM56",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 40 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 3?\\\\[[fig:7B-EST-PROB-P020]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$9$",
+    "$\\dfrac{9}{31}$",
+    "$\\dfrac{9}{40}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM57",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 40 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 2?\\\\[[fig:7B-EST-PROB-P022]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$4$",
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{1}{9}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM58",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 2?\\\\[[fig:7B-EST-PROB-P024]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$8$",
+    "$\\dfrac{2}{13}$",
+    "$\\dfrac{2}{15}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM59",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 1?\\\\[[fig:7B-EST-PROB-P026]]",
+   "alternativas": [
+    "$\\dfrac{13}{60}$",
+    "$\\dfrac{1}{6}$",
+    "$13$",
+    "$\\dfrac{13}{47}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM60",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 4?\\\\[[fig:7B-EST-PROB-P029]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{11}{60}$",
+    "$11$",
+    "$\\dfrac{11}{49}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM85",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 5?\\\\[[fig:7B-EST-PROB-Q003]]",
+   "alternativas": [
+    "$\\dfrac{13}{50}$",
+    "$\\dfrac{1}{6}$",
+    "$13$",
+    "$\\dfrac{13}{37}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM86",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 6?\\\\[[fig:7B-EST-PROB-Q008]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{9}{50}$",
+    "$9$",
+    "$\\dfrac{9}{41}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM87",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 3?\\\\[[fig:7B-EST-PROB-Q011]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$7$",
+    "$\\dfrac{7}{43}$",
+    "$\\dfrac{7}{50}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM88",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 1?\\\\[[fig:7B-EST-PROB-Q014]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$7$",
+    "$\\dfrac{7}{50}$",
+    "$\\dfrac{7}{43}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM89",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 2?\\\\[[fig:7B-EST-PROB-Q017]]",
+   "alternativas": [
+    "$10$",
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{10}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da la frecuencia absoluta",
+    "B": "divide por los lanzamientos en que no salió esa cara",
+    "D": "lee la barra de al lado"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM90",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 2?\\\\[[fig:7B-EST-PROB-Q019]]",
+   "alternativas": [
+    "$\\dfrac{7}{30}$",
+    "$\\dfrac{1}{6}$",
+    "$14$",
+    "$\\dfrac{7}{23}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM91",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 40 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 5?\\\\[[fig:7B-EST-PROB-Q022]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$14$",
+    "$\\dfrac{7}{13}$",
+    "$\\dfrac{7}{20}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM92",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 5?\\\\[[fig:7B-EST-PROB-Q024]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{5}$",
+    "$10$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM93",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 1?\\\\[[fig:7B-EST-PROB-Q026]]",
+   "alternativas": [
+    "$\\dfrac{4}{25}$",
+    "$\\dfrac{1}{6}$",
+    "$8$",
+    "$\\dfrac{4}{21}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "C": "da la frecuencia absoluta",
+    "D": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
+  },
+  {
+   "id": "7B-EST-PROB-SM94",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzó un dado 60 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 4?\\\\[[fig:7B-EST-PROB-Q028]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$12$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{5}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "da la probabilidad teórica en vez de la frecuencia relativa",
+    "B": "da la frecuencia absoluta",
+    "C": "divide por los lanzamientos en que no salió esa cara"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_experimental» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_experimental"
   },
   {
    "id": "7B-EST-PROB-SM24",
@@ -896,34 +1052,6 @@
     "A": "usa los otros resultados",
     "B": "supone dos resultados equiprobables",
     "C": "divide por los fracasos"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "origen": "generado",
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM25",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Una bolsa tiene $7$ fichas rojas, $7$ azules y $4$ verdes. La probabilidad de sacar una azul es:",
-   "alternativas": [
-    "$\\dfrac{7}{18}$",
-    "$\\dfrac{7}{11}$",
-    "$\\dfrac{1}{3}$",
-    "$7$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "divide por las que no son azules",
-    "C": "supone colores equiprobables",
-    "D": "da los casos favorables"
    },
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
@@ -964,22 +1092,105 @@
    }
   },
   {
-   "id": "7B-EST-PROB-SM27",
-   "subtema": "7B-EST-PROB-04",
+   "id": "7B-EST-PROB-SM38",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "¿Por qué la probabilidad experimental puede cambiar de un día a otro para el mismo experimento?",
+   "alternativas": [
+    "porque el experimento cambia",
+    "porque la probabilidad teórica cambia",
+    "no puede cambiar",
+    "porque depende de los resultados obtenidos en cada serie de repeticiones"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no cambia",
+    "B": "es fija",
+    "C": "desconoce la variabilidad"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM03",
+   "subtema": "7B-EST-PROB-03",
    "tipo": "seleccion_multiple",
    "dificultad": "B",
-   "enunciado": "La probabilidad $\\dfrac{2}{5}$ expresada como porcentaje es:",
+   "enunciado": "Una urna tiene $3$ bolitas rojas y $5$ azules. La probabilidad de sacar una roja es:",
    "alternativas": [
-    "$2\\%$",
-    "$60\\%$",
-    "$40\\%$",
-    "$0{,}4$"
+    "$\\dfrac35$",
+    "$\\dfrac58$",
+    "$\\dfrac38$",
+    "$\\dfrac13$"
    ],
    "clave": "C",
    "errores": {
-    "A": "escribe el numerador como porcentaje",
-    "B": "da el complemento",
-    "D": "escribe el decimal"
+    "A": "divide rojas por azules",
+    "B": "calcula la de azul",
+    "D": "usa $1$ de $3$ colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM12",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Al lanzar un dado, la probabilidad de obtener un múltiplo de $3$ es:",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{2}{3}$",
+    "$2$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "cuenta un solo caso favorable",
+    "B": "calcula el complemento",
+    "C": "da los casos favorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM14",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Al lanzar un dado, la probabilidad de obtener un número mayor que $4$ es:",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$",
+    "$2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta un solo caso favorable",
+    "C": "calcula el complemento",
+    "D": "da los casos favorables"
    },
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
@@ -1020,14 +1231,1317 @@
    }
   },
   {
-   "id": "7B-EST-PROB-VF11",
-   "subtema": "7B-EST-PROB-07",
-   "tipo": "verdadero_falso",
+   "id": "7B-EST-PROB-SM39",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
    "dificultad": "B",
-   "enunciado": "Si un evento es imposible, su probabilidad es $0$.",
-   "valor": true,
-   "justificacion": "No tiene casos favorables.",
-   "habilidad": "Argumentar",
+   "enunciado": "En una caja hay $4$ chocolates de leche y $6$ de menta. ¿Cuál es la probabilidad de sacar uno de menta?",
+   "alternativas": [
+    "$\\dfrac23$",
+    "$\\dfrac35$",
+    "$\\dfrac25$",
+    "$\\dfrac16$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide menta por leche",
+    "C": "da leche",
+    "D": "usa un caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM204",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En una caja hay $5$ pelotas del mismo tamaño: $2$ rojas, $2$ azules y $1$ verde. Si se extrae una al azar, ¿cuál es la probabilidad de que sea roja?",
+   "alternativas": [
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{2}{5}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa un solo caso favorable",
+    "B": "compara rojas con no rojas mal",
+    "C": "cuenta las que no son rojas"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM206",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En una bolsa hay $12$ caramelos: $5$ de menta, $4$ de frutilla y $3$ de limón. Si se extrae uno al azar, ¿cuál es la probabilidad de que sea de frutilla?",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{2}{5}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "toma los de limón",
+    "C": "compara mal",
+    "D": "compara frutilla con el resto mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM61",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un múltiplo de 3?\\\\[[fig:7B-EST-PROB-P001]]",
+   "alternativas": [
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{2}{4}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula la probabilidad de no obtenerlo",
+    "C": "considera un solo caso favorable",
+    "D": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM62",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?\\\\[[fig:7B-EST-PROB-P005]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{19}{20}$",
+    "$\\dfrac{1}{20}$",
+    "$\\dfrac{1}{19}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM63",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número par?\\\\[[fig:7B-EST-PROB-P001]]",
+   "alternativas": [
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{3}{3}$",
+    "$\\dfrac{3}{7}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "considera un solo caso favorable",
+    "C": "divide los favorables por los desfavorables",
+    "D": "cuenta mal los sectores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM64",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-P008]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "C": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM65",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?\\\\[[fig:7B-EST-PROB-P012]]",
+   "alternativas": [
+    "$\\dfrac{6}{17}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{11}{17}$",
+    "$\\dfrac{6}{11}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM66",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-P016]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{11}{12}$",
+    "$\\dfrac{1}{11}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM67",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-PROB-P019]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{16}{19}$",
+    "$\\dfrac{3}{16}$",
+    "$\\dfrac{3}{19}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "C": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM68",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea azule?\\\\[[fig:7B-EST-PROB-P021]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{15}{22}$",
+    "$\\dfrac{7}{22}$",
+    "$\\dfrac{7}{15}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM69",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea azule?\\\\[[fig:7B-EST-PROB-P023]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{4}{21}$",
+    "$\\dfrac{17}{21}$",
+    "$\\dfrac{4}{17}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM70",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-PROB-P025]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{14}{15}$",
+    "$\\dfrac{1}{15}$",
+    "$\\dfrac{1}{14}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM71",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?\\\\[[fig:7B-EST-PROB-P027]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{1}{5}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM72",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número mayor que 3?\\\\[[fig:7B-EST-PROB-P028]]",
+   "alternativas": [
+    "$\\dfrac{3}{8}$",
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{5}{3}$",
+    "$\\dfrac{5}{8}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula la probabilidad de no obtenerlo",
+    "B": "considera un solo caso favorable",
+    "C": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM95",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q005]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{7}{23}$",
+    "$\\dfrac{16}{23}$",
+    "$\\dfrac{7}{16}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM96",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-PROB-Q010]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{6}{11}$",
+    "$\\dfrac{5}{11}$",
+    "$\\dfrac{5}{6}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM97",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanza un dado común. ¿Cuál es la probabilidad de obtener un múltiplo de $3$?",
+   "alternativas": [
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{4}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula la probabilidad del complemento",
+    "B": "considera un solo caso",
+    "D": "divide favorables por desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_dado» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_dado"
+  },
+  {
+   "id": "7B-EST-PROB-SM98",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?\\\\[[fig:7B-EST-PROB-Q012]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{3}{7}$",
+    "$\\dfrac{4}{7}$",
+    "$\\dfrac{3}{4}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM99",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q016]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{18}{23}$",
+    "$\\dfrac{5}{18}$",
+    "$\\dfrac{5}{23}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "C": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM100",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanza un dado común. ¿Cuál es la probabilidad de obtener un número menor que $3$?",
+   "alternativas": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{2}{4}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la probabilidad del complemento",
+    "C": "considera un solo caso",
+    "D": "divide favorables por desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_dado» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_dado"
+  },
+  {
+   "id": "7B-EST-PROB-SM101",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q018]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{17}{20}$",
+    "$\\dfrac{3}{17}$",
+    "$\\dfrac{3}{20}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "C": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM102",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanza un dado común. ¿Cuál es la probabilidad de obtener un número mayor que $4$?",
+   "alternativas": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{2}{4}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la probabilidad del complemento",
+    "C": "considera un solo caso",
+    "D": "divide favorables por desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_dado» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_dado"
+  },
+  {
+   "id": "7B-EST-PROB-SM103",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q020]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{4}{11}$",
+    "$\\dfrac{7}{11}$",
+    "$\\dfrac{4}{7}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM104",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q023]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{5}{7}$",
+    "$\\dfrac{2}{7}$",
+    "$\\dfrac{2}{5}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM105",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?\\\\[[fig:7B-EST-PROB-Q025]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{15}{17}$",
+    "$\\dfrac{2}{15}$",
+    "$\\dfrac{2}{17}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "B": "calcula la probabilidad de no sacar ese color",
+    "C": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM106",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número mayor que 3?\\\\[[fig:7B-EST-PROB-Q021]]",
+   "alternativas": [
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{3}{3}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{3}{7}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera un solo caso favorable",
+    "B": "divide los favorables por los desfavorables",
+    "D": "cuenta mal los sectores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM107",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?\\\\[[fig:7B-EST-PROB-Q027]]",
+   "alternativas": [
+    "$\\dfrac{7}{20}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{13}{20}$",
+    "$\\dfrac{7}{13}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM108",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-PROB-Q029]]",
+   "alternativas": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{4}{15}$",
+    "$\\dfrac{11}{15}$",
+    "$\\dfrac{4}{11}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "supone que cada color tiene la misma probabilidad",
+    "C": "calcula la probabilidad de no sacar ese color",
+    "D": "divide por las bolitas de los otros colores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_bolitas» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_bolitas"
+  },
+  {
+   "id": "7B-EST-PROB-SM109",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número menor que 5?\\\\[[fig:7B-EST-PROB-Q021]]",
+   "alternativas": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{4}{2}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula la probabilidad de no obtenerlo",
+    "C": "considera un solo caso favorable",
+    "D": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM04",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Al lanzar un dado, la probabilidad de obtener un número primo es:",
+   "alternativas": [
+    "$\\dfrac23$",
+    "$\\dfrac13$",
+    "$\\dfrac16$",
+    "$\\dfrac12$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "cuenta el $1$ como primo",
+    "B": "olvida el $2$",
+    "C": "cuenta un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM22",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $7$ fichas rojas, $5$ azules y $4$ verdes. La probabilidad de sacar una azul es:",
+   "alternativas": [
+    "$\\dfrac{5}{11}$",
+    "$\\dfrac{5}{16}$",
+    "$\\dfrac{1}{3}$",
+    "$5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por las que no son azules",
+    "C": "supone colores equiprobables",
+    "D": "da los casos favorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM40",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se elige al azar una letra de la palabra MATEMÁTICA (sin distinguir tildes). ¿Cuál es la probabilidad de que sea A?",
+   "alternativas": [
+    "$\\dfrac{3}{10}$",
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta una sola A",
+    "C": "usa letras distintas",
+    "D": "redondea"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM41",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una rifa tiene $200$ números y Ana compró $8$. ¿Qué probabilidad tiene de ganar?",
+   "alternativas": [
+    "$8\\%$",
+    "$25\\%$",
+    "$0{,}4\\%$",
+    "$4\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa los números comprados",
+    "B": "divide al revés",
+    "C": "error decimal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM73",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un múltiplo de 3?\\\\[[fig:7B-EST-PROB-P009]]",
+   "alternativas": [
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{4}{8}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula la probabilidad de no obtenerlo",
+    "B": "considera un solo caso favorable",
+    "C": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM74",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un múltiplo de 3?\\\\[[fig:7B-EST-PROB-P013]]",
+   "alternativas": [
+    "$\\dfrac{7}{10}$",
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{3}{10}$",
+    "$\\dfrac{3}{7}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula la probabilidad de no obtenerlo",
+    "B": "considera un solo caso favorable",
+    "D": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM75",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número menor que 5?\\\\[[fig:7B-EST-PROB-P009]]",
+   "alternativas": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{4}{8}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la probabilidad de no obtenerlo",
+    "C": "considera un solo caso favorable",
+    "D": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM76",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número par?\\\\[[fig:7B-EST-PROB-P013]]",
+   "alternativas": [
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{5}{5}$",
+    "$\\dfrac{5}{11}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera un solo caso favorable",
+    "C": "divide los favorables por los desfavorables",
+    "D": "cuenta mal los sectores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM110",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número par?\\\\[[fig:7B-EST-PROB-Q006]]",
+   "alternativas": [
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{6}{6}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{6}{13}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera un solo caso favorable",
+    "B": "divide los favorables por los desfavorables",
+    "D": "cuenta mal los sectores"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM111",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un número mayor que 3?\\\\[[fig:7B-EST-PROB-Q006]]",
+   "alternativas": [
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{9}{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la probabilidad de no obtenerlo",
+    "C": "considera un solo caso favorable",
+    "D": "divide los favorables por los desfavorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_par» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_par"
+  },
+  {
+   "id": "7B-EST-PROB-SM25",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una bolsa tiene $7$ fichas rojas, $7$ azules y $4$ verdes. La probabilidad de sacar una azul es:",
+   "alternativas": [
+    "$\\dfrac{7}{18}$",
+    "$\\dfrac{7}{11}$",
+    "$\\dfrac{1}{3}$",
+    "$7$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por las que no son azules",
+    "C": "supone colores equiprobables",
+    "D": "da los casos favorables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM42",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una urna tiene $5$ bolitas rojas y algunas verdes. Si la probabilidad de sacar roja es $\\dfrac14$, ¿cuántas verdes hay?",
+   "alternativas": [
+    "$20$",
+    "$4$",
+    "$15$",
+    "$5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da el total",
+    "B": "usa el denominador",
+    "D": "iguala"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM05",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La probabilidad $\\dfrac38$ escrita como porcentaje es:",
+   "alternativas": [
+    "$37{,}5\\%$",
+    "$38\\%$",
+    "$3{,}8\\%$",
+    "$0{,}375\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "junta los números",
+    "C": "corre mal la coma",
+    "D": "no multiplica por $100$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM13",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La probabilidad $\\dfrac{1}{4}$ expresada como porcentaje es:",
+   "alternativas": [
+    "$25\\%$",
+    "$1\\%$",
+    "$75\\%$",
+    "$0{,}25$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "escribe el numerador como porcentaje",
+    "C": "da el complemento",
+    "D": "escribe el decimal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM15",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La probabilidad $\\dfrac{3}{4}$ expresada como porcentaje es:",
+   "alternativas": [
+    "$3\\%$",
+    "$25\\%$",
+    "$75\\%$",
+    "$0{,}75$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "escribe el numerador como porcentaje",
+    "B": "da el complemento",
+    "D": "escribe el decimal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM27",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "La probabilidad $\\dfrac{2}{5}$ expresada como porcentaje es:",
+   "alternativas": [
+    "$2\\%$",
+    "$60\\%$",
+    "$40\\%$",
+    "$0{,}4$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "escribe el numerador como porcentaje",
+    "B": "da el complemento",
+    "D": "escribe el decimal"
+   },
+   "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "origen": "generado",
    "verificado": true,
@@ -1122,314 +2636,6 @@
    }
   },
   {
-   "id": "7B-EST-PROB-SM32",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "¿Cuál de estos es un experimento aleatorio?",
-   "alternativas": [
-    "calentar agua a $100^\\circ$C a nivel del mar",
-    "soltar una piedra en el aire",
-    "sumar $2+3$",
-    "sacar una carta de un mazo revuelto"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "es determinista",
-    "B": "es determinista",
-    "C": "es determinista"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM33",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se gira una ruleta con los números del $1$ al $8$. ¿Cuántos elementos tiene el evento «sale un número par mayor que $3$»?",
-   "alternativas": [
-    "$4$",
-    "$5$",
-    "$2$",
-    "$3$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "cuenta todos los pares",
-    "B": "cuenta los mayores que $3$",
-    "C": "olvida el $8$"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM34",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se lanza una moneda y un dado. ¿Cuántos resultados tiene el espacio muestral?",
-   "alternativas": [
-    "$12$",
-    "$8$",
-    "$6$",
-    "$36$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "suma $2+6$",
-    "C": "olvida la moneda",
-    "D": "usa dos dados"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM35",
-   "subtema": "7B-EST-PROB-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Al sacar una bolita de una urna con solo bolitas azules, el evento «sale azul» es:",
-   "alternativas": [
-    "imposible",
-    "seguro",
-    "probable pero no seguro",
-    "aleatorio con probabilidad $\\dfrac12$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "invierte",
-    "C": "no lo reconoce",
-    "D": "asume equiprobabilidad"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM36",
-   "subtema": "7B-EST-PROB-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "En un curso, $18$ de $30$ estudiantes prefieren fútbol. Si se elige uno al azar en otro curso parecido, ¿qué probabilidad experimental se estima?",
-   "alternativas": [
-    "$0{,}18$",
-    "$0{,}3$",
-    "$0{,}6$",
-    "$1{,}67$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "usa el número de casos",
-    "B": "divide mal",
-    "D": "divide al revés"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM37",
-   "subtema": "7B-EST-PROB-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Un dado cargado se lanzó $50$ veces y salió $6$ en $20$ ocasiones. ¿Cuál es la probabilidad experimental de obtener $6$?",
-   "alternativas": [
-    "$20\\%$",
-    "$\\dfrac16$",
-    "$40\\%$",
-    "$2{,}5\\%$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "usa los casos como porcentaje",
-    "B": "usa la teórica",
-    "D": "divide al revés"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM38",
-   "subtema": "7B-EST-PROB-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "¿Por qué la probabilidad experimental puede cambiar de un día a otro para el mismo experimento?",
-   "alternativas": [
-    "porque el experimento cambia",
-    "porque la probabilidad teórica cambia",
-    "no puede cambiar",
-    "porque depende de los resultados obtenidos en cada serie de repeticiones"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "no cambia",
-    "B": "es fija",
-    "C": "desconoce la variabilidad"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM39",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "En una caja hay $4$ chocolates de leche y $6$ de menta. ¿Cuál es la probabilidad de sacar uno de menta?",
-   "alternativas": [
-    "$\\dfrac23$",
-    "$\\dfrac35$",
-    "$\\dfrac25$",
-    "$\\dfrac16$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "divide menta por leche",
-    "C": "da leche",
-    "D": "usa un caso"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM40",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se elige al azar una letra de la palabra MATEMÁTICA (sin distinguir tildes). ¿Cuál es la probabilidad de que sea A?",
-   "alternativas": [
-    "$\\dfrac{3}{10}$",
-    "$\\dfrac{1}{10}$",
-    "$\\dfrac{1}{6}$",
-    "$\\dfrac{1}{3}$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "cuenta una sola A",
-    "C": "usa letras distintas",
-    "D": "redondea"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM41",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Una rifa tiene $200$ números y Ana compró $8$. ¿Qué probabilidad tiene de ganar?",
-   "alternativas": [
-    "$8\\%$",
-    "$25\\%$",
-    "$0{,}4\\%$",
-    "$4\\%$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "usa los números comprados",
-    "B": "divide al revés",
-    "C": "error decimal"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-SM42",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Una urna tiene $5$ bolitas rojas y algunas verdes. Si la probabilidad de sacar roja es $\\dfrac14$, ¿cuántas verdes hay?",
-   "alternativas": [
-    "$20$",
-    "$4$",
-    "$15$",
-    "$5$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "da el total",
-    "B": "usa el denominador",
-    "D": "iguala"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
    "id": "7B-EST-PROB-SM43",
    "subtema": "7B-EST-PROB-04",
    "tipo": "seleccion_multiple",
@@ -1456,6 +2662,149 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM201",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Respecto de la probabilidad clásica, ¿cuál de los siguientes enunciados es \\underline{falso}?",
+   "alternativas": [
+    "La probabilidad de cualquier evento está entre $-1$ y $1$.",
+    "La probabilidad de un evento seguro es $1$.",
+    "La probabilidad de un evento imposible es $0$.",
+    "La suma de las probabilidades de todos los casos elementales es $1$."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "es verdadero",
+    "C": "es verdadero",
+    "D": "es verdadero"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM205",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En una bolsa hay $8$ canicas: $3$ rojas, $2$ verdes y $3$ azules. Si se extrae una al azar, ¿cuál es la probabilidad de que \\textit{no} sea roja?",
+   "alternativas": [
+    "$\\dfrac{5}{8}$",
+    "$\\dfrac{3}{8}$",
+    "$\\dfrac{2}{5}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "da la probabilidad de roja",
+    "C": "compara verdes con no rojas",
+    "D": "compara mal"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM207",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál de las siguientes afirmaciones es una propiedad válida de la probabilidad clásica?",
+   "alternativas": [
+    "La probabilidad de un evento puede ser mayor que $1$ si hay muchos casos favorables.",
+    "La probabilidad de un evento imposible es $1$.",
+    "La probabilidad de un evento está siempre entre $0$ y $1$.",
+    "La suma de los casos favorables y desfavorables siempre es cero."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "nunca supera $1$",
+    "B": "es $0$",
+    "D": "suman el total de casos"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM208",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En una encuesta a $120$ estudiantes sobre su música preferida, el $15\\%$ eligió clásica, el $15\\%$ reggaetón, el $25\\%$ rock y el $45\\%$ pop. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que prefiera rock o pop?",
+   "alternativas": [
+    "$\\dfrac{3}{10}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{7}{10}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma clásica y reggaetón",
+    "B": "redondea a la mitad",
+    "C": "suma mal"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "El gráfico circular de la original se escribió como datos en el enunciado."
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM06",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de lluvia es $35\\%$. La de que no llueva es:",
+   "alternativas": [
+    "$0{,}35$",
+    "$0{,}65$",
+    "$65$",
+    "$1{,}35$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "repite la probabilidad dada",
+    "C": "omite el porcentaje",
+    "D": "suma en vez de restar"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-SM44",
@@ -1486,6 +2835,238 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-SM77",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número impar?\\\\[[fig:7B-EST-PROB-P002]]",
+   "alternativas": [
+    "$60\\%$",
+    "$40\\%$",
+    "$3\\%$",
+    "$20\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula el porcentaje del evento contrario",
+    "C": "usa los casos favorables como porcentaje",
+    "D": "considera un solo sector"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM78",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número impar?\\\\[[fig:7B-EST-PROB-P006]]",
+   "alternativas": [
+    "$5\\%$",
+    "$10\\%$",
+    "$50\\%$",
+    "$60\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa los casos favorables como porcentaje",
+    "B": "considera un solo sector",
+    "D": "convierte mal la fracción a porcentaje"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM79",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número distinto de 1?\\\\[[fig:7B-EST-PROB-P006]]",
+   "alternativas": [
+    "$10\\%$",
+    "$9\\%$",
+    "$100\\%$",
+    "$90\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula el porcentaje del evento contrario",
+    "B": "usa los casos favorables como porcentaje",
+    "C": "convierte mal la fracción a porcentaje"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM80",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número impar?\\\\[[fig:7B-EST-PROB-P017]]",
+   "alternativas": [
+    "$2\\%$",
+    "$50\\%$",
+    "$25\\%$",
+    "$60\\%$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa los casos favorables como porcentaje",
+    "C": "considera un solo sector",
+    "D": "convierte mal la fracción a porcentaje"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM81",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número mayor que 2?\\\\[[fig:7B-EST-PROB-P006]]",
+   "alternativas": [
+    "$80\\%$",
+    "$20\\%$",
+    "$8\\%$",
+    "$10\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula el porcentaje del evento contrario",
+    "C": "usa los casos favorables como porcentaje",
+    "D": "considera un solo sector"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM82",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número mayor que 2?\\\\[[fig:7B-EST-PROB-P017]]",
+   "alternativas": [
+    "$2\\%$",
+    "$25\\%$",
+    "$50\\%$",
+    "$60\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa los casos favorables como porcentaje",
+    "B": "considera un solo sector",
+    "D": "convierte mal la fracción a porcentaje"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM112",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número distinto de 1?\\\\[[fig:7B-EST-PROB-Q007]]",
+   "alternativas": [
+    "$20\\%$",
+    "$4\\%$",
+    "$90\\%$",
+    "$80\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula el porcentaje del evento contrario",
+    "B": "usa los casos favorables como porcentaje",
+    "C": "convierte mal la fracción a porcentaje"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
+   "id": "7B-EST-PROB-SM113",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número mayor que 2?\\\\[[fig:7B-EST-PROB-Q007]]",
+   "alternativas": [
+    "$40\\%$",
+    "$3\\%$",
+    "$60\\%$",
+    "$20\\%$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula el porcentaje del evento contrario",
+    "B": "usa los casos favorables como porcentaje",
+    "D": "considera un solo sector"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_ruleta_pct» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "pb_ruleta_pct"
+  },
+  {
    "id": "7B-EST-PROB-SM45",
    "subtema": "7B-EST-PROB-04",
    "tipo": "seleccion_multiple",
@@ -1512,6 +3093,33 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM07",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Al lanzar dos monedas, la probabilidad de obtener al menos una cara es:",
+   "alternativas": [
+    "$\\dfrac12$",
+    "$\\dfrac14$",
+    "$\\dfrac34$",
+    "$\\dfrac23$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera una moneda",
+    "B": "cuenta solo $CC$",
+    "D": "usa $3$ resultados posibles"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-SM46",
@@ -1570,6 +3178,294 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-SM83",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una moneda ($C$: cara, $S$: sello) y luego se hace un segundo experimento; el diagrama de árbol muestra todos los resultados, que son igualmente probables. ¿Cuál es la probabilidad de obtener $C$ y luego $3$?\\\\[[fig:7B-EST-PROB-P011]]",
+   "alternativas": [
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{3}$",
+    "$6$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma las ramas en vez de multiplicarlas",
+    "C": "considera solo la segunda etapa",
+    "D": "da la cantidad de resultados en vez de la probabilidad"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_arbol» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_arbol"
+  },
+  {
+   "id": "7B-EST-PROB-SM84",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se saca una ficha de una bolsa ($R$: roja, $A$: azul) y luego se hace un segundo experimento; el diagrama de árbol muestra todos los resultados, que son igualmente probables. ¿Cuál es la probabilidad de obtener $R$ y luego $V$?\\\\[[fig:7B-EST-PROB-P015]]",
+   "alternativas": [
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{1}{3}$",
+    "$6$",
+    "$\\dfrac{1}{6}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las ramas en vez de multiplicarlas",
+    "B": "considera solo la segunda etapa",
+    "C": "da la cantidad de resultados en vez de la probabilidad"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «pb_arbol» aprobada por el docente en la página de revisión."
+   },
+   "origen": "graficos_complemento",
+   "plantilla": "pb_arbol"
+  },
+  {
+   "id": "7B-EST-PROB-SM114",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $4$?",
+   "alternativas": [
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "considera las sumas igualmente probables",
+    "C": "divide por $12$",
+    "D": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM115",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $8$?",
+   "alternativas": [
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{5}{12}$",
+    "$\\dfrac{1}{36}$",
+    "$\\dfrac{5}{36}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "considera las sumas igualmente probables",
+    "B": "divide por $12$",
+    "C": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM116",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $7$?",
+   "alternativas": [
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera las sumas igualmente probables",
+    "C": "divide por $12$",
+    "D": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM117",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $10$?",
+   "alternativas": [
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera las sumas igualmente probables",
+    "C": "divide por $12$",
+    "D": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM118",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $6$?",
+   "alternativas": [
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{5}{12}$",
+    "$\\dfrac{1}{36}$",
+    "$\\dfrac{5}{36}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "considera las sumas igualmente probables",
+    "B": "divide por $12$",
+    "C": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM119",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $5$?",
+   "alternativas": [
+    "$\\dfrac{1}{9}$",
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "considera las sumas igualmente probables",
+    "C": "divide por $12$",
+    "D": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM120",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $9$?",
+   "alternativas": [
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{9}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera las sumas igualmente probables",
+    "B": "divide por $12$",
+    "D": "considera un solo caso"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-12-01",
+    "obs": "Plantilla «dos_dados» aprobada por el docente en la página de revisión."
+   },
+   "origen": "ampliacion_120",
+   "plantilla": "dos_dados"
+  },
+  {
+   "id": "7B-EST-PROB-SM08",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Al lanzar dos dados, la probabilidad de que la suma sea $7$ es:",
+   "alternativas": [
+    "$\\dfrac{7}{36}$",
+    "$\\dfrac{1}{11}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac16$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa la suma como casos favorables",
+    "B": "cuenta $11$ sumas posibles",
+    "C": "cuenta solo $3$ pares"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-SM48",
    "subtema": "7B-EST-PROB-05",
    "tipo": "seleccion_multiple",
@@ -1596,6 +3492,34 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-SM18",
+   "subtema": "7B-EST-PROB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza un dado $300$ veces. ¿Cuántas veces se espera obtener un $6$?",
+   "alternativas": [
+    "$6$",
+    "$50$",
+    "$150$",
+    "$250$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "da el número de caras",
+    "C": "supone probabilidad $\\frac12$",
+    "D": "calcula los que no son $6$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-SM49",
@@ -1626,6 +3550,88 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-SM09",
+   "subtema": "7B-EST-PROB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una moneda se lanza $10$ veces y sale cara $7$ veces. Se puede afirmar que:",
+   "alternativas": [
+    "es normal; con más lanzamientos la frecuencia se acercará a $0{,}5$",
+    "la moneda está cargada",
+    "la probabilidad de cara es $0{,}7$",
+    "el próximo será sello"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "concluye con pocos datos",
+    "C": "confunde frecuencia con probabilidad",
+    "D": "cree en la «memoria» de la moneda"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM23",
+   "subtema": "7B-EST-PROB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se lanza un dado $120$ veces. ¿Cuántas veces se espera obtener un $6$?",
+   "alternativas": [
+    "$6$",
+    "$60$",
+    "$20$",
+    "$100$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da el número de caras",
+    "B": "supone probabilidad $\\frac12$",
+    "D": "calcula los que no son $6$"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM10",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza un dado $60$ veces. ¿Cuántas veces se espera obtener un número par?",
+   "alternativas": [
+    "$10$",
+    "$30$",
+    "$3$",
+    "$20$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa $\\frac16$",
+    "C": "cuenta los pares del dado",
+    "D": "usa $\\frac13$"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-SM50",
    "subtema": "7B-EST-PROB-07",
    "tipo": "seleccion_multiple",
@@ -1654,6 +3660,79 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-SM210",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En una urna con fichas azules, blancas, rojas y verdes, la probabilidad de sacar una ficha azul o blanca es $0{,}4$. Si hay $15$ fichas y $7$ son verdes, ¿cuántas fichas son rojas?",
+   "alternativas": [
+    "$2$",
+    "$4$",
+    "$3$",
+    "$5$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta mal",
+    "C": "resta mal",
+    "D": "olvida restar las verdes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "evaluaciones_docente",
+   "fuente": "Evaluación N°3 Probabilidad, 3° y 4° medio"
+  },
+  {
+   "id": "7B-EST-PROB-SM11",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con dos dados, Carla gana si la suma es $7$ y Diego si es $6$ u $8$. ¿Qué se puede afirmar?",
+   "alternativas": [
+    "Carla tiene más probabilidad",
+    "El juego es justo",
+    "Diego tiene más probabilidad de ganar",
+    "Nadie puede ganar"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "compara $7$ con $6$ y $8$ por separado",
+    "B": "no cuenta los casos",
+    "D": "no entiende el juego"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-VF01",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Obtener un número menor que $7$ al lanzar un dado común es un evento seguro.",
+   "valor": true,
+   "justificacion": "Todos los resultados posibles son menores que $7$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-VF12",
    "subtema": "7B-EST-PROB-01",
    "tipo": "verdadero_falso",
@@ -1672,6 +3751,42 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-VF09",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Una probabilidad puede ser $1{,}5$.",
+   "valor": false,
+   "justificacion": "Toda probabilidad está entre $0$ y $1$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-VF10",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Después de tres caras seguidas, es más probable que salga sello.",
+   "valor": false,
+   "justificacion": "Cada lanzamiento es independiente.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-VF13",
    "subtema": "7B-EST-PROB-01",
    "tipo": "verdadero_falso",
@@ -1688,6 +3803,24 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-VF06",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Si se lanza una moneda muchas veces, la frecuencia relativa de cara se acerca a $\\frac12$.",
+   "valor": true,
+   "justificacion": "Es la ley de los grandes números.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-VF14",
@@ -1726,6 +3859,23 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-VF02",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si una chinche puede caer de dos formas, la probabilidad de cada una es $\\dfrac12$.",
+   "valor": false,
+   "justificacion": "Las dos formas no son igualmente probables; Laplace no aplica.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-VF16",
    "subtema": "7B-EST-PROB-03",
    "tipo": "verdadero_falso",
@@ -1742,6 +3892,23 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-VF03",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Una probabilidad puede ser mayor que $1$.",
+   "valor": false,
+   "justificacion": "Toda probabilidad está entre $0$ y $1$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-VF17",
@@ -1762,6 +3929,24 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-VF07",
+   "subtema": "7B-EST-PROB-05",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Al lanzar dos dados, la suma $7$ es la más probable.",
+   "valor": true,
+   "justificacion": "Tiene $6$ de los $36$ casos.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-VF18",
    "subtema": "7B-EST-PROB-05",
    "tipo": "verdadero_falso",
@@ -1778,6 +3963,40 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-VF05",
+   "subtema": "7B-EST-PROB-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Al aumentar las repeticiones, la frecuencia relativa se acerca a la probabilidad teórica.",
+   "valor": true,
+   "justificacion": "Es la ley de los grandes números.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-VF04",
+   "subtema": "7B-EST-PROB-06",
+   "tipo": "verdadero_falso",
+   "dificultad": "M",
+   "enunciado": "Si una moneda salió cara cinco veces seguidas, es más probable que la próxima sea sello.",
+   "valor": false,
+   "justificacion": "Cada lanzamiento es independiente: sigue siendo $\\frac12$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-VF19",
@@ -1798,6 +4017,42 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-VF08",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Al lanzar dos monedas, el espacio muestral tiene $3$ resultados.",
+   "valor": false,
+   "justificacion": "Son $4$: CC, CS, SC, SS.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "7B-EST-PROB-VF11",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "verdadero_falso",
+   "dificultad": "B",
+   "enunciado": "Si un evento es imposible, su probabilidad es $0$.",
+   "valor": true,
+   "justificacion": "No tiene casos favorables.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "generado",
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-VF20",
    "subtema": "7B-EST-PROB-07",
    "tipo": "verdadero_falso",
@@ -1806,41 +4061,6 @@
    "valor": true,
    "justificacion": "Son eventos complementarios.",
    "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-TP03",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "terminos_pareados",
-   "dificultad": "M",
-   "enunciado": "Bolsa con $3$ rojas, $5$ azules y $2$ verdes. Relaciona.",
-   "columna_a": [
-    "$P(\\text{roja})$",
-    "$P(\\text{azul})$",
-    "$P(\\text{verde})$",
-    "$P(\\text{no verde})$"
-   ],
-   "columna_b": [
-    "$\\dfrac45$",
-    "$\\dfrac15$",
-    "$\\dfrac{3}{10}$",
-    "$\\dfrac35$",
-    "$\\dfrac12$"
-   ],
-   "pares": {
-    "1": "c",
-    "2": "e",
-    "3": "b",
-    "4": "a"
-   },
-   "habilidad": "Representar",
    "habilidad_verificada": false,
    "verificado": true,
    "revision": {
@@ -1886,6 +4106,37 @@
    "origen": "ampliacion_bancos"
   },
   {
+   "id": "7B-EST-PROB-TP02",
+   "subtema": "7B-EST-PROB-01",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Relaciona cada evento al lanzar un dado con su clasificación.",
+   "columna_a": [
+    "obtener $7$",
+    "obtener un número natural",
+    "obtener un $4$"
+   ],
+   "columna_b": [
+    "seguro",
+    "posible",
+    "imposible",
+    "cierto e imposible"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "a",
+    "3": "b"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
    "id": "7B-EST-PROB-TP05",
    "subtema": "7B-EST-PROB-02",
    "tipo": "terminos_pareados",
@@ -1916,6 +4167,107 @@
     "obs": ""
    },
    "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-TP03",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "terminos_pareados",
+   "dificultad": "M",
+   "enunciado": "Bolsa con $3$ rojas, $5$ azules y $2$ verdes. Relaciona.",
+   "columna_a": [
+    "$P(\\text{roja})$",
+    "$P(\\text{azul})$",
+    "$P(\\text{verde})$",
+    "$P(\\text{no verde})$"
+   ],
+   "columna_b": [
+    "$\\dfrac45$",
+    "$\\dfrac15$",
+    "$\\dfrac{3}{10}$",
+    "$\\dfrac35$",
+    "$\\dfrac12$"
+   ],
+   "pares": {
+    "1": "c",
+    "2": "e",
+    "3": "b",
+    "4": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-TP10",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "terminos_pareados",
+   "dificultad": "A",
+   "enunciado": "Ruleta con $12$ sectores iguales numerados del $1$ al $12$. Relaciona.",
+   "columna_a": [
+    "múltiplo de $4$",
+    "número primo",
+    "divisor de $12$"
+   ],
+   "columna_b": [
+    "$\\dfrac12$",
+    "$\\dfrac14$",
+    "$\\dfrac{5}{12}$",
+    "$\\dfrac13$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "c",
+    "3": "a"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "ampliacion_bancos"
+  },
+  {
+   "id": "7B-EST-PROB-TP01",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "terminos_pareados",
+   "dificultad": "B",
+   "enunciado": "Relaciona cada probabilidad con su porcentaje.",
+   "columna_a": [
+    "$\\dfrac14$",
+    "$\\dfrac15$",
+    "$0{,}6$",
+    "$\\dfrac38$"
+   ],
+   "columna_b": [
+    "$20\\%$",
+    "$25\\%$",
+    "$38\\%$",
+    "$60\\%$",
+    "$37{,}5\\%$"
+   ],
+   "pares": {
+    "1": "b",
+    "2": "a",
+    "3": "d",
+    "4": "e"
+   },
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   },
   {
    "id": "7B-EST-PROB-TP06",
@@ -2033,38 +4385,6 @@
    "pares": {
     "1": "c",
     "2": "d",
-    "3": "a"
-   },
-   "habilidad": "Representar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "ampliacion_bancos"
-  },
-  {
-   "id": "7B-EST-PROB-TP10",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "terminos_pareados",
-   "dificultad": "A",
-   "enunciado": "Ruleta con $12$ sectores iguales numerados del $1$ al $12$. Relaciona.",
-   "columna_a": [
-    "múltiplo de $4$",
-    "número primo",
-    "divisor de $12$"
-   ],
-   "columna_b": [
-    "$\\dfrac12$",
-    "$\\dfrac14$",
-    "$\\dfrac{5}{12}$",
-    "$\\dfrac13$"
-   ],
-   "pares": {
-    "1": "b",
-    "2": "c",
     "3": "a"
    },
    "habilidad": "Representar",

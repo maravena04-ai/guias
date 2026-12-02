@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (1.8,0.55) {$C$};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (1.8,-0.55) {$S$};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n1_0_0) at (3.6,0.825) {$C$};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (3.6,0.275) {$S$};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_1_0) at (3.6,-0.275) {$C$};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (3.6,-0.825) {$S$};
+  \draw (n0_0_1) -- (n1_1_1);
+\end{tikzpicture}\end{center}

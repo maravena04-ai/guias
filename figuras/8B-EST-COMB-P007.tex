@@ -1,0 +1,23 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \fill[azul!50, draw=white, line width=1pt] (0,0) -- (90:0.95) arc[start angle=90, end angle=-30, radius=0.95] -- cycle;
+  \node at (30:0.589) {$1$};
+  \fill[naranjo!50, draw=white, line width=1pt] (0,0) -- (-30:0.95) arc[start angle=-30, end angle=-150, radius=0.95] -- cycle;
+  \node at (-90:0.589) {$2$};
+  \fill[verde!50, draw=white, line width=1pt] (0,0) -- (-150:0.95) arc[start angle=-150, end angle=-270, radius=0.95] -- cycle;
+  \node at (-210:0.589) {$3$};
+  \draw[line width=0.6pt] (0,0) circle (0.95);
+  \draw[-{Latex[length=2mm]}, line width=1.2pt] (0,0) -- (30:0.712);
+  \fill (0,0) circle (0.06);
+\end{tikzpicture}\qquad \begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \fill[morado!50, draw=white, line width=1pt] (0,0) -- (90:0.95) arc[start angle=90, end angle=0, radius=0.95] -- cycle;
+  \node at (45:0.589) {$A$};
+  \fill[verde!50, draw=white, line width=1pt] (0,0) -- (0:0.95) arc[start angle=0, end angle=-90, radius=0.95] -- cycle;
+  \node at (-45:0.589) {$B$};
+  \fill[naranjo!50, draw=white, line width=1pt] (0,0) -- (-90:0.95) arc[start angle=-90, end angle=-180, radius=0.95] -- cycle;
+  \node at (-135:0.589) {$C$};
+  \fill[azul!50, draw=white, line width=1pt] (0,0) -- (-180:0.95) arc[start angle=-180, end angle=-270, radius=0.95] -- cycle;
+  \node at (-225:0.589) {$D$};
+  \draw[line width=0.6pt] (0,0) circle (0.95);
+  \draw[-{Latex[length=2mm]}, line width=1.2pt] (0,0) -- (30:0.712);
+  \fill (0,0) circle (0.06);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,791 @@
+\documentclass[11pt]{article}
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificación de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuración
+
+% --- Matemáticas ---
+\usepackage{amsmath}    % Estructuras matemáticas
+\usepackage{amssymb}    % Símbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en fórmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}     % Márgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de página
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas múltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gestión avanzada de colores (antes de gráficos)
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Imágenes
+\usepackage{pgfplots}            % Gráficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gráficos
+\usepackage{tikz}                % Gráficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gráficos
+\usetikzlibrary{calc,angles,arrows.meta,decorations.markings,decorations.pathreplacing,babel} % Geometría
+\usepackage{pgf-pie}             % Gráficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+% --- Otras Funcionalidades ---
+\usepackage{datetime2}  % Fechas y horas
+\usepackage{mathrsfs}   % Letras matemáticas adicionales
+\usepackage{siunitx}    % Manejo de unidades
+\usepackage{makeidx}    % Índices
+\makeindex              % Crear índice
+\usepackage{needspace}  % Evita cortar figuras y tablas entre páginas
+\usepackage{float}      % Tablas en la posición exacta [H]
+\setlength{\emergencystretch}{2em} % Evita líneas que se salen del margen
+
+% Definir color de fondo
+\definecolor{portadaColor}{HTML}{b5ead7}
+
+% Definir márgenes según las dimensiones dadas
+\setpapersize{A4}
+\setmargins{2.5cm}       % margen izquierdo
+{1cm}                        % margen superior
+{16cm}                      % anchura del texto
+{23.42cm}                    % altura del texto
+{8 pt}                           % altura de los encabezados
+{1.3 cm}                           % espacio entre el texto y los encabezados
+{4 pt}                             % altura del pie de pgina
+{0.5cm}
+
+% --- Paleta de colores ---
+\definecolor{azul}{HTML}{1F5FA8}    \definecolor{azulC}{HTML}{C9DDF4}
+\definecolor{rojo}{HTML}{C0392B}    \definecolor{rojoC}{HTML}{FBE6E3}
+\definecolor{verde}{HTML}{1E8449}   \definecolor{verdeC}{HTML}{E2F4E8}
+\definecolor{naranjo}{HTML}{D35400} \definecolor{naranjoC}{HTML}{FDEEDC}
+\definecolor{morado}{HTML}{7D3C98}  \definecolor{moradoC}{HTML}{F1E5F7}
+\definecolor{turquesa}{HTML}{117A8B}\definecolor{turquesaC}{HTML}{DFF3F6}
+\definecolor{amarillo}{HTML}{FFF6D5}
+
+% --- Títulos de sección en color ---
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\sffamily\color{azul}}{\thesection}{0.8em}{}[{\color{azul}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{turquesa}}{\thesubsection}{0.8em}{}
+
+% --- Cajas de color para definiciones, teoremas, ejemplos ---
+\usepackage[most]{tcolorbox}
+\newtheoremstyle{caja}{2pt}{2pt}{}{}{\bfseries\sffamily}{.}{0.5em}{}
+\theoremstyle{caja}
+\newtheorem{definicion}{\textcolor{azul}{Definición}}[section]
+\newtheorem{teorema}[definicion]{\textcolor{rojo}{Teorema}}
+\newtheorem{propiedad}[definicion]{\textcolor{verde}{Propiedad}}
+\newtheorem{corolario}[definicion]{\textcolor{morado}{Corolario}}
+\newtheorem*{observacion}{\textcolor{turquesa}{Observación}}
+\newtheorem{ejemplo}[definicion]{\textcolor{naranjo}{Ejemplo}}
+\tcbset{cajabase/.style={enhanced, breakable, boxrule=0pt, leftrule=3.5pt, arc=2pt, outer arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt}}
+\tcolorboxenvironment{definicion}{cajabase, colback=azulC, colframe=azul}
+\tcolorboxenvironment{teorema}{cajabase, colback=rojoC, colframe=rojo}
+\tcolorboxenvironment{propiedad}{cajabase, colback=verdeC, colframe=verde}
+\tcolorboxenvironment{corolario}{cajabase, colback=moradoC, colframe=morado}
+\tcolorboxenvironment{observacion}{cajabase, colback=turquesaC, colframe=turquesa}
+\tcolorboxenvironment{ejemplo}{cajabase, colback=naranjoC!60, colframe=naranjo}
+\renewcommand{\qedsymbol}{\textcolor{rojo}{$\blacksquare$}}
+\renewcommand{\proofname}{\textcolor{rojo}{\textbf{Demostración}}}
+\newcommand{\paso}[1]{\par\smallskip\noindent\textcolor{naranjo}{\textbf{\sffamily Paso #1:}}\ }
+\newcommand{\solucion}{\par\smallskip\noindent\textcolor{turquesa}{\textbf{\sffamily Solución.}}\ }
+\newcounter{niv}
+\newcommand{\nivel}[1]{\stepcounter{niv}\par\medskip\noindent
+  \ifcase\value{niv}\or\def\colniv{verde}\or\def\colniv{azul}\or\def\colniv{naranjo}\else\def\colniv{rojo}\fi
+  \begin{tcolorbox}[enhanced, colback=\colniv, colframe=\colniv, arc=3pt, boxrule=0pt, left=6pt, top=3pt, bottom=3pt, before skip=6pt, after skip=6pt]
+  \color{white}\large\bfseries\sffamily #1\end{tcolorbox}}
+\newcommand{\explicacion}[1]{\begin{tcolorbox}[enhanced, breakable, colback=amarillo, colframe=naranjo, boxrule=1pt, arc=4pt,
+  title={\sffamily\bfseries ¿Qué significa?}, coltitle=white, colbacktitle=naranjo, before skip=10pt, after skip=10pt]#1\end{tcolorbox}}
+
+% --- Utilidades para ejercicios ---
+\newcommand{\resp}{\underline{\hspace{2cm}}}                 % línea de respuesta
+\newcommand{\cuadro}[1][3cm]{{\setlength{\fboxrule}{0.8pt}\fcolorbox{azul!70}{azulC!35}{\makebox[14cm]{\rule{0cm}{#1}}}}} % cuadro de desarrollo
+
+% --- Estilos de figuras (sobrios) ---
+\tikzset{
+  fig/.style={thick, draw=azul!70!black, fill=azul!15},
+  img/.style={thick, draw=rojo!70!black, fill=rojo!20},
+  aux/.style={dashed, thin, naranjo},
+  pto/.style={circle, fill, inner sep=1.2pt},
+  vec/.style={-{Latex[length=2.5mm]}, thick, azul},
+  ang/.style={draw=rojo, thick, angle radius=#1}, ang/.default=5mm,
+  angf/.style={draw=naranjo!80!black, fill=naranjo!45, angle radius=#1}, angf/.default=5mm,
+  oculta/.style={dashed, thin},
+  paralela/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}},
+  paralela/.default=0.55,
+  l1/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (0,-3pt) -- (0,3pt);}}},
+  l2/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-1.5pt,-3pt) -- (-1.5pt,3pt) (1.5pt,-3pt) -- (1.5pt,3pt);}}},
+  l3/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw[thick, solid] (-3pt,-3pt) -- (-3pt,3pt) (0,-3pt) -- (0,3pt) (3pt,-3pt) -- (3pt,3pt);}}}
+}
+% ángulo recto en el vértice #2, entre #1 y #3
+\newcommand{\recto}[3]{\path ($(#2)!0.22cm!(#1)$) coordinate (rr1) ($(#2)!0.22cm!(#3)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(#2)$) -- (rr2);}
+% plano cartesiano con cuadrícula: \plano{xmin}{xmax}{ymin}{ymax}
+\newcommand{\plano}[4]{%
+  \draw[gray!30, very thin] (#1-0.4,#3-0.4) grid (#2+0.4,#4+0.4);
+  \draw[-{Latex[length=2mm]}, thick] (#1-0.6,0) -- (#2+0.7,0) node[right] {\small $x$};
+  \draw[-{Latex[length=2mm]}, thick] (0,#3-0.6) -- (0,#4+0.7) node[above] {\small $y$};
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else \draw (\i,-0.08) -- (\i,0.08); \node[below, font=\scriptsize, inner sep=2pt] at (\i,0) {$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else \draw (-0.08,\i) -- (0.08,\i); \node[left, font=\scriptsize, inner sep=2pt] at (0,\i) {$\i$};\fi}
+  \node[below left, font=\scriptsize, inner sep=2pt] at (0,0) {$0$};
+}
+
+\begin{document}
+
+	\pagestyle{fancy}
+        \fancyhf{}
+        \rfoot{\thepage}
+        \lhead{\IfFileExists{cabecera_logo-1.png}{\includegraphics[width=4cm]{cabecera_logo-1.png}}{}} % Ruta de tu logo y su ancho
+        \renewcommand{\headrulewidth}{0pt}
+	\begin{flushleft} \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+		\textsf{{\large Departamento de Matem\'atica} {\hfill {\small \textbf{Temuco},  \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.}
+	\end{flushleft}
+
+	\begin{center}
+		\textsf{\textbf{\Large\color{azul} Ficha de trabajo N$^\circ$10: Vectores en el plano}}\\
+			\vspace{1ex}
+	\end{center}
+
+     \begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6.5cm}\textbf{Rut:}\hspace{3cm}\textbf{Curso:}}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+    \item Comprender la definición de \textbf{vector} y sus características: \textbf{módulo}, \textbf{dirección} y \textbf{sentido}.
+    \item Representar vectores en el plano cartesiano mediante sus \textbf{componentes}.
+    \item Sumar y restar vectores de forma \textbf{gráfica} y \textbf{analítica}, reconociendo sus propiedades.
+    \item Multiplicar y dividir vectores por un \textbf{escalar} e interpretar geométricamente el resultado.
+    \item Resolver problemas con \textbf{combinaciones lineales} de vectores.
+\end{itemize}
+\bigskip
+
+\section{Magnitudes escalares y vectoriales}
+
+\begin{definicion}[Escalar y vector]
+Una magnitud \textbf{escalar} queda completamente determinada por un número y su unidad (temperatura, masa, tiempo, área). Una magnitud \textbf{vectorial} necesita, además, una \textbf{dirección} y un \textbf{sentido} (desplazamiento, velocidad, fuerza). Las magnitudes vectoriales se representan mediante \textbf{vectores}.
+\end{definicion}
+
+\explicacion{Si alguien dice ``camina $3$ cuadras'', no sabemos dónde terminará. Si dice ``camina $3$ cuadras \textbf{hacia el norte}'', sí. La primera información es un escalar (solo un número); la segunda es un \textbf{vector}: tiene tamaño ($3$ cuadras), dirección (norte--sur) y sentido (hacia el norte). Los vectores se usan para representar desplazamientos, velocidades, fuerzas y, como en la guía de isometrías, traslaciones.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[gray!30, very thin] (-0.4,-0.4) grid (12.4,3.4);
+  \node[pto] at (2,0) {}; \draw[vec] (2,0) -- (2,3); \node[left, font=\scriptsize] at (2,1.5) {$3$ al norte};
+  \draw[vec] (2,0) -- (5,0); \node[below, font=\scriptsize] at (3.5,0) {$3$ al este};
+  \draw[vec] (8,3) -- (8,0); \node[right, font=\scriptsize] at (8,1.5) {$3$ al sur};
+  \draw[vec] (10,0) -- (12,2.2); \node[right, font=\scriptsize] at (11,0.6) {$3$ al noreste};
+\end{tikzpicture}
+
+\small\textit{Los cuatro desplazamientos miden $3$ unidades, pero son vectores distintos.}
+\end{center}
+
+\section{Definición de vector}
+
+\begin{definicion}[Vector]
+Un \textbf{vector} $\overrightarrow{AB}$ es un \textbf{segmento dirigido}: un segmento en el que se distingue un punto de \textbf{origen} $A$ y un punto \textbf{final} o extremo $B$. Se representa con una flecha y se denota $\overrightarrow{AB}$ o con una letra minúscula con flecha: $\vec u$, $\vec v$, $\vec w$.
+\end{definicion}
+
+\begin{definicion}[Características de un vector]
+Todo vector no nulo tiene:
+\begin{enumerate}[A)]
+    \item \textbf{Módulo} (o magnitud): la longitud del segmento. Se denota $|\vec v|$ o $\|\vec v\|$ y siempre es mayor o igual a $0$.
+    \item \textbf{Dirección}: la recta que lo contiene (o cualquier recta paralela a ella). Se puede indicar con el ángulo $\theta$ que forma con el eje $X$.
+    \item \textbf{Sentido}: la orientación de la flecha, de $A$ hacia $B$. Cada dirección tiene dos sentidos.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,2);
+  \draw[aux] (-0.8,-0.4) -- (5,2.5) node[right, font=\footnotesize] {dirección};
+  \draw[vec, very thick] (A) -- (B);
+  \node[pto] at (A) {}; \node[below left] at (A) {$A$ (origen)}; \node[above] at (B) {$B$ (extremo)};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0.25,-0.35) -- (4.25,1.65) node[midway, below right=3pt, font=\footnotesize] {módulo $|\vec v|$};
+  \node[above left] at (2,1) {$\vec v=\overrightarrow{AB}$};
+  \draw (1,0) arc (0:26.6:1); \draw[aux] (0,0) -- (1.5,0); \node[font=\scriptsize] at (13:1.3) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}[Componentes de un vector]
+En el plano cartesiano, el vector que va de $A(x_1,y_1)$ a $B(x_2,y_2)$ tiene \textbf{componentes}
+\[
+\overrightarrow{AB}=(x_2-x_1,\ y_2-y_1) \qquad \text{(``extremo menos origen'')}.
+\]
+Si $\vec v=(a,b)$, la primera componente $a$ es el desplazamiento \textbf{horizontal} y la segunda $b$ el desplazamiento \textbf{vertical}. El vector que tiene su origen en $O(0,0)$ y su extremo en $P(a,b)$ se llama \textbf{vector posición} de $P$.
+\end{definicion}
+
+\begin{teorema}[Módulo y dirección]
+Si $\vec v=(a,b)$, entonces
+\[
+|\vec v|=\sqrt{a^2+b^2}, \qquad \text{y si } a\neq0: \ \tan\theta=\frac{b}{a}.
+\]
+\end{teorema}
+\begin{proof}
+Las componentes $|a|$ y $|b|$ son los catetos de un triángulo rectángulo cuya hipotenusa es el vector. Por el Teorema de Pitágoras, $|\vec v|^2=a^2+b^2$.
+\end{proof}
+
+\begin{definicion}[Vectores especiales]
+\mbox{}
+\begin{enumerate}[A)]
+    \item \textbf{Vectores iguales}: tienen igual módulo, dirección y sentido, es decir, \textbf{iguales componentes}: $(a,b)=(c,d)\iff a=c$ y $b=d$. Un vector puede dibujarse en cualquier lugar del plano sin cambiar (vector libre).
+    \item \textbf{Vector nulo}: $\vec 0=(0,0)$, de módulo $0$.
+    \item \textbf{Vector opuesto} de $\vec v=(a,b)$: $-\vec v=(-a,-b)$; tiene igual módulo y dirección, pero sentido contrario. Además $\overrightarrow{BA}=-\overrightarrow{AB}$.
+    \item \textbf{Vector unitario}: vector de módulo $1$. Los vectores unitarios canónicos son $\hat\imath=(1,0)$ y $\hat\jmath=(0,1)$.
+    \item \textbf{Vectores paralelos} (o colineales): tienen la misma dirección.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \plano{-2}{8}{-1}{6}
+  \draw[vec] (1,1) -- (5,4);
+  \draw[thick, dashed] (1,1) -- (5,1) node[pos=0.7, below, font=\scriptsize] {$5-1=4$};
+  \draw[thick, dashed] (5,1) -- (5,4) node[midway, right, font=\scriptsize] {$4-1=3$};
+  \node[pto, label={[font=\scriptsize]below right:$A(1,1)$}] at (1,1) {};
+  \node[pto, label={[font=\scriptsize]above:$B(5,4)$}] at (5,4) {};
+  \draw[vec, gray] (0,0) -- (4,3);
+  \draw[vec, gray] (-2,3) -- (2,6); \draw[vec, gray] (4,0) -- (8,3);
+\end{tikzpicture}
+\hspace{0.5cm}
+\parbox[b]{6.8cm}{$\overrightarrow{AB}=(5-1,\ 4-1)=(4,3)$ y $|\overrightarrow{AB}|=\sqrt{16+9}=5$.
+
+\medskip
+Todas las flechas del dibujo representan el \textbf{mismo vector} $(4,3)$: tienen iguales componentes. La que parte del origen es el vector posición de $(4,3)$.
+\medskip}
+\end{center}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item De $P(-2,5)$ a $Q(4,-3)$: $\overrightarrow{PQ}=(6,-8)$, $|\overrightarrow{PQ}|=\sqrt{36+64}=10$ y $\overrightarrow{QP}=(-6,8)$.
+    \item Si $\overrightarrow{AB}=(3,-2)$ y $A(-1,4)$, entonces $B=(-1+3,\ 4-2)=(2,2)$.
+    \item $(2x,\ 5)=(8,\ y-1)$ implica $x=4$ e $y=6$.
+\end{enumerate}
+
+\begin{ejemplo}[Leer componentes en una cuadrícula]
+Escribir las componentes y el módulo de los vectores de la figura.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!30, very thin] (-0.4,-0.4) grid (14.4,4.4);
+  \draw[vec] (0,0) -- (3,4) node[midway, left, font=\scriptsize] {$\vec a$};
+  \draw[vec] (5,3) -- (9,1) node[midway, above, font=\scriptsize] {$\vec b$};
+  \draw[vec] (11,4) -- (11,0) node[midway, left, font=\scriptsize] {$\vec c$};
+  \draw[vec] (14,1) -- (12,2) node[midway, above, font=\scriptsize] {$\vec d$};
+\end{tikzpicture}
+\end{center}
+\solucion Se cuenta desde el origen hasta la punta de cada flecha: horizontal (derecha $+$, izquierda $-$) y vertical (arriba $+$, abajo $-$).
+
+\paso{1} $\vec a=(3,4)$, $|\vec a|=\sqrt{9+16}=5$. \quad $\vec b=(4,-2)$, $|\vec b|=\sqrt{20}=2\sqrt5$.
+
+\paso{2} $\vec c=(0,-4)$, $|\vec c|=4$. \quad $\vec d=(-2,1)$, $|\vec d|=\sqrt5$.
+
+\paso{3} Observa que $\vec b=-2\vec d$: son vectores \textbf{paralelos} de sentidos contrarios.
+\end{ejemplo}
+
+\begin{ejemplo}[Dirección de un vector]
+Calcular el ángulo que forma $\vec v=(3,3)$ con el eje $X$.
+\solucion $\tan\theta=\dfrac{3}{3}=1$, por lo que $\theta=45^\circ$. El vector apunta en la dirección de la bisectriz del primer cuadrante.
+\end{ejemplo}
+
+\section{Adición de vectores}
+
+\begin{definicion}[Suma de vectores]
+Si $\vec u=(a,b)$ y $\vec v=(c,d)$, su \textbf{suma} (o vector resultante) es
+\[
+\vec u+\vec v=(a+c,\ b+d).
+\]
+Gráficamente se obtiene por uno de los siguientes métodos:
+\begin{enumerate}[A)]
+    \item \textbf{Método del triángulo} (punta con cola): se dibuja $\vec v$ a partir del extremo de $\vec u$; la resultante va desde el origen de $\vec u$ hasta el extremo de $\vec v$. Equivale a la \textbf{relación de Chasles}: $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.
+    \item \textbf{Método del paralelogramo}: se dibujan $\vec u$ y $\vec v$ desde un mismo origen y se completa el paralelogramo; la resultante es la \textbf{diagonal} que parte del origen común.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[gray!30, very thin] (-0.4,-0.4) grid (5.4,4.4);
+  \draw[vec] (0,0) -- (4,1) node[midway, below, font=\scriptsize] {$\vec u$};
+  \draw[vec] (4,1) -- (5,4) node[midway, right, font=\scriptsize] {$\vec v$};
+  \draw[vec, very thick] (0,0) -- (5,4) node[midway, above left, font=\scriptsize] {$\vec u+\vec v$};
+  \node at (2.5,-1.1) {\small Método del triángulo};
+  \begin{scope}[xshift=8cm]
+    \draw[gray!30, very thin] (-0.4,-0.4) grid (5.4,4.4);
+    \draw[aux] (4,1) -- (5,4); \draw[aux] (1,3) -- (5,4);
+    \draw[vec] (0,0) -- (4,1) node[midway, below, font=\scriptsize] {$\vec u$};
+    \draw[vec] (0,0) -- (1,3) node[midway, left, font=\scriptsize] {$\vec v$};
+    \draw[vec, very thick] (0,0) -- (5,4) node[pos=0.6, below right, font=\scriptsize] {$\vec u+\vec v$};
+    \node at (2.5,-1.1) {\small Método del paralelogramo};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Propiedad de la suma} & \textbf{Expresión} \\
+        \hline
+        Clausura & $\vec u+\vec v$ es un vector del plano \\
+        \hline
+        Conmutativa & $\vec u+\vec v=\vec v+\vec u$ \\
+        \hline
+        Asociativa & $(\vec u+\vec v)+\vec w=\vec u+(\vec v+\vec w)$ \\
+        \hline
+        Elemento neutro & $\vec v+\vec 0=\vec v$ \\
+        \hline
+        Elemento opuesto & $\vec v+(-\vec v)=\vec 0$ \\
+        \hline
+        Desigualdad triangular & $|\vec u+\vec v|\leq|\vec u|+|\vec v|$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{observacion}
+En general los \textbf{módulos no se suman}: $|\vec u+\vec v|=|\vec u|+|\vec v|$ solo cuando $\vec u$ y $\vec v$ tienen la misma dirección y el mismo sentido.
+\end{observacion}
+
+\textbf{Ejemplo:} Con $\vec u=(4,1)$ y $\vec v=(1,3)$: $\vec u+\vec v=(5,4)$. Además $|\vec u|=\sqrt{17}\approx4{,}12$, $|\vec v|=\sqrt{10}\approx3{,}16$ y $|\vec u+\vec v|=\sqrt{41}\approx6{,}40<7{,}28$.
+
+\begin{ejemplo}[Polígono de vectores]
+Un excursionista camina $\vec d_1=(4,1)$ km, luego $\vec d_2=(1,3)$ km y luego $\vec d_3=(-3,2)$ km. ¿Cuál es su desplazamiento total y a qué distancia quedó del inicio?
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[gray!30, very thin] (-0.4,-0.4) grid (5.4,6.4);
+  \draw[vec] (0,0) -- (4,1) node[midway, below, font=\scriptsize] {$\vec d_1$};
+  \draw[vec] (4,1) -- (5,4) node[midway, right, font=\scriptsize] {$\vec d_2$};
+  \draw[vec] (5,4) -- (2,6) node[midway, above right, font=\scriptsize] {$\vec d_3$};
+  \draw[vec, very thick, dashed] (0,0) -- (2,6) node[midway, left, font=\scriptsize] {$\vec d$};
+  \node[pto] at (0,0) {}; \node[below left, font=\scriptsize] at (0,0) {inicio};
+\end{tikzpicture}
+\end{center}
+\solucion
+\paso{1} Se colocan los vectores uno a continuación del otro (punta con cola).
+
+\paso{2} $\vec d=\vec d_1+\vec d_2+\vec d_3=(4+1-3,\ 1+3+2)=(2,6)$.
+
+\paso{3} Distancia al inicio: $|\vec d|=\sqrt{4+36}=\sqrt{40}=2\sqrt{10}\approx6{,}3$ km, aunque caminó $\sqrt{17}+\sqrt{10}+\sqrt{13}\approx10{,}9$ km.
+\end{ejemplo}
+
+\begin{ejemplo}[Bote en un río]
+Un bote avanza a $4$ m/s perpendicularmente a la orilla, y la corriente lo arrastra a $3$ m/s paralelamente a la orilla. ¿Cuál es su velocidad real?
+\solucion Con $\vec v_1=(0,4)$ y $\vec v_2=(3,0)$: $\vec v=(3,4)$ y su rapidez es $|\vec v|=5$ m/s.
+\end{ejemplo}
+
+\section{Sustracción de vectores}
+
+\begin{definicion}[Diferencia de vectores]
+Restar un vector es sumar su opuesto: $\vec u-\vec v=\vec u+(-\vec v)$. En componentes, si $\vec u=(a,b)$ y $\vec v=(c,d)$:
+\[
+\vec u-\vec v=(a-c,\ b-d).
+\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[gray!30, very thin] (-0.4,-3.4) grid (5.4,3.4);
+  \draw[vec] (0,0) -- (4,1) node[pos=0.55, above, font=\scriptsize] {$\vec u$};
+  \draw[vec, dashed] (0,0) -- (1,3) node[midway, left, font=\scriptsize] {$\vec v$};
+  \draw[vec] (4,1) -- (3,-2) node[midway, right, font=\scriptsize] {$-\vec v$};
+  \draw[vec, very thick] (0,0) -- (3,-2) node[midway, below left, font=\scriptsize] {$\vec u-\vec v$};
+  \node at (2.5,-4.1) {\small Sumar el opuesto};
+  \begin{scope}[xshift=8cm, yshift=-1cm]
+    \draw[gray!30, very thin] (-0.4,-0.4) grid (5.4,4.4);
+    \draw[vec] (0,0) -- (4,1) node[midway, below, font=\scriptsize] {$\vec u$};
+    \draw[vec] (0,0) -- (1,3) node[midway, left, font=\scriptsize] {$\vec v$};
+    \draw[vec, very thick] (1,3) -- (4,1) node[midway, above right, font=\scriptsize] {$\vec u-\vec v$};
+    \node[align=center] at (2.5,-1.2) {\small Mismo origen: de la punta de $\vec v$\\ \small a la punta de $\vec u$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{propiedad}
+\mbox{}
+\begin{enumerate}[A)]
+    \item La resta \textbf{no es conmutativa}: $\vec v-\vec u=-(\vec u-\vec v)$.
+    \item Si $\vec u$ y $\vec v$ parten del mismo punto, $\vec u-\vec v$ va desde el extremo de $\vec v$ hasta el extremo de $\vec u$.
+    \item $\overrightarrow{AB}=\vec b-\vec a$, donde $\vec a$ y $\vec b$ son los vectores posición de $A$ y $B$.
+\end{enumerate}
+\end{propiedad}
+
+\textbf{Ejemplo:} Con $\vec u=(4,1)$ y $\vec v=(1,3)$: $\vec u-\vec v=(3,-2)$ y $\vec v-\vec u=(-3,2)$.
+
+\begin{ejemplo}[Vector entre dos puntos como resta]
+Los vectores posición de $A$ y $B$ son $\vec a=(2,-1)$ y $\vec b=(-3,5)$. Calcular $\overrightarrow{AB}$ y $\overrightarrow{BA}$.
+\solucion
+\paso{1} $\overrightarrow{AB}=\vec b-\vec a=(-3-2,\ 5-(-1))=(-5,6)$.
+
+\paso{2} $\overrightarrow{BA}=\vec a-\vec b=(5,-6)=-\overrightarrow{AB}$.
+\end{ejemplo}
+
+\begin{ejemplo}[Ecuación con vectores]
+Encontrar $\vec x$ tal que $\vec x+(3,-2)=(1,5)$.
+\solucion Se resta $(3,-2)$ a ambos lados: $\vec x=(1,5)-(3,-2)=(-2,7)$.
+\end{ejemplo}
+
+\section{Multiplicación de un vector por un escalar}
+
+\begin{definicion}[Producto por escalar]
+Si $\vec v=(a,b)$ y $k\in\mathbb{R}$, el producto de $k$ por $\vec v$ es el vector
+\[
+k\cdot\vec v=(k\cdot a,\ k\cdot b),
+\]
+que tiene la \textbf{misma dirección} que $\vec v$, módulo $|k\cdot\vec v|=|k|\cdot|\vec v|$, y el mismo sentido que $\vec v$ si $k>0$ o sentido contrario si $k<0$.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[gray!30, very thin] (-0.4,-2.4) grid (17.4,2.4);
+  \draw[vec] (0,0) -- (2,1) node[midway, above left, font=\scriptsize] {$\vec v$};
+  \node[font=\scriptsize] at (1,-1.6) {$\vec v=(2,1)$};
+  \draw[vec] (3,-1) -- (7,1) node[midway, above left, font=\scriptsize] {$2\vec v$};
+  \node[font=\scriptsize] at (5,-2.1) {$2\vec v=(4,2)$};
+  \draw[vec] (8,0) -- (9,0.5) node[midway, above left, font=\scriptsize] {$\frac{1}{2}\vec v$};
+  \node[font=\scriptsize] at (8.6,-1.6) {$\frac12\vec v=(1;\,0{,}5)$};
+  \draw[vec] (12,0.5) -- (10,-0.5) node[midway, above left, font=\scriptsize] {$-\vec v$};
+  \node[font=\scriptsize] at (11.2,-2.1) {$-\vec v=(-2,-1)$};
+  \draw[vec] (17,1.5) -- (14,0) node[midway, above left, font=\scriptsize] {$-\frac32\vec v$};
+  \node[font=\scriptsize] at (15.5,-1.6) {$-\frac32\vec v=(-3;\,-1{,}5)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Escalar $k$} & \textbf{Módulo de $k\vec v$} & \textbf{Sentido de $k\vec v$} \\
+        \hline
+        $k>1$ & Se alarga & Igual al de $\vec v$ \\
+        \hline
+        $0<k<1$ & Se acorta & Igual al de $\vec v$ \\
+        \hline
+        $k=0$ & Se obtiene $\vec 0$ & --- \\
+        \hline
+        $-1<k<0$ & Se acorta & Contrario al de $\vec v$ \\
+        \hline
+        $k=-1$ & Igual (vector opuesto) & Contrario al de $\vec v$ \\
+        \hline
+        $k<-1$ & Se alarga & Contrario al de $\vec v$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Propiedad del producto por escalar} & \textbf{Expresión} \\
+        \hline
+        Distributiva respecto de la suma de vectores & $k(\vec u+\vec v)=k\vec u+k\vec v$ \\
+        \hline
+        Distributiva respecto de la suma de escalares & $(k+m)\vec v=k\vec v+m\vec v$ \\
+        \hline
+        Asociativa mixta & $k(m\vec v)=(k\cdot m)\vec v$ \\
+        \hline
+        Elemento neutro & $1\cdot\vec v=\vec v$ \\
+        \hline
+        Módulo & $|k\vec v|=|k|\cdot|\vec v|$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{teorema}[Condición de paralelismo]
+Dos vectores no nulos $\vec u$ y $\vec v$ son \textbf{paralelos} si y solo si existe un número real $k\neq0$ tal que $\vec u=k\cdot\vec v$. En componentes, $(a,b)\parallel(c,d)$ si y solo si $a\cdot d=b\cdot c$.
+\end{teorema}
+
+\textbf{Ejemplo:} Si $\vec v=(-3,4)$: $3\vec v=(-9,12)$ y $-2\vec v=(6,-8)$. Como $|\vec v|=5$, se tiene $|3\vec v|=15$ y $|-2\vec v|=10$.
+
+\begin{ejemplo}[¿Son paralelos?]
+Determinar si $\vec u=(6,-9)$ y $\vec v=(-4,6)$ son paralelos.
+\solucion
+\paso{1} Se busca $k$ tal que $\vec u=k\vec v$: $6=-4k\Rightarrow k=-1{,}5$ y $-9=6k\Rightarrow k=-1{,}5$.
+
+\paso{2} Se obtiene el mismo $k$ en ambas componentes: \textbf{son paralelos}, con sentidos contrarios (porque $k<0$). También se cumple $6\cdot6=(-9)\cdot(-4)=36$.
+\end{ejemplo}
+
+\begin{ejemplo}[Encontrar un parámetro]
+¿Para qué valor de $m$ los vectores $(m,4)$ y $(3,6)$ son paralelos?
+\solucion Por la condición de paralelismo: $m\cdot6=4\cdot3\Rightarrow m=2$. Efectivamente $(2,4)=\frac23(3,6)$.
+\end{ejemplo}
+
+\section{División de un vector por un escalar}
+
+\begin{definicion}[División por escalar]
+Si $\vec v=(a,b)$ y $k\neq0$, dividir $\vec v$ por $k$ es multiplicarlo por el inverso de $k$:
+\[
+\frac{\vec v}{k}=\frac{1}{k}\cdot\vec v=\left(\frac{a}{k},\ \frac{b}{k}\right).
+\]
+\end{definicion}
+
+\begin{definicion}[Vector unitario de $\vec v$]
+Al dividir un vector no nulo por su propio módulo se obtiene el \textbf{vector unitario} en su dirección y sentido:
+\[
+\hat v=\frac{\vec v}{|\vec v|}, \qquad |\hat v|=1.
+\]
+\end{definicion}
+
+\begin{observacion}
+No está definida la división de un vector por $0$, ni la división de un vector por otro vector.
+\end{observacion}
+
+\textbf{Ejemplo:} $\vec v=(6,8)$: $\dfrac{\vec v}{2}=(3,4)$, $|\vec v|=10$ y $\hat v=\left(\dfrac{6}{10},\dfrac{8}{10}\right)=(0{,}6;\ 0{,}8)$.
+
+\begin{ejemplo}[Vector de un largo dado]
+Encontrar un vector de módulo $15$ con la misma dirección y sentido que $\vec v=(3,4)$.
+\solucion
+\paso{1} Vector unitario: $|\vec v|=5$, luego $\hat v=\left(\frac35,\frac45\right)$.
+
+\paso{2} Se multiplica por $15$: $15\hat v=(9,12)$. Comprobación: $\sqrt{81+144}=\sqrt{225}=15$ \checkmark
+\end{ejemplo}
+
+\section{Combinación lineal}
+
+\begin{definicion}[Combinación lineal]
+Un vector $\vec w$ es \textbf{combinación lineal} de $\vec u$ y $\vec v$ si existen escalares $k$ y $m$ tales que $\vec w=k\vec u+m\vec v$. Todo vector del plano es combinación lineal de los vectores canónicos:
+\[
+(a,b)=a\,\hat\imath+b\,\hat\jmath.
+\]
+\end{definicion}
+
+\textbf{Ejemplos:}
+\begin{enumerate}
+    \item Con $\vec u=(2,-1)$ y $\vec v=(-3,4)$: \ $2\vec u-3\vec v=(4,-2)-(-9,12)=(13,-14)$.
+    \item Resolver $2\vec x+(1,5)=(7,-3)$: \ $2\vec x=(6,-8)\Rightarrow\vec x=(3,-4)$.
+    \item El punto medio $M$ de $\overline{AB}$ cumple $\vec m=\dfrac{\vec a+\vec b}{2}$, donde $\vec a$, $\vec b$, $\vec m$ son vectores posición.
+\end{enumerate}
+
+\begin{ejemplo}[Encontrar los coeficientes de una combinación lineal]
+Escribir $\vec w=(4,7)$ como combinación lineal de $\vec u=(1,2)$ y $\vec v=(2,1)$.
+\solucion
+\paso{1} Se plantea $k(1,2)+m(2,1)=(4,7)$, es decir, $(k+2m,\ 2k+m)=(4,7)$.
+
+\paso{2} Igualando componentes: $k+2m=4$ y $2k+m=7$.
+
+\paso{3} De la primera, $k=4-2m$. Reemplazando: $2(4-2m)+m=7\Rightarrow8-3m=7\Rightarrow m=\frac13$, y $k=4-\frac23=\frac{10}{3}$.
+
+\paso{4} $\vec w=\frac{10}{3}\vec u+\frac13\vec v$. Comprobación: $\frac{10}{3}(1,2)+\frac13(2,1)=\left(\frac{12}{3},\frac{21}{3}\right)=(4,7)$ \checkmark
+\end{ejemplo}
+
+\begin{ejemplo}[Dividir un segmento con vectores]
+Encontrar los puntos que dividen al segmento de $A(1,2)$ a $B(10,8)$ en tres partes iguales.
+\solucion
+\paso{1} $\overrightarrow{AB}=(9,6)$ y $\frac13\overrightarrow{AB}=(3,2)$.
+
+\paso{2} $P_1=A+\frac13\overrightarrow{AB}=(4,4)$ y $P_2=A+\frac23\overrightarrow{AB}=(7,6)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Equilibrio de fuerzas]
+Sobre un objeto actúan las fuerzas $\vec F_1=(5,2)$ y $\vec F_2=(-1,4)$ (en newtons). ¿Qué fuerza $\vec F_3$ hay que aplicar para que quede en equilibrio?
+\solucion En equilibrio la suma es el vector nulo: $\vec F_1+\vec F_2+\vec F_3=\vec 0\Rightarrow\vec F_3=-(4,6)=(-4,-6)$ N, de módulo $\sqrt{52}\approx7{,}2$ N.
+\end{ejemplo}
+\newpage
+
+\section*{Ejercicios}
+
+\nivel{Nivel 1: Representación de vectores}
+\begin{enumerate}
+    \item \textbf{Escribe las componentes y el módulo de cada vector de la cuadrícula.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!30, very thin] (-0.4,-0.4) grid (16.4,5.4);
+  \draw[vec] (0,1) -- (4,4) node[midway, left, font=\scriptsize] {$\vec a$};
+  \draw[vec] (6,5) -- (6,1) node[midway, left, font=\scriptsize] {$\vec b$};
+  \draw[vec] (7,2) -- (12,2) node[midway, above, font=\scriptsize] {$\vec c$};
+  \draw[vec] (13,4) -- (9,1) node[midway, below, font=\scriptsize] {$\vec d$};
+  \draw[vec] (14,0) -- (16,5) node[midway, left, font=\scriptsize] {$\vec e$};
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Vector} & $\vec a$ & $\vec b$ & $\vec c$ & $\vec d$ & $\vec e$ \\
+        \hline
+        \textbf{Componentes} & & & & & \\
+        \hline
+        \textbf{Módulo} & & & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Completa la tabla.}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{azulC} \textbf{Origen $A$} & \textbf{Extremo $B$} & $\overrightarrow{AB}$ & $|\overrightarrow{AB}|$ & $\overrightarrow{BA}$ \\
+        \hline
+        $(1,2)$ & $(7,10)$ & & & \\
+        \hline
+        $(-3,4)$ & $(2,-8)$ & & & \\
+        \hline
+        $(0,5)$ & $(-6,5)$ & & & \\
+        \hline
+        $(-1,-1)$ & $(2,3)$ & & & \\
+        \hline
+        $(4,-2)$ & & $(-3,7)$ & & \\
+        \hline
+        & $(0,0)$ & $(5,-12)$ & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    \item \textbf{Escribe V si es verdadero o F si es falso. Justifica las falsas.}
+
+\begin{itemize}
+    \item[a)] \underline{\hspace{0.8cm}} Dos vectores con igual módulo son iguales.
+    \item[b)] \underline{\hspace{0.8cm}} $\vec u+\vec v=\vec v+\vec u$.
+    \item[c)] \underline{\hspace{0.8cm}} $\vec u-\vec v=\vec v-\vec u$.
+    \item[d)] \underline{\hspace{0.8cm}} $|2\vec v|=2|\vec v|$.
+    \item[e)] \underline{\hspace{0.8cm}} $|-3\vec v|=-3|\vec v|$.
+    \item[f)] \underline{\hspace{0.8cm}} $|\vec u+\vec v|$ siempre es igual a $|\vec u|+|\vec v|$.
+    \item[g)] \underline{\hspace{0.8cm}} Los vectores $(2,-5)$ y $(-6,15)$ son paralelos.
+    \item[h)] \underline{\hspace{0.8cm}} El vector $(0{,}6;\ 0{,}8)$ es unitario.
+    \item[i)] \underline{\hspace{0.8cm}} Se puede dividir un vector por otro vector.
+\end{itemize}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 2: Operaciones}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{Dados $\vec a=(2,5)$, $\vec b=(-3,1)$ y $\vec c=(4,-2)$, calcula analíticamente y representa gráficamente en la cuadrícula.}
+
+\begin{multicols}{3}
+\begin{itemize}
+    \item[a)] $\vec a+\vec b$
+    \item[b)] $\vec b+\vec c$
+    \item[c)] $\vec a-\vec c$
+    \item[d)] $\vec c-\vec a$
+    \item[e)] $\vec a+\vec b+\vec c$
+    \item[f)] $\vec a-\vec b-\vec c$
+\end{itemize}
+\end{multicols}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \plano{-8}{8}{-5}{7}
+\end{tikzpicture}
+\end{center}
+
+    \item \textbf{Dados $\vec u=(4,-2)$, $\vec v=(-1,3)$ y $\vec w=(6,0)$, calcula.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $3\vec u=$ \resp
+    \item[b)] $-2\vec v=$ \resp
+    \item[c)] $\frac{\vec w}{3}=$ \resp
+    \item[d)] $\frac{\vec u}{-2}=$ \resp
+    \item[e)] $2\vec u+\vec v=$ \resp
+    \item[f)] $\vec u-4\vec v=$ \resp
+    \item[g)] $3(\vec u+\vec v)=$ \resp
+    \item[h)] $3\vec u+3\vec v=$ \resp
+    \item[i)] $|\vec u-\vec w|=$ \resp
+    \item[j)] $\frac12\vec w-\vec u=$ \resp
+    \item[k)] $2\vec u-3\vec v+\vec w=$ \resp
+    \item[l)] $|5\vec v|=$ \resp
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Resuelve las ecuaciones vectoriales.}
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item[a)] $\vec x+(2,-3)=(5,1)$
+    \item[b)] $3\vec x=(-6,12)$
+    \item[c)] $2\vec x-(1,4)=(7,-2)$
+    \item[d)] $\frac{\vec x}{2}+(1,1)=(3,-4)$
+\end{itemize}
+\end{multicols}
+
+    \item \textbf{Calcula el vector unitario de cada vector.}
+
+\begin{multicols}{3}
+\begin{itemize}
+    \item[a)] $(6,8)$: \resp
+    \item[b)] $(-5,12)$: \resp
+    \item[c)] $(0,-7)$: \resp
+\end{itemize}
+\end{multicols}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 3: Problemas}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Resuelve los siguientes problemas. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Un dron se desplaza según $\vec d_1=(5,2)$ km, luego $\vec d_2=(-1,4)$ km y luego $\vec d_3=(-6,-3)$ km. ¿Cuál es su desplazamiento total? ¿A qué distancia quedó del punto de partida?
+
+    \cuadro
+\bigskip
+
+    \item Determina el valor de $k$ para que los vectores $(k,6)$ y $(2,3)$ sean paralelos. ¿Tienen el mismo sentido?
+
+    \cuadro
+\bigskip
+
+    \item Encuentra un vector de módulo $26$ con la misma dirección que $(5,12)$ pero de sentido contrario.
+
+    \cuadro
+\newpage
+
+    \item Expresa el vector $\vec w=(7,1)$ como combinación lineal de $\vec u=(1,1)$ y $\vec v=(2,-1)$.
+
+    \cuadro
+\bigskip
+
+    \item Encuentra los puntos que dividen al segmento de extremos $A(-2,1)$ y $B(6,5)$ en cuatro partes iguales.
+
+    \cuadro
+\bigskip
+
+    \item Sobre un objeto actúan las fuerzas $\vec F_1=(3,-2)$, $\vec F_2=(-5,6)$ y $\vec F_3=(1,1)$. ¿Qué fuerza debe agregarse para que el objeto quede en equilibrio?
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\nivel{Nivel 4: Demostraciones}
+\begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Resuelve. Usa el cuadro debajo de cada problema para hacer los cálculos.
+
+\begin{enumerate}
+    \item Demuestra la propiedad distributiva $k(\vec u+\vec v)=k\vec u+k\vec v$ para vectores cualesquiera $\vec u=(a,b)$ y $\vec v=(c,d)$.
+
+    \cuadro
+\bigskip
+
+    \item Demuestra que $|k\vec v|=|k|\cdot|\vec v|$ para $\vec v=(a,b)$. \textit{(Sugerencia: $\sqrt{k^2}=|k|$.)}
+
+    \cuadro
+\bigskip
+
+    \item Usando vectores, demuestra que el cuadrilátero $A(1,1)$, $B(5,2)$, $C(7,6)$, $D(3,5)$ es un paralelogramo. \textit{(Sugerencia: compara $\overrightarrow{AB}$ con $\overrightarrow{DC}$.)}
+
+    \cuadro
+\newpage
+
+    \item Demuestra que el punto medio $M$ de $\overline{AB}$ cumple $\vec m=\dfrac{\vec a+\vec b}{2}$, a partir de $\overrightarrow{AM}=\frac12\overrightarrow{AB}$.
+
+    \cuadro
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

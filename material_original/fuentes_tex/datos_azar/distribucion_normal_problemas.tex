@@ -1,0 +1,189 @@
+\documentclass[letterpaper,11pt]{article}
+
+% =============================================================================
+% PREÁMBULO - PAQUETES Y CONFIGURACIÓN
+% =============================================================================
+
+% --- Codificación y Lenguaje ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+% --- Matemáticas ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm,amstext,amscd}
+
+% --- Formato y Diseño ---
+\usepackage{vmargin}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{enumerate}
+\usepackage{datetime2}
+\usepackage{mathrsfs}
+\usepackage{siunitx}
+\usepackage{makeidx}
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor}
+
+% --- Gráficos y Diagramas ---
+\usepackage[pdftex]{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+\usepgfplotslibrary{fillbetween,statistics}
+
+% =============================================================================
+% CONFIGURACIÓN DE MÁRGENES Y PÁGINA
+% =============================================================================
+
+\setmargins{2.5cm}    % margen izquierdo
+{2.5cm}               % margen superior  
+{16cm}                % ancho del texto
+{23.42cm}             % alto del texto
+{14.5pt}              % alto del encabezado
+{0.8cm}               % espacio entre texto y encabezado
+{1pt}                 % alto del pie de página
+{0.5cm}               % espacio entre texto y pie de página
+
+% =============================================================================
+% CONFIGURACIÓN DEL ENCABEZADO Y PIE DE PÁGINA
+% =============================================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+
+% Logo institucional (opcional)
+\IfFileExists{cabecera_logo-1.png}{%
+  \lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}}%
+}{}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+% =============================================================================
+% ENCABEZADO INSTITUCIONAL
+% =============================================================================
+
+\begin{flushleft}
+  \textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+  \textsf{{\large Departamento de Matemática}
+  {\hfill {\small \textbf{Temuco}, \today}}}\\[1mm]
+  \hrule height 2pt \vskip2mm
+  \textsf{Profesor: Marcelo Aravena S.}
+\end{flushleft}
+
+
+\begin{center}
+  {\Large \textbf{Distribución Normal}}
+\end{center}
+
+% Datos del estudiante
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{
+  \textbf{Nombre:}\hspace{5.5cm}
+  \textbf{Rut:}\hspace{3cm}
+  \textbf{Curso:} $3^\circ$ Medio 
+}}
+\end{flushleft}
+
+\vspace{0.5cm}
+
+\section*{APLICACIONES DE LA DISTRIBUCIÓN NORMAL}
+
+\begin{enumerate}
+    \item Empíricamente, sea observado que el consumo de bencina por automóvil a los 100 km es una variable con distribución normal con una media de 7 litros y desviación estándar de 1 litro.
+    
+    \begin{enumerate}[a)]
+        \item ¿Cuál es la probabilidad de tener un auto que consuma entre 5 y 7,5 litros en 100 km?
+        
+        \item Calcula el consumo $K$, tal que el 25\% de los automóviles esté bajo él.
+    \end{enumerate}
+    
+    \item En un restaurant donde sirven buffet de carnes se ha comprobado que el peso de los vacunos adquiridos tiene una distribución normal con media de 150 kg y desviación estándar de 15 kg.
+    
+    \begin{enumerate}[a)]
+        \item ¿Qué porcentaje de vacunos adquiridos pesa menos de 130 kg?
+        
+        \item ¿Cuál es la probabilidad de adquirir un vacuno que pese más de 160 kg?
+        
+        \item ¿Qué porcentaje de los vacunos tiene un peso que fluctúa entre 145 kg y 155 kg?
+        
+        \item ¿Cuál es el peso máximo para el 70\% de los vacunos?
+    \end{enumerate}
+    
+\item En una escuela de modelaje, la estatura que presentan sus estudiantes es una v.a con distribución normal con media 1,75 m y desviación estándar 0,05 m.
+\begin{enumerate}
+\item ¿Cuál es la probabilidad de elegir al azar una modelo que mida sobre 1,8 m?
+    
+        \item ¿Cuál es el porcentaje de modelos que miden menos de 1,65 m?
+    \end{enumerate}
+    
+    \item Entre los controles médicos más usuales está la medida de la glucosa en la sangre. Esta cuenta los miligramos (mg) de glucosa por cada 100 mL de sangre y tiene una distribución normal con media 83 mg/mL y desviación estándar 4 mg/mL.
+    
+    \begin{enumerate}[a)]
+        \item Si se considera que lo mínimo aceptable de glucosa en la sangre es de 70 mg/mL, ¿cuál es la probabilidad de que al elegir un paciente cumpla con este requisito?
+        
+        \item Si se considera que hay un máximo aceptable de glucosa en la sangre que es de 90 mg/mL, ¿qué porcentaje de individuos se estima que no cumple con este requisito?
+        
+        \item Si en una mañana 38 personas se realizan el examen para medir la glucosa, ¿cuántos de ellos se espera que tengan un índice superior a 75 mg/mL y menor de 85 mg/mL?
+    \end{enumerate}
+
+\newpage
+
+\item Según estudios científicos, la temperatura del cuerpo presenta una distribución normal con media 36,7°C y desviación estándar de 0,4°C.
+    
+    \begin{enumerate}[a)]
+        \item ¿Cuál es la probabilidad de que al medir la temperatura de una persona esta sea inferior a 36°C?
+        
+        \item Si se considera que una persona tiene fiebre cuando su temperatura es mayor o igual a 37,5°C, ¿cuál es la probabilidad de escoger a alguien en ese estado?
+        
+        \item Si una persona se siente saludable con temperatura corporal entre 36°C y 37°C, ¿cuál es la probabilidad de seleccionar un individuo en este rango?
+    \end{enumerate}
+    
+    \item En el cuarto medio A, los resultados de una prueba tienen una distribución normal con media 5,2 y desviación estándar 0,6. En el cuarto medio B, los resultados de la misma prueba se distribuyen de acuerdo con $N(5{,}7;\,0{,}4)$.
+    
+    \begin{enumerate}[a)]
+        \item ¿En qué curso los resultados de la prueba son más dispersos?
+        
+        \item ¿En qué curso es más probable encontrar alumnos con una nota superior a 6,0?
+    \end{enumerate}
+
+\item El tiempo que se demora los postulantes, año a año, en contestar un test de ingreso a una escuela de idiomas se modela por una distribución normal con media de 80 minutos y desviación estándar de 10 minutos.
+    
+    \begin{enumerate}[a)]
+        \item ¿Qué porcentaje de postulantes se estima terminará el test antes de los 65 minutos?
+        
+        \item ¿Qué porcentaje de estudiantes se estima demorará más de hora y media en finalizar el test?\\
+        ¿Cuál es la probabilidad de seleccionar un estudiante que haya finalizado el test en más de 75 minutos, pero menos de 85?
+    \end{enumerate}
+
+\item En un laboratorio de control de calidad, el tiempo de desintegración de una tableta farmacéutica sigue una distribución normal con media de 25 minutos y desviación estándar de 3 minutos.  
+    \begin{enumerate}[a)]
+        \item Determina la probabilidad de que una tableta se desintegre en un tiempo inferior a 22 minutos.  
+        \item Calcula el tiempo máximo que tarda el 90\% de las tabletas en desintegrarse.
+    \end{enumerate}
+
+    \item La cantidad de azúcar contenida en una botella de bebida energética (en gramos) se distribuye normalmente con media de 52 g y desviación estándar de 4,5 g.  
+    \begin{enumerate}[a)]
+        \item ¿Cuál es la probabilidad de que una botella contenga menos de 50 g de azúcar?  
+        \item Determina el intervalo centrado en la media que contenga el 80\% de las botellas.  
+        \item Si la normativa sanitaria exige que el 5\% de las botellas con mayor contenido sean revisadas, ¿a partir de qué cantidad de azúcar comienza esa revisión?
+    \end{enumerate}
+
+    \item La presión arterial sistólica de una población adulta se distribuye normalmente con media de 120 mmHg y desviación estándar de 8 mmHg.  
+    \begin{enumerate}[a)]
+        \item ¿Qué porcentaje de la población tiene una presión arterial entre 110 mmHg y 130 mmHg?  
+        \item Determina el valor de presión correspondiente al percentil 95. 
+    \end{enumerate}
+\newpage
+
+
+\end{enumerate}
+
+
+\end{document}

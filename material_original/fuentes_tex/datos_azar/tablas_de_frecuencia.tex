@@ -1,0 +1,646 @@
+\documentclass[11pt]{article}
+
+% --- Codificaci\u00f3n y Lenguaje ---
+\usepackage[utf8]{inputenc} % Codificaci\u00f3n de entrada
+\usepackage[spanish,es-nodecimaldot]{babel} % Idioma y configuraci\u00f3n
+
+% --- Matem\u00e1ticas ---
+\usepackage{amsmath}    % Estructuras matem\u00e1ticas
+\usepackage{amssymb}    % S\u00edmbolos adicionales
+\usepackage{amsfonts}   % Fuentes adicionales
+\usepackage{amsthm}     % Teoremas
+\usepackage{amstext}    % Texto en f\u00f3rmulas
+\usepackage{amscd}      % Diagramas conmutativos
+
+% --- Formato y Dise\u00f1o ---
+\usepackage{vmargin}     % M\u00e1rgenes personalizados
+\usepackage{fancyhdr}    % Encabezados y pies de p\u00e1gina
+\pagestyle{fancy}        % Activar fancyhdr
+\usepackage{fancybox}    % Marcos decorativos
+\usepackage{array}       % Tablas avanzadas
+\usepackage{longtable}   % Tablas largas
+\usepackage{multicol}    % Columnas m\u00faltiples
+\usepackage{makecell}    % Mejor formato de celdas
+\usepackage{enumerate}   % Listas enumeradas personalizadas
+
+% --- Colores y Tablas ---
+\usepackage[table,xcdraw]{xcolor} % Gesti\u00f3n avanzada de colores
+
+% --- Gr\u00e1ficos y Diagramas ---
+\usepackage[pdftex]{graphicx}    % Im\u00e1genes
+\usepackage{pgfplots}            % Gr\u00e1ficos avanzados
+\pgfplotsset{compat=1.18}        % Compatibilidad para gr\u00e1ficos
+\usepackage{tikz}                % Gr\u00e1ficos vectoriales
+\usetikzlibrary{patterns}        % Patrones adicionales para gr\u00e1ficos
+\usepackage{pgf-pie}             % Gr\u00e1ficos circulares
+\usepackage[all]{xy}             % Diagramas
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\lhead{\includegraphics[width=4cm]{cabecera_logo-1.png}} % Ruta del logo
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{flushleft}
+\textsf{\textbf{\LARGE Liceo Bicentenario de Temuco}}\\
+\textsf{{\large Departamento de Matemática} {\hfill {\small \textbf{Temuco}, \today}} \hrule height 0.1pt width 6.3 in\vskip1pt \hrule height 2pt width 2.75in \vskip1.5pt Profesor: Marcelo Aravena S.} 
+\end{flushleft}
+
+\begin{center}  
+\textsf{\textbf{\Large Ficha de trabajo N$^\circ$1: Estadística}}\\ 
+\vspace{1ex}
+\end{center}
+
+\begin{flushleft}
+\framebox{\parbox[c][0.5cm][c]{15.8cm}{\textbf{Nombre:}\hspace{6cm}\textbf{Rut:}\hspace{2cm}\textbf{Curso:} $3^\circ$ Medio Electivo}}
+\end{flushleft}
+
+\textbf{Objetivos:}
+\begin{itemize}
+    \item Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.
+\end{itemize}
+\bigskip
+
+La \textbf{estadística} es la rama de las matemáticas que se encarga de la recolección, organización, análisis, interpretación y presentación de datos. Su objetivo principal es proporcionar herramientas para describir, resumir y hacer inferencias sobre conjuntos de datos, permitiendo la toma de decisiones fundamentadas en diversas áreas del conocimiento.
+
+\section*{Clasificación de la Estadística}
+
+\begin{itemize}
+    \item \textbf{Estadística Descriptiva}: Se encarga de resumir y organizar los datos mediante tablas, gráficos y medidas estadísticas como la media, la mediana, la moda y la desviación estándar.
+    \item \textbf{Estadística Inferencial}: Utiliza los datos de una muestra para hacer estimaciones o predicciones sobre una población, empleando herramientas como pruebas de hipótesis, intervalos de confianza y modelos probabilísticos.
+\end{itemize}
+
+\section*{Importancia de la Estadística}
+
+La estadística se aplica en múltiples disciplinas, como la medicina, economía, ingeniería, sociología y educación, permitiendo extraer conclusiones objetivas a partir de datos y reducir la incertidumbre en la toma de decisiones.
+
+\section{Representación de Datos}
+La representación de datos implica la recopilación, organización y presentación de información obtenida a partir de una muestra. Este proceso es esencial para visualizar patrones, tendencias y comportamientos de los datos en estudio.
+
+\subsection{Definición de muestra}
+Una \textbf{muestra} es un subconjunto de la población que se selecciona para su análisis. La selección de una muestra adecuada es crucial para garantizar la validez de las conclusiones obtenidas.
+
+\subsection{Tipos de variables}
+Las variables pueden clasificarse en:
+\begin{itemize}
+    \item \textbf{Variables cualitativas:} Describen atributos o cualidades y se dividen en nominales y ordinales.
+    \begin{enumerate}
+        \item \textbf{Variable cualitativa nominal:} Son aquellos que representan categorías sin un orden específico.
+        \bigskip
+        
+        \textbf{Ejemplo:}
+        \begin{enumerate}
+            \item Color de ojos (azul, verde, café, negro).
+            \item Tipo de sangre (A, B, AB, O).
+            \item Nacionalidad (chileno, argentino, peruano).
+            \item Estado civil (soltero, casado, viudo, divorciado).
+            \item Marca de automóvil (Toyota, Ford, Honda).
+            \item Género musical preferido (rock, pop, reggaetón, jazz).
+        \end{enumerate}
+        \bigskip
+        
+        \item \textbf{Variable cualitativa ordinal:} Son aquellos que presentan un orden o jerarquía, pero sin indicar una diferencia precisa entre ellos.
+        \bigskip
+
+        \textbf{Ejemplo:}
+        \begin{enumerate}
+            \item Nivel de satisfacción en un servicio (malo, regular, bueno, excelente).
+            \item Grado académico alcanzado (primaria, secundaria, licenciatura, maestría, doctorado).
+            \item Nivel de picante en una comida (bajo, medio, alto).
+            \item Cinturón en artes marciales (blanco, amarillo, verde, azul, negro).
+            \item Evaluación de desempeño laboral (insuficiente, aceptable, bueno, sobresaliente).
+            \item Categoría en un hotel (1 estrella, 2 estrellas, 3 estrellas, 4 estrellas, 5 estrellas).
+        \end{enumerate}
+    \end{enumerate}
+    \item \textbf{Variable cuantitativa:} Son valores numéricos y se subdividen en discretos y continuos.
+    \bigskip
+    \begin{enumerate}
+        \item \textbf{Variable cuantitativa: discreta:} Son aquellos que toman valores específicos y contables. Se obtienen mediante conteo y no pueden asumir valores intermedios entre dos números enteros consecutivos.
+        \bigskip
+        
+        \textbf{Ejemplo:}
+        \begin{enumerate}
+            \item Número de hijos en una familia (0, 1, 2, 3, 4).
+            \item Cantidad de libros en una biblioteca (523, 1200, 3450).
+            \item Número de autos en un estacionamiento (10, 25, 40).
+            \item Cantidad de estudiantes en un salón de clases (28, 32, 35).
+            \item Veces que una persona va al cine en un mes (0, 1, 2, 3).
+            \item Número de llamadas recibidas en un día (5, 8, 12).
+
+        \end{enumerate}
+
+        \item \textbf{Variable cuantitativa: continua:} Son aquellos que pueden tomar cualquier valor dentro de un rango determinado. Se obtienen mediante medición y pueden incluir valores fraccionarios o decimales.
+        \bigskip
+
+        \textbf{Ejemplo:}
+        \begin{enumerate}
+            \item Altura de una persona (1.75 m, 1.80 m, 1.65 m).
+            \item Peso de un bebé al nacer (3.2 kg, 2.9 kg, 3.5 kg).
+            \item Temperatura ambiental (22.5°C, 30.8°C, 15.2°C).
+            \item Velocidad de un automóvil (78.3 km/h, 120.5 km/h).
+            \item Tiempo que tarda en hervir el agua (3.8 min, 4.2 min).
+            \item Distancia recorrida por un ciclista en una competencia (42.7 km, 98.4 km).
+        \end{enumerate}
+
+    \end{enumerate}
+\end{itemize}
+
+\section{Tablas de Frecuencias}
+La organización de los datos se realiza mediante tablas de frecuencias, las cuales permiten visualizar la distribución de los valores de una variable.
+
+\subsection{Tipos de frecuencias}
+
+\begin{itemize}
+    \item \textbf{Frecuencia absoluta} ($f_i$): Es el número de veces que aparece un valor en la muestra.
+    \\Ejemplo: Si el número 3 aparece 5 veces en la muestra, su frecuencia absoluta es 5.
+
+    \item \textbf{Frecuencia absoluta acumulada} ($F_i$): Es la suma de las frecuencias absolutas hasta un determinado valor.
+    \begin{equation}
+        F_i = \sum_{j=1}^{i} f_j
+    \end{equation}
+    \\Ejemplo: Si las frecuencias absolutas de los valores 1, 2 y 3 son 2, 4 y 5 respectivamente, la frecuencia acumulada del valor 3 será $2 + 4 + 5 = 11$.
+
+    \item \textbf{Frecuencia relativa} ($fr_i$): Se obtiene dividiendo la frecuencia absoluta entre el total de observaciones ($n$):
+    \begin{equation}
+        fr_i = \dfrac{f_i}{n}
+    \end{equation}
+    \\Ejemplo: Si un valor aparece 4 veces en una muestra de 20 datos, su frecuencia relativa será $\frac{4}{20} = 0.2$.
+
+    \item \textbf{Frecuencia relativa acumulada} ($Fr_i$): Es la suma de las frecuencias relativas hasta un determinado valor.
+    \begin{equation}
+        Fr_i = \sum_{j=1}^{i} fr_j
+    \end{equation}
+    \\Ejemplo: Si las frecuencias relativas de los valores 1, 2 y 3 son 0.1, 0.2 y 0.25 respectivamente, la frecuencia relativa acumulada del valor 3 será $0.1 + 0.2 + 0.25 = 0.55$.
+    \newpage
+
+    \item \textbf{Frecuencia relativa porcentual} ($fr\%_i$): Es la frecuencia relativa expresada en porcentaje.
+    \begin{equation}
+        fr\%_i = fr_i \times 100
+    \end{equation}
+    \\Ejemplo: Si la frecuencia relativa de un valor es 0.2, su frecuencia relativa porcentual será $0.2 \times 100 = 20\%$.
+
+    \item \textbf{Frecuencia relativa porcentual acumulada} ($Fr\%_i$): Es la suma de las frecuencias relativas porcentuales hasta un determinado valor.
+    \begin{equation}
+        Fr\%_i = \sum_{j=1}^{i} fr\%_j
+    \end{equation}
+    \\Ejemplo: Si las frecuencias relativas porcentuales de los valores 1, 2 y 3 son 10\%, 20\% y 25\% respectivamente, la frecuencia relativa porcentual acumulada del valor 3 será $10\% + 20\% + 25\% = 55\%$.
+\end{itemize}
+
+
+\subsection{Ejemplo de tabla de frecuencias}
+A continuación, se presenta una tabla detallada con todos los tipos de frecuencias definidos previamente.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{gray!20} Valor & $f_i$ & $F_i$ & $fr_i$ & $Fr_i$ & $fr\%_i$ & $Fr\%_i$ \\
+        \hline
+        1  & 2  & 2  & 0,10  & 0,10  & 10\%  & 10\%  \\
+        2  & 4  & 6  & 0,20  & 0,30  & 20\%  & 30\%  \\
+        3  & 5  & 11 & 0,25  & 0,55  & 25\%  & 55\%  \\
+        4  & 6  & 17 & 0,30  & 0,85  & 30\%  & 85\%  \\
+        5  & 3  & 20 & 0,15  & 1  & 15\%  & 100\% \\
+        \hline
+    \end{tabular}
+    \label{tabla_frecuencias_completa}
+\end{table}
+\newpage
+
+\textbf{Actividad: Encuesta sobre el tiempo de estudio diario}
+
+\textbf{Instrucciones:}
+\begin{enumerate}
+    \item Formar grupos de 4 a 5 estudiantes.
+    \item Cada grupo debe encuestar al menos a 15 compañeros sobre cuántas horas estudian al día.
+    \item Registrar las respuestas en una tabla con los valores observados.
+    \item Construir una tabla de frecuencias que incluya:
+    \begin{itemize}
+        \item Frecuencia absoluta ($f_i$)
+        \item Frecuencia absoluta acumulada ($F_i$)
+        \item Frecuencia relativa ($fr_i$)
+        \item Frecuencia relativa acumulada ($Fr_i$)
+        \item Frecuencia relativa porcentual ($fr\%_i$)
+        \item Frecuencia relativa porcentual acumulada ($Fr\%_i$)
+    \end{itemize}
+    \item Analizar los datos obtenidos y responder preguntas como:
+    \begin{itemize}
+        \item ¿Cuál es la cantidad de horas más común entre los estudiantes?
+        \item ¿Cuántos estudiantes estudian más de 2 horas al día?
+        \item ¿Qué porcentaje de estudiantes estudia menos de 1 hora al día?
+    \end{itemize}
+\newpage
+
+%Pregunta [Número]
+\item \textbf{En una muestra de 50 estudiantes, se registraron sus tiempos de estudio diario (en minutos) obteniendo los siguientes datos:}
+
+\begin{center}
+32, 45, 28, 50, 40, 60, 55, 42, 35, 47, 52, 33, 41, 39, 48, 51, 37, 58, 30, 43, 56, 46, 34, 53, 49, 
+36, 54, 44, 38, 29, 31, 57, 59, 62, 26, 27, 25, 61, 63, 64, 30, 42, 50, 40, 45, 38, 55, 48, 53, 47.
+\end{center}
+
+\textbf{Construye una tabla de frecuencias considerando los siguientes pasos:}
+
+\begin{enumerate}
+    \item Determina el rango de los datos.
+    \item Calcula el número de intervalos usando la regla de Sturges: $k = 1 + 3.322\log n$, donde $n$ es la cantidad total de datos.
+    \item Determina la amplitud del intervalo dividiendo el rango por el número de intervalos y redondeando al entero más cercano.
+    \item Construye una tabla de frecuencias que incluya:
+    \begin{itemize}
+        \item Intervalos de clase.
+        \item Frecuencia absoluta.
+        \item Frecuencia absoluta acumulada.
+        \item Frecuencia relativa.
+        \item Frecuencia relativa acumulada.
+        \item Frecuencia relativa porcentual.
+        \item Frecuencia relativa porcentual acumulada.
+    \end{itemize}
+\end{enumerate}
+
+\end{enumerate}
+\newpage
+
+\section{Ejercicios}
+\begin{enumerate}
+%Pregunta 1
+\item \textbf{En una encuesta sobre el tiempo de espera en una fila de supermercado (en minutos), se obtuvieron los siguientes datos: 3, 5, 2, 7, 3, 5, 6, 7, 3, 5. ¿Cuál es la frecuencia absoluta del número 5?}
+\begin{enumerate}[A)]
+    \item 1
+    \item 2
+    \item 3
+    \item 4
+\end{enumerate}
+\bigskip
+
+%Pregunta 2
+\item \textbf{En una muestra de 50 personas, se registraron las edades en intervalos de 10 años. ¿Qué medida se debe calcular para conocer el porcentaje de personas menores de 30 años?}
+\begin{enumerate}[A)]
+    \item Frecuencia absoluta acumulada.
+    \item Frecuencia relativa.
+    \item Frecuencia relativa acumulada.
+    \item Frecuencia relativa acumulada porcentual.
+\end{enumerate}
+\bigskip
+
+%Pregunta 3
+
+
+%Pregunta 4
+\item \textbf{En una tabla de frecuencias agrupadas, ¿qué columna nos indica el número acumulado de observaciones hasta un determinado intervalo?}
+
+\begin{enumerate}[A)]
+    \item Frecuencia absoluta acumulada.
+    \item Frecuencia relativa acumulada.
+    \item Frecuencia relativa porcentual.
+    \item Frecuencia absoluta.
+\end{enumerate}
+\bigskip
+
+%Pregunta 5
+\item \textbf{Si la frecuencia relativa porcentual de un intervalo en una tabla de datos agrupados es del 25\%, ¿qué significa esto?}
+\begin{enumerate}[A)]
+    \item Que 25 personas pertenecen a ese intervalo.
+    \item Que la frecuencia absoluta acumulada es 25.
+    \item Que el 25\% del total de datos está en ese intervalo.
+    \item Que hay 25 valores distintos en ese intervalo.
+\end{enumerate}
+\bigskip
+
+%Pregunta 6
+\item \textbf{Dado un conjunto de datos no agrupados: 12, 15, 18, 12, 14, 15, 17, 12, 15, ¿cuál es la frecuencia absoluta acumulada del número 15?}
+
+\begin{enumerate}[A)]
+    \item 3
+    \item 5
+    \item 7
+    \item 9
+\end{enumerate}
+\bigskip
+
+%Pregunta 7
+\item \textbf{En una tabla de frecuencias de datos agrupados, ¿cómo se calcula la frecuencia relativa?}
+
+\begin{enumerate}[A)]
+    \item Dividiendo la frecuencia absoluta entre la cantidad total de datos.
+    \item Sumando todas las frecuencias absolutas.
+    \item Restando la frecuencia absoluta acumulada de cada intervalo con la anterior.
+    \item Multiplicando la frecuencia absoluta por 100.
+\end{enumerate}
+\bigskip
+
+%Pregunta 8
+\item \textbf{Si en un estudio se registraron las alturas de 80 estudiantes en intervalos de 5 cm, ¿cómo se calcula la frecuencia relativa porcentual de un intervalo específico?}
+
+\begin{enumerate}[A)]
+    \item Multiplicando la frecuencia absoluta de ese intervalo por 100.
+    \item Dividiendo la frecuencia absoluta entre el total de datos y multiplicando por 100.
+    \item Sumando todas las frecuencias relativas.
+    \item Restando la frecuencia relativa acumulada del intervalo anterior.
+\end{enumerate}
+\bigskip
+
+%Pregunta 9
+\item \textbf{¿Qué se obtiene al sumar todas las frecuencias relativas acumuladas en una tabla de frecuencias?}
+\begin{enumerate}[A)]
+    \item El total de datos.
+    \item La frecuencia absoluta total.
+    \item 1 o 100\%.
+    \item La moda.
+\end{enumerate}
+\bigskip
+
+%Pregunta 10
+\item \textbf{Si la frecuencia relativa acumulada de un intervalo es 0,85, ¿qué significa esto?}
+
+\begin{enumerate}[A)]
+    \item Que el 85\% de los datos son menores o iguales al límite superior del intervalo.
+    \item Que hay 85 datos en ese intervalo.
+    \item Que la moda es 85.
+    \item Que el número de datos en el intervalo es 85\% del total.
+\end{enumerate}
+\bigskip
+
+%Pregunta 1
+\item \textbf{La siguiente tabla muestra la cantidad de horas que un grupo de estudiantes estudia semanalmente. ¿Cuántos estudiantes estudian al menos 8 horas por semana?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 9
+    \item 11
+    \item 14
+    \item 16
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Horas de estudio & \cellcolor{gray!20}Frecuencia absoluta \\ \hline
+0 - 4  & 5  \\ \hline
+5 - 7  & 7  \\ \hline
+8 - 10 & 6  \\ \hline
+11 - 13 & 5  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 2
+\item \textbf{En la siguiente tabla, ¿cuál es la frecuencia relativa del intervalo 10 - 19?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 0.15
+    \item 0.20
+    \item 0.25
+    \item 0.30
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Intervalo & \cellcolor{gray!20}Frecuencia absoluta \\ \hline
+0 - 9   & 4  \\ \hline
+10 - 19 & 6  \\ \hline
+20 - 29 & 8  \\ \hline
+30 - 39 & 2  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 3
+\item \textbf{La siguiente tabla muestra la cantidad de libros leídos en un mes. ¿Cuál es la moda del conjunto de datos?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 1
+    \item 2
+    \item 3
+    \item 4
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Libros leídos & \cellcolor{gray!20}Frecuencia \\ \hline
+0  & 3  \\ \hline
+1  & 5  \\ \hline
+2  & 7  \\ \hline
+3  & 4  \\ \hline
+4  & 1  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 4
+\item \textbf{En la siguiente tabla, ¿cuál es la frecuencia absoluta acumulada del intervalo 15 - 19?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 5
+    \item 10
+    \item 13
+    \item 15
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Intervalo & \cellcolor{gray!20}Frecuencia absoluta \\ \hline
+0 - 4   & 2  \\ \hline
+5 - 9   & 3  \\ \hline
+10 - 14 & 5  \\ \hline
+15 - 19 & 5  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 5
+\item \textbf{¿Cuál es la frecuencia relativa porcentual del intervalo 30 - 39?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 12,4\%
+    \item 15\%
+    \item 20\%
+    \item 25,3\%
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Intervalo & \cellcolor{gray!20}Frecuencia absoluta \\ \hline
+0 - 9   & 6  \\ \hline
+10 - 19 & 8  \\ \hline
+20 - 29 & 10  \\ \hline
+30 - 39 & 4  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 6
+\item \textbf{¿Cuántos datos hay en total en la siguiente tabla?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 24
+    \item 30
+    \item 36
+    \item 40
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Valor & \cellcolor{gray!20}Frecuencia \\ \hline
+1  & 6  \\ \hline
+2  & 7  \\ \hline
+3  & 5  \\ \hline
+4  & 8  \\ \hline
+5  & 4  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\newpage
+
+%Pregunta 7
+\item \textbf{La siguiente tabla muestra la cantidad de personas que visitan un parque cada día de la semana. ¿Cuál es el día con mayor afluencia de visitantes?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item Lunes
+    \item Miércoles
+    \item Viernes
+    \item Domingo
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Día & \cellcolor{gray!20}Frecuencia absoluta \\ \hline
+Lunes  & 25  \\ \hline
+Martes  & 30  \\ \hline
+Miércoles  & 40  \\ \hline
+Jueves  & 35  \\ \hline
+Viernes  & 50  \\ \hline
+Sábado  & 60  \\ \hline
+Domingo  & 70  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 8
+\item \textbf{En la siguiente tabla, ¿cuál es la frecuencia relativa acumulada para el intervalo 20 - 29?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 0.40
+    \item 0.60
+    \item 0.75
+    \item 0.90
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\cellcolor{gray!20}Intervalo & \cellcolor{gray!20}Frecuencia absoluta & \cellcolor{gray!20}Frecuencia relativa \\ \hline
+0 - 9  & 10  & 0.10  \\ \hline
+10 - 19  & 20  & 0.20  \\ \hline
+20 - 29  & 30  & 0.30  \\ \hline
+30 - 39  & 40  & 0.40  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 9
+\item \textbf{En la siguiente tabla, ¿cuántos datos están por debajo del intervalo 40 - 49?}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item 18
+    \item 30
+    \item 45
+    \item 55
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\cellcolor{gray!20}Intervalo & \cellcolor{gray!20}Frecuencia absoluta acumulada \\ \hline
+0 - 9  & 5  \\ \hline
+10 - 19  & 12  \\ \hline
+20 - 29  & 25  \\ \hline
+30 - 39  & 45  \\ \hline
+40 - 49  & 60  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+%Pregunta 10
+\item \textbf{Si la frecuencia relativa porcentual de un intervalo es 20\%, ¿qué significa esto?}
+\begin{enumerate}[A)]
+    \item Que 20 personas pertenecen a ese intervalo.
+    \item Que la frecuencia absoluta es 20.
+    \item Que el 20\% del total de datos está en ese intervalo.
+    \item Que el intervalo es el más frecuente.
+\end{enumerate}
+\newpage
+
+%Pregunta [20]
+\item \textbf{Una empresa realizó un estudio sobre el número de horas semanales dedicadas al teletrabajo por un grupo de empleados. La siguiente tabla muestra la distribución de frecuencias de los datos obtenidos, según esta, \textbf{¿Cuál de las siguientes afirmaciones es correcta según la tabla?}}
+
+\begin{minipage}[h]{0.35\textwidth}
+\begin{enumerate}[A)]
+    \item El 60\% de los empleados trabaja menos de 35 horas semanales.
+    \item El 80\% de los empleados trabaja 30 horas o más.
+    \item El 50\% de los empleados trabaja entre 20 y 40 horas.
+    \item El 75\% de los empleados trabaja 25 horas o más.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[h]{0.55\textwidth}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\cellcolor{gray!20}Horas trabajadas & \cellcolor{gray!20}$f$ & \cellcolor{gray!20}$F$& \cellcolor{gray!20}$F_r$ \\ \hline
+10 - 19  & 5  & 5  & 0.10  \\ \hline
+20 - 29  & 8  & 13  & 0.26  \\ \hline
+30 - 39  & 12 & 25  & 0.50  \\ \hline
+40 - 49  & 10 & 35  & 0.70  \\ \hline
+50 - 59  & 10 & 45  & 0.90  \\ \hline
+60 o más & 5  & 50  & 1.00  \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\bigskip
+
+
+
+
+
+
+
+
+
+
+
+
+\end{enumerate}
+
+\end{document}

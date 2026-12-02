@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (1.5,4.121);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \draw[l1] (A) -- (C);
+  \draw[l1] (B) -- (C);
+\end{tikzpicture}\end{center}

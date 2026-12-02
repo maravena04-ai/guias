@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (1.015,2.79); \coordinate (C) at (5,0); \coordinate (D) at (2.031,0);
+\draw (A) -- (C); \draw[l1] (A) -- (B); \draw[l1] (B) -- (D); \draw[l1] (D) -- (C);
+\draw (B) -- (C);
+\pic[angx=5mm, "$x$"] {angle = C--A--B};
+\node[inner sep=1pt] at (-0.272,-0.126) {$A$}; \node[inner sep=1pt] at (0.875,3.055) {$B$}; \node[inner sep=1pt] at (5.287,-0.089) {$C$};
+\node[inner sep=1pt] at (2.031,-0.32) {$D$};
+\end{tikzpicture}\end{center}

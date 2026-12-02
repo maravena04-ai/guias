@@ -2,8 +2,9 @@
 
 La fuente LaTeX/TikZ sigue siendo la referencia (armar_guia.py la inserta tal cual en el PDF); el SVG es lo que
 muestran la web y la app. Solo recompila las figuras cuyo .svg falta o es más antiguo que su .tex.
-Uso (desde la raíz):  python3 herramientas/figuras_svg.py [--todas]
-Requiere pdflatex y pdf2svg."""
+Uso (desde la raíz):  python3 herramientas/figuras_svg.py [--todas] [prefijo ...]
+  con prefijos (por ejemplo 2M-ALG-INV-P), solo las figuras cuyo código empieza así.
+Requiere pdflatex y pdf2svg (o, si no está, pdftocairo de poppler)."""
 import glob
 import os
 import shutil
@@ -32,17 +33,24 @@ def convertir(tex, tmp):
     if r.returncode:
         print("ERROR", cod, r.stdout.decode(errors="ignore")[-600:])
         return False
-    subprocess.run(["pdf2svg", os.path.join(tmp, cod + ".pdf"), tex[:-4] + ".svg"], check=True)
+    pdf = os.path.join(tmp, cod + ".pdf")
+    if shutil.which("pdf2svg"):
+        subprocess.run(["pdf2svg", pdf, tex[:-4] + ".svg"], check=True)
+    else:
+        subprocess.run(["pdftocairo", "-svg", pdf, tex[:-4] + ".svg"], check=True)
     return True
 
 
 def main():
-    for prog in ("pdflatex", "pdf2svg"):
-        if not shutil.which(prog):
-            sys.exit(f"falta {prog}")
+    if not shutil.which("pdflatex"):
+        sys.exit("falta pdflatex")
+    if not (shutil.which("pdf2svg") or shutil.which("pdftocairo")):
+        sys.exit("falta pdf2svg (o pdftocairo)")
     todas = "--todas" in sys.argv
+    prefijos = [a for a in sys.argv[1:] if not a.startswith("--")]
     pend = [t for t in sorted(glob.glob(os.path.join(RAIZ, "figuras", "*.tex")))
-            if todas or not os.path.exists(t[:-4] + ".svg") or os.path.getmtime(t[:-4] + ".svg") < os.path.getmtime(t)]
+            if (not prefijos or os.path.basename(t).startswith(tuple(prefijos)))
+            and (todas or not os.path.exists(t[:-4] + ".svg") or os.path.getmtime(t[:-4] + ".svg") < os.path.getmtime(t))]
     def una(t):
         with tempfile.TemporaryDirectory() as tmp:
             return convertir(t, tmp)

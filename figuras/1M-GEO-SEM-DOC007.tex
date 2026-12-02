@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.32]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (D) at (4,0); \coordinate (C) at (5.142,6.128); \coordinate (E) at (3.857,4.596);
+\draw[] (A) -- (B) -- (C) -- cycle;
+\draw (D) -- (E);
+\pic[angf=3.5mm] {angle = E--D--A};
+\pic[angf=3.5mm] {angle = A--C--B};
+\node[inner sep=1pt] at (-0.847,-0.303) {$A$}; \node[inner sep=1pt] at (12.856,-0.278) {$B$}; \node[inner sep=1pt] at (5.018,7.02) {$C$};
+\node[inner sep=1pt] at (4,-0.9) {$D$};
+\node[inner sep=1pt] at (3.349,5.339) {$E$};
+\end{tikzpicture}\end{center}

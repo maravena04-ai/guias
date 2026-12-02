@@ -28,8 +28,8 @@ venía como `x=…`, la parte trae `incognita`.
 ## Ids congelados (regla 13 del validador)
 
 `curriculo/huellas.json` guarda una huella de cada ejercicio e ítem aprobado. Si un generador cambia algo aprobado,
-el validador da error. Para cambiarlo a propósito: `python3 herramientas/huellas.py --liberar ID`. Los scripts
-`aplicar_aprobacion_*.py` congelan solos lo que se aprueba.
+el validador da error. Para cambiarlo a propósito: `python3 herramientas/huellas.py --liberar ID`. Después de
+aplicar una aprobación del docente, `python3 herramientas/huellas.py` congela lo recién aprobado.
 
 ## Cómo se decide la respuesta
 
@@ -50,7 +50,7 @@ o dar un ejemplo, si la respuesta es una frase o si la solución es una figura.
 - Catálogo y clasificador: `herramientas/web/errores.py` (reglas por patrones, de lo específico a lo general).
   Para corregir el código de un distractor puntual: `curriculo/app/errores_asignacion.json` con `{"ID-ÍTEM:LETRA": "CÓDIGO"}`.
 - Pistas: `herramientas/web/pistas.py` escribe `curriculo/app/pistas.json`, que es la fuente editable (no pisa lo editado).
-- Menú de aprobación: `python3 herramientas/menu_app_etapa2.py`.
+- Menú de aprobación: `python3 herramientas/aprobacion/menu_app_etapa2.py`.
 
 # Preparación para el generador de guías (formato versión 3)
 
@@ -60,7 +60,7 @@ o dar un ejemplo, si la respuesta es una frase o si la solución es una figura.
 | `minutos` | cada ejercicio | Tiempo estimado para un estudiante promedio del nivel, en múltiplos de 0,5 (`herramientas/web/estimar.py`). |
 | `espacio` | cada ejercicio | Espacio de respuesta en la versión del estudiante: `linea`, `corto` (3 líneas), `medio` (6), `largo` (media página), `recta` (recta numérica) o `grafico` (plano con cuadrícula). |
 
-Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (`{"<contenido>-Snn": {"factor": 1.5, "espacio": "medio"}}`), que se llena con lo que el docente aprueba en el menú `herramientas/menu_estimaciones.py`.
+Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (`{"<contenido>-Snn": {"factor": 1.5, "espacio": "medio"}}`), que se llena con lo que el docente aprueba en el menú `herramientas/aprobacion/menu_estimaciones.py`.
 
 ## Reglas del generador (`armar_guia.py receta`)
 

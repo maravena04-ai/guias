@@ -1,0 +1,6 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.09]
+\coordinate (A) at (0,0); \coordinate (B) at (40,0); \coordinate (C) at (25,20); \coordinate (D) at (0,20);
+\filldraw[fill=verde!12] (A) -- (B) -- (C) -- (D) -- cycle;
+\path ($(A)!2.444cm!(B)$) coordinate (rr1) ($(A)!2.444cm!(D)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(A)$) -- (rr2);
+\path ($(D)!2.444cm!(A)$) coordinate (rr1) ($(D)!2.444cm!(C)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(D)$) -- (rr2);
+\end{tikzpicture}\end{center}

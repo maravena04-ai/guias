@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \draw (0,0) circle (1.6); \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+  \coordinate (A) at (-1.504,-0.547);
+  \coordinate (B) at (0.8,-1.386);
+  \coordinate (C) at (1.386,0.8);
+  \coordinate (D) at (-0.8,1.386);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \pic[angx] {angle=B--A--D}; \pic[angx] {angle=D--C--B};
+  \node at ($(A)+(25:0.75)$) {$\alpha$}; \node at ($(C)+(205:0.75)$) {$\gamma$};
+  \node at ($(A)+(200:0.28)$) {$A$};
+  \node at ($(B)+(300:0.28)$) {$B$};
+  \node at ($(C)+(30:0.28)$) {$C$};
+  \node at ($(D)+(120:0.28)$) {$D$};
+\end{tikzpicture}\end{center}

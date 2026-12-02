@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.2,0);
+  \coordinate (C) at (2.252,2.781);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[below left, inner sep=2pt] at (A) {$A$};
+  \node[below right, inner sep=2pt] at (B) {$B$};
+  \node[above, inner sep=2pt] at (C) {$C$};
+  \coordinate (M) at (3.226,1.391); \coordinate (G) at (2.151,0.927);
+  \draw (A) -- (M); \draw[l1] (B) -- (M); \draw[l1] (M) -- (C);
+  \fill (G) circle (1.6pt) node[above left, inner sep=1.5pt] {$G$}; \node[right] at (M) {$M$};
+\end{tikzpicture}\end{center}

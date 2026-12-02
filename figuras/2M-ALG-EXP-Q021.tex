@@ -1,0 +1,36 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (4,4);
+  \draw[gray!28, very thin] (0,0) -- (0,4);
+  \draw[gray!28, very thin] (1.333,0) -- (1.333,4);
+  \draw[gray!28, very thin] (2.667,0) -- (2.667,4);
+  \draw[gray!28, very thin] (4,0) -- (4,4);
+  \draw[gray!28, very thin] (0,0) -- (4,0);
+  \draw[gray!28, very thin] (0,0.5) -- (4,0.5);
+  \draw[gray!28, very thin] (0,1) -- (4,1);
+  \draw[gray!28, very thin] (0,1.5) -- (4,1.5);
+  \draw[gray!28, very thin] (0,2) -- (4,2);
+  \draw[gray!28, very thin] (0,2.5) -- (4,2.5);
+  \draw[gray!28, very thin] (0,3) -- (4,3);
+  \draw[gray!28, very thin] (0,3.5) -- (4,3.5);
+  \draw[gray!28, very thin] (0,4) -- (4,4);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (4.35,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.35);
+  \node[below, inner sep=2pt] at (2,-0.42) {Año};
+  \node[above right, inner sep=2pt] at (-0.3,4.38) {Capital (miles de \$)};
+  \begin{scope}\clip (0,0) rectangle (4,4);
+  \draw[gris, densely dashed, very thin] (0,2.5) -- (0,2.5);
+  \draw[gris, densely dashed, very thin] (0,2.75) -- (1.333,2.75);
+  \draw[gris, densely dashed, very thin] (0,3.025) -- (2.667,3.025);
+  \end{scope}
+  \draw (1.333,0.06) -- (1.333,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2.667,0.06) -- (2.667,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (4,0.06) -- (4,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (0.06,2.5) -- (-0.06,2.5) node[left, inner sep=1.5pt] {$5000$};
+  \draw (0.06,2.75) -- (-0.06,2.75) node[left, inner sep=1.5pt] {$5500$};
+  \draw (0.06,3.025) -- (-0.06,3.025) node[left, inner sep=1.5pt] {$6050$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[azul] (0,2.5) circle (2.3pt);
+  \fill[azul] (1.333,2.75) circle (2.3pt);
+  \fill[azul] (2.667,3.025) circle (2.3pt);
+\end{tikzpicture}\end{center}

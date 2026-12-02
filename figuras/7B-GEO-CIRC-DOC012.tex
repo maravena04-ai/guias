@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+\coordinate (O) at (0,0); \coordinate (A) at (3,0); \coordinate (B) at (0,3);
+\fill[somb] (3,0) arc (0:90:3) -- cycle;
+\draw (O) -- (A) arc (0:90:3) -- cycle;
+\draw (A) -- (B);
+\recto{A}{O}{B};
+\node[inner sep=1pt] at (-0.3,-0.3) {$O$};
+\node[inner sep=1pt] at (3,-0.32) {$A$};
+\node[inner sep=1pt] at (-0.32,3) {$B$};
+\end{tikzpicture}\end{center}

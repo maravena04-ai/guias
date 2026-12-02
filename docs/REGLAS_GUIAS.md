@@ -11,7 +11,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 2. **Título.** El que escribe el docente en la receta (`titulo`), en la banda de color. Para una evaluación por eje
    basta el nombre del eje, por ejemplo «Geometría».
 3. **Color.** `color` de la receta: `eje` (color de cada eje, por defecto), `gris` (fotocopia) o un `#RRGGBB`
-   institucional. (`latex.colores_tex`)
+   institucional. (`latex.colores_tex`) En las guías de alternativas también se aceptan varios colores institucionales
+   (ver regla 14).
 4. **Logo.** `hoja.logo` con la ruta de la imagen. Si el archivo no existe, la guía sale sin logo.
 
 ## Objetivo y Bases Curriculares
@@ -27,19 +28,21 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 
 7. **El espacio se anticipa a la respuesta y alcanza para resolver.** El motor conoce la solución de cada ejercicio y
    deja el espacio que se necesita para resolverlo (`latex.alto_respuesta`), mirando la instrucción de la sección y
-   el enunciado. Así es por defecto en todas las guías («espacio suficiente», regla 16):
-   - Respuesta directa (indica, escribe, clasifica, identifica, ¿cuál…?): lo que ocupa la respuesta escrita,
-     1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm). En media columna
-     (regla 14) la línea tiene unos 27 caracteres, así que la misma respuesta pide más líneas.
-   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 1 cm (dos filas de la cuadrícula)
-     por cada paso (operación, paréntesis o reemplazo) que hay que escribir.
-   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 3 cm.
-   - Explicar o justificar: la respuesta más una línea; mínimo 2,5 cm.
-   - Dibujar o construir: lo que estima `herramientas/web/estimar.py`, mínimo 3 cm.
+   la resolución. Así es por defecto en todas las guías («espacio suficiente», regla 16):
+   - **Desde la resolución** (02-12-2026, pedido del docente: «la de identificar la concavidad no ocupa más de dos
+     cuadraditos»): el espacio sale de lo que el estudiante escribe, que es la resolución del solucionario. Un
+     renglón manuscrito = 1 cm (dos cuadritos); caben unos 55 caracteres a todo el ancho y 27 en media columna.
+   - Respuesta breve (identifica, indica, clasifica, nombra, concavidad, «¿es…?»): solo la respuesta final
+     (lo marcado en rojo), normalmente 1 cm.
+   - Cálculo: los renglones que ocupa la resolución (y uno cada tres igualdades o desigualdades), o un renglón cada
+     tres operaciones de la expresión que hay que operar (a lo más tres), más medio renglón de holgura y medio más si
+     hay fracciones; con «espacio suficiente», medio centímetro más. Si la resolución solo trae el resultado de una
+     cuenta, un renglón más.
+   - Explicar o justificar: un renglón más. Dibujar o construir: lo que estima `estimar.py`, mínimo 2,5 cm.
    - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan.
-   - Ninguna cuadrícula baja de 2 cm; siempre en múltiplos de 0,5 cm.
-   - Con «optimizar espacio» (regla 16) se usa la estimación ajustada: 0,5 cm por paso, mínimos de 2 cm en
-     problemas y justificaciones, y nunca más que la estimación de `estimar.py`.
+   - Mínimo 1 cm; máximo 6 cm (salvo dibujar); múltiplos de 0,5 cm. Las marcas de figura no cuentan como pasos.
+   - Con «optimizar espacio» (regla 16) es lo mismo sin el medio centímetro extra y nunca más que la estimación de
+     `estimar.py`.
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
    procedimiento se evalúa con puntaje. (`armar_guia.tex_receta`)
 9. **Ajuste al pie de página.** Con «optimizar espacio», si una pregunta salta de página, su cuadrícula se achica
@@ -99,11 +102,50 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 17. **Vista previa en el generador web.** Antes de generar, el docente ve páginas reales de una guía de muestra con
     la disposición, el espacio y el papel que eligió (botón «Ver vista previa de la guía»). Las imágenes se arman con
     `herramientas/web/previas_generador.py` cada vez que cambia el formato de los ejercicios.
+    Además, la vista previa real (botón de vista previa con las preguntas del banco) arma la guía con el mismo estilo
+    editorial del PDF y es lo que se imprime al descargarla. Sus reglas de armado (`generador_plantilla.html`, pvPaginas):
+    - **Sin saltos que pierdan hoja** (pedido del docente, 02-12-2026): una página no puede terminar con más de 2,5 cm
+      en blanco si queda material. Antes de pasar a la hoja siguiente se intenta, en este orden: traer otro grupo de
+      ejercicios de la misma temática (con su instrucción) que quepa; achicar la figura del ejercicio (hasta 64 % de su
+      tamaño en pantalla) y su cuadrícula (hasta 2 cm, nunca bajo 1,5 cm); y, si aún sobra, alargar las cuadrículas de
+      la página (a lo más 1 cm cada una).
+    - Un título (tema, «Ejercicios», instrucción) nunca queda solo al pie.
+    - **Solo la teórico-práctica va en dos columnas** (pedido del docente, 02-12-2026). Las preguntas de alternativas
+      (guía de alternativas, prueba, ticket, «Ponte a prueba») y la guía de ejercicios van siempre a todo el ancho,
+      una pregunta bajo otra y con las alternativas una bajo otra.
+    - **Dos columnas parejas** (pedido del docente): en dos columnas los ejercicios van por filas de dos, del mismo
+      grupo (misma instrucción) y de alto parecido (se emparejan por el espacio que pide cada uno); los dos recuadros de
+      una fila terminan a la misma altura. La instrucción va a todo el ancho; si un grupo queda impar, el último
+      ejercicio ocupa la fila completa.
+    - **Numeración por temática:** cada tema numera sus ejercicios desde 1 (6 por temática → del 1 al 6).
+    - **Ilustraciones de la teoría en cuadros:** cada dibujo en su propio cuadro con un rótulo breve debajo (el nombre
+      que trae el dibujo o el de `curriculo/rotulos_ilustraciones.json`; un solo dibujo lleva el nombre del tema).
+    - Las figuras se agrandan para que se lean (al menos 1,3 veces, unos 5 cm de ancho; tope 4,8 cm de alto) y van
+      centradas bajo el enunciado.
 
 ## Figuras en unidades con gráficos
 
 18. **Entre 40 % y 60 % de las preguntas con dibujo.** En unidades de geometría, funciones, gráficos o problemas de
-    aplicación, la guía no puede quedar sin figuras. `armar_guia.py` detecta la unidad (eje geometría, id con `GEO`, o
-    al menos 15 % del banco con figura) y, al sortear, elige al azar entre el 40 % y el 60 % de las preguntas entre las
+    aplicación, la guía no puede quedar sin figuras. `armar_guia.py` detecta la unidad: todo Geometría, los contenidos
+    con gráficas obligatorias (los que tienen `graficas.json`, es decir, funciones), los de Datos y Azar de la lista
+    `contenidos_con_figuras` de `curriculo/listas.json` y cualquier otro con al menos 15 % del banco con figura. Al sortear elige al azar entre el 40 % y el 60 % de las preguntas entre las
     que tienen figura (`[[fig:…]]` o `tikzpicture`). Si el banco no alcanza, la guía se arma igual y el script avisa
     cuántas lleva, para completar el banco. La receta puede desactivarlo con `"figuras": false`.
+
+## Guías de alternativas
+
+19. **Formato del docente.** Las guías de alternativas con hoja usan el formato entregado por el docente
+    (`plantillas/alternativas.sty`, `herramientas/alternativas.py`): recuadro de encabezado (eje y nivel, título,
+    contenidos, objetivo y Bases Curriculares, con Nombre, Curso y Fecha), indicaciones, cada pregunta en un recuadro
+    con «Pregunta n» arriba y su habilidad abajo, y las alternativas a la izquierda del gráfico cuando la pregunta lo
+    trae. La versión docente agrega el solucionario: tabla de claves y, por pregunta, habilidad, dificultad, respuesta
+    y el error que lleva a cada distractor. `"estilo": "clasico"` en la receta vuelve al formato anterior.
+20. **Sin fórmulas; resumen breve al inicio.** No lleva recuadro de fórmulas. Al inicio va un resumen del tema: una
+    idea por temática de las preguntas elegidas (primeras oraciones de la explicación de `teoria.json`). La receta
+    puede traer su propio `resumen` (texto o lista) o `"resumen": false` para omitirlo.
+21. **Colores de la paleta, nunca fijos.** Sin color (o `eje`): la paleta azul y morado del diseño original.
+    `"#RRGGBB"`: color institucional principal; secundario y acento se derivan de él. `["#principal", "#secundario",
+    "#acento"]` o `{"principal": …, "secundario": …, "acento": …}`: varios colores institucionales. `gris`: fotocopia.
+    (`alternativas.paleta`)
+22. **Tiempo sugerido.** 2 minutos por pregunta en las indicaciones; `minutos_por_pregunta` lo cambia y 0 lo omite.
+    `indicaciones` reemplaza el texto completo.

@@ -10,7 +10,7 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 ## Qué hay hoy
 
 - **4 ejes** (Números, Álgebra, Geometría, Datos y Azar) y **6 niveles** (7° y 8° básico, 1° a 4° medio): 66 contenidos.
-- Unos 18.000 ejercicios con solución y unos 5.500 ítems. Cada banco tiene al menos 50 de alternativas,
+- Unos 18.000 ejercicios con solución y unos 9.900 ítems (ver «Ampliación de los bancos» en docs/LEEME.md). Cada banco tiene 120 de alternativas,
   20 de verdadero o falso y 10 de términos pareados.
 - Un **generador web** (`web/prototipo/generador.html`) donde el docente elige nivel, contenidos, tipo de guía,
   dificultad y colores, y exporta una especificación (receta JSON).
@@ -20,6 +20,7 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 
 | Si quieres… | Lee |
 |---|---|
+| Retomar el proyecto desde una cuenta nueva (estado, PR pendientes, próximos pasos) | [`TRASPASO.md`](TRASPASO.md) y [`CLAUDE.md`](CLAUDE.md) |
 | Entender las carpetas, comandos y recetas | [`docs/LEEME.md`](docs/LEEME.md) |
 | Saber cómo se ve y se arma cada guía (encabezado, objetivo, espacios, puntaje) | [`docs/REGLAS_GUIAS.md`](docs/REGLAS_GUIAS.md) |
 | Saber qué calidad debe tener un ejercicio o ítem | [`docs/ESPECIFICACION_MAESTRA.md`](docs/ESPECIFICACION_MAESTRA.md) y [`docs/ESTANDAR.md`](docs/ESTANDAR.md) |
@@ -27,22 +28,23 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 | Ver el estado del banco en números | [`docs/DIAGNOSTICO_BANCO.md`](docs/DIAGNOSTICO_BANCO.md) |
 | Particularidades de Geometría o de Datos y Azar | [`docs/GEOMETRIA.md`](docs/GEOMETRIA.md), [`docs/DATOS.md`](docs/DATOS.md) |
 
-`docs/historico/` guarda propuestas e informes ya aplicados; sirve como contexto, no como regla vigente.
-
 ## Carpetas principales
+
+Cada carpeta tiene su propio `README.md` con el detalle.
 
 | Carpeta | Qué tiene |
 |---|---|
 | `curriculo/` | Catálogo de cada eje (contenidos, OA, subtemas con código como `7B-ALG-EXPR-03`) y listas cerradas. |
 | `contenido/<eje>/<nivel>/<contenido>/` | Los datos: `teoria.json`, `ejercicios.json`, `items.json`. |
-| `herramientas/` | El motor (`armar_guia.py`), el validador (`validar.py`) y utilidades. |
-| `herramientas/fabricas/` | Scripts que crearon o ampliaron contenido (por ejemplo `bancos/` amplió los ítems). |
-| `plantillas/` | `modopaes.sty`: el único estilo LaTeX de todos los PDF. |
+| `herramientas/` | El motor (`armar_guia.py`), el validador (`validar.py`) y utilidades; `web/` exporta para la app, el diseñador y los juegos. |
+| `herramientas/fabricas/` | Las fábricas que amplían los bancos (plantillas con la respuesta calculada por código). |
+| `plantillas/` | Estilos LaTeX: `modopaes.sty` (todas las guías), `editorial.sty` y `guiatp.sty` (teórico-práctica); logos. |
 | `recetas/` | Ejemplos de receta de cada tipo de guía. |
 | `web/prototipo/` | El generador web y su catálogo. |
 | `figuras/` | Una figura por archivo (TikZ para el PDF y SVG para la web). |
 | `salida/` | Lo generado. No va a Git. |
-| `legado/` | Material antiguo, solo de referencia. |
+| `legado/` | Banco de enteros de 1° medio escrito a mano, aún sin pasar a datos. |
+| `material_original/` | Fichas `.tex` y PDF que entregó el docente, referencias y pendientes por revisar (índice en su `LEEME.md`). |
 
 ## Uso rápido
 

@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.8]
+  \draw (0,0) circle (1.6); \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+  \coordinate (A) at (-1.6,0); \coordinate (B) at (1.6,0); \coordinate (C) at (0.387,1.552);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \pic[angx] {angle=B--A--C}; \pic[angx] {angle=C--B--A};
+  \node at ($(A)+(12:0.8)$) {$\alpha$}; \node at ($(B)+(165:0.8)$) {$\beta$};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}\end{center}

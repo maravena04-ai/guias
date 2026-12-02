@@ -1,0 +1,31 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (1.2,1.1) {$R$};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (1.2,-1.1) {$A$};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n1_0_0) at (2.4,1.65) {$R$};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (2.4,0.55) {$A$};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_1_0) at (2.4,-0.55) {$R$};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (2.4,-1.65) {$A$};
+  \draw (n0_0_1) -- (n1_1_1);
+  \node[inner sep=2pt] (n2_0_0) at (3.6,1.925) {$R$};
+  \draw (n1_0_0) -- (n2_0_0);
+  \node[inner sep=2pt] (n2_0_1) at (3.6,1.375) {$A$};
+  \draw (n1_0_0) -- (n2_0_1);
+  \node[inner sep=2pt] (n2_1_0) at (3.6,0.825) {$R$};
+  \draw (n1_0_1) -- (n2_1_0);
+  \node[inner sep=2pt] (n2_1_1) at (3.6,0.275) {$A$};
+  \draw (n1_0_1) -- (n2_1_1);
+  \node[inner sep=2pt] (n2_2_0) at (3.6,-0.275) {$R$};
+  \draw (n1_1_0) -- (n2_2_0);
+  \node[inner sep=2pt] (n2_2_1) at (3.6,-0.825) {$A$};
+  \draw (n1_1_0) -- (n2_2_1);
+  \node[inner sep=2pt] (n2_3_0) at (3.6,-1.375) {$R$};
+  \draw (n1_1_1) -- (n2_3_0);
+  \node[inner sep=2pt] (n2_3_1) at (3.6,-1.925) {$A$};
+  \draw (n1_1_1) -- (n2_3_1);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+\coordinate (Q) at (0,0); \coordinate (P) at (0.801,2.2); \coordinate (R1) at (-1.399,2.2); \coordinate (R2) at (2.601,2.2); \coordinate (S1) at (-1.8,0); \coordinate (S2) at (2.6,0); \coordinate (T1) at (-0.308,-0.846); \coordinate (T2) at (1.109,3.046);
+\draw (R1) -- (R2) (S1) -- (S2) (T1) -- (T2);
+\pic[angx=6mm, "$\alpha$"] {angle = R1--P--Q};
+\pic[angx=6mm, "$\beta$"] {angle = S2--Q--P};
+\node[inner sep=1pt] at (2.951,2.2) {$L_1$};
+\node[inner sep=1pt] at (2.95,0) {$L_2$};
+\node[inner sep=1pt] at (0.451,2.5) {$P$};
+\node[inner sep=1pt] at (0.38,-0.3) {$Q$};
+\end{tikzpicture}\end{center}

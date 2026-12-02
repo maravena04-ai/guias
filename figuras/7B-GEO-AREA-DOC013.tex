@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.3]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (C) at (12,8); \coordinate (D) at (0,8); \coordinate (P) at (4.5,3.2);
+\fill[somb] (A) -- (B) -- (P) -- cycle; \fill[somb] (C) -- (D) -- (P) -- cycle;
+\draw[] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (A) -- (P) -- (B) (D) -- (P) -- (C);
+\fill (P) circle (4pt);
+\node[inner sep=1pt] at (-0.915,-0.61) {$A$}; \node[inner sep=1pt] at (12.915,-0.61) {$B$}; \node[inner sep=1pt] at (12.915,8.61) {$C$}; \node[inner sep=1pt] at (-0.915,8.61) {$D$};
+\node[inner sep=1pt] at (3.2,3.2) {$P$};
+\end{tikzpicture}\end{center}

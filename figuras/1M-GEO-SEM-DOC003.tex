@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (0,1.6); \coordinate (C) at (2,0); \coordinate (D) at (3.4,0); \coordinate (E) at (3.4,6); \coordinate (F) at (10.9,0);
+\draw[very thick] (B) -- (A);
+\draw[thick, naranjo] (B) -- (C);
+\draw[very thick, verde!50!black] (D) -- (E);
+\draw[thick, naranjo] (E) -- (F);
+\draw (-0.5,0) -- (11.4,0);
+\path ($(A)!0.44cm!(B)$) coordinate (rr1) ($(A)!0.44cm!(C)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(A)$) -- (rr2);
+\path ($(D)!0.44cm!(E)$) coordinate (rr1) ($(D)!0.44cm!(F)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(D)$) -- (rr2);
+\node[inner sep=1pt] at (0,2.15) {\small persona};
+\node[inner sep=1pt] at (2.6,3.0) {$h$};
+\node[inner sep=1pt] at (3.4,6.45) {\small árbol};
+\end{tikzpicture}\end{center}

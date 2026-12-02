@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.7]
+  \coordinate (O) at (0,0); \coordinate (A) at (3,0); \coordinate (B) at (0,3);
+  \coordinate (C) at (2.696,1.315);
+  \draw (A) -- (O) -- (B) (O) -- (C);
+  \recto{A}{O}{B}
+  \pic[angx] {angle=A--O--C};
+  \node at (13:1.0) {$\alpha$};
+  \pic[angx=8mm] {angle=C--O--B};
+  \node at (58:1.25) {$\beta$};
+\end{tikzpicture}\end{center}

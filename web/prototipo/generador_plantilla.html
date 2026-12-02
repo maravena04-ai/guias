@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
 <title>Generador ModoPAESMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -372,6 +374,59 @@ body.dis .nav .pildora{display:none}
 .jg .ir{font-family:var(--f-tit);font-weight:600;margin-top:4px}
 @media (max-width:760px){.juegosM{display:none}} /* en celular se llega por la barra inferior */
 </style>
+<style id="pvCss">
+/* Vista previa con el estilo editorial de las guías en PDF (plantillas/editorial.sty): Palatino, banda de título,
+   recuadro de datos, «Tema n», preguntas en recuadro numerado con puntos de dificultad y cuadrícula de 0,5 cm */
+.phoja,.phoja *{box-sizing:border-box}
+.phoja{background:#fff;color:#1F2937;box-sizing:border-box;padding:2.25cm 1.5cm .5cm;position:relative;font:11pt/1.4 "TeX Gyre Pagella","Palatino Linotype","Book Antiqua",Palatino,KaTeX_Main,serif;overflow:hidden;--pc:#1F5FA8;text-align:left}
+.phoja p{margin:0}.pbl{padding-bottom:.3cm;box-sizing:border-box;display:flow-root}.pbl.pt{padding-bottom:.12cm}
+.phoja .psf,.pcab2,.ptema span,.pdat,.pcj>i,.pobj>i,.pnum{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.pdos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.45cm;align-items:start}
+.pcab2{position:absolute;left:1.5cm;right:1.5cm;top:.8cm;display:flex;align-items:center;justify-content:space-between;border-bottom:.8pt solid var(--pc);padding-bottom:4px;height:1.05cm;box-sizing:content-box}
+.pcab2 .plogo{height:1cm;max-width:4cm;object-fit:contain}.plogo.vacio{width:2.2cm;height:.9cm;border:1px dashed #bbb;display:grid;place-items:center;color:#aaa;font-size:7.5pt}
+.pcab2 .pder{text-align:right;font-size:9.5pt;line-height:1.25}.pcab2 .pder b{font-size:10.5pt;color:#1F2937}.pcab2 .pder span{font-family:"TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:#374151}
+.ptit{background:var(--pc);color:#fff;border-radius:4px;text-align:center;font:700 17.5pt/1.25 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;padding:8px 12px;margin:2px 0 8px}
+.pdat{background:color-mix(in srgb,var(--pc) 5%,#fff);border:.6pt solid color-mix(in srgb,var(--pc) 60%,#fff);border-radius:3px;padding:5px 7px;font-size:9.5pt;display:flex;gap:5px;align-items:baseline;margin-bottom:10px}
+.pdat span{flex:1;border-bottom:1.2px dotted #555;height:.9em}.pdat span.r{flex:.42}.pdat span.c{flex:.24}.pdat span.f{flex:.3}
+.pobj{border:.8pt solid var(--pc);border-radius:4px;margin-bottom:10px;overflow:hidden}.pobj>i{display:block;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:10pt;padding:2px 10px}
+.pobj>div{padding:4px 10px 5px}.pobj small{display:block;border-top:.6px solid color-mix(in srgb,var(--pc) 50%,#fff);margin-top:3px;padding-top:2px;font-size:8.5pt}.pobj small b{color:var(--pc)}
+.psec{font:700 13pt "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:var(--pc);margin:6px 0 3px;border-bottom:1.2pt solid var(--pc);padding-bottom:2px}
+.pins{margin:3px 0 2px;font-size:10.5pt;font-style:italic;color:#374151}.pins b{font-weight:400}
+.psub{font:700 13pt "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;margin:8px 0 3px;color:var(--pc);display:flex;align-items:center;gap:8px}.psub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.ptema{font:700 15pt/1.2 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:var(--pc);margin:12px 0 4px;display:flex;gap:12px;align-items:center;border-bottom:1.2pt solid var(--pc);padding-bottom:5px}
+.ptema span{background:var(--pc);color:#fff;font-size:11pt;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.pq{display:flex;gap:5px}.pn{font-weight:700;min-width:1.5em}.pc{flex:1;min-width:0}
+.pq.pe{position:relative;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:3px;padding:8px 10px 8px 34px;margin-top:5px;display:block}
+.pq.pe>.pn{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#fff;font:700 9.5pt/20px Lato,"Helvetica Neue",Arial,sans-serif;text-align:center;min-width:0}
+.pdif{position:absolute;right:9px;top:-5px;background:#fff;padding:0 3px;display:flex;gap:2.5px;line-height:0}.pdif i{width:5px;height:5px;border-radius:50%;border:1px solid var(--pc);background:var(--pc)}.pdif i.v{background:#fff;border-color:color-mix(in srgb,var(--pc) 45%,#fff)}
+.palts{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px 10px}.palts.dos{grid-template-columns:1fr 1fr;column-gap:10px}
+.palts b{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid var(--pc);border-radius:50%;color:var(--pc);font:700 7.5pt Lato,Arial,sans-serif;margin-right:3px;vertical-align:1px}
+.pok{color:#B3261E;font-weight:700}.pfigb{display:block;text-align:center;margin:6px 0 4px;clear:both}.pfigb img{display:block;margin:0 auto}.pfig{max-width:100%;height:auto;vertical-align:middle}
+.pcaja{margin-top:6px;border:1px solid color-mix(in srgb,var(--pc) 40%,#fff);border-radius:2px;background-image:linear-gradient(color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px);background-size:.5cm .5cm;background-position:-1px -1px}
+.pcj{position:relative;background:color-mix(in srgb,var(--pc) 6%,#fff);border-left:3pt solid var(--pc);padding:13px 11px 6px;border-radius:3px;margin-top:9px}
+.pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
+.pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
+.pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}
+.ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
+.phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
+.ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
+.pro{color:#B3261E}.paz{color:#1F5FA8}.pci{color:#0E7490}.pfbox{border:1px solid #333;padding:0 3px}.plist{margin:2px 0;padding-left:1.3em}.pcen{text-align:center}
+.pfila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.45cm;align-items:stretch}
+.pfila>.pq.pe{display:flex;flex-direction:column}.pfila>.pq:only-child{grid-column:1/-1}.pfila>.pq.pe>.pc{flex:1;display:flex;flex-direction:column}.pfila .pc>.pcaja{flex:1 0 auto}
+.pilus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 2px}.pilu{margin:0;flex:1 1 0;min-width:3.2cm;max-width:8cm;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:4px;background:color-mix(in srgb,var(--pc) 3%,#fff);padding:6px 8px 4px;display:flex;flex-direction:column}
+.pilus.uno .pilu{flex:0 1 auto;max-width:11cm}.pilf{flex:1;display:flex;align-items:center;justify-content:center;min-height:1.5cm}.pilf img.pfig{max-height:4.2cm;width:auto;max-width:100%}
+.pilu figcaption{border-top:.6px dotted color-mix(in srgb,var(--pc) 50%,#fff);margin-top:4px;padding-top:3px;text-align:center;font:italic 8.8pt/1.25 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:#374151}
+.phoja .katex{font-size:1.05em}.phoja .katex-display{margin:.4em 0}
+.pvf{display:inline-block;min-width:2.2em;font-weight:700}.phoja.gris img{filter:grayscale(1)}
+</style>
+<style>
+#pvBox{margin-top:6px}.pvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pvbar .chips{margin:0!important}
+#pvDoc[aria-pressed=true]{font-weight:700;text-decoration:underline}
+.pvhojas{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 4px;overflow:hidden}
+/* escala con transform (no con zoom: en el celular el zoom descuadra las flechas y otros símbolos de las fórmulas) */
+.pvhojas>.phoja{transform:scale(var(--z,1));transform-origin:top center;margin:0 calc(var(--w) * (var(--z,1) - 1) / 2) calc(var(--h) * (var(--z,1) - 1))}
+.pvhojas .phoja{box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -16px rgba(17,28,51,.45);flex:none}
+</style>
 
 <div class="land">
 <nav class="nav" aria-label="Principal">
@@ -578,6 +633,11 @@ body.dis .nav .pildora{display:none}
   <p class="ayuda" id="vistaAyuda"></p>
   <div class="chips" id="vistaTipos" role="group" aria-label="Guía a previsualizar"></div>
   <div class="paginas" id="paginas"></div>
+  <div id="pvBox" hidden>
+    <div class="pvbar"><span class="chips" id="pvGuias"></span><button type="button" class="lnk" id="pvOtra">Otras preguntas</button><button type="button" class="lnk" id="pvDoc" aria-pressed="false">Versión docente</button><button type="button" class="generar" id="pvBajar">Descargar para imprimir</button></div>
+    <p class="ayuda" id="pvEstado"></p>
+    <div class="pvhojas" id="pvHojas"></div>
+  </div>
 </section>
 </div>
 
@@ -632,9 +692,9 @@ function cantidades(){
   if(ver.ej){h+=`<div class="h">Guía de ejercicios: cantidad</div>`+selN()+`<div class="cantg">`+fila("ejsm","Ponte a prueba: alternativas al final (opcional)",st.ejSm.n,1,20,disp.sm,st.ejSm.on)+`</div>`;
     h+=`<div class="h">Tipo de ejercicios</div><div class="seg" role="group" aria-label="Tipo de ejercicios">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ej="${k}" aria-pressed="${st.ejTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.ejTipo)[2]}</p>`}
   if(ver.tp||ver.ej){const seg=(k,arr,v,lab)=>`<div class="seg" role="group" aria-label="${lab}">${arr.map(([x,n])=>`<button type="button" data-${k}="${x}" aria-pressed="${v===x}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${arr.find(t=>t[0]===v)[2]}</p>`;
-    h+=`<div class="h">Ejercicios: disposición en la hoja</div>`+seg("disp",DISPS,st.disp,"Disposición de los ejercicios");
+    if(ver.tp)h+=`<div class="h">Ejercicios: disposición en la hoja</div>`+seg("disp",DISPS,st.disp,"Disposición de los ejercicios");// solo la teórico-práctica puede ir en dos columnas
     h+=`<div class="h" style="margin-top:12px">Ejercicios: espacio para responder</div>`+seg("esp",ESPS,st.esp,"Espacio para responder");
-    h+=`<p style="margin:10px 0 0"><button type="button" class="lnk" id="verPrevia">Ver vista previa de la guía →</button></p>`}
+    h+=`<p style="margin:10px 0 0"><button type="button" class="lnk" id="verPrevia">Ver páginas de ejemplo →</button></p>`}
   if(ver.al||ver.ti){h+=`<div class="h">Cantidad de preguntas</div><div class="cantg">`;
     if(ver.al)h+=fila("al",plan?"Alternativas por clase":"Preguntas de alternativas",st.alN,4,40,disp.sm);
     if(ver.ti)h+=fila("ti",plan?"Preguntas por ticket de salida":"Preguntas del ticket",st.tiN,3,5,null);
@@ -740,7 +800,7 @@ function receta(cl,idx){
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba",ej:"ejercicios"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:st.disp,espacio:st.esp,dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
-  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:st.disp,espacio:st.esp,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
+  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:"una_columna",espacio:st.esp,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:st.tiN,dificultad:null,completar:true});
   if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab){q.desarrollo=st.evn.ab;base.desarrollo_tipo=st.abTipo}base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
@@ -757,7 +817,7 @@ let vistaTipos=["tp"];
 // páginas de muestra: para teórico-práctica y guía de ejercicios, las de ejercicios cambian con la disposición y el espacio elegidos
 function paginasDe(k){if(k==="tp"||k==="ej"){const v=`tp_${st.papel}_${st.disp}_${st.esp}`;return(k==="tp"?[`teorico_practica_${st.papel}-1`,`teorico_practica_${st.papel}-2`]:[]).concat([`${v}-1`,`${v}-2`])}
   return[1,2,3,4].map(n=>`${ARCH[k]}_${st.papel}-${n}`)}
-function vista(tipos,sel){const v=$("vista");v.hidden=false;vistaTipos=tipos;let act=tipos[0];
+function vista(tipos,sel){const v=$("vista");v.hidden=false;$("paginas").hidden=false;$("pvBox").hidden=true;vistaTipos=tipos;let act=tipos[0];
   $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios ${st.disp==="dos_columnas"?"en dos columnas":"a todo el ancho"}${st.esp==="solo_enunciados"?", solo enunciados para el cuaderno":st.esp==="optimizado"?", con espacio optimizado":", con espacio suficiente para resolver"} y, si lo eliges, Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
   const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
     const pg=$("paginas");pg.innerHTML="";paginasDe(act).forEach((k,n)=>{const src=PREV[k];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n+1}`;pg.appendChild(i)}})};
@@ -786,6 +846,7 @@ $("gen").onclick=()=>{
   $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
   render();
   vista([...new Set(clases.flatMap(cl=>cl.cierre?[cl.tipo,cl.cierre]:[cl.tipo]))],sel);
+  PV.act=0;previa(recetas);$("vista").scrollIntoView({behavior:"smooth"});
 };
 // portada: cifras, páginas reales, cinta de temáticas y ejes
 (function(){const nt=CAT.reduce((a,c)=>a+c.s.length,0),nv=new Set(CAT.map(c=>c.nivel)).size;
@@ -826,4 +887,266 @@ render();
 // el menú de juegos se cierra al tocar fuera
 document.addEventListener("click",e=>{const m=document.getElementById("menuJuegos");if(m&&m.open&&!m.contains(e.target))m.open=false});
 ruta();
+// ===== Vista previa real: arma la guía con las preguntas del banco (datos en previa/<contenido>.json) =====
+// Reglas de página: ningún salto deja más de 2,5 cm en blanco al pie y ningún título queda solo al final de una
+// columna o página. Para cumplirlo se adelanta una pregunta de la misma sección que sí cabe, se achica la figura de
+// la que no cabe (hasta 60 %) o se agranda el cuadro de respuesta del ejercicio anterior.
+const PV={datos:{},semilla:1,docente:false,recetas:[],act:0,katex:null};
+const CM=37.795,HUECO=2.0*CM;// la regla es 2,5 cm; se trabaja con 2 cm de margen de seguridad
+function pvEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pvRng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pvBaraja(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+async function pvKatex(){if(PV.katex)return PV.katex;
+  PV.katex=new Promise((ok,mal)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="previa/katex.css";document.head.appendChild(l);
+    const s=document.createElement("script");s.src="previa/katex.min.js";s.onload=()=>ok(window.katex);s.onerror=()=>mal(new Error("katex"));document.head.appendChild(s)});
+  return PV.katex}
+async function pvCont(cod){if(PV.datos[cod])return PV.datos[cod];
+  const r=await fetch("previa/"+cod+".json");if(!r.ok)throw new Error("Faltan los datos de "+cod);
+  const j=await r.json(),bin=atob(j.gz),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  const txt=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return PV.datos[cod]=JSON.parse(txt)}
+// --- texto LaTeX del banco a HTML (fórmulas con KaTeX, figuras como imagen SVG) ---
+const PV_MACROS={"\\ro":"\\textcolor{##B3261E}{#1}","\\az":"\\textcolor{##1F5FA8}{#1}","\\ci":"\\textcolor{##0E7490}{#1}","\\fp":"\\oplus","\\fn":"\\ominus"};
+function pvLlave(s,i){let n=0;for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s[j]==="{")n++;else if(s[j]==="}"){n--;if(!n)return j}}return s.length}
+function pvMath(m,disp){try{return window.katex.renderToString(m,{throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)})}catch(e){return pvEsc(m)}}
+// Tamaño de la figura: su medida real (pt) agrandada para que rótulos y ángulos se lean: al menos 1,3 veces, unos 5 cm
+// de ancho (sin pasar de 1,8 veces), pero nunca más de 4,8 cm de alto ni 7,5 cm de ancho (la media columna la limita con max-width)
+function pvEscala(w,h){if(!w||!h)return 1;const s=Math.max(1.3,Math.min(142/w,1.8)),tope=Math.min(136/h,213/w);return Math.max(1,Math.min(s,tope))}
+function pvFig(cod,svgs,cls){const s=svgs[cod];if(!s)return"";const m=/<svg[^>]*?\swidth="([\d.]+)"[^>]*?\sheight="([\d.]+)"/.exec(s);
+  const w=m?(+m[1]*pvEscala(+m[1],+m[2])).toFixed(1):0;return`<img class="${cls||"pfig"}" alt=""${w?` style="width:${w}pt"`:""} src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}">`}
+function pvTexto(s,svgs){
+  if(!s)return"";s=String(s);let out="",i=0;
+  const cmd=(nombre,abre,cierra)=>{const re=new RegExp("^\\\\"+nombre+"\\{");return re};
+  while(i<s.length){
+    const c=s[i];
+    if(s.startsWith("[[fig:",i)){const j=s.indexOf("]]",i);out+=`<span class="pfigb">${pvFig(s.slice(i+6,j),svgs)}</span>`;i=j+2;continue}
+    if(c==="$"){const dd=s[i+1]==="$";const fin=s.indexOf(dd?"$$":"$",i+(dd?2:1));if(fin<0){out+="$";i++;continue}
+      out+=pvMath(s.slice(i+(dd?2:1),fin),dd);i=fin+(dd?2:1);continue}
+    if(c==="\\"){
+      const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
+      const k=m[1];i+=m[0].length;
+      if(k==="\\"||k==="newline"||k==="par"){out+="<br>";continue}
+      if(["%","$","&","#","_","{","}"].includes(k)){out+=pvEsc(k);continue}
+      if(k===","||k===" "){out+=" ";continue}
+      if(k==="quad"||k==="qquad"){out+="&emsp;";continue}
+      if(k==="dots"||k==="ldots"){out+="…";continue}
+      if(k==="checkmark"){out+="✓";continue}
+      if(k==="item"){out+="</li><li>";continue}
+      if(k==="begin"||k==="end"){const j=pvLlave(s,i),env=s.slice(i+1,j);i=j+1;
+        if(env==="itemize"||env==="enumerate")out+=k==="begin"?`<${env==="itemize"?"ul":"ol"} class="plist"><li>`:`</li></${env==="itemize"?"ul":"ol"}>`;continue}
+      const env={textbf:["<b>","</b>"],textit:["<i>","</i>"],emph:["<i>","</i>"],underline:["<u>","</u>"],textsuperscript:["<sup>","</sup>"],mbox:["",""],fbox:['<span class="pfbox">',"</span>"],text:["",""],textrm:["",""]}[k];
+      if(env&&s[i]==="{"){const j=pvLlave(s,i);out+=env[0]+pvTexto(s.slice(i+1,j),svgs)+env[1];i=j+1;continue}
+      if((k==="ro"||k==="az"||k==="ci")&&s[i]==="{"){const j=pvLlave(s,i);out+=`<span class="p${k}">`+pvTexto(s.slice(i+1,j),svgs)+"</span>";i=j+1;continue}
+      if(k==="cuadrorespuesta"){if(s[i]==="[")i=s.indexOf("]",i)+1;out+='<span class="presp"></span>';continue}
+      continue}
+    if(c==="~"){out+="&nbsp;";i++;continue}
+    if(c==="{"||c==="}"){i++;continue}
+    out+=pvEsc(c);i++}
+  return out.replace(/<ul class="plist"><li><\/li><li>/g,'<ul class="plist"><li>').replace(/<ol class="plist"><li><\/li><li>/g,'<ol class="plist"><li>')}
+// --- elección de preguntas (como armar_guia.py: por temática y dificultad; 40-60 % con figura en geometría) ---
+const pvTieneFig=x=>/\[\[fig:/.test((x.enunciado||"")+(x.figura||"")+(x.alternativas||[]).join(" "));
+function pvElige(pool,n,dif,r,geo){
+  let cand=dif&&dif.length?pool.filter(x=>dif.includes(x.dificultad)):pool.slice();
+  if(cand.length<n)cand=cand.concat(pool.filter(x=>!cand.includes(x)));
+  let out;
+  if(geo&&n>0){const f=pvBaraja(cand.filter(pvTieneFig),r),o=pvBaraja(cand.filter(x=>!pvTieneFig(x)),r);
+    const nf=Math.min(f.length,Math.ceil(n*0.4)+Math.floor(r()*(Math.floor(n*0.6)-Math.ceil(n*0.4)+1)));
+    out=f.slice(0,nf).concat(o.slice(0,n-nf));if(out.length<n)out=out.concat(f.slice(nf,nf+n-out.length))}
+  else out=pvBaraja(cand,r).slice(0,n);
+  return out}
+function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista.sort((a,b)=>(o[a.subtema]??99)-(o[b.subtema]??99)||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad)||(a.id<b.id?-1:1))}
+// --- bloques de la guía ---
+function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
+  const lis=alts.map((a,k)=>`<li class="${PV.docente&&L[k]===it.clave?"pok":""}"><b>${L[k]})</b> ${pvTexto(a,svgs)}</li>`).join("");
+  return`<div class="pq"><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol></div></div>`}
+function pvVF(it,n,svgs){return`<div class="pq"><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
+function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
+  return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
+function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k=(cols===1?2:0)+(esp==="optimizado"?1:0);
+  if(!a)return esp==="optimizado"?1.5:2.5;const v=a[k];return v==="recta"?1.2:v==="grafico"?5.6:+v||0}// el mismo alto que pone el PDF (latex.alto_respuesta)
+function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
+  const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
+  const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+// Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
+function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];
+  if(!q[0].c||!svgs[q[0].c])return`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`;
+  return`<div class="pilus${q.length>1?"":" uno"}">${q.map(x=>`<figure class="pilu"><div class="pilf">${pvFig(x.c,svgs)}</div>${x.p?`<figcaption>${pvTexto(x.p,svgs)}</figcaption>`:""}</figure>`).join("")}</div>`}
+// Dos columnas = filas de dos ejercicios del mismo grupo, de alto parecido; los dos recuadros de una fila quedan del
+// mismo alto (la cuadrícula del más corto se alarga). Las instrucciones van a todo el ancho.
+function pvFilas(bl){if(!bl.some(b=>b.cols===2))return bl;const out=[];let i=0;
+  while(i<bl.length){const b=bl[i];if(b.cols!==2){out.push(b);i++;continue}
+    if(b.titulo){out.push(Object.assign(b,{cols:1}));i++;continue}
+    let j=i;while(j<bl.length&&bl[j].cols===2&&!bl[j].titulo&&bl[j].grupo===b.grupo)j++;const run=bl.slice(i,j);i=j;
+    const ord=run.map((x,k)=>k).sort((p,q)=>run[p].h-run[q].h),pares=[];
+    for(let k=0;k<ord.length;k+=2)pares.push(ord.slice(k,k+2).sort((p,q)=>p-q));
+    pares.sort((p,q)=>(p[0]+p[p.length-1])-(q[0]+q[q.length-1]));
+    pares.forEach(pr=>{const xs=pr.map(k=>run[k]);out.push({html:`<div class="pfila">${xs.map(x=>x.html).join("")}</div>`,cols:1,titulo:false,
+      grupo:b.grupo,sec:b.sec,tit:b.tit,fila:xs.length,claves:xs.map(x=>x.clave)})})}
+  return out}
+function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
+async function pvBloques(r){
+  const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
+  const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));
+  const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
+  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={};ds.forEach(d=>(d.teo||[]).forEach(b=>teo[b.subtema]=b));
+  const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
+  const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
+  const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
+  const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols:1,grupo,sec:grupo,clave:it.clave})))};// preguntas de alternativas: siempre a todo el ancho, nunca en columnas
+  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,tit=null;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;tit=null;if(t){tit=B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols,sub:grupo});bl.push(tit)}}
+    bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo,tit}))})};
+  const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
+    const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
+    bl.push(B(`<table class="phr">${filas.join("")}</table>`,{hr:sec}))};
+  if(r.tipo==="alternativas"){const el=pvOrden(pvElige(sm,r.cantidad||10,dif,rnd,geo),subs);titulo("Preguntas de alternativas","Marca la alternativa correcta. Solo una es correcta.");alternativas(el,2,"sm");hojaResp(el.length,"sm")}
+  else if(r.tipo==="ticket"){const pool=sm.concat(vf),el=pvOrden(pvElige(pool,r.cantidad||3,dif,rnd,false),subs);titulo("Ticket de salida","Responde antes de salir de la clase.");
+    el.forEach(it=>bl.push(B(it.tipo==="verdadero_falso"?pvVF(it,"@N@",svgs):pvAlt(it,"@N@",svgs),{grupo:"ti",sec:"ti"})))}
+  else if(r.tipo==="prueba"){const q=r.cantidad_por_tipo||{};let sec=0;const R=["I","II","III","IV"];
+    if(q.seleccion_multiple){const el=pvOrden(pvElige(sm,q.seleccion_multiple,dif,rnd,geo),subs);titulo(`${R[sec++]}. Selección múltiple`,"Marca la alternativa correcta.");alternativas(el,2,"sm")}
+    if(q.verdadero_falso){const el=pvOrden(pvElige(vf,q.verdadero_falso,dif,rnd,false),subs);titulo(`${R[sec++]}. Verdadero o falso`,"Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.");el.forEach(it=>bl.push(B(pvVF(it,"@N@",svgs),{grupo:"vf",sec:"vf"})))}
+    if(q.terminos_pareados){const el=pvElige(tp,q.terminos_pareados,null,rnd,false);titulo(`${R[sec++]}. Términos pareados`,"Escribe en cada línea la letra que corresponde.");el.forEach(it=>bl.push(B(pvTP(it,svgs))))}
+    if(q.desarrollo){const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
+      let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;
+      const el=pvOrden(pvElige(pool,q.desarrollo,dif,rnd,false),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}}
+  else{// teórico-práctica y guía de ejercicios
+    const n=r.ejercicios_por_subtema||6,cols=r.tipo==="teoria"&&r.disposicion!=="una_columna"?2:1,esp=r.espacio||"suficiente";// solo la teórico-práctica va en dos columnas
+    const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
+    subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
+      bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvEsc(nom)}</h3>`,{titulo:true}));
+      if(r.tipo==="teoria"&&t){
+        if(t.explicacion)bl.push(B(`<p>${pvTexto(t.explicacion,svgs)}</p>`));
+        if(t.definicion)bl.push(B(`<div class="pcj pdef"><i>Definición</i>${pvMath(t.definicion,true)}</div>`));
+        if(t.recordemos)bl.push(B(`<div class="pcj pdef"><i>Recordemos que</i>${pvMath(t.recordemos,true)}</div>`));
+        if(t.ilustracion)bl.push(B(pvIlus(t,svgs)));
+        (t.importante||[]).forEach(x=>bl.push(B(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`)));
+        (t.ejemplos||[]).forEach((x,j)=>bl.push(B(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}<div class="pres">${pvTexto(x.resolucion,svgs)}</div></div>`)));
+        bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}))}
+      let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
+      let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);
+      el.sort((a,b)=>(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
+      ejercicios(el,s,esp,cols)});
+    const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvElige(sm,npp,dif,rnd,geo),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
+  return{bl,svgs}}
+// --- medición y armado de páginas ---
+function pvDims(){const alto=(st.papel==="oficio"?33:27.9)*CM,ancho=21.6*CM,mx=1.5*CM,arriba=2.25*CM,abajo=1.4*CM,pie=0.6*CM,gap=0.45*CM;
+  return{alto,ancho,W:ancho-2*mx,H:alto-arriba-abajo-pie,colW:(ancho-2*mx-gap)/2,gap}}
+async function pvMide(bl,d){const m=document.createElement("div");m.className="phoja pmed";m.style.cssText=`position:absolute;left:-9999px;top:0;width:${d.ancho}px;visibility:hidden`;document.body.appendChild(m);
+  const els=bl.map(b=>{const e=document.createElement("div");e.className="pbl"+(b.titulo?" pt":"");e.style.width=(b.cols===2?d.colW:d.W)+"px";e.innerHTML=b.html;m.appendChild(e);return e});
+  await Promise.all([...m.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  try{await Promise.all(["15px KaTeX_Main","bold 15px KaTeX_Main","italic 15px KaTeX_Main","15px KaTeX_Math"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
+  els.forEach((e,k)=>{bl[k].h=e.getBoundingClientRect().height;bl[k].el=e});
+  const reMide=b=>{b.h=b.el.getBoundingClientRect().height};return{m,reMide}}
+function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio">LOGO</div>`;
+  return`<div class="pcab2">${logo}<div class="pder"><b>${pvEsc($("est").value||"Establecimiento")}</b><br><span>Prof. ${pvEsc($("doc").value||"")}</span></div></div>`}
+function pvCabecera(r,c){const oa=c&&c.oa?`<div class="pobj"><i>Objetivo de aprendizaje</i><div>Resolver ejercicios y problemas de ${pvEsc((c.t||"").charAt(0).toLowerCase()+(c.t||"").slice(1))}.<small><b>Bases Curriculares.</b> ${pvEsc(c.oa)} · ${pvEsc(c.nt)}</small></div></div>`:"";
+  return`<h2 class="ptit">${pvEsc(r.titulo||"Guía")}</h2><div class="pdat"><b>Nombre:</b><span></span><b>RUT:</b><span class="r"></span><b>Curso:</b><span class="c"></span><b>Fecha:</b><span class="f"></span></div>${oa}`}
+async function pvPaginas(r){
+  const d=pvDims(),{bl:bl0}=await pvBloques(r),m0=await pvMide(bl0,d),bl=pvFilas(bl0);let med=m0;if(bl!==bl0){m0.m.remove();med=await pvMide(bl,d)}
+  const{m,reMide}=med,c=principal();
+  const cab=document.createElement("div");cab.style.width=d.W+"px";cab.innerHTML=pvCabecera(r,c);m.appendChild(cab);
+  await Promise.all([...cab.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0));const hCab=cab.getBoundingClientRect().height+8;
+  const pags=[];let pag=null,y=0;
+  const nueva=()=>{if(pag)pag.usado=y;pag={items:[],cab:!pags.length};pags.push(pag);y=pag.cab?hCab:0};nueva();
+  const cola=bl.slice();
+  // achica la figura de un bloque hasta que quepa (mínimo 60 %); devuelve true si lo logró
+  const achica=(b,cabe)=>{const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
+    const w0=imgs.map(i=>i.getBoundingClientRect().width),s0=imgs.map(i=>i.style.width);for(let f=0.92;f>=0.64;f-=0.07){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
+    imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};// si no cabe, vuelve exactamente al tamaño que tenía
+  // achica la cuadrícula de un ejercicio (a lo más 2 cm y nunca bajo 1,5 cm) para que quepa al pie
+  const encoge=(b,cabe)=>{const cs=b.el?[...b.el.querySelectorAll(".pcaja")]:[];if(!cs.length)return false;const alto=Math.max(...cs.map(c=>parseFloat(c.style.height)))*CM-(b.menos||0),quita=b.h-cabe;
+    if(quita>0&&quita<=Math.min(2*CM,alto-1.5*CM)){b.menos=(b.menos||0)+quita;b.h-=quita;return true}return false};
+  // las dos cosas juntas: figura al 64 % y cuadrícula hasta 2 cm más corta
+  const ajusta=(b,cabe)=>{if(achica(b,cabe)||encoge(b,cabe))return true;const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
+    const s0=imgs.map(i=>i.style.width),w0=imgs.map(i=>i.getBoundingClientRect().width);imgs.forEach((i,k)=>i.style.width=w0[k]*0.64+"px");reMide(b);
+    if(encoge(b,cabe)){b.html=b.el.innerHTML;return true}imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};
+  // adelanta otro grupo de ejercicios de la misma temática (su instrucción y sus ejercicios) que sí quepa al pie;
+  // el orden de los grupos dentro de una temática no importa (se ordenan por instrucción)
+  const adelanta=(p,disp)=>{const t0=cola[p];if(!t0||!t0.titulo||!t0.sub)return false;
+    for(let j=p+1;j<cola.length&&j<p+60;j++){const t=cola[j];if(!t.titulo)continue;if(t.sub!==t0.sub)break;const c=cola[j+1];if(!c||c.titulo)continue;
+      if(t.h+c.h<=disp){let e=j+1;while(e<cola.length&&!cola[e].titulo&&cola[e].grupo===c.grupo)e++;cola.splice(p,0,...cola.splice(j,e-j));return true}}return false};
+  // con un hueco grande al pie y un ejercicio que no cabe: trae el primer ejercicio de otro grupo de la misma temática
+  // (con su instrucción) que sí quepa, y repite la instrucción del grupo interrumpido antes de sus ejercicios restantes
+  const intercala=resto=>{const b=cola[0];for(let i=1;i<cola.length&&i<60;i++){const t=cola[i];if(!t.titulo)continue;if(t.sub!==b.sec)break;
+      const c=cola[i+1];if(!c||c.titulo||t.h+c.h>resto)continue;cola.splice(i,2);
+      if(cola[i]&&!cola[i].titulo&&cola[i].grupo===c.grupo)cola.splice(i,0,Object.assign({},t));
+      cola.splice(0,0,t,c,Object.assign({},b.tit));return true}return false};
+  // llena una columna (o la página completa, con ancho 1) desde la cola; devuelve los bloques puestos y el alto usado
+  const llena=(alto,cols)=>{const puestos=[];let h=0,vueltas=0;
+    while(cola.length&&cola[0].cols===cols&&vueltas++<200){const b=cola[0],resto=alto-h;
+      if(b.titulo){// un título nunca queda solo: debe caber junto con los títulos que le siguen y el primer bloque de contenido
+        let k=0,nec=0;while(cola[k]&&cola[k].titulo){nec+=cola[k].h;k++}const c=cola[k],ec=c?(c.h>0.5*d.H?0.3*d.H:c.h):0;
+        if(nec+ec>resto){if(resto<=HUECO||!c)break;// sin hueco grande: pasa a la página siguiente
+          const p=k-1;if(cola[p]&&cola[p].sub&&adelanta(p,resto-(nec-cola[p].h)))continue;
+          if(ajusta(c,resto-nec))continue;break}}
+      if(b.h<=resto){puestos.push(cola.shift());h+=b.h;continue}
+      if(resto>HUECO){// regla de los 2,5 cm
+        const j=cola.findIndex((x,k)=>k>0&&k<10&&x.grupo&&x.grupo===b.grupo&&!x.titulo&&x.h<=resto);
+        if(j>0){const x=cola.splice(j,1)[0];puestos.push(x);h+=x.h;continue}
+        if(ajusta(b,resto)){puestos.push(cola.shift());h+=b.h;continue}
+        if(b.tit&&intercala(resto))continue
+        const ult=puestos[puestos.length-1];if(ult&&ult.el.querySelector(".pcaja")){const x=Math.min(resto,0.5*CM);ult.extra=(ult.extra||0)+x;h+=x}}
+      break}
+    if(!puestos.length&&cola.length&&cola[0].cols===cols&&alto>=pvDims().H-1){puestos.push(cola.shift());h+=puestos[0].h}// bloque más alto que una página
+    return{puestos,h}};
+  while(cola.length){const cols=cola[0].cols,alto=d.H-y;
+    if(cols===1){const{puestos,h}=llena(alto,1);if(puestos.length){pag.items.push({tipo:1,bl:puestos});y+=h}if(cola.length&&(!puestos.length||cola[0].cols===1))nueva();continue}
+    const a=llena(alto,2),b=a.puestos.length?llena(alto,2):{puestos:[],h:0};
+    if(!a.puestos.length){nueva();continue}
+    let colA=a.puestos,colB=b.puestos;
+    if(!cola.length||cola[0].cols!==2){// fin de la sección en esta página: equilibra las dos columnas
+      const todos=colA.concat(colB);let mejor=null;
+      for(let k=1;k<=todos.length;k++){const ha=todos.slice(0,k).reduce((s,x)=>s+x.h,0),hb=todos.slice(k).reduce((s,x)=>s+x.h,0);
+        if(todos[k-1].titulo)continue;if(ha>alto||hb>alto)continue;const v=Math.max(ha,hb);if(!mejor||v<mejor.v)mejor={k,v}}
+      if(mejor){colA=todos.slice(0,mejor.k);colB=todos.slice(mejor.k);todos.forEach(x=>x.extra=0)}
+      let hA=colA.reduce((s,x)=>s+x.h+(x.extra||0),0),hB=colB.reduce((s,x)=>s+x.h+(x.extra||0),0);
+      if(colB.length&&Math.abs(hA-hB)>0.3*CM){pvEstira(hA<hB?colA:colB,Math.abs(hA-hB));hA=hB=Math.max(hA,hB)}// las dos columnas terminan a la misma altura
+      pag.items.push({tipo:2,a:colA,b:colB,alto});y+=Math.max(hA,hB);if(cola.length&&d.H-y<HUECO)nueva()}
+    else{pag.items.push({tipo:2,a:colA,b:colB,alto,sigue:true});y=d.H;nueva()}}
+  pag.usado=y;m.remove();pvRellena(pags,d);return{pags,d,cabHtml:pvCabecera(r,c)}}
+// Ningún blanco de más de 2,5 cm al pie: el espacio que sobra se reparte en los cuadros de respuesta o entre los bloques
+function pvEstira(col,cant,tope){if(cant<=0)return 0;const T=(tope||0.5)*CM;const cajas=col.filter(b=>b.el&&b.el.querySelector(".pcaja"));
+  // tope moderado: cada cuadro crece a lo más 0,5 cm y cada separación 0,6 cm, para que la hoja no quede «inflada»
+  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,T-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
+  const cand=col.slice(0,-1).filter(b=>!b.titulo);if(!cand.length)return 0;let u=0;cand.forEach(b=>{const x=Math.max(0,Math.min(cant/cand.length,0.6*CM-(b.pad||0)));b.pad=(b.pad||0)+x;u+=x});return u}
+function pvRellena(pags,d){const META=0.5*CM;
+  pags.forEach((p,k)=>{if(k===pags.length-1)return;
+    p.items.forEach(it=>{if(it.tipo===2&&it.sigue)[it.a,it.b].forEach(col=>{const h=col.reduce((s,b)=>s+b.h+(b.extra||0),0);if(it.alto-h>HUECO)pvEstira(col,it.alto-h-META,1)})});
+    const g=d.H-p.usado;if(g<=HUECO)return;
+    const llenos=p.items.filter(it=>it.tipo===1).flatMap(it=>it.bl);
+    let falta=g-META;if(llenos.filter(b=>!b.titulo).length>1)falta-=pvEstira(llenos,falta,1);
+    if(falta>0.2*CM)p.items.filter(it=>it.tipo===2&&!it.sigue).forEach(it=>{if(falta<=0.2*CM)return;const u=Math.min(pvEstira(it.a,falta,1),pvEstira(it.b,falta,1));falta-=u})})}
+function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style="padding-bottom:calc(.3cm + ${b.pad.toFixed(1)}px)"`:""}>${(b.extra||b.menos)?b.html.replace(/(<div class="pcaja" style="height:)([\d.]+)cm/g,(s,p,v)=>p+(+v+((b.extra||0)-(b.menos||0))/CM).toFixed(2)+"cm"):b.html}</div>`}
+function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
+  // numeración y hoja de respuestas en el orden final (la regla de los 2,5 cm puede adelantar una pregunta)
+  pags.forEach(p=>p.items.forEach(it=>(it.tipo===1?it.bl:it.a.concat(it.b)).forEach(b=>{
+    if(b.sec){const card=/class="pq pe"/.test(b.html);b.html=b.html.replace(/<span class="pn">[^<]*<\/span>/g,()=>{cnt[b.sec]=(cnt[b.sec]||0)+1;return`<span class="pn">${cnt[b.sec]}${card?"":"."}</span>`});
+      (b.claves||(b.clave?[b.clave]:[])).forEach(k=>{if(k)(cl[b.sec]=cl[b.sec]||[]).push(k)})}
+    if(b.hr)b.html=b.html.replace(/@C(\d+)@/g,(s,k)=>PV.docente?(cl[b.hr]||[])[+k]||"":"&nbsp;")})));
+  const c=principal(),pc=st.color==="gris"?"#3F3F46":st.color==="eje"?(c?EJE_C[c.eje]:"#1F5FA8"):st.inst;
+  return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--w:${d.ancho}px;--h:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
+async function previa(recetas){
+  PV.recetas=recetas.filter(Boolean);PV.act=Math.min(PV.act,PV.recetas.length-1);if(!PV.recetas.length)return;
+  const v=$("vista");v.hidden=false;$("paginas").hidden=true;$("vistaTipos").innerHTML="";const box=$("pvBox");box.hidden=false;
+  $("vistaAyuda").textContent="Tu guía con las preguntas reales del banco, página por página. Así se imprime.";
+  const ch=$("pvGuias");ch.innerHTML="";if(PV.recetas.length>1)PV.recetas.forEach((r,k)=>{const b=btn(ch,{className:"chip"},pvEsc(r.titulo));b.setAttribute("aria-pressed",k===PV.act);b.onclick=()=>{PV.act=k;previa(PV.recetas)}});
+  const est=$("pvEstado"),hojas=$("pvHojas");est.textContent="Armando la vista previa…";hojas.innerHTML="";
+  try{await pvKatex();const res=await pvPaginas(PV.recetas[PV.act]);hojas.innerHTML=pvHojasHtml(res);
+    est.textContent=`${res.pags.length} página${res.pags.length>1?"s":""} en hoja ${st.papel}${PV.docente?" · versión docente (con respuestas)":""}.`;pvZoom()}
+  catch(e){est.textContent="No se pudo armar la vista previa: "+e.message}}
+function pvZoom(){const h=$("pvHojas"),w=h.clientWidth||800,z=Math.min(1,(w-8)/(21.6*CM));h.style.setProperty("--z",z.toFixed(3))}
+addEventListener("resize",()=>{if(!$("pvBox").hidden)pvZoom()});
+$("pvOtra").onclick=()=>{PV.semilla++;previa(PV.recetas)};
+$("pvDoc").onclick=()=>{PV.docente=!PV.docente;$("pvDoc").setAttribute("aria-pressed",PV.docente);previa(PV.recetas)};
+$("pvBajar").onclick=async()=>{const est=$("pvEstado");
+  try{const dl=window.claude&&await window.claude.use("downloads");
+    const css=await (await fetch("previa/katex.css")).text(),r=PV.recetas[PV.act];
+    const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${pvEsc(r.titulo||"Guía")}</title><style>${css}${$("pvCss").textContent}
+@page{size:21.6cm ${st.papel==="oficio"?33:27.9}cm;margin:0}body{margin:0;background:#e9edf2}.phoja{margin:12px auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+@media print{body{background:#fff}.phoja{margin:0;box-shadow:none;break-after:page}}</style></head><body>${$("pvHojas").innerHTML}<script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script></body></html>`;
+    const nombre=(r.titulo||"guia").normalize("NFD").replace(/\p{M}/gu,"").replace(/[^A-Za-z0-9]+/g,"_").slice(0,60)+(PV.docente?"_docente":"")+".html";
+    if(!dl){est.textContent="Esta vista no permite descargar archivos. Abre el generador en claude.ai desde un computador.";return}
+    await dl.save({filename:nombre,data:html});est.textContent="Archivo descargado: ábrelo y se abrirá el cuadro de impresión (elige «Guardar como PDF» o tu impresora)."}
+  catch(e){est.textContent=e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar: "+(e.message||e.code||e)}};
+
 </script>

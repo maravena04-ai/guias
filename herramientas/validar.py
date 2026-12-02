@@ -16,6 +16,10 @@ Cobertura (si falla, es AVISO para el docente):
  11. (6.1) Cada ejercicio tiene instrucción aprobada por el docente (campo instruccion no vacío).
  12. (6.1) Ninguna instrucción en uso (campo instruccion) depende de la posición ("los primeros", "1 a 6", ...).
      instruccion_original es historial y no se revisa. (Auditoría D06)
+ 15. Ningún enunciado menciona una figura que no trae ("en la figura", "la figura del ejercicio anterior"...): en una
+     guía armada al azar esa figura no aparece.
+ 16. En las unidades con gráficos (regla 18 de docs/REGLAS_GUIAS.md: Geometría, contenidos con graficas.json y la lista
+     contenidos_con_figuras de curriculo/listas.json), al menos el 40 % de las alternativas trae figura.
 Gráficas obligatorias (ERROR):
  14. Un contenido con "graficos": true en el catálogo tiene, en graficas.json, construcción de gráficas (ejemplo con
      tabla y gráfica, y práctica) en cada uno de sus temas, y cada punto de las tablas cabe en su gráfico. Sin eso la
@@ -41,7 +45,7 @@ RE_ID = {
     "contenido": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}$"),
     "subtema": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-\d{2}$"),
     "ejercicio": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-E\d{3}$"),
-    "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2}$"),
+    "item": re.compile(r"^(7B|8B|1M|2M|3M|4M)-(NUM|ALG|GEO|EST)-[A-Z]{2,5}-(SM|VF|TP)\d{2,3}$"),
 }
 POSICION = re.compile(r"\b(primer[oa]s|últim[oa]s|siguientes|anteriores)\b|\(?\b\d+\s+(a|y)\s+\d+\)|\bdel? \d+ al \d+\b", re.I)
 MARCA_FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
@@ -56,6 +60,11 @@ class Informe:
 
     def aviso(self, regla, donde, msg):
         self.avisos.append(dict(regla=regla, donde=donde, mensaje=msg))
+
+
+MENCION_FIG = re.compile(r"(en la figura|de la figura|la figura (adjunta|siguiente|muestra)|según (la figura|el gráfico|la gráfica|el diagrama)|"
+                         r"el gráfico (adjunto|siguiente|muestra)|en el gráfico|en la gráfica|en el diagrama|observa (la|el) (figura|gráfico|dibujo)|"
+                         r"como muestra|la siguiente (figura|gráfica|imagen)|el siguiente (gráfico|diagrama|dibujo)|(ejercicio|pregunta) anterior)", re.I)
 
 
 def cargar(p):
@@ -146,6 +155,7 @@ def main():
 
     # ------------------------------------------------------------ contenido migrado
     resumen = []
+    con_figuras = set(listas.get("contenidos_con_figuras", {}).get("lista", []))
     for c in cat["contenidos"]:
         if c.get("estado") != "migrado":
             continue
@@ -285,6 +295,16 @@ def main():
                 inf.aviso(9, cod, f"mezcla de dificultad en {nombre} lejos del estándar: " + ", ".join(lejos))
         if claves and max(claves.values()) - min(claves.get(L, 0) for L in "ABCD") > 2:
             inf.aviso(10, cod, "claves desbalanceadas: " + ", ".join(f"{L} {claves.get(L, 0)}" for L in "ABCD"))
+        # figuras (reglas 15 y 16)
+        for reg in ej["ejercicios"] + it["items"]:
+            t = reg.get("enunciado") or ""
+            if MENCION_FIG.search(t) and "[[fig:" not in t and "tikzpicture" not in t:
+                inf.aviso(15, f"{cod}:{reg.get('id')}", "el enunciado menciona una figura que no trae")
+        sm = [i for i in it["items"] if i.get("tipo") == "seleccion_multiple"]
+        if sm and (cod.split("-")[1] == "GEO" or cod in con_figuras or os.path.exists(f"{d}/graficas.json")):
+            con = sum(1 for i in sm if "[[fig:" in (i.get("enunciado", "") + " ".join(i.get("alternativas", []))))
+            if con < 0.4 * len(sm):
+                inf.aviso(16, cod, f"solo {con} de {len(sm)} alternativas ({con / len(sm):.0%}) traen figura; la regla 18 pide 40 %")
         resumen.append((cod, len(teo["bloques"]), len(ej["ejercicios"]), len(it["items"]),
                         {d: dif_cont[d] for d in "BMA"}, {d: dif_items[d] for d in "BMA"}))
 

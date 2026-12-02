@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+\coordinate (A) at (-1.45,-0.676); \coordinate (B) at (1.45,-0.676); \coordinate (C) at (0,1.6); \coordinate (O) at (0,0);
+\draw (0,0) circle (1.6);
+\fill (O) circle (1.2pt);
+\draw (A) -- (O) -- (B) -- (A) (A) -- (C) -- (B);
+\pic[angx=5mm, "$x$"] {angle = A--C--B};
+\node[inner sep=1pt] at (0,-0.32) {$O$};
+\node[inner sep=1pt] at (-1.722,-0.803) {$A$};
+\node[inner sep=1pt] at (1.722,-0.803) {$B$};
+\node[inner sep=1pt] at (0,1.9) {$C$};
+\end{tikzpicture}\end{center}
