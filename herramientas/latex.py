@@ -242,28 +242,60 @@ def alto_respuesta(e, ancho=1.0):
     holgado = MODO_ESPACIO != "optimizado"
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
         return max(est, 2.5) if holgado else est
-    n = len(_visible(e.get("solucion")))
-    por_linea = max(20, int(60 * ancho))
-    lineas = max(1, -(-n // por_linea))
-    sol = 0.5 + 1.0 * lineas  # escribir la respuesta
-    venun = _visible(enun)
-    # regla 16: por defecto el espacio alcanza para resolver (0,75 cm por paso, mínimo 1,5 cm, a lo más 6 cm); con
-    # "optimizado" se usa la estimación ajustada (0,5 cm por paso, tope de estimar.py)
-    paso, minimo = (0.75, 1.5) if holgado else (0.5, 1.0)
-    tope = (lambda a: min(6.0, _redondear(max(minimo, a)))) if holgado else (lambda a: min(est, _redondear(a)))  # noqa: E731
+    return _alto_por_solucion(e, ancho, txt, _visible(enun), holgado, est)
+
+
+_RO = re.compile(r"\\ro\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}")
+_REL = re.compile(r"=|<|>|\\[lg]eq?\b|\\Rightarrow|\\implies|\\to\b|;")
+
+
+def _alto_por_solucion(e, ancho, txt, venun, holgado, est):
+    """Regla 7 (02-12-2026, pedido del docente): el espacio se calcula desde lo que el estudiante escribe, que es la
+    resolución del solucionario. Un renglón manuscrito ocupa 1 cm (dos cuadritos) y caben unos 55 caracteres a todo
+    el ancho (27 en media columna).
+    - Respuesta breve (identificar, clasificar, nombrar: la resolución no trae cuentas): solo la respuesta final (lo
+      marcado con \\ro), normalmente un renglón: 1 cm.
+    - Cálculo (la resolución trae operaciones): un renglón por cada igualdad o paso, más medio renglón de holgura
+      (y medio más si hay fracciones, que son más altas).
+    - Explicar o justificar: un renglón más. Problema con cálculo cuya resolución solo da el resultado: un renglón más.
+    - Mínimo 1 cm; máximo 6 cm («suficiente») o la estimación de estimar.py («optimizado»); múltiplos de 0,5 cm."""
+    sol = MARCA_FIG.sub(" ", e.get("solucion") or "")
+    finales = " ".join(_RO.findall(sol))
+    ins = e.get("instruccion") or ""
+    cpl = max(14, int(55 * ancho))
+    largo = lambda t: max(1, -(-len(_visible(t)) // cpl))  # noqa: E731  renglones que ocupa un texto escrito a mano
+    enun = MARCA_FIG.sub(" ", e.get("enunciado") or "")
+    breve = _BREVE.search(ins + " " + enun) and not _OPERA.search(ins + " " + enun)
+    if breve:  # identificar, clasificar, nombrar: se escribe solo la respuesta final
+        lineas = largo(finales or sol) + (1 if _EXPLICA.search(txt) else 0)
+        return _ajusta_alto(1.0 * lineas, holgado, est)
+    rel = len(_REL.findall(sol))
+    lineas = max(largo(sol), -(-rel // 3))
+    # la cuenta que pide el enunciado (expresión que operar): un renglón cada tres operaciones, a lo más tres
+    m = re.split(r"[.:;]\s|¿", venun)
+    expr = m[-1] if len(m) > 1 else venun
+    trabajo = min(3, -(-_pasos(expr) // 3)) if not re.search(r"[a-záéíóúñ]{4,}", expr, re.I) else 0
+    if "=" in expr and not _OPERA.search(txt):
+        trabajo = 0  # una definición como f(x)=… no es una cuenta que hacer, salvo que se pida operar
+    lineas = max(lineas, trabajo)
     if _EXPLICA.search(txt):
-        return tope(max(2.0, sol + 1.0))
-    contexto = len(venun) > 90 or "?" in enun
-    if contexto and (_CALCULA.search(txt) or re.search(r"\d", venun)):
-        pasos = max(1, _pasos(venun) // 2)
-        return tope(max(2.5 if holgado else 2.0, sol + paso * pasos + 0.5))
-    if _DIRECTO.search(ins or enun) and not _CALCULA.search(ins or enun):
-        return tope(sol)
-    if _CALCULA.search(txt) or re.search(r"\b(?:valoriza|reduce|elimina|opera)", txt, re.I):
-        return tope(sol + paso * _pasos(venun))
-    if "?" in enun:  # pregunta de respuesta breve
-        return tope(max(1.5, sol))
-    return tope(sol + 1.0)
+        lineas += 1
+    elif rel == 0 and trabajo == 0 and _OPERA.search(txt):
+        lineas += 1  # hay que hacer la cuenta aunque la resolución solo muestre el resultado
+    simple = lineas <= 1 and rel <= 1 and trabajo <= 1
+    alto = 1.0 * lineas + (0 if simple else 0.5) + (0.5 if "frac" in sol + enun else 0)
+    return _ajusta_alto(alto + (0.5 if holgado else 0), holgado, est)
+
+
+_BREVE = re.compile(r"identific|\bindica|clasific|\bnombr|reconoc|concavidad|\bseñala|\bmarca|qu[ée] tipo|"
+                    r"¿\s*es\s|¿\s*son\s|creciente o decreciente|verdadera o falsa|\bcompleta con\b", re.I)
+_OPERA = re.compile(r"calcul|resuelv|reduc|efect[úu]a|desarroll|evalú|valoriza|simplific|factoriz|multiplic|"
+                    r"divid|despej|\bhall|m[áa]xim|m[íi]nim|cu[áa]nto|para qu[ée] valor|qu[ée] valor|cu[áa]l es (?:el|la) (?:valor|medida|área|perímetro|volumen|altura|distancia|probabilidad)", re.I)
+
+
+def _ajusta_alto(alto, holgado, est):
+    alto = max(1.0, _redondear(alto))
+    return min(6.0, alto) if holgado else min(est, alto)
 
 
 def espacio_respuesta(e, minimo=0):

@@ -27,21 +27,21 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 
 7. **El espacio se anticipa a la respuesta y alcanza para resolver.** El motor conoce la solución de cada ejercicio y
    deja el espacio que se necesita para resolverlo (`latex.alto_respuesta`), mirando la instrucción de la sección y
-   el enunciado. Así es por defecto en todas las guías («espacio suficiente», regla 16):
-   - Respuesta directa (indica, escribe, clasifica, identifica, ¿cuál…?): lo que ocupa la respuesta escrita,
-     1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm). En media columna
-     (regla 14) la línea tiene unos 27 caracteres, así que la misma respuesta pide más líneas.
-   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 0,75 cm (una fila y media de la
-     cuadrícula) por cada paso (operación, paréntesis o reemplazo) que hay que escribir.
-   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 2,5 cm.
-   - Explicar o justificar: la respuesta más una línea; mínimo 2 cm.
-   - Dibujar o construir: lo que estima `herramientas/web/estimar.py`, mínimo 2,5 cm.
+   la resolución. Así es por defecto en todas las guías («espacio suficiente», regla 16):
+   - **Desde la resolución** (02-12-2026, pedido del docente: «la de identificar la concavidad no ocupa más de dos
+     cuadraditos»): el espacio sale de lo que el estudiante escribe, que es la resolución del solucionario. Un
+     renglón manuscrito = 1 cm (dos cuadritos); caben unos 55 caracteres a todo el ancho y 27 en media columna.
+   - Respuesta breve (identifica, indica, clasifica, nombra, concavidad, «¿es…?»): solo la respuesta final
+     (lo marcado en rojo), normalmente 1 cm.
+   - Cálculo: los renglones que ocupa la resolución (y uno cada tres igualdades o desigualdades), o un renglón cada
+     tres operaciones de la expresión que hay que operar (a lo más tres), más medio renglón de holgura y medio más si
+     hay fracciones; con «espacio suficiente», medio centímetro más. Si la resolución solo trae el resultado de una
+     cuenta, un renglón más.
+   - Explicar o justificar: un renglón más. Dibujar o construir: lo que estima `estimar.py`, mínimo 2,5 cm.
    - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan.
-   - Ninguna cuadrícula baja de 1,5 cm ni pasa de 6 cm (salvo dibujar); siempre en múltiplos de 0,5 cm.
-     (Ajustado el 02-12-2026 a pedido del docente: con 1 cm por paso y sin tope había cuadros de 8 a 16 cm.)
-   - Las marcas de figura (`[[fig:…]]`) no cuentan como pasos.
-   - Con «optimizar espacio» (regla 16) se usa la estimación ajustada: 0,5 cm por paso, mínimos de 2 cm en
-     problemas y justificaciones, y nunca más que la estimación de `estimar.py`.
+   - Mínimo 1 cm; máximo 6 cm (salvo dibujar); múltiplos de 0,5 cm. Las marcas de figura no cuentan como pasos.
+   - Con «optimizar espacio» (regla 16) es lo mismo sin el medio centímetro extra y nunca más que la estimación de
+     `estimar.py`.
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
    procedimiento se evalúa con puntaje. (`armar_guia.tex_receta`)
 9. **Ajuste al pie de página.** Con «optimizar espacio», si una pregunta salta de página, su cuadrícula se achica
