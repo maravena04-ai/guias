@@ -109,6 +109,9 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
       tamaño en pantalla) y su cuadrícula (hasta 2 cm, nunca bajo 1,5 cm); y, si aún sobra, alargar las cuadrículas de
       la página (a lo más 1 cm cada una).
     - Un título (tema, «Ejercicios», instrucción) nunca queda solo al pie.
+    - **Solo la teórico-práctica va en dos columnas** (pedido del docente, 02-12-2026). Las preguntas de alternativas
+      (guía de alternativas, prueba, ticket, «Ponte a prueba») y la guía de ejercicios van siempre a todo el ancho,
+      una pregunta bajo otra y con las alternativas una bajo otra.
     - **Dos columnas parejas** (pedido del docente): en dos columnas los ejercicios van por filas de dos, del mismo
       grupo (misma instrucción) y de alto parecido (se emparejan por el espacio que pide cada uno); los dos recuadros de
       una fila terminan a la misma altura. La instrucción va a todo el ancho; si un grupo queda impar, el último

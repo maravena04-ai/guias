@@ -692,7 +692,7 @@ function cantidades(){
   if(ver.ej){h+=`<div class="h">Guía de ejercicios: cantidad</div>`+selN()+`<div class="cantg">`+fila("ejsm","Ponte a prueba: alternativas al final (opcional)",st.ejSm.n,1,20,disp.sm,st.ejSm.on)+`</div>`;
     h+=`<div class="h">Tipo de ejercicios</div><div class="seg" role="group" aria-label="Tipo de ejercicios">${AB_TIPOS.map(([k,n])=>`<button type="button" data-ej="${k}" aria-pressed="${st.ejTipo===k}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${AB_TIPOS.find(t=>t[0]===st.ejTipo)[2]}</p>`}
   if(ver.tp||ver.ej){const seg=(k,arr,v,lab)=>`<div class="seg" role="group" aria-label="${lab}">${arr.map(([x,n])=>`<button type="button" data-${k}="${x}" aria-pressed="${v===x}">${n}</button>`).join("")}</div><p class="ayuda" style="margin:6px 0 0">${arr.find(t=>t[0]===v)[2]}</p>`;
-    h+=`<div class="h">Ejercicios: disposición en la hoja</div>`+seg("disp",DISPS,st.disp,"Disposición de los ejercicios");
+    if(ver.tp)h+=`<div class="h">Ejercicios: disposición en la hoja</div>`+seg("disp",DISPS,st.disp,"Disposición de los ejercicios");// solo la teórico-práctica puede ir en dos columnas
     h+=`<div class="h" style="margin-top:12px">Ejercicios: espacio para responder</div>`+seg("esp",ESPS,st.esp,"Espacio para responder");
     h+=`<p style="margin:10px 0 0"><button type="button" class="lnk" id="verPrevia">Ver páginas de ejemplo →</button></p>`}
   if(ver.al||ver.ti){h+=`<div class="h">Cantidad de preguntas</div><div class="cantg">`;
@@ -800,7 +800,7 @@ function receta(cl,idx){
   const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba",ej:"ejercicios"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:st.disp,espacio:st.esp,dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
-  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:st.disp,espacio:st.esp,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
+  if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:"una_columna",espacio:st.esp,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
   if(cl.tipo==="ti")Object.assign(base,{cantidad:st.tiN,dificultad:null,completar:true});
   if(cl.tipo==="ev"){const q={};if(st.ev.sm)q.seleccion_multiple=st.evn.sm;if(st.ev.vf)q.verdadero_falso=st.evn.vf;if(st.ev.tp)q.terminos_pareados=st.evn.tp;if(st.ev.ab){q.desarrollo=st.evn.ab;base.desarrollo_tipo=st.abTipo}base.cantidad_por_tipo=q;base.completar=true;if(st.modo==="plan")base.titulo=`Clase ${idx+1} · Evaluación: ${c.t.split(":")[0].toLowerCase()}`;else base.dificultad=cl.dif}
   return base}
@@ -958,7 +958,7 @@ function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista
 // --- bloques de la guía ---
 function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
   const lis=alts.map((a,k)=>`<li class="${PV.docente&&L[k]===it.clave?"pok":""}"><b>${L[k]})</b> ${pvTexto(a,svgs)}</li>`).join("");
-  return`<div class="pq"><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts${cortas?" dos":""}">${lis}</ol></div></div>`}
+  return`<div class="pq"><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol></div></div>`}
 function pvVF(it,n,svgs){return`<div class="pq"><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
 function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
   return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
@@ -993,7 +993,7 @@ async function pvBloques(r){
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
-  const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols,grupo,sec:grupo,clave:it.clave})))};
+  const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols:1,grupo,sec:grupo,clave:it.clave})))};// preguntas de alternativas: siempre a todo el ancho, nunca en columnas
   const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,tit=null;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;tit=null;if(t){tit=B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols,sub:grupo});bl.push(tit)}}
     bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo,tit}))})};
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
@@ -1010,7 +1010,7 @@ async function pvBloques(r){
       let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;
       const el=pvOrden(pvElige(pool,q.desarrollo,dif,rnd,false),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}}
   else{// teórico-práctica y guía de ejercicios
-    const n=r.ejercicios_por_subtema||6,cols=r.disposicion==="una_columna"?1:2,esp=r.espacio||"suficiente";
+    const n=r.ejercicios_por_subtema||6,cols=r.tipo==="teoria"&&r.disposicion!=="una_columna"?2:1,esp=r.espacio||"suficiente";// solo la teórico-práctica va en dos columnas
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
     subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
       bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvEsc(nom)}</h3>`,{titulo:true}));

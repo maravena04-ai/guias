@@ -318,7 +318,8 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
     else:
         t += _objetivos(cats, objetivos_guia(r, subs, teo, nom, cats))
     # disposición (regla 14) y espacio para responder (regla 16), elegidos por el docente
-    dos_col = r.get("disposicion", "dos_columnas") != "una_columna"
+    # solo la teórico-práctica puede ir en dos columnas; la guía de ejercicios va a todo el ancho (pedido del docente)
+    dos_col = r.get("tipo") == "teoria" and r.get("disposicion", "dos_columnas") != "una_columna"
     cuaderno = L.MODO_ESPACIO == "solo_enunciados"
     if cuaderno and not docente:
         t.append(r"\par\smallskip{\small\itshape\color{uc} Guía para desarrollar en el cuaderno: copia cada ejercicio "
