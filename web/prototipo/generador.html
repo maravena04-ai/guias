@@ -398,6 +398,9 @@ body.dis .nav .pildora{display:none}
 .pq{display:flex;gap:5px}.pn{font-weight:700;min-width:1.5em}.pc{flex:1;min-width:0}
 .pq.pe{position:relative;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:3px;padding:8px 10px 8px 34px;margin-top:5px;display:block}
 .pq.pe>.pn{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#fff;font:700 9.5pt/20px Lato,"Helvetica Neue",Arial,sans-serif;text-align:center;min-width:0}
+.pq{position:relative}.pcam{display:none}.pvhojas .pcam{display:flex;position:absolute;right:6px;bottom:4px;gap:3px;z-index:2;opacity:.25;transition:opacity .15s}.pvhojas .pq:hover>.pcam,.pvhojas .pcam:focus-within{opacity:1}
+.pcam button{font:600 7.5pt Lato,Arial,sans-serif;border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);background:#fff;color:var(--pc);border-radius:9px;padding:1px 7px;cursor:pointer}
+@media (hover:none){.pvhojas .pcam{opacity:.85}}
 .pdif{position:absolute;right:9px;top:-5px;background:#fff;padding:0 3px;display:flex;gap:2.5px;line-height:0}.pdif i{width:5px;height:5px;border-radius:50%;border:1px solid var(--pc);background:var(--pc)}.pdif i.v{background:#fff;border-color:color-mix(in srgb,var(--pc) 45%,#fff)}
 .palts{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px 10px}.palts.dos{grid-template-columns:1fr 1fr;column-gap:10px}
 .palts b{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid var(--pc);border-radius:50%;color:var(--pc);font:700 7.5pt Lato,Arial,sans-serif;margin-right:3px;vertical-align:1px}
@@ -406,7 +409,7 @@ body.dis .nav .pildora{display:none}
 .pcj{position:relative;background:color-mix(in srgb,var(--pc) 6%,#fff);border-left:3pt solid var(--pc);padding:13px 11px 6px;border-radius:3px;margin-top:9px}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
 .pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
-.pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}
+.pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}.perr{font-size:9pt;color:#7F1D1D}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
@@ -465,7 +468,7 @@ body.dis .nav .pildora{display:none}
   <div class="pasos3">
     <div class="p3 rev" style="--a:#7C3AED;--b:#FF4D8D"><div class="n">01</div><h3>Elige qué enseñar</h3><p>Nivel, eje y contenidos de las Bases Curriculares. Quita o agrega temáticas a tu medida.</p></div>
     <div class="p3 rev" style="--a:#FF8A3D;--b:#FFD23F"><div class="n">02</div><h3>Elige el material</h3><p>Teórico-práctica, guía de ejercicios, alternativas, ticket de salida o evaluación, con la dificultad que necesitas.</p></div>
-    <div class="p3 rev" style="--a:#0F766E;--b:#2EE6C5"><div class="n">03</div><h3>Imprime y enseña</h3><p>PDF del estudiante y del docente, en carta u oficio, con tu establecimiento en cada página.</p></div>
+    <div class="p3 rev" style="--a:#0F766E;--b:#2EE6C5"><div class="n">03</div><h3>Imprime y enseña</h3><p>Versión del estudiante y del docente, lista para imprimir o guardar como PDF, en carta u oficio y con tu establecimiento en cada página.</p></div>
   </div>
 </section>
 
@@ -474,9 +477,9 @@ body.dis .nav .pildora{display:none}
   <h2 class="big rev">Calidad de texto escolar, hecha para tu curso</h2>
   <p class="intro rev">Cada guía sigue la misma estructura editorial, revisada para que el estudiante avance de lo simple a lo desafiante.</p>
   <div class="bento">
-    <div class="bt a rev"><div class="txt"><h3>Formato editorial</h3><p>Objetivo de la guía, cajas de definición, ejemplos resueltos, error frecuente y estrategia del experto.</p></div><img id="bentoImg" alt=""></div>
-    <div class="bt b rev"><span class="ico">✓</span><h3>Solucionario comentado</h3><p>La versión docente explica cada respuesta y por qué las alternativas incorrectas atraen al estudiante.</p></div>
-    <div class="bt c rev"><span class="ico">↻</span><h3>Nunca repite</h3><p>Los ejercicios usados no vuelven a salir en tu cuenta.</p></div>
+    <div class="bt a rev"><div class="txt"><h3>Formato editorial</h3><p>Objetivo de la guía, cajas de definición, figuras rotuladas, ejemplos resueltos y lo importante de cada tema.</p></div><img id="bentoImg" alt=""></div>
+    <div class="bt b rev"><span class="ico">✓</span><h3>Solucionario comentado</h3><p>La versión docente trae la respuesta de cada ejercicio y, en las alternativas, el error que lleva a cada distractor.</p></div>
+    <div class="bt c rev"><span class="ico">↻</span><h3>Otras preguntas con un toque</h3><p>¿No te convence? La guía se vuelve a armar con otros ejercicios del banco, del mismo nivel y temática.</p></div>
     <div class="bt d rev"><span class="ico">▤</span><h3>Carta u oficio</h3><p>Espacios de respuesta medidos según lo que se responde.</p></div>
     <div class="bt e rev"><span class="ico">●●●</span><h3>Dificultad graduada</h3><p>Básica, media y avanzada, o progresiva a lo largo de la guía.</p></div>
     <div class="bt f rev"><h3>Los cuatro ejes</h3><p>Contenidos ordenados según la secuencia del currículum.</p><div class="ejesB" id="ejesB"></div></div>
@@ -541,7 +544,7 @@ body.dis .nav .pildora{display:none}
 <main id="pasos">
   <section class="paso" id="paso1">
     <h2><span class="num">1</span>Tu establecimiento</h2>
-    <p class="ayuda">Se guarda en tu cuenta y aparece en el encabezado de cada guía.</p>
+    <p class="ayuda">Se guarda en este navegador y aparece en el encabezado de cada guía.</p>
     <div class="fila">
       <label class="campo">Establecimiento<input id="est" type="text" value="Liceo Bicentenario de Ejemplo"></label>
       <label class="campo">Docente<input id="doc" type="text" value="Nombre del docente"></label>
@@ -618,7 +621,7 @@ body.dis .nav .pildora{display:none}
       <div class="p-lin" style="width:96%"></div><div class="p-lin" style="width:88%"></div><div class="p-lin" style="width:70%"></div>
       <div class="p-caja def"><i>Definición</i></div>
       <div class="p-caja ej"><i>Ejemplo resuelto 1</i><div class="p-lin" style="width:80%"></div><div class="p-lin" style="width:60%"></div></div>
-      <div class="p-caja err"><i>Error frecuente</i></div>
+      <div class="p-caja err"><i>Importante</i></div>
       <div class="p-preg"><span>1</span><div style="flex:1"><div class="p-lin" style="width:85%;margin-top:0"></div><div class="p-cuad"></div></div></div>
       <div class="p-pie">1 / 3</div>
     </div>
@@ -818,7 +821,7 @@ let vistaTipos=["tp"];
 function paginasDe(k){if(k==="tp"||k==="ej"){const v=`tp_${st.papel}_${st.disp}_${st.esp}`;return(k==="tp"?[`teorico_practica_${st.papel}-1`,`teorico_practica_${st.papel}-2`]:[]).concat([`${v}-1`,`${v}-2`])}
   return[1,2,3,4].map(n=>`${ARCH[k]}_${st.papel}-${n}`)}
 function vista(tipos,sel){const v=$("vista");v.hidden=false;$("paginas").hidden=false;$("pvBox").hidden=true;vistaTipos=tipos;let act=tipos[0];
-  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivos, cajas de definición, ejemplos resueltos, error frecuente, estrategia, ejercicios ${st.disp==="dos_columnas"?"en dos columnas":"a todo el ancho"}${st.esp==="solo_enunciados"?", solo enunciados para el cuaderno":st.esp==="optimizado"?", con espacio optimizado":", con espacio suficiente para resolver"} y, si lo eliges, Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
+  $("vistaAyuda").textContent=`Páginas reales del generador en hoja ${st.papel}, con el formato editorial (objetivo, cajas de definición, figuras rotuladas, ejemplos resueltos, lo importante, ejercicios ${st.disp==="dos_columnas"?"en dos columnas":"a todo el ancho"}${st.esp==="solo_enunciados"?", solo enunciados para el cuaderno":st.esp==="optimizado"?", con espacio optimizado":", con espacio suficiente para resolver"} y, si lo eliges, Ponte a prueba). Esta muestra es de 7° básico, triángulos; la tuya lleva tus ${sel.length} temática${sel.length>1?"s":""}, tu nivel de dificultad, el nombre de tu establecimiento y tu logo.`;
   const pinta=()=>{const ch=$("vistaTipos");ch.innerHTML="";tipos.forEach(k=>{const b=btn(ch,{className:"chip"},nombreTipo(k));b.setAttribute("aria-pressed",k===act);b.onclick=()=>{act=k;pinta()}});
     const pg=$("paginas");pg.innerHTML="";paginasDe(act).forEach((k,n)=>{const src=PREV[k];if(src){const i=document.createElement("img");i.src=src;i.alt=`${nombreTipo(act)}, página ${n+1}`;pg.appendChild(i)}})};
   pinta();if(window.innerWidth<900)v.scrollIntoView({behavior:"smooth"})}
@@ -837,13 +840,12 @@ $("gen").onclick=()=>{
   if(st.modo==="plan"){h+=`<div class="tb"><table><thead><tr><th>Clase</th><th>Foco</th><th>Material</th><th>Nivel</th></tr></thead><tbody>`+
     clases.map((cl,i)=>`<tr><td>${i+1}</td><td>${cl.tipo==="ev"?"Todos los subtemas":cl.foco.map(s=>s.n).join("; ")}</td><td><span class="pill ${PILL[cl.tipo]}">${nombreTipo(cl.tipo)}</span>${cl.cierre?` <span class="pill ti">Ticket</span>`:""}</td><td>${difTxt(cl.dif)}</td></tr>`).join("")+`</tbody></table></div>`}
   else h+=`<p><span class="pill ${PILL[st.tipo]}">${nombreTipo(st.tipo)}</span> &nbsp;Nivel: ${st.dif==="P"?"progresiva":difTxt([st.dif])}</p>`;
-  h+=`<div class="norep"><b>Sin repetir:</b> los ejercicios y preguntas de esta generación no se volverán a usar en tu cuenta.</div>`;
-  h+=`<div class="norep cambia"><b>¿Algún ejercicio no te convence?</b> En la vista previa de la guía, cada ejercicio trae el botón <b>Cambiar</b>: elige <i>otro similar</i>, <i>uno más fácil</i> o <i>uno más difícil</i>. Solo cambia ese ejercicio; el resto de la guía queda igual.</div>`;
+  h+=`<div class="norep cambia"><b>¿Algún ejercicio no te convence?</b> En la vista previa, cada ejercicio trae abajo a la derecha los botones <b>Otro</b>, <b>Más fácil</b> y <b>Más difícil</b>. Solo cambia ese ejercicio; el resto de la guía queda igual. Los botones no salen al imprimir.</div>`;
   h+=`<details><summary>Ver la receta que recibe el generador</summary><pre id="json"></pre><button class="lnk" id="copiar">Copiar receta</button></details>`;
-  h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar historial de la cuenta (prueba)</button></p>`;
+  h+=`<p style="margin-top:10px"><button class="lnk" id="reset">Reiniciar el conteo de ejercicios usados (este navegador)</button></p>`;
   res.innerHTML=h;$("json").textContent=JSON.stringify(recetas.length===1?recetas[0]:{minutos_clase:+$("minutos").value,planificacion:recetas},null,1);
   $("copiar").onclick=()=>{const t=$("json").textContent;navigator.clipboard.writeText(t).then(()=>{$("copiar").textContent="Copiada"},()=>{const r=document.createRange();r.selectNodeContents($("json"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
-  $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();res.querySelector(".norep").textContent="Historial reiniciado: todos los ejercicios vuelven a estar disponibles."};
+  $("reset").onclick=()=>{usados={};guarda("mpm_usados",usados);render();(res.querySelector(".norep")||{}).textContent="Conteo reiniciado: todos los ejercicios vuelven a estar disponibles."};
   render();
   vista([...new Set(clases.flatMap(cl=>cl.cierre?[cl.tipo,cl.cierre]:[cl.tipo]))],sel);
   PV.act=0;previa(recetas);$("vista").scrollIntoView({behavior:"smooth"});
@@ -891,7 +893,7 @@ ruta();
 // Reglas de página: ningún salto deja más de 2,5 cm en blanco al pie y ningún título queda solo al final de una
 // columna o página. Para cumplirlo se adelanta una pregunta de la misma sección que sí cabe, se achica la figura de
 // la que no cabe (hasta 60 %) o se agranda el cuadro de respuesta del ejercicio anterior.
-const PV={datos:{},semilla:1,docente:false,recetas:[],act:0,katex:null};
+const PV={datos:{},semilla:1,docente:false,recetas:[],act:0,katex:null,cambios:{},idx:{},enGuia:new Set(),firma:""};
 const CM=37.795,HUECO=2.0*CM;// la regla es 2,5 cm; se trabaja con 2 cm de margen de seguridad
 function pvEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function pvRng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -958,8 +960,9 @@ function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista
 // --- bloques de la guía ---
 function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
   const lis=alts.map((a,k)=>`<li class="${PV.docente&&L[k]===it.clave?"pok":""}"><b>${L[k]})</b> ${pvTexto(a,svgs)}</li>`).join("");
-  return`<div class="pq"><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol></div></div>`}
-function pvVF(it,n,svgs){return`<div class="pq"><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
+  const er=PV.docente&&it.errores?Object.entries(it.errores).filter(([k,v])=>v&&k!==it.clave).sort():[];
+  return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol>${er.length?`<div class="psol perr">${er.map(([k,v])=>`<b>${k})</b> ${pvTexto(v,svgs)}`).join(" · ")}</div>`:""}</div></div>`}
+function pvVF(it,n,svgs){return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
 function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
   return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
 function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k=(cols===1?2:0)+(esp==="optimizado"?1:0);
@@ -967,7 +970,7 @@ function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k
 function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
   const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
-  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 // Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
 function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];
   if(!q[0].c||!svgs[q[0].c])return`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`;
@@ -984,6 +987,8 @@ function pvFilas(bl){if(!bl.some(b=>b.cols===2))return bl;const out=[];let i=0;
     pares.forEach(pr=>{const xs=pr.map(k=>run[k]);out.push({html:`<div class="pfila">${xs.map(x=>x.html).join("")}</div>`,cols:1,titulo:false,
       grupo:b.grupo,sec:b.sec,tit:b.tit,fila:xs.length,claves:xs.map(x=>x.clave)})})}
   return out}
+// Cambios pedidos por el docente en la vista previa: PV.cambios[id original] = id nuevo
+function pvSust(el){return el.map(x=>{const y=PV.cambios[x.id]&&PV.idx[PV.cambios[x.id]];const z=y||x;PV.enGuia.add(z.id);return z})}
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
@@ -991,6 +996,7 @@ async function pvBloques(r){
   const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
   const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={};ds.forEach(d=>(d.teo||[]).forEach(b=>teo[b.subtema]=b));
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
+  PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols:1,grupo,sec:grupo,clave:it.clave})))};// preguntas de alternativas: siempre a todo el ancho, nunca en columnas
@@ -999,16 +1005,16 @@ async function pvBloques(r){
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
     const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
     bl.push(B(`<table class="phr">${filas.join("")}</table>`,{hr:sec}))};
-  if(r.tipo==="alternativas"){const el=pvOrden(pvElige(sm,r.cantidad||10,dif,rnd,geo),subs);titulo("Preguntas de alternativas","Marca la alternativa correcta. Solo una es correcta.");alternativas(el,2,"sm");hojaResp(el.length,"sm")}
-  else if(r.tipo==="ticket"){const pool=sm.concat(vf),el=pvOrden(pvElige(pool,r.cantidad||3,dif,rnd,false),subs);titulo("Ticket de salida","Responde antes de salir de la clase.");
+  if(r.tipo==="alternativas"){const el=pvOrden(pvSust(pvElige(sm,r.cantidad||10,dif,rnd,geo)),subs);titulo("Preguntas de alternativas","Marca la alternativa correcta. Solo una es correcta.");alternativas(el,2,"sm");hojaResp(el.length,"sm")}
+  else if(r.tipo==="ticket"){const pool=sm.concat(vf),el=pvOrden(pvSust(pvElige(pool,r.cantidad||3,dif,rnd,false)),subs);titulo("Ticket de salida","Responde antes de salir de la clase.");
     el.forEach(it=>bl.push(B(it.tipo==="verdadero_falso"?pvVF(it,"@N@",svgs):pvAlt(it,"@N@",svgs),{grupo:"ti",sec:"ti"})))}
   else if(r.tipo==="prueba"){const q=r.cantidad_por_tipo||{};let sec=0;const R=["I","II","III","IV"];
-    if(q.seleccion_multiple){const el=pvOrden(pvElige(sm,q.seleccion_multiple,dif,rnd,geo),subs);titulo(`${R[sec++]}. Selección múltiple`,"Marca la alternativa correcta.");alternativas(el,2,"sm")}
-    if(q.verdadero_falso){const el=pvOrden(pvElige(vf,q.verdadero_falso,dif,rnd,false),subs);titulo(`${R[sec++]}. Verdadero o falso`,"Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.");el.forEach(it=>bl.push(B(pvVF(it,"@N@",svgs),{grupo:"vf",sec:"vf"})))}
+    if(q.seleccion_multiple){const el=pvOrden(pvSust(pvElige(sm,q.seleccion_multiple,dif,rnd,geo)),subs);titulo(`${R[sec++]}. Selección múltiple`,"Marca la alternativa correcta.");alternativas(el,2,"sm")}
+    if(q.verdadero_falso){const el=pvOrden(pvSust(pvElige(vf,q.verdadero_falso,dif,rnd,false)),subs);titulo(`${R[sec++]}. Verdadero o falso`,"Escribe V si la afirmación es verdadera o F si es falsa. Justifica las falsas.");el.forEach(it=>bl.push(B(pvVF(it,"@N@",svgs),{grupo:"vf",sec:"vf"})))}
     if(q.terminos_pareados){const el=pvElige(tp,q.terminos_pareados,null,rnd,false);titulo(`${R[sec++]}. Términos pareados`,"Escribe en cada línea la letra que corresponde.");el.forEach(it=>bl.push(B(pvTP(it,svgs))))}
     if(q.desarrollo){const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
       let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;
-      const el=pvOrden(pvElige(pool,q.desarrollo,dif,rnd,false),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}}
+      const el=pvOrden(pvSust(pvElige(pool,q.desarrollo,dif,rnd,false)),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}}
   else{// teórico-práctica y guía de ejercicios
     const n=r.ejercicios_por_subtema||6,cols=r.tipo==="teoria"&&r.disposicion!=="una_columna"?2:1,esp=r.espacio||"suficiente";// solo la teórico-práctica va en dos columnas
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
@@ -1023,10 +1029,10 @@ async function pvBloques(r){
         (t.ejemplos||[]).forEach((x,j)=>bl.push(B(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}<div class="pres">${pvTexto(x.resolucion,svgs)}</div></div>`)));
         bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}))}
       let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
-      let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);
+      let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
       el.sort((a,b)=>(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
       ejercicios(el,s,esp,cols)});
-    const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvElige(sm,npp,dif,rnd,geo),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
+    const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvSust(pvElige(sm,npp,dif,rnd,geo)),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
   return{bl,svgs}}
 // --- medición y armado de páginas ---
 function pvDims(){const alto=(st.papel==="oficio"?33:27.9)*CM,ancho=21.6*CM,mx=1.5*CM,arriba=2.25*CM,abajo=1.4*CM,pie=0.6*CM,gap=0.45*CM;
@@ -1126,6 +1132,7 @@ function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
   const c=principal(),pc=st.color==="gris"?"#3F3F46":st.color==="eje"?(c?EJE_C[c.eje]:"#1F5FA8"):st.inst;
   return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--w:${d.ancho}px;--h:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
 async function previa(recetas){
+  const firma=JSON.stringify(recetas);if(firma!==PV.firma){PV.firma=firma;PV.cambios={}}
   PV.recetas=recetas.filter(Boolean);PV.act=Math.min(PV.act,PV.recetas.length-1);if(!PV.recetas.length)return;
   const v=$("vista");v.hidden=false;$("paginas").hidden=true;$("vistaTipos").innerHTML="";const box=$("pvBox");box.hidden=false;
   $("vistaAyuda").textContent="Tu guía con las preguntas reales del banco, página por página. Así se imprime.";
@@ -1136,7 +1143,16 @@ async function previa(recetas){
   catch(e){est.textContent="No se pudo armar la vista previa: "+e.message}}
 function pvZoom(){const h=$("pvHojas"),w=h.clientWidth||800,z=Math.min(1,(w-8)/(21.6*CM));h.style.setProperty("--z",z.toFixed(3))}
 addEventListener("resize",()=>{if(!$("pvBox").hidden)pvZoom()});
-$("pvOtra").onclick=()=>{PV.semilla++;previa(PV.recetas)};
+$("pvOtra").onclick=()=>{PV.semilla++;PV.cambios={};previa(PV.recetas)};
+// «Cambiar» un ejercicio: otro similar (misma temática, instrucción y dificultad), uno más fácil o uno más difícil
+$("pvHojas").addEventListener("click",ev=>{const b=ev.target.closest(".pcam button");if(!b)return;
+  const id=b.parentNode.dataset.id,x=PV.idx[id];if(!x)return;const O="BMA",d=O.indexOf(x.dificultad),c=b.dataset.c;
+  const quiere=c==="f"?O[Math.max(0,d-1)]:c==="d"?O[Math.min(2,d+1)]:x.dificultad,ins=y=>y.instruccion||y.instruccion_original||"";
+  const cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id));
+  let pick=cand.filter(y=>y.dificultad===quiere&&ins(y)===ins(x));if(!pick.length)pick=cand.filter(y=>y.dificultad===quiere);
+  if(!pick.length){$("pvEstado").textContent=`No quedan ejercicios ${c==="f"?"más fáciles":c==="d"?"más difíciles":"parecidos"} de esa temática.`;return}
+  const nuevo=pick[Math.floor(Math.random()*pick.length)],orig=Object.keys(PV.cambios).find(k=>PV.cambios[k]===id)||id;
+  PV.cambios[orig]=nuevo.id;const y0=scrollY;previa(PV.recetas).then(()=>scrollTo(0,y0))});
 $("pvDoc").onclick=()=>{PV.docente=!PV.docente;$("pvDoc").setAttribute("aria-pressed",PV.docente);previa(PV.recetas)};
 $("pvBajar").onclick=async()=>{const est=$("pvEstado");
   try{const dl=window.claude&&await window.claude.use("downloads");

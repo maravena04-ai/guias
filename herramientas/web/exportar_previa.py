@@ -27,7 +27,7 @@ import ilustraciones  # noqa: E402
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
 
 CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas", "clave", "valor", "justificacion",
-               "columna_a", "columna_b", "pares", "habilidad")
+               "columna_a", "columna_b", "pares", "habilidad", "errores")
 CAMPOS_EJ = ("id", "subtema", "actividad", "dificultad", "instruccion", "instruccion_original", "enunciado", "solucion",
              "figura", "ayuda", "seccion")
 CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "recordemos", "recuadro", "importante", "observacion",
