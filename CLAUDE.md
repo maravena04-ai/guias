@@ -35,7 +35,8 @@ ya no existe: todo lo que importa está en este repositorio.
 
 - **Ampliar bancos sin tocar lo existente:** las preguntas nuevas se agregan con una fábrica (plantillas con la
    respuesta calculada por código, origen propio y `revision.estado: pendiente`), nunca editando ítems aprobados.
-   Las dos últimas son `herramientas/fabricas/graficos_complemento.py` y `ampliacion_120.py` (ver `docs/LEEME.md`);
+   Las últimas son `herramientas/fabricas/graficos_complemento.py`, `ampliacion_120.py` y, en geometría,
+   `equilibrio_geo.py` (ver `docs/LEEME.md`);
    después de correrlas: `figuras_svg.py <contenido>-P <contenido>-Q` y `validar.py`.
 
 ## Comandos

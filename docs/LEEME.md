@@ -69,10 +69,11 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 Desde que los cuatro ejes están en datos, la fuente es `contenido/`; las fábricas que crearon el banco original ya se
 retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` quedan solo las que se siguen usando:
 `graficos_complemento.py` y `ampliacion_120.py` (amplían los bancos de alternativas, ver más abajo),
-`evaluaciones_docente.py` (preguntas de las evaluaciones del docente), `graficas_funciones.py` y
+`evaluaciones_docente.py` (preguntas de las evaluaciones del docente), `equilibrio_geo.py` (equilibra
+dificultad y habilidades en geometría), `graficas_funciones.py` y
 `graficas_geometria.py` (arman `graficas.json`), `verificar_graficos.py` (revisa lo agregado con gráficos) y los
 módulos que ellas usan (`alg_graficos.py`, `algebra_graficos.py`, `algebra_2m.py`, `est.py`, `est_graficos.py`,
-`geo.py`, `figuras_geo.py`, `mp.py` y las plantillas `amp120_*.py`, `graficos_complemento_*.py`).
+`geo.py`, `figuras_geo.py`, `geo_dibujo.py`, `mp.py` y las plantillas `amp120_*.py`, `graficos_complemento_*.py`).
 
 ## Ramas
 
@@ -132,15 +133,24 @@ una de esas unidades baja del 40 % (regla 16) y cuando un enunciado menciona una
 
 ## Preguntas de las evaluaciones del docente (30-11-2026)
 
-`herramientas/fabricas/evaluaciones_docente.py` agrega 633 preguntas de alternativas tomadas de las evaluaciones,
-fichas y guías de marcelo: 213 de Números (datos en `evaluaciones_docente_datos.py`) y 420 de Álgebra y de la recta
-en el plano (`evaluaciones_docente_alg1.py` a `alg4.py`). Quedaron con 4 alternativas, sin repetidas, corregidas cuando
+`herramientas/fabricas/evaluaciones_docente.py` agrega 846 preguntas de alternativas tomadas de las evaluaciones,
+fichas y guías de marcelo: 213 de Números (datos en `evaluaciones_docente_datos.py`), 420 de Álgebra y de la recta
+en el plano (`evaluaciones_docente_alg1.py` a `alg4.py`) y 213 de Geometría (`evaluaciones_docente_geo1.py` a `geo3.py`:
+163 de seis guías de geometría y 50 nuevas inspiradas en el material de referencia; figuras con `geo_dibujo.py`). Quedaron con 4 alternativas, sin repetidas, corregidas cuando
 la original tenía un error (anotado en `revision.obs`) y clasificadas por contenido, subtema, dificultad y habilidad.
 Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de donde salen) y códigos `SM201` en adelante. Las
 gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `figuras/<contenido>-DOCnnn`. La respuesta se
 comprueba con cálculo numérico al correr el script (`verificado: true`); las conceptuales se revisaron a mano
 (`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
 volver a correrlas no cambia nada.
+
+## Equilibrio de los bancos de geometría (01-12-2026)
+
+`herramientas/fabricas/equilibrio_geo.py` (datos en `equilibrio_geo_datos.py`) agrega preguntas escritas para corregir
+desequilibrios de dificultad y habilidad: fáciles en Semejanza, Isometrías, Circunferencia de 3° medio (sin figura) y
+Cono; difíciles en Ángulos y Triángulos; más Representar y Argumentar (parte 1: 72 preguntas). Origen `equilibrio_geo`,
+códigos `SM501` en adelante, figuras `-EQnnn`, clave comprobada con código y `revision.estado: pendiente`. Corre después
+de `evaluaciones_docente.py`; las fábricas de ampliación no la cuentan y no cambia las claves de las preguntas del docente.
 
 ## Limpieza del repositorio (01-12-2026)
 
