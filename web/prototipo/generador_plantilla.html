@@ -1038,7 +1038,7 @@ async function pvPaginas(r){
         const j=cola.findIndex((x,k)=>k>0&&k<10&&x.grupo&&x.grupo===b.grupo&&!x.titulo&&x.h<=resto);
         if(j>0){const x=cola.splice(j,1)[0];puestos.push(x);h+=x.h;continue}
         if(achica(b,resto)){puestos.push(cola.shift());h+=b.h;continue}
-        const ult=puestos[puestos.length-1];if(ult&&ult.el.querySelector(".pcaja")){ult.extra=(ult.extra||0)+resto;h=alto}}
+        const ult=puestos[puestos.length-1];if(ult&&ult.el.querySelector(".pcaja")){const x=Math.min(resto,0.5*CM);ult.extra=(ult.extra||0)+x;h+=x}}
       break}
     if(!puestos.length&&cola.length&&cola[0].cols===cols&&alto>=pvDims().H-1){puestos.push(cola.shift());h+=puestos[0].h}// bloque más alto que una página
     return{puestos,h}};
@@ -1059,8 +1059,8 @@ async function pvPaginas(r){
   pag.usado=y;m.remove();pvRellena(pags,d);return{pags,d,cabHtml:pvCabecera(r,c)}}
 // Ningún blanco de más de 2,5 cm al pie: el espacio que sobra se reparte en los cuadros de respuesta o entre los bloques
 function pvEstira(col,cant){if(cant<=0)return 0;const cajas=col.filter(b=>b.el&&b.el.querySelector(".pcaja"));
-  // tope moderado: cada cuadro crece a lo más 1 cm y cada separación 0,6 cm, para que la hoja no quede «inflada»
-  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,1*CM-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
+  // tope moderado: cada cuadro crece a lo más 0,5 cm y cada separación 0,6 cm, para que la hoja no quede «inflada»
+  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,0.5*CM-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
   const cand=col.slice(0,-1).filter(b=>!b.titulo);if(!cand.length)return 0;let u=0;cand.forEach(b=>{const x=Math.max(0,Math.min(cant/cand.length,0.6*CM-(b.pad||0)));b.pad=(b.pad||0)+x;u+=x});return u}
 function pvRellena(pags,d){const META=0.5*CM;
   pags.forEach((p,k)=>{if(k===pags.length-1)return;

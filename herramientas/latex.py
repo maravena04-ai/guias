@@ -241,22 +241,22 @@ def alto_respuesta(e, ancho=1.0):
         return "recta"
     holgado = MODO_ESPACIO != "optimizado"
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
-        return max(est, 3.0) if holgado else est
+        return max(est, 2.5) if holgado else est
     n = len(_visible(e.get("solucion")))
     por_linea = max(20, int(60 * ancho))
     lineas = max(1, -(-n // por_linea))
     sol = 0.5 + 1.0 * lineas  # escribir la respuesta
     venun = _visible(enun)
-    # regla 16: por defecto el espacio alcanza para resolver (1 cm por paso, un renglón de cuadrícula doble, mínimo
-    # 2 cm y sin tope); con "optimizado" se usa la estimación ajustada (0,5 cm por paso, tope de estimar.py)
-    paso, minimo = (1.0, 2.0) if holgado else (0.5, 1.0)
-    tope = (lambda a: _redondear(max(minimo, a))) if holgado else (lambda a: min(est, _redondear(a)))  # noqa: E731
+    # regla 16: por defecto el espacio alcanza para resolver (0,75 cm por paso, mínimo 1,5 cm, a lo más 6 cm); con
+    # "optimizado" se usa la estimación ajustada (0,5 cm por paso, tope de estimar.py)
+    paso, minimo = (0.75, 1.5) if holgado else (0.5, 1.0)
+    tope = (lambda a: min(6.0, _redondear(max(minimo, a)))) if holgado else (lambda a: min(est, _redondear(a)))  # noqa: E731
     if _EXPLICA.search(txt):
-        return tope(max(2.5 if holgado else 2.0, sol + 1.0))
+        return tope(max(2.0, sol + 1.0))
     contexto = len(venun) > 90 or "?" in enun
     if contexto and (_CALCULA.search(txt) or re.search(r"\d", venun)):
         pasos = max(1, _pasos(venun) // 2)
-        return tope(max(3.0 if holgado else 2.0, sol + paso * pasos + 0.5))
+        return tope(max(2.5 if holgado else 2.0, sol + paso * pasos + 0.5))
     if _DIRECTO.search(ins or enun) and not _CALCULA.search(ins or enun):
         return tope(sol)
     if _CALCULA.search(txt) or re.search(r"\b(?:valoriza|reduce|elimina|opera)", txt, re.I):

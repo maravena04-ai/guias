@@ -31,13 +31,15 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
    - Respuesta directa (indica, escribe, clasifica, identifica, ¿cuál…?): lo que ocupa la respuesta escrita,
      1 cm por cada línea de unos 60 caracteres más medio cm de holgura (en la práctica, 1,5 cm). En media columna
      (regla 14) la línea tiene unos 27 caracteres, así que la misma respuesta pide más líneas.
-   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 1 cm (dos filas de la cuadrícula)
-     por cada paso (operación, paréntesis o reemplazo) que hay que escribir.
-   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 3 cm.
-   - Explicar o justificar: la respuesta más una línea; mínimo 2,5 cm.
-   - Dibujar o construir: lo que estima `herramientas/web/estimar.py`, mínimo 3 cm.
+   - Cálculo (reduce, valoriza, resuelve, elimina paréntesis): la respuesta más 0,75 cm (una fila y media de la
+     cuadrícula) por cada paso (operación, paréntesis o reemplazo) que hay que escribir.
+   - Problema con contexto: la respuesta, el planteamiento y los pasos; mínimo 2,5 cm.
+   - Explicar o justificar: la respuesta más una línea; mínimo 2 cm.
+   - Dibujar o construir: lo que estima `herramientas/web/estimar.py`, mínimo 2,5 cm.
    - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan.
-   - Ninguna cuadrícula baja de 2 cm; siempre en múltiplos de 0,5 cm.
+   - Ninguna cuadrícula baja de 1,5 cm ni pasa de 6 cm (salvo dibujar); siempre en múltiplos de 0,5 cm.
+     (Ajustado el 02-12-2026 a pedido del docente: con 1 cm por paso y sin tope había cuadros de 8 a 16 cm.)
+   - Las marcas de figura (`[[fig:…]]`) no cuentan como pasos.
    - Con «optimizar espacio» (regla 16) se usa la estimación ajustada: 0,5 cm por paso, mínimos de 2 cm en
      problemas y justificaciones, y nunca más que la estimación de `estimar.py`.
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
