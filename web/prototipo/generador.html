@@ -375,25 +375,40 @@ body.dis .nav .pildora{display:none}
 @media (max-width:760px){.juegosM{display:none}} /* en celular se llega por la barra inferior */
 </style>
 <style id="pvCss">
-.phoja{background:#fff;color:#111;box-sizing:border-box;padding:1.4cm 1.5cm .5cm;position:relative;font:11pt/1.38 KaTeX_Main,"Times New Roman",serif;overflow:hidden;--pc:#1F5FA8;text-align:left}
+/* Vista previa con el estilo editorial de las guías en PDF (plantillas/editorial.sty): Palatino, banda de título,
+   recuadro de datos, «Tema n», preguntas en recuadro numerado con puntos de dificultad y cuadrícula de 0,5 cm */
+.phoja{background:#fff;color:#1F2937;box-sizing:border-box;padding:2.25cm 1.5cm .5cm;position:relative;font:11pt/1.4 "TeX Gyre Pagella","Palatino Linotype","Book Antiqua",Palatino,KaTeX_Main,serif;overflow:hidden;--pc:#1F5FA8;text-align:left}
 .phoja p{margin:0}.pbl{padding-bottom:.3cm;box-sizing:border-box}.pbl.pt{padding-bottom:.12cm}
-.pdos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.6cm;align-items:start}
-.pcab{display:flex;gap:10px;align-items:center;border-bottom:1.4px solid var(--pc);padding-bottom:6px;font-size:9.5pt;line-height:1.3}
-.plogo{height:1.3cm;max-width:3.4cm;object-fit:contain}.plogo.vacio{width:2.2cm;border:1px dashed #aaa;display:grid;place-items:center;color:#999;font-size:8pt}
-.phoja .ptit{font:700 15pt/1.2 KaTeX_Main,serif;margin:8px 0 6px;color:var(--pc)}
-.pdat{border:1px solid #333;padding:6px 8px;font-size:10pt;display:flex;gap:6px;margin-bottom:8px}.pdat span{flex:1;border-bottom:1px solid #333}.pdat span.c{flex:.35}
-.psec{font:700 12.5pt KaTeX_Main,serif;color:var(--pc);margin:4px 0 3px;border-bottom:1px solid var(--pc);padding-bottom:1px}
-.pins{margin:2px 0;font-size:10.5pt}.psub{font:700 11.5pt KaTeX_Main,serif;margin:4px 0 2px;color:var(--pc)}
-.ptema{font:700 13pt KaTeX_Main,serif;margin:6px 0 4px;display:flex;gap:8px;align-items:baseline}.ptema span{background:var(--pc);color:#fff;font-size:9pt;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.phoja .psf,.pcab2,.ptema span,.pdat,.pcj>i,.pobj>i,.pnum{font-family:Lato,"Helvetica Neue",Arial,sans-serif}
+.pdos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.45cm;align-items:start}
+.pcab2{position:absolute;left:1.5cm;right:1.5cm;top:.8cm;display:flex;align-items:center;justify-content:space-between;border-bottom:.8pt solid var(--pc);padding-bottom:4px;height:1.05cm;box-sizing:content-box}
+.pcab2 .plogo{height:1cm;max-width:4cm;object-fit:contain}.plogo.vacio{width:2.2cm;height:.9cm;border:1px dashed #bbb;display:grid;place-items:center;color:#aaa;font-size:7.5pt}
+.pcab2 .pder{text-align:right;font-size:9.5pt;line-height:1.25}.pcab2 .pder b{font-size:10.5pt;color:#1F2937}.pcab2 .pder span{font-family:"TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:#374151}
+.ptit{background:var(--pc);color:#fff;border-radius:4px;text-align:center;font:700 17.5pt/1.25 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;padding:8px 12px;margin:2px 0 8px}
+.pdat{background:color-mix(in srgb,var(--pc) 5%,#fff);border:.6pt solid color-mix(in srgb,var(--pc) 60%,#fff);border-radius:3px;padding:5px 7px;font-size:9.5pt;display:flex;gap:5px;align-items:baseline;margin-bottom:10px}
+.pdat span{flex:1;border-bottom:1.2px dotted #555;height:.9em}.pdat span.r{flex:.42}.pdat span.c{flex:.24}.pdat span.f{flex:.3}
+.pobj{border:.8pt solid var(--pc);border-radius:4px;margin-bottom:10px;overflow:hidden}.pobj>i{display:block;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:10pt;padding:2px 10px}
+.pobj>div{padding:4px 10px 5px}.pobj small{display:block;border-top:.6px solid color-mix(in srgb,var(--pc) 50%,#fff);margin-top:3px;padding-top:2px;font-size:8.5pt}.pobj small b{color:var(--pc)}
+.psec{font:700 13pt "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:var(--pc);margin:6px 0 3px;border-bottom:1.2pt solid var(--pc);padding-bottom:2px}
+.pins{margin:3px 0 2px;font-size:10.5pt;font-style:italic;color:#374151}.pins b{font-weight:400}
+.psub{font:700 13pt "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;margin:8px 0 3px;color:var(--pc);display:flex;align-items:center;gap:8px}.psub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.ptema{font:700 15pt/1.2 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:var(--pc);margin:12px 0 4px;display:flex;gap:12px;align-items:center;border-bottom:1.2pt solid var(--pc);padding-bottom:5px}
+.ptema span{background:var(--pc);color:#fff;font-size:11pt;padding:4px 10px;border-radius:4px;white-space:nowrap}
 .pq{display:flex;gap:5px}.pn{font-weight:700;min-width:1.5em}.pc{flex:1;min-width:0}
+.pq.pe{position:relative;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:3px;padding:8px 10px 8px 34px;margin-top:5px;display:block}
+.pq.pe>.pn{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#fff;font:700 9.5pt/20px Lato,"Helvetica Neue",Arial,sans-serif;text-align:center;min-width:0}
+.pdif{position:absolute;right:9px;top:-5px;background:#fff;padding:0 3px;display:flex;gap:2.5px;line-height:0}.pdif i{width:5px;height:5px;border-radius:50%;border:1px solid var(--pc);background:var(--pc)}.pdif i.v{background:#fff;border-color:color-mix(in srgb,var(--pc) 45%,#fff)}
 .palts{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px 10px}.palts.dos{grid-template-columns:1fr 1fr;column-gap:10px}
+.palts b{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid var(--pc);border-radius:50%;color:var(--pc);font:700 7.5pt Lato,Arial,sans-serif;margin-right:3px;vertical-align:1px}
 .pok{color:#B3261E;font-weight:700}.pfigb{display:block;text-align:center;margin:4px 0}.pfig{max-width:100%;height:auto;vertical-align:middle}
-.pcaja{margin-top:5px;border:1px solid #9aa4ae;background-image:linear-gradient(#e2e7ed 1px,transparent 1px),linear-gradient(90deg,#e2e7ed 1px,transparent 1px);background-size:.5cm .5cm}
-.pcj{border:1px solid var(--pc);border-left-width:4px;padding:6px 9px;border-radius:3px}.pcj>i{display:block;font-weight:700;font-style:normal;color:var(--pc);font-size:10pt;margin-bottom:2px}
-.pejm{border-color:#8a8f98}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}
+.pcaja{margin-top:6px;border:1px solid color-mix(in srgb,var(--pc) 40%,#fff);border-radius:2px;background-image:linear-gradient(color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px);background-size:.5cm .5cm;background-position:-1px -1px}
+.pcj{position:relative;background:color-mix(in srgb,var(--pc) 6%,#fff);border-left:3pt solid var(--pc);padding:13px 11px 6px;border-radius:3px;margin-top:9px}
+.pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
+.pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
+.pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
-.phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid #888;text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
-.ppie{position:absolute;left:1.5cm;right:1.5cm;bottom:.55cm;display:flex;justify-content:space-between;font-size:8.5pt;color:#777;border-top:.6px solid #ccc;padding-top:3px}
+.phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
+.ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
 .pro{color:#B3261E}.paz{color:#1F5FA8}.pci{color:#0E7490}.pfbox{border:1px solid #333;padding:0 3px}.plist{margin:2px 0;padding-left:1.3em}.pcen{text-align:center}
 .phoja .katex{font-size:1.05em}.phoja .katex-display{margin:.4em 0}
 .pvf{display:inline-block;min-width:2.2em;font-weight:700}.phoja.gris img{filter:grayscale(1)}
@@ -939,7 +954,8 @@ function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k
   if(!a)return esp==="optimizado"?1.5:2.5;const v=a[k];return v==="recta"?1.2:v==="grafico"?5.6:+v||0}// el mismo alto que pone el PDF (latex.alto_respuesta)
 function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
-  return`<div class="pq pe"><span class="pn">${n}.</span><div class="pc">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+  const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<div class="pc">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
@@ -950,7 +966,7 @@ async function pvBloques(r){
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols,grupo,sec:grupo,clave:it.clave})))};
-  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,n=0;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;if(t)bl.push(B(`<p class="pins"><b>${pvTexto(t,svgs)}</b></p>`,{titulo:true,cols}))}
+  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,n=0;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;if(t)bl.push(B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols}))}
     bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo}))})};
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
     const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
@@ -985,17 +1001,18 @@ async function pvBloques(r){
     const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvElige(sm,npp,dif,rnd,geo),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
   return{bl,svgs}}
 // --- medición y armado de páginas ---
-function pvDims(){const alto=(st.papel==="oficio"?33:27.9)*CM,ancho=21.6*CM,mx=1.5*CM,my=1.4*CM,pie=0.9*CM,gap=0.6*CM;
-  return{alto,ancho,W:ancho-2*mx,H:alto-2*my-pie,colW:(ancho-2*mx-gap)/2,gap}}
+function pvDims(){const alto=(st.papel==="oficio"?33:27.9)*CM,ancho=21.6*CM,mx=1.5*CM,arriba=2.25*CM,abajo=1.4*CM,pie=0.6*CM,gap=0.45*CM;
+  return{alto,ancho,W:ancho-2*mx,H:alto-arriba-abajo-pie,colW:(ancho-2*mx-gap)/2,gap}}
 async function pvMide(bl,d){const m=document.createElement("div");m.className="phoja pmed";m.style.cssText=`position:absolute;left:-9999px;top:0;width:${d.ancho}px;visibility:hidden`;document.body.appendChild(m);
   const els=bl.map(b=>{const e=document.createElement("div");e.className="pbl"+(b.titulo?" pt":"");e.style.width=(b.cols===2?d.colW:d.W)+"px";e.innerHTML=b.html;m.appendChild(e);return e});
   await Promise.all([...m.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
   try{await Promise.all(["15px KaTeX_Main","bold 15px KaTeX_Main","italic 15px KaTeX_Main","15px KaTeX_Math"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
   els.forEach((e,k)=>{bl[k].h=e.getBoundingClientRect().height;bl[k].el=e});
   const reMide=b=>{b.h=b.el.getBoundingClientRect().height};return{m,reMide}}
-function pvCabecera(r,c){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio">LOGO</div>`;
-  return`<div class="pcab">${logo}<div><b>${pvEsc($("est").value||"Establecimiento")}</b><br>${pvEsc(c?`Matemática ${c.nt}`:"Matemática")} · Prof. ${pvEsc($("doc").value||"")}</div></div>
-  <h2 class="ptit">${pvEsc(r.titulo||"Guía")}</h2><div class="pdat">Nombre: <span></span> Curso: <span class="c"></span> Fecha: <span class="c"></span></div>`}
+function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio">LOGO</div>`;
+  return`<div class="pcab2">${logo}<div class="pder"><b>${pvEsc($("est").value||"Establecimiento")}</b><br><span>Prof. ${pvEsc($("doc").value||"")}</span></div></div>`}
+function pvCabecera(r,c){const oa=c&&c.oa?`<div class="pobj"><i>Objetivo de aprendizaje</i><div>Resolver ejercicios y problemas de ${pvEsc((c.t||"").charAt(0).toLowerCase()+(c.t||"").slice(1))}.<small><b>Bases Curriculares.</b> ${pvEsc(c.oa)} · ${pvEsc(c.nt)}</small></div></div>`:"";
+  return`<h2 class="ptit">${pvEsc(r.titulo||"Guía")}</h2><div class="pdat"><b>Nombre:</b><span></span><b>RUT:</b><span class="r"></span><b>Curso:</b><span class="c"></span><b>Fecha:</b><span class="f"></span></div>${oa}`}
 async function pvPaginas(r){
   const d=pvDims(),{bl}=await pvBloques(r),{m,reMide}=await pvMide(bl,d),c=principal();
   const cab=document.createElement("div");cab.style.width=d.W+"px";cab.innerHTML=pvCabecera(r,c);m.appendChild(cab);
@@ -1052,10 +1069,10 @@ function pvHtmlBl(b){return`<div class="pbl${b.titulo?" pt":""}"${b.pad?` style=
 function pvHojasHtml(res){const{pags,d,cabHtml}=res,N=pags.length,cnt={},cl={};
   // numeración y hoja de respuestas en el orden final (la regla de los 2,5 cm puede adelantar una pregunta)
   pags.forEach(p=>p.items.forEach(it=>(it.tipo===1?it.bl:it.a.concat(it.b)).forEach(b=>{
-    if(b.sec){cnt[b.sec]=(cnt[b.sec]||0)+1;b.html=b.html.replace(/<span class="pn">[^<]*<\/span>/,`<span class="pn">${cnt[b.sec]}.</span>`);if(b.clave)(cl[b.sec]=cl[b.sec]||[]).push(b.clave)}
+    if(b.sec){cnt[b.sec]=(cnt[b.sec]||0)+1;b.html=b.html.replace(/<span class="pn">[^<]*<\/span>/,`<span class="pn">${cnt[b.sec]}${/class="pq pe"/.test(b.html)?"":"."}</span>`);if(b.clave)(cl[b.sec]=cl[b.sec]||[]).push(b.clave)}
     if(b.hr)b.html=b.html.replace(/@C(\d+)@/g,(s,k)=>PV.docente?(cl[b.hr]||[])[+k]||"":"&nbsp;")})));
   const c=principal(),pc=st.color==="gris"?"#3F3F46":st.color==="eje"?(c?EJE_C[c.eje]:"#1F5FA8"):st.inst;
-  return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--pc:${pc}">${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>@modopaesmate</span><span>${k+1} / ${N}</span></div></div>`).join("")}
+  return pags.map((p,k)=>`<div class="phoja ${st.papel}" style="width:${d.ancho}px;height:${d.alto}px;--pc:${pc}">${pvEncabezado()}${p.cab?cabHtml:""}${p.items.map(it=>it.tipo===1?it.bl.map(pvHtmlBl).join(""):`<div class="pdos"><div>${it.a.map(pvHtmlBl).join("")}</div><div>${it.b.map(pvHtmlBl).join("")}</div></div>`).join("")}<div class="ppie"><span>${k+1}</span></div></div>`).join("")}
 async function previa(recetas){
   PV.recetas=recetas.filter(Boolean);PV.act=Math.min(PV.act,PV.recetas.length-1);if(!PV.recetas.length)return;
   const v=$("vista");v.hidden=false;$("paginas").hidden=true;$("vistaTipos").innerHTML="";const box=$("pvBox");box.hidden=false;
