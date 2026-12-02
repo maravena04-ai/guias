@@ -14,10 +14,15 @@ import gzip
 import json
 import os
 import re
+import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(RAIZ, "web", "prototipo", "previa")
 KATEX = os.environ.get("KATEX", "/opt/npm-tools/node_modules/katex/dist")
+sys.path[:0] = [os.path.join(RAIZ, "herramientas"), os.path.join(RAIZ, "herramientas", "web")]
+import latex as L  # noqa: E402
+from estimar import estimar, secciones_de  # noqa: E402
+
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
 
 CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas", "clave", "valor", "justificacion",
@@ -37,6 +42,20 @@ def svg_limpio(t):
     return re.sub(r">\s+<", "><", t).strip()
 
 
+def altos(e, ej, cod):
+    """Alto de la cuadrícula de respuesta, el mismo que usa el PDF (latex.alto_respuesta): [suficiente y optimizado
+    en dos columnas, suficiente y optimizado a todo el ancho]. "recta" o "grafico" si se dibuja eso."""
+    instr = secciones_de(ej)
+    x = dict(e, _esp=estimar(e, instr.get(e.get("seccion"), ""), f"{cod}-S{e.get('seccion', 0):02d}")["espacio"])
+    r = []
+    for ancho in (0.5, 1.0):
+        for modo in ("suficiente", "optimizado"):
+            L.MODO_ESPACIO = modo
+            r.append(L.alto_respuesta(x, ancho))
+    L.MODO_ESPACIO = "suficiente"
+    return r
+
+
 def main():
     os.makedirs(DEST, exist_ok=True)
     total, nfig = 0, 0
@@ -48,7 +67,7 @@ def main():
                                      if i.get("revision", {}).get("estado") != "rechazado"]}
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
-            datos["ej"] = [recorta(e, CAMPOS_EJ) for e in ej["ejercicios"]]
+            datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod)) for e in ej["ejercicios"]]
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]

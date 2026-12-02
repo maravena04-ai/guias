@@ -169,6 +169,7 @@ def espacio_tex(esp):
 
 
 def _visible(s):
+    s = MARCA_FIG.sub(" ", s or "")  # la marca de una figura no es texto: sus guiones no son restas
     s = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", s or "")
     s = re.sub(r"\\[a-zA-Z]+\*?", "", s)
     s = re.sub(r"[{}$\\^_&]", "", s)

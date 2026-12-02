@@ -395,6 +395,7 @@ body.dis .nav .pildora{display:none}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid #888;text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:1.5cm;right:1.5cm;bottom:.55cm;display:flex;justify-content:space-between;font-size:8.5pt;color:#777;border-top:.6px solid #ccc;padding-top:3px}
 .pro{color:#B3261E}.paz{color:#1F5FA8}.pci{color:#0E7490}.pfbox{border:1px solid #333;padding:0 3px}.plist{margin:2px 0;padding-left:1.3em}.pcen{text-align:center}
+.phoja .katex{font-size:1.05em}.phoja .katex-display{margin:.4em 0}
 .pvf{display:inline-block;min-width:2.2em;font-weight:700}.phoja.gris img{filter:grayscale(1)}
 </style>
 <style>
@@ -885,7 +886,7 @@ async function pvCont(cod){if(PV.datos[cod])return PV.datos[cod];
 const PV_MACROS={"\\ro":"\\textcolor{##B3261E}{#1}","\\az":"\\textcolor{##1F5FA8}{#1}","\\ci":"\\textcolor{##0E7490}{#1}","\\fp":"\\oplus","\\fn":"\\ominus"};
 function pvLlave(s,i){let n=0;for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s[j]==="{")n++;else if(s[j]==="}"){n--;if(!n)return j}}return s.length}
 function pvMath(m,disp){try{return window.katex.renderToString(m,{throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)})}catch(e){return pvEsc(m)}}
-function pvFig(cod,svgs,cls){const s=svgs[cod];if(!s)return"";return`<img class="${cls||"pfig"}" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}">`}
+function pvFig(cod,svgs,cls){const s=svgs[cod];if(!s)return"";const m=/<svg[^>]*?\swidth="([\d.]+)"/.exec(s);return`<img class="${cls||"pfig"}" alt=""${m?` style="width:${m[1]}pt"`:""} src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}">`}
 function pvTexto(s,svgs){
   if(!s)return"";s=String(s);let out="",i=0;
   const cmd=(nombre,abre,cierra)=>{const re=new RegExp("^\\\\"+nombre+"\\{");return re};
@@ -934,7 +935,9 @@ function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=a
 function pvVF(it,n,svgs){return`<div class="pq"><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
 function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
   return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
-function pvEj(e,n,svgs,esp){const alto=esp==="solo_enunciados"?0:esp==="optimizado"?1.8:3.2;
+function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k=(cols===1?2:0)+(esp==="optimizado"?1:0);
+  if(!a)return esp==="optimizado"?1.5:2.5;const v=a[k];return v==="recta"?1.2:v==="grafico"?5.6:+v||0}// el mismo alto que pone el PDF (latex.alto_respuesta)
+function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
   return`<div class="pq pe"><span class="pn">${n}.</span><div class="pc">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
@@ -948,7 +951,7 @@ async function pvBloques(r){
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols,grupo,sec:grupo,clave:it.clave})))};
   const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,n=0;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;if(t)bl.push(B(`<p class="pins"><b>${pvTexto(t,svgs)}</b></p>`,{titulo:true,cols}))}
-    bl.push(B(pvEj(e,"@N@",svgs,esp),{cols,grupo:grupo+"|"+t,sec:grupo}))})};
+    bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo}))})};
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
     const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
     bl.push(B(`<table class="phr">${filas.join("")}</table>`,{hr:sec}))};
@@ -961,7 +964,7 @@ async function pvBloques(r){
     if(q.terminos_pareados){const el=pvElige(tp,q.terminos_pareados,null,rnd,false);titulo(`${R[sec++]}. Términos pareados`,"Escribe en cada línea la letra que corresponde.");el.forEach(it=>bl.push(B(pvTP(it,svgs))))}
     if(q.desarrollo){const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
       let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;
-      const el=pvOrden(pvElige(pool,q.desarrollo,dif,rnd,false),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente"),{grupo:"de",sec:"de"})))}}
+      const el=pvOrden(pvElige(pool,q.desarrollo,dif,rnd,false),subs);titulo(`${R[sec++]}. Desarrollo`,"Resuelve en el espacio dado y muestra tu procedimiento.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}}
   else{// teórico-práctica y guía de ejercicios
     const n=r.ejercicios_por_subtema||6,cols=r.disposicion==="una_columna"?1:2,esp=r.espacio||"suficiente";
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
@@ -1035,8 +1038,9 @@ async function pvPaginas(r){
   pag.usado=y;m.remove();pvRellena(pags,d);return{pags,d,cabHtml:pvCabecera(r,c)}}
 // Ningún blanco de más de 2,5 cm al pie: el espacio que sobra se reparte en los cuadros de respuesta o entre los bloques
 function pvEstira(col,cant){if(cant<=0)return 0;const cajas=col.filter(b=>b.el&&b.el.querySelector(".pcaja"));
-  if(cajas.length){cajas.forEach(b=>b.extra=(b.extra||0)+cant/cajas.length);return cant}
-  const cand=col.slice(0,-1).filter(b=>!b.titulo);if(!cand.length)return 0;const p=Math.min(2.5*CM,cant/cand.length);cand.forEach(b=>b.pad=(b.pad||0)+p);return p*cand.length}
+  // tope moderado: cada cuadro crece a lo más 1 cm y cada separación 0,6 cm, para que la hoja no quede «inflada»
+  if(cajas.length){let u=0;cajas.forEach(b=>{const x=Math.max(0,Math.min(cant/cajas.length,1*CM-(b.extra||0)));b.extra=(b.extra||0)+x;u+=x});return u}
+  const cand=col.slice(0,-1).filter(b=>!b.titulo);if(!cand.length)return 0;let u=0;cand.forEach(b=>{const x=Math.max(0,Math.min(cant/cand.length,0.6*CM-(b.pad||0)));b.pad=(b.pad||0)+x;u+=x});return u}
 function pvRellena(pags,d){const META=0.5*CM;
   pags.forEach((p,k)=>{if(k===pags.length-1)return;
     p.items.forEach(it=>{if(it.tipo===2&&it.sigue)[it.a,it.b].forEach(col=>{const h=col.reduce((s,b)=>s+b.h+(b.extra||0),0);if(it.alto-h>HUECO)pvEstira(col,it.alto-h-META)})});
