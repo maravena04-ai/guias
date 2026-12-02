@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+\coordinate (P) at (3,1); \coordinate (A) at (1.572,2); \coordinate (B) at (2.161,0); \coordinate (A1) at (-0.3,2); \coordinate (A2) at (4.6,2); \coordinate (B1) at (-0.3,0); \coordinate (B2) at (4.6,0);
+\draw (A1) -- (A2) (B1) -- (B2); \draw (A) -- (P) -- (B);
+\pic[angx=7mm, "$\alpha$"] {angle = P--A--A2};
+\pic[angx=7mm, "$\beta$"] {angle = B2--B--P};
+\pic[angx=4mm, "$x$"] {angle = A--P--B};
+\node[inner sep=1pt] at (5,2) {$L_1$};
+\node[inner sep=1pt] at (5,0) {$L_2$};
+\node[inner sep=1pt] at (1.572,2.3) {$A$};
+\node[inner sep=1pt] at (2.161,-0.3) {$B$};
+\node[inner sep=1pt] at (3.3,1) {$P$};
+\end{tikzpicture}\end{center}

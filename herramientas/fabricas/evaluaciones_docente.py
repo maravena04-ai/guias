@@ -1,4 +1,4 @@
-"""Preguntas de alternativas tomadas de las evaluaciones y fichas de marcelo (eje Números).
+"""Preguntas de alternativas tomadas de las evaluaciones y fichas de marcelo (ejes Números, Álgebra y Geometría).
 
 Cada pregunta se ajustó a 4 alternativas, se corrigió cuando la original tenía un error (anotado en "nota") y se
 clasificó por contenido, subtema, dificultad y habilidad. La respuesta se comprueba con código (cálculo numérico) antes de
@@ -25,6 +25,9 @@ import evaluaciones_docente_alg1  # noqa: E402,F401  (agregan sus preguntas a PR
 import evaluaciones_docente_alg2  # noqa: E402,F401
 import evaluaciones_docente_alg3  # noqa: E402,F401
 import evaluaciones_docente_alg4  # noqa: E402,F401
+import evaluaciones_docente_geo1  # noqa: E402,F401
+import evaluaciones_docente_geo2  # noqa: E402,F401
+import evaluaciones_docente_geo3  # noqa: E402,F401
 
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 ORIGEN = "evaluaciones_docente"
@@ -41,7 +44,8 @@ def _log(x, b=10):
     return math.log(float(x)) / math.log(float(b))
 
 
-BASE = {"sqrt": lambda x: math.sqrt(float(x)), "root": _root, "log": _log, "R": Fraction, "Abs": abs,
+BASE = {"sqrt": lambda x: math.sqrt(float(x)), "root": _root, "log": _log, "R": Fraction, "Abs": abs, "pi": math.pi,
+        "math_floor": math.floor, "math_ceil": math.ceil, "round": round,
         "__builtins__": {}}
 PRUEBAS = [{c: 1.3 + 0.7 * k + 0.37 * j for j, c in enumerate(LETRAS)} for k in range(3)]
 

@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (3.4,3.4); \coordinate (D) at (0,3.4); \coordinate (E) at (1.7,0); \coordinate (F) at (3.4,1.7); \coordinate (G) at (1.7,3.4); \coordinate (H) at (0,1.7);
+\filldraw[somb] (E) -- (F) -- (G) -- (H) -- cycle;
+\draw[] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[] (E) -- (F) -- (G) -- (H) -- cycle;
+\node[inner sep=1pt] at (-0.212,-0.212) {$A$}; \node[inner sep=1pt] at (3.612,-0.212) {$B$}; \node[inner sep=1pt] at (3.612,3.612) {$C$}; \node[inner sep=1pt] at (-0.212,3.612) {$D$}; \node[inner sep=1pt] at (1.7,-0.3) {$E$}; \node[inner sep=1pt] at (3.7,1.7) {$F$}; \node[inner sep=1pt] at (1.7,3.7) {$G$}; \node[inner sep=1pt] at (-0.3,1.7) {$H$};
+\end{tikzpicture}\end{center}

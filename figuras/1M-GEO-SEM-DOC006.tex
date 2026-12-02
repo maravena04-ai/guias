@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.32]
+\coordinate (A) at (0,0); \coordinate (B) at (13,0); \coordinate (D) at (4,0); \coordinate (C) at (4,6);
+\draw[] (A) -- (B) -- (C) -- cycle;
+\draw[aux] (C) -- (D);
+\path ($(C)!0.688cm!(A)$) coordinate (rr1) ($(C)!0.688cm!(B)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(C)$) -- (rr2);
+\path ($(D)!0.688cm!(C)$) coordinate (rr1) ($(D)!0.688cm!(B)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(D)$) -- (rr2);
+\node[inner sep=1pt] at (-0.854,-0.285) {$A$}; \node[inner sep=1pt] at (13.865,-0.247) {$B$}; \node[inner sep=1pt] at (3.598,6.805) {$C$};
+\node[inner sep=1pt] at (4,-0.9) {$D$};
+\end{tikzpicture}\end{center}

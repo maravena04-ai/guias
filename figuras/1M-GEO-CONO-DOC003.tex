@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.26]
+\coordinate (O) at (0,0); \coordinate (A) at (5,0); \coordinate (B) at (0,12);
+\filldraw[fill=azul!10] (O) -- (A) -- (B) -- cycle;
+\path ($(O)!0.846cm!(A)$) coordinate (rr1) ($(O)!0.846cm!(B)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(O)$) -- (rr2);
+\draw[very thick, dashed] (0,-1.2) -- (0,13.2);
+\node[inner sep=1pt] at (-1.9,12.6) {eje};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.65]
+\coordinate (A) at (-2.5,0); \coordinate (B) at (2.5,0); \coordinate (C) at (-0.7,2.4);
+\fill[somb] (A) -- (B) arc (0:180:2.5) -- cycle;
+\fill[white] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (B) arc (0:180:2.5);
+\draw (A) -- (C) -- (B);
+\recto{A}{C}{B};
+\node[inner sep=1pt] at (-2.801,-0.108) {$A$};
+\node[inner sep=1pt] at (2.801,-0.108) {$B$};
+\node[inner sep=1pt] at (-0.812,2.784) {$C$};
+\end{tikzpicture}\end{center}

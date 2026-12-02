@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.6]
+\draw (-1.8,0) -- (0,2.4) -- (1.8,0);
+\draw (-1.8,0) arc (180:360:1.8 and 0.54);
+\draw[oculta] (1.8,0) arc (0:180:1.8 and 0.54);
+\fill (0,0) circle (1.2pt);
+\draw[aux] (0,0) -- (0,2.4) (0,0) -- (1.8,0);
+\coordinate (O) at (0,0); \coordinate (V) at (0,2.4); \coordinate (R) at (1.8,0);
+\recto{V}{O}{R};
+\node[inner sep=1pt] at (0.9,-0.75) {$r$};
+\node[inner sep=1pt] at (-0.3,1.2) {$h$};
+\node[inner sep=1pt] at (1.22,1.38) {$g$};
+\end{tikzpicture}\end{center}

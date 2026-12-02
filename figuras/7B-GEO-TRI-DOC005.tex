@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1.63,2.824); \coordinate (I) at (1.787,1.032);
+\draw[] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (I) -- (B);
+\fill (1.787,1.032) circle (1.3pt);
+\pic[angx=3.5mm, "$x$"] {angle = A--I--B};
+\node[inner sep=1pt] at (-0.268,-0.134) {$A$}; \node[inner sep=1pt] at (4.274,-0.122) {$B$}; \node[inner sep=1pt] at (1.591,3.121) {$C$};
+\node[inner sep=1pt] at (1.787,1.332) {$I$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,5 @@
+\begin{center}\begin{tikzpicture}[geo, scale=0.2]
+\coordinate (A) at (0,0); \coordinate (B) at (24,0); \coordinate (C) at (24,10);
+\draw[] (A) -- (B) -- (C) -- cycle;
+\path ($(B)!1.1cm!(A)$) coordinate (rr1) ($(B)!1.1cm!(C)$) coordinate (rr2); \draw[thin] (rr1) -- ($(rr1)+(rr2)-(B)$) -- (rr2);
+\end{tikzpicture}\end{center}
