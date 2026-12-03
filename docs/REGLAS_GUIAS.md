@@ -131,6 +131,10 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     `contenidos_con_figuras` de `curriculo/listas.json` y cualquier otro con al menos 15 % del banco con figura. Al sortear elige al azar entre el 40 % y el 60 % de las preguntas entre las
     que tienen figura (`[[fig:…]]` o `tikzpicture`). Si el banco no alcanza, la guía se arma igual y el script avisa
     cuántas lleva, para completar el banco. La receta puede desactivarlo con `"figuras": false`.
+    - **La figura no regala la respuesta y se lee bien** (revisión de figuras, 03-12-2026): en una recta numérica
+      donde se pregunta por un punto, solo los enteros llevan número (no decimales aproximados como 0,17 por 1/6);
+      los ejes van ordenados y de paso constante; ningún rótulo se monta sobre otro ni se sale de su figura.
+      `herramientas/fabricas/corregir_figuras.py` dejó así las figuras que no cumplían.
 
 ## Guías de alternativas
 

@@ -33,14 +33,16 @@ def opc(c, *cands):
     return tres(c, [x for x in cands if x[0] is not None])
 
 
-def recta(lo, hi, puntos, paso=1, ancho=6.0):
-    """Recta numérica de lo a hi con marcas cada paso y puntos [(valor, rótulo)] arriba."""
+def recta(lo, hi, puntos, paso=1, ancho=6.0, solo_enteros=False):
+    """Recta numérica de lo a hi con marcas cada paso y puntos [(valor, rótulo)] arriba. Con solo_enteros, solo las
+    marcas enteras llevan número (hay que contar las partes; corrección del 03-12-2026)."""
     k = ancho / (hi - lo)
     s = [f"\\draw[{{Latex[length=1.8mm]}}-{{Latex[length=1.8mm]}}] (-0.3,0) -- ({_f(ancho + 0.3)},0);"]
     v = Q(lo)
     while v <= hi:
         x = float(v - lo) * k
-        s.append(f"\\draw ({_f(x)},0.1) -- ({_f(x)},-0.1) node[below, inner sep=2pt] {{${N(v)}$}};")
+        rot = "" if solo_enteros and v.denominator != 1 else f" node[below, inner sep=2pt] {{${N(v)}$}}"
+        s.append(f"\\draw ({_f(x)},0.1) -- ({_f(x)},-0.1){rot};")
         v += Q(paso)
     for val, rot in puntos:
         x = float(Q(val) - lo) * k
@@ -218,7 +220,7 @@ def fr_recta(r, F):
     n = r.randint(1, 2 * d - 1)
     if math.gcd(n, d) != 1:
         return None
-    fig = F(recta(0, 2, [(Q(n, d), "P")], paso=Q(1, d), ancho=6.4))
+    fig = F(recta(0, 2, [(Q(n, d), "P")], paso=Q(1, d), ancho=6.4, solo_enteros=True))
     return SM("06", f"¿Qué fracción representa el punto $P$ en la recta numérica?\\\\{fig}", fm(Q(n, d)),
               opc(fm(Q(n, d)), (fm(Q(n, d + 1)), "cuenta las marcas en vez de los espacios"), (fm(Q(d, n)) if n != d else None, "invierte la fracción"),
                   (fm(Q(n, 2 * d)), "toma como unidad el tramo de $0$ a $2$"), (fm(Q(n + 1, d)), "cuenta una parte de más")), "B", RE)
@@ -424,7 +426,7 @@ def ra_orden(r, F):
 def ra_recta(r, F):
     d = r.choice([2, 4, 5])
     n = r.randint(-2 * d + 1, -1)
-    fig = F(recta(-2, 1, [(Q(n, d), "P")], paso=Q(1, d), ancho=6.4))
+    fig = F(recta(-2, 1, [(Q(n, d), "P")], paso=Q(1, d), ancho=6.4, solo_enteros=True))
     return SM("02", f"¿Qué número representa el punto $P$?\\\\{fig}", nm(Q(n, d)),
               opc(nm(Q(n, d)), (nm(Q(-n, d)), "olvida el signo negativo"), (nm(Q(n + 1, d)), "cuenta una marca de menos"), (nm(Q(n, d + 1)), "cuenta las marcas en vez de los espacios"),
                   (nm(Q(n - 1, d)), "cuenta una marca de más")), "M", RE)
@@ -510,7 +512,7 @@ def rz_estimar(r, F):
 def rz_terreno(r, F):
     a = r.randint(6, 30)
     area = a * a
-    fig = F("\\begin{tikzpicture}[geo, scale=0.5]\\fill[azul!15] (0,0) rectangle (3,3); \\draw (0,0) rectangle (3,3); \\node at (1.5,1.5) {$A=" + str(area) +
+    fig = F("\\begin{tikzpicture}[geo, scale=0.9]\\fill[azul!15] (0,0) rectangle (3,3); \\draw (0,0) rectangle (3,3); \\node at (1.5,1.5) {$A=" + str(area) +
             "$ m$^2$}; \\node[below] at (1.5,0) {$\\ell$};\\end{tikzpicture}")
     c = 4 * a
     return SM("11", f"Un terreno cuadrado tiene un área de ${area}$ m$^2$. ¿Cuántos metros de malla se necesitan para cercarlo?\\\\{fig}", m(f"{c}\\text{{ m}}"),
