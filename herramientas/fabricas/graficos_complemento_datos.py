@@ -885,7 +885,8 @@ def cd_indep(r, F):
 
 # ================================================================== 3M-EST-DISP · Dispersión
 def di_rango(r, F):
-    vals = [r.randint(2, 6) + i for i in range(6)]
+    ini = r.randint(2, 6)
+    vals = [ini + i for i in range(6)]  # antes r.randint en cada valor: eje desordenado (corregido 03-12-2026)
     fs = [r.randint(0, 4) for _ in vals]
     fs[0] = fs[0] or 1
     fs[-1] = fs[-1] or 1
@@ -899,7 +900,8 @@ def di_rango(r, F):
 
 def di_varianza(r, F):
     for _ in range(500):
-        vals = [r.randint(1, 4) + 2 * i for i in range(4)]
+        ini = r.randint(1, 4)
+        vals = [ini + 2 * i for i in range(4)]  # antes r.randint en cada valor (corregido 03-12-2026)
         fs = [r.randint(1, 3) for _ in vals]
         xs = expandir(vals, fs)
         mu = Q(sum(xs), len(xs))
