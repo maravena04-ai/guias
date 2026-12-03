@@ -248,15 +248,25 @@ def _ejercicios(items, docente, dos_columnas=True):
     cab = lambda q: (q[0] + (f" {q[1]}" if q[1] else "")) if q[0] else ""  # noqa: E731
     out, ultima = [], None
 
-    def instruccion(q):
+    def alto_fila(*qs):
+        """Alto aproximado (cm) de la fila que sigue a una instrucción: enunciado, figura y cuadrícula. La instrucción
+        pide ese espacio antes de escribirse, para no quedar sola al pie de la página (pedido del docente, 03-12-2026)."""
+        alto = 0.0
+        for q in qs:
+            en = q[3]
+            fig = 4.0 if r"\begin{tikzpicture}" in en or "[[fig:" in en else 0.0
+            alto = max(alto, 1.6 + fig + (q[5] if isinstance(q[5], (int, float)) else 3.0))
+        return min(alto + 1.0, 12.0)
+
+    def instruccion(q, *fila):
         nonlocal ultima
         if cab(q) and cab(q) != ultima:
-            out.append(f"\\edneed{{2cm}}\\textit{{{cab(q)}}}" + r"\par\nopagebreak")
+            out.append(f"\\edneed{{{alto_fila(*(fila or (q,))):.1f}cm}}\\textit{{{cab(q)}}}" + r"\par\nopagebreak")
         ultima = cab(q)
 
     for i in range(0, len(pares), 2):
         izq, der = pares[i], pares[i + 1]
-        instruccion(izq)
+        instruccion(izq, izq, der)
         en1, en2 = izq[3], der[3]
         if cab(der) and cab(der) != cab(izq):
             en2 = f"\\textit{{{cab(der)}}}\\par\\smallskip " + en2
@@ -343,11 +353,12 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
         if grf:  # gráficas obligatorias: construcción con tabla y gráfica (graficas.py)
             t += GR.construccion(grf, r"\edneed{3cm}\edsub{Construcción de gráficas}")
-        if not solo_ej:
-            t.append(r"\edneed{3cm}\edsub{Ejercicios}")
         gs = [x for x in secs if x["subtema"] == s]
         lineas, orden = _ejercicios([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]],
                                     docente or cuaderno, dos_col)
+        if not solo_ej:  # el título «Ejercicios» va con su instrucción y la primera fila: nunca solo al pie
+            m = re.match(r"\\edneed\{([\d.]+)cm\}", lineas[0]) if lineas else None
+            t.append(f"\\edneed{{{float(m.group(1)) + 1.2 if m else 3:.1f}cm}}\\edsub{{Ejercicios}}")
         t += lineas
         for k_, g in enumerate(gs):  # el solucionario sigue el orden impreso
             g["ejercicios"] = orden if k_ == 0 else []

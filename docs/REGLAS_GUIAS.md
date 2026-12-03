@@ -173,3 +173,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 25. **Instrucciones que dicen qué hacer.** La instrucción de un grupo de ejercicios empieza con un verbo y calza con
     todos sus ejercicios. Una fórmula o una pista de teoría («El eje es la simetral de…», «$V=A_B\cdot h$») no es
     una instrucción. (revisión del 03-12-2026, `herramientas/aprobacion/instrucciones.py`)
+26. **La instrucción nunca queda sola al pie.** Antes de escribir la instrucción de un grupo (y el título
+    «Ejercicios»), el PDF pide el alto de la fila que la sigue: enunciado, figura y cuadrícula. Si no cabe, la
+    instrucción pasa con su fila a la página siguiente. En la vista previa web, si ningún grupo empieza con una fila
+    que quepa al pie, se adelanta una fila que sí quepa, con su instrucción repetida. (`editorial._ejercicios`,
+    `generador_plantilla.html`, `adelanta`)
