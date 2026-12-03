@@ -41,6 +41,13 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
    - Explicar o justificar: un renglón más. Dibujar o construir: lo que estima `estimar.py`, mínimo 2,5 cm.
    - Unir con líneas: sin cuadrícula. Recta numérica o plano cartesiano: se dibujan.
    - Mínimo 1 cm; máximo 6 cm (salvo dibujar); múltiplos de 0,5 cm. Las marcas de figura no cuentan como pasos.
+   - **Piso para resolver** (03-12-2026, pedido del docente: «no queda espacio para resolver»). La resolución del
+     solucionario suele traer solo el resultado, así que el alto calculado nunca baja de: 2 cm (básica), 2,5 cm
+     (media) o 3 cm (alta); medio centímetro más si es problema; 3,5 cm si es un sistema de ecuaciones; 2,5 cm si
+     hay que reflejar, rotar o trasladar puntos del plano; 3 cm si pide justificar, explicar o dar un ejemplo.
+     Con «optimizar espacio», medio centímetro menos. Solo las respuestas de una palabra o un dato (identifica,
+     clasifica, nombra, sin cuenta ni justificación en la resolución) conservan su renglón de 1 cm. «¿Es…?» o
+     «¿Son…?» ya no cuentan como respuesta breve: casi siempre piden comprobar. (`latex._piso`, `latex._es_breve`)
    - Con «optimizar espacio» (regla 16) es lo mismo sin el medio centímetro extra y nunca más que la estimación de
      `estimar.py`.
 8. **Desarrollo en evaluaciones.** Las preguntas de desarrollo de una prueba tienen al menos 3,5 cm, porque el
@@ -153,3 +160,16 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     (`alternativas.paleta`)
 22. **Tiempo sugerido.** 2 minutos por pregunta en las indicaciones; `minutos_por_pregunta` lo cambia y 0 lo omite.
     `indicaciones` reemplaza el texto completo.
+
+## Fórmulas e impresión
+
+23. **Una fórmula no se corta al final del renglón** (pedido del docente, 03-12-2026: quedaba «y =» arriba y «−1»
+    abajo). En el PDF, `\relpenalty` y `\binoppenalty` en 10000, con más tolerancia y estiramiento para que el
+    párrafo no se salga del margen (`plantillas/modopaes.sty`, `guiatp.sty`). En la vista previa web, cada fórmula
+    corta va en una sola pieza (`white-space: nowrap`); solo una de más de 48 caracteres puede cortarse.
+24. **La cuadrícula sale al imprimir desde el navegador.** Las hojas de la vista previa piden imprimir fondos y
+    colores (`print-color-adjust: exact`); antes, al imprimir, la cuadrícula desaparecía y el recuadro quedaba en
+    blanco.
+25. **Instrucciones que dicen qué hacer.** La instrucción de un grupo de ejercicios empieza con un verbo y calza con
+    todos sus ejercicios. Una fórmula o una pista de teoría («El eje es la simetral de…», «$V=A_B\cdot h$») no es
+    una instrucción. (revisión del 03-12-2026, `herramientas/aprobacion/instrucciones.py`)

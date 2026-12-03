@@ -287,4 +287,11 @@
     ($(#2)!#1!-90:(#3)$) -- node[midway, auto=right, inner sep=2pt, font=\small] {#4} ($(#3)!#1!90:(#2)$);}
 \newcommand{\noescala}{\par\smallskip{\scriptsize\itshape La figura no está a escala.}}
 
+
+% Fórmulas sin cortes (pedido del docente, 03-12-2026): una fórmula en el texto no se parte al final del renglón
+% (antes podía quedar «y =» arriba y «-1» abajo). Para que el párrafo no se desborde al mover la fórmula entera
+% al renglón siguiente, se permite un poco más de estiramiento entre palabras; solo una fórmula más larga que el
+% renglón completo se corta, como último recurso (9999 en vez de 10000, que la prohibiría y la sacaría del margen).
+\relpenalty=10000 \binoppenalty=10000 \tolerance=1000 \setlength{\emergencystretch}{3em}
+
 \endinput

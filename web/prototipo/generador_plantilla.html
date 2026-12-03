@@ -419,7 +419,7 @@ body.dis .nav .pildora{display:none}
 .pilus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 2px}.pilu{margin:0;flex:1 1 0;min-width:3.2cm;max-width:8cm;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:4px;background:color-mix(in srgb,var(--pc) 3%,#fff);padding:6px 8px 4px;display:flex;flex-direction:column}
 .pilus.uno .pilu{flex:0 1 auto;max-width:11cm}.pilf{flex:1;display:flex;align-items:center;justify-content:center;min-height:1.5cm}.pilf img.pfig{max-height:4.2cm;width:auto;max-width:100%}
 .pilu figcaption{border-top:.6px dotted color-mix(in srgb,var(--pc) 50%,#fff);margin-top:4px;padding-top:3px;text-align:center;font:italic 8.8pt/1.25 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:#374151}
-.phoja .katex{font-size:1.05em}.phoja .katex-display{margin:.4em 0}
+.phoja .katex{font-size:1.05em;white-space:nowrap}.phoja .katex.kl{white-space:normal}.phoja,.phoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.phoja .katex-display{margin:.4em 0}
 .pvf{display:inline-block;min-width:2.2em;font-weight:700}.phoja.gris img{filter:grayscale(1)}
 </style>
 <style>
@@ -910,7 +910,9 @@ async function pvCont(cod){if(PV.datos[cod])return PV.datos[cod];
 // --- texto LaTeX del banco a HTML (fórmulas con KaTeX, figuras como imagen SVG) ---
 const PV_MACROS={"\\ro":"\\textcolor{##B3261E}{#1}","\\az":"\\textcolor{##1F5FA8}{#1}","\\ci":"\\textcolor{##0E7490}{#1}","\\fp":"\\oplus","\\fn":"\\ominus"};
 function pvLlave(s,i){let n=0;for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s[j]==="{")n++;else if(s[j]==="}"){n--;if(!n)return j}}return s.length}
-function pvMath(m,disp){try{return window.katex.renderToString(m,{throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)})}catch(e){return pvEsc(m)}}
+// una fórmula corta nunca se parte al final del renglón (pedido del docente, 03-12-2026: «y =» arriba y «−1» abajo);
+// solo una muy larga, que no cabría en la columna, puede cortarse después de un signo
+function pvMath(m,disp){try{const h=window.katex.renderToString(m,{throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)});return!disp&&m.length>48?h.replace('<span class="katex"','<span class="katex kl"'):h}catch(e){return pvEsc(m)}}
 // Tamaño de la figura: su medida real (pt) agrandada para que rótulos y ángulos se lean: al menos 1,3 veces, unos 5 cm
 // de ancho (sin pasar de 1,8 veces), pero nunca más de 4,8 cm de alto ni 7,5 cm de ancho (la media columna la limita con max-width)
 function pvEscala(w,h){if(!w||!h)return 1;const s=Math.max(1.3,Math.min(142/w,1.8)),tope=Math.min(136/h,213/w);return Math.max(1,Math.min(s,tope))}
@@ -1072,7 +1074,13 @@ async function pvPaginas(r){
   // el orden de los grupos dentro de una temática no importa (se ordenan por instrucción)
   const adelanta=(p,disp)=>{const t0=cola[p];if(!t0||!t0.titulo||!t0.sub)return false;
     for(let j=p+1;j<cola.length&&j<p+60;j++){const t=cola[j];if(!t.titulo)continue;if(t.sub!==t0.sub)break;const c=cola[j+1];if(!c||c.titulo)continue;
-      if(t.h+c.h<=disp){let e=j+1;while(e<cola.length&&!cola[e].titulo&&cola[e].grupo===c.grupo)e++;cola.splice(p,0,...cola.splice(j,e-j));return true}}return false};
+      if(t.h+c.h<=disp){let e=j+1;while(e<cola.length&&!cola[e].titulo&&cola[e].grupo===c.grupo)e++;cola.splice(p,0,...cola.splice(j,e-j));return true}}
+    // ningún grupo empieza con una fila que quepa: se adelanta una fila que sí quepa (la del propio grupo o la de otro
+    // de la misma temática, con su instrucción repetida), para no dejar el pie de página en blanco
+    for(let j=p+1;j<cola.length&&j<p+60;j++){const c=cola[j];if(c.titulo){if(c.sub!==t0.sub)break;continue}
+      let q=j-1;while(q>p&&!cola[q].titulo)q--;const t=cola[q];if(!t||!t.titulo||t.sub!==t0.sub)continue;
+      if(t.h+c.h<=disp&&j>p+1){cola.splice(j,1);cola.splice(p,0,Object.assign({},t),c);return true}}
+    return false};
   // con un hueco grande al pie y un ejercicio que no cabe: trae el primer ejercicio de otro grupo de la misma temática
   // (con su instrucción) que sí quepa, y repite la instrucción del grupo interrumpido antes de sus ejercicios restantes
   const intercala=resto=>{const b=cola[0];for(let i=1;i<cola.length&&i<60;i++){const t=cola[i];if(!t.titulo)continue;if(t.sub!==b.sec)break;
