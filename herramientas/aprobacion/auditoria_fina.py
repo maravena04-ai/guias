@@ -36,7 +36,8 @@ def coma_decimal(s):
     """0,625 → 0{,}625 dentro de las fórmulas (sin tocar pares (x,y), intervalos ]a,b] ni listas)."""
     def en_formula(mm):
         f = mm.group(1)
-        if re.search(r"\\\{|\\left[\]\[(]|\\right[\]\[)]|\{1,", f):
+        # pares (8-3,11-9) o (2,5): la coma separa coordenadas (error de la 1.ª revisión, corregido en la 2.ª)
+        if re.search(r"\\\{|\\left[\]\[(]|\\right[\]\[)]|\{1,", f) or re.search(r"\([^()]*\d,\d[^()]*\)", f):
             return mm.group(0)
         f2 = re.sub(r"(?<![{\d,(\[\]])(\d+),(\d+)(?![\d},)\]])", _coma, f)
         return "$" + f2 + "$"
