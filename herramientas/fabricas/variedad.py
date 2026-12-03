@@ -75,7 +75,7 @@ def agregar(nivel, informe=False):
                         c = p(r)
                     except (ValueError, ZeroDivisionError, StopIteration):
                         continue
-                    if not c or not c[4] or norm(c[3]) in vistos:
+                    if not c or not c[3] or not c[4] or norm(c[3]) in vistos:
                         continue
                     dif, act, hab, enun, sol, instr = c
                     vistos.add(norm(enun))
