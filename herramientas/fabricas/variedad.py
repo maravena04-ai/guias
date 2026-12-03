@@ -14,6 +14,11 @@ Las plantillas están en variedad_<nivel>.py: cada una recibe un generador al az
 Lo agregado lleva "origen": "variedad", verificado: true y revision.estado «pendiente». No modifica ningún
 ejercicio existente. Es idempotente: una temática que ya tiene ejercicios de origen «variedad» no recibe más.
 
+Además agrega preguntas de alternativas (plantillas en variedad_<nivel>_sm.py) de tres tipos: «¿en qué paso está
+el error?», problemas en contexto con distractores sacados de errores típicos, y afirmaciones I, II y III. Cada
+plantilla devuelve (dificultad, habilidad, enunciado, correcta, [(distractor, error), ×3]); el orden de las
+alternativas se sortea con semilla fija.
+
 Uso (desde la raíz):  python3 herramientas/fabricas/variedad.py 7B [8B ...] [--informe]
 Después: python3 herramientas/figuras_svg.py (si hubo figuras) y python3 herramientas/validar.py"""
 import collections
@@ -93,7 +98,72 @@ def agregar(nivel, informe=False):
     print(f"Ejercicios nuevos en {nivel}: {total}  {dict(por_act)}")
 
 
+def agregar_items(nivel, informe=False):
+    try:
+        PLANTILLAS = importlib.import_module(f"variedad_{nivel.lower()}_sm").PLANTILLAS
+    except ModuleNotFoundError:
+        return
+    total = 0
+    for f in sorted(glob.glob(os.path.join(RAIZ, "contenido", "*", nivel, "*", "items.json"))):
+        d = json.load(open(f, encoding="utf-8"))
+        L = d["items"]
+        subs = {x["subtema"] for x in L}
+        hechos = {x["subtema"] for x in L if x.get("origen") == ORIGEN}
+        vistos = {norm(x["enunciado"]) for x in L}
+        nums = [int(m.group(1)) for x in L if (m := re.search(r"-SM(\d+)$", x["id"]))]
+        nmax = max(nums) if nums else 0
+        nuevos = []
+        for sub, plantillas in PLANTILLAS.items():
+            if sub not in subs or sub in hechos:
+                continue
+            r = random.Random(semilla(sub + "SM"))
+            for p in plantillas:
+                for _ in range(400):
+                    try:
+                        c = p(r)
+                    except (ValueError, ZeroDivisionError, StopIteration):
+                        continue
+                    if not c or norm(c[2]) in vistos:
+                        continue
+                    if len(c) == 6:  # orden fijo: (dif, hab, enunciado, alternativas, índice correcta, {índice: error})
+                        dif, hab, enun, alts, ci, errs = c
+                    else:
+                        dif, hab, enun, ok, malas = c
+                        alts = [ok] + [m[0] for m in malas]
+                    if len({norm(a) for a in alts}) < 4:
+                        continue
+                    break
+                else:
+                    print(f"  ! {sub} · {p.__name__}: sin pregunta")
+                    continue
+                vistos.add(norm(enun))
+                letras = "ABCD"
+                if len(c) == 6:
+                    alternativas, clave = alts, letras[ci]
+                    errores = {letras[k]: v for k, v in errs.items()}
+                else:
+                    orden = list(range(4))
+                    r.shuffle(orden)
+                    alternativas = [alts[k] for k in orden]
+                    clave = letras[orden.index(0)]
+                    errores = {letras[orden.index(k + 1)]: malas[k][1] for k in range(3)}
+                nmax += 1
+                nuevos.append({
+                    "id": f"{d['contenido']}-SM{nmax}", "subtema": sub, "tipo": "seleccion_multiple", "dificultad": dif,
+                    "enunciado": enun, "alternativas": alternativas, "clave": clave,
+                    "errores": dict(sorted(errores.items())), "habilidad": hab, "habilidad_verificada": False,
+                    "verificado": True, "revision": {"estado": "pendiente", "fecha": "", "obs": ""}, "origen": ORIGEN})
+        if nuevos:
+            total += len(nuevos)
+            print(f"{d['contenido']}: +{len(nuevos)} alternativas")
+            if not informe:
+                d["items"] = L + nuevos
+                escribir(f, d)
+    print(f"Alternativas nuevas en {nivel}: {total}")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for nv in args:
         agregar(nv, "--informe" in sys.argv)
+        agregar_items(nv, "--informe" in sys.argv)
