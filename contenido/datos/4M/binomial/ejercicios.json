@@ -5067,6 +5067,106 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-BIN-E249",
+   "subtema": "4M-EST-BIN-01",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "Maximiliano dice que sacar tres bolitas sin reposición de una bolsa con $5$ rojas y $5$ azules es un experimento binomial.",
+   "solucion": "Sin reposición la probabilidad cambia en cada extracción: los ensayos \\ro{no son independientes}; no es binomial.",
+   "verificado": true,
+   "seccion": 1,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "4M-EST-BIN-E250",
+   "subtema": "4M-EST-BIN-03",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "Para $X\\sim B(6;\\,0{,}5)$, Josefa calculó $P(X=1)=0{,}5^1\\cdot0{,}5^{5}$.",
+   "solucion": "Falta el coeficiente binomial: $\\binom{6}{1}\\cdot0{,}5^{6}=\\ro{\\dfrac{3}{32}}$.",
+   "verificado": true,
+   "seccion": 13,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "4M-EST-BIN-E251",
+   "subtema": "4M-EST-BIN-04",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "Para «al menos un éxito» en $B(6;\\,0{,}5)$, Sofía calculó solo $P(X=1)$.",
+   "solucion": "Al menos uno es $1-P(X=0)=1-0{,}5^{6}=\\ro{\\dfrac{63}{64}}$.",
+   "verificado": true,
+   "seccion": 10,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "4M-EST-BIN-E252",
+   "subtema": "4M-EST-BIN-05",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Lee la situación, resuélvela mostrando tus cálculos y responde con una frase.",
+   "instruccion_original": "Lee la situación, resuélvela mostrando tus cálculos y responde con una frase.",
+   "enunciado": "El $40\\%$ de los estudiantes de un liceo llega en bicicleta. Si se eligen $50$ al azar, ¿cuántos se espera que lleguen en bicicleta y cuál es la desviación estándar?",
+   "solucion": "$E=np=\\ro{20}$; $\\sigma=\\sqrt{np(1-p)}\\approx\\ro{3{,}46}$.",
+   "verificado": true,
+   "seccion": 15,
+   "origen": "variedad",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "4M-EST-BIN-E253",
+   "subtema": "4M-EST-BIN-06",
+   "actividad": "desafio",
+   "dificultad": "A",
+   "instruccion": "Desafío: razona, prueba con casos y justifica tu respuesta.",
+   "instruccion_original": "Desafío: razona, prueba con casos y justifica tu respuesta.",
+   "enunciado": "Una moneda se lanza $10$ veces y sale cara $9$ veces. ¿Es razonable sospechar que está cargada? Usa la binomial.",
+   "solucion": "$P(X\\ge9)=\\dfrac{\\binom{10}{9}+\\binom{10}{10}}{2^{10}}=\\dfrac{11}{1024}\\approx\\ro{0{,}011}$: es muy poco probable con una moneda justa, así que es razonable sospechar.",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   }
  ]
 }

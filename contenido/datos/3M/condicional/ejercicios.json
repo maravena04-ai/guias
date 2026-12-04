@@ -5285,6 +5285,106 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "3M-EST-COND-E262",
+   "subtema": "3M-EST-COND-01",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "En una tabla, $17$ hombres y $23$ mujeres usan bicicleta; $14$ hombres y $5$ mujeres no. Cristóbal calculó $P(\\text{bicicleta}\\mid\\text{mujer})=\\dfrac{23}{40}$.",
+   "solucion": "Se condiciona a las mujeres: $\\dfrac{23}{28}=\\ro{\\dfrac{23}{28}}$. Lo que calculó es $P(\\text{mujer}\\mid\\text{bicicleta})$.",
+   "verificado": true,
+   "seccion": 8,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "3M-EST-COND-E263",
+   "subtema": "3M-EST-COND-02",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "Si $P(B)=\\dfrac{1}{2}$ y $P(A\\cap B)=\\dfrac{1}{5}$, Martina calculó $P(A\\mid B)=\\dfrac{1}{2}\\cdot\\dfrac{1}{5}$.",
+   "solucion": "$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}=\\ro{\\dfrac{2}{5}}$.",
+   "verificado": true,
+   "seccion": 9,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "3M-EST-COND-E264",
+   "subtema": "3M-EST-COND-04",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "instruccion_original": "Encuentra el error en el procedimiento y escribe el resultado correcto.",
+   "enunciado": "Lucas dice que dos eventos mutuamente excluyentes (con probabilidad positiva) son independientes.",
+   "solucion": "Si ocurre uno, el otro no puede ocurrir: $P(A\\cap B)=0\\ne P(A)P(B)$. \\ro{Son dependientes}.",
+   "verificado": true,
+   "seccion": 11,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "3M-EST-COND-E265",
+   "subtema": "3M-EST-COND-05",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Lee la situación, resuélvela mostrando tus cálculos y responde con una frase.",
+   "instruccion_original": "Lee la situación, resuélvela mostrando tus cálculos y responde con una frase.",
+   "enunciado": "Una fábrica tiene dos máquinas: la A hace el $50\\%$ de las piezas con $2\\%$ de fallas, y la B el resto con $4\\%$ de fallas. ¿Qué porcentaje de las piezas falla?",
+   "solucion": "Probabilidad total: $0{,}5\\cdot0{,}02+0{,}5\\cdot0{,}04=\\ro{3\\%}$.",
+   "verificado": true,
+   "seccion": 12,
+   "origen": "variedad",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "3M-EST-COND-E266",
+   "subtema": "3M-EST-COND-06",
+   "actividad": "desafio",
+   "dificultad": "A",
+   "instruccion": "Desafío: razona, prueba con casos y justifica tu respuesta.",
+   "instruccion_original": "Desafío: razona, prueba con casos y justifica tu respuesta.",
+   "enunciado": "Un test detecta una enfermedad en el $99\\%$ de los enfermos, pero da positivo en el $5\\%$ de los sanos. Si la enfermedad afecta al $1\\%$ de la población, ¿es muy probable estar enfermo al dar positivo?",
+   "solucion": "Bayes: $\\dfrac{0{,}01\\cdot0{,}99}{0{,}01\\cdot0{,}99+0{,}99\\cdot0{,}05}\\approx\\ro{0{,}17}$: solo un $17\\%$; la mayoría de los positivos son falsos.",
+   "verificado": true,
+   "seccion": 13,
+   "origen": "variedad",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
   }
  ]
 }
