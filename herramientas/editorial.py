@@ -31,6 +31,14 @@ def color(cat):
     return "ed-geometria"
 
 
+def _caja(entorno, titulo, formula, lectura=None):
+    """Recuadro de fórmula con su lectura debajo: qué es cada letra y por qué la fórmula es así (pedido del docente,
+    04-12-2026: «las fórmulas no queden sueltas»). La lectura viene de lecturas_formulas.py."""
+    pie = f"\\edlectura{{{L.tx(lectura)}}}" if lectura else ""
+    return (f"\\begin{{{entorno}}}{{{titulo}}}\\[\\begin{{gathered}}{L.tx(formula)}\\end{{gathered}}\\]{pie}"
+            f"\\end{{{entorno}}}")
+
+
 def _sin_dos_puntos(t):
     return t.strip().rstrip(":").strip()
 
@@ -147,21 +155,19 @@ def _teoria(b, cab=""):
     if b.get("ilustracion"):
         t.append(r"\begin{center}" + L.tx(b["ilustracion"]) + r"\end{center}")
     t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in figs]
-    defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
-    if b.get("recuadro"):
-        t.append(f"\\begin{{edpropiedad}}{{{_sin_dos_puntos(L.tx(b['recuadro']['titulo']))}}}"
-                 f"\\[\\begin{{gathered}}{L.tx(b['recuadro']['contenido'])}\\end{{gathered}}\\]\\end{{edpropiedad}}")
+    defs = [(d["titulo"], d["contenido"], d.get("lectura")) for d in a.get("definiciones", [])]
+    rec = b.get("recuadro")
+    # un recuadro que repite la fórmula de una definición de la teoría ampliada no se muestra dos veces
+    if rec and not any(re.sub(r"\s", "", rec["contenido"]) == re.sub(r"\s", "", c) for _, c, _ in defs):
+        t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura")))
     # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
     # sus propias definiciones o si solo repite lo que la explicación dijo sin expresar una relación
     if b.get("definicion") and not defs and not L.definicion_redundante(b):
-        t.append(f"\\begin{{edpropiedad}}{{En resumen}}\\[\\begin{{gathered}}{L.tx(b['definicion'])}\\end{{gathered}}\\]"
-                 r"\end{edpropiedad}")
-    for ti, c in defs:
-        t.append(f"\\begin{{eddefinicion}}{{{_sin_dos_puntos(L.tx(ti))}}}\\[\\begin{{gathered}}{L.tx(c)}\\end{{gathered}}\\]"
-                 r"\end{eddefinicion}")
+        t.append(_caja("edpropiedad", "En resumen", b["definicion"], b.get("definicion_lectura")))
+    for ti, c, lec in defs:
+        t.append(_caja("eddefinicion", _sin_dos_puntos(L.tx(ti)), c, lec))
     if not a.get("recordemos") and b.get("recordemos"):
-        t.append(f"\\begin{{edpropiedad}}{{Recordemos que}}\\[\\begin{{gathered}}{L.tx(b['recordemos'])}\\end{{gathered}}\\]"
-                 r"\end{edpropiedad}")
+        t.append(_caja("edpropiedad", "Recordemos que", b["recordemos"], b.get("recordemos_lectura")))
     t += [f"\\recordemostexto{{{L.tx(x)}}}" for x in a.get("recordemos", [])]
     t += [f"\\importante{{{L.tx(x)}}}" for x in b.get("importante", []) + a.get("importante", [])]
     t += [f"\\observacion{{{L.tx(x)}}}" for x in b.get("observacion", [])]

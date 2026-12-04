@@ -31,6 +31,8 @@
   attach boxed title to top left={xshift=8pt, yshift=-8pt}, boxed title style={arc=2pt, boxrule=0pt}}}
 \newtcolorbox{eddefinicion}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc},
   boxed title style={colback=uc}, title={#1}}
+% Lectura de una fórmula, debajo de ella y dentro del mismo recuadro: qué es cada letra y por qué (04-12-2026)
+\newcommand{\edlectura}[1]{\par\vspace{-3pt}{\small\setlength{\parindent}{0pt}\color{black!80}#1\par}}
 \newtcolorbox{edpropiedad}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc!70!black},
   boxed title style={colback=uc!70!black}, title={#1}}
 \newtcolorbox{edejemplo}[1]{edbase, colback=grisclaro, colframe=gris, borderline west={3pt}{0pt}{gris},

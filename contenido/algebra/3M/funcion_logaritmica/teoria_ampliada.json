@@ -11,7 +11,8 @@
    "definiciones": [
     {
      "titulo": "Logaritmo",
-     "contenido": "\\log_a b=c\\ \\Leftrightarrow\\ a^c=b\\qquad a>0,\\ a\\neq1,\\ b>0"
+     "contenido": "\\log_a b=c\\ \\Leftrightarrow\\ a^c=b\\qquad a>0,\\ a\\neq1,\\ b>0",
+     "lectura": "$a$ es la base, $b$ el argumento y $c$ el logaritmo: el exponente al que hay que elevar $a$ para obtener $b$. La base es positiva y distinta de $1$, y el argumento positivo, porque una potencia de base positiva nunca da $0$ ni un negativo."
     }
    ],
    "pasos": [
@@ -56,7 +57,8 @@
    "definiciones": [
     {
      "titulo": "Función logarítmica",
-     "contenido": "f(x)=\\log_a x:\\ \\ \\mathrm{Dom}=\\left]0,+\\infty\\right[,\\ \\ \\mathrm{Rec}=\\mathbb{R},\\ \\ (1,0)"
+     "contenido": "f(x)=\\log_a x:\\ \\ \\mathrm{Dom}=\\left]0,+\\infty\\right[,\\ \\ \\mathrm{Rec}=\\mathbb{R},\\ \\ (1,0)",
+     "lectura": "Es la inversa de la función exponencial. Solo acepta $x$ positivos (el argumento de un logaritmo debe ser positivo), toma todos los valores reales y pasa por $(1,0)$, porque $\\log_a1=0$."
     }
    ],
    "pasos": [
@@ -101,7 +103,8 @@
    "definiciones": [
     {
      "titulo": "Propiedades",
-     "contenido": "\\log_a(MN)=\\log_aM+\\log_aN\\qquad \\log_a\\dfrac{M}{N}=\\log_aM-\\log_aN\\qquad \\log_a(M^k)=k\\log_aM"
+     "contenido": "\\log_a(MN)=\\log_aM+\\log_aN\\qquad \\log_a\\dfrac{M}{N}=\\log_aM-\\log_aN\\qquad \\log_a(M^k)=k\\log_aM",
+     "lectura": "$M$ y $N$ son positivos y $k$ un número. Vienen de las propiedades de las potencias: un producto suma exponentes, un cociente los resta y una potencia los multiplica."
     }
    ],
    "pasos": [
@@ -145,7 +148,8 @@
    "definiciones": [
     {
      "titulo": "Cambio de base",
-     "contenido": "\\log_a b=\\dfrac{\\log_c b}{\\log_c a}"
+     "contenido": "\\log_a b=\\dfrac{\\log_c b}{\\log_c a}",
+     "lectura": "$a$ es la base que se quiere y $c$ otra base cualquiera, por ejemplo $10$. Permite calcular con la calculadora logaritmos en cualquier base."
     }
    ],
    "pasos": [
@@ -189,7 +193,8 @@
    "definiciones": [
     {
      "titulo": "Forma general",
-     "contenido": "f(x)=A\\log_b(x-h)+k\\qquad\\text{asíntota }x=h"
+     "contenido": "f(x)=A\\log_b(x-h)+k\\qquad\\text{asíntota }x=h",
+     "lectura": "$A$ estira o refleja, $h$ traslada en horizontal y $k$ en vertical. La curva básica se acerca al eje $Y$ ($x=0$); al trasladarla $h$ unidades, la asíntota pasa a ser $x=h$."
     }
    ],
    "pasos": [
@@ -234,7 +239,8 @@
    "definiciones": [
     {
      "titulo": "Dominio y asíntota",
-     "contenido": "f(x)=A\\log_b(x-h)+k:\\ \\ \\mathrm{Dom}=\\left]h,+\\infty\\right[,\\ \\ \\text{asíntota }x=h"
+     "contenido": "f(x)=A\\log_b(x-h)+k:\\ \\ \\mathrm{Dom}=\\left]h,+\\infty\\right[,\\ \\ \\text{asíntota }x=h",
+     "lectura": "El argumento $x-h$ debe ser positivo, es decir, $x>h$: ese es el dominio. Al acercarse $x$ a $h$, la curva baja sin límite, por eso $x=h$ es la asíntota vertical."
     }
    ],
    "pasos": [
@@ -280,7 +286,8 @@
    "definiciones": [
     {
      "titulo": "Ecuaciones logarítmicas",
-     "contenido": "\\log_aM=c\\Leftrightarrow M=a^c\\qquad \\log_aM=\\log_aN\\Rightarrow M=N"
+     "contenido": "\\log_aM=c\\Leftrightarrow M=a^c\\qquad \\log_aM=\\log_aN\\Rightarrow M=N",
+     "lectura": "Para resolver, se pasa de la forma logarítmica a la exponencial (definición), o se igualan los argumentos si ambos lados son logaritmos de la misma base. Al final hay que comprobar que los argumentos sean positivos."
     }
    ],
    "pasos": [
@@ -327,7 +334,8 @@
    "definiciones": [
     {
      "titulo": "Escalas",
-     "contenido": "\\mathrm{pH}=-\\log[H^+]\\qquad L=10\\log\\left(\\dfrac{I}{I_0}\\right)"
+     "contenido": "\\mathrm{pH}=-\\log[H^+]\\qquad L=10\\log\\left(\\dfrac{I}{I_0}\\right)",
+     "lectura": "En el pH, $[H^+]$ es la concentración de iones hidrógeno. En el nivel de sonido $L$ (en decibeles), $I$ es la intensidad del sonido e $I_0$ la intensidad mínima audible. Se usan logaritmos porque las cantidades varían en muchos órdenes de magnitud y así se comparan en una escala cómoda."
     }
    ],
    "pasos": [

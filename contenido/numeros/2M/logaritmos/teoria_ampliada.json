@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Definición",
-     "contenido": "b^{c}=a\\quad\\Longleftrightarrow\\quad\\log_b a=c"
+     "contenido": "b^{c}=a\\quad\\Longleftrightarrow\\quad\\log_b a=c",
+     "lectura": "$b$ es la \\textbf{base}, $a$ el \\textbf{argumento} y $c$ el logaritmo. El logaritmo responde a la pregunta: ¿a qué exponente hay que elevar $b$ para obtener $a$? Por ejemplo, $\\log_2 8=3$ porque $2^3=8$."
     }
    ],
    "pasos": [
@@ -57,7 +58,8 @@
    "definiciones": [
     {
      "titulo": "Cálculo",
-     "contenido": "\\log_b a=c\\Leftrightarrow b^c=a\\qquad(b>0,\\ b\\neq1,\\ a>0)"
+     "contenido": "\\log_b a=c\\Leftrightarrow b^c=a\\qquad(b>0,\\ b\\neq1,\\ a>0)",
+     "lectura": "La base $b$ debe ser positiva y distinta de $1$, y el argumento $a$ positivo, porque una potencia de base positiva nunca da $0$ ni un negativo. Para calcular un logaritmo se busca el exponente $c$."
     }
    ],
    "pasos": [
@@ -102,7 +104,8 @@
    "definiciones": [
     {
      "titulo": "Casos",
-     "contenido": "\\log_b\\dfrac{1}{b^n}=-n\\qquad\\log_b\\sqrt[n]{b^m}=\\dfrac{m}{n}"
+     "contenido": "\\log_b\\dfrac{1}{b^n}=-n\\qquad\\log_b\\sqrt[n]{b^m}=\\dfrac{m}{n}",
+     "lectura": "$\\dfrac1{b^n}=b^{-n}$, así que su logaritmo es $-n$. Una raíz se escribe como potencia de exponente fraccionario, $\\sqrt[n]{b^m}=b^{\\frac mn}$, así que su logaritmo es $\\dfrac mn$."
     }
    ],
    "pasos": [
@@ -147,7 +150,8 @@
    "definiciones": [
     {
      "titulo": "Valores especiales",
-     "contenido": "\\log_b b=1\\qquad\\log_b1=0\\qquad b^{\\log_b a}=a"
+     "contenido": "\\log_b b=1\\qquad\\log_b1=0\\qquad b^{\\log_b a}=a",
+     "lectura": "$\\log_bb=1$ porque $b^1=b$; $\\log_b1=0$ porque $b^0=1$; y $b^{\\log_ba}=a$ porque el logaritmo es justo el exponente que hay que ponerle a $b$ para obtener $a$."
     }
    ],
    "pasos": [
@@ -193,7 +197,8 @@
    "definiciones": [
     {
      "titulo": "Logaritmo decimal",
-     "contenido": "\\log10^n=n\\qquad 10^k<a<10^{k+1}\\Rightarrow k<\\log a<k+1"
+     "contenido": "\\log10^n=n\\qquad 10^k<a<10^{k+1}\\Rightarrow k<\\log a<k+1",
+     "lectura": "El logaritmo decimal ($\\log$, base $10$) de $10^n$ es $n$. Si $a$ está entre dos potencias de $10$, su logaritmo está entre sus exponentes: así se estima un logaritmo."
     }
    ],
    "pasos": [
@@ -238,7 +243,8 @@
    "definiciones": [
     {
      "titulo": "Producto",
-     "contenido": "\\log_b(x\\cdot y)=\\log_b x+\\log_b y"
+     "contenido": "\\log_b(x\\cdot y)=\\log_b x+\\log_b y",
+     "lectura": "$x$ e $y$ son positivos. El logaritmo de un producto es la suma de los logaritmos, porque al multiplicar potencias de igual base se suman los exponentes."
     }
    ],
    "pasos": [
@@ -284,7 +290,8 @@
    "definiciones": [
     {
      "titulo": "Cociente",
-     "contenido": "\\log_b\\dfrac{x}{y}=\\log_b x-\\log_b y"
+     "contenido": "\\log_b\\dfrac{x}{y}=\\log_b x-\\log_b y",
+     "lectura": "$x$ e $y$ son positivos. El logaritmo de un cociente es la resta de los logaritmos, porque al dividir potencias de igual base se restan los exponentes."
     }
    ],
    "pasos": [
@@ -329,7 +336,8 @@
    "definiciones": [
     {
      "titulo": "Potencia y raíz",
-     "contenido": "\\log_b x^n=n\\log_b x\\qquad\\log_b\\sqrt[n]{x}=\\dfrac{1}{n}\\log_b x"
+     "contenido": "\\log_b x^n=n\\log_b x\\qquad\\log_b\\sqrt[n]{x}=\\dfrac{1}{n}\\log_b x",
+     "lectura": "$x$ es positivo y $n$ un número. El exponente pasa a multiplicar al logaritmo, porque $x^n$ es multiplicar $n$ veces $x$. Una raíz enésima es un exponente $\\dfrac1n$."
     }
    ],
    "pasos": [
@@ -416,7 +424,8 @@
    "definiciones": [
     {
      "titulo": "Cambio de base",
-     "contenido": "\\log_b a=\\dfrac{\\log_c a}{\\log_c b}=\\dfrac{\\log a}{\\log b}"
+     "contenido": "\\log_b a=\\dfrac{\\log_c a}{\\log_c b}=\\dfrac{\\log a}{\\log b}",
+     "lectura": "$b$ es la base que se quiere y $c$ cualquier otra base conveniente (por ejemplo $10$, la de la calculadora). Permite calcular un logaritmo en cualquier base con la tecla $\\log$."
     }
    ],
    "pasos": [
@@ -460,7 +469,8 @@
    "definiciones": [
     {
      "titulo": "Herramientas",
-     "contenido": "b^x=b^y\\Leftrightarrow x=y\\qquad b^x=a\\Leftrightarrow x=\\log_b a=\\dfrac{\\log a}{\\log b}"
+     "contenido": "b^x=b^y\\Leftrightarrow x=y\\qquad b^x=a\\Leftrightarrow x=\\log_b a=\\dfrac{\\log a}{\\log b}",
+     "lectura": "Si dos potencias de igual base son iguales, sus exponentes también lo son. Si la incógnita está en el exponente, se despeja con el logaritmo, y se calcula con la calculadora usando el cambio de base."
     }
    ],
    "pasos": [

@@ -410,6 +410,7 @@ body.dis .nav .pildora{display:none}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
 .pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
 .pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}.perr{font-size:9pt;color:#7F1D1D}
+.plec{font-size:9pt;line-height:1.35;color:#333;margin-top:2px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
@@ -976,6 +977,31 @@ function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
   return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 // Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
+// Teoría de la teórico-práctica, en el mismo orden que el PDF (editorial.py): explicación, ilustración, fórmulas con su
+// lectura (qué es cada letra y por qué, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.
+// Sin teoría ampliada se usa el bloque base.
+function pvCaja(cls,tit,f,lec,svgs){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${pvMath(f,true)}${lec?`<div class="plec">${pvTexto(lec,svgs)}</div>`:""}</div>`}
+function pvTeoria(t,a,bl,B,svgs){a=a||{};const P=x=>bl.push(B(x)),ex=a.explicacion||(t.explicacion?[t.explicacion]:[]);
+  (Array.isArray(ex)?ex:[ex]).forEach(x=>P(`<p>${pvTexto(x,svgs)}</p>`));
+  if(a.lista)P(`<ul class="plis">${a.lista.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ul>`);
+  if(t.ilustracion)P(pvIlus(t,svgs));
+  const defs=a.definiciones||[],sin=x=>String(x||"").replace(/\s/g,"");
+  if(t.recuadro&&!defs.some(d=>sin(d.contenido)===sin(t.recuadro.contenido)))P(pvCaja("pimp",t.recuadro.titulo,t.recuadro.contenido,t.recuadro.lectura,svgs));
+  if(t.definicion&&!defs.length)P(pvCaja("pimp","En resumen",t.definicion,t.definicion_lectura,svgs));
+  defs.forEach(d=>P(pvCaja("pdef",d.titulo,d.contenido,d.lectura,svgs)));
+  if(a.recordemos&&a.recordemos.length)a.recordemos.forEach(x=>P(`<div class="pcj pimp"><i>Recordemos que</i>${pvTexto(x,svgs)}</div>`));
+  else if(t.recordemos)P(pvCaja("pimp","Recordemos que",t.recordemos,t.recordemos_lectura,svgs));
+  [...(t.importante||[]),...(a.importante||[])].forEach(x=>P(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`));
+  (t.observacion||[]).forEach(x=>P(`<div class="pcj pejm"><i>Observación</i>${pvTexto(x,svgs)}</div>`));
+  if(a.pasos&&a.pasos.length){bl.push(B(`<h4 class="psub">${pvTexto(String(a.pasos_titulo||"Pasos a seguir").replace(/:\s*$/,""),svgs)}</h4>`,{titulo:true}));
+    P(`<ol class="ppas">${a.pasos.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ol>`)}
+  const ej=a.ejemplos||(t.ejemplos||[]).map(x=>({enunciado:x.enunciado,pasos:[],resultado:x.resolucion}));
+  if(ej.length)bl.push(B(`<h4 class="psub">Ejemplos resueltos</h4>`,{titulo:true}));
+  ej.forEach((x,j)=>P(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}`
+    +((x.pasos||[]).length?`<div class="pres"><b>Solución.</b><ul class="pplis">${x.pasos.map(y=>`<li>${pvTexto(y,svgs)}</li>`).join("")}</ul></div>`:"")
+    +(x.resultado?`<div><b>Respuesta:</b> ${pvTexto(x.resultado,svgs)}</div>`:"")+`</div>`));
+  if(a.error_frecuente)P(`<div class="pcj perrf"><i>✗ Error frecuente</i>${pvTexto(a.error_frecuente,svgs)}</div>`);
+  if(a.consejo)P(`<div class="pcj pcons"><i>★ Estrategia del experto</i>${pvTexto(a.consejo,svgs)}</div>`)}
 function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];
   if(!q[0].c||!svgs[q[0].c])return`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`;
   return`<div class="pilus${q.length>1?"":" uno"}">${q.map(x=>`<figure class="pilu"><div class="pilf">${pvFig(x.c,svgs)}</div>${x.p?`<figcaption>${pvTexto(x.p,svgs)}</figcaption>`:""}</figure>`).join("")}</div>`}
@@ -998,7 +1024,7 @@ async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
   const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));
   const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
-  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={};ds.forEach(d=>(d.teo||[]).forEach(b=>teo[b.subtema]=b));
+  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
   PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
@@ -1024,14 +1050,8 @@ async function pvBloques(r){
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
     subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
       bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvTexto(nom,svgs)}</h3>`,{titulo:true}));
-      if(r.tipo==="teoria"&&t){
-        if(t.explicacion)bl.push(B(`<p>${pvTexto(t.explicacion,svgs)}</p>`));
-        if(t.definicion)bl.push(B(`<div class="pcj pdef"><i>Definición</i>${pvMath(t.definicion,true)}</div>`));
-        if(t.recordemos)bl.push(B(`<div class="pcj pdef"><i>Recordemos que</i>${pvMath(t.recordemos,true)}</div>`));
-        if(t.ilustracion)bl.push(B(pvIlus(t,svgs)));
-        (t.importante||[]).forEach(x=>bl.push(B(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`)));
-        (t.ejemplos||[]).forEach((x,j)=>bl.push(B(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}<div class="pres">${pvTexto(x.resolucion,svgs)}</div></div>`)));
-        bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}))}
+      if(r.tipo==="teoria"&&(t||teoA[s]))pvTeoria(t||{},teoA[s],bl,B,svgs);
+      if(r.tipo==="teoria"&&(t||teoA[s]))bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}));
       let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
       let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
       el.sort((a,b)=>(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));

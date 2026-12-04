@@ -11,7 +11,8 @@
    "definiciones": [
     {
      "titulo": "Variable aleatoria",
-     "contenido": "X:\\Omega\\to\\mathbb{R}"
+     "contenido": "X:\\Omega\\to\\mathbb{R}",
+     "lectura": "Una \\textbf{variable aleatoria} $X$ asigna un número real a cada resultado del espacio muestral $\\Omega$. Por ejemplo, al lanzar dos monedas, $X$ puede contar el número de caras."
     }
    ],
    "pasos": [
@@ -56,7 +57,8 @@
    "definiciones": [
     {
      "titulo": "Función de probabilidad",
-     "contenido": "0\\le P(X=x)\\le1\\qquad\\sum P(X=x)=1"
+     "contenido": "0\\le P(X=x)\\le1\\qquad\\sum P(X=x)=1",
+     "lectura": "$P(X=x)$ es la probabilidad de que la variable tome el valor $x$. Cada probabilidad está entre $0$ y $1$, y todas suman $1$ porque la variable siempre toma algún valor."
     }
    ],
    "pasos": [
@@ -100,7 +102,8 @@
    "definiciones": [
     {
      "titulo": "Función de distribución",
-     "contenido": "F(x)=P(X\\le x)\\qquad P(a<X\\le b)=F(b)-F(a)"
+     "contenido": "F(x)=P(X\\le x)\\qquad P(a<X\\le b)=F(b)-F(a)",
+     "lectura": "$F(x)$ es la probabilidad acumulada hasta $x$. La probabilidad de que $X$ esté entre $a$ (sin incluir) y $b$ (incluido) es lo acumulado hasta $b$ menos lo acumulado hasta $a$."
     }
    ],
    "pasos": [
@@ -144,7 +147,8 @@
    "definiciones": [
     {
      "titulo": "Valor esperado",
-     "contenido": "E(X)=\\sum x\\cdot P(X=x)"
+     "contenido": "E(X)=\\sum x\\cdot P(X=x)",
+     "lectura": "$x$ son los valores de la variable y $P(X=x)$ sus probabilidades. El valor esperado $E(X)$ es un promedio ponderado: el resultado medio que se obtendría al repetir el experimento muchas veces."
     }
    ],
    "pasos": [
@@ -189,7 +193,8 @@
    "definiciones": [
     {
      "titulo": "Varianza y desviación",
-     "contenido": "V(X)=E(X^2)-E(X)^2\\qquad\\sigma=\\sqrt{V(X)}"
+     "contenido": "V(X)=E(X^2)-E(X)^2\\qquad\\sigma=\\sqrt{V(X)}",
+     "lectura": "La varianza $V(X)$ mide cuánto se alejan los valores de la variable de su valor esperado: es el promedio de los cuadrados menos el cuadrado del promedio. La desviación estándar $\\sigma$ es su raíz, y queda en las mismas unidades que la variable."
     }
    ],
    "pasos": [
@@ -235,7 +240,8 @@
    "definiciones": [
     {
      "titulo": "Decidir",
-     "contenido": "\\text{comparar valores esperados y riesgos}"
+     "contenido": "\\text{comparar valores esperados y riesgos}",
+     "lectura": "Para decidir entre dos opciones se compara su valor esperado (cuánto se gana en promedio) y su riesgo (la desviación estándar: cuánto puede variar el resultado)."
     }
    ],
    "pasos": [

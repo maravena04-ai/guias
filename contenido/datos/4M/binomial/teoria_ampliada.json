@@ -11,7 +11,8 @@
    "definiciones": [
     {
      "titulo": "Bernoulli",
-     "contenido": "P(X=1)=p\\qquad P(X=0)=q=1-p\\qquad E(X)=p\\qquad V(X)=pq"
+     "contenido": "P(X=1)=p\\qquad P(X=0)=q=1-p\\qquad E(X)=p\\qquad V(X)=pq",
+     "lectura": "Un experimento de \\textbf{Bernoulli} tiene solo dos resultados: éxito ($X=1$) con probabilidad $p$ y fracaso ($X=0$) con probabilidad $q=1-p$. Su valor esperado es $p$ y su varianza, $pq$."
     }
    ],
    "pasos": [
@@ -55,7 +56,8 @@
    "definiciones": [
     {
      "titulo": "Coeficiente binomial",
-     "contenido": "\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}\\qquad\\dbinom{n}{k}=\\dbinom{n-1}{k-1}+\\dbinom{n-1}{k}"
+     "contenido": "\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}\\qquad\\dbinom{n}{k}=\\dbinom{n-1}{k-1}+\\dbinom{n-1}{k}",
+     "lectura": "$\\dbinom nk$ (se lee «$n$ sobre $k$») cuenta de cuántas formas se eligen $k$ elementos de $n$ sin importar el orden. La segunda igualdad es la regla del triángulo de Pascal: cada número es la suma de los dos que tiene arriba."
     }
    ],
    "pasos": [
@@ -99,7 +101,8 @@
    "definiciones": [
     {
      "titulo": "Distribución binomial",
-     "contenido": "P(X=k)=\\dbinom{n}{k}\\,p^k\\,q^{\\,n-k},\\quad k=0,1,\\ldots,n"
+     "contenido": "P(X=k)=\\dbinom{n}{k}\\,p^k\\,q^{\\,n-k},\\quad k=0,1,\\ldots,n",
+     "lectura": "$n$ es el número de ensayos independientes, $p$ la probabilidad de éxito en cada uno, $q=1-p$ la de fracaso y $k$ el número de éxitos. $p^kq^{n-k}$ es la probabilidad de un orden particular con $k$ éxitos, y $\\dbinom nk$ cuenta cuántos órdenes así hay."
     }
    ],
    "pasos": [
@@ -143,7 +146,8 @@
    "definiciones": [
     {
      "titulo": "Probabilidades acumuladas",
-     "contenido": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)\\qquad P(X\\ge1)=1-q^n"
+     "contenido": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)\\qquad P(X\\ge1)=1-q^n",
+     "lectura": "$P(X\\le k)$ suma las probabilidades de $0$, $1$… hasta $k$ éxitos. «Al menos un éxito» es lo contrario de «ningún éxito», y la probabilidad de ningún éxito en $n$ ensayos es $q^n$."
     }
    ],
    "pasos": [
@@ -187,7 +191,8 @@
    "definiciones": [
     {
      "titulo": "Media y varianza",
-     "contenido": "E(X)=np\\qquad V(X)=npq\\qquad\\sigma=\\sqrt{npq}"
+     "contenido": "E(X)=np\\qquad V(X)=npq\\qquad\\sigma=\\sqrt{npq}",
+     "lectura": "$n$ es el número de ensayos, $p$ la probabilidad de éxito y $q=1-p$. El valor esperado $np$ es el número de éxitos que se espera en promedio; la varianza $npq$ y la desviación $\\sigma$ miden cuánto puede variar ese número."
     }
    ],
    "pasos": [
@@ -231,7 +236,8 @@
    "definiciones": [
     {
      "titulo": "Resultado sorprendente",
-     "contenido": "|x-np|>2\\sigma"
+     "contenido": "|x-np|>2\\sigma",
+     "lectura": "$x$ es el número de éxitos observado y $np$ el esperado. Si se aleja del esperado en más de dos desviaciones estándar, es un resultado poco probable, que hace sospechar del modelo."
     }
    ],
    "pasos": [

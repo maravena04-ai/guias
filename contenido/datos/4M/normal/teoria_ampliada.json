@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Densidad",
-     "contenido": "P(a\\le X\\le b)=\\text{área bajo }f\\text{ entre }a\\text{ y }b\\qquad P(X=a)=0"
+     "contenido": "P(a\\le X\\le b)=\\text{área bajo }f\\text{ entre }a\\text{ y }b\\qquad P(X=a)=0",
+     "lectura": "En una variable continua, la probabilidad de un intervalo es el área bajo la curva de densidad $f$ entre $a$ y $b$. La probabilidad de un valor exacto es $0$, porque bajo un solo punto no hay área."
     }
    ],
    "pasos": [
@@ -56,7 +57,8 @@
    "definiciones": [
     {
      "titulo": "Normal",
-     "contenido": "X\\sim N(\\mu;\\sigma)"
+     "contenido": "X\\sim N(\\mu;\\sigma)",
+     "lectura": "$X\\sim N(\\mu;\\sigma)$ se lee «$X$ tiene distribución normal de media $\\mu$ y desviación estándar $\\sigma$»: su gráfico es una campana simétrica centrada en $\\mu$, más ancha mientras mayor es $\\sigma$."
     }
    ],
    "pasos": [
@@ -100,7 +102,8 @@
    "definiciones": [
     {
      "titulo": "Regla empírica",
-     "contenido": "\\mu\\pm\\sigma:\\ 68\\%\\qquad\\mu\\pm2\\sigma:\\ 95\\%\\qquad\\mu\\pm3\\sigma:\\ 99{,}7\\%"
+     "contenido": "\\mu\\pm\\sigma:\\ 68\\%\\qquad\\mu\\pm2\\sigma:\\ 95\\%\\qquad\\mu\\pm3\\sigma:\\ 99{,}7\\%",
+     "lectura": "$\\mu$ es la media y $\\sigma$ la desviación estándar. En toda distribución normal, cerca del $68\\%$ de los datos está a menos de una desviación de la media, el $95\\%$ a menos de dos y el $99{,}7\\%$ a menos de tres."
     }
    ],
    "pasos": [
@@ -146,7 +149,8 @@
    "definiciones": [
     {
      "titulo": "Tabla Z",
-     "contenido": "P(Z>z)=1-P(Z\\le z)\\qquad P(Z\\le-z)=1-P(Z\\le z)"
+     "contenido": "P(Z>z)=1-P(Z\\le z)\\qquad P(Z\\le-z)=1-P(Z\\le z)",
+     "lectura": "$Z$ es la normal estándar (media $0$ y desviación $1$), y la tabla entrega $P(Z\\le z)$. Para «mayor que» se usa el complemento; para un valor negativo, la simetría de la campana."
     }
    ],
    "pasos": [
@@ -190,7 +194,8 @@
    "definiciones": [
     {
      "titulo": "Estandarización",
-     "contenido": "z=\\dfrac{x-\\mu}{\\sigma}"
+     "contenido": "z=\\dfrac{x-\\mu}{\\sigma}",
+     "lectura": "$x$ es un valor de la variable, $\\mu$ la media y $\\sigma$ la desviación estándar. $z$ indica a cuántas desviaciones estándar de la media está $x$; así cualquier normal se lleva a la normal estándar y se puede usar la tabla."
     }
    ],
    "pasos": [
@@ -234,7 +239,8 @@
    "definiciones": [
     {
      "titulo": "Aproximación",
-     "contenido": "B(n;p)\\approx N\\left(np;\\ \\sqrt{npq}\\right)\\qquad np\\ge5,\\ nq\\ge5"
+     "contenido": "B(n;p)\\approx N\\left(np;\\ \\sqrt{npq}\\right)\\qquad np\\ge5,\\ nq\\ge5",
+     "lectura": "Una binomial con $n$ ensayos y probabilidad $p$ ($q=1-p$) se parece a una normal con su misma media $np$ y su misma desviación $\\sqrt{npq}$. La aproximación es buena cuando $np$ y $nq$ son al menos $5$."
     }
    ],
    "pasos": [
@@ -279,7 +285,8 @@
    "definiciones": [
     {
      "titulo": "Intervalo de confianza",
-     "contenido": "\\left[\\bar x-z\\cdot\\dfrac{\\sigma}{\\sqrt n};\\ \\bar x+z\\cdot\\dfrac{\\sigma}{\\sqrt n}\\right]"
+     "contenido": "\\left[\\bar x-z\\cdot\\dfrac{\\sigma}{\\sqrt n};\\ \\bar x+z\\cdot\\dfrac{\\sigma}{\\sqrt n}\\right]",
+     "lectura": "$\\bar x$ es la media de la muestra, $\\sigma$ la desviación estándar, $n$ el tamaño de la muestra y $z$ el valor de la normal según el nivel de confianza (por ejemplo, $1{,}96$ para el $95\\%$). El intervalo indica dónde está, con esa confianza, la media de la población. Con una muestra más grande el intervalo es más angosto."
     }
    ],
    "pasos": [
@@ -323,7 +330,8 @@
    "definiciones": [
     {
      "titulo": "Camino",
-     "contenido": "x\\ \\to\\ z\\ \\to\\ \\text{tabla}\\ \\to\\ \\text{respuesta}\\qquad x=\\mu+z\\sigma"
+     "contenido": "x\\ \\to\\ z\\ \\to\\ \\text{tabla}\\ \\to\\ \\text{respuesta}\\qquad x=\\mu+z\\sigma",
+     "lectura": "Para resolver un problema con la normal se estandariza el valor $x$, se busca $z$ en la tabla y se interpreta. Al revés, si se conoce $z$, se recupera el valor con $x=\\mu+z\\sigma$."
     }
    ],
    "pasos": [

@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Función exponencial",
-     "contenido": "f(x)=b^x,\\quad b>0,\\ b\\ne1"
+     "contenido": "f(x)=b^x,\\quad b>0,\\ b\\ne1",
+     "lectura": "$x$ es la variable, que está en el exponente, y $b$ la base. La base debe ser positiva (si no, $b^x$ no estaría definido para todo $x$) y distinta de $1$ (si no, la función sería constante)."
     }
    ],
    "pasos": [
@@ -58,7 +59,8 @@
    "definiciones": [
     {
      "titulo": "Propiedades de $b^x$",
-     "contenido": "\\mathrm{Dom}=\\mathbb{R},\\ \\ \\mathrm{Rec}=\\left]0,+\\infty\\right[,\\ \\ \\text{asíntota }y=0,\\ \\ (0,1)"
+     "contenido": "\\mathrm{Dom}=\\mathbb{R},\\ \\ \\mathrm{Rec}=\\left]0,+\\infty\\right[,\\ \\ \\text{asíntota }y=0,\\ \\ (0,1)",
+     "lectura": "Se puede reemplazar cualquier $x$ real, pero $b^x$ siempre es positivo; por eso el recorrido son los reales positivos. La curva se acerca al eje $X$ sin tocarlo (asíntota $y=0$) y pasa por $(0,1)$, porque $b^0=1$."
     }
    ],
    "pasos": [
@@ -104,7 +106,8 @@
    "definiciones": [
     {
      "titulo": "Forma general",
-     "contenido": "f(x)=A\\cdot b^{x-h}+k\\qquad\\text{asíntota }y=k"
+     "contenido": "f(x)=A\\cdot b^{x-h}+k\\qquad\\text{asíntota }y=k",
+     "lectura": "$A$ estira o refleja la curva, $h$ la traslada en horizontal y $k$ en vertical. Como la curva básica se acerca a $y=0$, la trasladada se acerca a $y=k$."
     }
    ],
    "pasos": [
@@ -150,7 +153,8 @@
    "definiciones": [
     {
      "titulo": "Igualdad de potencias",
-     "contenido": "b^u=b^v\\Rightarrow u=v"
+     "contenido": "b^u=b^v\\Rightarrow u=v",
+     "lectura": "Si dos potencias de la misma base $b$ son iguales, sus exponentes $u$ y $v$ son iguales, porque la función exponencial nunca repite valores. Así se resuelven ecuaciones exponenciales escribiendo ambos lados con la misma base."
     }
    ],
    "pasos": [
@@ -196,7 +200,8 @@
    "definiciones": [
     {
      "titulo": "Modelo exponencial",
-     "contenido": "f(x)=C\\cdot a^x\\qquad C=f(0)\\qquad a=\\dfrac{f(x+1)}{f(x)}"
+     "contenido": "f(x)=C\\cdot a^x\\qquad C=f(0)\\qquad a=\\dfrac{f(x+1)}{f(x)}",
+     "lectura": "$C$ es el valor inicial (cuando $x=0$) y $a$ el factor de cambio: el cociente entre un valor y el anterior. En un modelo exponencial ese cociente es siempre el mismo."
     }
    ],
    "pasos": [
@@ -241,7 +246,8 @@
    "definiciones": [
     {
      "titulo": "Cambio porcentual",
-     "contenido": "Q(t)=Q_0\\cdot a^t\\qquad a=1\\pm\\dfrac{r}{100}"
+     "contenido": "Q(t)=Q_0\\cdot a^t\\qquad a=1\\pm\\dfrac{r}{100}",
+     "lectura": "$Q_0$ es la cantidad inicial, $t$ el tiempo y $r$ el porcentaje de cambio por período. El factor $a$ es $1+\\dfrac r{100}$ si aumenta y $1-\\dfrac r{100}$ si disminuye."
     }
    ],
    "pasos": [
@@ -288,7 +294,8 @@
    "definiciones": [
     {
      "titulo": "Modelos",
-     "contenido": "Q_0\\cdot2^{t/T}\\qquad Q_0\\cdot\\left(\\dfrac12\\right)^{t/T}\\qquad Q_0e^{kt}"
+     "contenido": "Q_0\\cdot2^{t/T}\\qquad Q_0\\cdot\\left(\\dfrac12\\right)^{t/T}\\qquad Q_0e^{kt}",
+     "lectura": "$Q_0$ es la cantidad inicial, $t$ el tiempo y $T$ el tiempo en que la cantidad se duplica (primer modelo) o se reduce a la mitad (vida media, segundo modelo); el exponente $\\dfrac tT$ cuenta cuántas veces pasó. En el tercero, $e\\approx2{,}718$ y $k$ es la tasa de crecimiento continua."
     }
    ],
    "pasos": [

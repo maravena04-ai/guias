@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Posición del cuartil",
-     "contenido": "\\text{posición de }Q_i=i\\cdot\\dfrac{n+1}{4}"
+     "contenido": "\\text{posición de }Q_i=i\\cdot\\dfrac{n+1}{4}",
+     "lectura": "$n$ es el número de datos ordenados de menor a mayor. Los cuartiles dividen los datos en cuatro partes iguales; $Q_i$ está en la posición $i\\cdot\\dfrac{n+1}{4}$ (si da decimal, se interpola entre los dos datos vecinos)."
     }
    ],
    "pasos": [
@@ -60,7 +61,8 @@
    "definiciones": [
     {
      "titulo": "Posición",
-     "contenido": "\\text{posición}=i\\cdot\\dfrac{n+1}{k}\\qquad k=100\\ (P_i),\\ 10\\ (D_i),\\ 5\\ (\\text{quintil } i)"
+     "contenido": "\\text{posición}=i\\cdot\\dfrac{n+1}{k}\\qquad k=100\\ (P_i),\\ 10\\ (D_i),\\ 5\\ (\\text{quintil } i)",
+     "lectura": "$n$ es el número de datos ordenados e $i$ el número de la medida. Los percentiles dividen los datos en $100$ partes, los deciles en $10$ y los quintiles en $5$: por eso cambia el denominador $k$."
     }
    ],
    "pasos": [
@@ -105,7 +107,8 @@
    "definiciones": [
     {
      "titulo": "Regla",
-     "contenido": "\\text{primer }F_i\\ \\ge\\ \\text{posición}"
+     "contenido": "\\text{primer }F_i\\ \\ge\\ \\text{posición}",
+     "lectura": "En una tabla, el dato buscado es el primero cuya frecuencia acumulada $F_i$ alcanza o supera la posición calculada."
     }
    ],
    "pasos": [
@@ -153,7 +156,8 @@
    "definiciones": [
     {
      "titulo": "Rango intercuartílico",
-     "contenido": "RIC=Q_3-Q_1\\qquad\\text{Rango}=\\text{máx}-\\text{mín}"
+     "contenido": "RIC=Q_3-Q_1\\qquad\\text{Rango}=\\text{máx}-\\text{mín}",
+     "lectura": "El rango intercuartílico ($RIC$) mide la dispersión del $50\\%$ central de los datos, entre el primer cuartil $Q_1$ y el tercero $Q_3$. A diferencia del rango, no lo afectan los datos extremos."
     }
    ],
    "pasos": [
@@ -201,7 +205,8 @@
    "definiciones": [
     {
      "titulo": "Comparación",
-     "contenido": "\\text{mayor mediana: valores más altos}\\qquad\\text{mayor }RIC\\text{: más dispersión}"
+     "contenido": "\\text{mayor mediana: valores más altos}\\qquad\\text{mayor }RIC\\text{: más dispersión}",
+     "lectura": "La mediana indica dónde está el centro de los datos y el $RIC$ cuánto se separan los datos centrales. Comparar ambos permite decir qué grupo tiene valores más altos y cuál es más disperso."
     }
    ],
    "pasos": [

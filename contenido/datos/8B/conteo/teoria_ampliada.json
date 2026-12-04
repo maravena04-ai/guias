@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Tabla de doble entrada",
-     "contenido": "m\\text{ filas}\\times n\\text{ columnas}\\Rightarrow m\\cdot n\\text{ casillas}"
+     "contenido": "m\\text{ filas}\\times n\\text{ columnas}\\Rightarrow m\\cdot n\\text{ casillas}",
+     "lectura": "Si la primera etapa tiene $m$ opciones (filas) y la segunda $n$ (columnas), cada casilla es una combinación distinta: hay $m\\cdot n$ resultados."
     }
    ],
    "pasos": [
@@ -60,7 +61,8 @@
    "definiciones": [
     {
      "titulo": "Diagrama de árbol",
-     "contenido": "\\text{resultados}=\\text{cantidad de extremos del árbol}"
+     "contenido": "\\text{resultados}=\\text{cantidad de extremos del árbol}",
+     "lectura": "Cada camino del árbol, desde el inicio hasta un extremo, es un resultado distinto; por eso basta contar los extremos."
     }
    ],
    "pasos": [
@@ -109,7 +111,8 @@
    "definiciones": [
     {
      "titulo": "Principio multiplicativo",
-     "contenido": "\\text{total}=n_1\\cdot n_2\\cdot\\ldots\\cdot n_k"
+     "contenido": "\\text{total}=n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+     "lectura": "$n_1, n_2, \\dots, n_k$ son las opciones de cada etapa. Si cada opción de una etapa se combina con todas las de las siguientes, el total es el producto de las opciones."
     }
    ],
    "pasos": [
@@ -156,7 +159,8 @@
    "definiciones": [
     {
      "titulo": "Regla",
-     "contenido": "\\text{«o»}\\Rightarrow+\\qquad\\text{«y»}\\Rightarrow\\cdot"
+     "contenido": "\\text{«o»}\\Rightarrow+\\qquad\\text{«y»}\\Rightarrow\\cdot",
+     "lectura": "Cuando las opciones son excluyentes («una u otra») se suman; cuando se eligen ambas a la vez («una y otra») se multiplican."
     }
    ],
    "pasos": [
@@ -205,7 +209,8 @@
    "definiciones": [
     {
      "titulo": "Regla de Laplace",
-     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}"
+     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}",
+     "lectura": "Los \\textbf{casos favorables} son los resultados en que ocurre $A$ y los \\textbf{casos posibles}, todos los resultados, que se pueden contar con tablas, árboles o el principio multiplicativo. Solo vale si todos los resultados son igualmente probables."
     }
    ],
    "pasos": [
@@ -256,7 +261,8 @@
    "definiciones": [
     {
      "titulo": "Estrategia",
-     "contenido": "\\text{etapas}\\to\\text{opciones por etapa}\\to\\text{producto}"
+     "contenido": "\\text{etapas}\\to\\text{opciones por etapa}\\to\\text{producto}",
+     "lectura": "Se separa el problema en etapas, se cuentan las opciones de cada una y se multiplican."
     }
    ],
    "pasos": [

@@ -11,7 +11,8 @@
    "definiciones": [
     {
      "titulo": "Factorial",
-     "contenido": "n!=n\\cdot(n-1)\\cdot(n-2)\\cdots2\\cdot1\\qquad0!=1"
+     "contenido": "n!=n\\cdot(n-1)\\cdot(n-2)\\cdots2\\cdot1\\qquad0!=1",
+     "lectura": "$n!$ (se lee «$n$ factorial») es el producto de todos los naturales desde $n$ hasta $1$. Cuenta de cuántas formas se pueden ordenar $n$ objetos distintos. Por convención $0!=1$, para que las fórmulas funcionen."
     }
    ],
    "pasos": [
@@ -55,7 +56,8 @@
    "definiciones": [
     {
      "titulo": "Permutaciones",
-     "contenido": "P_n=n!"
+     "contenido": "P_n=n!",
+     "lectura": "$P_n$ es el número de \\textbf{permutaciones} de $n$ elementos distintos: para el primer lugar hay $n$ opciones, para el segundo $n-1$, y así hasta $1$."
     }
    ],
    "pasos": [
@@ -100,7 +102,8 @@
    "definiciones": [
     {
      "titulo": "Permutaciones con repetición",
-     "contenido": "P_n^{a,b,\\ldots}=\\dfrac{n!}{a!\\cdot b!\\cdots}"
+     "contenido": "P_n^{a,b,\\ldots}=\\dfrac{n!}{a!\\cdot b!\\cdots}",
+     "lectura": "$n$ es el total de elementos, y $a$, $b$… cuántas veces se repite cada uno. Se divide por $a!$, $b!$… porque intercambiar elementos iguales no produce un orden nuevo."
     }
    ],
    "pasos": [
@@ -144,7 +147,8 @@
    "definiciones": [
     {
      "titulo": "Variaciones",
-     "contenido": "V^n_k=\\dfrac{n!}{(n-k)!}=n(n-1)\\cdots(n-k+1)\\qquad VR^n_k=n^k"
+     "contenido": "V^n_k=\\dfrac{n!}{(n-k)!}=n(n-1)\\cdots(n-k+1)\\qquad VR^n_k=n^k",
+     "lectura": "$V^n_k$ son las \\textbf{variaciones}: de $n$ elementos se eligen $k$ y el orden importa. Para el primer lugar hay $n$ opciones, para el segundo $n-1$, y así $k$ veces. $VR^n_k$ es con repetición: en cada uno de los $k$ lugares hay $n$ opciones."
     }
    ],
    "pasos": [
@@ -188,7 +192,8 @@
    "definiciones": [
     {
      "titulo": "Combinaciones",
-     "contenido": "C^n_k=\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}"
+     "contenido": "C^n_k=\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}",
+     "lectura": "$C^n_k$ son las \\textbf{combinaciones}: de $n$ elementos se eligen $k$ y el orden no importa. Son las variaciones divididas por $k!$, porque cada grupo de $k$ se contaba $k!$ veces en distinto orden."
     }
    ],
    "pasos": [
@@ -232,7 +237,8 @@
    "definiciones": [
     {
      "titulo": "Elegir la técnica",
-     "contenido": "\\text{todos: }P_n\\qquad\\text{algunos con orden: }V^n_k\\qquad\\text{algunos sin orden: }C^n_k"
+     "contenido": "\\text{todos: }P_n\\qquad\\text{algunos con orden: }V^n_k\\qquad\\text{algunos sin orden: }C^n_k",
+     "lectura": "$n$ es el total de elementos y $k$ los que se eligen. Si se ordenan todos, son permutaciones; si se eligen algunos y el orden importa, variaciones; si el orden no importa, combinaciones."
     }
    ],
    "pasos": [
@@ -276,7 +282,8 @@
    "definiciones": [
     {
      "titulo": "Regla de Laplace",
-     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}"
+     "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}",
+     "lectura": "Los casos favorables y los posibles se cuentan con las técnicas de conteo (permutaciones, variaciones o combinaciones). Vale si todos los resultados son igualmente probables."
     }
    ],
    "pasos": [

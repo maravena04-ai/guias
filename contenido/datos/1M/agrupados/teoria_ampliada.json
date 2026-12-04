@@ -12,7 +12,8 @@
    "definiciones": [
     {
      "titulo": "Amplitud y marca de clase",
-     "contenido": "A=L_s-L_i\\qquad x_i=\\dfrac{L_i+L_s}{2}"
+     "contenido": "A=L_s-L_i\\qquad x_i=\\dfrac{L_i+L_s}{2}",
+     "lectura": "$L_i$ y $L_s$ son el límite inferior y el superior del intervalo. La \\textbf{amplitud} $A$ es su ancho y la \\textbf{marca de clase} $x_i$ su punto medio, que representa a todos los datos del intervalo."
     }
    ],
    "pasos": [
@@ -61,7 +62,8 @@
    "definiciones": [
     {
      "titulo": "Columnas de la tabla",
-     "contenido": "\\text{Intervalo}\\ \\mid\\ x_i\\ \\mid\\ f_i\\ \\mid\\ F_i"
+     "contenido": "\\text{Intervalo}\\ \\mid\\ x_i\\ \\mid\\ f_i\\ \\mid\\ F_i",
+     "lectura": "Cada fila de la tabla es un intervalo, con su marca de clase $x_i$, su frecuencia absoluta $f_i$ (cuántos datos tiene) y su frecuencia acumulada $F_i$ (cuántos datos hay hasta ese intervalo)."
     }
    ],
    "pasos": [
@@ -107,7 +109,8 @@
    "definiciones": [
     {
      "titulo": "Media de datos agrupados",
-     "contenido": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}"
+     "contenido": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}",
+     "lectura": "$x_i$ es la marca de clase de cada intervalo, $f_i$ su frecuencia y $n$ el total de datos. Como no se conocen los datos exactos, se supone que todos los datos de un intervalo valen su marca de clase; $\\sum$ significa «suma de»."
     }
    ],
    "pasos": [
@@ -155,7 +158,8 @@
    "definiciones": [
     {
      "titulo": "Moda y mediana",
-     "contenido": "Mo=L+\\dfrac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}\\cdot A\\qquad Me=L+\\dfrac{\\frac{n}{2}-F_a}{f_m}\\cdot A"
+     "contenido": "Mo=L+\\dfrac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}\\cdot A\\qquad Me=L+\\dfrac{\\frac{n}{2}-F_a}{f_m}\\cdot A",
+     "lectura": "$L$ es el límite inferior del intervalo que contiene a la moda (o a la mediana), $A$ la amplitud y $f_m$ la frecuencia de ese intervalo. Para la moda, $f_a$ y $f_b$ son las frecuencias del intervalo anterior y del siguiente. Para la mediana, $F_a$ es la frecuencia acumulada anterior y $\\dfrac n2$ la posición central. Las fórmulas reparten el intervalo en forma proporcional."
     }
    ],
    "pasos": [
@@ -202,7 +206,8 @@
    "definiciones": [
     {
      "titulo": "Medida de posición",
-     "contenido": "P=L+\\dfrac{k\\cdot\\frac{n}{K}-F_a}{f_i}\\cdot A"
+     "contenido": "P=L+\\dfrac{k\\cdot\\frac{n}{K}-F_a}{f_i}\\cdot A",
+     "lectura": "$K$ es en cuántas partes se dividen los datos ($4$ para cuartiles, $10$ para deciles, $100$ para percentiles) y $k$ cuál se busca. $L$ es el límite inferior del intervalo que contiene la posición $k\\cdot\\dfrac nK$, $F_a$ la frecuencia acumulada anterior, $f_i$ la frecuencia de ese intervalo y $A$ su amplitud."
     }
    ],
    "pasos": [
@@ -250,7 +255,8 @@
    "definiciones": [
     {
      "titulo": "Asimetría",
-     "contenido": "\\text{cola a la derecha: }\\bar x>Me\\qquad\\text{cola a la izquierda: }\\bar x<Me"
+     "contenido": "\\text{cola a la derecha: }\\bar x>Me\\qquad\\text{cola a la izquierda: }\\bar x<Me",
+     "lectura": "Si unos pocos datos muy altos alargan el gráfico hacia la derecha, arrastran la media $\\bar x$ por sobre la mediana $Me$; si la cola está a la izquierda, la media queda bajo la mediana."
     }
    ],
    "pasos": [
