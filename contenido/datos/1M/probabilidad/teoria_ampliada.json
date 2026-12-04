@@ -13,7 +13,9 @@
     {
      "titulo": "Complemento",
      "contenido": "P(A^c)=1-P(A)",
-     "lectura": "$A^c$ es el \\textbf{complemento} de $A$: el evento «no ocurre $A$». Como $A$ y $A^c$ juntos cubren todos los casos y no ocurren a la vez, sus probabilidades suman $1$."
+     "lectura": [
+      "$A^c$ es el complemento de $A$: que $A$ no ocurra."
+     ]
     }
    ],
    "pasos": [
@@ -60,7 +62,10 @@
     {
      "titulo": "Regla aditiva",
      "contenido": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
-     "lectura": "$A\\cup B$ significa «ocurre $A$ o $B$» y $A\\cap B$ «ocurren ambos». Al sumar $P(A)$ y $P(B)$, los casos en que ocurren ambos se cuentan dos veces; por eso se resta $P(A\\cap B)$. Si los eventos no pueden ocurrir juntos, esa resta es $0$."
+     "lectura": [
+      "$A\\cup B$ es que ocurra $A$ o $B$.",
+      "$A\\cap B$ es que ocurran ambos."
+     ]
     }
    ],
    "pasos": [
@@ -107,7 +112,10 @@
     {
      "titulo": "Regla multiplicativa",
      "contenido": "P(A\\cap B)=P(A)\\cdot P(B)",
-     "lectura": "$A\\cap B$ significa «ocurren $A$ y $B$». Esta regla vale si los eventos son \\textbf{independientes}: que ocurra uno no cambia la probabilidad del otro, como dos lanzamientos de moneda."
+     "lectura": [
+      "$A\\cap B$ es que ocurran $A$ y $B$.",
+      "$A$ y $B$ son eventos independientes."
+     ]
     }
    ],
    "pasos": [
@@ -154,7 +162,10 @@
     {
      "titulo": "Eventos dependientes",
      "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\text{ dado que ocurrió }A)",
-     "lectura": "Si los eventos son dependientes, la probabilidad de $B$ cambia según haya ocurrido $A$ (por ejemplo, al sacar sin devolver). Por eso se multiplica $P(A)$ por la probabilidad de $B$ ya sabiendo que ocurrió $A$."
+     "lectura": [
+      "$P(A\\cap B)$ es la probabilidad de que ocurran ambos.",
+      "$P(B$ dado que ocurrió $A)$ es la probabilidad de $B$ sabiendo que ya ocurrió $A$."
+     ]
     }
    ],
    "pasos": [
@@ -202,7 +213,9 @@
     {
      "titulo": "Árbol",
      "contenido": "P(\\text{evento})=\\sum\\left(\\text{producto de cada camino favorable}\\right)",
-     "lectura": "En un diagrama de árbol se multiplican las probabilidades a lo largo de cada camino (son etapas sucesivas) y se suman los caminos que llevan al evento (son resultados excluyentes)."
+     "lectura": [
+      "Cada camino favorable es una rama del árbol que lleva al evento."
+     ]
     }
    ],
    "pasos": [
@@ -251,7 +264,10 @@
     {
      "titulo": "Tabla de Galton",
      "contenido": "P(\\text{casillero }k)=\\dfrac{\\text{caminos con }k\\text{ pasos a la derecha}}{2^n}",
-     "lectura": "$n$ es el número de filas de clavos y $k$ cuántas veces la bolita va a la derecha. Cada camino tiene probabilidad $\\dfrac1{2^n}$, porque en cada clavo hay dos opciones iguales; por eso se cuentan los caminos que llegan al casillero $k$ y se dividen por $2^n$."
+     "lectura": [
+      "$n$ es el número de filas de clavos.",
+      "$k$ es cuántas veces la bolita va hacia la derecha."
+     ]
     }
    ],
    "pasos": [
@@ -298,7 +314,9 @@
     {
      "titulo": "Al menos uno",
      "contenido": "P(\\text{al menos uno})=1-P(\\text{ninguno})",
-     "lectura": "«Al menos uno» es lo contrario de «ninguno». Suele ser más fácil calcular la probabilidad de ninguno y restarla de $1$."
+     "lectura": [
+      "«Al menos uno» es que ocurra una vez o más; «ninguno» es lo contrario."
+     ]
     }
    ],
    "pasos": [

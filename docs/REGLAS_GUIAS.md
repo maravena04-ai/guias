@@ -179,7 +179,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     que quepa al pie, se adelanta una fila que sí quepa, con su instrucción repetida. (`editorial._ejercicios`,
     `generador_plantilla.html`, `adelanta`)
 27. **Ninguna fórmula queda suelta** (pedido del docente, 04-12-2026). Cada recuadro de fórmula de la teórico-práctica
-    lleva debajo su lectura: qué es cada letra y por qué la fórmula es así, en lenguaje del estudiante. Las lecturas
+    lleva debajo una línea natural por cada símbolo («$a$ es cuánto se mueve el punto en horizontal»), sin
+    párrafos ni «¿por qué?» (el docente lo pidió así: «quiero que sea natural»). Las lecturas
     están en `herramientas/fabricas/lecturas_formulas.json` (se escriben con `lecturas_formulas.py`); una fórmula nueva
     se agrega con su lectura. Un recuadro que repite la fórmula de una definición no se muestra dos veces. La vista
     previa web usa la misma teoría ampliada que el PDF.

@@ -12,7 +12,10 @@
     {
      "titulo": "Variaciones sucesivas",
      "contenido": "V_f=V_i\\cdot(1+r_1)(1+r_2)\\cdots(1+r_n)",
-     "lectura": "$V_i$ es el valor inicial y $r_1, r_2, \\dots$ los cambios porcentuales de cada período, como decimal (negativos si son bajas). Cada cambio se aplica sobre el valor anterior; por eso se multiplican los factores."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el final.",
+      "$r_1, r_2, \\dots, r_n$ son los cambios de cada período, como decimal."
+     ]
     }
    ],
    "pasos": [
@@ -58,7 +61,11 @@
     {
      "titulo": "Interés simple",
      "contenido": "I=C\\cdot r\\cdot t\\qquad M=C(1+r\\cdot t)",
-     "lectura": "$C$ es el capital, $r$ la tasa por período (como decimal), $t$ el número de períodos, $I$ el interés y $M$ el monto. En el interés simple, en cada período se gana el mismo interés, $C\\cdot r$."
+     "lectura": [
+      "$C$ es el capital.",
+      "$r$ es la tasa por período, como decimal, y $t$ el número de períodos.",
+      "$I$ es el interés y $M$ el monto final."
+     ]
     }
    ],
    "pasos": [
@@ -105,7 +112,11 @@
     {
      "titulo": "Interés compuesto",
      "contenido": "M=C(1+r)^{t}",
-     "lectura": "$C$ es el capital, $r$ la tasa por período (como decimal), $t$ el número de períodos y $M$ el monto. Los intereses se suman al capital y generan nuevos intereses: en cada período el monto se multiplica por $1+r$."
+     "lectura": [
+      "$C$ es el capital.",
+      "$r$ es la tasa por período, como decimal, y $t$ el número de períodos.",
+      "$M$ es el monto final."
+     ]
     }
    ],
    "pasos": [
@@ -152,7 +163,10 @@
     {
      "titulo": "Comparación",
      "contenido": "M_s=C(1+r\\cdot t)\\qquad M_c=C(1+r)^t",
-     "lectura": "$M_s$ es el monto con interés simple (crece en forma lineal) y $M_c$ con interés compuesto (crece en forma exponencial). Para más de un período, el compuesto da más, porque también gana intereses sobre los intereses."
+     "lectura": [
+      "$M_s$ es el monto con interés simple y $M_c$ con interés compuesto.",
+      "$C$ es el capital, $r$ la tasa y $t$ el tiempo."
+     ]
     }
    ],
    "pasos": [
@@ -198,7 +212,11 @@
     {
      "titulo": "Capitalización",
      "contenido": "M=C\\left(1+\\dfrac{r}{n}\\right)^{n\\cdot t}",
-     "lectura": "$r$ es la tasa anual, $n$ cuántas veces al año se capitalizan los intereses y $t$ el número de años. En cada capitalización se aplica la tasa $\\dfrac rn$, y en $t$ años hay $n\\cdot t$ capitalizaciones."
+     "lectura": [
+      "$C$ es el capital y $M$ el monto final.",
+      "$r$ es la tasa anual y $t$ el número de años.",
+      "$n$ es cuántas veces al año se capitalizan los intereses."
+     ]
     }
    ],
    "pasos": [
@@ -245,7 +263,10 @@
     {
      "titulo": "Tasas equivalentes",
      "contenido": "1+r_{\\text{anual}}=(1+i_{\\text{mensual}})^{12}\\qquad i_{\\text{mensual}}=\\sqrt[12]{1+r_{\\text{anual}}}-1",
-     "lectura": "$i_{\\text{mensual}}$ y $r_{\\text{anual}}$ son tasas equivalentes si producen el mismo monto en un año. Capitalizar $12$ meses al $i$ mensual equivale a un año al $r$ anual; la segunda fórmula despeja la tasa mensual."
+     "lectura": [
+      "$r_{\\text{anual}}$ es la tasa anual.",
+      "$i_{\\text{mensual}}$ es la tasa mensual equivalente."
+     ]
     }
    ],
    "pasos": [
@@ -291,7 +312,10 @@
     {
      "titulo": "Despejes",
      "contenido": "t=\\dfrac{\\log\\left(\\frac{M}{C}\\right)}{\\log(1+r)}\\qquad r=\\left(\\dfrac{M}{C}\\right)^{\\frac{1}{t}}-1",
-     "lectura": "$M$ es el monto, $C$ el capital, $r$ la tasa y $t$ el tiempo. Se despejan de $M=C(1+r)^t$: el tiempo con logaritmos (porque está en el exponente) y la tasa con una raíz de índice $t$."
+     "lectura": [
+      "$M$ es el monto y $C$ el capital.",
+      "$r$ es la tasa y $t$ el tiempo."
+     ]
     }
    ],
    "pasos": [
@@ -336,7 +360,11 @@
     {
      "titulo": "Valor presente",
      "contenido": "C=\\dfrac{M}{(1+r)^t}=M(1+r)^{-t}",
-     "lectura": "El \\textbf{valor presente} $C$ es cuánto hay que depositar hoy, a una tasa $r$, para tener $M$ dentro de $t$ períodos. Se obtiene despejando $C$ en la fórmula del interés compuesto."
+     "lectura": [
+      "$C$ es el valor presente: lo que hay que depositar hoy.",
+      "$M$ es el monto que se quiere tener.",
+      "$r$ es la tasa y $t$ el tiempo."
+     ]
     }
    ],
    "pasos": [
@@ -382,7 +410,11 @@
     {
      "titulo": "Ahorro periódico",
      "contenido": "M=A\\cdot\\dfrac{(1+i)^n-1}{i}",
-     "lectura": "$A$ es el depósito de cada período, $i$ la tasa por período y $n$ el número de depósitos. Cada depósito gana interés compuesto por un tiempo distinto; la fórmula es la suma de todos esos montos."
+     "lectura": [
+      "$M$ es el monto ahorrado.",
+      "$A$ es el depósito de cada período.",
+      "$i$ es la tasa por período y $n$ el número de depósitos."
+     ]
     }
    ],
    "pasos": [
@@ -428,7 +460,11 @@
     {
      "titulo": "Crédito en cuotas",
      "contenido": "\\text{Cuota}=\\dfrac{C\\cdot i}{1-(1+i)^{-n}}\\qquad\\text{Intereses}=n\\cdot\\text{Cuota}-C",
-     "lectura": "$C$ es el monto del crédito, $i$ la tasa por período y $n$ el número de cuotas iguales. La cuota se calcula para que el valor presente de todas las cuotas sea igual al crédito. Los intereses totales son lo pagado menos lo recibido."
+     "lectura": [
+      "$C$ es el monto del crédito.",
+      "$i$ es la tasa por período.",
+      "$n$ es el número de cuotas."
+     ]
     }
    ],
    "pasos": [
@@ -475,7 +511,10 @@
     {
      "titulo": "Comparación",
      "contenido": "\\text{Costo total}=n\\cdot\\text{Cuota}+\\text{gastos}\\qquad\\text{a menor CAE, crédito más barato}",
-     "lectura": "El costo total suma todas las cuotas y los gastos asociados. La CAE (carga anual equivalente) reúne en un solo porcentaje la tasa y los gastos, y permite comparar créditos: a menor CAE, crédito más barato."
+     "lectura": [
+      "$n$ es el número de cuotas.",
+      "La CAE es la carga anual equivalente: tasa y gastos en un solo porcentaje."
+     ]
     }
    ],
    "pasos": [
@@ -521,7 +560,11 @@
     {
      "titulo": "Rentabilidad real",
      "contenido": "r_{\\text{real}}=\\dfrac{1+r_{\\text{nominal}}}{1+\\text{inflación}}-1",
-     "lectura": "La tasa \\textbf{nominal} es la que paga el banco y la \\textbf{inflación}, cuánto suben los precios; ambas como decimal. La \\textbf{rentabilidad real} indica cuánto aumenta de verdad el poder de compra. Se divide (y no se resta) porque ambos cambios se multiplican."
+     "lectura": [
+      "$r_{\\text{real}}$ es la rentabilidad real: cuánto aumenta de verdad el poder de compra.",
+      "$r_{\\text{nominal}}$ es la tasa que paga el banco.",
+      "La inflación es cuánto suben los precios."
+     ]
     }
    ],
    "pasos": [
@@ -566,7 +609,10 @@
     {
      "titulo": "Índices",
      "contenido": "\\text{Variación}=\\dfrac{\\text{Índice final}}{\\text{Índice inicial}}-1\\qquad\\text{Valor real}=\\dfrac{\\text{Valor nominal}}{\\text{Índice}}\\cdot100",
-     "lectura": "Un índice (como el IPC) mide la evolución de los precios respecto de una base de $100$. La variación es el cociente entre el índice final y el inicial, menos $1$. El valor real descuenta el efecto de los precios: expresa un monto en dinero del período base."
+     "lectura": [
+      "El índice mide cómo cambian los precios respecto de una base de $100$.",
+      "El valor nominal es el monto en pesos de cada momento; el real, en pesos del período base."
+     ]
     }
    ],
    "pasos": [

@@ -13,7 +13,11 @@
     {
      "titulo": "Raíz enésima",
      "contenido": "\\sqrt[n]{a}=b\\ \\Longleftrightarrow\\ b^n=a",
-     "lectura": "$n$ es el índice, $a$ la cantidad subradical y $b$ la raíz: el número que elevado a $n$ da $a$. Si $n$ es par, $a$ no puede ser negativo."
+     "lectura": [
+      "$n$ es el índice de la raíz.",
+      "$a$ es la cantidad subradical.",
+      "$b$ es la raíz."
+     ]
     }
    ],
    "pasos": [
@@ -59,7 +63,11 @@
     {
      "titulo": "Raíz de una potencia",
      "contenido": "\\sqrt[n]{a^{m}}=a^{\\frac{m}{n}}\\qquad\\sqrt[n]{a^n}=\\begin{cases}a & n\\text{ impar}\\\\ |a| & n\\text{ par}\\end{cases}",
-     "lectura": "Una raíz se puede escribir como potencia de exponente $\\dfrac mn$. Si el índice es par, la raíz de $a^n$ es $|a|$, porque el resultado de una raíz par no puede ser negativo."
+     "lectura": [
+      "$a$ es la base.",
+      "$n$ es el índice de la raíz y $m$ el exponente.",
+      "$|a|$ es el valor absoluto de $a$."
+     ]
     }
    ],
    "pasos": [
@@ -106,7 +114,10 @@
     {
      "titulo": "Multiplicación",
      "contenido": "\\sqrt[n]{a}\\cdot\\sqrt[n]{b}=\\sqrt[n]{a\\cdot b}",
-     "lectura": "Raíces del mismo índice $n$ se multiplican multiplicando las cantidades subradicales, porque $(ab)^{\\frac1n}=a^{\\frac1n}b^{\\frac1n}$."
+     "lectura": [
+      "$a$ y $b$ son las cantidades subradicales.",
+      "$n$ es el índice común."
+     ]
     }
    ],
    "pasos": [
@@ -152,7 +163,10 @@
     {
      "titulo": "División",
      "contenido": "\\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}=\\sqrt[n]{\\dfrac{a}{b}}\\qquad(b\\neq0)",
-     "lectura": "Raíces del mismo índice $n$ se dividen dividiendo las cantidades subradicales ($b\\neq0$)."
+     "lectura": [
+      "$a$ y $b$ son las cantidades subradicales, con $b$ distinto de $0$.",
+      "$n$ es el índice común."
+     ]
     }
    ],
    "pasos": [
@@ -197,7 +211,11 @@
     {
      "titulo": "Extracción de factores",
      "contenido": "\\sqrt[n]{a^n\\cdot b}=a\\sqrt[n]{b}",
-     "lectura": "Si un factor de la cantidad subradical está elevado al índice $n$, sale de la raíz sin exponente. Así se simplifican raíces: $\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3$."
+     "lectura": [
+      "$a$ es el factor que sale de la raíz.",
+      "$b$ es lo que queda adentro.",
+      "$n$ es el índice."
+     ]
     }
    ],
    "pasos": [
@@ -245,7 +263,10 @@
     {
      "titulo": "Introducción de factores",
      "contenido": "a\\sqrt[n]{b}=\\sqrt[n]{a^n\\cdot b}\\qquad(a\\ge0)",
-     "lectura": "Para introducir un factor positivo $a$ dentro de la raíz, se eleva al índice $n$. Sirve para comparar raíces."
+     "lectura": [
+      "$a$ es el factor que entra a la raíz, mayor o igual que $0$.",
+      "$b$ es la cantidad subradical y $n$ el índice."
+     ]
     }
    ],
    "pasos": [
@@ -292,7 +313,10 @@
     {
      "titulo": "Raíces semejantes",
      "contenido": "p\\sqrt[n]{a}+q\\sqrt[n]{a}=(p+q)\\sqrt[n]{a}",
-     "lectura": "Las raíces \\textbf{semejantes} tienen el mismo índice y la misma cantidad subradical. Solo esas se suman, sumando sus coeficientes $p$ y $q$, como términos semejantes."
+     "lectura": [
+      "$p$ y $q$ son los coeficientes.",
+      "$\\sqrt[n]{a}$ es la raíz que comparten."
+     ]
     }
    ],
    "pasos": [
@@ -339,7 +363,9 @@
     {
      "titulo": "Productos notables",
      "contenido": "(a+b)^2=a^2+2ab+b^2\\qquad(a+b)(a-b)=a^2-b^2",
-     "lectura": "Son los mismos productos notables del álgebra, y se usan con raíces: por ejemplo, $(\\sqrt5+\\sqrt3)(\\sqrt5-\\sqrt3)=5-3=2$."
+     "lectura": [
+      "$a$ y $b$ son los términos, que pueden ser raíces."
+     ]
     }
    ],
    "pasos": [
@@ -385,7 +411,10 @@
     {
      "titulo": "Propiedades",
      "contenido": "\\sqrt[m]{\\sqrt[n]{a}}=\\sqrt[m\\cdot n]{a}\\qquad\\sqrt[n]{a^m}=\\sqrt[n\\cdot k]{a^{m\\cdot k}}",
-     "lectura": "Una raíz de raíz es una raíz con el producto de los índices. Si se multiplica el índice y el exponente por el mismo número $k$, la raíz no cambia; sirve para escribir raíces con igual índice."
+     "lectura": [
+      "$a$ es la cantidad subradical.",
+      "$m$ y $n$ son índices y $k$ un número natural."
+     ]
     }
    ],
    "pasos": [
@@ -434,7 +463,10 @@
     {
      "titulo": "Racionalización",
      "contenido": "\\dfrac{a}{\\sqrt{b}}=\\dfrac{a\\sqrt{b}}{b}\\qquad\\dfrac{a}{\\sqrt[n]{b^m}}=\\dfrac{a\\sqrt[n]{b^{n-m}}}{b}",
-     "lectura": "Racionalizar es eliminar la raíz del denominador. Se amplifica por la raíz que completa una potencia exacta: $\\sqrt b\\cdot\\sqrt b=b$, y $\\sqrt[n]{b^m}\\cdot\\sqrt[n]{b^{n-m}}=b$."
+     "lectura": [
+      "$a$ es el numerador.",
+      "$\\sqrt b$ o $\\sqrt[n]{b^m}$ es la raíz del denominador que se elimina."
+     ]
     }
    ],
    "pasos": [
@@ -481,7 +513,10 @@
     {
      "titulo": "Conjugado",
      "contenido": "\\dfrac{c}{\\sqrt{a}+\\sqrt{b}}\\cdot\\dfrac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{c\\left(\\sqrt{a}-\\sqrt{b}\\right)}{a-b}",
-     "lectura": "Si el denominador es una suma de raíces, se amplifica por su \\textbf{conjugado} (la misma expresión con el signo cambiado). Así el denominador queda como suma por diferencia, $a-b$, sin raíces."
+     "lectura": [
+      "$c$ es el numerador.",
+      "$\\sqrt a-\\sqrt b$ es el conjugado de $\\sqrt a+\\sqrt b$."
+     ]
     }
    ],
    "pasos": [

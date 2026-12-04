@@ -13,7 +13,10 @@
     {
      "titulo": "Múltiplo y divisor",
      "contenido": "a=b\\cdot k\\ \\Longrightarrow\\ a\\text{ es múltiplo de }b\\text{ y }b\\text{ es divisor de }a",
-     "lectura": "$a$, $b$ y $k$ son números naturales. Si $a$ se obtiene multiplicando $b$ por algún $k$, la división $a:b$ es exacta: $a$ es múltiplo de $b$ y $b$ es divisor de $a$. Por ejemplo, $12=3\\cdot4$."
+     "lectura": [
+      "$a$, $b$ y $k$ son números naturales.",
+      "$a$ es múltiplo de $b$ y $b$ es divisor de $a$."
+     ]
     }
    ],
    "pasos": [
@@ -61,7 +64,9 @@
     {
      "titulo": "Pares e impares",
      "contenido": "\\text{par: }2k\\qquad\\text{impar: }2k+1\\qquad(k=0,1,2,\\ldots)",
-     "lectura": "$k$ es cualquier número natural (incluido el $0$). Un número par es el doble de algún $k$; uno impar es un par más $1$."
+     "lectura": [
+      "$k$ es cualquier número natural, incluido el $0$."
+     ]
     }
    ],
    "pasos": [
@@ -111,7 +116,9 @@
     {
      "titulo": "Divisibilidad",
      "contenido": "a\\text{ es divisible por }b\\iff a=b\\cdot k\\text{ con }k\\text{ natural}",
-     "lectura": "Que $a$ sea divisible por $b$ significa que la división $a:b$ es exacta, es decir, que existe un natural $k$ con $a=b\\cdot k$."
+     "lectura": [
+      "$a$ es el número que se divide, $b$ el divisor y $k$ el cociente exacto."
+     ]
     }
    ],
    "pasos": [
@@ -160,7 +167,9 @@
     {
      "titulo": "Criterio combinado",
      "contenido": "\\text{divisible por }b\\text{ y por }c\\text{, con }\\mathrm{MCD}(b,c)=1\\ \\Rightarrow\\ \\text{divisible por }b\\cdot c",
-     "lectura": "$b$ y $c$ deben ser \\textbf{primos entre sí} (sin divisores comunes salvo el $1$, es decir, $\\mathrm{MCD}(b,c)=1$). Por ejemplo, si un número es divisible por $2$ y por $3$, lo es por $6$. Con $2$ y $4$ no funciona, porque comparten el factor $2$."
+     "lectura": [
+      "$b$ y $c$ son números primos entre sí: su único divisor común es el $1$."
+     ]
     }
    ],
    "pasos": [
@@ -298,7 +307,10 @@
     {
      "titulo": "MCD y m.c.m.",
      "contenido": "\\mathrm{MCD}(a,b)=\\text{mayor divisor común}\\qquad \\mathrm{m.c.m.}(a,b)=\\text{menor múltiplo común distinto de }0",
-     "lectura": "$a$ y $b$ son números naturales. El $\\mathrm{MCD}$ es el mayor número que divide a ambos; el $\\mathrm{m.c.m.}$ es el menor número, distinto de $0$, que es múltiplo de ambos."
+     "lectura": [
+      "$\\mathrm{MCD}$ es el máximo común divisor de $a$ y $b$.",
+      "$\\mathrm{m.c.m.}$ es el mínimo común múltiplo de $a$ y $b$."
+     ]
     }
    ],
    "pasos": [
@@ -347,7 +359,10 @@
     {
      "titulo": "Comprobación para dos números",
      "contenido": "\\mathrm{MCD}(a,b)\\cdot\\mathrm{m.c.m.}(a,b)=a\\cdot b",
-     "lectura": "Para dos números $a$ y $b$, el producto de su $\\mathrm{MCD}$ por su $\\mathrm{m.c.m.}$ es igual al producto de los números. Sirve para comprobar el cálculo o para encontrar uno conociendo el otro."
+     "lectura": [
+      "$a$ y $b$ son los dos números.",
+      "$\\mathrm{MCD}$ y $\\mathrm{m.c.m.}$ son su máximo común divisor y su mínimo común múltiplo."
+     ]
     }
    ],
    "pasos": [
@@ -402,7 +417,9 @@
     {
      "titulo": "Con factores primos",
      "contenido": "\\mathrm{MCD}:\\ \\text{primos comunes, menor exponente}\\qquad \\mathrm{m.c.m.}:\\ \\text{todos los primos, mayor exponente}",
-     "lectura": "Se descompone cada número en factores primos. El $\\mathrm{MCD}$ toma solo los primos que se repiten en ambos, con el menor exponente (lo que tienen en común); el $\\mathrm{m.c.m.}$ toma todos los primos, con el mayor exponente (lo necesario para ser múltiplo de ambos)."
+     "lectura": [
+      "Los factores primos son los primos que aparecen al descomponer cada número."
+     ]
     }
    ],
    "pasos": [
@@ -453,7 +470,9 @@
     {
      "titulo": "Primos entre sí",
      "contenido": "\\mathrm{MCD}(a,b)=1\\ \\Rightarrow\\ \\mathrm{m.c.m.}(a,b)=a\\cdot b",
-     "lectura": "Si $a$ y $b$ no tienen divisores comunes salvo el $1$, no comparten factores primos, y su menor múltiplo común es simplemente su producto. Por ejemplo, $\\mathrm{m.c.m.}(4,9)=36$."
+     "lectura": [
+      "$a$ y $b$ son primos entre sí: no tienen divisores comunes salvo el $1$."
+     ]
     }
    ],
    "pasos": [

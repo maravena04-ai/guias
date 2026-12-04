@@ -56,7 +56,9 @@
     {
      "titulo": "Probabilidad experimental",
      "contenido": "P(A)\\approx\\dfrac{\\text{veces que ocurre }A}{\\text{número de repeticiones}}",
-     "lectura": "Se repite el experimento muchas veces y se divide cuántas veces ocurrió el evento $A$ por el total de repeticiones. El resultado es una aproximación ($\\approx$) a la probabilidad, que mejora mientras más repeticiones se hagan."
+     "lectura": [
+      "$P(A)$ es la probabilidad del evento $A$, que se aproxima repitiendo el experimento muchas veces."
+     ]
     }
    ],
    "pasos": [
@@ -106,7 +108,11 @@
     {
      "titulo": "Regla de Laplace",
      "contenido": "P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}",
-     "lectura": "Los \\textbf{casos favorables} son los resultados en que ocurre $A$ y los \\textbf{casos posibles} son todos los resultados. Solo se puede usar si todos los resultados tienen la misma posibilidad de ocurrir (dado o moneda sin trucos)."
+     "lectura": [
+      "$P(A)$ es la probabilidad del evento $A$.",
+      "Los casos favorables son los resultados en que ocurre $A$.",
+      "Los casos posibles son todos los resultados del experimento."
+     ]
     }
    ],
    "pasos": [
@@ -159,7 +165,10 @@
     {
      "titulo": "Rango y evento contrario",
      "contenido": "0\\le P(A)\\le1\\qquad P(\\text{no }A)=1-P(A)",
-     "lectura": "Una probabilidad vale entre $0$ (evento imposible) y $1$ (evento seguro). Como $A$ y «no $A$» juntos cubren todos los casos, sus probabilidades suman $1$; por eso $P(\\text{no }A)=1-P(A)$."
+     "lectura": [
+      "$P(A)$ es la probabilidad de $A$: $0$ si es imposible y $1$ si es seguro.",
+      "$P(\\text{no }A)$ es la probabilidad de que $A$ no ocurra."
+     ]
     }
    ],
    "pasos": [
@@ -209,7 +218,9 @@
     {
      "titulo": "Resultados en dos etapas",
      "contenido": "\\text{total}=(\\text{resultados de la 1.ª})\\cdot(\\text{resultados de la 2.ª})",
-     "lectura": "Si la primera etapa tiene $m$ resultados y por cada uno la segunda tiene $n$, en total hay $m\\cdot n$ resultados (principio multiplicativo). Por ejemplo, moneda y dado: $2\\cdot6=12$."
+     "lectura": [
+      "Cada etapa aporta sus resultados posibles; el total es su producto."
+     ]
     }
    ],
    "pasos": [
@@ -304,7 +315,10 @@
     {
      "titulo": "Veces esperadas",
      "contenido": "\\text{veces esperadas}=P(A)\\cdot\\text{repeticiones}",
-     "lectura": "$P(A)$ es la probabilidad del evento y «repeticiones» es cuántas veces se hace el experimento. Si un evento ocurre la cuarta parte de las veces, en $100$ repeticiones se espera que ocurra unas $25$ veces; no es seguro, es lo esperable."
+     "lectura": [
+      "$P(A)$ es la probabilidad del evento.",
+      "Las repeticiones son las veces que se hace el experimento."
+     ]
     }
    ],
    "pasos": [

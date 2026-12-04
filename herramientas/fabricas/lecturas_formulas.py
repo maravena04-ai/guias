@@ -1,8 +1,9 @@
 """lecturas_formulas.py · Agrega a cada fórmula de la teoría su «lectura»: qué es cada letra y por qué la fórmula es así.
 
 Pedido del docente (04-12-2026): «las fórmulas no queden sueltas y queden con su respectiva definición». Cada
-recuadro de fórmula de las guías teórico-prácticas (7° básico a 4° medio) lleva debajo una explicación breve, en
-lenguaje del estudiante. Las lecturas están en lecturas_formulas.json, redactadas a mano, con esta clave:
+recuadro de fórmula de las guías teórico-prácticas (7° básico a 4° medio) lleva debajo una línea natural por cada
+símbolo («$a$ es cuánto se mueve el punto en horizontal.»), sin párrafos ni «¿por qué?» (pedido del mismo día:
+«no quiero que salga el porqué, quiero que sea natural»). Cada lectura es una lista de líneas. Las lecturas están en lecturas_formulas.json, redactadas a mano, con esta clave:
   <subtema>|<k>  definición k de teoria_ampliada.json  → campo «lectura» de esa definición
   <subtema>|R    recuadro de teoria.json                → campo «lectura» del recuadro
   <subtema>|D    fórmula «En resumen» de teoria.json    → campo «definicion_lectura» del bloque
@@ -36,6 +37,7 @@ def main():
             for k, df in enumerate(bl.get("definiciones", [])):
                 x = LECT.get(f"{bl['subtema']}|{k}")
                 if not x:
+                    puestas += df.pop("lectura", None) is not None  # ya no lleva lectura
                     continue
                 if x["formula"] != df["contenido"]:
                     cambiadas.append(f"{bl['subtema']}|{k}")
@@ -50,6 +52,10 @@ def main():
                                         ("M", "recordemos_lectura", bl.get("recordemos"))):
                 x = LECT.get(f"{s}|{suf}")
                 if not x:
+                    if suf == "R" and bl.get("recuadro"):
+                        puestas += bl["recuadro"].pop("lectura", None) is not None
+                    elif campo:
+                        puestas += bl.pop(campo, None) is not None
                     continue
                 if x["formula"] != formula:
                     cambiadas.append(f"{s}|{suf}")

@@ -13,7 +13,11 @@
     {
      "titulo": "Rangos",
      "contenido": "\\text{Rango}=x_{\\max}-x_{\\min}\\qquad RIC=Q_3-Q_1",
-     "lectura": "El \\textbf{rango} es la distancia entre el dato mayor y el menor. El \\textbf{rango intercuartílico} ($RIC$) es la distancia entre el tercer cuartil $Q_3$ y el primero $Q_1$: mide la dispersión del $50\\%$ central y no lo afectan los datos extremos."
+     "lectura": [
+      "$x_{\\max}$ y $x_{\\min}$ son el dato mayor y el menor.",
+      "$RIC$ es el rango intercuartílico.",
+      "$Q_1$ y $Q_3$ son el primer y el tercer cuartil."
+     ]
     }
    ],
    "pasos": [
@@ -59,7 +63,10 @@
     {
      "titulo": "Desviación media",
      "contenido": "DM=\\dfrac{\\sum|x_i-\\bar x|}{n}",
-     "lectura": "$x_i$ son los datos, $\\bar x$ su media y $n$ cuántos son. Se promedian las distancias de cada dato a la media; se usa el valor absoluto porque, sin él, las diferencias positivas y negativas se cancelarían."
+     "lectura": [
+      "$DM$ es la desviación media.",
+      "$x_i$ son los datos, $\\bar x$ su media y $n$ cuántos son."
+     ]
     }
    ],
    "pasos": [
@@ -105,7 +112,10 @@
     {
      "titulo": "Varianza",
      "contenido": "\\sigma^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n}=\\dfrac{\\sum x_i^2}{n}-\\bar x^2",
-     "lectura": "$\\sigma^2$ es la varianza: el promedio de los cuadrados de las desviaciones de cada dato respecto de la media $\\bar x$. Se elevan al cuadrado para que no se cancelen. La segunda forma (promedio de los cuadrados menos el cuadrado de la media) da lo mismo y suele ser más rápida."
+     "lectura": [
+      "$\\sigma^2$ es la varianza.",
+      "$x_i$ son los datos, $\\bar x$ su media y $n$ cuántos son."
+     ]
     }
    ],
    "pasos": [
@@ -152,7 +162,10 @@
     {
      "titulo": "Desviación estándar",
      "contenido": "\\sigma=\\sqrt{\\sigma^2}",
-     "lectura": "La desviación estándar $\\sigma$ es la raíz de la varianza. Se usa porque queda en las mismas unidades que los datos: indica cuánto se alejan, en promedio, los datos de la media."
+     "lectura": [
+      "$\\sigma$ es la desviación estándar.",
+      "$\\sigma^2$ es la varianza."
+     ]
     }
    ],
    "pasos": [
@@ -197,7 +210,11 @@
     {
      "titulo": "Varianza con frecuencias",
      "contenido": "\\sigma^2=\\dfrac{\\sum f_i(x_i-\\bar x)^2}{n}=\\dfrac{\\sum f_ix_i^2}{n}-\\bar x^2",
-     "lectura": "$x_i$ es cada valor, $f_i$ su frecuencia, $n$ el total de datos y $\\bar x$ la media. Es la misma varianza, pero cada desviación se cuenta tantas veces como se repite el valor."
+     "lectura": [
+      "$\\sigma^2$ es la varianza.",
+      "$x_i$ es cada valor y $f_i$ su frecuencia.",
+      "$\\bar x$ es la media y $n$ el total de datos."
+     ]
     }
    ],
    "pasos": [
@@ -244,7 +261,10 @@
     {
      "titulo": "Coeficiente de variación",
      "contenido": "CV=\\dfrac{\\sigma}{\\bar x}\\cdot100\\%",
-     "lectura": "$\\sigma$ es la desviación estándar y $\\bar x$ la media. El $CV$ mide la dispersión en relación con la media, en porcentaje; sirve para comparar grupos con medias o unidades distintas."
+     "lectura": [
+      "$CV$ es el coeficiente de variación.",
+      "$\\sigma$ es la desviación estándar y $\\bar x$ la media."
+     ]
     }
    ],
    "pasos": [
@@ -289,7 +309,9 @@
     {
      "titulo": "Criterio",
      "contenido": "\\text{misma media: menor }\\sigma\\Rightarrow\\text{más regularidad}",
-     "lectura": "Si dos grupos tienen la misma media, el de menor desviación estándar $\\sigma$ tiene los datos más concentrados: es más regular o parejo."
+     "lectura": [
+      "$\\sigma$ es la desviación estándar."
+     ]
     }
    ],
    "pasos": [

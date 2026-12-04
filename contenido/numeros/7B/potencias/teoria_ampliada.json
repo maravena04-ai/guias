@@ -13,7 +13,10 @@
     {
      "titulo": "Potencia",
      "contenido": "a^n=\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ factores}}\\qquad\\ a:\\text{ base}\\quad n:\\text{ exponente}",
-     "lectura": "$a$ es la \\textbf{base} (el factor que se repite) y $n$ el \\textbf{exponente} (cuántas veces se repite). Por ejemplo, $2^3=2\\cdot2\\cdot2=8$, no $2\\cdot3$."
+     "lectura": [
+      "$a$ es la base: el número que se multiplica.",
+      "$n$ es el exponente: cuántas veces se usa como factor."
+     ]
     }
    ],
    "pasos": [
@@ -62,7 +65,9 @@
     {
      "titulo": "Potencias de base 10",
      "contenido": "10^n=1\\underbrace{00\\dots0}_{n\\text{ ceros}}",
-     "lectura": "$n$ es el exponente. Cada factor $10$ agrega un cero, así que $10^n$ es un $1$ seguido de $n$ ceros."
+     "lectura": [
+      "$n$ es el exponente: la cantidad de ceros que tiene el número."
+     ]
     }
    ],
    "pasos": [
@@ -109,7 +114,9 @@
     {
      "titulo": "Exponente cero",
      "contenido": "10^0=1",
-     "lectura": "Cada vez que el exponente baja en $1$ se divide por $10$: $10^2=100$, $10^1=10$ y $10^0=1$."
+     "lectura": [
+      "Cuando el exponente es $0$, la potencia de $10$ vale $1$."
+     ]
     }
    ],
    "pasos": [
@@ -158,7 +165,10 @@
     {
      "titulo": "Valor de una cifra",
      "contenido": "\\text{valor}=\\text{cifra}\\cdot10^{\\,n}\\qquad(n=0\\text{ unidades},\\ n=1\\text{ decenas},\\ n=2\\text{ centenas},\\ \\dots)",
-     "lectura": "Una cifra vale distinto según su posición. $n$ indica la posición contando desde las unidades ($n=0$), y el valor de la cifra es la cifra multiplicada por $10^n$."
+     "lectura": [
+      "La cifra es el dígito.",
+      "$n$ indica su posición: $0$ para las unidades, $1$ para las decenas, y así."
+     ]
     }
    ],
    "pasos": [
@@ -207,7 +217,9 @@
     {
      "titulo": "Descomposición",
      "contenido": "3{.}405=3\\cdot10^3+4\\cdot10^2+0\\cdot10^1+5\\cdot10^0",
-     "lectura": "Cada cifra se multiplica por la potencia de $10$ de su posición: $3$ unidades de mil, $4$ centenas, $0$ decenas y $5$ unidades."
+     "lectura": [
+      "Cada cifra se multiplica por la potencia de $10$ de su posición."
+     ]
     }
    ],
    "pasos": [
@@ -295,7 +307,10 @@
     {
      "titulo": "Multiplicar por $10^n$",
      "contenido": "a\\cdot10^n:\\ \\text{la coma avanza }n\\text{ lugares a la derecha}",
-     "lectura": "$n$ es el exponente. Multiplicar por $10$ hace cada cifra diez veces mayor, así que la coma se corre un lugar a la derecha por cada factor $10$."
+     "lectura": [
+      "$a$ es el número.",
+      "$n$ es cuántos lugares avanza la coma hacia la derecha."
+     ]
     }
    ],
    "pasos": [
@@ -341,7 +356,10 @@
     {
      "titulo": "Dividir por $10^n$",
      "contenido": "a:10^n:\\ \\text{la coma retrocede }n\\text{ lugares a la izquierda}",
-     "lectura": "$n$ es el exponente. Dividir por $10$ hace cada cifra diez veces menor, así que la coma se corre un lugar a la izquierda por cada $10$."
+     "lectura": [
+      "$a$ es el número.",
+      "$n$ es cuántos lugares retrocede la coma hacia la izquierda."
+     ]
     }
    ],
    "pasos": [
@@ -389,7 +407,9 @@
     {
      "titulo": "Propiedades",
      "contenido": "10^m\\cdot10^n=10^{m+n}\\qquad\\qquad10^m:10^n=10^{m-n}\\ \\ (m\\geq n)",
-     "lectura": "$m$ y $n$ son exponentes. Al multiplicar potencias de igual base se juntan todos los factores, por eso se suman los exponentes; al dividir se cancelan factores, por eso se restan."
+     "lectura": [
+      "$m$ y $n$ son los exponentes de las potencias de $10$."
+     ]
     }
    ],
    "pasos": [
@@ -438,7 +458,10 @@
     {
      "titulo": "Notación científica",
      "contenido": "a\\cdot10^n,\\qquad1\\leq a<10",
-     "lectura": "$a$ es un número mayor o igual que $1$ y menor que $10$, y $n$ un exponente entero. Así se escriben números muy grandes o muy pequeños de forma corta: $3.000.000=3\\cdot10^6$."
+     "lectura": [
+      "$a$ es un número mayor o igual que $1$ y menor que $10$.",
+      "$n$ es un exponente entero."
+     ]
     }
    ],
    "pasos": [
@@ -487,7 +510,10 @@
     {
      "titulo": "Comparación",
      "contenido": "a\\cdot10^m>b\\cdot10^n\\ \\text{si }m>n;\\qquad\\text{si }m=n,\\ \\text{se comparan }a\\text{ y }b",
-     "lectura": "En notación científica, el exponente indica el orden de magnitud, así que manda primero: gana el de mayor exponente. Solo si los exponentes son iguales se comparan los números $a$ y $b$."
+     "lectura": [
+      "$a$ y $b$ son los números en notación científica.",
+      "$m$ y $n$ son sus exponentes."
+     ]
     }
    ],
    "pasos": [

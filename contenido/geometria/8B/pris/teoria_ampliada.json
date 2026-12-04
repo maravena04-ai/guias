@@ -13,7 +13,11 @@
     {
      "titulo": "Fórmula de Euler",
      "contenido": "C+V=A+2",
-     "lectura": "$C$ es el número de caras, $V$ el de vértices y $A$ el de aristas. En todo poliedro convexo, caras más vértices es igual a aristas más dos; sirve para comprobar un conteo o encontrar el dato que falta."
+     "lectura": [
+      "$C$ es el número de caras.",
+      "$V$ es el número de vértices.",
+      "$A$ es el número de aristas."
+     ]
     }
    ],
    "pasos": [
@@ -62,7 +66,10 @@
     {
      "titulo": "Área total",
      "contenido": "A_T=A_{\\text{bases}}+A_L",
-     "lectura": "$A_T$ es el área total: la suma de las áreas de las bases y del área lateral $A_L$ (las caras laterales). Es el área de su red completa."
+     "lectura": [
+      "$A_T$ es el área total.",
+      "$A_{\\text{bases}}$ es el área de las bases y $A_L$ el área lateral."
+     ]
     }
    ],
    "pasos": [
@@ -113,7 +120,9 @@
     {
      "titulo": "Equivalencias",
      "contenido": "1\\text{ cm}^3=1\\text{ mL}\\qquad1\\text{ dm}^3=1\\text{ L}\\qquad1\\text{ m}^3=1{.}000\\text{ L}",
-     "lectura": "Relacionan volumen y capacidad: un cubo de $1$ cm de arista contiene $1$ mL y uno de $1$ dm de arista, $1$ litro. Como $1$ m$^3$ tiene $1.000$ dm$^3$, contiene $1.000$ L."
+     "lectura": [
+      "mL es mililitro y L es litro."
+     ]
     }
    ],
    "pasos": [
@@ -162,7 +171,11 @@
     {
      "titulo": "Cubo y paralelepípedo",
      "contenido": "\\text{cubo: }A_T=6a^2,\\ V=a^3\\qquad\\text{paralelepípedo: }A_T=2(ab+ac+bc),\\ V=abc",
-     "lectura": "En el cubo, $a$ es la arista: tiene $6$ caras cuadradas de área $a^2$, y su volumen es $a\\cdot a\\cdot a$. En el paralelepípedo, $a$, $b$ y $c$ son el largo, el ancho y el alto: sus caras forman tres pares iguales ($ab$, $ac$, $bc$), y su volumen es el producto de las tres medidas."
+     "lectura": [
+      "$a$ es la arista del cubo.",
+      "$a$, $b$ y $c$ son el largo, el ancho y el alto del paralelepípedo.",
+      "$A_T$ es el área total y $V$ el volumen."
+     ]
     }
    ],
    "pasos": [
@@ -210,7 +223,11 @@
     {
      "titulo": "Prisma recto",
      "contenido": "A_L=P_B\\cdot h\\qquad A_T=2A_B+P_B\\cdot h\\qquad V=A_B\\cdot h",
-     "lectura": "$P_B$ es el perímetro de la base, $A_B$ su área y $h$ la altura del prisma. Las caras laterales, desplegadas, forman un rectángulo de base $P_B$ y altura $h$. El volumen es el área de la base por la altura, porque el prisma son capas de la base apiladas."
+     "lectura": [
+      "$P_B$ es el perímetro de la base y $A_B$ su área.",
+      "$h$ es la altura del prisma.",
+      "$A_L$ es el área lateral, $A_T$ el área total y $V$ el volumen."
+     ]
     }
    ],
    "pasos": [
@@ -259,7 +276,11 @@
     {
      "titulo": "Cilindro",
      "contenido": "A_L=2\\pi rh\\qquad A_T=2\\pi r^2+2\\pi rh\\qquad V=\\pi r^2h",
-     "lectura": "$r$ es el radio de la base y $h$ la altura. Al desenrollar el manto se obtiene un rectángulo de base $2\\pi r$ (el perímetro de la base) y altura $h$; el área total suma las dos bases circulares. El volumen es el área de la base, $\\pi r^2$, por la altura."
+     "lectura": [
+      "$r$ es el radio de la base.",
+      "$h$ es la altura del cilindro.",
+      "$A_L$ es el área lateral, $A_T$ el área total y $V$ el volumen."
+     ]
     }
    ],
    "pasos": [
@@ -308,7 +329,10 @@
     {
      "titulo": "Volumen compuesto",
      "contenido": "V=V_1+V_2\\qquad V=V_{\\text{total}}-V_{\\text{hueco}}",
-     "lectura": "Un cuerpo compuesto se divide en partes conocidas y se suman sus volúmenes ($V_1+V_2$); si tiene un hueco, se resta el volumen del hueco al del cuerpo completo."
+     "lectura": [
+      "$V_1$ y $V_2$ son los volúmenes de las partes.",
+      "$V_{\\text{hueco}}$ es el volumen de la parte vacía."
+     ]
     }
    ],
    "pasos": [
@@ -357,7 +381,9 @@
     {
      "titulo": "Decisión",
      "contenido": "\\text{cubrir}\\to A_T\\qquad\\text{llenar}\\to V",
-     "lectura": "Para cubrir o forrar se calcula el área total ($A_T$, en unidades cuadradas); para llenar, el volumen ($V$, en unidades cúbicas)."
+     "lectura": [
+      "$A_T$ es el área total y $V$ el volumen."
+     ]
     }
    ],
    "pasos": [

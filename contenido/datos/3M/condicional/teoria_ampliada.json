@@ -13,7 +13,9 @@
     {
      "titulo": "Probabilidad condicional en tablas",
      "contenido": "P(A\\mid B)=\\dfrac{\\text{casos de }A\\text{ y }B}{\\text{casos de }B}",
-     "lectura": "$P(A\\mid B)$ se lee «probabilidad de $A$ dado $B$»: la probabilidad de $A$ sabiendo que ocurrió $B$. En una tabla, solo se miran los casos de $B$ (su fila o columna), y de ellos se cuentan los que también son de $A$."
+     "lectura": [
+      "$P(A\\mid B)$ se lee «probabilidad de $A$ dado $B$»: la probabilidad de $A$ sabiendo que ocurrió $B$."
+     ]
     }
    ],
    "pasos": [
@@ -59,7 +61,11 @@
     {
      "titulo": "Probabilidad condicional",
      "contenido": "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}",
-     "lectura": "$P(A\\cap B)$ es la probabilidad de que ocurran ambos y $P(B)$ la de la condición, que debe ser mayor que $0$. Al saber que ocurrió $B$, los casos posibles se reducen a los de $B$; por eso se divide por $P(B)$."
+     "lectura": [
+      "$P(A\\mid B)$ es la probabilidad de $A$ sabiendo que ocurrió $B$.",
+      "$P(A\\cap B)$ es la probabilidad de que ocurran ambos.",
+      "$P(B)$ es la probabilidad de la condición."
+     ]
     }
    ],
    "pasos": [
@@ -104,7 +110,10 @@
     {
      "titulo": "Regla multiplicativa",
      "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\mid A)",
-     "lectura": "Para que ocurran $A$ y $B$, primero ocurre $A$ y luego $B$ sabiendo que ocurrió $A$; por eso se multiplican esas probabilidades. Es la fórmula de la probabilidad condicional despejada."
+     "lectura": [
+      "$P(A\\cap B)$ es la probabilidad de que ocurran $A$ y $B$.",
+      "$P(B\\mid A)$ es la probabilidad de $B$ sabiendo que ocurrió $A$."
+     ]
     }
    ],
    "pasos": [
@@ -151,7 +160,9 @@
     {
      "titulo": "Independencia",
      "contenido": "P(A\\mid B)=P(A)\\quad\\Longleftrightarrow\\quad P(A\\cap B)=P(A)\\cdot P(B)",
-     "lectura": "$A$ y $B$ son \\textbf{independientes} si saber que ocurrió $B$ no cambia la probabilidad de $A$. En ese caso, la probabilidad de que ocurran ambos es el producto de sus probabilidades."
+     "lectura": [
+      "$A$ y $B$ son independientes cuando saber que ocurrió uno no cambia la probabilidad del otro."
+     ]
     }
    ],
    "pasos": [
@@ -196,7 +207,10 @@
     {
      "titulo": "Probabilidad total",
      "contenido": "P(B)=P(A_1)\\,P(B\\mid A_1)+P(A_2)\\,P(B\\mid A_2)+\\cdots",
-     "lectura": "$A_1, A_2, \\dots$ son casos que no ocurren a la vez y cubren todas las posibilidades (como las ramas de un árbol). La probabilidad de $B$ suma lo que aporta cada caso: la probabilidad del caso por la de $B$ dentro de él."
+     "lectura": [
+      "$A_1, A_2, \\dots$ son los casos posibles, que no ocurren a la vez.",
+      "$P(B\\mid A_i)$ es la probabilidad de $B$ dentro de cada caso."
+     ]
     }
    ],
    "pasos": [
@@ -242,7 +256,10 @@
     {
      "titulo": "Teorema de Bayes",
      "contenido": "P(A_i\\mid B)=\\dfrac{P(A_i)\\,P(B\\mid A_i)}{P(B)}",
-     "lectura": "Permite «dar vuelta» una probabilidad condicional: conociendo $P(B\\mid A_i)$ se calcula $P(A_i\\mid B)$. El numerador es el camino del árbol que pasa por $A_i$ y llega a $B$; el denominador, la probabilidad total de $B$."
+     "lectura": [
+      "$A_i$ es uno de los casos posibles.",
+      "$P(A_i\\mid B)$ es la probabilidad de ese caso sabiendo que ocurrió $B$."
+     ]
     }
    ],
    "pasos": [
@@ -288,7 +305,9 @@
     {
      "titulo": "Cuidado",
      "contenido": "P(A\\mid B)\\ne P(B\\mid A)\\ \\text{en general}",
-     "lectura": "La probabilidad de $A$ dado $B$ no es la misma que la de $B$ dado $A$, porque se divide por casos distintos. Por ejemplo, casi todos los futbolistas profesionales son personas sanas, pero pocas personas sanas son futbolistas profesionales."
+     "lectura": [
+      "$P(A\\mid B)$ y $P(B\\mid A)$ son probabilidades condicionales distintas."
+     ]
     }
    ],
    "pasos": [

@@ -13,7 +13,10 @@
     {
      "titulo": "Unidad imaginaria",
      "contenido": "i^2=-1\\qquad\\sqrt{-a}=\\sqrt{a}\\cdot i\\quad(a>0)",
-     "lectura": "$i$ es la \\textbf{unidad imaginaria}: un número cuyo cuadrado es $-1$, que no existe en los reales. Con ella se pueden calcular raíces de números negativos: $\\sqrt{-9}=3i$."
+     "lectura": [
+      "$i$ es la unidad imaginaria: el número cuyo cuadrado es $-1$.",
+      "$a$ es un número positivo."
+     ]
     }
    ],
    "pasos": [
@@ -59,7 +62,10 @@
     {
      "titulo": "Ciclo de potencias",
      "contenido": "i^1=i\\qquad i^2=-1\\qquad i^3=-i\\qquad i^4=1\\qquad i^n=i^{\\,r},\\ r=n\\bmod4",
-     "lectura": "Las potencias de $i$ se repiten cada cuatro: $i$, $-1$, $-i$, $1$. Para calcular $i^n$ se usa el resto $r$ de dividir $n$ por $4$ ($n\\bmod4$ significa ese resto)."
+     "lectura": [
+      "$n$ es el exponente.",
+      "$r$ es el resto de dividir $n$ por $4$."
+     ]
     }
    ],
    "pasos": [
@@ -106,7 +112,10 @@
     {
      "titulo": "Igualdad",
      "contenido": "a+bi=c+di\\quad\\Longleftrightarrow\\quad a=c\\ \\text{ y }\\ b=d",
-     "lectura": "$a$ y $c$ son las partes reales y $b$ y $d$ las imaginarias. Dos complejos son iguales solo si coinciden en ambas partes; así una igualdad de complejos da dos ecuaciones."
+     "lectura": [
+      "$a$ y $c$ son las partes reales.",
+      "$b$ y $d$ son las partes imaginarias."
+     ]
     }
    ],
    "pasos": [
@@ -151,7 +160,10 @@
     {
      "titulo": "Plano complejo",
      "contenido": "z=a+bi\\ \\Leftrightarrow\\ (a,b)",
-     "lectura": "El complejo $z=a+bi$ se representa como el punto $(a,b)$ del plano: la parte real $a$ en el eje horizontal y la parte imaginaria $b$ en el vertical."
+     "lectura": [
+      "$z$ es el número complejo.",
+      "$a$ es la parte real y $b$ la parte imaginaria."
+     ]
     }
    ],
    "pasos": [
@@ -196,7 +208,10 @@
     {
      "titulo": "Adición y sustracción",
      "contenido": "(a+bi)\\pm(c+di)=(a\\pm c)+(b\\pm d)i",
-     "lectura": "Se suman (o restan) las partes reales entre sí y las imaginarias entre sí, como términos semejantes."
+     "lectura": [
+      "$a$ y $c$ son las partes reales.",
+      "$b$ y $d$ son las partes imaginarias."
+     ]
     }
    ],
    "pasos": [
@@ -242,7 +257,10 @@
     {
      "titulo": "Producto por real y por $i$",
      "contenido": "k(a+bi)=ka+kbi\\qquad i(a+bi)=-b+ai",
-     "lectura": "$k$ es un número real. Multiplicar por un real multiplica ambas partes. Multiplicar por $i$ usa $i^2=-1$; en el plano complejo equivale a girar el punto $90^\\circ$ en sentido antihorario."
+     "lectura": [
+      "$k$ es un número real.",
+      "$a$ es la parte real y $b$ la imaginaria."
+     ]
     }
    ],
    "pasos": [
@@ -288,7 +306,10 @@
     {
      "titulo": "Multiplicación",
      "contenido": "(a+bi)(c+di)=(ac-bd)+(ad+bc)i",
-     "lectura": "Se multiplica como un producto de binomios y se reemplaza $i^2=-1$: el producto $bi\\cdot di=bd\\,i^2$ se transforma en $-bd$ y pasa a la parte real."
+     "lectura": [
+      "$a$ y $c$ son las partes reales.",
+      "$b$ y $d$ son las partes imaginarias."
+     ]
     }
    ],
    "pasos": [
@@ -334,7 +355,9 @@
     {
      "titulo": "Conjugado",
      "contenido": "\\bar z=a-bi\\qquad z+\\bar z=2a\\qquad z\\cdot\\bar z=a^2+b^2",
-     "lectura": "El \\textbf{conjugado} $\\bar z$ de $z=a+bi$ tiene el signo de la parte imaginaria cambiado; en el plano es el reflejo de $z$ en el eje real. Al sumarlo con $z$ queda solo la parte real duplicada, y al multiplicarlos queda un número real positivo."
+     "lectura": [
+      "$\\bar z$ es el conjugado de $z$: el mismo número con la parte imaginaria de signo contrario."
+     ]
     }
    ],
    "pasos": [
@@ -381,7 +404,10 @@
     {
      "titulo": "Módulo",
      "contenido": "|z|=\\sqrt{a^2+b^2}=\\sqrt{z\\cdot\\bar z}\\qquad d(z,w)=|z-w|",
-     "lectura": "El \\textbf{módulo} $|z|$ es la distancia del punto $(a,b)$ al origen, y se calcula con Pitágoras. La distancia entre dos complejos $z$ y $w$ es el módulo de su diferencia."
+     "lectura": [
+      "$|z|$ es el módulo: la distancia del número al origen.",
+      "$d(z,w)$ es la distancia entre los complejos $z$ y $w$."
+     ]
     }
    ],
    "pasos": [
@@ -427,7 +453,9 @@
     {
      "titulo": "División",
      "contenido": "\\dfrac{a+bi}{c+di}=\\dfrac{(a+bi)(c-di)}{c^2+d^2}",
-     "lectura": "Para dividir se amplifica por el conjugado del denominador, $c-di$: el denominador se vuelve el número real $c^2+d^2$ y después se separan la parte real y la imaginaria."
+     "lectura": [
+      "$c-di$ es el conjugado del denominador."
+     ]
     }
    ],
    "pasos": [
@@ -473,7 +501,10 @@
     {
      "titulo": "Inverso",
      "contenido": "z^{-1}=\\dfrac{1}{z}=\\dfrac{\\bar z}{|z|^2}=\\dfrac{a-bi}{a^2+b^2}",
-     "lectura": "El inverso de $z$ (distinto de $0$) es $\\dfrac1z$. Se calcula amplificando por el conjugado, con lo que el denominador es $|z|^2=a^2+b^2$."
+     "lectura": [
+      "$z^{-1}$ es el inverso de $z$.",
+      "$\\bar z$ es su conjugado y $|z|$ su módulo."
+     ]
     }
    ],
    "pasos": [
@@ -519,7 +550,10 @@
     {
      "titulo": "Estrategias",
      "contenido": "az=b\\Rightarrow z=\\dfrac ba\\qquad z=x+yi\\ \\Rightarrow\\ \\text{igualar partes}",
-     "lectura": "Para despejar $z$ se divide (amplificando por el conjugado del divisor), o se escribe $z=x+yi$ y se igualan las partes reales e imaginarias de ambos lados."
+     "lectura": [
+      "$a$ y $b$ son números complejos.",
+      "$x$ e $y$ son la parte real y la imaginaria de $z$."
+     ]
     }
    ],
    "pasos": [
@@ -566,7 +600,10 @@
     {
      "titulo": "Fórmula general con $\\Delta<0$",
      "contenido": "x=\\dfrac{-b\\pm i\\sqrt{|\\Delta|}}{2a}",
-     "lectura": "$a$, $b$ y $c$ son los coeficientes y $\\Delta=b^2-4ac$ el discriminante. Si $\\Delta<0$, la raíz es de un negativo: $\\sqrt\\Delta=i\\sqrt{|\\Delta|}$. Las dos soluciones son complejas conjugadas."
+     "lectura": [
+      "$a$, $b$ y $c$ son los coeficientes.",
+      "$\\Delta$ es el discriminante, que aquí es negativo."
+     ]
     }
    ],
    "pasos": [

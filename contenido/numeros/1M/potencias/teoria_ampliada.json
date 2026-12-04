@@ -13,7 +13,10 @@
     {
      "titulo": "Signo de una potencia",
      "contenido": "(-a)^n=\\begin{cases}a^n & n\\text{ par}\\\\ -a^n & n\\text{ impar}\\end{cases}\\qquad -a^n=-(a^n)",
-     "lectura": "$a$ es un número positivo y $n$ el exponente. Una base negativa elevada a exponente par da positivo (los negativos se juntan de a pares), y a exponente impar da negativo. Cuidado: en $-a^n$ el exponente afecta solo a $a$, no al signo."
+     "lectura": [
+      "$a$ es un número positivo.",
+      "$n$ es el exponente."
+     ]
     }
    ],
    "pasos": [
@@ -63,7 +66,10 @@
     {
      "titulo": "Potencia de una fracción",
      "contenido": "\\left(\\dfrac{a}{b}\\right)^n=\\dfrac{a^n}{b^n},\\quad b\\neq0",
-     "lectura": "Para elevar una fracción se eleva el numerador y el denominador por separado, porque multiplicar fracciones es multiplicar numeradores y denominadores."
+     "lectura": [
+      "$a$ es el numerador y $b$ el denominador, distinto de $0$.",
+      "$n$ es el exponente."
+     ]
     }
    ],
    "pasos": [
@@ -111,7 +117,10 @@
     {
      "titulo": "Decimal como fracción",
      "contenido": "(0{,}a)^n=\\left(\\dfrac{a}{10}\\right)^n=\\dfrac{a^n}{10^n}",
-     "lectura": "Un decimal como $0{,}a$ (con una cifra decimal) es la fracción $\\dfrac a{10}$, así que su potencia es $a^n$ dividido por $10^n$."
+     "lectura": [
+      "$0{,}a$ es un decimal con una cifra después de la coma.",
+      "$n$ es el exponente."
+     ]
     }
    ],
    "pasos": [
@@ -160,7 +169,9 @@
     {
      "titulo": "Exponente cero",
      "contenido": "a^0=1,\\qquad a\\neq0\\qquad(0^0\\text{ no está definido})",
-     "lectura": "Por la división de potencias de igual base, $a^n:a^n=a^{n-n}=a^0$, y todo número dividido por sí mismo da $1$. Como no se puede dividir por cero, $0^0$ no está definido."
+     "lectura": [
+      "$a$ es la base, distinta de $0$."
+     ]
     }
    ],
    "pasos": [
@@ -207,7 +218,10 @@
     {
      "titulo": "Exponente negativo",
      "contenido": "a^{-n}=\\dfrac{1}{a^n}\\qquad\\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^n\\qquad(a,b\\neq0)",
-     "lectura": "Un exponente negativo indica el inverso: $a^{-n}$ es $1$ dividido por $a^n$. Sale de $a^0:a^n=a^{-n}$. Para una fracción, se da vuelta y el exponente queda positivo."
+     "lectura": [
+      "$a$ y $b$ son números distintos de $0$.",
+      "$n$ es el exponente."
+     ]
     }
    ],
    "pasos": [
@@ -255,7 +269,10 @@
     {
      "titulo": "Multiplicación",
      "contenido": "a^m\\cdot a^n=a^{m+n}\\qquad a^n\\cdot b^n=(a\\cdot b)^n",
-     "lectura": "Con igual base se suman los exponentes, porque se juntan los factores. Con igual exponente se multiplican las bases."
+     "lectura": [
+      "$a$ y $b$ son las bases.",
+      "$m$ y $n$ son los exponentes."
+     ]
     }
    ],
    "pasos": [
@@ -304,7 +321,10 @@
     {
      "titulo": "División",
      "contenido": "a^m:a^n=a^{m-n}\\qquad a^n:b^n=(a:b)^n",
-     "lectura": "Con igual base se restan los exponentes, porque se cancelan factores. Con igual exponente se dividen las bases."
+     "lectura": [
+      "$a$ y $b$ son las bases.",
+      "$m$ y $n$ son los exponentes."
+     ]
     }
    ],
    "pasos": [
@@ -353,7 +373,10 @@
     {
      "titulo": "Potencia de una potencia",
      "contenido": "\\left(a^m\\right)^n=a^{m\\cdot n}",
-     "lectura": "$\\left(a^m\\right)^n$ es multiplicar $n$ veces la potencia $a^m$: en total hay $m\\cdot n$ factores $a$."
+     "lectura": [
+      "$a$ es la base.",
+      "$m$ y $n$ son los exponentes."
+     ]
     }
    ],
    "pasos": [
@@ -445,7 +468,10 @@
     {
      "titulo": "Notación científica",
      "contenido": "a\\cdot10^{n},\\quad 1\\le a<10,\\quad n\\in\\mathbb{Z}",
-     "lectura": "$a$ es un número mayor o igual que $1$ y menor que $10$, y $n$ un entero. Con $n$ positivo se escriben números grandes; con $n$ negativo, números pequeños: $0{,}0003=3\\cdot10^{-4}$."
+     "lectura": [
+      "$a$ es un número mayor o igual que $1$ y menor que $10$.",
+      "$n$ es un número entero."
+     ]
     }
    ],
    "pasos": [
@@ -492,7 +518,10 @@
     {
      "titulo": "Operaciones",
      "contenido": "(a\\cdot10^m)(b\\cdot10^n)=(a\\cdot b)\\cdot10^{m+n}\\qquad\\dfrac{a\\cdot10^m}{b\\cdot10^n}=\\dfrac{a}{b}\\cdot10^{m-n}",
-     "lectura": "Se operan por separado los números $a$, $b$ y las potencias de $10$ (sumando o restando exponentes). Si el resultado queda fuera del rango entre $1$ y $10$, se ajusta el exponente."
+     "lectura": [
+      "$a$ y $b$ son los números que acompañan a las potencias de $10$.",
+      "$m$ y $n$ son los exponentes."
+     ]
     }
    ],
    "pasos": [
@@ -540,7 +569,11 @@
     {
      "titulo": "Modelo",
      "contenido": "N=C\\cdot k^{n}",
-     "lectura": "$C$ es la cantidad inicial, $k$ el factor por el que se multiplica en cada etapa y $n$ el número de etapas. Si $k>1$ la cantidad crece; si está entre $0$ y $1$, decrece."
+     "lectura": [
+      "$N$ es la cantidad después de $n$ etapas.",
+      "$C$ es la cantidad inicial.",
+      "$k$ es el factor por el que se multiplica en cada etapa."
+     ]
     }
    ],
    "pasos": [

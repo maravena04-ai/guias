@@ -13,7 +13,11 @@
     {
      "titulo": "Conjuntos numéricos",
      "contenido": "\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}\\qquad\\mathbb{I}\\subset\\mathbb{R}\\qquad\\mathbb{Q}\\cap\\mathbb{I}=\\varnothing",
-     "lectura": "$\\mathbb{N}$ son los naturales, $\\mathbb{Z}$ los enteros, $\\mathbb{Q}$ los racionales, $\\mathbb{I}$ los irracionales y $\\mathbb{R}$ los reales. Cada conjunto está dentro del siguiente ($\\subset$). Racionales e irracionales no tienen elementos en común ($\\varnothing$ es el conjunto vacío) y juntos forman los reales."
+     "lectura": [
+      "$\\mathbb{N}$ son los naturales, $\\mathbb{Z}$ los enteros, $\\mathbb{Q}$ los racionales, $\\mathbb{I}$ los irracionales y $\\mathbb{R}$ los reales.",
+      "$\\subset$ significa «está contenido en».",
+      "$\\varnothing$ es el conjunto vacío."
+     ]
     }
    ],
    "pasos": [
@@ -59,7 +63,10 @@
     {
      "titulo": "Ejemplos de la regla",
      "contenido": "0{,}\\overline{ab}=\\dfrac{ab}{99}\\qquad 0{,}a\\overline{b}=\\dfrac{ab-a}{90}",
-     "lectura": "$a$ y $b$ son dígitos. Si el período empieza justo después de la coma, el denominador lleva un $9$ por cada cifra del período. Si hay cifras antes del período, se resta la parte no periódica y se agrega un $0$ por cada una."
+     "lectura": [
+      "$a$ y $b$ son dígitos.",
+      "La raya sobre las cifras indica el período: las cifras que se repiten."
+     ]
     }
    ],
    "pasos": [
@@ -106,7 +113,10 @@
     {
      "titulo": "Irracionales",
      "contenido": "\\mathbb{I}:\\ \\text{decimales infinitos no periódicos}\\qquad\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}",
-     "lectura": "Los \\textbf{irracionales} ($\\mathbb{I}$) son los números cuya expansión decimal es infinita y no se repite, como $\\sqrt2$ o $\\pi$; no se pueden escribir como fracción. Junto con los racionales forman los \\textbf{reales} ($\\mathbb{R}$)."
+     "lectura": [
+      "$\\mathbb{I}$ son los números irracionales, como $\\sqrt2$ o $\\pi$.",
+      "$\\mathbb{R}$ son los números reales."
+     ]
     }
    ],
    "pasos": [
@@ -235,7 +245,10 @@
     {
      "titulo": "Criterio",
      "contenido": "a^2<n<b^2\\ \\Rightarrow\\ a<\\sqrt{n}<b\\qquad(a,b\\ge0)",
-     "lectura": "$a$ y $b$ son números no negativos y $n$ el número. Si $n$ está entre dos cuadrados, su raíz está entre las raíces de esos cuadrados; así se ubica una raíz no exacta entre dos números conocidos."
+     "lectura": [
+      "$n$ es el número del que se saca la raíz.",
+      "$a$ y $b$ son los números cuyos cuadrados encierran a $n$."
+     ]
     }
    ],
    "pasos": [
@@ -283,7 +296,9 @@
     {
      "titulo": "Construcción",
      "contenido": "\\sqrt{a^2+b^2}=\\text{hipotenusa del triángulo rectángulo de catetos }a\\text{ y }b",
-     "lectura": "$a$ y $b$ son los catetos. Por el teorema de Pitágoras, la hipotenusa mide $\\sqrt{a^2+b^2}$; así se puede dibujar con regla y compás un segmento que mide exactamente una raíz."
+     "lectura": [
+      "$a$ y $b$ son los catetos del triángulo rectángulo."
+     ]
     }
    ],
    "pasos": [
@@ -329,7 +344,10 @@
     {
      "titulo": "Paso de la espiral",
      "contenido": "\\left(\\sqrt{n}\\right)^2+1^2=n+1\\ \\Rightarrow\\ \\text{nueva hipotenusa}=\\sqrt{n+1}",
-     "lectura": "$n$ es un natural. En la espiral, cada triángulo tiene como catetos la hipotenusa anterior, $\\sqrt n$, y un segmento de largo $1$; por Pitágoras, la nueva hipotenusa mide $\\sqrt{n+1}$."
+     "lectura": [
+      "$n$ es un número natural.",
+      "$\\sqrt n$ es la hipotenusa anterior y $1$ el nuevo cateto."
+     ]
     }
    ],
    "pasos": [
@@ -376,7 +394,9 @@
     {
      "titulo": "Orden de raíces",
      "contenido": "0\\le a<b\\quad\\Longleftrightarrow\\quad\\sqrt{a}<\\sqrt{b}",
-     "lectura": "$a$ y $b$ son números no negativos. A mayor número, mayor raíz cuadrada; por eso se pueden ordenar raíces comparando las cantidades subradicales."
+     "lectura": [
+      "$a$ y $b$ son números mayores o iguales que $0$."
+     ]
     }
    ],
    "pasos": [
@@ -425,7 +445,10 @@
     {
      "titulo": "Promedio",
      "contenido": "a<b\\quad\\Longrightarrow\\quad a<\\dfrac{a+b}{2}<b",
-     "lectura": "$a$ y $b$ son dos números distintos. Su promedio está siempre entre ellos; así se encuentra un número entre dos números dados."
+     "lectura": [
+      "$a$ y $b$ son dos números distintos.",
+      "$\\dfrac{a+b}{2}$ es su promedio."
+     ]
     }
    ],
    "pasos": [
@@ -511,7 +534,9 @@
     {
      "titulo": "Error absoluto",
      "contenido": "E_a=\\left|\\,\\text{valor exacto}-\\text{valor aproximado}\\,\\right|",
-     "lectura": "El \\textbf{error absoluto} $E_a$ es la distancia entre el valor exacto y el aproximado; el valor absoluto hace que siempre sea positivo."
+     "lectura": [
+      "$E_a$ es el error absoluto: la distancia entre el valor exacto y el aproximado."
+     ]
     }
    ],
    "pasos": [

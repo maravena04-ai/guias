@@ -12,7 +12,10 @@
     {
      "titulo": "Porcentaje como factor",
      "contenido": "p\\%\\text{ de }C=\\dfrac{p}{100}\\cdot C",
-     "lectura": "$p$ es el porcentaje y $C$ la cantidad. El porcentaje funciona como un factor: $\\dfrac p{100}$ es el número por el que se multiplica $C$."
+     "lectura": [
+      "$p$ es el porcentaje.",
+      "$C$ es la cantidad."
+     ]
     }
    ],
    "pasos": [
@@ -60,7 +63,10 @@
     {
      "titulo": "Aumento porcentual",
      "contenido": "V_f=V_i\\cdot\\left(1+\\dfrac{p}{100}\\right)",
-     "lectura": "$V_i$ es el valor inicial, $V_f$ el final y $p$ el porcentaje de aumento. El valor final es el $100\\%$ más el $p\\%$ del inicial; por eso se multiplica por el factor $1+\\dfrac p{100}$ (por ejemplo, $1{,}2$ para un aumento del $20\\%$)."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el valor final.",
+      "$p$ es el porcentaje de aumento."
+     ]
     }
    ],
    "pasos": [
@@ -110,7 +116,10 @@
     {
      "titulo": "Disminución porcentual",
      "contenido": "V_f=V_i\\cdot\\left(1-\\dfrac{p}{100}\\right)",
-     "lectura": "$V_i$ es el valor inicial, $V_f$ el final y $p$ el porcentaje de disminución. Queda el $100\\%$ menos el $p\\%$; por eso se multiplica por el factor $1-\\dfrac p{100}$ (por ejemplo, $0{,}8$ para una rebaja del $20\\%$)."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el valor final.",
+      "$p$ es el porcentaje de disminución."
+     ]
     }
    ],
    "pasos": [
@@ -159,7 +168,9 @@
     {
      "titulo": "Del factor al porcentaje",
      "contenido": "k>1:\\ \\text{aumento de }(k-1)\\cdot100\\%\\qquad k<1:\\ \\text{disminución de }(1-k)\\cdot100\\%",
-     "lectura": "$k$ es el factor por el que se multiplicó. Si $k>1$ hubo un aumento, y lo que pasa de $1$ es el porcentaje; si $k<1$ hubo una disminución, y lo que falta para $1$ es el porcentaje. Por ejemplo, $k=0{,}85$ es una baja del $15\\%$."
+     "lectura": [
+      "$k$ es el factor por el que se multiplicó el valor inicial."
+     ]
     }
    ],
    "pasos": [
@@ -208,7 +219,9 @@
     {
      "titulo": "Variación porcentual",
      "contenido": "\\text{Variación}=\\dfrac{V_f-V_i}{V_i}\\cdot100\\%",
-     "lectura": "$V_i$ es el valor inicial y $V_f$ el final. Se divide el cambio $V_f-V_i$ por el valor inicial, porque el porcentaje se calcula siempre respecto de donde se partió. Si da negativo, es una disminución."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el valor final."
+     ]
     }
    ],
    "pasos": [
@@ -256,7 +269,10 @@
     {
      "titulo": "Valor inicial",
      "contenido": "V_i=\\dfrac{V_f}{1\\pm\\dfrac{p}{100}}",
-     "lectura": "$V_f$ es el valor final y $p$ el porcentaje. Si $V_f=V_i\\cdot$factor, se recupera $V_i$ dividiendo por el mismo factor: $+$ si hubo aumento y $-$ si hubo disminución."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el valor final.",
+      "$p$ es el porcentaje: se suma si hubo aumento y se resta si hubo disminución."
+     ]
     }
    ],
    "pasos": [
@@ -306,7 +322,11 @@
     {
      "titulo": "IVA",
      "contenido": "\\text{Total}=\\text{Neto}\\cdot1{,}19\\qquad\\text{Neto}=\\dfrac{\\text{Total}}{1{,}19}\\qquad\\text{IVA}=\\text{Total}-\\text{Neto}",
-     "lectura": "El IVA en Chile es el $19\\%$ del precio neto (sin impuesto). Por eso el total es el neto multiplicado por $1{,}19$, el neto se obtiene dividiendo el total por $1{,}19$, y el IVA es la diferencia."
+     "lectura": [
+      "Neto es el precio sin impuesto.",
+      "Total es el precio con IVA incluido.",
+      "IVA es el impuesto: el $19\\%$ del neto."
+     ]
     }
    ],
    "pasos": [
@@ -353,7 +373,10 @@
     {
      "titulo": "Variaciones sucesivas",
      "contenido": "V_f=V_i\\cdot\\left(1\\pm\\dfrac{p_1}{100}\\right)\\cdot\\left(1\\pm\\dfrac{p_2}{100}\\right)",
-     "lectura": "$p_1$ y $p_2$ son los porcentajes de cada cambio. Cada cambio se aplica sobre el valor que dejó el anterior, por eso se multiplican los factores. Dos cambios de $p_1\\%$ y $p_2\\%$ no equivalen a uno de $(p_1+p_2)\\%$."
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el valor final.",
+      "$p_1$ y $p_2$ son los porcentajes de cada cambio."
+     ]
     }
    ],
    "pasos": [
@@ -400,7 +423,12 @@
     {
      "titulo": "Interés simple",
      "contenido": "I=C\\cdot\\dfrac{r}{100}\\cdot t\\qquad\\qquad M=C+I",
-     "lectura": "$C$ es el capital inicial, $r$ la tasa de interés (porcentaje por período), $t$ el número de períodos e $I$ el interés ganado. En el interés simple, en cada período se gana lo mismo, el $r\\%$ del capital inicial. El monto $M$ es el capital más el interés."
+     "lectura": [
+      "$C$ es el capital inicial.",
+      "$r$ es la tasa de interés por período, en porcentaje.",
+      "$t$ es el número de períodos.",
+      "$I$ es el interés ganado y $M$ el monto final."
+     ]
     }
    ],
    "pasos": [
@@ -449,7 +477,12 @@
     {
      "titulo": "Interés compuesto",
      "contenido": "M=C\\cdot\\left(1+\\dfrac{r}{100}\\right)^{t}",
-     "lectura": "$C$ es el capital inicial, $r$ la tasa por período, $t$ el número de períodos y $M$ el monto final. En el interés compuesto los intereses se suman al capital y generan nuevos intereses: en cada período el monto se multiplica por $1+\\dfrac r{100}$, por eso aparece la potencia $t$."
+     "lectura": [
+      "$C$ es el capital inicial.",
+      "$r$ es la tasa de interés por período, en porcentaje.",
+      "$t$ es el número de períodos.",
+      "$M$ es el monto final."
+     ]
     }
    ],
    "pasos": [
@@ -498,7 +531,9 @@
     {
      "titulo": "Variación entre períodos",
      "contenido": "\\text{variación}=\\dfrac{V_{\\text{final}}-V_{\\text{inicial}}}{V_{\\text{inicial}}}\\cdot100\\%",
-     "lectura": "Se divide el cambio entre un período y otro por el valor del período inicial, y se multiplica por $100$ para expresarlo como porcentaje. Si da negativo, hubo una baja."
+     "lectura": [
+      "$V_{\\text{inicial}}$ y $V_{\\text{final}}$ son los valores al comienzo y al final del período."
+     ]
     }
    ],
    "pasos": [

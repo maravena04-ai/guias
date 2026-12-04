@@ -17,7 +17,10 @@
     {
      "titulo": "Función cuadrática",
      "contenido": "f(x)=ax^2+bx+c,\\quad a\\ne0",
-     "lectura": "$x$ es la variable y $a$, $b$, $c$ los coeficientes, con $a\\neq0$. Su gráfico es una \\textbf{parábola}: $a$ define hacia dónde abre y qué tan cerrada es, y $c$ dónde corta al eje $Y$."
+     "lectura": [
+      "$a$ es el coeficiente de $x^2$, distinto de $0$.",
+      "$b$ es el coeficiente de $x$ y $c$ el término libre."
+     ]
     }
    ],
    "ejemplos": [
@@ -65,7 +68,9 @@
     {
      "titulo": "Corte con el eje $Y$",
      "contenido": "(0,c)",
-     "lectura": "La parábola corta al eje $Y$ cuando $x=0$, y en ese punto $f(0)=c$: el término libre."
+     "lectura": [
+      "$c$ es el término libre de la función."
+     ]
     }
    ],
    "ejemplos": [
@@ -113,7 +118,10 @@
     {
      "titulo": "Ceros de la función",
      "contenido": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
-     "lectura": "Los ceros son los valores de $x$ donde $f(x)=0$, es decir, donde la parábola corta al eje $X$. Se obtienen con la fórmula general de la ecuación $ax^2+bx+c=0$."
+     "lectura": [
+      "$a$, $b$ y $c$ son los coeficientes de la función.",
+      "Los ceros son los valores de $x$ donde la parábola corta al eje $X$."
+     ]
     }
    ],
    "pasos_titulo": "Pasos para hallar los cortes con el eje X",
@@ -162,7 +170,9 @@
     {
      "titulo": "Discriminante y gráfica",
      "contenido": "\\Delta>0:\\ \\text{dos puntos};\\quad \\Delta=0:\\ \\text{tangente};\\quad \\Delta<0:\\ \\text{no corta}",
-     "lectura": "$\\Delta=b^2-4ac$ indica cuántos ceros tiene la función: si es positivo, la parábola corta al eje $X$ en dos puntos; si es cero, lo toca en un punto (el vértice); si es negativo, no lo corta."
+     "lectura": [
+      "$\\Delta=b^2-4ac$ es el discriminante."
+     ]
     }
    ],
    "ejemplos": [
@@ -212,7 +222,10 @@
     {
      "titulo": "Vértice",
      "contenido": "V=\\left(\\dfrac{-b}{2a},\\,f\\left(\\dfrac{-b}{2a}\\right)\\right)",
-     "lectura": "$a$ y $b$ son los coeficientes de la función. El vértice $V$ es el punto más bajo o más alto de la parábola. Su abscisa $-\\dfrac b{2a}$ es el punto medio entre los ceros; su ordenada se obtiene evaluando la función en esa abscisa."
+     "lectura": [
+      "$V$ es el vértice: el punto más alto o más bajo de la parábola.",
+      "$a$ y $b$ son los coeficientes de la función."
+     ]
     }
    ],
    "pasos": [
@@ -263,7 +276,9 @@
     {
      "titulo": "Eje de simetría",
      "contenido": "x=\\dfrac{-b}{2a}",
-     "lectura": "La parábola es simétrica respecto de la recta vertical que pasa por su vértice; esa recta tiene ecuación $x=-\\dfrac b{2a}$."
+     "lectura": [
+      "$a$ y $b$ son los coeficientes de la función."
+     ]
     }
    ],
    "ejemplos": [
@@ -312,7 +327,9 @@
     {
      "titulo": "Valor extremo",
      "contenido": "a>0:\\ \\text{mínimo}\\ f\\!\\left(-\\dfrac{b}{2a}\\right)\\qquad a<0:\\ \\text{máximo}\\ f\\!\\left(-\\dfrac{b}{2a}\\right)",
-     "lectura": "Si $a>0$ la parábola abre hacia arriba y el vértice es su punto más bajo: la función alcanza un \\textbf{mínimo}. Si $a<0$ abre hacia abajo y alcanza un \\textbf{máximo}. Ese valor se obtiene evaluando en $-\\dfrac b{2a}$."
+     "lectura": [
+      "$a$ es el coeficiente de $x^2$: si es positivo la parábola abre hacia arriba, y si es negativo, hacia abajo."
+     ]
     }
    ],
    "ejemplos": [
@@ -363,7 +380,10 @@
     {
      "titulo": "Dominio y recorrido",
      "contenido": "\\mathrm{Dom}\\,f=\\mathbb{R}\\qquad a>0:\\ \\mathrm{Rec}\\,f=\\left[k,+\\infty\\right[\\qquad a<0:\\ \\mathrm{Rec}\\,f=\\left]-\\infty,k\\right]",
-     "lectura": "Toda $x$ real se puede reemplazar, por eso el dominio es $\\mathbb{R}$. $k$ es la ordenada del vértice: si la parábola abre hacia arriba toma valores desde $k$ hacia arriba; si abre hacia abajo, desde $k$ hacia abajo."
+     "lectura": [
+      "$\\mathrm{Dom}\\,f$ es el dominio y $\\mathrm{Rec}\\,f$ el recorrido.",
+      "$k$ es la ordenada del vértice."
+     ]
     }
    ],
    "ejemplos": [
@@ -411,7 +431,9 @@
     {
      "titulo": "Efecto de $a$",
      "contenido": "|a|>1:\\ \\text{más cerrada}\\qquad0<|a|<1:\\ \\text{más abierta}\\qquad a<0:\\ \\text{abre hacia abajo}",
-     "lectura": "$a$ es el coeficiente de $x^2$. Mientras mayor es $|a|$, más rápido crecen los valores y más cerrada es la parábola; si $|a|$ es menor que $1$, es más abierta. El signo de $a$ indica si abre hacia arriba o hacia abajo."
+     "lectura": [
+      "$a$ es el coeficiente de $x^2$."
+     ]
     }
    ],
    "ejemplos": [
@@ -462,7 +484,10 @@
     {
      "titulo": "Forma canónica",
      "contenido": "f(x)=a(x-h)^2+k\\qquad V(h,k)",
-     "lectura": "$(h,k)$ son las coordenadas del vértice $V$ y $a$ el coeficiente principal. Esta forma muestra la parábola $y=ax^2$ trasladada $h$ unidades en horizontal y $k$ en vertical, y permite leer el vértice directamente."
+     "lectura": [
+      "$a$ es el coeficiente de $x^2$.",
+      "$(h,k)$ son las coordenadas del vértice $V$."
+     ]
     }
    ],
    "pasos": [

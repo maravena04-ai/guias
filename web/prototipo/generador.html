@@ -416,7 +416,7 @@ body.dis .nav .pildora{display:none}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
 .pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
 .pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}.perr{font-size:9pt;color:#7F1D1D}
-.plec{font-size:9pt;line-height:1.35;color:#333;margin-top:2px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
+.plec{font-size:9.8pt;line-height:1.4;color:#222;margin-top:3px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
@@ -1002,9 +1002,9 @@ function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 // Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
 // Teoría de la teórico-práctica, en el mismo orden que el PDF (editorial.py): explicación, ilustración, fórmulas con su
-// lectura (qué es cada letra y por qué, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.
+// lectura (una línea natural por símbolo, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.
 // Sin teoría ampliada se usa el bloque base.
-function pvCaja(cls,tit,f,lec,svgs){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${pvMath(f,true)}${lec?`<div class="plec">${pvTexto(lec,svgs)}</div>`:""}</div>`}
+function pvCaja(cls,tit,f,lec,svgs){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${pvMath(f,true)}${lec?`<div class="plec">${(Array.isArray(lec)?lec:[lec]).map(x=>`<div>${pvTexto(x,svgs)}</div>`).join("")}</div>`:""}</div>`}
 function pvTeoria(t,a,bl,B,svgs){a=a||{};const P=x=>bl.push(B(x)),ex=a.explicacion||(t.explicacion?[t.explicacion]:[]);
   (Array.isArray(ex)?ex:[ex]).forEach(x=>P(`<p>${pvTexto(x,svgs)}</p>`));
   if(a.lista)P(`<ul class="plis">${a.lista.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ul>`);

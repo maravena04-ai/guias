@@ -32,9 +32,12 @@ def color(cat):
 
 
 def _caja(entorno, titulo, formula, lectura=None):
-    """Recuadro de fórmula con su lectura debajo: qué es cada letra y por qué la fórmula es así (pedido del docente,
-    04-12-2026: «las fórmulas no queden sueltas»). La lectura viene de lecturas_formulas.py."""
-    pie = f"\\edlectura{{{L.tx(lectura)}}}" if lectura else ""
+    """Recuadro de fórmula con su lectura debajo: una línea natural por cada símbolo (pedido del docente, 04-12-2026:
+    «las fórmulas no queden sueltas», «que sea natural»). La lectura viene de lecturas_formulas.py."""
+    if isinstance(lectura, str):
+        lectura = [lectura]
+    # una línea natural por símbolo, sin viñetas: «$a$ es …»
+    pie = ("\\edlectura{" + "\\par ".join(L.tx(x) for x in lectura) + "}") if lectura else ""
     return (f"\\begin{{{entorno}}}{{{titulo}}}\\[\\begin{{gathered}}{L.tx(formula)}\\end{{gathered}}\\]{pie}"
             f"\\end{{{entorno}}}")
 
