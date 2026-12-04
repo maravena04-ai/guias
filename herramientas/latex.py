@@ -242,7 +242,46 @@ def alto_respuesta(e, ancho=1.0):
     holgado = MODO_ESPACIO != "optimizado"
     if _DIBUJA.search(enun):  # hay que dibujar: se respeta la estimación
         return max(est, 2.5) if holgado else est
-    return _alto_por_solucion(e, ancho, txt, _visible(enun), holgado, est)
+    a = _alto_por_solucion(e, ancho, txt, _visible(enun), holgado, est)
+    return max(a, _piso(e, txt, holgado)) if a else a
+
+
+# Piso de la cuadrícula (03-12-2026, pedido del docente: «no queda espacio para resolver»). La resolución del
+# solucionario es breve (muchas veces solo el resultado) y no refleja lo que el estudiante escribe, así que el alto
+# calculado desde ella nunca baja de este piso. Las respuestas de una palabra (identifica, clasifica, nombra, sin
+# cálculo ni justificación) conservan su renglón (pedido del 02-12-2026: «la concavidad no ocupa más de dos cuadraditos»).
+PISO_DIF = {"B": 2.0, "M": 2.5, "A": 3.0}
+_TRANSF = re.compile(r"\b(?:refleja|rota|gira|traslada|aplica)\b", re.I)
+_EJEMPLO = re.compile(r"ejemplo|contraejemplo|justific|explic|por qu[ée]|argument|demuestr|comprueb|verific", re.I)
+
+
+def _piso(e, txt, holgado):
+    sol = e.get("solucion") or ""
+    if _es_breve(e, txt):
+        return 1.0
+    p = PISO_DIF.get(e.get("dificultad"), 2.5)
+    if str(e.get("actividad", "")).startswith("problema"):
+        p += 0.5
+    if "{cases}" in (e.get("enunciado") or "") + sol:
+        p = max(p, 3.5)  # sistema de ecuaciones: se resuelve por sustitución, igualación o reducción
+    if _TRANSF.search(e.get("enunciado") or "") and re.search(r"\(-?\d", e.get("enunciado") or ""):
+        p = max(p, 2.5)  # transformar puntos del plano: se calcula o se bosqueja
+    if _EJEMPLO.search(txt):
+        p = max(p, 3.0)  # justificar o dar un ejemplo: la respuesta y el porqué
+    if not holgado:
+        p -= 0.5
+    return p
+
+
+def _es_breve(e, txt):
+    """Respuesta de una palabra o un dato: identifica, clasifica, nombra o completa, sin cálculo en la resolución
+    (lo que está fuera de \\ro) y sin pedir justificación. «¿Es…?» o «¿Son…?» no bastan: suelen pedir comprobar."""
+    if not _BREVE_ID.search(txt) or _OPERA.search(txt) or _EJEMPLO.search(txt):
+        return False
+    sol = MARCA_FIG.sub(" ", e.get("solucion") or "")
+    return (not _REL.search(sol) and len(_visible(sol)) <= 40 and sol.count("\\ro{") <= 1
+            and not re.search(r"\d,\d|\{,\}|frac", sol)  # un decimal o una fracción salen de una cuenta
+            and not str(e.get("actividad", "")).startswith("problema"))
 
 
 _RO = re.compile(r"\\ro\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}")
@@ -289,6 +328,8 @@ def _alto_por_solucion(e, ancho, txt, venun, holgado, est):
 
 _BREVE = re.compile(r"identific|\bindica|clasific|\bnombr|reconoc|concavidad|\bseñala|\bmarca|qu[ée] tipo|"
                     r"¿\s*es\s|¿\s*son\s|creciente o decreciente|verdadera o falsa|\bcompleta con\b", re.I)
+_BREVE_ID = re.compile(r"identific|\bindica|clasific|\bnombr|reconoc|concavidad|\bseñala|\bmarca|qu[ée] tipo|"
+                       r"creciente o decreciente|verdadera o falsa|\bcompleta con\b", re.I)
 _OPERA = re.compile(r"calcul|resuelv|reduc|efect[úu]a|desarroll|evalú|valoriza|simplific|factoriz|multiplic|"
                     r"divid|despej|\bhall|m[áa]xim|m[íi]nim|cu[áa]nto|para qu[ée] valor|qu[ée] valor|cu[áa]l es (?:el|la) (?:valor|medida|área|perímetro|volumen|altura|distancia|probabilidad)", re.I)
 
