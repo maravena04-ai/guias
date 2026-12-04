@@ -33,7 +33,7 @@ def guardar(ruta, d):
 def poner(dest, x, c_conc, c_lect):
     """Escribe (o quita, si x es None) el concepto y la lectura en el diccionario dest. Devuelve cuántos cambió."""
     n = 0
-    for campo, val in ((c_conc, (x or {}).get("concepto")), (c_lect, (x or {}).get("lectura"))):
+    for campo, val in ((c_conc, (x or {}).get("concepto")), (c_lect, (x or {}).get("lectura") or None)):
         if val is None:
             n += dest.pop(campo, None) is not None
         elif dest.get(campo) != val:
