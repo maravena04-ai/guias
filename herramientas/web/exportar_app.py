@@ -76,10 +76,14 @@ def exportar_eje(eje, F, R):
             for k in ("definicion", "recordemos"):
                 if b.get(k):
                     bl[k] = fw(b[k], d)
+                if b.get(k + "_concepto"):
+                    bl[k + "_concepto"] = tw(b[k + "_concepto"], d)
                 if b.get(k + "_lectura"):
                     bl[k + "_lectura"] = [tw(x, d) for x in _lista(b[k + "_lectura"])]
             if b.get("recuadro"):
                 bl["recuadro"] = {"titulo": tw(b["recuadro"].get("titulo", ""), d), "contenido": fw(b["recuadro"]["contenido"], d)}
+                if b["recuadro"].get("concepto"):
+                    bl["recuadro"]["concepto"] = tw(b["recuadro"]["concepto"], d)
                 if b["recuadro"].get("lectura"):
                     bl["recuadro"]["lectura"] = [tw(x, d) for x in _lista(b["recuadro"]["lectura"])]
             for k in ("importante", "observacion"):

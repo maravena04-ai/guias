@@ -30,7 +30,8 @@ CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas
                "columna_a", "columna_b", "pares", "habilidad", "errores")
 CAMPOS_EJ = ("id", "subtema", "actividad", "dificultad", "instruccion", "instruccion_original", "enunciado", "solucion",
              "figura", "ayuda", "seccion")
-CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "definicion_lectura", "recordemos", "recordemos_lectura",
+CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "definicion_lectura", "definicion_concepto", "recordemos",
+              "recordemos_lectura", "recordemos_concepto",
               "recuadro", "importante", "observacion", "ejemplos", "ilustracion")
 # teoría ampliada: la misma que usa el PDF de la teórico-práctica (editorial.py), para que la vista previa web muestre
 # la misma explicación, las fórmulas con su lectura, los pasos y los ejemplos resueltos paso a paso
@@ -91,6 +92,7 @@ def main():
                 if b.get("definicion") and (b["subtema"] in con_defs or L.definicion_redundante(b0)):
                     b.pop("definicion", None)
                     b.pop("definicion_lectura", None)
+                    b.pop("definicion_concepto", None)
         # ilustraciones con varios dibujos: un cuadro por dibujo, con su rótulo (ver ilustraciones.py)
         svg = {}
         cods = [m for b in datos.get("teo", []) for m in FIG.findall(b.get("ilustracion", ""))]

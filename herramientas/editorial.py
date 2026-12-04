@@ -31,14 +31,16 @@ def color(cat):
     return "ed-geometria"
 
 
-def _caja(entorno, titulo, formula, lectura=None):
-    """Recuadro de fórmula con su lectura debajo: una línea natural por cada símbolo (pedido del docente, 04-12-2026:
-    «las fórmulas no queden sueltas», «que sea natural»). La lectura viene de lecturas_formulas.py."""
+def _caja(entorno, titulo, formula, lectura=None, concepto=None):
+    """Recuadro de fórmula: primero la frase que define el concepto, después la fórmula y al final una línea natural
+    por cada símbolo (pedidos del docente, 04-12-2026: «las fórmulas no queden sueltas», «que sea natural», «no
+    defines nada, das la fórmula y después explicas»). Concepto y lectura vienen de lecturas_formulas.py."""
     if isinstance(lectura, str):
         lectura = [lectura]
     # una línea natural por símbolo, sin viñetas: «$a$ es …»
     pie = ("\\edlectura{" + "\\par ".join(L.tx(x) for x in lectura) + "}") if lectura else ""
-    return (f"\\begin{{{entorno}}}{{{titulo}}}\\[\\begin{{gathered}}{L.tx(formula)}\\end{{gathered}}\\]{pie}"
+    cab = f"\\edconcepto{{{L.tx(concepto)}}}" if concepto else ""
+    return (f"\\begin{{{entorno}}}{{{titulo}}}{cab}\\[\\begin{{gathered}}{L.tx(formula)}\\end{{gathered}}\\]{pie}"
             f"\\end{{{entorno}}}")
 
 
@@ -158,19 +160,19 @@ def _teoria(b, cab=""):
     if b.get("ilustracion"):
         t.append(r"\begin{center}" + L.tx(b["ilustracion"]) + r"\end{center}")
     t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in figs]
-    defs = [(d["titulo"], d["contenido"], d.get("lectura")) for d in a.get("definiciones", [])]
+    defs = [(d["titulo"], d["contenido"], d.get("lectura"), d.get("concepto")) for d in a.get("definiciones", [])]
     rec = b.get("recuadro")
     # un recuadro que repite la fórmula de una definición de la teoría ampliada no se muestra dos veces
-    if rec and not any(re.sub(r"\s", "", rec["contenido"]) == re.sub(r"\s", "", c) for _, c, _ in defs):
-        t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura")))
+    if rec and not any(re.sub(r"\s", "", rec["contenido"]) == re.sub(r"\s", "", c) for _, c, _, _ in defs):
+        t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura"), rec.get("concepto")))
     # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
     # sus propias definiciones o si solo repite lo que la explicación dijo sin expresar una relación
     if b.get("definicion") and not defs and not L.definicion_redundante(b):
-        t.append(_caja("edpropiedad", "En resumen", b["definicion"], b.get("definicion_lectura")))
-    for ti, c, lec in defs:
-        t.append(_caja("eddefinicion", _sin_dos_puntos(L.tx(ti)), c, lec))
+        t.append(_caja("edpropiedad", "En resumen", b["definicion"], b.get("definicion_lectura"), b.get("definicion_concepto")))
+    for ti, c, lec, con in defs:
+        t.append(_caja("eddefinicion", _sin_dos_puntos(L.tx(ti)), c, lec, con))
     if not a.get("recordemos") and b.get("recordemos"):
-        t.append(_caja("edpropiedad", "Recordemos que", b["recordemos"], b.get("recordemos_lectura")))
+        t.append(_caja("edpropiedad", "Recordemos que", b["recordemos"], b.get("recordemos_lectura"), b.get("recordemos_concepto")))
     t += [f"\\recordemostexto{{{L.tx(x)}}}" for x in a.get("recordemos", [])]
     t += [f"\\importante{{{L.tx(x)}}}" for x in b.get("importante", []) + a.get("importante", [])]
     t += [f"\\observacion{{{L.tx(x)}}}" for x in b.get("observacion", [])]

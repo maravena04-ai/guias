@@ -3,11 +3,14 @@
 Pedido del docente (04-12-2026): «las fórmulas no queden sueltas y queden con su respectiva definición». Cada
 recuadro de fórmula de las guías teórico-prácticas (7° básico a 4° medio) lleva debajo una línea natural por cada
 símbolo («$a$ es cuánto se mueve el punto en horizontal.»), sin párrafos ni «¿por qué?» (pedido del mismo día:
-«no quiero que salga el porqué, quiero que sea natural»). Cada lectura es una lista de líneas. Las lecturas están en lecturas_formulas.json, redactadas a mano, con esta clave:
-  <subtema>|<k>  definición k de teoria_ampliada.json  → campo «lectura» de esa definición
-  <subtema>|R    recuadro de teoria.json                → campo «lectura» del recuadro
-  <subtema>|D    fórmula «En resumen» de teoria.json    → campo «definicion_lectura» del bloque
-  <subtema>|M    «Recordemos que» de teoria.json        → campo «recordemos_lectura» del bloque
+«no quiero que salga el porqué, quiero que sea natural»). Cada lectura es una lista de líneas. Además, cada
+recuadro parte con una frase que define el concepto («concepto»), antes de la fórmula: primero se define, después
+viene la fórmula y al final qué es cada letra (pedido del docente, 04-12-2026: «no defines nada, das la fórmula y
+después explicas»). Las lecturas están en lecturas_formulas.json, redactadas a mano, con esta clave:
+  <subtema>|<k>  definición k de teoria_ampliada.json  → campos «concepto» y «lectura» de esa definición
+  <subtema>|R    recuadro de teoria.json                → campos «concepto» y «lectura» del recuadro
+  <subtema>|D    fórmula «En resumen» de teoria.json    → «definicion_concepto» y «definicion_lectura» del bloque
+  <subtema>|M    «Recordemos que» de teoria.json        → «recordemos_concepto» y «recordemos_lectura» del bloque
 Solo se escribe si la fórmula sigue igual a la que se leyó (campo «formula»); si cambió, se avisa y no se toca.
 Las fórmulas que ya son una frase (pasos para resolver un problema, reglas en palabras) no llevan lectura.
 
@@ -27,6 +30,18 @@ def guardar(ruta, d):
         f.write("\n")
 
 
+def poner(dest, x, c_conc, c_lect):
+    """Escribe (o quita, si x es None) el concepto y la lectura en el diccionario dest. Devuelve cuántos cambió."""
+    n = 0
+    for campo, val in ((c_conc, (x or {}).get("concepto")), (c_lect, (x or {}).get("lectura"))):
+        if val is None:
+            n += dest.pop(campo, None) is not None
+        elif dest.get(campo) != val:
+            dest[campo] = val
+            n += 1
+    return n
+
+
 def main():
     puestas, cambiadas = 0, []
     for ra in sorted(glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "teoria_ampliada.json"))):
@@ -36,41 +51,29 @@ def main():
         for bl in A["bloques"]:
             for k, df in enumerate(bl.get("definiciones", [])):
                 x = LECT.get(f"{bl['subtema']}|{k}")
-                if not x:
-                    puestas += df.pop("lectura", None) is not None  # ya no lleva lectura
-                    continue
-                if x["formula"] != df["contenido"]:
+                if x and x["formula"] != df["contenido"]:
                     cambiadas.append(f"{bl['subtema']}|{k}")
                     continue
-                if df.get("lectura") != x["lectura"]:
-                    df["lectura"] = x["lectura"]
-                    puestas += 1
+                puestas += poner(df, x, "concepto", "lectura")
         for bl in B["bloques"]:
             s = bl["subtema"]
-            for suf, campo, formula in (("R", None, (bl.get("recuadro") or {}).get("contenido")),
-                                        ("D", "definicion_lectura", bl.get("definicion")),
-                                        ("M", "recordemos_lectura", bl.get("recordemos"))):
+            for suf, pref, formula in (("R", None, (bl.get("recuadro") or {}).get("contenido")),
+                                       ("D", "definicion", bl.get("definicion")),
+                                       ("M", "recordemos", bl.get("recordemos"))):
                 x = LECT.get(f"{s}|{suf}")
-                if not x:
-                    if suf == "R" and bl.get("recuadro"):
-                        puestas += bl["recuadro"].pop("lectura", None) is not None
-                    elif campo:
-                        puestas += bl.pop(campo, None) is not None
+                if formula is None:
                     continue
-                if x["formula"] != formula:
+                if x and x["formula"] != formula:
                     cambiadas.append(f"{s}|{suf}")
                     continue
-                if campo is None:
-                    if bl["recuadro"].get("lectura") != x["lectura"]:
-                        bl["recuadro"]["lectura"] = x["lectura"]
-                        puestas += 1
-                elif bl.get(campo) != x["lectura"]:
-                    bl[campo] = x["lectura"]
-                    puestas += 1
+                if pref is None:
+                    puestas += poner(bl["recuadro"], x, "concepto", "lectura")
+                else:
+                    puestas += poner(bl, x, pref + "_concepto", pref + "_lectura")
         guardar(ra, A)
         if B["bloques"]:
             guardar(rb, B)
-    print(f"{puestas} lecturas escritas; {len(LECT)} en la lista")
+    print(f"{puestas} campos escritos; {len(LECT)} fórmulas en la lista")
     if cambiadas:
         print("Fórmulas que cambiaron desde que se escribió su lectura (no se tocaron): " + " ".join(cambiadas))
 

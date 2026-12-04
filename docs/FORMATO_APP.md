@@ -79,9 +79,10 @@ Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (
 
 | Campo | Dónde | Qué es |
 |---|---|---|
+| `definicion_concepto`, `recordemos_concepto`, `recuadro.concepto` | bloque de teoría | Frase que define el concepto; va **antes** de la fórmula. |
 | `definicion_lectura` | bloque de teoría | Lista de líneas que dicen, en lenguaje natural, qué es cada símbolo de `definicion`. |
 | `recordemos_lectura` | bloque de teoría | Lo mismo para `recordemos`. |
 | `recuadro.lectura` | bloque de teoría | Lo mismo para el recuadro. |
 
-La app debería mostrar esas líneas debajo de la fórmula, una por renglón y en letra algo menor, igual que las guías
+La app debería mostrar el concepto arriba de la fórmula y las líneas de lectura debajo, una por renglón y en letra algo menor, igual que las guías
 (regla 27 de `docs/REGLAS_GUIAS.md`). Fuente editable: `herramientas/fabricas/lecturas_formulas.json`.

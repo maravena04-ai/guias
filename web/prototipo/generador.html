@@ -416,7 +416,7 @@ body.dis .nav .pildora{display:none}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
 .pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
 .pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}.perr{font-size:9pt;color:#7F1D1D}
-.plec{font-size:9.8pt;line-height:1.4;color:#222;margin-top:3px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
+.pcon{text-align:left;margin:3px 0 2px}.plec{font-size:9.8pt;line-height:1.4;color:#222;margin-top:3px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
@@ -1004,17 +1004,17 @@ function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
 // Teoría de la teórico-práctica, en el mismo orden que el PDF (editorial.py): explicación, ilustración, fórmulas con su
 // lectura (una línea natural por símbolo, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.
 // Sin teoría ampliada se usa el bloque base.
-function pvCaja(cls,tit,f,lec,svgs){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${pvMath(f,true)}${lec?`<div class="plec">${(Array.isArray(lec)?lec:[lec]).map(x=>`<div>${pvTexto(x,svgs)}</div>`).join("")}</div>`:""}</div>`}
+function pvCaja(cls,tit,f,lec,svgs,con){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${con?`<div class="pcon">${pvTexto(con,svgs)}</div>`:""}${pvMath(f,true)}${lec?`<div class="plec">${(Array.isArray(lec)?lec:[lec]).map(x=>`<div>${pvTexto(x,svgs)}</div>`).join("")}</div>`:""}</div>`}
 function pvTeoria(t,a,bl,B,svgs){a=a||{};const P=x=>bl.push(B(x)),ex=a.explicacion||(t.explicacion?[t.explicacion]:[]);
   (Array.isArray(ex)?ex:[ex]).forEach(x=>P(`<p>${pvTexto(x,svgs)}</p>`));
   if(a.lista)P(`<ul class="plis">${a.lista.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ul>`);
   if(t.ilustracion)P(pvIlus(t,svgs));
   const defs=a.definiciones||[],sin=x=>String(x||"").replace(/\s/g,"");
-  if(t.recuadro&&!defs.some(d=>sin(d.contenido)===sin(t.recuadro.contenido)))P(pvCaja("pimp",t.recuadro.titulo,t.recuadro.contenido,t.recuadro.lectura,svgs));
-  if(t.definicion&&!defs.length)P(pvCaja("pimp","En resumen",t.definicion,t.definicion_lectura,svgs));
-  defs.forEach(d=>P(pvCaja("pdef",d.titulo,d.contenido,d.lectura,svgs)));
+  if(t.recuadro&&!defs.some(d=>sin(d.contenido)===sin(t.recuadro.contenido)))P(pvCaja("pimp",t.recuadro.titulo,t.recuadro.contenido,t.recuadro.lectura,svgs,t.recuadro.concepto));
+  if(t.definicion&&!defs.length)P(pvCaja("pimp","En resumen",t.definicion,t.definicion_lectura,svgs,t.definicion_concepto));
+  defs.forEach(d=>P(pvCaja("pdef",d.titulo,d.contenido,d.lectura,svgs,d.concepto)));
   if(a.recordemos&&a.recordemos.length)a.recordemos.forEach(x=>P(`<div class="pcj pimp"><i>Recordemos que</i>${pvTexto(x,svgs)}</div>`));
-  else if(t.recordemos)P(pvCaja("pimp","Recordemos que",t.recordemos,t.recordemos_lectura,svgs));
+  else if(t.recordemos)P(pvCaja("pimp","Recordemos que",t.recordemos,t.recordemos_lectura,svgs,t.recordemos_concepto));
   [...(t.importante||[]),...(a.importante||[])].forEach(x=>P(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`));
   (t.observacion||[]).forEach(x=>P(`<div class="pcj pejm"><i>Observación</i>${pvTexto(x,svgs)}</div>`));
   if(a.pasos&&a.pasos.length){bl.push(B(`<h4 class="psub">${pvTexto(String(a.pasos_titulo||"Pasos a seguir").replace(/:\s*$/,""),svgs)}</h4>`,{titulo:true}));
