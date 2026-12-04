@@ -74,3 +74,14 @@ Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (
 
 - `habilidad` (Resolver problemas, Modelar, Representar o Argumentar) viene en cada ejercicio de los dos ejes, pero es un **dato interno**: sirve para filtrar o para informes, y **no se muestra en las guías**. Las guías TP la muestran solo si la receta trae `"mostrar_habilidad": true`.
 - La dificultad se gradúa **por subtema**, no por sección: muchas secciones de Números traen un solo nivel (así venían en las fichas), pero cada subtema tiene los tres. El generador ordena cada subtema de lo básico a lo avanzado: primero los grupos de instrucción más fáciles y, dentro de cada uno, B, M y A.
+
+# Lecturas de las fórmulas (04-12-2026)
+
+| Campo | Dónde | Qué es |
+|---|---|---|
+| `definicion_lectura` | bloque de teoría | Lista de líneas que dicen, en lenguaje natural, qué es cada símbolo de `definicion`. |
+| `recordemos_lectura` | bloque de teoría | Lo mismo para `recordemos`. |
+| `recuadro.lectura` | bloque de teoría | Lo mismo para el recuadro. |
+
+La app debería mostrar esas líneas debajo de la fórmula, una por renglón y en letra algo menor, igual que las guías
+(regla 27 de `docs/REGLAS_GUIAS.md`). Fuente editable: `herramientas/fabricas/lecturas_formulas.json`.

@@ -2,7 +2,7 @@
 \NeedsTeXFormat{LaTeX2e}\ProvidesPackage{guiatp}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
-\RequirePackage[spanish,es-nodecimaldot]{babel}
+\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-nodecimaldot]{babel}}{}
 \RequirePackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{amsmath,amssymb,mathtools}

@@ -25,6 +25,11 @@ from estimar import estimar, secciones_de  # noqa: E402
 RUTA_PISTAS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "curriculo", "app")
 
 
+def _lista(x):
+    """Las lecturas de fórmulas son una lista de líneas naturales (se acepta texto suelto)."""
+    return [x] if isinstance(x, str) else list(x)
+
+
 def _json_o_vacio(nombre):
     ruta = os.path.join(RUTA_PISTAS, nombre)
     return json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else {}
@@ -71,8 +76,12 @@ def exportar_eje(eje, F, R):
             for k in ("definicion", "recordemos"):
                 if b.get(k):
                     bl[k] = fw(b[k], d)
+                if b.get(k + "_lectura"):
+                    bl[k + "_lectura"] = [tw(x, d) for x in _lista(b[k + "_lectura"])]
             if b.get("recuadro"):
                 bl["recuadro"] = {"titulo": tw(b["recuadro"].get("titulo", ""), d), "contenido": fw(b["recuadro"]["contenido"], d)}
+                if b["recuadro"].get("lectura"):
+                    bl["recuadro"]["lectura"] = [tw(x, d) for x in _lista(b["recuadro"]["lectura"])]
             for k in ("importante", "observacion"):
                 if b.get(k):
                     bl[k] = [tw(x, d) for x in (b[k] if isinstance(b[k], list) else [b[k]])]

@@ -183,7 +183,9 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     párrafos ni «¿por qué?» (el docente lo pidió así: «quiero que sea natural»). Las lecturas
     están en `herramientas/fabricas/lecturas_formulas.json` (se escriben con `lecturas_formulas.py`); una fórmula nueva
     se agrega con su lectura. Un recuadro que repite la fórmula de una definición no se muestra dos veces. La vista
-    previa web usa la misma teoría ampliada que el PDF.
+    previa web usa la misma teoría ampliada que el PDF. Vale en **todos los formatos**: teórico-práctica del generador
+    (`editorial.py`), fichas y teoría por nivel (`latex.py`, macro `\recuadrol`), recetas `guia_tp` (`guia_tp.py`) y los
+    datos de la app (`exportar_app.py`: `definicion_lectura`, `recordemos_lectura`, `recuadro.lectura`).
 28. **Generador: nombre de la guía y editor de preguntas** (04-12-2026). El paso «Tipo de guía» propone un título
     referencial que el docente puede cambiar (en la planificación cada clase conserva su título). En la vista previa,
     «Elegir…» abre un panel con 5 preguntas de la misma temática y tipo que no están en la guía (primero las de la
