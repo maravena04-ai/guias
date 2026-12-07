@@ -50,6 +50,7 @@ python3 herramientas/web/actualizar_conteos_generador.py                # conteo
 python3 herramientas/web/exportar_previa.py                            # datos de la vista previa del generador (previa/)
 python3 herramientas/web/exportar_app.py && python3 herramientas/web/exportar_juegos.py   # datos de la app y los juegos
 python3 herramientas/publicar_biblioteca.py --destino <carpeta>         # arma la carpeta «vigente» de entrega
+python3 herramientas/calibrar.py respuestas.csv [--aplicar]            # dificultad medida con las respuestas de los estudiantes
 ```
 
 Requisitos: Python 3 (las fábricas de contenido usan además `sympy`) y LaTeX con `pdflatex`, TikZ/pgfplots e idioma español. En un entorno nuevo de

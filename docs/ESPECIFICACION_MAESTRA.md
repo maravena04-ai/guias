@@ -53,6 +53,16 @@ Reglas:
   `habilidades.py --confirmar <contenido>`, que deja `habilidad_verificada: true`.
 - Los V/F no son «Argumentar» por defecto: lo son solo si piden juzgar una afirmación general; un V/F de cálculo es «Resolver problemas».
 
+### Dificultad: estimada y medida (06-12-2026)
+
+- La dificultad B/M/A de las fábricas es una **estimación**. `herramientas/fabricas/dificultad.py` ajustó la mezcla de
+  los 40 contenidos que se alejaban de 35/45/20, moviendo un nivel solo las preguntas más extremas según un puntaje de
+  complejidad (900 cambios, con `dificultad_revision.anterior`). Sigue siendo una estimación.
+- La dificultad **medida** sale de `herramientas/calibrar.py`: con las respuestas de los estudiantes (CSV, una fila
+  por estudiante y una columna por ítem) calcula p (proporción de aciertos) y la discriminación, y lo acumula en
+  `dificultad_empirica`. Con `--aplicar` y 30 o más respuestas, la dificultad pasa a la medida
+  (B si p ≥ 0,70; M si 0,40 ≤ p < 0,70; A si p < 0,40).
+
 ## 4. Tipos de pregunta (diversidad)
 
 Se mantiene la lista cerrada `actividades` de `listas.json` (práctica, representación, cálculo mental, número que falta, detecta el error, problema rutinario, problema no rutinario, desafío). Criterio por contenido:

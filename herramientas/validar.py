@@ -73,7 +73,7 @@ def cargar(p):
 
 def textos(reg, campos_excluidos=("id", "subtema", "tipo", "dificultad", "actividad", "clave", "valor", "pares",
                                    "figura", "figuras", "revision", "habilidad", "habilidad_secundaria",
-                                   "habilidad_revision", "seccion", "contenido")):
+                                   "habilidad_revision", "dificultad_revision", "dificultad_empirica", "seccion", "contenido")):
     """Todos los textos de un registro (recursivo), con su ruta."""
     out = []
 
