@@ -62,8 +62,12 @@ class Informe:
         self.avisos.append(dict(regla=regla, donde=donde, mensaje=msg))
 
 
-MENCION_FIG = re.compile(r"(en la figura|de la figura|la figura (adjunta|siguiente|muestra)|según (la figura|el gráfico|la gráfica|el diagrama)|"
-                         r"el gráfico (adjunto|siguiente|muestra)|en el gráfico|en la gráfica|en el diagrama|observa (la|el) (figura|gráfico|dibujo)|"
+# «de la figura» y «en el gráfico/la gráfica» solo cuentan si no siguen con «de una función», «de $f$», «obtenida»,
+# «y la imagen»...: hablar del gráfico de una función en general no es mencionar un dibujo que falta (etapa 5).
+MENCION_FIG = re.compile(r"(en la figura|de la figura(?! (obtenida|y la imagen|original))(?=[ .,;:?]|$)(?<!orientación de la figura)|"
+                         r"la figura (adjunta|siguiente|muestra)|según (la figura|el gráfico|la gráfica|el diagrama)|"
+                         r"el gráfico (adjunto|siguiente|muestra)|en (el gráfico|la gráfica)(?! de (una|la|f|g|barras|\$))|en el diagrama|"
+                         r"observa (la|el) (figura|gráfico|dibujo)|"
                          r"como muestra|la siguiente (figura|gráfica|imagen)|el siguiente (gráfico|diagrama|dibujo)|(ejercicio|pregunta) anterior)", re.I)
 
 
@@ -299,7 +303,9 @@ def main():
         # figuras (reglas 15 y 16)
         for reg in ej["ejercicios"] + it["items"]:
             t = reg.get("enunciado") or ""
-            if MENCION_FIG.search(t) and "[[fig:" not in t and "tikzpicture" not in t:
+            # «Si una figura se divide…»: el mismo enunciado presenta la figura de la que habla.
+            if MENCION_FIG.search(t) and "[[fig:" not in t and "tikzpicture" not in t and not re.search(r"\buna figura\b", t) \
+                    and (reg.get("revision") or {}).get("estado") != "rechazado":
                 inf.aviso(15, f"{cod}:{reg.get('id')}", "el enunciado menciona una figura que no trae")
         sm = [i for i in it["items"] if i.get("tipo") == "seleccion_multiple"]
         if sm and (cod.split("-")[1] == "GEO" or cod in con_figuras or os.path.exists(f"{d}/graficas.json")):

@@ -127,7 +127,7 @@ def detecta_error(base, r, cuantas):
         texto = (f"{nombre} respondió esta pregunta: «{en.strip()}» y marcó {marcada}. ¿Qué error cometió?"
                  + (fig.group(0) if fig else ""))
         out.append({"sub": i["subtema"].split("-")[-1], "enun": texto, "c": correcta,
-                    "d": [(x, "describe el error de otra alternativa") for x in dist], "dif": i.get("dificultad", "M"),
+                    "d": [(x, f"le atribuye un error que no cometió: «{x.rstrip('.')}»") for x in dist], "dif": i.get("dificultad", "M"),
                     "hab": "Argumentar", "_plantilla": f"detecta_error:{i['id']}",
                     "fuente_correcta": i["alternativas"]["ABCD".index(i["clave"])] if isinstance(i.get("clave"), str) else ""})
     return out

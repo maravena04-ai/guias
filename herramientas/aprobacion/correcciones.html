@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correcciones propuestas · etapa 5</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],macros:{ro:['{\\color{#c0392b}{#1}}',1],desafio:'',newline:'\\\\'}},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1f2328;--mu:#6b6f76;--li:#e3e1da;--ok:#1e7a46;--no:#b3261e;--ed:#8a5a00;--ac:#1d4e89}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--li);padding:14px 16px 10px}
+h1{font-size:19px;margin:0 0 4px}.sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid var(--li);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}.barra{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--li);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+.btn.prim{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.peligro{background:#fff4e5;border-color:#e8b45a}
+main{max-width:900px;margin:0 auto;padding:14px 12px 80px}
+.desc{background:#fff;border:1px solid var(--li);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--li);border-radius:12px;padding:14px;margin-bottom:12px}
+.card.aplicar{border-left:5px solid var(--ok)}.card.no{border-left:5px solid var(--no);opacity:.75}.card.editar{border-left:5px solid var(--ed)}
+.cab{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu);margin-bottom:6px}.cab b{color:var(--tx)}
+.enun{background:#faf9f6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+.col{border-radius:8px;padding:8px 10px;font-size:14px}.ant{background:#fdecea}.nue{background:#e8f5ec}
+.col h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+.err div{margin:2px 0}.acc{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acc .btn.sel.a{background:var(--ok);color:#fff;border-color:var(--ok)}.acc .btn.sel.n{background:var(--no);color:#fff;border-color:var(--no)}
+.acc .btn.sel.e{background:var(--ed);color:#fff;border-color:var(--ed)}
+textarea{width:100%;min-height:80px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--li);border-radius:8px;padding:8px}
+.estado{font-size:12px;color:var(--mu)}#aviso{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;display:none}
+.vacio{text-align:center;color:var(--mu);padding:40px 0}
+</style></head><body>
+<header><h1>Correcciones propuestas · etapa 5</h1>
+<p class="sub">Defectos concretos del banco. Nada cambia hasta que apruebes. <span id="cuenta"></span></p>
+<div class="tabs" id="tabs"></div>
+<div class="barra"><label style="font-size:13px"><input type="checkbox" id="solopend" checked> Solo pendientes</label>
+<button class="btn peligro" id="todo">Aplicar todo lo pendiente de esta carpeta</button><span class="estado" id="guardado"></span></div></header>
+<main><div class="desc" id="desc"></div><div id="lista"></div></main><div id="aviso"></div>
+<script>
+const P = /*PROPUESTAS*/[];
+const NOMBRE = {d5_solucion:"Desarrollos", d5_duplicado:"Duplicados", d5_errores:"Errores de distractores", d5_instruccion:"Instrucciones", d5_ambigua:"Solución ambigua"};
+const DESC = {
+ d5_solucion:"Problemas difíciles (nivel A) cuya solución traía solo el resultado. Se propone la solución con el desarrollo. La respuesta no cambia.",
+ d5_duplicado:"Registros idénticos a otro que puede salir en la misma guía (mismo contenido o mismo nivel). Se propone rechazar la copia; el original se queda.",
+ d5_errores:"Preguntas «Detecta el error» ya aprobadas: los tres distractores decían «describe el error de otra alternativa». Ahora cada uno dice qué error se le atribuye al estudiante. Solo cambia la versión docente.",
+ d5_instruccion:"Instrucciones que dependían de la posición («1 a 6», «7 a 12»). Se usa una instrucción ya aprobada de la misma sección.",
+ d5_ambigua:"La solución no consideraba un empate."};
+const GR = Object.keys(NOMBRE).filter(g => P.some(p => p.grupo === g));
+let G = GR[0], D = {}, db = null;
+try { D = JSON.parse(localStorage.getItem("corr5") || "{}"); } catch(e) {}
+const clave = p => p.grupo + "|" + p.k, idDe = k => k.replace(/[|/]/g, "_");
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tex = s => esc(s).replace(/\\\\\[\[fig:([^\]]+)\]\]/g, " <i>[figura $1]</i>").replace(/\[\[fig:([^\]]+)\]\]/g, " <i>[figura $1]</i>").replace(/\\\\\[/g,"<br>");
+function aviso(t){ const a = document.getElementById("aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.style.display = "none", 2600); }
+function local(){ try { localStorage.setItem("corr5", JSON.stringify(D)); } catch(e) {} }
+async function guardar(k){ local(); if (db) { try { await db.doc("correcciones/" + idDe(k)).set(D[k]); document.getElementById("guardado").textContent = "Guardado"; } catch(e) { aviso("No se pudo guardar en línea; quedó en este navegador."); } } }
+function decidir(p, estado, valores){ const k = clave(p); D[k] = {k, estado, valores: valores || null, fecha: new Date().toISOString()}; guardar(k); pintar(); }
+function campoTxt(v){ if (v && typeof v === "object" && !Array.isArray(v)) return '<div class="err">' + Object.entries(v).map(([L,t]) => `<div><b>${L})</b> ${tex(t)}</div>`).join("") + "</div>"; return tex(v); }
+function tarjeta(p){
+  const k = clave(p), d = D[k] || {}, e = d.estado || "";
+  const div = document.createElement("div"); div.className = "card " + e;
+  let html = `<div class="cab"><b>${esc(p.k)}</b><span>${p.accion === "rechazar" ? "Propuesta: rechazar" : "Propuesta: corregir"}</span></div>`;
+  html += `<div style="font-size:13px;color:var(--mu)">${esc(p.problema)}</div><div class="enun">${tex(p.enunciado)}</div>`;
+  for (const [c, [a, n]] of Object.entries(p.cambios || {})) {
+    const nuevo = d.estado === "editar" && d.valores && d.valores[c] != null ? d.valores[c] : n;
+    html += `<div class="cmp"><div class="col ant"><h4>${esc(c)} actual</h4>${campoTxt(a)}</div><div class="col nue"><h4>${esc(c)} ${d.estado === "editar" ? "(tu versión)" : "propuesto"}</h4>${campoTxt(nuevo)}</div></div>`;
+  }
+  html += `<div class="acc"><button class="btn a ${e==="aplicar"?"sel":""}" data-x="aplicar">✓ Aplicar</button><button class="btn n ${e==="no"?"sel":""}" data-x="no">✗ No aplicar</button>`;
+  const editable = Object.entries(p.cambios || {}).filter(([c, [a, n]]) => typeof n === "string");
+  if (editable.length) html += `<button class="btn e ${e==="editar"?"sel":""}" data-x="ed">✎ Escribir mi versión</button>`;
+  html += `</div>`;
+  div.innerHTML = html;
+  div.querySelector('[data-x="aplicar"]').onclick = () => decidir(p, e === "aplicar" ? "" : "aplicar");
+  div.querySelector('[data-x="no"]').onclick = () => decidir(p, e === "no" ? "" : "no");
+  const be = div.querySelector('[data-x="ed"]');
+  if (be) be.onclick = () => {
+    if (div.querySelector("textarea")) return;
+    const [c, [a, n]] = editable[0];
+    const ta = document.createElement("textarea"); ta.value = (d.valores && d.valores[c]) || n;
+    const ok = document.createElement("button"); ok.className = "btn prim"; ok.textContent = "Guardar mi versión"; ok.style.marginTop = "6px";
+    ok.onclick = () => decidir(p, "editar", {[c]: ta.value});
+    div.append(ta, ok);
+  };
+  return div;
+}
+function pintar(){
+  const sp = document.getElementById("solopend").checked;
+  document.getElementById("tabs").innerHTML = GR.map(g => { const t = P.filter(p => p.grupo === g), r = t.filter(p => !(D[clave(p)]||{}).estado).length;
+    return `<button class="tab ${g===G?"on":""}" data-g="${g}">${NOMBRE[g]} · ${r}/${t.length}</button>`; }).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { G = b.dataset.g; pintar(); window.scrollTo(0,0); });
+  const tot = P.length, hechas = P.filter(p => (D[clave(p)]||{}).estado).length;
+  document.getElementById("cuenta").textContent = `Decididas ${hechas} de ${tot}.`;
+  document.getElementById("desc").textContent = DESC[G];
+  const L = document.getElementById("lista"); L.innerHTML = "";
+  const ver = P.filter(p => p.grupo === G && (!sp || !(D[clave(p)]||{}).estado));
+  if (!ver.length) L.innerHTML = '<div class="vacio">No queda nada pendiente en esta carpeta.</div>';
+  ver.slice(0, 60).forEach(p => L.append(tarjeta(p)));
+  if (ver.length > 60) { const m = document.createElement("div"); m.className = "vacio"; m.textContent = `Se muestran 60 de ${ver.length}. Decide estas para ver las siguientes.`; L.append(m); }
+  tipografia(L);
+}
+function tipografia(n){ if (window.MathJax?.typesetPromise) MathJax.typesetPromise([n]).catch(()=>{}); else setTimeout(() => tipografia(n), 400); }
+let armado = 0;
+document.getElementById("todo").onclick = async e => {
+  const b = e.currentTarget;
+  if (!armado) { armado = 1; b.textContent = "Toca otra vez para confirmar"; setTimeout(() => { armado = 0; b.textContent = "Aplicar todo lo pendiente de esta carpeta"; }, 4000); return; }
+  armado = 0; b.textContent = "Aplicar todo lo pendiente de esta carpeta";
+  const ps = P.filter(p => p.grupo === G && !(D[clave(p)]||{}).estado);
+  for (const p of ps) { const k = clave(p); D[k] = {k, estado: "aplicar", valores: null, fecha: new Date().toISOString()}; }
+  local(); pintar(); aviso(`Aplicadas ${ps.length}. Guardando…`);
+  if (db) for (const p of ps) { const k = clave(p); try { await db.doc("correcciones/" + idDe(k)).set(D[k]); } catch(e) {} }
+  document.getElementById("guardado").textContent = "Guardado";
+};
+document.getElementById("solopend").onchange = pintar;
+(async () => {
+  pintar();
+  try {
+    db = window.claude?.use ? await claude.use("db") : null;
+    if (db) { const snap = await db.collection("correcciones").get(); const docs = snap.docs || snap;
+      (Array.isArray(docs) ? docs : []).forEach(x => { const v = typeof x.data === "function" ? x.data() : (x.data || x); if (v && v.k) D[v.k] = v; }); local(); pintar(); }
+  } catch(e) { aviso("Sin conexión: las decisiones quedan en este navegador."); }
+})();
+</script></body></html>
