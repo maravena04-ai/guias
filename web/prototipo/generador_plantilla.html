@@ -976,14 +976,22 @@ function pvTexto(s,svgs){
   return out.replace(/<ul class="plist"><li><\/li><li>/g,'<ul class="plist"><li>').replace(/<ol class="plist"><li><\/li><li>/g,'<ol class="plist"><li>')}
 // --- elección de preguntas (como armar_guia.py: por temática y dificultad; 40-60 % con figura en geometría) ---
 const pvTieneFig=x=>/\[\[fig:/.test((x.enunciado||"")+(x.figura||"")+(x.alternativas||[]).join(" "));
+// Regla 30 (docente, 07-12-2026): un mismo problema (mismo grupo de casi clones, campo g) va a lo más 2 veces en la
+// guía. Primero se toma uno de cada grupo y solo si no alcanzan un segundo; nunca un tercero. PV.gc cuenta los grupos.
+const PV_MAXG=2;
+function pvG(x){return x.g||x.id}
+function pvTomar(lista,n,out){for(let t=1;t<=PV_MAXG;t++)for(const x of lista){if(out.length>=n)return;
+  if(!out.includes(x)&&(PV.gc[pvG(x)]||0)<t){out.push(x);PV.gc[pvG(x)]=(PV.gc[pvG(x)]||0)+1}}}
+function pvCabe(y,x){return (PV.gc[pvG(y)]||0)-(x&&pvG(x)===pvG(y)?1:0)<PV_MAXG}
 function pvElige(pool,n,dif,r,geo){
-  let cand=dif&&dif.length?pool.filter(x=>dif.includes(x.dificultad)):pool.slice();
-  if(cand.length<n)cand=cand.concat(pool.filter(x=>!cand.includes(x)));
-  let out;
-  if(geo&&n>0){const f=pvBaraja(cand.filter(pvTieneFig),r),o=pvBaraja(cand.filter(x=>!pvTieneFig(x)),r);
+  const pref=dif&&dif.length?pool.filter(x=>dif.includes(x.dificultad)):pool.slice();
+  const otras=pool.filter(x=>!pref.includes(x));
+  const orden=l=>pvBaraja(l.filter(x=>pref.includes(x)),r).concat(pvBaraja(l.filter(x=>!pref.includes(x)),r));
+  const out=[];
+  if(geo&&n>0){const f=orden(pref.concat(otras).filter(pvTieneFig)),o=orden(pref.concat(otras).filter(x=>!pvTieneFig(x)));
     const nf=Math.min(f.length,Math.ceil(n*0.4)+Math.floor(r()*(Math.floor(n*0.6)-Math.ceil(n*0.4)+1)));
-    out=f.slice(0,nf).concat(o.slice(0,n-nf));if(out.length<n)out=out.concat(f.slice(nf,nf+n-out.length))}
-  else out=pvBaraja(cand,r).slice(0,n);
+    pvTomar(f,nf,out);pvTomar(o,n,out);if(out.length<n)pvTomar(f,n,out)}
+  else pvTomar(orden(pref.concat(otras)),n,out);
   return out}
 function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista.sort((a,b)=>(o[a.subtema]??99)-(o[b.subtema]??99)||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad)||(a.id<b.id?-1:1))}
 // --- bloques de la guía ---
@@ -1042,7 +1050,8 @@ function pvFilas(bl){if(!bl.some(b=>b.cols===2))return bl;const out=[];let i=0;
       grupo:b.grupo,sec:b.sec,tit:b.tit,fila:xs.length,claves:xs.map(x=>x.clave)})})}
   return out}
 // Cambios pedidos por el docente en la vista previa: PV.cambios[id original] = id nuevo
-function pvSust(el){return el.map(x=>{const y=PV.cambios[x.id]&&PV.idx[PV.cambios[x.id]];const z=y||x;PV.enGuia.add(z.id);return z})}
+function pvSust(el){return el.map(x=>{const y=PV.cambios[x.id]&&PV.idx[PV.cambios[x.id]];const z=y||x;
+  if(y&&y!==x){PV.gc[pvG(x)]--;PV.gc[pvG(y)]=(PV.gc[pvG(y)]||0)+1}PV.enGuia.add(z.id);return z})}
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
@@ -1050,7 +1059,7 @@ async function pvBloques(r){
   const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
   const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
-  PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();
+  PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();PV.gc={};
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols:1,grupo,sec:grupo,clave:it.clave})))};// preguntas de alternativas: siempre a todo el ancho, nunca en columnas
@@ -1203,7 +1212,7 @@ $("pvHojas").addEventListener("click",ev=>{const b=ev.target.closest(".pcam butt
   const id=b.parentNode.dataset.id,x=PV.idx[id];if(!x)return;const O="BMA",d=O.indexOf(x.dificultad),c=b.dataset.c;
   if(c==="e")return pvEditor(id);
   const quiere=c==="f"?O[Math.max(0,d-1)]:c==="d"?O[Math.min(2,d+1)]:x.dificultad,ins=y=>y.instruccion||y.instruccion_original||"";
-  const cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id));
+  const cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id)&&pvCabe(y,x));
   let pick=cand.filter(y=>y.dificultad===quiere&&ins(y)===ins(x));if(!pick.length)pick=cand.filter(y=>y.dificultad===quiere);
   if(!pick.length){$("pvEstado").textContent=`No quedan ejercicios ${c==="f"?"más fáciles":c==="d"?"más difíciles":"parecidos"} de esa temática.`;return}
   pvReemplaza(id,pick[Math.floor(Math.random()*pick.length)].id)});
@@ -1215,7 +1224,7 @@ function pvReemplaza(id,nuevo){const orig=Object.keys(PV.cambios).find(k=>PV.cam
 const PVE={id:null,vistas:new Set(),dif:""};
 function pvEditor(id){PVE.id=id;PVE.vistas=new Set();PVE.dif="";$("pvEd").hidden=false;pvEdLista();$("pvEdCerrar").focus()}
 function pvEdLista(){const x=PV.idx[PVE.id];if(!x)return;const ins=y=>y.instruccion||y.instruccion_original||"";
-  let cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id)&&(!PVE.dif||y.dificultad===PVE.dif));
+  let cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id)&&pvCabe(y,x)&&(!PVE.dif||y.dificultad===PVE.dif));
   let nuevas=cand.filter(y=>!PVE.vistas.has(y.id));if(!nuevas.length&&cand.length){PVE.vistas=new Set();nuevas=cand}// se dio la vuelta
   const r=pvAzar(PV.semilla*7919+PVE.vistas.size+[...PVE.id].reduce((a,ch)=>a+ch.charCodeAt(0),0));
   nuevas.sort((a,b)=>(ins(a)===ins(x)?0:1)-(ins(b)===ins(x)?0:1)||r()-.5);const cinco=nuevas.slice(0,5);cinco.forEach(y=>PVE.vistas.add(y.id));

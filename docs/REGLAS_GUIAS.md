@@ -192,3 +192,15 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     referencial que el docente puede cambiar (en la planificación cada clase conserva su título). En la vista previa,
     «Elegir…» abre un panel con 5 preguntas de la misma temática y tipo que no están en la guía (primero las de la
     misma instrucción), con filtro de dificultad y «Ver otras 5» sin repetir las ya mostradas.
+
+## Repetición de problemas
+
+30. **Un mismo problema va a lo más 2 veces en una guía** (pedido del docente, 07-12-2026: en una guía de
+    alternativas salía muchas veces el mismo problema del taxi con otros números). Dos preguntas o ejercicios son
+    «el mismo problema» si tienen la misma forma: el mismo texto cambiando solo números, letras sueltas o nombres de
+    personas (`herramientas/web/forma.py`, grupos de casi clones). Al armar una guía, en el PDF y en la vista previa
+    del diseñador, primero se usa uno de cada grupo y solo si no alcanzan un segundo; nunca un tercero. «Otro»,
+    «Más fácil», «Más difícil» y «Elegir…» tampoco ofrecen un tercero. Los «disponibles» del diseñador cuentan a lo
+    más 2 por grupo. Para que toda guía se pueda armar bajo esta regla, cada temática tiene al menos **20 ejercicios**
+    y **10 preguntas de alternativas** que quepan en una guía (contando a lo más 2 por grupo); `validar.py` avisa
+    (regla 17) las temáticas que no llegan.

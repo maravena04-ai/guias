@@ -20,6 +20,9 @@ Cobertura (si falla, es AVISO para el docente):
      guía armada al azar esa figura no aparece.
  16. En las unidades con gráficos (regla 18 de docs/REGLAS_GUIAS.md: Geometría, contenidos con graficas.json y la lista
      contenidos_con_figuras de curriculo/listas.json), al menos el 40 % de las alternativas trae figura.
+ 17. Regla 30 de docs/REGLAS_GUIAS.md: en una guía un mismo problema va a lo más 2 veces. Cada temática debe tener al
+     menos 20 ejercicios y 10 preguntas de alternativas que quepan en una guía contando a lo más 2 por grupo de casi
+     clones (herramientas/web/forma.py).
 Gráficas obligatorias (ERROR):
  14. Un contenido con "graficos": true en el catálogo tiene, en graficas.json, construcción de gráficas (ejemplo con
      tabla y gráfica, y práctica) en cada uno de sus temas, y cada punto de las tablas cabe en su gráfico. Sin eso la
@@ -324,6 +327,15 @@ def main():
             con = sum(1 for i in sm if "[[fig:" in (i.get("enunciado", "") + " ".join(i.get("alternativas", []))))
             if con < 0.4 * len(sm):
                 inf.aviso(16, cod, f"solo {con} de {len(sm)} alternativas ({con / len(sm):.0%}) traen figura; la regla 18 pide 40 %")
+        # regla 17 (regla 30 de las guías): capacidad de cada temática sin repetir un problema más de 2 veces
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+        import forma as FM
+        vivo = lambda r: (r.get("revision") or {}).get("estado") != "rechazado"  # noqa: E731
+        for s in subs:
+            ce = FM.capacidad([e for e in ej["ejercicios"] if e["subtema"] == s and vivo(e)], cod)
+            cs = FM.capacidad([i for i in sm if i["subtema"] == s and vivo(i)], cod)
+            if ce < 20 or cs < 10:
+                inf.aviso(17, s, f"caben {ce} ejercicios (mínimo 20) y {cs} alternativas (mínimo 10) sin repetir un problema más de 2 veces")
         resumen.append((cod, len(teo["bloques"]), len(ej["ejercicios"]), len(it["items"]),
                         {d: dif_cont[d] for d in "BMA"}, {d: dif_items[d] for d in "BMA"}))
 

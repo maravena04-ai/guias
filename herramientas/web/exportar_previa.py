@@ -23,6 +23,7 @@ sys.path[:0] = [os.path.join(RAIZ, "herramientas"), os.path.join(RAIZ, "herramie
 import latex as L  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
 import ilustraciones  # noqa: E402
+from forma import grupo  # noqa: E402
 
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
 
@@ -75,11 +76,12 @@ def main():
         d = os.path.dirname(f)
         its = json.load(open(f, encoding="utf-8"))
         cod = its["contenido"]
-        datos = {"c": cod, "items": [recorta(con_complemento(i), CAMPOS_ITEM) for i in its["items"]
+        # g: grupo de casi clones; la vista previa no pone más de 2 del mismo grupo en una guía (regla 30)
+        datos = {"c": cod, "items": [dict(recorta(con_complemento(i), CAMPOS_ITEM), g=grupo(cod, i)) for i in its["items"]
                                      if i.get("revision", {}).get("estado") != "rechazado"]}
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
-            datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod)) for e in ej["ejercicios"]]
+            datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod), g=grupo(cod, e)) for e in ej["ejercicios"]]
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]
