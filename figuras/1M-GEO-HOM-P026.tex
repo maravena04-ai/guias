@@ -1,8 +1,11 @@
 \begin{center}\begin{tikzpicture}[geo, scale=0.42, font=\small]
   \plano{-6}{6}{-6}{6}
   \draw[thick, fill=azul!15] (-2,-6) -- (-6,2) -- (2,-4) -- cycle;
-  \draw[thick, fill=naranjo!25] (-1,-3) -- (-3,1) -- (1,-2) -- cycle;
+  \draw[thick, fill=naranjo!25, dashed] (-1,-3) -- (-3,1) -- (1,-2) -- cycle;
   \fill (-2,-6) circle (3.5pt) node[above right, inner sep=2pt, fill=white, fill opacity=0.85, text opacity=1] {$A$};
   \fill (-1,-3) circle (3.5pt) node[above right, inner sep=2pt, fill=white, fill opacity=0.85, text opacity=1] {$A'$};
   \fill (0,0) circle (3pt) node[below left, inner sep=2pt] {$O$};
+% blanco y negro: F y F'
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (-2,-2.67) {$F$};
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (-1,-1.33) {$F'$};
 \end{tikzpicture}\end{center}

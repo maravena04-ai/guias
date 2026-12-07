@@ -192,3 +192,31 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     referencial que el docente puede cambiar (en la planificación cada clase conserva su título). En la vista previa,
     «Elegir…» abre un panel con 5 preguntas de la misma temática y tipo que no están en la guía (primero las de la
     misma instrucción), con filtro de dificultad y «Ver otras 5» sin repetir las ya mostradas.
+
+## Repetición de problemas
+
+30. **Un mismo problema va a lo más 2 veces en una guía** (pedido del docente, 07-12-2026: en una guía de
+    alternativas salía muchas veces el mismo problema del taxi con otros números). Dos preguntas o ejercicios son
+    «el mismo problema» si tienen la misma forma: el mismo texto cambiando solo números, letras sueltas o nombres de
+    personas (`herramientas/web/forma.py`, grupos de casi clones). Al armar una guía, en el PDF y en la vista previa
+    del diseñador, primero se usa uno de cada grupo y solo si no alcanzan un segundo; nunca un tercero. «Otro»,
+    «Más fácil», «Más difícil» y «Elegir…» tampoco ofrecen un tercero. Los «disponibles» del diseñador cuentan a lo
+    más 2 por grupo. Para que toda guía se pueda armar bajo esta regla, cada temática tiene al menos **20 ejercicios**
+    y **10 preguntas de alternativas** que quepan en una guía (contando a lo más 2 por grupo); `validar.py` avisa
+    (regla 17) las temáticas que no llegan.
+
+## Figuras e impresión en blanco y negro
+
+31. **Ninguna pregunta depende de los colores** (pedido del docente, 07-12-2026: las guías se imprimen casi siempre
+    en blanco y negro). En transformaciones (isometrías, homotecias) la figura original se llama $F$ y su imagen
+    $F'$: el nombre va escrito dentro de cada figura, la imagen se dibuja con línea punteada (estilo `img` de
+    `modopaes.sty`) y el enunciado dice «transforma la figura $F$ en la figura $F'$», nunca «la azul en la roja». El
+    sentido de la pregunta (de $F$ a $F'$) calza con la respuesta: vector de traslación, razón $k$, sentido de giro.
+    `herramientas/fabricas/blanco_negro.py` pone los nombres y la línea punteada; si una fábrica rehace esas figuras
+    o textos, se vuelve a correr.
+32. **Coordenadas enteras en el plano cartesiano.** Los vértices y puntos que se leen en una cuadrícula tienen
+    coordenadas enteras (nada de $(2{,}6;\ 3{,}4)$): el estudiante debe poder leerlos sin estimar.
+33. **Lo que se ve en el diseñador es lo que se imprime.** La vista previa no muestra comandos de LaTeX (`\;`,
+    `\,`, `\\[3pt]`…) ni códigos internos (`7B-NUM-ENT-F004`); una figura chica (una ficha) va dentro del renglón,
+    como en el PDF; y un ejercicio de unir (a), b)… con (i), (ii)…) se muestra en dos columnas enfrentadas, con un
+    punto para trazar cada línea, igual que en el PDF.

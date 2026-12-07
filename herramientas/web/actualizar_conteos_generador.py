@@ -11,6 +11,10 @@ import glob
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from forma import MAX_POR_GRUPO, grupo  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PROTO = os.path.join(RAIZ, "web", "prototipo")
@@ -19,14 +23,26 @@ SIGLA = {"seleccion_multiple": "sm", "verdadero_falso": "vf", "terminos_pareados
 
 
 def conteos():
-    cnt = collections.defaultdict(collections.Counter)
+    """Disponibles por subtema según la regla 30: de cada grupo de casi clones (forma.py) cuentan a lo más 2, porque
+    una guía no repite un mismo problema más de 2 veces."""
+    grupos = collections.defaultdict(collections.Counter)  # subtema -> (clave, grupo) -> cantidad
     for f in glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "items.json")):
-        for i in json.load(open(f, encoding="utf-8"))["items"]:
-            cnt[i["subtema"]][SIGLA[i["tipo"]]] += 1
+        d = json.load(open(f, encoding="utf-8"))
+        for i in d["items"]:
+            if (i.get("revision") or {}).get("estado") != "rechazado":
+                grupos[i["subtema"]][(SIGLA[i["tipo"]], grupo(d["contenido"], i))] += 1
     for f in glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "ejercicios.json")):
-        for e in json.load(open(f, encoding="utf-8"))["ejercicios"]:
-            cnt[e["subtema"]][e["dificultad"]] += 1
-            cnt[e["subtema"]]["pr"] += e.get("actividad") in PROBLEMAS
+        d = json.load(open(f, encoding="utf-8"))
+        for e in d["ejercicios"]:
+            if (e.get("revision") or {}).get("estado") != "rechazado":
+                g = grupo(d["contenido"], e)
+                grupos[e["subtema"]][(e["dificultad"], g)] += 1
+                if e.get("actividad") in PROBLEMAS:
+                    grupos[e["subtema"]][("pr", g)] += 1
+    cnt = collections.defaultdict(collections.Counter)
+    for sub, gs in grupos.items():
+        for (k, _), n in gs.items():
+            cnt[sub][k] += min(MAX_POR_GRUPO, n)
     return cnt
 
 

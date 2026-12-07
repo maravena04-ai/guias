@@ -1,0 +1,280 @@
+{
+ "contenido": "8B-ALG-OPER",
+ "bloques": [
+  {
+   "subtema": "8B-ALG-OPER-01",
+   "objetivo": "Multiplicar monomios.",
+   "explicacion": [
+    "Un monomio es un número por letras con exponentes naturales, como $3x^2$.",
+    "Al multiplicar, los números se multiplican y, como $x^2\\cdot x^3=(x\\cdot x)(x\\cdot x\\cdot x)=x^5$, los exponentes se suman."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto de monomios",
+     "contenido": "ax^m\\cdot bx^n=ab\\,x^{m+n}",
+     "concepto": "Multiplicar monomios es multiplicar coeficientes y sumar exponentes.",
+     "lectura": [
+      "$a$, $b$: coeficientes.",
+      "$m$, $n$: exponentes."
+     ]
+    }
+   ],
+   "pasos": [
+    "Multiplica los coeficientes.",
+    "Suma los exponentes de cada letra."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$5x^3\\cdot2x$",
+     "pasos": [
+      "$5\\cdot2=10$.",
+      "$3+1=4$."
+     ],
+     "resultado": "$\\ro{10x^4}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar los exponentes.",
+   "consejo": "Escribe la potencia como multiplicación repetida si dudas."
+  },
+  {
+   "subtema": "8B-ALG-OPER-02",
+   "objetivo": "Multiplicar un monomio por un polinomio.",
+   "explicacion": [
+    "La propiedad distributiva reparte la multiplicación sobre cada término de una suma.",
+    "Con signos negativos se usa la regla de los signos en cada producto."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Propiedad distributiva",
+     "contenido": "a(b+c)=ab+ac",
+     "concepto": "La propiedad distributiva reparte el factor sobre cada término.",
+     "lectura": [
+      "$a$: factor que multiplica.",
+      "$b$, $c$: términos del paréntesis."
+     ]
+    }
+   ],
+   "pasos": [
+    "Multiplica el monomio por el primer término.",
+    "Multiplícalo por el segundo.",
+    "Escribe la suma."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$2x(3x-4)$",
+     "pasos": [
+      "$2x\\cdot3x=6x^2$.",
+      "$2x\\cdot(-4)=-8x$."
+     ],
+     "resultado": "$\\ro{6x^2-8x}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar solo el primer término.",
+   "consejo": "Dibuja flechas desde el monomio a cada término."
+  },
+  {
+   "subtema": "8B-ALG-OPER-03",
+   "objetivo": "Multiplicar dos binomios.",
+   "explicacion": [
+    "Se multiplica cada término del primer binomio por cada término del segundo: cuatro productos.",
+    "Después se reducen los términos semejantes, que suelen ser los dos términos con $x$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Producto de binomios",
+     "contenido": "(x+a)(x+b)=x^2+(a+b)x+ab",
+     "concepto": "Al multiplicar dos binomios resulta un trinomio.",
+     "lectura": [
+      "$a$, $b$: números de cada binomio."
+     ]
+    }
+   ],
+   "pasos": [
+    "Haz los cuatro productos.",
+    "Reduce los términos semejantes."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$(x+4)(x-1)$",
+     "pasos": [
+      "$x^2-x+4x-4$.",
+      "$-x+4x=3x$."
+     ],
+     "resultado": "$\\ro{x^2+3x-4}$"
+    }
+   ],
+   "error_frecuente": "Olvidar los productos cruzados.",
+   "consejo": "Cuenta: deben ser cuatro productos antes de reducir."
+  },
+  {
+   "subtema": "8B-ALG-OPER-04",
+   "objetivo": "Representar productos con el modelo de área.",
+   "explicacion": [
+    "El área de un rectángulo es largo por ancho. Si los lados son sumas, el rectángulo se divide en partes.",
+    "La suma de las áreas de las partes es el producto desarrollado."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Modelo de área",
+     "contenido": "(x+a)(x+b)=x^2+ax+bx+ab",
+     "concepto": "El área total es la suma de las áreas de las partes del rectángulo.",
+     "lectura": [
+      "$x^2$: cuadrado.",
+      "$ax$, $bx$: rectángulos.",
+      "$ab$: rectángulo pequeño."
+     ]
+    }
+   ],
+   "pasos": [
+    "Dibuja el rectángulo y divide cada lado.",
+    "Calcula el área de cada parte.",
+    "Suma."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Lados $x+5$ y $x+1$.",
+     "pasos": [
+      "Partes: $x^2$, $5x$, $x$, $5$."
+     ],
+     "resultado": "$\\ro{x^2+6x+5}$"
+    }
+   ],
+   "error_frecuente": "Olvidar alguna de las cuatro partes.",
+   "consejo": "Haz el dibujo: se ven las cuatro partes."
+  },
+  {
+   "subtema": "8B-ALG-OPER-05",
+   "objetivo": "Expresar el volumen de paralelepípedos.",
+   "explicacion": [
+    "El volumen de una caja es el producto de sus tres aristas.",
+    "Se multiplica primero dos aristas y luego el resultado por la tercera."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Volumen",
+     "contenido": "V=\\text{largo}\\cdot\\text{ancho}\\cdot\\text{alto}",
+     "concepto": "El volumen es el producto de las tres aristas.",
+     "lectura": [
+      "largo, ancho, alto: aristas."
+     ]
+    }
+   ],
+   "pasos": [
+    "Multiplica dos aristas.",
+    "Multiplica por la tercera."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Aristas $3$, $x$, $x+4$.",
+     "pasos": [
+      "$3\\cdot x=3x$.",
+      "$3x(x+4)=3x^2+12x$."
+     ],
+     "resultado": "$\\ro{3x^2+12x}$"
+    }
+   ],
+   "error_frecuente": "Sumar las aristas.",
+   "consejo": "El volumen se mide en unidades cúbicas."
+  },
+  {
+   "subtema": "8B-ALG-OPER-06",
+   "objetivo": "Factorizar por factor común.",
+   "explicacion": [
+    "Factorizar es lo contrario de multiplicar: se pasa de una suma a un producto.",
+    "Se busca el mayor número que divide a todos los coeficientes y la menor potencia de cada letra común."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Factor común",
+     "contenido": "ab+ac=a(b+c)",
+     "concepto": "Factorizar por factor común es extraer lo que se repite en cada término.",
+     "lectura": [
+      "$a$: factor común.",
+      "$b+c$: lo que queda."
+     ]
+    }
+   ],
+   "pasos": [
+    "Busca el mayor factor común.",
+    "Divide cada término por él.",
+    "Comprueba multiplicando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$15x^2+10x$",
+     "pasos": [
+      "Factor común: $5x$.",
+      "$15x^2:5x=3x$; $10x:5x=2$."
+     ],
+     "resultado": "$\\ro{5x(3x+2)}$"
+    }
+   ],
+   "error_frecuente": "Dejar la factorización incompleta.",
+   "consejo": "Revisa si dentro del paréntesis aún hay algo común."
+  },
+  {
+   "subtema": "8B-ALG-OPER-07",
+   "objetivo": "Factorizar trinomios con el modelo de área.",
+   "explicacion": [
+    "Si $x^2+sx+p$ es el área de un rectángulo, sus lados son $x+a$ y $x+b$ con $a+b=s$ y $ab=p$.",
+    "Se buscan los pares de números cuyo producto es $p$ y se elige el que tiene suma $s$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Trinomio",
+     "contenido": "x^2+(a+b)x+ab=(x+a)(x+b)",
+     "concepto": "Factorizar un trinomio es encontrar los lados del rectángulo cuya área es el trinomio.",
+     "lectura": [
+      "$a+b$: coeficiente de $x$.",
+      "$ab$: término libre."
+     ]
+    }
+   ],
+   "pasos": [
+    "Lista los pares de producto $p$.",
+    "Elige el de suma $s$.",
+    "Escribe el producto."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2+9x+18$",
+     "pasos": [
+      "Pares de producto $18$: $1\\cdot18$, $2\\cdot9$, $3\\cdot6$.",
+      "$3+6=9$."
+     ],
+     "resultado": "$\\ro{(x+3)(x+6)}$"
+    }
+   ],
+   "error_frecuente": "Elegir un par con el producto correcto pero la suma equivocada.",
+   "consejo": "Revisa siempre las dos condiciones."
+  },
+  {
+   "subtema": "8B-ALG-OPER-08",
+   "objetivo": "Resolver problemas con expresiones algebraicas.",
+   "explicacion": [
+    "Muchas situaciones geométricas se describen con expresiones: el área de un terreno, el volumen de una caja.",
+    "Una vez escrita la expresión, se puede calcular para un valor de $x$."
+   ],
+   "definiciones": [],
+   "pasos": [
+    "Representa la situación.",
+    "Escribe la expresión.",
+    "Simplifica.",
+    "Responde."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Un cuadrado de lado $x$ aumenta su lado en $2$. ¿Cuánto aumenta su área?",
+     "pasos": [
+      "$(x+2)^2=x^2+4x+4$.",
+      "Se resta $x^2$."
+     ],
+     "resultado": "$\\ro{4x+4}$"
+    }
+   ],
+   "error_frecuente": "Dar el área nueva cuando se pide el aumento.",
+   "consejo": "Relee la pregunta antes de responder."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}

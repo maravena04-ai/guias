@@ -17,6 +17,7 @@ Cambiar una pregunta: lista las que la reemplazan (mismo subtema, tipo y dificul
 Para aplicar el cambio, la receta lleva "cambiar": [{"id": ..., "por": "similar" | "facil" | "dificil"}]; ver aplicar_cambios.
 
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
+import collections
 import json
 import re
 import unicodedata
@@ -31,7 +32,7 @@ import latex as L  # noqa: E402
 import secuencia as S  # noqa: E402
 import graficas as GR  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
-from forma import grupo as _grupo  # noqa: E402
+from forma import MAX_POR_GRUPO, grupo as _grupo  # noqa: E402
 from estimar import estimar, secciones_de  # noqa: E402
 
 RAIZ = L.RAIZ
@@ -181,30 +182,29 @@ def _muestra(cand, n, rng, vistos):
 
 
 def _muestra_base(cand, n, rng, vistos):
-    """n registros de cand, a lo más uno por grupo de casi clones (vistos: grupos ya usados en la guía). Si no
-    alcanzan los grupos distintos, completa con hermanos y avisa."""
+    """n registros de cand respetando la regla 30: primero uno por grupo de casi clones y, si no alcanzan, un segundo
+    del mismo grupo; nunca un tercero (vistos: cuántos de cada grupo ya hay en la guía). Si ni así alcanzan, la guía
+    queda más corta y se avisa."""
     cand = list(cand)
     rng.shuffle(cand)
     out = []
-    for r in cand:
-        if len(out) == n:
-            break
-        if grupo(r) not in vistos:
-            out.append(r)
-            vistos.add(grupo(r))
+    for tope in range(1, MAX_POR_GRUPO + 1):
+        for r in cand:
+            if len(out) == n:
+                break
+            if r not in out and vistos[grupo(r)] < tope:
+                out.append(r)
+                vistos[grupo(r)] += 1
     if len(out) < n:
-        resto = [r for r in cand if r not in out][:n - len(out)]
-        if resto:
-            print(f"  aviso: no hay {n} ejercicios distintos; {len(resto)} son casi clones de otros de la guía")
-        out += resto
-        vistos.update(grupo(r) for r in resto)
+        print(f"  aviso: solo caben {len(out)} de los {n} pedidos sin repetir un mismo problema más de "
+              f"{MAX_POR_GRUPO} veces (regla 30)")
     return out
 
 
 def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
     """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra).
-    Usa a lo más uno por grupo de casi clones (vistos se comparte entre las llamadas de una misma guía)."""
-    vistos = set() if vistos is None else vistos
+    Respeta la regla 30 (a lo más dos por grupo de casi clones) (vistos se comparte entre las llamadas de una misma guía)."""
+    vistos = collections.Counter() if vistos is None else vistos
     pool = [r for r in pool if r["id"] not in excluir]
     elegidos = [r for r in pool if r["id"] in fijos]
     vistos.update(grupo(r) for r in elegidos)
@@ -333,7 +333,7 @@ def armar(r):
     FIG_META = (0.4, 0.6) if r.get("figuras", True) and unidad_con_graficos(cats, ejs + its) else None
     fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
     tipo = r["tipo"]
-    vistos = set()
+    vistos = collections.Counter()  # cuántos de cada grupo de casi clones lleva la guía (regla 30)
     sel = {"sm": [], "vf": [], "tp": [], "ej": []}
     sm = [x for x in its if x["tipo"] == "seleccion_multiple"]
     vf = [x for x in its if x["tipo"] == "verdadero_falso"]
@@ -426,8 +426,9 @@ def aplicar_cambios(sel, pools, cambios, excl=()):
         orden = {"similar": [d], "facil": list(range(d - 1, -1, -1)) or [d],
                  "dificil": list(range(d + 1, 3)) or [d]}[por]
         orden += sorted({0, 1, 2} - set(orden), key=lambda k: abs(k - d))
+        cuenta = collections.Counter(grupo(z) for v in sel.values() for z in v if z["id"] != x["id"])
         libres = [y for y in pools[t] if y.get("tipo", "desarrollo") == x.get("tipo", "desarrollo")
-                  and y["id"] not in usados and y["id"] not in excl]
+                  and y["id"] not in usados and y["id"] not in excl and cuenta[grupo(y)] < MAX_POR_GRUPO]  # regla 30
         nuevo = None
         # primero el mismo subtema; si ya se usaron todos, otro subtema de la misma guía
         for cand in ([y for y in libres if y["subtema"] == x["subtema"]], libres):

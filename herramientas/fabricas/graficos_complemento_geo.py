@@ -213,7 +213,7 @@ def is_vector_tras(r, F):
     fig = F(plano([poli(t, "thick, fill=azul!15"), poli(t2, "thick, fill=naranjo!25"), pt(t[0], "A"), pt(t2[0], "A'")]))
     d = tres(par(v), [(par((-v[0], -v[1])), "resta la imagen menos el original al revés"), (par((v[1], v[0])), "intercambia las componentes"),
                       (par(t2[0]), "da las coordenadas de $A'$"), (par((v[0], -v[1])), "se equivoca en el signo vertical")])
-    return SM("02", f"El triángulo naranjo es la imagen del triángulo azul por una traslación ($A\\to A'$). ¿Cuál es el vector de traslación?\\\\{fig}",
+    return SM("02", f"El triángulo $F'$ es la imagen del triángulo $F$ por una traslación ($A\\to A'$). ¿Cuál es el vector de traslación?\\\\{fig}",
               par(v), d, "M")
 
 
@@ -277,7 +277,7 @@ def ho_razon(r, F):
     kt = lambda q: m(N(q) if Q(q).denominator == 1 else f"\\frac{{{Q(q).numerator}}}{{{Q(q).denominator}}}")  # noqa: E731
     d = tres(kt(k), [(kt(-k), "no mira si la imagen queda al mismo lado del centro"), (kt(1 / Q(k)), "divide el original por la imagen"),
                      (kt(k * k) if k * k != k else kt(k + 1), "eleva la razón al cuadrado (razón de áreas)"), (kt(k + 1), "cuenta mal los cuadritos")])
-    return SM("05", f"El triángulo naranjo es la imagen del azul por una homotecia de centro en el origen $O$ ($A\\to A'$). ¿Cuál es la razón $k$?\\\\{fig}",
+    return SM("05", f"El triángulo $F'$ es la imagen del triángulo $F$ por una homotecia de centro en el origen $O$ ($A\\to A'$). ¿Cuál es la razón $k$?\\\\{fig}",
               kt(k), d, "A")
 
 
@@ -307,7 +307,7 @@ def ho_tipo(r, F):
     txt = {2: "$k>1$: la imagen es más grande y está al mismo lado del centro", Q(1, 2): "$0<k<1$: la imagen es más pequeña y está al mismo lado del centro",
            -1: "$k<0$: la imagen queda al otro lado del centro"}
     d = [(v, "no relaciona el tamaño y la posición de la imagen con la razón") for kk, v in txt.items() if kk != k] + [("$k=1$: la figura no cambia", "cree que la figura no cambió")]
-    return SM("02", f"El triángulo naranjo es la imagen del azul por una homotecia de centro $O$. ¿Qué se puede afirmar de la razón $k$?\\\\{fig}",
+    return SM("02", f"El triángulo $F'$ es la imagen del triángulo $F$ por una homotecia de centro $O$. ¿Qué se puede afirmar de la razón $k$?\\\\{fig}",
               txt[k], d, "M", "Argumentar")
 
 

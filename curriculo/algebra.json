@@ -22,8 +22,10 @@
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (7B); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [],
    "continua_en": [
+    "7B-ALG-ECU",
     "8B-ALG-ECU",
     "8B-ALG-INEC",
+    "8B-ALG-OPER",
     "1M-ALG-PNOT"
    ],
    "estado": "migrado",
@@ -55,6 +57,66 @@
     },
     {
      "id": "7B-ALG-EXPR-07",
+     "nombre": "Resolución de problemas"
+    }
+   ]
+  },
+  {
+   "id": "7B-ALG-ECU",
+   "nivel": "7B",
+   "eje": "ALG",
+   "linea": "ecuaciones_e_inecuaciones_lineales",
+   "fase": "I",
+   "titulo": "Ecuaciones e inecuaciones lineales",
+   "oa_numero": "OA 9",
+   "oa_oficial": "OA 9: Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma: ax = b; x/a = b, a y b ∈ ℤ, a ≠ 0; ax < b; ax > b; x/a < b; x/a > b, a y b ∈ ℕ, a ≠ 0.",
+   "oa_resumen": "Ecuaciones e inecuaciones lineales simples y problemas.",
+   "oa_verificado": true,
+   "oa_nota": "OA 9 de 7° básico contrastado con el Programa de Estudio (curriculumnacional.cl). Se agrega ax + b = c, que trabajan los textos escolares.",
+   "prerrequisitos": [
+    "7B-ALG-EXPR"
+   ],
+   "continua_en": [
+    "8B-ALG-ECU",
+    "8B-ALG-INEC"
+   ],
+   "estado": "migrado",
+   "carpeta": "contenido/algebra/7B/ecuaciones",
+   "subtemas": [
+    {
+     "id": "7B-ALG-ECU-01",
+     "nombre": "Igualdad, ecuación y solución"
+    },
+    {
+     "id": "7B-ALG-ECU-02",
+     "nombre": "Ecuaciones de la forma $ax=b$"
+    },
+    {
+     "id": "7B-ALG-ECU-03",
+     "nombre": "Ecuaciones de la forma $\\dfrac{x}{a}=b$"
+    },
+    {
+     "id": "7B-ALG-ECU-04",
+     "nombre": "Ecuaciones de la forma $ax+b=c$"
+    },
+    {
+     "id": "7B-ALG-ECU-05",
+     "nombre": "Desigualdades e inecuaciones"
+    },
+    {
+     "id": "7B-ALG-ECU-06",
+     "nombre": "Inecuaciones de la forma $ax<b$ y $ax>b$"
+    },
+    {
+     "id": "7B-ALG-ECU-07",
+     "nombre": "Inecuaciones de la forma $\\dfrac{x}{a}<b$ y su representación"
+    },
+    {
+     "id": "7B-ALG-ECU-08",
+     "nombre": "Modelar con ecuaciones e inecuaciones"
+    },
+    {
+     "id": "7B-ALG-ECU-09",
      "nombre": "Resolución de problemas"
     }
    ]
@@ -180,6 +242,7 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (8B); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
+    "7B-ALG-ECU",
     "7B-ALG-EXPR"
    ],
    "continua_en": [
@@ -274,6 +337,7 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (8B); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
+    "7B-ALG-ECU",
     "7B-ALG-EXPR",
     "8B-ALG-ECU"
    ],
@@ -304,6 +368,62 @@
    ]
   },
   {
+   "id": "8B-ALG-OPER",
+   "nivel": "8B",
+   "eje": "ALG",
+   "linea": "lenguaje_y_expresiones_algebraicas",
+   "fase": "P",
+   "titulo": "Operatoria de expresiones algebraicas",
+   "oa_numero": "OA 6",
+   "oa_oficial": "OA 6: Mostrar que comprenden la operatoria de expresiones algebraicas: representándolas de manera pictórica y simbólica; relacionándolas con el área de cuadrados, rectángulos y volúmenes de paralelepípedos; determinando formas factorizadas.",
+   "oa_resumen": "Multiplicación de expresiones, modelo de área y volumen, factorización simple.",
+   "oa_verificado": true,
+   "oa_nota": "OA 6 de 8° básico contrastado con el Programa de Estudio (curriculumnacional.cl).",
+   "prerrequisitos": [
+    "7B-ALG-EXPR"
+   ],
+   "continua_en": [
+    "1M-ALG-FACT",
+    "1M-ALG-PNOT"
+   ],
+   "estado": "migrado",
+   "carpeta": "contenido/algebra/8B/operatoria",
+   "subtemas": [
+    {
+     "id": "8B-ALG-OPER-01",
+     "nombre": "Multiplicación de monomios"
+    },
+    {
+     "id": "8B-ALG-OPER-02",
+     "nombre": "Monomio por polinomio"
+    },
+    {
+     "id": "8B-ALG-OPER-03",
+     "nombre": "Multiplicación de binomios"
+    },
+    {
+     "id": "8B-ALG-OPER-04",
+     "nombre": "Modelo de área de un producto"
+    },
+    {
+     "id": "8B-ALG-OPER-05",
+     "nombre": "Volumen de paralelepípedos"
+    },
+    {
+     "id": "8B-ALG-OPER-06",
+     "nombre": "Factor común"
+    },
+    {
+     "id": "8B-ALG-OPER-07",
+     "nombre": "Factorizar con el modelo de área"
+    },
+    {
+     "id": "8B-ALG-OPER-08",
+     "nombre": "Resolución de problemas"
+    }
+   ]
+  },
+  {
    "id": "1M-ALG-FACT",
    "nivel": "1M",
    "eje": "ALG",
@@ -316,6 +436,7 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (1M); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
+    "8B-ALG-OPER",
     "1M-ALG-PNOT"
    ],
    "continua_en": [
@@ -375,7 +496,8 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (1M); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
-    "7B-ALG-EXPR"
+    "7B-ALG-EXPR",
+    "8B-ALG-OPER"
    ],
    "continua_en": [
     "1M-ALG-FACT"
@@ -898,7 +1020,9 @@
     "1M-NUM-POT",
     "2M-ALG-FCUAD"
    ],
-   "continua_en": [],
+   "continua_en": [
+    "4M-GEO-FTRIG"
+   ],
    "estado": "migrado",
    "carpeta": "contenido/algebra/4M/funcion_potencia",
    "subtemas": [
