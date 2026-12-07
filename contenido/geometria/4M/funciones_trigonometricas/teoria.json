@@ -1,0 +1,646 @@
+{
+ "contenido": "4M-GEO-FTRIG",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Funciones seno y coseno",
+  "oa": {
+   "numero": "3",
+   "texto": "Construir modelos de situaciones o fenómenos de crecimiento, decrecimiento y periódicos que involucren funciones potencias de exponente entero y trigonométricas $\\operatorname{sen}(x)$ y $\\cos(x)$, de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información en ambientes digitales y redes sociales."
+  },
+  "objetivo": "Comprender las funciones seno y coseno, sus gráficas y parámetros, y usarlas para modelar fenómenos periódicos.",
+  "indicadores": [
+   "Convierten ángulos entre grados y radianes.",
+   "Definen seno y coseno en la circunferencia unitaria.",
+   "Calculan valores exactos con ángulos de referencia.",
+   "Grafican $y=a\\operatorname{sen}(bx)+d$ e identifican amplitud, período y desplazamiento.",
+   "Modelan fenómenos periódicos y verifican afirmaciones con el modelo."
+  ],
+  "definicion": "Las funciones $f(x)=\\operatorname{sen}x$ y $g(x)=\\cos x$ son \\textbf{periódicas}: sus valores se repiten cada $2\\pi$.",
+  "ejemplo": "$\\operatorname{sen}\\dfrac{\\pi}{2}=1$ y $\\cos\\pi=-1$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "4M-GEO-FTRIG-01",
+   "titulo": "Grados y radianes",
+   "explicacion": "Un ángulo se puede medir en \\textbf{grados} o en \\textbf{radianes}. Un radián es el ángulo que abarca un arco de longitud igual al radio. Una vuelta completa mide $360^\\circ$ o $2\\pi$ radianes; por eso $180^\\circ=\\pi$ rad.",
+   "definicion": "180^\\circ=\\pi\\ \\text{rad}\\qquad \\alpha_{\\text{rad}}=\\alpha_{\\text{grados}}\\cdot\\dfrac{\\pi}{180}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "En las funciones trigonométricas, la variable $x$ se mide en radianes."
+   ],
+   "observacion": [
+    "$1$ rad $\\approx57{,}3^\\circ$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$60^\\circ$ en radianes",
+     "resolucion": "$60\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{\\pi}{3}}$"
+    },
+    {
+     "enunciado": "$\\dfrac{5\\pi}{4}$ en grados",
+     "resolucion": "$\\dfrac{5\\pi}{4}\\cdot\\dfrac{180^\\circ}{\\pi}=\\ro{225^\\circ}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Convierte cada ángulo a la otra unidad.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$90^\\circ$",
+      "solucion": "$90\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{\\pi}{2}}$"
+     },
+     {
+      "enunciado": "$180^\\circ$",
+      "solucion": "$180\\cdot\\dfrac{\\pi}{180}=\\ro{\\pi}$"
+     },
+     {
+      "enunciado": "$60^\\circ$",
+      "solucion": "$60\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{\\pi}{3}}$"
+     },
+     {
+      "enunciado": "$45^\\circ$",
+      "solucion": "$45\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{\\pi}{4}}$"
+     },
+     {
+      "enunciado": "$30^\\circ$",
+      "solucion": "$30\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{\\pi}{6}}$"
+     },
+     {
+      "enunciado": "$270^\\circ$",
+      "solucion": "$270\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{3\\pi}{2}}$"
+     },
+     {
+      "enunciado": "$120^\\circ$",
+      "solucion": "$120\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{2\\pi}{3}}$"
+     },
+     {
+      "enunciado": "$135^\\circ$",
+      "solucion": "$135\\cdot\\dfrac{\\pi}{180}=\\ro{\\dfrac{3\\pi}{4}}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Para pasar de grados a radianes se multiplica por $\\dfrac{\\pi}{180}$; para pasar de radianes a grados, por $\\dfrac{180}{\\pi}$.",
+   "definicion_lectura": [
+    "$\\pi$ radianes equivalen a media vuelta.",
+    "$\\alpha_{\\text{grados}}$ es la medida en grados y $\\alpha_{\\text{rad}}$, en radianes."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-02",
+   "titulo": "Circunferencia unitaria",
+   "explicacion": "La \\textbf{circunferencia unitaria} tiene centro en el origen y radio $1$. A cada ángulo $\\theta$, medido desde el eje $x$ en sentido antihorario, le corresponde un punto $P$ de la circunferencia. Su abscisa es $\\cos\\theta$ y su ordenada, $\\operatorname{sen}\\theta$. Así se definen el seno y el coseno para \\emph{cualquier} ángulo.",
+   "definicion": "P(\\theta)=(\\cos\\theta;\\,\\operatorname{sen}\\theta)\\qquad \\operatorname{sen}^2\\theta+\\cos^2\\theta=1",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Como el radio es $1$, el seno y el coseno siempre están entre $-1$ y $1$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Punto asociado a $\\dfrac{\\pi}{2}$",
+     "resolucion": "$\\ro{(0;\\,1)}$"
+    },
+    {
+     "enunciado": "Punto asociado a $\\pi$",
+     "resolucion": "$\\ro{(-1;\\,0)}$"
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F019]]",
+   "ejercicios": {
+    "instruccion": "Escribe las coordenadas del punto asociado a cada ángulo.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\theta=\\dfrac{\\pi}{2}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(0;\\,1\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\pi$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(-1;\\,0\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\dfrac{3\\pi}{2}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(0;\\,-1\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=0$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(1;\\,0\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\dfrac{\\pi}{6}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(\\dfrac{\\sqrt{3}}{2};\\,\\dfrac{1}{2}\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\dfrac{\\pi}{3}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(\\dfrac{1}{2};\\,\\dfrac{\\sqrt{3}}{2}\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\dfrac{\\pi}{4}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(\\dfrac{\\sqrt{2}}{2};\\,\\dfrac{\\sqrt{2}}{2}\\right)}$"
+     },
+     {
+      "enunciado": "$\\theta=\\dfrac{2\\pi}{3}$",
+      "solucion": "$P=(\\cos\\theta;\\,\\operatorname{sen}\\theta)=\\ro{\\left(-\\dfrac{1}{2};\\,\\dfrac{\\sqrt{3}}{2}\\right)}$"
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F019"
+   ],
+   "definicion_concepto": "El coseno y el seno de un ángulo son las coordenadas del punto que el ángulo determina en la circunferencia unitaria.",
+   "definicion_lectura": [
+    "$\\theta$ es el ángulo, medido desde el eje $x$.",
+    "$\\cos\\theta$ es la abscisa y $\\operatorname{sen}\\theta$ la ordenada de $P$."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-03",
+   "titulo": "Valores notables y signos",
+   "explicacion": "Los valores de $\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$ y $\\dfrac{\\pi}{3}$ se conocen de memoria. Para un ángulo de otro cuadrante se usa su \\textbf{ángulo de referencia} (el ángulo agudo con el eje $x$) y el \\textbf{signo} del cuadrante.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Valores notables:",
+    "contenido": "\\begin{array}{c|ccccc}\\theta&0&\\dfrac{\\pi}{6}&\\dfrac{\\pi}{4}&\\dfrac{\\pi}{3}&\\dfrac{\\pi}{2}\\\\\\hline\\operatorname{sen}\\theta&0&\\dfrac{1}{2}&\\dfrac{\\sqrt{2}}{2}&\\dfrac{\\sqrt{3}}{2}&1\\\\\\cos\\theta&1&\\dfrac{\\sqrt{3}}{2}&\\dfrac{\\sqrt{2}}{2}&\\dfrac{1}{2}&0\\end{array}",
+    "concepto": "La tabla reúne el seno y el coseno de los ángulos notables del primer cuadrante.",
+    "lectura": [
+     "La primera fila son los ángulos en radianes.",
+     "Los valores del seno crecen y los del coseno decrecen."
+    ]
+   },
+   "importante": [
+    "Signos: cuadrante I, seno y coseno positivos; II, solo el seno; III, ninguno; IV, solo el coseno."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\operatorname{sen}\\dfrac{5\\pi}{6}$",
+     "resolucion": "Referencia $\\dfrac{\\pi}{6}$, cuadrante II: $\\ro{\\dfrac{1}{2}}$."
+    },
+    {
+     "enunciado": "$\\cos\\dfrac{4\\pi}{3}$",
+     "resolucion": "Referencia $\\dfrac{\\pi}{3}$, cuadrante III: $\\ro{-\\dfrac{1}{2}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Calcula el valor exacto.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\operatorname{sen}\\left(\\dfrac{\\pi}{6}\\right)$",
+      "solucion": "$\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "$\\cos\\left(\\dfrac{\\pi}{3}\\right)$",
+      "solucion": "$\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "$\\operatorname{sen}\\left(\\dfrac{\\pi}{4}\\right)$",
+      "solucion": "$\\ro{\\dfrac{\\sqrt{2}}{2}}$"
+     },
+     {
+      "enunciado": "$\\cos\\left(\\dfrac{\\pi}{2}\\right)$",
+      "solucion": "$\\ro{0}$"
+     },
+     {
+      "enunciado": "$\\operatorname{sen}\\left(\\dfrac{5\\pi}{6}\\right)$",
+      "solucion": "$\\ro{\\dfrac{1}{2}}$"
+     },
+     {
+      "enunciado": "$\\cos\\left(\\dfrac{7\\pi}{6}\\right)$",
+      "solucion": "$\\ro{-\\dfrac{\\sqrt{3}}{2}}$"
+     },
+     {
+      "enunciado": "$\\operatorname{sen}\\left(\\dfrac{4\\pi}{3}\\right)$",
+      "solucion": "$\\ro{-\\dfrac{\\sqrt{3}}{2}}$"
+     },
+     {
+      "enunciado": "$\\cos\\left(\\dfrac{5\\pi}{3}\\right)$",
+      "solucion": "$\\ro{\\dfrac{1}{2}}$"
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-04",
+   "titulo": "Gráfica de la función seno",
+   "explicacion": "La \\textbf{función seno} asigna a cada número real $x$ (en radianes) el valor $\\operatorname{sen}x$. Su gráfica es una onda que pasa por el origen, sube hasta $1$ en $\\dfrac{\\pi}{2}$, vuelve a $0$ en $\\pi$, baja hasta $-1$ en $\\dfrac{3\\pi}{2}$ y vuelve a $0$ en $2\\pi$. Después se repite: es \\textbf{periódica} de período $2\\pi$.",
+   "definicion": "f(x)=\\operatorname{sen}x,\\quad \\text{Dom}=\\mathbb{R},\\quad \\text{Rec}=[-1,1],\\quad T=2\\pi",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Los ceros del seno en $[0,2\\pi]$ son $0$, $\\pi$ y $2\\pi$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\operatorname{sen}\\dfrac{3\\pi}{2}$",
+     "resolucion": "$\\ro{-1}$ (mínimo)."
+    },
+    {
+     "enunciado": "¿Dónde crece el seno en $[0,2\\pi]$?",
+     "resolucion": "En $\\ro{\\left[0,\\dfrac{\\pi}{2}\\right]}$ y $\\ro{\\left[\\dfrac{3\\pi}{2},2\\pi\\right]}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F020]]",
+   "ejercicios": {
+    "instruccion": "Responde usando la gráfica de la función seno.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$, con $x=0$",
+      "solucion": "$f\\left(0\\right)=\\ro{0}$"
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$, con $x=\\dfrac{\\pi}{2}$",
+      "solucion": "$f\\left(\\dfrac{\\pi}{2}\\right)=\\ro{1}$"
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$, con $x=\\pi$",
+      "solucion": "$f\\left(\\pi\\right)=\\ro{0}$"
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$, con $x=\\dfrac{3\\pi}{2}$",
+      "solucion": "$f\\left(\\dfrac{3\\pi}{2}\\right)=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$, con $x=2\\pi$",
+      "solucion": "$f\\left(2\\pi\\right)=\\ro{0}$"
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$. ¿Cuál es el valor máximo de la función y en qué valor de $x$ entre $0$ y $2\\pi$ se alcanza?",
+      "solucion": "Máximo $\\ro{1}$, en $x=\\ro{\\dfrac{\\pi}{2}}$."
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$. ¿Cuál es el valor mínimo de la función y en qué valor de $x$ entre $0$ y $2\\pi$ se alcanza?",
+      "solucion": "Mínimo $\\ro{-1}$, en $x=\\ro{\\dfrac{3\\pi}{2}}$."
+     },
+     {
+      "enunciado": "$f(x)=\\operatorname{sen} x$. ¿En qué valores de $x$ entre $0$ y $2\\pi$ la función vale $0$?",
+      "solucion": "$x=\\ro{0,\\ \\pi\\ \\text{y}\\ 2\\pi}$."
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F020"
+   ],
+   "definicion_concepto": "La función seno está definida para todo real, toma valores entre $-1$ y $1$ y se repite cada $2\\pi$.",
+   "definicion_lectura": [
+    "$\\text{Dom}$ es el dominio y $\\text{Rec}$ el recorrido.",
+    "$T$ es el período: lo que dura un ciclo."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-05",
+   "titulo": "Gráfica de la función coseno",
+   "explicacion": "La \\textbf{función coseno} asigna a cada $x$ el valor $\\cos x$. Su gráfica comienza en $1$ cuando $x=0$, baja hasta $-1$ en $\\pi$ y vuelve a $1$ en $2\\pi$. Tiene la misma forma que la del seno, trasladada $\\dfrac{\\pi}{2}$ hacia la izquierda.",
+   "definicion": "g(x)=\\cos x,\\quad \\text{Dom}=\\mathbb{R},\\quad \\text{Rec}=[-1,1],\\quad T=2\\pi",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Los ceros del coseno en $[0,2\\pi]$ son $\\dfrac{\\pi}{2}$ y $\\dfrac{3\\pi}{2}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\cos\\pi$",
+     "resolucion": "$\\ro{-1}$ (mínimo)."
+    },
+    {
+     "enunciado": "$\\cos 2\\pi$",
+     "resolucion": "$\\ro{1}$"
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F021]]",
+   "ejercicios": {
+    "instruccion": "Responde usando la gráfica de la función coseno.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$f(x)=\\cos x$, con $x=0$",
+      "solucion": "$f\\left(0\\right)=\\ro{1}$"
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$, con $x=\\dfrac{\\pi}{2}$",
+      "solucion": "$f\\left(\\dfrac{\\pi}{2}\\right)=\\ro{0}$"
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$, con $x=\\pi$",
+      "solucion": "$f\\left(\\pi\\right)=\\ro{-1}$"
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$, con $x=\\dfrac{3\\pi}{2}$",
+      "solucion": "$f\\left(\\dfrac{3\\pi}{2}\\right)=\\ro{0}$"
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$, con $x=2\\pi$",
+      "solucion": "$f\\left(2\\pi\\right)=\\ro{1}$"
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$. ¿Cuál es el valor máximo de la función y en qué valor de $x$ entre $0$ y $2\\pi$ se alcanza?",
+      "solucion": "Máximo $\\ro{1}$, en $x=\\ro{0}$ y en $x=\\ro{2\\pi}$."
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$. ¿Cuál es el valor mínimo de la función y en qué valor de $x$ entre $0$ y $2\\pi$ se alcanza?",
+      "solucion": "Mínimo $\\ro{-1}$, en $x=\\ro{\\pi}$."
+     },
+     {
+      "enunciado": "$f(x)=\\cos x$. ¿En qué valores de $x$ entre $0$ y $2\\pi$ la función vale $0$?",
+      "solucion": "$x=\\ro{\\dfrac{\\pi}{2}\\ \\text{y}\\ \\dfrac{3\\pi}{2}}$."
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F021"
+   ],
+   "definicion_concepto": "La función coseno está definida para todo real, toma valores entre $-1$ y $1$ y se repite cada $2\\pi$.",
+   "definicion_lectura": [
+    "$\\text{Dom}$ es el dominio y $\\text{Rec}$ el recorrido.",
+    "$T$ es el período."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-06",
+   "titulo": "Amplitud",
+   "explicacion": "En $y=a\\operatorname{sen}x$ o $y=a\\cos x$, el número $a$ estira o comprime la onda verticalmente. La \\textbf{amplitud} es $|a|$: la distancia entre el eje central y el máximo. Si $a$ es negativo, la gráfica además se refleja respecto del eje $x$.",
+   "definicion": "y=a\\operatorname{sen}x:\\quad \\text{amplitud}=|a|,\\quad \\text{Rec}=[-|a|,|a|]",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "La amplitud nunca es negativa."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=3\\operatorname{sen}x$",
+     "resolucion": "Amplitud $\\ro{3}$; recorrido $\\ro{[-3,3]}$."
+    },
+    {
+     "enunciado": "$y=-2\\cos x$",
+     "resolucion": "Amplitud $\\ro{2}$; la gráfica comienza en $-2$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F022]]",
+   "ejercicios": {
+    "instruccion": "Indica la amplitud y el recorrido.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$y=2\\operatorname{sen} x$",
+      "solucion": "Amplitud $\\ro{2}$; máximo $\\ro{2}$; mínimo $\\ro{-2}$."
+     },
+     {
+      "enunciado": "$y=3\\cos x$",
+      "solucion": "Amplitud $\\ro{3}$; máximo $\\ro{3}$; mínimo $\\ro{-3}$."
+     },
+     {
+      "enunciado": "$y=5\\operatorname{sen} x$",
+      "solucion": "Amplitud $\\ro{5}$; máximo $\\ro{5}$; mínimo $\\ro{-5}$."
+     },
+     {
+      "enunciado": "$y=4\\cos x$",
+      "solucion": "Amplitud $\\ro{4}$; máximo $\\ro{4}$; mínimo $\\ro{-4}$."
+     },
+     {
+      "enunciado": "$y=-2\\operatorname{sen} x$",
+      "solucion": "Amplitud $\\ro{2}$; máximo $\\ro{2}$; mínimo $\\ro{-2}$."
+     },
+     {
+      "enunciado": "$y=0{,}5\\cos x$",
+      "solucion": "Amplitud $\\ro{0{,}5}$; máximo $\\ro{0{,}5}$; mínimo $\\ro{-0{,}5}$."
+     },
+     {
+      "enunciado": "$y=-3\\operatorname{sen} x$",
+      "solucion": "Amplitud $\\ro{3}$; máximo $\\ro{3}$; mínimo $\\ro{-3}$."
+     },
+     {
+      "enunciado": "$y=1{,}5\\cos x$",
+      "solucion": "Amplitud $\\ro{1{,}5}$; máximo $\\ro{1{,}5}$; mínimo $\\ro{-1{,}5}$."
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F022"
+   ],
+   "definicion_concepto": "La amplitud de $y=a\\operatorname{sen}x$ es el valor absoluto de $a$; la función toma valores entre $-|a|$ y $|a|$.",
+   "definicion_lectura": [
+    "$a$ es el coeficiente que multiplica al seno.",
+    "$|a|$ es la amplitud."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-07",
+   "titulo": "Período",
+   "explicacion": "En $y=\\operatorname{sen}(bx)$, con $b>0$, el número $b$ comprime o estira la onda horizontalmente. El \\textbf{período} es $\\dfrac{2\\pi}{b}$: si $b$ es mayor que $1$, los ciclos son más cortos; si está entre $0$ y $1$, más largos.",
+   "definicion": "y=\\operatorname{sen}(bx):\\quad T=\\dfrac{2\\pi}{b}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$b$ no cambia la amplitud: solo la duración de cada ciclo."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=\\operatorname{sen}(2x)$",
+     "resolucion": "$T=\\dfrac{2\\pi}{2}=\\ro{\\pi}$"
+    },
+    {
+     "enunciado": "$y=\\cos\\left(\\dfrac{x}{3}\\right)$",
+     "resolucion": "$T=\\dfrac{2\\pi}{1/3}=\\ro{6\\pi}$"
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F023]]",
+   "ejercicios": {
+    "instruccion": "Calcula el período.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$y=\\operatorname{sen}(2x)$",
+      "solucion": "$T=\\dfrac{2\\pi}{2}=\\ro{\\pi}$"
+     },
+     {
+      "enunciado": "$y=\\cos(3x)$",
+      "solucion": "$T=\\dfrac{2\\pi}{3}=\\ro{\\dfrac{2\\pi}{3}}$"
+     },
+     {
+      "enunciado": "$y=\\operatorname{sen}(4x)$",
+      "solucion": "$T=\\dfrac{2\\pi}{4}=\\ro{\\dfrac{\\pi}{2}}$"
+     },
+     {
+      "enunciado": "$y=\\cos\\left(\\dfrac{x}{2}\\right)$",
+      "solucion": "$T=\\dfrac{2\\pi}{\\dfrac{1}{2}}=\\ro{4\\pi}$"
+     },
+     {
+      "enunciado": "$y=\\operatorname{sen}(6x)$",
+      "solucion": "$T=\\dfrac{2\\pi}{6}=\\ro{\\dfrac{\\pi}{3}}$"
+     },
+     {
+      "enunciado": "$y=\\cos\\left(\\dfrac{x}{3}\\right)$",
+      "solucion": "$T=\\dfrac{2\\pi}{\\dfrac{1}{3}}=\\ro{6\\pi}$"
+     },
+     {
+      "enunciado": "$y=\\operatorname{sen}\\left(\\dfrac{2x}{3}\\right)$",
+      "solucion": "$T=\\dfrac{2\\pi}{\\dfrac{2}{3}}=\\ro{3\\pi}$"
+     },
+     {
+      "enunciado": "$y=\\cos\\left(\\dfrac{3x}{2}\\right)$",
+      "solucion": "$T=\\dfrac{2\\pi}{\\dfrac{3}{2}}=\\ro{\\dfrac{4\\pi}{3}}$"
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F023"
+   ],
+   "definicion_concepto": "El período de $y=\\operatorname{sen}(bx)$ es $2\\pi$ dividido por $b$.",
+   "definicion_lectura": [
+    "$b$ es el número que multiplica a $x$.",
+    "$T$ es el período."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-08",
+   "titulo": "Desplazamiento vertical",
+   "explicacion": "En $y=a\\operatorname{sen}(bx)+d$, el número $d$ traslada la gráfica verticalmente: el \\textbf{eje central} pasa a ser la recta $y=d$. El máximo es $d+|a|$ y el mínimo, $d-|a|$.",
+   "definicion": "y=a\\operatorname{sen}(bx)+d:\\quad \\text{máx}=d+|a|,\\quad \\text{mín}=d-|a|",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Conociendo el máximo $M$ y el mínimo $m$: $d=\\dfrac{M+m}{2}$ y $|a|=\\dfrac{M-m}{2}$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$y=2\\operatorname{sen}x+3$",
+     "resolucion": "Máximo $\\ro{5}$, mínimo $\\ro{1}$, recorrido $\\ro{[1,5]}$."
+    },
+    {
+     "enunciado": "$y=\\cos x-2$",
+     "resolucion": "Recorrido $\\ro{[-3,-1]}$."
+    }
+   ],
+   "ilustracion": "[[fig:4M-GEO-FTRIG-F024]]",
+   "ejercicios": {
+    "instruccion": "Indica el máximo, el mínimo y el recorrido.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$y=\\operatorname{sen} x+2$",
+      "solucion": "Máximo $\\ro{3}$; mínimo $\\ro{1}$; recorrido $\\ro{[1,3]}$."
+     },
+     {
+      "enunciado": "$y=\\cos x-1$",
+      "solucion": "Máximo $\\ro{0}$; mínimo $\\ro{-2}$; recorrido $\\ro{[-2,0]}$."
+     },
+     {
+      "enunciado": "$y=2\\operatorname{sen} x+3$",
+      "solucion": "Máximo $\\ro{5}$; mínimo $\\ro{1}$; recorrido $\\ro{[1,5]}$."
+     },
+     {
+      "enunciado": "$y=3\\cos x-1$",
+      "solucion": "Máximo $\\ro{2}$; mínimo $\\ro{-4}$; recorrido $\\ro{[-4,2]}$."
+     },
+     {
+      "enunciado": "$y=2\\operatorname{sen} x+1$",
+      "solucion": "Máximo $\\ro{3}$; mínimo $\\ro{-1}$; recorrido $\\ro{[-1,3]}$."
+     },
+     {
+      "enunciado": "$y=4\\cos x+5$",
+      "solucion": "Máximo $\\ro{9}$; mínimo $\\ro{1}$; recorrido $\\ro{[1,9]}$."
+     },
+     {
+      "enunciado": "$y=\\operatorname{sen} x-3$",
+      "solucion": "Máximo $\\ro{-2}$; mínimo $\\ro{-4}$; recorrido $\\ro{[-4,-2]}$."
+     },
+     {
+      "enunciado": "$y=5\\cos x+2$",
+      "solucion": "Máximo $\\ro{7}$; mínimo $\\ro{-3}$; recorrido $\\ro{[-3,7]}$."
+     }
+    ]
+   },
+   "figuras": [
+    "4M-GEO-FTRIG-F024"
+   ],
+   "definicion_concepto": "En $y=a\\operatorname{sen}(bx)+d$, $|a|$ es la amplitud, $\\dfrac{2\\pi}{b}$ el período y $d$ la altura del eje central.",
+   "definicion_lectura": [
+    "$d$ es el desplazamiento vertical.",
+    "$d+|a|$ y $d-|a|$ son el máximo y el mínimo."
+   ]
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-09",
+   "titulo": "Modelos de fenómenos periódicos",
+   "explicacion": "Muchos fenómenos se repiten en el tiempo: las mareas, la altura de una cabina en una rueda de la fortuna, la temperatura a lo largo del día. Se modelan con $y=a\\operatorname{sen}(bt)+d$ o con coseno, eligiendo $a$, $b$ y $d$ según los datos.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Identifica el máximo, el mínimo y el período.}\\\\\\text{2) Calcula }d,\\ a\\text{ y }b.\\\\\\text{3) Escribe el modelo.}\\\\\\text{4) Úsalo y responde en el contexto.}",
+    "concepto": "Modelar un fenómeno periódico es elegir la amplitud, el período y el eje central a partir de los datos."
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Una rueda de la fortuna de $20$ m de diámetro tiene su eje a $12$ m y da una vuelta cada $30$ min. Escribe un modelo de la altura.",
+     "resolucion": "$\\ro{h(t)=12-10\\cos\\left(\\dfrac{\\pi t}{15}\\right)}$",
+     "pasos": [
+      "Eje central $d=12$; amplitud $a=10$ (el radio).",
+      "Período $30$: $b=\\dfrac{2\\pi}{30}=\\dfrac{\\pi}{15}$.",
+      "Parte abajo: se usa $-\\cos$.",
+      "$h(t)=12-10\\cos\\left(\\dfrac{\\pi t}{15}\\right)$."
+     ]
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Usa el modelo para responder.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "La altura (en m) de una cabina de una rueda de la fortuna es $h(t)=12-10\\cos\\left(\\dfrac{\\pi t}{15}\\right)$, con $t$ en minutos. ¿Cuál es la altura máxima y la mínima?",
+      "solucion": "Máxima $12+10=\\ro{22}$ m; mínima $12-10=\\ro{2}$ m."
+     },
+     {
+      "enunciado": "Con el modelo $h(t)=12-10\\cos\\left(\\dfrac{\\pi t}{15}\\right)$, ¿cuánto demora la rueda en dar una vuelta?",
+      "solucion": "Período $\\dfrac{2\\pi}{\\pi/15}=\\ro{30}$ minutos."
+     },
+     {
+      "enunciado": "La altura del mar en un puerto es $h(t)=2+1{,}5\\operatorname{sen}\\left(\\dfrac{\\pi t}{6}\\right)$ metros, con $t$ en horas. ¿Cada cuántas horas se repite la marea?",
+      "solucion": "Período $\\dfrac{2\\pi}{\\pi/6}=\\ro{12}$ horas."
+     },
+     {
+      "enunciado": "Con el modelo de la marea $h(t)=2+1{,}5\\operatorname{sen}\\left(\\dfrac{\\pi t}{6}\\right)$, ¿cuál es la altura en $t=3$?",
+      "solucion": "$h(3)=2+1{,}5\\operatorname{sen}\\dfrac{\\pi}{2}=\\ro{3{,}5}$ m."
+     },
+     {
+      "enunciado": "Con el modelo $h(t)=12-10\\cos\\left(\\dfrac{\\pi t}{15}\\right)$, ¿a qué altura está la cabina al comenzar ($t=0$)?",
+      "solucion": "$h(0)=12-10\\cos0=\\ro{2}$ m."
+     },
+     {
+      "enunciado": "La temperatura de una ciudad varía entre $8\\,^\\circ$C y $22\\,^\\circ$C con un período de $24$ horas. Escribe un modelo $T(t)=a\\operatorname{sen}(bt)+d$.",
+      "solucion": "$d=15$, $a=7$, $b=\\dfrac{2\\pi}{24}=\\dfrac{\\pi}{12}$: $\\ro{T(t)=7\\operatorname{sen}\\left(\\dfrac{\\pi t}{12}\\right)+15}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "tipo": "problemas",
+   "explicacion_estandar": true
+  }
+ ]
+}

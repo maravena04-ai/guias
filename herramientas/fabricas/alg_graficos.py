@@ -84,7 +84,7 @@ class Plano:
     titulos: (eje x, eje y) para gráficos en contexto (si no, «x» e «y»)."""
 
     def __init__(self, xr, yr, ux=None, uy=None, ancho=5.0, alto=None, paso=(1, 1), marcas=None, titulos=None, fmt=None,
-                 ymarcas=None, xmarcas=None):
+                 ymarcas=None, xmarcas=None, xfmt=None, xabajo=False):
         self.x0, self.x1 = xr
         self.y0, self.y1 = yr
         self.ux = ux or ancho / (self.x1 - self.x0)
@@ -94,6 +94,8 @@ class Plano:
         self.titulos = titulos
         self.ymarcas, self.xmarcas = ymarcas, xmarcas  # listas explícitas de valores con número (si no, cada «marcas»)
         self.fmt = fmt or (lambda v: _num(v))
+        self.xfmt = xfmt or self.fmt  # números del eje x con otro formato (por ejemplo, múltiplos de pi)
+        self.xabajo = xabajo  # números del eje x bajo la cuadrícula (curvas que cruzan el eje en cada marca)
         self.curvas, self.puntos, self.asintotas, self.segmentos, self.extra = [], [], [], [], []
         self.ocupado = []  # puntos (x, y) en unidades del gráfico que los rótulos deben evitar
 
@@ -219,10 +221,14 @@ class Plano:
         for v in valores(self.x0, self.x1, mx, self.xmarcas):
             if abs(v - ey) > 1e-9 and self.x0 < v < self.x1 + 1e-9:
                 X, Y = self.X(v), self.Y(ex)
-                w = _ancho_txt(self.fmt(v))
+                w = _ancho_txt(self.xfmt(v))
                 libre = self.titulos is not None or not self._choca(muestras, X - w / 2 - 0.02, X + w / 2 + 0.02, Y - 0.36, Y + 0.02)
+                if self.xabajo:
+                    s.append(f"\\draw ({_f(X)},{_f(Y + 0.06)}) -- ({_f(X)},{_f(Y - 0.06)});")
+                    s.append(f"\\node[below, inner sep=2pt] at ({_f(X)},{_f(self.Y(self.y0))}) {{${self.xfmt(v)}$}};")
+                    continue
                 s.append(f"\\draw ({_f(X)},{_f(Y + 0.06)}) -- ({_f(X)},{_f(Y - 0.06)})"
-                         + (f" node[below, inner sep=1.5pt] {{${self.fmt(v)}$}};" if libre else ";"))
+                         + (f" node[below, inner sep=1.5pt] {{${self.xfmt(v)}$}};" if libre else ";"))
         for v in valores(self.y0, self.y1, my, self.ymarcas):
             if abs(v - ex) > 1e-9 and self.y0 < v < self.y1 + 1e-9:
                 X, Y = self.X(ey), self.Y(v)
@@ -273,7 +279,7 @@ class Plano:
             return []
         txt = r"\quad ".join(f"\\textcolor{{{col}}}{{\\rule[0.55ex]{{1.1em}}{{1.1pt}}}}\\,{n}" for n, col, _ in items)
         y = self.Y(0 if self.y0 <= 0 <= self.y1 else self.y0)
-        baja = 0.55 if self.titulos is None else 0.95
+        baja = (0.55 if self.titulos is None else 0.95) + (0.4 if self.xabajo else 0)
         return [f"\\node[below, inner sep=2pt] at ({_f(self.X(self.x1) / 2)},{_f(min(0, y) - baja)}) {{{txt}}};"]
 
     def figura(self, escala=1):

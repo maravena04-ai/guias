@@ -1,0 +1,313 @@
+{
+ "contenido": "4M-GEO-FTRIG",
+ "bloques": [
+  {
+   "subtema": "4M-GEO-FTRIG-01",
+   "objetivo": "Convertir ángulos entre grados y radianes.",
+   "explicacion": [
+    "El radián mide un ángulo por el arco que abarca: un radián abarca un arco igual al radio.",
+    "Como la circunferencia mide $2\\pi r$, una vuelta son $2\\pi$ radianes, es decir, $360^\\circ$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Conversión",
+     "contenido": "\\alpha_{\\text{rad}}=\\alpha_{\\text{grados}}\\cdot\\dfrac{\\pi}{180}",
+     "concepto": "Se multiplica por $\\dfrac{\\pi}{180}$ para pasar de grados a radianes.",
+     "lectura": [
+      "$\\alpha_{\\text{grados}}$: medida en grados.",
+      "$\\alpha_{\\text{rad}}$: medida en radianes."
+     ]
+    }
+   ],
+   "pasos": [
+    "Multiplica por $\\dfrac{\\pi}{180}$.",
+    "Simplifica la fracción."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$150^\\circ$",
+     "pasos": [
+      "$150\\cdot\\dfrac{\\pi}{180}=\\dfrac{150\\pi}{180}$.",
+      "Se simplifica por $30$."
+     ],
+     "resultado": "$\\ro{\\dfrac{5\\pi}{6}}$"
+    }
+   ],
+   "error_frecuente": "Usar el factor invertido.",
+   "consejo": "Recuerda: $\\pi$ rad $=180^\\circ$."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-02",
+   "objetivo": "Definir seno y coseno en la circunferencia unitaria.",
+   "explicacion": [
+    "En la circunferencia de radio $1$ y centro en el origen, cada ángulo determina un punto.",
+    "La abscisa de ese punto es el coseno y la ordenada, el seno. En el primer cuadrante coincide con las razones del triángulo rectángulo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Circunferencia unitaria",
+     "contenido": "P(\\theta)=(\\cos\\theta;\\,\\operatorname{sen}\\theta)",
+     "concepto": "Seno y coseno son las coordenadas del punto asociado al ángulo.",
+     "lectura": [
+      "$\\cos\\theta$: abscisa.",
+      "$\\operatorname{sen}\\theta$: ordenada."
+     ]
+    }
+   ],
+   "pasos": [
+    "Ubica el ángulo.",
+    "Busca el punto en la circunferencia.",
+    "Lee sus coordenadas."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Punto asociado a $\\dfrac{3\\pi}{2}$",
+     "pasos": [
+      "Tres cuartos de vuelta: el punto más bajo."
+     ],
+     "resultado": "$\\ro{(0;\\,-1)}$"
+    }
+   ],
+   "error_frecuente": "Intercambiar abscisa (coseno) y ordenada (seno).",
+   "consejo": "Coseno con $x$, seno con $y$: van en orden alfabético inverso, cos antes que sen."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-03",
+   "objetivo": "Calcular valores exactos con ángulos de referencia.",
+   "explicacion": [
+    "Todo ángulo tiene un ángulo de referencia agudo con el eje $x$.",
+    "El valor del seno o coseno es el del ángulo de referencia, con el signo que corresponde al cuadrante."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signos por cuadrante",
+     "contenido": "\\text{I}:\\ (+,+)\\quad \\text{II}:\\ (-,+)\\quad \\text{III}:\\ (-,-)\\quad \\text{IV}:\\ (+,-)",
+     "concepto": "Cada par indica el signo del coseno y del seno en cada cuadrante.",
+     "lectura": [
+      "El primer signo es el del coseno.",
+      "El segundo, el del seno."
+     ]
+    }
+   ],
+   "pasos": [
+    "Ubica el cuadrante.",
+    "Halla el ángulo de referencia.",
+    "Usa la tabla y aplica el signo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\operatorname{sen}\\dfrac{7\\pi}{4}$",
+     "pasos": [
+      "Cuadrante IV; referencia $\\dfrac{\\pi}{4}$.",
+      "Seno negativo en IV."
+     ],
+     "resultado": "$\\ro{-\\dfrac{\\sqrt{2}}{2}}$"
+    }
+   ],
+   "error_frecuente": "Olvidar el signo del cuadrante.",
+   "consejo": "Dibuja el ángulo antes de calcular."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-04",
+   "objetivo": "Reconocer la gráfica de la función seno.",
+   "explicacion": [
+    "La gráfica se obtiene llevando la ordenada del punto de la circunferencia unitaria a un plano donde el eje $x$ es el ángulo.",
+    "Es una onda que se repite cada $2\\pi$ y oscila entre $-1$ y $1$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función seno",
+     "contenido": "f(x)=\\operatorname{sen}x",
+     "concepto": "La función seno asigna a cada ángulo la ordenada de su punto en la circunferencia unitaria.",
+     "lectura": [
+      "$x$: ángulo en radianes."
+     ]
+    }
+   ],
+   "pasos": [
+    "Marca $0$, $\\dfrac{\\pi}{2}$, $\\pi$, $\\dfrac{3\\pi}{2}$ y $2\\pi$.",
+    "Ubica los valores $0$, $1$, $0$, $-1$, $0$.",
+    "Une con una curva suave."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Valor máximo de $\\operatorname{sen}x$",
+     "pasos": [
+      "Ocurre en $x=\\dfrac{\\pi}{2}$."
+     ],
+     "resultado": "$\\ro{1}$"
+    }
+   ],
+   "error_frecuente": "Dibujar la onda con picos o con segmentos rectos.",
+   "consejo": "La curva es suave y simétrica."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-05",
+   "objetivo": "Reconocer la gráfica de la función coseno.",
+   "explicacion": [
+    "La gráfica del coseno lleva la abscisa del punto de la circunferencia unitaria.",
+    "Es la misma onda que la del seno, pero comienza en su máximo."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Función coseno",
+     "contenido": "g(x)=\\cos x",
+     "concepto": "La función coseno asigna a cada ángulo la abscisa de su punto en la circunferencia unitaria.",
+     "lectura": [
+      "$x$: ángulo en radianes."
+     ]
+    }
+   ],
+   "pasos": [
+    "Marca los puntos clave.",
+    "Ubica los valores $1$, $0$, $-1$, $0$, $1$.",
+    "Une con una curva suave."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Ceros de $\\cos x$ en $[0,2\\pi]$",
+     "pasos": [
+      "La abscisa es $0$ arriba y abajo de la circunferencia."
+     ],
+     "resultado": "$\\ro{\\dfrac{\\pi}{2}\\ \\text{y}\\ \\dfrac{3\\pi}{2}}$"
+    }
+   ],
+   "error_frecuente": "Confundir los ceros del coseno con los del seno.",
+   "consejo": "Comprueba en $x=0$: el coseno vale $1$."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-06",
+   "objetivo": "Identificar la amplitud.",
+   "explicacion": [
+    "Multiplicar la función por $a$ multiplica todas las alturas por $a$.",
+    "La amplitud $|a|$ dice cuánto se aleja la onda del eje central."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Amplitud",
+     "contenido": "y=a\\operatorname{sen}x\\ \\Rightarrow\\ \\text{amplitud}=|a|",
+     "concepto": "La amplitud es el valor absoluto del coeficiente.",
+     "lectura": [
+      "$a$: coeficiente del seno."
+     ]
+    }
+   ],
+   "pasos": [
+    "Identifica $a$.",
+    "Toma su valor absoluto.",
+    "Escribe el recorrido $[-|a|,|a|]$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$y=-4\\operatorname{sen}x$",
+     "pasos": [
+      "$a=-4$.",
+      "$|a|=4$."
+     ],
+     "resultado": "Amplitud $\\ro{4}$"
+    }
+   ],
+   "error_frecuente": "Decir que la amplitud es negativa.",
+   "consejo": "La amplitud es una distancia."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-07",
+   "objetivo": "Calcular el período.",
+   "explicacion": [
+    "Multiplicar $x$ por $b$ hace que la onda recorra un ciclo en menos tiempo si $b>1$.",
+    "Un ciclo termina cuando $bx=2\\pi$, es decir, cuando $x=\\dfrac{2\\pi}{b}$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Período",
+     "contenido": "T=\\dfrac{2\\pi}{b}",
+     "concepto": "El período es lo que dura un ciclo completo.",
+     "lectura": [
+      "$b$: coeficiente de $x$ (positivo)."
+     ]
+    }
+   ],
+   "pasos": [
+    "Identifica $b$.",
+    "Divide $2\\pi$ por $b$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$y=\\cos(3x)$",
+     "pasos": [
+      "$b=3$.",
+      "$T=\\dfrac{2\\pi}{3}$."
+     ],
+     "resultado": "$\\ro{\\dfrac{2\\pi}{3}}$"
+    }
+   ],
+   "error_frecuente": "Multiplicar por $b$ en vez de dividir.",
+   "consejo": "Más grande $b$, más ciclos en el mismo intervalo."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-08",
+   "objetivo": "Interpretar el desplazamiento vertical.",
+   "explicacion": [
+    "Sumar $d$ sube (si $d>0$) o baja (si $d<0$) toda la gráfica.",
+    "El eje central queda en $y=d$, el máximo en $d+|a|$ y el mínimo en $d-|a|$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Forma general",
+     "contenido": "y=a\\operatorname{sen}(bx)+d",
+     "concepto": "La forma general reúne amplitud, período y desplazamiento vertical.",
+     "lectura": [
+      "$|a|$: amplitud.",
+      "$\\dfrac{2\\pi}{b}$: período.",
+      "$d$: eje central."
+     ]
+    }
+   ],
+   "pasos": [
+    "Lee $a$, $b$ y $d$.",
+    "Calcula máximo y mínimo.",
+    "Calcula el período."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$y=3\\operatorname{sen}(2x)+1$",
+     "pasos": [
+      "Amplitud $3$, período $\\pi$.",
+      "Máximo $4$, mínimo $-2$."
+     ],
+     "resultado": "Recorrido $\\ro{[-2,4]}$"
+    }
+   ],
+   "error_frecuente": "Confundir el desplazamiento con la amplitud.",
+   "consejo": "Primero ubica el eje central y luego suma y resta la amplitud."
+  },
+  {
+   "subtema": "4M-GEO-FTRIG-09",
+   "objetivo": "Modelar fenómenos periódicos.",
+   "explicacion": [
+    "Para modelar se identifican el valor máximo, el mínimo y el tiempo que dura un ciclo.",
+    "Con esos datos se calculan $d$, $a$ y $b$. El modelo permite predecir y también verificar afirmaciones que circulan en redes sociales."
+   ],
+   "definiciones": [],
+   "pasos": [
+    "Identifica máximo, mínimo y período.",
+    "Calcula $d$, $a$ y $b$.",
+    "Escribe el modelo.",
+    "Úsalo y responde."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Marea entre $0{,}5$ m y $3{,}5$ m, período $12$ h.",
+     "pasos": [
+      "$d=2$, $a=1{,}5$.",
+      "$b=\\dfrac{2\\pi}{12}=\\dfrac{\\pi}{6}$."
+     ],
+     "resultado": "$\\ro{h(t)=1{,}5\\operatorname{sen}\\left(\\dfrac{\\pi t}{6}\\right)+2}$"
+    }
+   ],
+   "error_frecuente": "Tomar el máximo como amplitud.",
+   "consejo": "Revisa el modelo calculando el máximo y el mínimo."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
