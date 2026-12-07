@@ -1688,7 +1688,7 @@
    "id": "1M-EST-PROB-SM17",
    "subtema": "1M-EST-PROB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Si $P(A)=0{,}2$, $P(B)=0{,}5$ y $P(A\\cap B)=0{,}2$, entonces $P(A\\cup B)$ es:",
    "alternativas": [
     "$0{,}5$",
@@ -1715,13 +1715,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "1M-EST-PROB-SM18",
    "subtema": "1M-EST-PROB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Si $P(A)=0{,}6$, $P(B)=0{,}3$ y $P(A\\cap B)=0{,}1$, entonces $P(A\\cup B)$ es:",
    "alternativas": [
     "$0{,}9$",
@@ -1748,13 +1754,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "1M-EST-PROB-SM19",
    "subtema": "1M-EST-PROB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Si $P(A)=0{,}6$, $P(B)=0{,}6$ y $P(A\\cap B)=0{,}5$, entonces $P(A\\cup B)$ es:",
    "alternativas": [
     "$1{,}2$",
@@ -1781,13 +1793,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "1M-EST-PROB-SM21",
    "subtema": "1M-EST-PROB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Si $P(A)=0{,}4$, $P(B)=0{,}4$ y $P(A\\cap B)=0{,}2$, entonces $P(A\\cup B)$ es:",
    "alternativas": [
     "$0{,}6$",
@@ -1814,6 +1832,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4464,6 +4488,751 @@
    }
   },
   {
+   "id": "1M-EST-PROB-SM211",
+   "subtema": "1M-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Martina calculó la probabilidad de sacar dos rojas sin reposición de una bolsa con $5$ rojas y $6$ azules:\\newline Paso 1: Primera roja: $\\dfrac{5}{11}$\\newline Paso 2: Segunda roja: $\\dfrac{5}{11}$\\newline Paso 3: $P=\\dfrac{5}{11}\\cdot\\dfrac{5}{11}=\\dfrac{25}{121}$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "el error está en el paso 2: sin reposición quedan $4$ rojas de $10$",
+    "C": "el error está en el paso 2: sin reposición quedan $4$ rojas de $10$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "1M-EST-PROB-SM212",
+   "subtema": "1M-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza un dado. Sean $A$: «sale par» y $B$: «sale mayor que $4$»:\\newline I) $P(A)=\\dfrac{1}{2}$\\newline II) $P(A\\cap B)=\\dfrac{1}{6}$\\newline III) $P(A\\cup B)=P(A)+P(B)$\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo III",
+    "Solo I y II",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "1M-EST-PROB-SM213",
+   "subtema": "1M-EST-PROB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un arquero ataja un penal con probabilidad $\\dfrac{2}{5}$. ¿Cuál es la probabilidad de que ataje al menos uno de dos penales?",
+   "alternativas": [
+    "$\\dfrac{4}{25}$",
+    "$\\dfrac{9}{25}$",
+    "$\\dfrac{16}{25}$",
+    "$\\dfrac{4}{5}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula atajar ambos",
+    "B": "calcula no atajar ninguno",
+    "D": "suma las probabilidades"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "1M-EST-PROB-SM214",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{2}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{1}{4}+\\dfrac{1}{2}$",
+    "$\\dfrac{1}{4}+\\dfrac{1}{2}-\\dfrac{1}{4}\\cdot\\dfrac{1}{2}$",
+    "$1-\\dfrac{1}{4}\\cdot\\dfrac{1}{2}$",
+    "$\\dfrac{1}{4}\\cdot\\dfrac{1}{2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "B": "calcula la probabilidad de que ocurra al menos uno",
+    "C": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM215",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{3}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $4$ intentos?",
+   "alternativas": [
+    "$4\\cdot\\dfrac{1}{3}$",
+    "$\\left(\\dfrac{1}{3}\\right)^{4}$",
+    "$\\left(1-\\dfrac{1}{3}\\right)^{4}$",
+    "$1-\\left(1-\\dfrac{1}{3}\\right)^{4}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "C": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM216",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{3}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{2}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{1}{3}+\\dfrac{1}{2}$",
+    "$\\dfrac{1}{3}+\\dfrac{1}{2}-\\dfrac{1}{3}\\cdot\\dfrac{1}{2}$",
+    "$\\dfrac{1}{3}\\cdot\\dfrac{1}{2}$",
+    "$1-\\dfrac{1}{3}\\cdot\\dfrac{1}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "B": "calcula la probabilidad de que ocurra al menos uno",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM217",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{3}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "alternativas": [
+    "$1-\\left(1-\\dfrac{1}{3}\\right)^{3}$",
+    "$3\\cdot\\dfrac{1}{3}$",
+    "$\\left(\\dfrac{1}{3}\\right)^{3}$",
+    "$\\left(1-\\dfrac{1}{3}\\right)^{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma las probabilidades de cada intento",
+    "C": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM218",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{3}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{2}{3}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{3}{4}+\\dfrac{2}{3}$",
+    "$\\dfrac{3}{4}+\\dfrac{2}{3}-\\dfrac{3}{4}\\cdot\\dfrac{2}{3}$",
+    "$\\dfrac{3}{4}\\cdot\\dfrac{2}{3}$",
+    "$1-\\dfrac{3}{4}\\cdot\\dfrac{2}{3}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "B": "calcula la probabilidad de que ocurra al menos uno",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM219",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{3}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $6$ intentos?",
+   "alternativas": [
+    "$6\\cdot\\dfrac{1}{3}$",
+    "$\\left(\\dfrac{1}{3}\\right)^{6}$",
+    "$\\left(1-\\dfrac{1}{3}\\right)^{6}$",
+    "$1-\\left(1-\\dfrac{1}{3}\\right)^{6}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "C": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM220",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{2}{5}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{2}{3}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{2}{5}\\cdot\\dfrac{2}{3}$",
+    "$\\dfrac{2}{5}+\\dfrac{2}{3}$",
+    "$\\dfrac{2}{5}+\\dfrac{2}{3}-\\dfrac{2}{5}\\cdot\\dfrac{2}{3}$",
+    "$1-\\dfrac{2}{5}\\cdot\\dfrac{2}{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma en vez de multiplicar",
+    "C": "calcula la probabilidad de que ocurra al menos uno",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM221",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{2}{3}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{1}{4}+\\dfrac{2}{3}$",
+    "$\\dfrac{1}{4}\\cdot\\dfrac{2}{3}$",
+    "$\\dfrac{1}{4}+\\dfrac{2}{3}-\\dfrac{1}{4}\\cdot\\dfrac{2}{3}$",
+    "$1-\\dfrac{1}{4}\\cdot\\dfrac{2}{3}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "C": "calcula la probabilidad de que ocurra al menos uno",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM222",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{6}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "alternativas": [
+    "$1-\\left(1-\\dfrac{1}{6}\\right)^{3}$",
+    "$3\\cdot\\dfrac{1}{6}$",
+    "$\\left(\\dfrac{1}{6}\\right)^{3}$",
+    "$\\left(1-\\dfrac{1}{6}\\right)^{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma las probabilidades de cada intento",
+    "C": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM223",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{3}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{3}{5}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{1}{3}+\\dfrac{3}{5}$",
+    "$\\dfrac{1}{3}+\\dfrac{3}{5}-\\dfrac{1}{3}\\cdot\\dfrac{3}{5}$",
+    "$1-\\dfrac{1}{3}\\cdot\\dfrac{3}{5}$",
+    "$\\dfrac{1}{3}\\cdot\\dfrac{3}{5}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "B": "calcula la probabilidad de que ocurra al menos uno",
+    "C": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM224",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{10}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $5$ intentos?",
+   "alternativas": [
+    "$5\\cdot\\dfrac{1}{10}$",
+    "$\\left(\\dfrac{1}{10}\\right)^{5}$",
+    "$1-\\left(1-\\dfrac{1}{10}\\right)^{5}$",
+    "$\\left(1-\\dfrac{1}{10}\\right)^{5}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM225",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{5}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{1}{4}+\\dfrac{1}{5}$",
+    "$\\dfrac{1}{4}\\cdot\\dfrac{1}{5}$",
+    "$\\dfrac{1}{4}+\\dfrac{1}{5}-\\dfrac{1}{4}\\cdot\\dfrac{1}{5}$",
+    "$1-\\dfrac{1}{4}\\cdot\\dfrac{1}{5}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "C": "calcula la probabilidad de que ocurra al menos uno",
+    "D": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM226",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{10}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "alternativas": [
+    "$3\\cdot\\dfrac{1}{10}$",
+    "$\\left(\\dfrac{1}{10}\\right)^{3}$",
+    "$1-\\left(1-\\dfrac{1}{10}\\right)^{3}$",
+    "$\\left(1-\\dfrac{1}{10}\\right)^{3}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM227",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{3}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{2}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "alternativas": [
+    "$\\dfrac{3}{4}+\\dfrac{1}{2}$",
+    "$\\dfrac{3}{4}+\\dfrac{1}{2}-\\dfrac{3}{4}\\cdot\\dfrac{1}{2}$",
+    "$1-\\dfrac{3}{4}\\cdot\\dfrac{1}{2}$",
+    "$\\dfrac{3}{4}\\cdot\\dfrac{1}{2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma en vez de multiplicar",
+    "B": "calcula la probabilidad de que ocurra al menos uno",
+    "C": "calcula el complemento"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_dos"
+  },
+  {
+   "id": "1M-EST-PROB-SM228",
+   "subtema": "1M-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{6}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $6$ intentos?",
+   "alternativas": [
+    "$1-\\left(1-\\dfrac{1}{6}\\right)^{6}$",
+    "$6\\cdot\\dfrac{1}{6}$",
+    "$\\left(\\dfrac{1}{6}\\right)^{6}$",
+    "$\\left(1-\\dfrac{1}{6}\\right)^{6}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma las probabilidades de cada intento",
+    "C": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "1M-EST-PROB-SM229",
+   "subtema": "1M-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «Se sacan dos bolitas de una caja, una tras otra y sin devolverlas ($R$: roja, $A$: azul); el árbol muestra las probabilidades. ¿Cuál es la probabilidad de sacar dos rojas?» y marcó $\\dfrac{25}{49}$. ¿Qué error cometió?\\\\[[fig:1M-EST-PROB-P033]]",
+   "alternativas": [
+    "Suma las probabilidades del camino.",
+    "Considera solo la primera extracción.",
+    "Multiplica como si se devolviera la bolita.",
+    "Considera una sola extracción."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-EST-PROB-SM85"
+  },
+  {
+   "id": "1M-EST-PROB-SM230",
+   "subtema": "1M-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «El diagrama muestra las preferencias de un grupo de personas. Se elige una al azar. ¿Cuál es la probabilidad de que NO prefiera inglés?» y marcó $\\dfrac{1}{10}$. ¿Qué error cometió?\\\\[[fig:1M-EST-PROB-Q020]]",
+   "alternativas": [
+    "Calcula la probabilidad del evento y no la de su complemento.",
+    "Cuenta solo a los que están fuera de los dos grupos.",
+    "Cuenta solo la parte exclusiva del otro grupo.",
+    "Calcula la unión."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-EST-PROB-SM103"
+  },
+  {
+   "id": "1M-EST-PROB-SM231",
+   "subtema": "1M-EST-PROB-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Agustín respondió esta pregunta: «El diagrama muestra las preferencias de un grupo de personas. Se elige una al azar. ¿Cuál es la probabilidad de que prefiera perro y gato a la vez?» y marcó $\\dfrac{19}{22}$. ¿Qué error cometió?\\\\[[fig:1M-EST-PROB-P013]]",
+   "alternativas": [
+    "Divide solo por un grupo.",
+    "No cuenta a los que están fuera de los dos grupos.",
+    "Cuenta solo la parte exclusiva del otro grupo.",
+    "Calcula la unión."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-EST-PROB-SM59"
+  },
+  {
+   "id": "1M-EST-PROB-SM232",
+   "subtema": "1M-EST-PROB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Isidora respondió esta pregunta: «En la tabla de Galton de 3 filas, la bolita va a la izquierda o a la derecha en cada clavo. ¿Cuántos caminos distintos llegan a la casilla a la que se llega con exactamente 1 movimiento a la derecha?» y marcó $4$. ¿Qué error cometió?\\\\[[fig:1M-EST-PROB-P016]]",
+   "alternativas": [
+    "Cuenta un camino de más.",
+    "Cuenta todos los caminos de la tabla.",
+    "Cuenta solo los caminos de borde.",
+    "Supone casilleros igualmente probables."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-EST-PROB-SM93"
+  },
+  {
    "id": "1M-EST-PROB-VF11",
    "subtema": "1M-EST-PROB-01",
    "tipo": "verdadero_falso",
@@ -5289,105 +6058,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-EST-PROB-SM211",
-   "subtema": "1M-EST-PROB-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Martina calculó la probabilidad de sacar dos rojas sin reposición de una bolsa con $5$ rojas y $6$ azules:\\newline Paso 1: Primera roja: $\\dfrac{5}{11}$\\newline Paso 2: Segunda roja: $\\dfrac{5}{11}$\\newline Paso 3: $P=\\dfrac{5}{11}\\cdot\\dfrac{5}{11}=\\dfrac{25}{121}$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "el error está en el paso 2: sin reposición quedan $4$ rojas de $10$",
-    "C": "el error está en el paso 2: sin reposición quedan $4$ rojas de $10$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-EST-PROB-SM212",
-   "subtema": "1M-EST-PROB-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se lanza un dado. Sean $A$: «sale par» y $B$: «sale mayor que $4$»:\\newline I) $P(A)=\\dfrac{1}{2}$\\newline II) $P(A\\cap B)=\\dfrac{1}{6}$\\newline III) $P(A\\cup B)=P(A)+P(B)$\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo III",
-    "Solo I y II",
-    "Solo II y III",
-    "I, II y III"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-EST-PROB-SM213",
-   "subtema": "1M-EST-PROB-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Un arquero ataja un penal con probabilidad $\\dfrac{2}{5}$. ¿Cuál es la probabilidad de que ataje al menos uno de dos penales?",
-   "alternativas": [
-    "$\\dfrac{4}{25}$",
-    "$\\dfrac{9}{25}$",
-    "$\\dfrac{16}{25}$",
-    "$\\dfrac{4}{5}$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "calcula atajar ambos",
-    "B": "calcula no atajar ninguno",
-    "D": "suma las probabilidades"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

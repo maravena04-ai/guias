@@ -1165,7 +1165,7 @@
    "id": "7B-NUM-DIV-SM66",
    "subtema": "7B-NUM-DIV-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Qué dígito puede ir en el recuadro para que $11\\square$ sea divisible por $6$?",
    "alternativas": [
     "$4$",
@@ -1194,13 +1194,19 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "7B-NUM-DIV-SM67",
    "subtema": "7B-NUM-DIV-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Qué dígito puede ir en el recuadro para que $83\\square$ sea divisible por $9$?",
    "alternativas": [
     "$0$",
@@ -1229,13 +1235,19 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "7B-NUM-DIV-SM68",
    "subtema": "7B-NUM-DIV-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Qué dígito puede ir en el recuadro para que $91\\square$ sea divisible por $4$?",
    "alternativas": [
     "$0$",
@@ -1264,13 +1276,19 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "7B-NUM-DIV-SM69",
    "subtema": "7B-NUM-DIV-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Qué dígito puede ir en el recuadro para que $30\\square$ sea divisible por $3$?",
    "alternativas": [
     "$1$",
@@ -1299,6 +1317,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4324,6 +4348,593 @@
    }
   },
   {
+   "id": "7B-NUM-DIV-SM204",
+   "subtema": "7B-NUM-DIV-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Matías calculó el m.c.m. de $12$ y $18$ así:\\newline Paso 1: $12=2^2\\cdot3$\\newline Paso 2: $18=2\\cdot3^2$\\newline Paso 3: m.c.m. = factores comunes con menor exponente $=6$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: eso da el MCD; el m.c.m. usa todos los factores con su mayor exponente ($=36$)",
+    "B": "el error está en el paso 3: eso da el MCD; el m.c.m. usa todos los factores con su mayor exponente ($=36$)",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "7B-NUM-DIV-SM205",
+   "subtema": "7B-NUM-DIV-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una micro pasa cada $12$ minutos y otra cada $18$ minutos. Si pasan juntas a las $7{:}00$, ¿cuántos minutos después vuelven a coincidir?",
+   "alternativas": [
+    "$36$",
+    "$6$",
+    "$216$",
+    "$30$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa el MCD",
+    "C": "multiplica sin buscar el menor",
+    "D": "suma los tiempos"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-NUM-DIV-SM206",
+   "subtema": "7B-NUM-DIV-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto del número $12$:\\newline I) Tiene $6$ divisores.\\newline II) Es múltiplo de $7$.\\newline III) Es un número compuesto.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo III",
+    "Solo I y II",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-NUM-DIV-SM207",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $20$ minutos y el otro cada $15$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{MCD}(20,15)$",
+    "$\\text{m.c.m.}(20,15)$",
+    "$20+15$",
+    "$20\\cdot15$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde volver a coincidir con repartir",
+    "C": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "7B-NUM-DIV-SM208",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $60$ chocolates y $36$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(60,36)$",
+    "$60+36$",
+    "$60-36$",
+    "$\\text{MCD}(60,36)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "B": "suma las cantidades",
+    "C": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM209",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $9$ minutos y el otro cada $8$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{m.c.m.}(9,8)$",
+    "$\\text{MCD}(9,8)$",
+    "$9+8$",
+    "$9\\cdot8$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde volver a coincidir con repartir",
+    "C": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM210",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $12$ chocolates y $40$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(12,40)$",
+    "$\\text{MCD}(12,40)$",
+    "$12+40$",
+    "$40-12$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "C": "suma las cantidades",
+    "D": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM211",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $4$ minutos y el otro cada $20$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{MCD}(4,20)$",
+    "$4+20$",
+    "$\\text{m.c.m.}(4,20)$",
+    "$4\\cdot20$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde volver a coincidir con repartir",
+    "B": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM212",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $18$ chocolates y $36$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(18,36)$",
+    "$18+36$",
+    "$36-18$",
+    "$\\text{MCD}(18,36)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "B": "suma las cantidades",
+    "C": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM213",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $6$ minutos y el otro cada $10$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{MCD}(6,10)$",
+    "$\\text{m.c.m.}(6,10)$",
+    "$6+10$",
+    "$6\\cdot10$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde volver a coincidir con repartir",
+    "C": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM214",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $30$ chocolates y $60$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(30,60)$",
+    "$30+60$",
+    "$60-30$",
+    "$\\text{MCD}(30,60)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "B": "suma las cantidades",
+    "C": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM215",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $6$ minutos y el otro cada $18$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{MCD}(6,18)$",
+    "$6+18$",
+    "$\\text{m.c.m.}(6,18)$",
+    "$6\\cdot18$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde volver a coincidir con repartir",
+    "B": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM216",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $40$ chocolates y $30$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{MCD}(40,30)$",
+    "$\\text{m.c.m.}(40,30)$",
+    "$40+30$",
+    "$40-30$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde repartir con volver a coincidir",
+    "C": "suma las cantidades",
+    "D": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM217",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $15$ minutos y el otro cada $8$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{m.c.m.}(15,8)$",
+    "$\\text{MCD}(15,8)$",
+    "$15+8$",
+    "$15\\cdot8$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde volver a coincidir con repartir",
+    "C": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM218",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $36$ chocolates y $30$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(36,30)$",
+    "$36+30$",
+    "$\\text{MCD}(36,30)$",
+    "$36-30$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "B": "suma las cantidades",
+    "D": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
+   "id": "7B-NUM-DIV-SM219",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos buses salen juntos del terminal. Uno sale cada $9$ minutos y el otro cada $20$ minutos. ¿Qué cálculo permite saber en cuántos minutos vuelven a salir juntos?",
+   "alternativas": [
+    "$\\text{MCD}(9,20)$",
+    "$\\text{m.c.m.}(9,20)$",
+    "$9+20$",
+    "$9\\cdot20$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde volver a coincidir con repartir",
+    "C": "suma los intervalos",
+    "D": "multiplica sin buscar el menor múltiplo común"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_buses"
+  },
+  {
+   "id": "7B-NUM-DIV-SM220",
+   "subtema": "7B-NUM-DIV-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quieren armar bolsas iguales con $18$ chocolates y $12$ caramelos, sin que sobre nada y con la mayor cantidad de dulces por bolsa. ¿Qué cálculo da el número de bolsas que se pueden armar?",
+   "alternativas": [
+    "$\\text{m.c.m.}(18,12)$",
+    "$18+12$",
+    "$18-12$",
+    "$\\text{MCD}(18,12)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde repartir con volver a coincidir",
+    "B": "suma las cantidades",
+    "C": "resta las cantidades"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "div_reparto"
+  },
+  {
    "id": "7B-NUM-DIV-VF01",
    "subtema": "7B-NUM-DIV-01",
    "tipo": "verdadero_falso",
@@ -4596,7 +5207,7 @@
    "id": "7B-NUM-DIV-VF11",
    "subtema": "7B-NUM-DIV-05",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "La descomposición en factores primos de un número es única, salvo el orden de los factores.",
    "valor": true,
    "justificacion": "Es el teorema fundamental de la aritmética.",
@@ -4612,6 +5223,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5179,111 +5796,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-NUM-DIV-SM204",
-   "subtema": "7B-NUM-DIV-09",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Matías calculó el m.c.m. de $12$ y $18$ así:\\newline Paso 1: $12=2^2\\cdot3$\\newline Paso 2: $18=2\\cdot3^2$\\newline Paso 3: m.c.m. = factores comunes con menor exponente $=6$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: eso da el MCD; el m.c.m. usa todos los factores con su mayor exponente ($=36$)",
-    "B": "el error está en el paso 3: eso da el MCD; el m.c.m. usa todos los factores con su mayor exponente ($=36$)",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
-   }
-  },
-  {
-   "id": "7B-NUM-DIV-SM205",
-   "subtema": "7B-NUM-DIV-09",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Una micro pasa cada $12$ minutos y otra cada $18$ minutos. Si pasan juntas a las $7{:}00$, ¿cuántos minutos después vuelven a coincidir?",
-   "alternativas": [
-    "$36$",
-    "$6$",
-    "$216$",
-    "$30$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "usa el MCD",
-    "C": "multiplica sin buscar el menor",
-    "D": "suma los tiempos"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-NUM-DIV-SM206",
-   "subtema": "7B-NUM-DIV-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto del número $12$:\\newline I) Tiene $6$ divisores.\\newline II) Es múltiplo de $7$.\\newline III) Es un número compuesto.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo III",
-    "Solo I y II",
-    "Solo I y III",
-    "I, II y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

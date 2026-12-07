@@ -4590,7 +4590,7 @@
    "id": "1M-ALG-SIST-SM225",
    "subtema": "1M-ALG-SIST-07",
    "tipo": "seleccion_multiple",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "Una alcancía tiene monedas de $\\$\\,100$ y de $\\$\\,500$: $32$ monedas que suman $\\$\\,10{.}400$. ¿Cuántas monedas de $\\$\\,500$ hay?",
    "alternativas": [
     "$18$",
@@ -4619,12 +4619,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -5120,6 +5114,554 @@
     "fecha": "2026-12-06",
     "anterior": "Modelar"
    }
+  },
+  {
+   "id": "1M-ALG-SIST-SM229",
+   "subtema": "1M-ALG-SIST-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Antonia resolvió $x+y=3$, $x-y=-1$ por reducción:\\newline Paso 1: Sumando: $2x=2$\\newline Paso 2: $x=1$\\newline Paso 3: Reemplazando: $y=3+1=4$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: $y=3-1=2$",
+    "B": "el error está en el paso 3: $y=3-1=2$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "1M-ALG-SIST-SM230",
+   "subtema": "1M-ALG-SIST-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto del sistema $x+3y=5$, $2x+6y=10$:\\newline I) Tiene infinitas soluciones.\\newline II) Sus rectas son coincidentes.\\newline III) Tiene solución única.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo II",
+    "Solo III",
+    "Solo I y II"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "1M-ALG-SIST-SM231",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En un estacionamiento hay $24$ vehículos entre autos y motos, con $70$ ruedas en total. ¿Cuántos autos hay?",
+   "alternativas": [
+    "$11$",
+    "$12$",
+    "$17$",
+    "$13$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "reparte por mitades",
+    "C": "divide las ruedas por $4$",
+    "D": "da la cantidad de motos"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06",
+    "anterior": "Modelar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "1M-ALG-SIST-SM232",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $44$ entradas: las de adulto a $3{.}000$ pesos y las de niño a $2{.}500$ pesos, y se recaudaron $128{.}000$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=128{.}000\\\\3{.}000x+2{.}500y=44\\end{cases}$",
+    "$\\begin{cases}x+y=44\\\\3{.}000x+2{.}500y=128{.}000\\end{cases}$",
+    "$\\begin{cases}x+y=44\\\\2{.}500x+3{.}000y=128{.}000\\end{cases}$",
+    "$\\begin{cases}x-y=44\\\\3{.}000x+2{.}500y=128{.}000\\end{cases}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia el total de entradas y el dinero",
+    "C": "intercambia los precios",
+    "D": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM233",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $35$ entradas: las de adulto a $3{.}500$ pesos y las de niño a $2{.}500$ pesos, y se recaudaron $102{.}500$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=102{.}500\\\\3{.}500x+2{.}500y=35\\end{cases}$",
+    "$\\begin{cases}x+y=35\\\\2{.}500x+3{.}500y=102{.}500\\end{cases}$",
+    "$\\begin{cases}x+y=35\\\\3{.}500x+2{.}500y=102{.}500\\end{cases}$",
+    "$\\begin{cases}x-y=35\\\\3{.}500x+2{.}500y=102{.}500\\end{cases}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia el total de entradas y el dinero",
+    "B": "intercambia los precios",
+    "D": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM234",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $31$ entradas: las de adulto a $3{.}500$ pesos y las de niño a $2{.}000$ pesos, y se recaudaron $81{.}500$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=31\\\\3{.}500x+2{.}000y=81{.}500\\end{cases}$",
+    "$\\begin{cases}x+y=81{.}500\\\\3{.}500x+2{.}000y=31\\end{cases}$",
+    "$\\begin{cases}x+y=31\\\\2{.}000x+3{.}500y=81{.}500\\end{cases}$",
+    "$\\begin{cases}x-y=31\\\\3{.}500x+2{.}000y=81{.}500\\end{cases}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia el total de entradas y el dinero",
+    "C": "intercambia los precios",
+    "D": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM235",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $58$ entradas: las de adulto a $3{.}000$ pesos y las de niño a $1{.}500$ pesos, y se recaudaron $148{.}500$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=148{.}500\\\\3{.}000x+1{.}500y=58\\end{cases}$",
+    "$\\begin{cases}x+y=58\\\\1{.}500x+3{.}000y=148{.}500\\end{cases}$",
+    "$\\begin{cases}x-y=58\\\\3{.}000x+1{.}500y=148{.}500\\end{cases}$",
+    "$\\begin{cases}x+y=58\\\\3{.}000x+1{.}500y=148{.}500\\end{cases}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia el total de entradas y el dinero",
+    "B": "intercambia los precios",
+    "C": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM236",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $73$ entradas: las de adulto a $5{.}000$ pesos y las de niño a $1{.}500$ pesos, y se recaudaron $309{.}000$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=309{.}000\\\\5{.}000x+1{.}500y=73\\end{cases}$",
+    "$\\begin{cases}x+y=73\\\\5{.}000x+1{.}500y=309{.}000\\end{cases}$",
+    "$\\begin{cases}x+y=73\\\\1{.}500x+5{.}000y=309{.}000\\end{cases}$",
+    "$\\begin{cases}x-y=73\\\\5{.}000x+1{.}500y=309{.}000\\end{cases}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia el total de entradas y el dinero",
+    "C": "intercambia los precios",
+    "D": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM237",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se vendieron $36$ entradas: las de adulto a $5{.}000$ pesos y las de niño a $2{.}500$ pesos, y se recaudaron $105{.}000$ pesos. Si $x$ son las de adulto e $y$ las de niño, ¿qué sistema representa la situación?",
+   "alternativas": [
+    "$\\begin{cases}x+y=36\\\\5{.}000x+2{.}500y=105{.}000\\end{cases}$",
+    "$\\begin{cases}x+y=105{.}000\\\\5{.}000x+2{.}500y=36\\end{cases}$",
+    "$\\begin{cases}x+y=36\\\\2{.}500x+5{.}000y=105{.}000\\end{cases}$",
+    "$\\begin{cases}x-y=36\\\\5{.}000x+2{.}500y=105{.}000\\end{cases}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia el total de entradas y el dinero",
+    "C": "intercambia los precios",
+    "D": "resta en vez de sumar las entradas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "sist_entradas"
+  },
+  {
+   "id": "1M-ALG-SIST-SM238",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «En un taller hay $20$ vehículos entre bicicletas y triciclos, con $48$ ruedas. ¿Cuántos triciclos hay?» y marcó $12$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide $48:3$.",
+    "Error al restar.",
+    "Traduce «suman» como producto.",
+    "Responde las bicicletas."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM27"
+  },
+  {
+   "id": "1M-ALG-SIST-SM239",
+   "subtema": "1M-ALG-SIST-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Vicente respondió esta pregunta: «Al resolver por sustitución el sistema $y=2x-1$, $3x+y=14$, ¿cuál es el valor de $x$?» y marcó $2{,}6$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da el valor de $y$.",
+    "No divide por $5$.",
+    "Olvida restar $1$.",
+    "Multiplica en vez de sumar."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM43"
+  },
+  {
+   "id": "1M-ALG-SIST-SM240",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «Se vendieron $29$ entradas para una obra: las de adulto a $\\$4{.}500$ y las de niño a $\\$2{.}500$. Se recaudaron $\\$94{.}500$. ¿Cuántas entradas de adulto se vendieron?» y marcó $21$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da las entradas de niño.",
+    "Divide todo por el precio de adulto.",
+    "Reparte en partes iguales.",
+    "Error al restar."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM118"
+  },
+  {
+   "id": "1M-ALG-SIST-SM241",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Catalina respondió esta pregunta: «Se vendieron $73$ entradas para una obra: las de adulto a $\\$5{.}000$ y las de niño a $\\$3{.}000$. Se recaudaron $\\$279{.}000$. ¿Cuántas entradas de adulto se vendieron?» y marcó $55$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da las entradas de niño.",
+    "Reparte en partes iguales.",
+    "Da los autos.",
+    "Divide todo por el precio de adulto."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM117"
+  },
+  {
+   "id": "1M-ALG-SIST-SM242",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Fernanda respondió esta pregunta: «¿Qué sistema modela «Una persona tiene el doble de años que su hijo y hace $5$ años sumaban $50$»?» y marcó $\\begin{cases}x=2y\\\\x+y-5=50\\end{cases}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Invierte el doble.",
+    "Resta $5$ una sola vez.",
+    "Olvida «hace 5 años».",
+    "Da la rapidez del bote."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM30"
+  },
+  {
+   "id": "1M-ALG-SIST-SM243",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Agustín respondió esta pregunta: «Se vendieron $39$ entradas para una obra: las de adulto a $\\$4{.}500$ y las de niño a $\\$2{.}500$. Se recaudaron $\\$153{.}500$. ¿Cuántas entradas de adulto se vendieron?» y marcó $11$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da las entradas de niño.",
+    "Reparte en partes iguales.",
+    "Divide todo por el precio de adulto.",
+    "Da el más barato."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM120"
+  },
+  {
+   "id": "1M-ALG-SIST-SM244",
+   "subtema": "1M-ALG-SIST-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Isidora respondió esta pregunta: «Se vendieron $56$ entradas para una obra: las de adulto a $\\$8{.}000$ y las de niño a $\\$5{.}000$. Se recaudaron $\\$316{.}000$. ¿Cuántas entradas de adulto se vendieron?» y marcó $44$. ¿Qué error cometió?",
+   "alternativas": [
+    "Reparte en partes iguales.",
+    "Divide todo por el precio de adulto.",
+    "Da las entradas de niño.",
+    "Da la rapidez del bote."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:1M-ALG-SIST-SM119"
   },
   {
    "id": "1M-ALG-SIST-VF01",
@@ -5971,112 +6513,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-ALG-SIST-SM229",
-   "subtema": "1M-ALG-SIST-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Antonia resolvió $x+y=3$, $x-y=-1$ por reducción:\\newline Paso 1: Sumando: $2x=2$\\newline Paso 2: $x=1$\\newline Paso 3: Reemplazando: $y=3+1=4$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: $y=3-1=2$",
-    "B": "el error está en el paso 3: $y=3-1=2$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-ALG-SIST-SM230",
-   "subtema": "1M-ALG-SIST-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto del sistema $x+3y=5$, $2x+6y=10$:\\newline I) Tiene infinitas soluciones.\\newline II) Sus rectas son coincidentes.\\newline III) Tiene solución única.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo II",
-    "Solo III",
-    "Solo I y II"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "1M-ALG-SIST-SM231",
-   "subtema": "1M-ALG-SIST-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "En un estacionamiento hay $24$ vehículos entre autos y motos, con $70$ ruedas en total. ¿Cuántos autos hay?",
-   "alternativas": [
-    "$11$",
-    "$12$",
-    "$17$",
-    "$13$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "reparte por mitades",
-    "C": "divide las ruedas por $4$",
-    "D": "da la cantidad de motos"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06",
-    "anterior": "Modelar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   }
  ]

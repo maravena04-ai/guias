@@ -3706,7 +3706,7 @@
    "id": "2M-ALG-FCUAD-SM97",
    "subtema": "2M-ALG-FCUAD-07",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Qué valor extremo alcanza la función representada?\\\\[[fig:2M-ALG-FCUAD-Q015]]",
    "alternativas": [
     "mínimo $3$",
@@ -3734,6 +3734,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4411,7 +4417,7 @@
    "id": "2M-ALG-FCUAD-SM105",
    "subtema": "2M-ALG-FCUAD-09",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "La gráfica muestra $f(x)=x^2$ y otra parábola $g$ que pasa por el punto marcado. ¿Cuál puede ser la expresión de $g$?\\\\[[fig:2M-ALG-FCUAD-Q033]]",
    "alternativas": [
     "$g(x)=2x^2$",
@@ -4439,12 +4445,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -6154,6 +6154,1024 @@
    }
   },
   {
+   "id": "2M-ALG-FCUAD-SM262",
+   "subtema": "2M-ALG-FCUAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustina calculó el vértice de $f(x)=3x^2-24x+51$:\\newline Paso 1: $x_v=-\\dfrac{b}{2a}=-\\dfrac{-24}{6}=4$\\newline Paso 2: $y_v=f(4)=3$\\newline Paso 3: Vértice: $(3,4)$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: el vértice es $(x_v,y_v)=(4,3)$",
+    "B": "el error está en el paso 3: el vértice es $(x_v,y_v)=(4,3)$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM263",
+   "subtema": "2M-ALG-FCUAD-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de $f(x)=-2(x-1)^2+2$:\\newline I) Es cóncava hacia abajo.\\newline II) Su vértice es $(1,2)$.\\newline III) Su recorrido es $[2,+\\infty[$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo III",
+    "Solo I y II",
+    "Solo I y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM264",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $3$ m de altura con velocidad inicial $20$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+3t+20$",
+    "$h(t)=5t^2+20t+3$",
+    "$h(t)=-5t+20t^2+3$",
+    "$h(t)=-5t^2+20t+3$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "C": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM265",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $20$ m de malla se cerca un terreno rectangular. Si un lado mide $x$ m, ¿qué función da el área del terreno?",
+   "alternativas": [
+    "$A(x)=x(20-x)$",
+    "$A(x)=2x+2(10-x)$",
+    "$A(x)=x^2-20$",
+    "$A(x)=x(10-x)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no divide el perímetro por 2",
+    "B": "calcula el perímetro",
+    "C": "resta el perímetro al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_cerco"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM266",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $4$ m de altura con velocidad inicial $25$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+4t+25$",
+    "$h(t)=-5t^2+25t+4$",
+    "$h(t)=5t^2+25t+4$",
+    "$h(t)=-5t+25t^2+4$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "C": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM267",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $60$ m de malla se cerca un terreno rectangular. Si un lado mide $x$ m, ¿qué función da el área del terreno?",
+   "alternativas": [
+    "$A(x)=x(60-x)$",
+    "$A(x)=2x+2(30-x)$",
+    "$A(x)=x^2-60$",
+    "$A(x)=x(30-x)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no divide el perímetro por 2",
+    "B": "calcula el perímetro",
+    "C": "resta el perímetro al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_cerco"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM268",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $2$ m de altura con velocidad inicial $15$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+15t+2$",
+    "$h(t)=-5t^2+2t+15$",
+    "$h(t)=5t^2+15t+2$",
+    "$h(t)=-5t+15t^2+2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia la velocidad y la altura inicial",
+    "C": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM269",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $2$ m de altura con velocidad inicial $20$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+2t+20$",
+    "$h(t)=5t^2+20t+2$",
+    "$h(t)=-5t^2+20t+2$",
+    "$h(t)=-5t+20t^2+2$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM270",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $0$ m de altura con velocidad inicial $20$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+20t$",
+    "$h(t)=-5t^2+20$",
+    "$h(t)=5t^2+20t$",
+    "$h(t)=-5t+20t^2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia la velocidad y la altura inicial",
+    "C": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM271",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $40$ m de malla se cerca un terreno rectangular. Si un lado mide $x$ m, ¿qué función da el área del terreno?",
+   "alternativas": [
+    "$A(x)=x(40-x)$",
+    "$A(x)=x(20-x)$",
+    "$A(x)=2x+2(20-x)$",
+    "$A(x)=x^2-40$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "no divide el perímetro por 2",
+    "C": "calcula el perímetro",
+    "D": "resta el perímetro al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_cerco"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM272",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $4$ m de altura con velocidad inicial $30$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+4t+30$",
+    "$h(t)=5t^2+30t+4$",
+    "$h(t)=-5t+30t^2+4$",
+    "$h(t)=-5t^2+30t+4$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "C": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM273",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $30$ m de malla se cerca un terreno rectangular. Si un lado mide $x$ m, ¿qué función da el área del terreno?",
+   "alternativas": [
+    "$A(x)=x(30-x)$",
+    "$A(x)=x(15-x)$",
+    "$A(x)=2x+2(15-x)$",
+    "$A(x)=x^2-30$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "no divide el perímetro por 2",
+    "C": "calcula el perímetro",
+    "D": "resta el perímetro al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_cerco"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM274",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $0$ m de altura con velocidad inicial $25$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+25t$",
+    "$h(t)=-5t^2+25$",
+    "$h(t)=5t^2+25t$",
+    "$h(t)=-5t+25t^2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia la velocidad y la altura inicial",
+    "C": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM275",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $2$ m de altura con velocidad inicial $10$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+2t+10$",
+    "$h(t)=5t^2+10t+2$",
+    "$h(t)=-5t+10t^2+2$",
+    "$h(t)=-5t^2+10t+2$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "C": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM276",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $5$ m de altura con velocidad inicial $10$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+5t+10$",
+    "$h(t)=5t^2+10t+5$",
+    "$h(t)=-5t^2+10t+5$",
+    "$h(t)=-5t+10t^2+5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM277",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $24$ m de malla se cerca un terreno rectangular. Si un lado mide $x$ m, ¿qué función da el área del terreno?",
+   "alternativas": [
+    "$A(x)=x(24-x)$",
+    "$A(x)=2x+2(12-x)$",
+    "$A(x)=x(12-x)$",
+    "$A(x)=x^2-24$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "no divide el perímetro por 2",
+    "B": "calcula el perímetro",
+    "D": "resta el perímetro al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_cerco"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM278",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $0$ m de altura con velocidad inicial $10$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+10$",
+    "$h(t)=-5t^2+10t$",
+    "$h(t)=5t^2+10t$",
+    "$h(t)=-5t+10t^2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "C": "olvida el signo negativo del término cuadrático",
+    "D": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM279",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanza una pelota hacia arriba desde $0$ m de altura con velocidad inicial $30$ m/s. Si la altura es $h(t)=-5t^2+v_0t+h_0$, ¿qué función modela este lanzamiento?",
+   "alternativas": [
+    "$h(t)=-5t^2+30$",
+    "$h(t)=5t^2+30t$",
+    "$h(t)=-5t+30t^2$",
+    "$h(t)=-5t^2+30t$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia la velocidad y la altura inicial",
+    "B": "olvida el signo negativo del término cuadrático",
+    "C": "intercambia los exponentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "fcuad_lanz"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM280",
+   "subtema": "2M-ALG-FCUAD-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Matías respondió esta pregunta: «¿Qué valor extremo alcanza la función representada?» y marcó mínimo $3$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q015]]",
+   "alternativas": [
+    "Confunde máximo y mínimo según la concavidad.",
+    "Da la abscisa del vértice.",
+    "Da la abscisa y confunde máximo con mínimo.",
+    "Se equivoca al evaluar."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM97"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM281",
+   "subtema": "2M-ALG-FCUAD-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Benjamín respondió esta pregunta: «¿Cuál es el recorrido de la función representada?» y marcó $\\mathbb{R}$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q019]]",
+   "alternativas": [
+    "Invierte el sentido según la concavidad.",
+    "Da el dominio en vez del recorrido.",
+    "Usa la abscisa del vértice.",
+    "Confunde con el dominio."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM103"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM282",
+   "subtema": "2M-ALG-FCUAD-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «La gráfica corresponde a $f(x)=ax^2+bx+c$. ¿Qué se puede afirmar de $a$ y $c$?» y marcó $a<0$ y $c>0$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-H001]]",
+   "alternativas": [
+    "Confunde la concavidad: ramas hacia arriba significa $a>0$.",
+    "Invierte los dos criterios.",
+    "Mira el vértice en vez del corte con el eje $Y$ para el signo de $c$.",
+    "El coeficiente es negativo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM34"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM283",
+   "subtema": "2M-ALG-FCUAD-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «Según la gráfica de $f(x)=ax^2+bx+c$, ¿qué signo tiene el discriminante $\\Delta=b^2-4ac$?» y marcó $\\Delta<0$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q004]]",
+   "alternativas": [
+    "Cree que el discriminante es positivo siempre que la parábola existe.",
+    "No relaciona los cortes con el eje $X$ con el discriminante.",
+    "Confunde tocar el eje en un punto con cortarlo en dos.",
+    "Asocia el signo del discriminante con la concavidad."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM74"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM284",
+   "subtema": "2M-ALG-FCUAD-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «Los puntos marcados son el vértice y otro punto de la parábola. ¿Cuál es su expresión en forma canónica?» y marcó $f(x)=2(x+3)^2+2$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q009]]",
+   "alternativas": [
+    "Se equivoca en el signo dentro del paréntesis.",
+    "No mira la concavidad.",
+    "No usa el segundo punto para calcular $a$.",
+    "Intercambia las coordenadas del vértice."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM106"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM285",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Antonia respondió esta pregunta: «¿Cuál de los gráficos corresponde a $f(x)=x^2+2x-2$?» y marcó II. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q047]]",
+   "alternativas": [
+    "Ubica mal la ordenada del vértice.",
+    "Se equivoca con la concavidad.",
+    "Se equivoca en el signo de la abscisa del vértice.",
+    "Da el tiempo en que vuelve al suelo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM119"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM286",
+   "subtema": "2M-ALG-FCUAD-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Valentina respondió esta pregunta: «¿Cuáles son las soluciones de $f(x)=0$ según la gráfica de $f$?» y marcó $x=-1$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q012]]",
+   "alternativas": [
+    "Da la abscisa del vértice.",
+    "Se equivoca en el signo de las soluciones.",
+    "Da el corte con el eje $Y$.",
+    "Da solo el vértice."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM73"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM287",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Matías respondió esta pregunta: «¿Cuál de los gráficos corresponde a $f(x)=-x^2+4x-1$?» y marcó I. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-H018]]",
+   "alternativas": [
+    "Ubica mal la ordenada del vértice.",
+    "Se equivoca con la concavidad.",
+    "Se equivoca en el signo de la abscisa del vértice.",
+    "Da el tiempo en que alcanza la altura máxima."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM52"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM288",
+   "subtema": "2M-ALG-FCUAD-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «¿En qué punto corta la parábola al eje $Y$?» y marcó $(8,0)$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q026]]",
+   "alternativas": [
+    "Da el vértice.",
+    "Da un corte con el eje $X$.",
+    "Error de signo.",
+    "Invierte las coordenadas."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM70"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM289",
+   "subtema": "2M-ALG-FCUAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Sofía respondió esta pregunta: «¿Cuáles son las coordenadas del vértice de la parábola?» y marcó $(0,-3)$. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q030]]",
+   "alternativas": [
+    "Invierte las coordenadas.",
+    "Da el corte con el eje $Y$.",
+    "Se equivoca en el signo de la abscisa.",
+    "Intercambia las coordenadas."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM83"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM290",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «¿Cuál de los gráficos corresponde a $f(x)=x^2-4x$?» y marcó I. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-H019]]",
+   "alternativas": [
+    "Ubica mal la ordenada del vértice.",
+    "Se equivoca en el signo de la abscisa del vértice.",
+    "Se equivoca con la concavidad.",
+    "Es cóncava hacia arriba."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM53"
+  },
+  {
+   "id": "2M-ALG-FCUAD-SM291",
+   "subtema": "2M-ALG-FCUAD-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Joaquín respondió esta pregunta: «¿Cuál de los gráficos corresponde a $f(x)=x^2-2x+2$?» y marcó I. ¿Qué error cometió?\\\\[[fig:2M-ALG-FCUAD-Q044]]",
+   "alternativas": [
+    "Ubica mal la ordenada del vértice.",
+    "Se equivoca con la concavidad.",
+    "Se equivoca en el signo de la abscisa del vértice.",
+    "Da el tiempo en que alcanza la altura máxima."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-FCUAD-SM114"
+  },
+  {
    "id": "2M-ALG-FCUAD-VF01",
    "subtema": "2M-ALG-FCUAD-01",
    "tipo": "verdadero_falso",
@@ -6516,7 +7534,7 @@
    "id": "2M-ALG-FCUAD-VF12",
    "subtema": "2M-ALG-FCUAD-08",
    "tipo": "verdadero_falso",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "El recorrido de $f(x)=-x^2+4$ es $\\left[4,+\\infty\\right[$.",
    "valor": false,
    "justificacion": "Es $\\left]-\\infty,4\\right]$.",
@@ -6533,12 +7551,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -6698,7 +7710,7 @@
    "id": "2M-ALG-FCUAD-TP07",
    "subtema": "2M-ALG-FCUAD-03",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Relaciona cada función con sus ceros.",
    "columna_a": [
     "$f(x)=x^2-9$",
@@ -6729,6 +7741,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -7063,78 +8081,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "2M-ALG-FCUAD-SM262",
-   "subtema": "2M-ALG-FCUAD-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Agustina calculó el vértice de $f(x)=3x^2-24x+51$:\\newline Paso 1: $x_v=-\\dfrac{b}{2a}=-\\dfrac{-24}{6}=4$\\newline Paso 2: $y_v=f(4)=3$\\newline Paso 3: Vértice: $(3,4)$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: el vértice es $(x_v,y_v)=(4,3)$",
-    "B": "el error está en el paso 3: el vértice es $(x_v,y_v)=(4,3)$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
-   }
-  },
-  {
-   "id": "2M-ALG-FCUAD-SM263",
-   "subtema": "2M-ALG-FCUAD-10",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de $f(x)=-2(x-1)^2+2$:\\newline I) Es cóncava hacia abajo.\\newline II) Su vértice es $(1,2)$.\\newline III) Su recorrido es $[2,+\\infty[$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo III",
-    "Solo I y II",
-    "Solo I y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

@@ -1053,7 +1053,7 @@
    "id": "7B-EST-TABL-SM85",
    "subtema": "7B-EST-TABL-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "La tabla resume una encuesta en un curso. ¿Qué porcentaje del curso leyó $4$ libros en el mes?\\\\ $\\begin{array}{|c|c|}\\hline \\text{Libros leídos en el mes} & f_i\\\\\\hline 1 & 9\\\\2 & 7\\\\3 & 9\\\\4 & 4\\\\5 & 11\\\\\\hline \\text{Total} & 40\\\\\\hline \\end{array}$",
    "alternativas": [
     "$10\\%$",
@@ -1082,12 +1082,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Representar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "B"
    }
   },
   {
@@ -1198,7 +1192,7 @@
    "id": "7B-EST-TABL-SM211",
    "subtema": "7B-EST-TABL-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Según la tabla, ¿cuál es la frecuencia relativa del intervalo $10$-$19$? \\newline $\\begin{array}{|c|c|}\\hline \\text{Intervalo} & \\text{Frecuencia} \\\\ \\hline 0-9 & 4 \\\\ \\hline 10-19 & 6 \\\\ \\hline 20-29 & 8 \\\\ \\hline 30-39 & 2 \\\\ \\hline\\end{array}$ \\newline ",
    "alternativas": [
     "$0{,}15$",
@@ -1227,12 +1221,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "B"
    }
   },
   {
@@ -3159,7 +3147,7 @@
    "id": "7B-EST-TABL-SM114",
    "subtema": "7B-EST-TABL-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-TABL-Q015]]",
    "alternativas": [
     "$\\dfrac{1}{4}$",
@@ -3188,12 +3176,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "B"
    }
   },
   {
@@ -3236,7 +3218,7 @@
    "id": "7B-EST-TABL-SM116",
    "subtema": "7B-EST-TABL-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?\\\\[[fig:7B-EST-TABL-Q019]]",
    "alternativas": [
     "$\\dfrac{1}{4}$",
@@ -3265,12 +3247,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "B"
    }
   },
   {
@@ -5083,6 +5059,754 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
    }
+  },
+  {
+   "id": "7B-EST-TABL-SM228",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $900$ estudiantes se encuestó a una muestra al azar de $40$, y $13$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{40}{13}\\cdot900$",
+    "$13\\cdot900$",
+    "$900-13$",
+    "$\\dfrac{13}{40}\\cdot900$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte la fracción de la muestra",
+    "B": "no divide por el tamaño de la muestra",
+    "C": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM229",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $36$ personas. ¿Qué expresión da el ángulo del sector de las $11$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{11}{36}\\cdot100^\\circ$",
+    "$\\dfrac{36}{11}\\cdot360^\\circ$",
+    "$11\\cdot360^\\circ$",
+    "$\\dfrac{11}{36}\\cdot360^\\circ$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "B": "invierte la fracción",
+    "C": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM230",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $1{.}200$ estudiantes se encuestó a una muestra al azar de $40$, y $21$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{40}{21}\\cdot1{.}200$",
+    "$21\\cdot1{.}200$",
+    "$\\dfrac{21}{40}\\cdot1{.}200$",
+    "$1{.}200-21$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte la fracción de la muestra",
+    "B": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM231",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $60$ personas. ¿Qué expresión da el ángulo del sector de las $9$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{9}{60}\\cdot100^\\circ$",
+    "$\\dfrac{9}{60}\\cdot360^\\circ$",
+    "$\\dfrac{60}{9}\\cdot360^\\circ$",
+    "$9\\cdot360^\\circ$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "C": "invierte la fracción",
+    "D": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM232",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $600$ estudiantes se encuestó a una muestra al azar de $50$, y $16$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{16}{50}\\cdot600$",
+    "$\\dfrac{50}{16}\\cdot600$",
+    "$16\\cdot600$",
+    "$600-16$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte la fracción de la muestra",
+    "C": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM233",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $36$ personas. ¿Qué expresión da el ángulo del sector de las $7$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{7}{36}\\cdot100^\\circ$",
+    "$\\dfrac{36}{7}\\cdot360^\\circ$",
+    "$\\dfrac{7}{36}\\cdot360^\\circ$",
+    "$7\\cdot360^\\circ$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "B": "invierte la fracción",
+    "D": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM234",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $800$ estudiantes se encuestó a una muestra al azar de $40$, y $10$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{10}{40}\\cdot800$",
+    "$\\dfrac{40}{10}\\cdot800$",
+    "$10\\cdot800$",
+    "$800-10$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte la fracción de la muestra",
+    "C": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM235",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $72$ personas. ¿Qué expresión da el ángulo del sector de las $8$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{8}{72}\\cdot100^\\circ$",
+    "$\\dfrac{8}{72}\\cdot360^\\circ$",
+    "$\\dfrac{72}{8}\\cdot360^\\circ$",
+    "$8\\cdot360^\\circ$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "C": "invierte la fracción",
+    "D": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM236",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $60$ personas. ¿Qué expresión da el ángulo del sector de las $4$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{4}{60}\\cdot100^\\circ$",
+    "$\\dfrac{60}{4}\\cdot360^\\circ$",
+    "$4\\cdot360^\\circ$",
+    "$\\dfrac{4}{60}\\cdot360^\\circ$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "B": "invierte la fracción",
+    "C": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM237",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $1{.}200$ estudiantes se encuestó a una muestra al azar de $40$, y $29$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{40}{29}\\cdot1{.}200$",
+    "$29\\cdot1{.}200$",
+    "$\\dfrac{29}{40}\\cdot1{.}200$",
+    "$1{.}200-29$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte la fracción de la muestra",
+    "B": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM238",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $20$ personas. ¿Qué expresión da el ángulo del sector de las $6$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{6}{20}\\cdot100^\\circ$",
+    "$\\dfrac{20}{6}\\cdot360^\\circ$",
+    "$6\\cdot360^\\circ$",
+    "$\\dfrac{6}{20}\\cdot360^\\circ$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "B": "invierte la fracción",
+    "C": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM239",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $1{.}500$ estudiantes se encuestó a una muestra al azar de $40$, y $24$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{24}{40}\\cdot1{.}500$",
+    "$\\dfrac{40}{24}\\cdot1{.}500$",
+    "$24\\cdot1{.}500$",
+    "$1{.}500-24$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte la fracción de la muestra",
+    "C": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM240",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $36$ personas. ¿Qué expresión da el ángulo del sector de las $9$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{9}{36}\\cdot100^\\circ$",
+    "$\\dfrac{9}{36}\\cdot360^\\circ$",
+    "$\\dfrac{36}{9}\\cdot360^\\circ$",
+    "$9\\cdot360^\\circ$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "C": "invierte la fracción",
+    "D": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM241",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $600$ estudiantes se encuestó a una muestra al azar de $60$, y $21$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{60}{21}\\cdot600$",
+    "$\\dfrac{21}{60}\\cdot600$",
+    "$21\\cdot600$",
+    "$600-21$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte la fracción de la muestra",
+    "C": "no divide por el tamaño de la muestra",
+    "D": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM242",
+   "subtema": "7B-EST-TABL-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un gráfico circular se representan las respuestas de $36$ personas. ¿Qué expresión da el ángulo del sector de las $15$ personas que eligieron fútbol?",
+   "alternativas": [
+    "$\\dfrac{15}{36}\\cdot100^\\circ$",
+    "$\\dfrac{36}{15}\\cdot360^\\circ$",
+    "$\\dfrac{15}{36}\\cdot360^\\circ$",
+    "$15\\cdot360^\\circ$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa 100 en vez de 360°",
+    "B": "invierte la fracción",
+    "D": "no divide por el total"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_circular"
+  },
+  {
+   "id": "7B-EST-TABL-SM243",
+   "subtema": "7B-EST-TABL-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "En un liceo de $800$ estudiantes se encuestó a una muestra al azar de $60$, y $26$ dijeron que llegan en bicicleta. ¿Qué expresión estima cuántos estudiantes del liceo llegan en bicicleta?",
+   "alternativas": [
+    "$\\dfrac{60}{26}\\cdot800$",
+    "$26\\cdot800$",
+    "$800-26$",
+    "$\\dfrac{26}{60}\\cdot800$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte la fracción de la muestra",
+    "B": "no divide por el tamaño de la muestra",
+    "C": "resta en vez de usar la proporción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "tabl_estima"
+  },
+  {
+   "id": "7B-EST-TABL-SM244",
+   "subtema": "7B-EST-TABL-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Tomás respondió esta pregunta: «El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea verde?» y marcó $\\dfrac{11}{14}$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-Q019]]",
+   "alternativas": [
+    "Calcula la probabilidad de no sacar ese color.",
+    "Supone que cada color tiene la misma probabilidad.",
+    "Divide por las bolitas de los otros colores.",
+    "Elige la menor diferencia."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM116"
+  },
+  {
+   "id": "7B-EST-TABL-SM245",
+   "subtema": "7B-EST-TABL-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «El gráfico muestra el instrumento que eligen los estudiantes del taller de música. ¿Cuántos estudiantes corresponden a Guitarra?» y marcó $4$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-H002]]",
+   "alternativas": [
+    "Lee la barra de al lado.",
+    "Lee la línea de la rejilla que está sobre la barra.",
+    "Da la frecuencia más alta en vez del valor que más se repite.",
+    "Cuenta las líneas de la rejilla en vez de leer la escala."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM51"
+  },
+  {
+   "id": "7B-EST-TABL-SM246",
+   "subtema": "7B-EST-TABL-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «El gráfico muestra los goles que marcó un equipo en cada partido del campeonato. ¿Cuál es la moda?» y marcó $6$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-Q006]]",
+   "alternativas": [
+    "Da el valor más grande.",
+    "Elige la barra más baja.",
+    "Da la frecuencia más alta en vez del valor que más se repite.",
+    "Confunde la frecuencia con el porcentaje."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM109"
+  },
+  {
+   "id": "7B-EST-TABL-SM247",
+   "subtema": "7B-EST-TABL-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «La tabla muestra la cantidad de hijos de un grupo de familias. ¿Cuál es la frecuencia relativa del valor $1$?» y marcó $5$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-Q005]]",
+   "alternativas": [
+    "Divide por los demás datos.",
+    "Da la frecuencia absoluta.",
+    "Divide por la cantidad de valores.",
+    "Invierte la fracción."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM101"
+  },
+  {
+   "id": "7B-EST-TABL-SM248",
+   "subtema": "7B-EST-TABL-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Sofía respondió esta pregunta: «El gráfico muestra los libros prestados por la biblioteca según su género. ¿Cuántos libros más tiene Cómic que Novela?» y marcó $15$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-H005]]",
+   "alternativas": [
+    "Da solo la frecuencia menor.",
+    "Suma las dos frecuencias en vez de restarlas.",
+    "Da solo la frecuencia mayor.",
+    "Da la frecuencia más alta en vez del valor que más se repite."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM54"
+  },
+  {
+   "id": "7B-EST-TABL-SM249",
+   "subtema": "7B-EST-TABL-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Vicente respondió esta pregunta: «El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea roja?» y marcó $\\dfrac{1}{4}$. ¿Qué error cometió?\\\\[[fig:7B-EST-TABL-Q011]]",
+   "alternativas": [
+    "Calcula la probabilidad de no sacar ese color.",
+    "Supone que cada color tiene la misma probabilidad.",
+    "Divide por las bolitas de los otros colores.",
+    "Suma las dos frecuencias en vez de restarlas."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-TABL-SM112"
   },
   {
    "id": "7B-EST-TABL-VF01",

@@ -107,7 +107,7 @@
    "id": "2M-ALG-INV-SM20",
    "subtema": "2M-ALG-INV-01",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Una máquina resta $3$ y luego divide por $2$. Si salió $7$, ¿qué número entró?",
    "alternativas": [
     "$11$",
@@ -133,6 +133,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -338,7 +344,7 @@
    "id": "2M-ALG-INV-SM23",
    "subtema": "2M-ALG-INV-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Si $f(x)=2x-1$, ¿qué par pertenece a $f^{-1}$?",
    "alternativas": [
     "$(3,5)$",
@@ -364,6 +370,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -3440,7 +3452,7 @@
    "id": "2M-ALG-INV-SM220",
    "subtema": "2M-ALG-INV-06",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Dada la función $f(x)=2\\sqrt{x+1}+m$, ¿cuál es el valor de $m$ si $f(8)=10$?",
    "alternativas": [
     "$2$",
@@ -3468,6 +3480,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4825,7 +4843,7 @@
    "id": "2M-ALG-INV-SM204",
    "subtema": "2M-ALG-INV-08",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Sean $f(x)=2x+3$ y $g(x)=x^2-2x+1$. ¿Cuál es el valor de $f(5)+g(3)$?",
    "alternativas": [
     "$13$",
@@ -4853,7 +4871,1033 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
+  },
+  {
+   "id": "2M-ALG-INV-SM224",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}200x+500$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}200}-500$",
+    "$x(c)=\\dfrac{c+500}{1{.}200}$",
+    "$x(c)=1{.}200c-500$",
+    "$x(c)=\\dfrac{c-500}{1{.}200}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "C": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM225",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "La temperatura en grados Fahrenheit se obtiene con $F(c)=1{,}8c+32$. ¿Qué función entrega los grados Celsius a partir de los grados Fahrenheit?",
+   "alternativas": [
+    "$C(f)=\\dfrac{f-32}{1{,}8}$",
+    "$C(f)=\\dfrac{f}{1{,}8}-32$",
+    "$C(f)=1{,}8f-32$",
+    "$C(f)=\\dfrac{1}{1{,}8f+32}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta 32 después de dividir",
+    "C": "invierte solo la suma",
+    "D": "confunde inversa con recíproco"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_temp"
+  },
+  {
+   "id": "2M-ALG-INV-SM226",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}100x+800$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}100}-800$",
+    "$x(c)=\\dfrac{c+800}{1{.}100}$",
+    "$x(c)=\\dfrac{c-800}{1{.}100}$",
+    "$x(c)=1{.}100c-800$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM227",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=800x+900$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{800}-900$",
+    "$x(c)=\\dfrac{c+900}{800}$",
+    "$x(c)=800c-900$",
+    "$x(c)=\\dfrac{c-900}{800}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "C": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM228",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}000x+600$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}000}-600$",
+    "$x(c)=\\dfrac{c-600}{1{.}000}$",
+    "$x(c)=\\dfrac{c+600}{1{.}000}$",
+    "$x(c)=1{.}000c-600$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM229",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=500x+900$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{500}-900$",
+    "$x(c)=\\dfrac{c+900}{500}$",
+    "$x(c)=\\dfrac{c-900}{500}$",
+    "$x(c)=500c-900$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM230",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}200x+600$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c-600}{1{.}200}$",
+    "$x(c)=\\dfrac{c}{1{.}200}-600$",
+    "$x(c)=\\dfrac{c+600}{1{.}200}$",
+    "$x(c)=1{.}200c-600$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM231",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}100x+400$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}100}-400$",
+    "$x(c)=\\dfrac{c+400}{1{.}100}$",
+    "$x(c)=1{.}100c-400$",
+    "$x(c)=\\dfrac{c-400}{1{.}100}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "C": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM232",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=400x+700$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{400}-700$",
+    "$x(c)=\\dfrac{c-700}{400}$",
+    "$x(c)=\\dfrac{c+700}{400}$",
+    "$x(c)=400c-700$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM233",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=500x+800$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{500}-800$",
+    "$x(c)=\\dfrac{c-800}{500}$",
+    "$x(c)=\\dfrac{c+800}{500}$",
+    "$x(c)=500c-800$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM234",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}100x+900$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}100}-900$",
+    "$x(c)=\\dfrac{c+900}{1{.}100}$",
+    "$x(c)=\\dfrac{c-900}{1{.}100}$",
+    "$x(c)=1{.}100c-900$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM235",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=600x+400$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c-400}{600}$",
+    "$x(c)=\\dfrac{c}{600}-400$",
+    "$x(c)=\\dfrac{c+400}{600}$",
+    "$x(c)=600c-400$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM236",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=1{.}200x+800$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{1{.}200}-800$",
+    "$x(c)=\\dfrac{c+800}{1{.}200}$",
+    "$x(c)=1{.}200c-800$",
+    "$x(c)=\\dfrac{c-800}{1{.}200}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "C": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM237",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=600x+600$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{600}-600$",
+    "$x(c)=\\dfrac{c+600}{600}$",
+    "$x(c)=\\dfrac{c-600}{600}$",
+    "$x(c)=600c-600$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "B": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM238",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $C(x)=700x+800$ pesos por $x$ km. ¿Qué función entrega los kilómetros recorridos según el cobro $c$?",
+   "alternativas": [
+    "$x(c)=\\dfrac{c}{700}-800$",
+    "$x(c)=\\dfrac{c-800}{700}$",
+    "$x(c)=\\dfrac{c+800}{700}$",
+    "$x(c)=700c-800$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el cargo fijo después de dividir",
+    "C": "suma el cargo fijo",
+    "D": "invierte solo la suma"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "inv_taxi"
+  },
+  {
+   "id": "2M-ALG-INV-SM239",
+   "subtema": "2M-ALG-INV-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Tomás respondió esta pregunta: «La gráfica corresponde a una función cuadrática $f$. ¿A qué intervalo se puede restringir su dominio para que $f$ tenga inversa?» y marcó $\\left[2,\\,+\\infty\\right[$. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q023]]",
+   "alternativas": [
+    "Usa la ordenada del vértice en vez de la abscisa.",
+    "No ve que hay valores con dos preimágenes.",
+    "Restringe desde $0$ sin mirar el vértice.",
+    "Error de signo."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM110"
+  },
+  {
+   "id": "2M-ALG-INV-SM240",
+   "subtema": "2M-ALG-INV-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Vicente respondió esta pregunta: «La gráfica corresponde a una función afín $f$. ¿Cuál es la expresión de su inversa?» y marcó $f^{-1}(x)=\\dfrac{1}{2}x+4$. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q013]]",
+   "alternativas": [
+    "Se equivoca en el signo al despejar.",
+    "Lee la función $f$, no su inversa.",
+    "Confunde la inversa con el recíproco.",
+    "Cambia los signos en vez de invertir."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM101"
+  },
+  {
+   "id": "2M-ALG-INV-SM241",
+   "subtema": "2M-ALG-INV-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Antonia respondió esta pregunta: «El gráfico muestra las funciones $f$ y $g$. ¿Son $f$ y $g$ funciones inversas?» y marcó Sí, porque sus gráficas son simétricas respecto de la recta $y=x$.. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-P015]]",
+   "alternativas": [
+    "Cree que basta con que sean del mismo tipo.",
+    "Confunde la simetría respecto de un eje con la simetría respecto de $y=x$.",
+    "Cree que cortarse implica ser inversas.",
+    "Confunde con el opuesto."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM67"
+  },
+  {
+   "id": "2M-ALG-INV-SM242",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «El gráfico muestra el precio de un producto según su masa. ¿Cuántos kilogramos se compran con $6$ mil pesos?» y marcó $12$ kg. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q010]]",
+   "alternativas": [
+    "Confunde el precio con la masa.",
+    "Lee mal el gráfico.",
+    "Aplica la función en vez de la inversa.",
+    "Evalúa la función en vez de buscar la preimagen."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM112"
+  },
+  {
+   "id": "2M-ALG-INV-SM243",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «El gráfico muestra el precio de un producto según su masa. ¿Cuántos kilogramos se compran con $12$ mil pesos?» y marcó $4$ kg. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-P005]]",
+   "alternativas": [
+    "Evalúa la función en vez de buscar la preimagen.",
+    "Confunde el precio con la masa.",
+    "Lee mal el gráfico.",
+    "Error de signo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM72"
+  },
+  {
+   "id": "2M-ALG-INV-SM244",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «El gráfico muestra el precio de un producto según su masa. ¿Cuántos kilogramos se compran con $8$ mil pesos?» y marcó $32$ kg. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q019]]",
+   "alternativas": [
+    "Evalúa la función en vez de buscar la preimagen.",
+    "Confunde el precio con la masa.",
+    "Lee mal el gráfico.",
+    "Divide sin restar la bajada de bandera."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM114"
+  },
+  {
+   "id": "2M-ALG-INV-SM245",
+   "subtema": "2M-ALG-INV-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Tomás respondió esta pregunta: «La gráfica corresponde a la función $f$. ¿Cuál es el valor de $f^{-1}(4)$?» y marcó $\\dfrac{1}{4}$. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q032]]",
+   "alternativas": [
+    "Calcula $f(4)$ en vez de $f^{-1}(4)$.",
+    "Da el mismo valor.",
+    "Cree que $f^{-1}(y)$ es el recíproco.",
+    "Calcula la preimagen."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM120"
+  },
+  {
+   "id": "2M-ALG-INV-SM246",
+   "subtema": "2M-ALG-INV-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Lucas respondió esta pregunta: «La gráfica corresponde a la función $f$. ¿Cuál es el valor de $f^{-1}(-2)$?» y marcó $-\\dfrac{1}{2}$. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q005]]",
+   "alternativas": [
+    "Calcula $f(-2)$ en vez de $f^{-1}(-2)$.",
+    "Da el mismo valor.",
+    "Resta en vez de sumar.",
+    "Cree que $f^{-1}(y)$ es el recíproco."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM115"
+  },
+  {
+   "id": "2M-ALG-INV-SM247",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «El gráfico muestra el precio de un producto según su masa. ¿Cuántos kilogramos se compran con $9$ mil pesos?» y marcó $9$ kg. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-P011]]",
+   "alternativas": [
+    "Evalúa la función en vez de buscar la preimagen.",
+    "Confunde el precio con la masa.",
+    "Lee mal el gráfico.",
+    "Aplica la función en vez de la inversa."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM73"
+  },
+  {
+   "id": "2M-ALG-INV-SM248",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «El gráfico muestra el precio de un producto según su masa. ¿Cuántos kilogramos se compran con $16$ mil pesos?» y marcó $16$ kg. ¿Qué error cometió?\\\\[[fig:2M-ALG-INV-Q019]]",
+   "alternativas": [
+    "Confunde el precio con la masa.",
+    "Evalúa la función en vez de buscar la preimagen.",
+    "Lee mal el gráfico.",
+    "Error de signo."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM113"
+  },
+  {
+   "id": "2M-ALG-INV-SM249",
+   "subtema": "2M-ALG-INV-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Emilia respondió esta pregunta: «¿Cuál es la función inversa de $f(x)=x+8$?» y marcó $f^{-1}(x)=x+8$. ¿Qué error cometió?",
+   "alternativas": [
+    "Invierte solo la pendiente.",
+    "Confunde la inversa con el recíproco.",
+    "Cambia los signos de los coeficientes.",
+    "Se equivoca en el signo al despejar."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM98"
+  },
+  {
+   "id": "2M-ALG-INV-SM250",
+   "subtema": "2M-ALG-INV-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «¿Cuál es la inversa de $f(x)=2x+8$?» y marcó $f^{-1}(x)=2x-8$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide solo la $x$.",
+    "No cambia el signo del término libre.",
+    "Solo cambia el signo de $8$.",
+    "Cambia los signos en vez de invertir."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM10"
+  },
+  {
+   "id": "2M-ALG-INV-SM251",
+   "subtema": "2M-ALG-INV-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Catalina respondió esta pregunta: «Si $f(x)=2x-1$, ¿qué par pertenece a $f^{-1}$?» y marcó $(1,-1)$. ¿Qué error cometió?",
+   "alternativas": [
+    "Es un par de $f$.",
+    "Error de signo.",
+    "Evalúa $f(5)$.",
+    "Invierte el número de entrada."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM23"
+  },
+  {
+   "id": "2M-ALG-INV-SM252",
+   "subtema": "2M-ALG-INV-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Florencia respondió esta pregunta: «¿Cuál de las siguientes funciones es la inversa de $f(x)=5x-10$?» y marcó $g(x)=5x+10$. ¿Qué error cometió?",
+   "alternativas": [
+    "No divide el término libre por $5$.",
+    "Conserva el signo.",
+    "Cree que cortarse implica ser inversas.",
+    "Solo cambia el signo del término libre."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM13"
+  },
+  {
+   "id": "2M-ALG-INV-SM253",
+   "subtema": "2M-ALG-INV-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «Un taxi cobra $C(k)=500k+800$ pesos por $k$ kilómetros. ¿Cuántos kilómetros se recorrieron si se pagó $\\$6{.}300$?» y marcó $3{.}150{.}800$. ¿Qué error cometió?",
+   "alternativas": [
+    "Evalúa $C(6{.}300)$.",
+    "Divide sin restar la bajada de bandera.",
+    "Suma la bajada de bandera.",
+    "Error de signo."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-INV-SM17"
   },
   {
    "id": "2M-ALG-INV-VF01",

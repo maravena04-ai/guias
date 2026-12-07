@@ -5039,6 +5039,819 @@
    }
   },
   {
+   "id": "8B-ALG-AFIN-SM229",
+   "subtema": "8B-ALG-AFIN-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías calculó la pendiente de la recta que pasa por $(1,3)$ y $(3,12)$:\\newline Paso 1: $m=\\dfrac{x_2-x_1}{y_2-y_1}$\\newline Paso 2: $m=\\dfrac{3-1}{12-3}$\\newline Paso 3: $m=\\dfrac{2}{9}$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "el error está en el paso 1: la pendiente es la variación de $y$ sobre la variación de $x$",
+    "C": "el error está en el paso 1: la pendiente es la variación de $y$ sobre la variación de $x$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-ALG-AFIN-SM230",
+   "subtema": "8B-ALG-AFIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de la función $f(x)=6-2x$:\\newline I) Es decreciente.\\newline II) Corta al eje $Y$ en $(0,6)$.\\newline III) Su pendiente es $6$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I y II",
+    "Solo I y III",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-ALG-AFIN-SM231",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una gasfitería cobra $\\$7{.}000$ por la visita y $\\$9{.}000$ por hora de trabajo. ¿Cuál función representa el costo $C$ de $x$ horas?",
+   "alternativas": [
+    "$C(x)=9{.}000x$",
+    "$C(x)=16{.}000x$",
+    "$C(x)=9{.}000x+7{.}000$",
+    "$C(x)=7{.}000x+9{.}000$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida el costo de la visita",
+    "B": "suma ambos cobros por hora",
+    "D": "intercambia pendiente y coeficiente de posición"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-ALG-AFIN-SM232",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $500$ pesos al subir y $1{.}000$ pesos por cada kilómetro. ¿Qué función da el cobro $C$ por $x$ kilómetros?",
+   "alternativas": [
+    "$C(x)=500x+1{.}000$",
+    "$C(x)=1{.}500x$",
+    "$C(x)=1{.}000x$",
+    "$C(x)=1{.}000x+500$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia el cargo fijo y el valor por kilómetro",
+    "B": "suma los valores y multiplica",
+    "C": "olvida el cargo fijo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_taxi"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM233",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una vela mide $18$ cm y se acorta $4$ cm por cada hora encendida. ¿Qué función da su altura $h$ después de $t$ horas?",
+   "alternativas": [
+    "$h(t)=18+4t$",
+    "$h(t)=18-4t$",
+    "$h(t)=4-18t$",
+    "$h(t)=18t-4$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "modela que la vela crece",
+    "C": "intercambia los datos",
+    "D": "multiplica la altura inicial por el tiempo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_vela"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM234",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $400$ pesos al subir y $1{.}100$ pesos por cada kilómetro. ¿Qué función da el cobro $C$ por $x$ kilómetros?",
+   "alternativas": [
+    "$C(x)=400x+1{.}100$",
+    "$C(x)=1{.}500x$",
+    "$C(x)=1{.}100x$",
+    "$C(x)=1{.}100x+400$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "intercambia el cargo fijo y el valor por kilómetro",
+    "B": "suma los valores y multiplica",
+    "C": "olvida el cargo fijo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_taxi"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM235",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una vela mide $20$ cm y se acorta $3$ cm por cada hora encendida. ¿Qué función da su altura $h$ después de $t$ horas?",
+   "alternativas": [
+    "$h(t)=20+3t$",
+    "$h(t)=20-3t$",
+    "$h(t)=3-20t$",
+    "$h(t)=20t-3$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "modela que la vela crece",
+    "C": "intercambia los datos",
+    "D": "multiplica la altura inicial por el tiempo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_vela"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM236",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $900$ pesos al subir y $400$ pesos por cada kilómetro. ¿Qué función da el cobro $C$ por $x$ kilómetros?",
+   "alternativas": [
+    "$C(x)=900x+400$",
+    "$C(x)=1{.}300x$",
+    "$C(x)=400x+900$",
+    "$C(x)=400x$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "intercambia el cargo fijo y el valor por kilómetro",
+    "B": "suma los valores y multiplica",
+    "D": "olvida el cargo fijo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_taxi"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM237",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $700$ pesos al subir y $1{.}100$ pesos por cada kilómetro. ¿Qué función da el cobro $C$ por $x$ kilómetros?",
+   "alternativas": [
+    "$C(x)=1{.}100x+700$",
+    "$C(x)=700x+1{.}100$",
+    "$C(x)=1{.}800x$",
+    "$C(x)=1{.}100x$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "intercambia el cargo fijo y el valor por kilómetro",
+    "C": "suma los valores y multiplica",
+    "D": "olvida el cargo fijo"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "afin_taxi"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM238",
+   "subtema": "8B-ALG-AFIN-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «Los puntos marcados pertenecen a la recta. ¿Cuál es la pendiente de la recta?» y marcó $-\\dfrac{1}{2}$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q033]]",
+   "alternativas": [
+    "Se equivoca en el signo: no mira si la recta sube o baja.",
+    "Divide el avance horizontal por el vertical.",
+    "Confunde la pendiente con el coeficiente de posición.",
+    "Olvida el signo."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM68"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM239",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Florencia respondió esta pregunta: «El gráfico muestra el costo de un viaje en taxi según los kilómetros recorridos. ¿Qué función modela la situación, con $x$ en el eje horizontal e $y$ en el eje vertical?» y marcó $y=6x$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q038]]",
+   "alternativas": [
+    "Intercambia el valor inicial y la tasa de cambio.",
+    "Olvida el valor inicial.",
+    "Usa el valor para $x=1$ como pendiente.",
+    "Usa una cantidad equivocada."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM119"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM240",
+   "subtema": "8B-ALG-AFIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Javiera respondió esta pregunta: «¿Cuál es la función representada en el gráfico?» y marcó $x=4$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-P007]]",
+   "alternativas": [
+    "Agrega una $x$: sería una recta inclinada.",
+    "Piensa que toda función afín tiene pendiente $1$.",
+    "Confunde con afín.",
+    "Confunde la recta horizontal con una vertical."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM57"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM241",
+   "subtema": "8B-ALG-AFIN-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Valentina respondió esta pregunta: «¿Cuál es el coeficiente de posición $n$ de la función afín representada en el gráfico?» y marcó $2$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q001]]",
+   "alternativas": [
+    "Lee el corte con el eje $X$ en vez del corte con el eje $Y$.",
+    "Confunde el coeficiente de posición con la pendiente.",
+    "Divide el avance horizontal por el vertical.",
+    "Cambia el signo del corte."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM61"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM242",
+   "subtema": "8B-ALG-AFIN-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Florencia respondió esta pregunta: «Según el gráfico de la función afín $f$, ¿para qué valor de $x$ se cumple $f(x)=4$?» y marcó $4$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-H012]]",
+   "alternativas": [
+    "Calcula $f(4)$ en vez de la preimagen.",
+    "Da el valor de $y$.",
+    "Lee la línea vecina.",
+    "Error de signo."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM37"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM243",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «El gráfico muestra el costo de un viaje en taxi según los kilómetros recorridos. ¿Cuál es el cargo fijo, es decir, el valor cuando la variable del eje horizontal es $0$?» y marcó $9$ cientos de pesos. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-P008]]",
+   "alternativas": [
+    "Confunde el valor inicial con lo que aumenta por cada unidad.",
+    "Cree que el gráfico parte del origen.",
+    "Lee el valor para $x=1$.",
+    "Intercambia el valor inicial y la tasa de cambio."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM59"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM244",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «El gráfico muestra la altura de una planta según las semanas desde que se plantó. ¿Cuál era la altura de la planta al momento de plantarla?» y marcó $9$ cm. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q019]]",
+   "alternativas": [
+    "Lee el valor para $x=1$.",
+    "Confunde el valor inicial con lo que aumenta por cada unidad.",
+    "Cree que el gráfico parte del origen.",
+    "Usa una cantidad equivocada."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM109"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM245",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Benjamín respondió esta pregunta: «Observa el plan. Si se usan $400$ MB extra en el mes, ¿cuánto se paga en total?» y marcó $\\${}\\,2{.}868{.}000$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q040]]",
+   "alternativas": [
+    "Multiplica también el cargo fijo.",
+    "Olvida el cargo fijo.",
+    "Usa una cantidad equivocada.",
+    "Olvida el valor inicial."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM114"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM246",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «Observa el plan. Si se usan $1{.}000$ MB extra en el mes, ¿cuánto se paga en total?» y marcó $\\${}\\,130{.}000$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q022]]",
+   "alternativas": [
+    "Multiplica también el cargo fijo.",
+    "Usa una cantidad equivocada.",
+    "Olvida el valor inicial.",
+    "Olvida el cargo fijo."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM110"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM247",
+   "subtema": "8B-ALG-AFIN-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «Según el gráfico de la función afín $f$, ¿para qué valor de $x$ se cumple $f(x)=-1$?» y marcó $2$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q017]]",
+   "alternativas": [
+    "Calcula $f(-1)$ en vez de la preimagen.",
+    "Lee la línea vecina.",
+    "Da el valor de $y$.",
+    "Resta en vez de sumar."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM83"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM248",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Javiera respondió esta pregunta: «El gráfico muestra el costo de arrendar una bicicleta según las horas de uso. ¿Qué función modela la situación, con $x$ en el eje horizontal e $y$ en el eje vertical?» y marcó $y=7x$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q020]]",
+   "alternativas": [
+    "Intercambia el valor inicial y la tasa de cambio.",
+    "Olvida el valor inicial.",
+    "Usa el valor para $x=1$ como pendiente.",
+    "Confunde el valor inicial con lo que aumenta por cada unidad."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM117"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM249",
+   "subtema": "8B-ALG-AFIN-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Emilia respondió esta pregunta: «Según el gráfico de la función afín $f$, ¿cuál es el valor de $f(-3)$?» y marcó $-1$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-H010]]",
+   "alternativas": [
+    "Lee la imagen de $x+1$.",
+    "Da el valor de $x$ en vez de su imagen.",
+    "La pendiente es negativa.",
+    "Da el coeficiente de posición."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM35"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM250",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Martín respondió esta pregunta: «El gráfico muestra el pago mensual de un plan de telefonía según los GB adicionales usados. ¿Qué función modela la situación, con $x$ en el eje horizontal e $y$ en el eje vertical?» y marcó $y=2x$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q048]]",
+   "alternativas": [
+    "Olvida el valor inicial.",
+    "Intercambia el valor inicial y la tasa de cambio.",
+    "Usa el valor para $x=1$ como pendiente.",
+    "Confunde el valor inicial con lo que aumenta por cada unidad."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM120"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM251",
+   "subtema": "8B-ALG-AFIN-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «El gráfico muestra el pago mensual de un plan de telefonía según los GB adicionales usados. ¿Cuál es el cargo fijo, es decir, el valor cuando la variable del eje horizontal es $0$?» y marcó $11$ miles de pesos. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-Q009]]",
+   "alternativas": [
+    "Confunde el valor inicial con lo que aumenta por cada unidad.",
+    "Lee el valor para $x=1$.",
+    "Cree que el gráfico parte del origen.",
+    "Intercambia el valor inicial y la tasa de cambio."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM107"
+  },
+  {
+   "id": "8B-ALG-AFIN-SM252",
+   "subtema": "8B-ALG-AFIN-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «Según el gráfico de la función afín $f$, ¿cuál es el valor de $f(-2)$?» y marcó $-4$. ¿Qué error cometió?\\\\[[fig:8B-ALG-AFIN-H011]]",
+   "alternativas": [
+    "Lee la imagen de $x+1$.",
+    "Da el valor de $x$ en vez de su imagen.",
+    "Da el coeficiente de posición.",
+    "II y III no cumplen."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-ALG-AFIN-SM36"
+  },
+  {
    "id": "8B-ALG-AFIN-VF01",
    "subtema": "8B-ALG-AFIN-01",
    "tipo": "verdadero_falso",
@@ -5876,105 +6689,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-ALG-AFIN-SM229",
-   "subtema": "8B-ALG-AFIN-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Matías calculó la pendiente de la recta que pasa por $(1,3)$ y $(3,12)$:\\newline Paso 1: $m=\\dfrac{x_2-x_1}{y_2-y_1}$\\newline Paso 2: $m=\\dfrac{3-1}{12-3}$\\newline Paso 3: $m=\\dfrac{2}{9}$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "el error está en el paso 1: la pendiente es la variación de $y$ sobre la variación de $x$",
-    "C": "el error está en el paso 1: la pendiente es la variación de $y$ sobre la variación de $x$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-ALG-AFIN-SM230",
-   "subtema": "8B-ALG-AFIN-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de la función $f(x)=6-2x$:\\newline I) Es decreciente.\\newline II) Corta al eje $Y$ en $(0,6)$.\\newline III) Su pendiente es $6$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I y II",
-    "Solo I y III",
-    "Solo II y III",
-    "I, II y III"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-ALG-AFIN-SM231",
-   "subtema": "8B-ALG-AFIN-08",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Una gasfitería cobra $\\$7{.}000$ por la visita y $\\$9{.}000$ por hora de trabajo. ¿Cuál función representa el costo $C$ de $x$ horas?",
-   "alternativas": [
-    "$C(x)=9{.}000x$",
-    "$C(x)=16{.}000x$",
-    "$C(x)=9{.}000x+7{.}000$",
-    "$C(x)=7{.}000x+9{.}000$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "olvida el costo de la visita",
-    "B": "suma ambos cobros por hora",
-    "D": "intercambia pendiente y coeficiente de posición"
-   },
-   "habilidad": "Modelar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

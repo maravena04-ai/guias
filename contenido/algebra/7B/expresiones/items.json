@@ -2084,7 +2084,7 @@
    "id": "7B-ALG-EXPR-SM26",
    "subtema": "7B-ALG-EXPR-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "Al reducir $\\dfrac{1}{2}x+\\dfrac{3}{4}x$ se obtiene:",
    "alternativas": [
     "$\\dfrac{4}{6}x$",
@@ -2110,6 +2110,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4255,6 +4261,582 @@
    }
   },
   {
+   "id": "7B-ALG-EXPR-SM207",
+   "subtema": "7B-ALG-EXPR-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Matías redujo $4x+6+3x$ así:\\newline Paso 1: $4x+3x+6$\\newline Paso 2: $=(4+3)x+6$\\newline Paso 3: $=13x$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: solo se suman términos semejantes; el número no se junta con $x$",
+    "B": "el error está en el paso 3: solo se suman términos semejantes; el número no se junta con $x$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-ALG-EXPR-SM208",
+   "subtema": "7B-ALG-EXPR-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de las expresiones algebraicas:\\newline I) $3x+6x=9x$\\newline II) $3x\\cdot6x=18x$\\newline III) El grado de $x^3y^6$ es $9$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo I y II",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-ALG-EXPR-SM209",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un taxi cobra $\\$500$ fijos más $\\$400$ por cada tramo recorrido. ¿Cuánto cuesta un viaje de $11$ tramos?",
+   "alternativas": [
+    "$\\$4{.}900$",
+    "$\\$911$",
+    "$\\$9{.}900$",
+    "$\\$4{.}400$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma en vez de multiplicar",
+    "C": "multiplica también el cobro fijo",
+    "D": "olvida el cobro fijo"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06",
+    "anterior": "Modelar"
+   }
+  },
+  {
+   "id": "7B-ALG-EXPR-SM210",
+   "subtema": "7B-ALG-EXPR-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Tomás respondió esta pregunta: «Observa la tarifa. Con la expresión $C=4{.}500+300k$ ($k$: kilómetros), ¿cuánto cuesta un viaje de $15$ km?» y marcó $\\${}\\,4{.}500$. ¿Qué error cometió?\\\\[[fig:7B-ALG-EXPR-Q021]]",
+   "alternativas": [
+    "Multiplica también la bajada de bandera.",
+    "Suma en vez de multiplicar.",
+    "Suma dos lados.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM113"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM211",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Sofía respondió esta pregunta: «¿Cuál es el valor de $-3x^2+5x-1$ si $x=4$?» y marcó $-69$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula $x^2$ como $2x$.",
+    "Reemplaza $x$ con el signo cambiado.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Suma los cuadrados."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM64"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM212",
+   "subtema": "7B-ALG-EXPR-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «Observa la tarifa. Con la expresión $C=3{.}000+200k$ ($k$: kilómetros), ¿cuánto cuesta un viaje de $10$ km?» y marcó $\\${}\\,2{.}000$. ¿Qué error cometió?\\\\[[fig:7B-ALG-EXPR-Q012]]",
+   "alternativas": [
+    "Multiplica también la bajada de bandera.",
+    "Suma en vez de multiplicar.",
+    "Suma solo dos lados.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM104"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM213",
+   "subtema": "7B-ALG-EXPR-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «¿Cuál es el grado del término $\\dfrac{2}{5}a^2b^3c$?» y marcó $7$. ¿Qué error cometió?",
+   "alternativas": [
+    "Toma solo el mayor exponente.",
+    "Cuenta un exponente de más.",
+    "Olvida un exponente.",
+    "Multiplica los exponentes."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM02"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM214",
+   "subtema": "7B-ALG-EXPR-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Catalina respondió esta pregunta: «¿Qué expresión representa «la diferencia entre el cuadrado de un número y $5$»?» y marcó $(x-5)^2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Confunde cuadrado con doble.",
+    "Invierte el orden de la resta.",
+    "Eleva la diferencia.",
+    "Aplica el aumento antes de multiplicar."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM60"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM215",
+   "subtema": "7B-ALG-EXPR-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «¿Cuál es la forma reducida de $x-6y+4(6x-5y)$?» y marcó $7x-11y$. ¿Qué error cometió?",
+   "alternativas": [
+    "No multiplica el paréntesis por el factor.",
+    "Multiplica solo el primer término del paréntesis.",
+    "Se equivoca en el signo del factor.",
+    "Suma exponentes."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM90"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM216",
+   "subtema": "7B-ALG-EXPR-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Florencia respondió esta pregunta: «Observa la tarifa. Con la expresión $C=1{.}000+400k$ ($k$: kilómetros), ¿cuánto cuesta un viaje de $18$ km?» y marcó $\\${}\\,1{.}418$. ¿Qué error cometió?\\\\[[fig:7B-ALG-EXPR-Q010]]",
+   "alternativas": [
+    "Multiplica también la bajada de bandera.",
+    "Olvida la bajada de bandera.",
+    "Suma dos lados y cambia el signo.",
+    "Suma en vez de multiplicar."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM102"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM217",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Emilia respondió esta pregunta: «¿Cuál es el valor de $-3x^2+4x+5$ si $x=-3$?» y marcó $-10$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula $x^2$ como $2x$.",
+    "Reemplaza $x$ con el signo cambiado.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM67"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM218",
+   "subtema": "7B-ALG-EXPR-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Tomás respondió esta pregunta: «¿Qué expresión representa «la diferencia entre el cuadrado de un número y $9$»?» y marcó $(x-9)^2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Confunde cuadrado con doble.",
+    "Invierte el orden de la resta.",
+    "Eleva la diferencia.",
+    "Aplica el aumento antes de multiplicar."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM59"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM219",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Javiera respondió esta pregunta: «¿Cuál es el valor de $2x^2+3x+7$ si $x=3$?» y marcó $28$. ¿Qué error cometió?",
+   "alternativas": [
+    "Reemplaza $x$ con el signo cambiado.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Calcula solo el primer término.",
+    "Calcula $x^2$ como $2x$."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM65"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM220",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Antonia respondió esta pregunta: «¿Cuál es el valor de $3x^2-6x-8$ si $x=-1$?» y marcó $-8$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula $x^2$ como $2x$.",
+    "Reemplaza $x$ con el signo cambiado.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM71"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM221",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Vicente respondió esta pregunta: «¿Cuál es el valor de $5x^2+2x-1$ si $x=1$?» y marcó $2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula $x^2$ como $2x$.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Reemplaza $x$ con el signo cambiado.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM68"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM222",
+   "subtema": "7B-ALG-EXPR-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «Observa la tarifa. Con la expresión $C=1{.}000+900k$ ($k$: kilómetros), ¿cuánto cuesta un viaje de $30$ km?» y marcó $\\${}\\,27{.}000$. ¿Qué error cometió?\\\\[[fig:7B-ALG-EXPR-Q020]]",
+   "alternativas": [
+    "Multiplica también la bajada de bandera.",
+    "Suma en vez de multiplicar.",
+    "Calcula el área.",
+    "Olvida la bajada de bandera."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM112"
+  },
+  {
+   "id": "7B-ALG-EXPR-SM223",
+   "subtema": "7B-ALG-EXPR-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Lucas respondió esta pregunta: «¿Cuál es el valor de $4x^2+2x-3$ si $x=-1$?» y marcó $-9$. ¿Qué error cometió?",
+   "alternativas": [
+    "Reemplaza $x$ con el signo cambiado.",
+    "Eleva al cuadrado sin respetar el signo.",
+    "Calcula $x^2$ como $2x$.",
+    "Suma los cuadrados."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-ALG-EXPR-SM63"
+  },
+  {
    "id": "7B-ALG-EXPR-VF01",
    "subtema": "7B-ALG-EXPR-01",
    "tipo": "verdadero_falso",
@@ -5101,106 +5683,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-ALG-EXPR-SM207",
-   "subtema": "7B-ALG-EXPR-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Matías redujo $4x+6+3x$ así:\\newline Paso 1: $4x+3x+6$\\newline Paso 2: $=(4+3)x+6$\\newline Paso 3: $=13x$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: solo se suman términos semejantes; el número no se junta con $x$",
-    "B": "el error está en el paso 3: solo se suman términos semejantes; el número no se junta con $x$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-ALG-EXPR-SM208",
-   "subtema": "7B-ALG-EXPR-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de las expresiones algebraicas:\\newline I) $3x+6x=9x$\\newline II) $3x\\cdot6x=18x$\\newline III) El grado de $x^3y^6$ es $9$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo I y II",
-    "Solo I y III",
-    "I, II y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-ALG-EXPR-SM209",
-   "subtema": "7B-ALG-EXPR-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Un taxi cobra $\\$500$ fijos más $\\$400$ por cada tramo recorrido. ¿Cuánto cuesta un viaje de $11$ tramos?",
-   "alternativas": [
-    "$\\$4{.}900$",
-    "$\\$911$",
-    "$\\$9{.}900$",
-    "$\\$4{.}400$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "suma en vez de multiplicar",
-    "C": "multiplica también el cobro fijo",
-    "D": "olvida el cobro fijo"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06",
-    "anterior": "Modelar"
    }
   }
  ]

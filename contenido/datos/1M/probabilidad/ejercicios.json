@@ -174,6 +174,28 @@
     "subtema": "1M-EST-PROB-07",
     "actividad": "problema_rutinario",
     "origen": "ampliacion"
+   },
+   {
+    "n": 17,
+    "titulo": "Modelar situaciones",
+    "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+    "columnas": 1,
+    "columnas_solucion": 1,
+    "nota": "",
+    "subtema": null,
+    "actividad": "problema_rutinario",
+    "origen": "modelar_argumentar"
+   },
+   {
+    "n": 18,
+    "titulo": "Detecta el error",
+    "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+    "columnas": 1,
+    "columnas_solucion": 1,
+    "nota": "",
+    "subtema": null,
+    "actividad": "detecta_el_error",
+    "origen": "modelar_argumentar"
    }
   ]
  },
@@ -6304,7 +6326,7 @@
    "id": "1M-EST-PROB-E245",
    "subtema": "1M-EST-PROB-06",
    "actividad": "problema_rutinario",
-   "dificultad": "A",
+   "dificultad": "M",
    "instruccion": "Cuenta los caminos al casillero.",
    "instruccion_original": "Cuenta los caminos al casillero.",
    "enunciado": "Se dejan caer $640$ bolitas en una tabla de Galton de $5$ filas. ¿Cuántas se espera que caigan en el casillero $3$?",
@@ -6324,6 +6346,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "A"
    }
   },
   {
@@ -7049,6 +7077,486 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E274",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{3}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{5}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "solucion": "\\ro{$\\dfrac{1}{3}\\cdot\\dfrac{1}{5}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E275",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{3}{4}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{5}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "solucion": "\\ro{$\\dfrac{3}{4}\\cdot\\dfrac{1}{5}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E276",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "A",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{6}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $4$ intentos?",
+   "solucion": "\\ro{$1-\\left(1-\\dfrac{1}{6}\\right)^{4}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E277",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{2}{5}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{5}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "solucion": "\\ro{$\\dfrac{2}{5}\\cdot\\dfrac{1}{5}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E278",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "A",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{4}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $5$ intentos?",
+   "solucion": "\\ro{$1-\\left(1-\\dfrac{1}{4}\\right)^{5}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E279",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{2}{5}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{2}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "solucion": "\\ro{$\\dfrac{2}{5}\\cdot\\dfrac{1}{2}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E280",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "A",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{6}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $5$ intentos?",
+   "solucion": "\\ro{$1-\\left(1-\\dfrac{1}{6}\\right)^{5}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E281",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "A",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{4}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "solucion": "\\ro{$1-\\left(1-\\dfrac{1}{4}\\right)^{3}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E282",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "M",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "La probabilidad de que llueva el sábado es $\\dfrac{1}{2}$ y, sin relación con eso, la de que un equipo gane su partido es $\\dfrac{1}{2}$. ¿Qué expresión da la probabilidad de que llueva y el equipo gane?",
+   "solucion": "\\ro{$\\dfrac{1}{2}\\cdot\\dfrac{1}{2}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E283",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "problema_rutinario",
+   "dificultad": "A",
+   "instruccion": "Escribe la expresión, ecuación o función que representa la situación. No es necesario calcular el resultado.",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{4}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $4$ intentos?",
+   "solucion": "\\ro{$1-\\left(1-\\dfrac{1}{4}\\right)^{4}$}",
+   "verificado": true,
+   "seccion": 17,
+   "origen": "modelar_argumentar",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E284",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Isidora respondió la pregunta «Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $7$?» y obtuvo $\\dfrac{1}{36}$.",
+   "solucion": "Considera un solo caso. La respuesta correcta es \\ro{$\\dfrac{1}{6}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E285",
+   "subtema": "1M-EST-PROB-01",
+   "actividad": "detecta_el_error",
+   "dificultad": "B",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Fernanda respondió la pregunta «En un curso de $40$, $18$ practican fútbol, $12$ básquetbol y $5$ ambos. ¿Cuántos no practican ninguno de los dos?» y obtuvo $10$.",
+   "solucion": "No descuenta los que practican ambos. La respuesta correcta es \\ro{$15$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E286",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Florencia respondió la pregunta «Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $10$?» y obtuvo $\\dfrac{1}{4}$.",
+   "solucion": "Divide por $12$. La respuesta correcta es \\ro{$\\dfrac{1}{12}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E287",
+   "subtema": "1M-EST-PROB-03",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Joaquín respondió la pregunta «Se lanza una moneda y se extrae una carta al azar de un mazo inglés de $52$ cartas. ¿Cuál es la probabilidad de obtener cruz en la moneda \\textit{y} una carta de corazones?» y obtuvo $\\dfrac{1}{4}$.",
+   "solucion": "Da solo la de corazones. La respuesta correcta es \\ro{$\\dfrac{1}{8}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E288",
+   "subtema": "1M-EST-PROB-03",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Matías respondió la pregunta «En una caja hay $5$ dulces de frutilla, $3$ de menta y $2$ de limón. Se extrae uno, se registra su sabor y se devuelve; luego se extrae un segundo dulce. ¿Cuál es la probabilidad de que ambos sean de menta?» y obtuvo $\\dfrac{6}{10}$.",
+   "solucion": "Suma las probabilidades. La respuesta correcta es \\ro{$\\dfrac{9}{100}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E289",
+   "subtema": "1M-EST-PROB-05",
+   "actividad": "detecta_el_error",
+   "dificultad": "A",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Tomás respondió la pregunta «Un examen tiene $2$ preguntas de $4$ alternativas cada una. Si se responde al azar, ¿cuál es la probabilidad de acertar al menos una?» y obtuvo $\\dfrac{1}{2}$.",
+   "solucion": "Suma $\\dfrac14+\\dfrac14$. La respuesta correcta es \\ro{$\\dfrac{7}{16}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E290",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Isidora respondió la pregunta «Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $5$?» y obtuvo $\\dfrac{1}{11}$.",
+   "solucion": "Considera las sumas igualmente probables. La respuesta correcta es \\ro{$\\dfrac{1}{9}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E291",
+   "subtema": "1M-EST-PROB-04",
+   "actividad": "detecta_el_error",
+   "dificultad": "A",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Benjamín respondió la pregunta «En una bolsa hay $3$ caramelos de fresa y $2$ de limón. Ana saca uno, se lo come, y luego saca otro. ¿Cuál es la probabilidad de que ambos sean de limón?» y obtuvo $\\dfrac{1}{5}$.",
+   "solucion": "Multiplica mal. La respuesta correcta es \\ro{$\\dfrac{1}{10}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E292",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Emilia respondió la pregunta «Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $3$?» y obtuvo $\\dfrac{1}{11}$.",
+   "solucion": "Considera las sumas igualmente probables. La respuesta correcta es \\ro{$\\dfrac{1}{18}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   }
+  },
+  {
+   "id": "1M-EST-PROB-E293",
+   "subtema": "1M-EST-PROB-07",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
+   "enunciado": "Sofía respondió la pregunta «Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $8$?» y obtuvo $\\dfrac{5}{12}$.",
+   "solucion": "Divide por $12$. La respuesta correcta es \\ro{$\\dfrac{5}{36}$}.",
+   "verificado": true,
+   "seccion": 18,
+   "origen": "modelar_argumentar",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
    }
   }
  ]

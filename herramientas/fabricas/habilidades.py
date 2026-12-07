@@ -31,6 +31,7 @@ import collections
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FECHA = "2026-12-06"
 CRITERIO = "ESPECIFICACION_MAESTRA §3"
+ESCRITAS = {"modelar_argumentar"}  # fábricas que escriben cada pregunta para una habilidad dada
 
 import re,unicodedata
 def n(s):
@@ -111,6 +112,8 @@ def main():
             mod = False
             for x in regs:
                 total += 1
+                if x.get("origen") in ESCRITAS:  # la fábrica las escribió para esa habilidad
+                    continue
                 hab, sec = propone(x)
                 rv = x.get("habilidad_revision") or {}
                 anterior = rv.get("anterior", x.get("habilidad"))

@@ -1571,7 +1571,7 @@
    "id": "2M-ALG-EXP-SM58",
    "subtema": "2M-ALG-EXP-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "El gráfico muestra el valor de un terreno (en miles de pesos) después de $n$ períodos. ¿Qué expresión modela los datos?\\\\[[fig:2M-ALG-EXP-P008]]",
    "alternativas": [
     "$V(n)=2500-500n$",
@@ -1599,12 +1599,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4152,6 +4146,141 @@
    }
   },
   {
+   "id": "2M-ALG-EXP-SM121",
+   "subtema": "2M-ALG-EXP-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se depositan $\\$400{.}000$ a interés compuesto del $10\\%$ anual. ¿Cuánto hay al cabo de $2$ años?",
+   "alternativas": [
+    "$\\$80{.}000$",
+    "$\\$480{.}000$",
+    "$\\$484{.}000$",
+    "$\\$576{.}000$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "da solo los intereses simples",
+    "B": "usa interés simple",
+    "D": "multiplica la tasa por los años y además eleva"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-ALG-EXP-SM122",
+   "subtema": "2M-ALG-EXP-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Sofía respondió esta pregunta: «El gráfico muestra el valor de un terreno (en miles de pesos) al inicio y al final de cada período. ¿Cuál es el valor inicial?» y marcó $3000$. ¿Qué error cometió?\\\\[[fig:2M-ALG-EXP-P006]]",
+   "alternativas": [
+    "Lee el valor del período $1$.",
+    "Lee el último valor.",
+    "Da la variación.",
+    "Divide el valor anterior por el siguiente."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-EXP-SM52"
+  },
+  {
+   "id": "2M-ALG-EXP-SM123",
+   "subtema": "2M-ALG-EXP-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «El gráfico muestra la cantidad de bacterias en un cultivo en cada período; el cambio porcentual es constante. Si se mantiene, ¿cuál será el valor en el período $5$?» y marcó $1700$. ¿Qué error cometió?\\\\[[fig:2M-ALG-EXP-Q006]]",
+   "alternativas": [
+    "Supone que la variación es constante.",
+    "Aplica el factor dos veces.",
+    "Modelo lineal.",
+    "Aplica el porcentaje al valor inicial."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-EXP-SM119"
+  },
+  {
+   "id": "2M-ALG-EXP-SM124",
+   "subtema": "2M-ALG-EXP-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «El gráfico muestra la cantidad de bacterias en un cultivo después de $n$ períodos. ¿Qué expresión modela los datos?» y marcó $V(n)=2\\cdot 100^n$. ¿Qué error cometió?\\\\[[fig:2M-ALG-EXP-Q006]]",
+   "alternativas": [
+    "Usa un modelo lineal.",
+    "Intercambia el valor inicial y el factor.",
+    "Usa la tasa en vez del factor.",
+    "Aplica interés simple."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-ALG-EXP-SM96"
+  },
+  {
    "id": "2M-ALG-EXP-VF01",
    "subtema": "2M-ALG-EXP-01",
    "tipo": "verdadero_falso",
@@ -5025,39 +5154,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "2M-ALG-EXP-SM121",
-   "subtema": "2M-ALG-EXP-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se depositan $\\$400{.}000$ a interés compuesto del $10\\%$ anual. ¿Cuánto hay al cabo de $2$ años?",
-   "alternativas": [
-    "$\\$80{.}000$",
-    "$\\$480{.}000$",
-    "$\\$484{.}000$",
-    "$\\$576{.}000$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "da solo los intereses simples",
-    "B": "usa interés simple",
-    "D": "multiplica la tasa por los años y además eleva"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
