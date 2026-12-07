@@ -21,7 +21,7 @@ def num(x, dec=None):
     if isinstance(x, int):
         s = f"{abs(x):,}".replace(",", "{.}")
         return ("-" if x < 0 else "") + s
-    s = f"{x:.10g}"
+    s = f"{x:.10f}".rstrip("0").rstrip(".")
     ent, _, d = s.partition(".")
     neg = ent.startswith("-")
     ent = f"{abs(int(ent)):,}".replace(",", "{.}")
@@ -57,6 +57,8 @@ def S(enunciado, correcta, distractores, resolucion, dificultad, habilidad="Reso
     alts = [correcta] + [d for d, _ in distractores]
     if len(set(alts)) < 4:
         return None
+    if not resolucion:
+        resolucion = f"La alternativa correcta es {correcta}."
     return {"enunciado": enunciado, "correcta": correcta, "distractores": distractores, "resolucion": resolucion,
             "dificultad": dificultad, "habilidad": habilidad}
 
