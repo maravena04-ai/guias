@@ -38,6 +38,33 @@ META_EJ, META_SM = 20, 10
 HAB = ("Resolver problemas", "Representar", "Modelar", "Argumentar")
 
 
+_UNO = re.compile(r"(?<![\d.,{}\w\\])1(?=[a-z](?![a-z]))")
+
+
+def _limpia_mat(t):
+    """Dentro de cada fórmula $...$: coeficiente 1 implícito (1x → x, -1x → -x, (1x → (x)."""
+    if not isinstance(t, str):
+        return t
+    partes = t.split("$")
+    for k in range(1, len(partes), 2):
+        partes[k] = _UNO.sub("", partes[k])
+    return "$".join(partes)
+
+
+def limpia(x):
+    """Arreglos de escritura que valen para todas las plantillas."""
+    if not x:
+        return x
+    for k in ("enunciado", "solucion", "resolucion", "correcta"):
+        if k in x:
+            x[k] = _limpia_mat(x[k])
+    if "distractores" in x:
+        x["distractores"] = [(_limpia_mat(d), e) for d, e in x["distractores"]]
+        if len({x["correcta"]} | {d for d, _ in x["distractores"]}) < 4:
+            return None
+    return x
+
+
 def modulo_de(cod):
     n, e, c = cod.split("-")
     return f"{'b' if n.endswith('B') else 'm'}{n[0]}_{e.lower()}_{c.lower()}"
@@ -142,7 +169,7 @@ class Banco:
                 if hechos.get(p, 0) >= vuelta:
                     continue
                 for _ in range(60):
-                    x = p(rng)
+                    x = limpia(p(rng))
                     if not x:
                         continue
                     reg = {"subtema": sub, "enunciado": x["enunciado"], **({"seccion": self.seccion(sub), "instruccion": x["instruccion"]} if tipo == "ej" else {})}

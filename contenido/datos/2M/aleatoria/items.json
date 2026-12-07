@@ -6312,6 +6312,267 @@
     "fecha": "2026-12-06"
    },
    "errores": null
+  },
+  {
+   "id": "2M-EST-VAD-SM240",
+   "subtema": "2M-EST-VAD-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan $3$ monedas y $X$ es el número de caras. ¿Cuántos valores tiene el recorrido de $X$?",
+   "alternativas": [
+    "$4$",
+    "$6$",
+    "$3$",
+    "$8$"
+   ],
+   "clave": "A",
+   "errores": {
+    "C": "olvida el 0",
+    "D": "cuenta los resultados del experimento",
+    "B": "duplica"
+   },
+   "resolucion_completa": "$X\\in\\{0,\\ldots,3\\}$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM241",
+   "subtema": "2M-EST-VAD-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se lanzan dos dados y $X$ es la suma de los puntos. ¿Cuál es el recorrido de $X$?",
+   "alternativas": [
+    "$\\{2,3,\\ldots,12\\}$",
+    "$\\{1,2,\\ldots,6\\}$",
+    "$\\{1,2,\\ldots,12\\}$",
+    "$\\{2,4,\\ldots,12\\}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "C": "incluye el 1",
+    "B": "considera un solo dado",
+    "D": "considera solo dobles"
+   },
+   "resolucion_completa": "La suma mínima es 2 y la máxima 12.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM242",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Cuál es el valor esperado de la variable de la tabla?\\\\ $\\begin{array}{|c|c|c|c|}\\hline x & 0 & 1 & 2\\\\\\hline P(X=x) & \\dfrac{1}{4} & \\dfrac{1}{4} & \\dfrac{1}{2}\\\\\\hline\\end{array}$",
+   "alternativas": [
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{5}{4}$",
+    "$1$",
+    "$\\dfrac{9}{4}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "C": "promedia los valores sin ponderar",
+    "D": "calcula $E(X^2)$",
+    "A": "da la mayor probabilidad"
+   },
+   "resolucion_completa": "$E(X)=\\sum x\\cdot P(X=x)$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM243",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Para la variable de la tabla, $E(X)=\\dfrac{7}{6}$. ¿Cuál es su varianza?\\\\ $\\begin{array}{|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3\\\\\\hline P(X=x) & \\dfrac{5}{12} & \\dfrac{1}{4} & \\dfrac{1}{12} & \\dfrac{1}{4}\\\\\\hline\\end{array}$",
+   "alternativas": [
+    "$\\dfrac{17}{6}$",
+    "$\\dfrac{49}{36}$",
+    "$\\dfrac{5}{3}$",
+    "$\\dfrac{53}{36}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "olvida restar $E(X)^2$",
+    "C": "resta $E(X)$ sin elevar",
+    "B": "da $E(X)^2$"
+   },
+   "resolucion_completa": "$V(X)=E(X^2)-E(X)^2=\\dfrac{17}{6}-\\dfrac{49}{36}$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM244",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Si $V(X)=\\dfrac{16}{25}$, ¿cuál es la desviación estándar de $X$?",
+   "alternativas": [
+    "$\\dfrac{16}{25}$",
+    "$\\dfrac{256}{625}$",
+    "$\\dfrac{4}{5}$",
+    "$\\dfrac{8}{25}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "no saca la raíz",
+    "D": "divide por 2",
+    "B": "eleva al cuadrado"
+   },
+   "resolucion_completa": "$\\sigma=\\sqrt{V(X)}$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM245",
+   "subtema": "2M-EST-VAD-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una variable aleatoria toma siempre el valor $4$. ¿Cuál es su varianza?",
+   "alternativas": [
+    "$4$",
+    "$1$",
+    "$16$",
+    "$0$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde varianza con valor esperado",
+    "C": "eleva al cuadrado",
+    "B": "cree que la varianza mínima es 1"
+   },
+   "resolucion_completa": "Si no hay variación, la varianza es 0.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM246",
+   "subtema": "2M-EST-VAD-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "En un juego se paga $\\$500$ por participar y se gana con probabilidad $\\dfrac{1}{4}$. ¿Qué premio hace que el juego sea justo (ganancia esperada $0$)?",
+   "alternativas": [
+    "$\\$1{.}500$",
+    "$\\$2{.}000$",
+    "$\\$125$",
+    "$\\$1{.}000$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta lo que se paga",
+    "D": "duplica lo que se paga",
+    "C": "multiplica por la probabilidad"
+   },
+   "resolucion_completa": "$P\\cdot\\text{premio}=500$.",
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM247",
+   "subtema": "2M-EST-VAD-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un juego cuesta $\\$2{.}000$ y da un premio de $\\$3{.}000$ con probabilidad $\\dfrac{1}{2}$. ¿Conviene jugar muchas veces?",
+   "alternativas": [
+    "Da lo mismo",
+    "Conviene: la ganancia esperada es positiva",
+    "Conviene siempre, porque el premio es mayor que el costo",
+    "No conviene: la ganancia esperada es negativa"
+   ],
+   "clave": "D",
+   "errores": {
+    "B": "calcula mal el valor esperado",
+    "A": "no calcula",
+    "C": "no considera la probabilidad"
+   },
+   "resolucion_completa": "$E=\\dfrac{1}{2}\\cdot3{.}000-2{.}000=-500$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-EST-VAD-SM248",
+   "subtema": "2M-EST-VAD-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una ruleta de dos colores iguales salió negro $6$ veces seguidas. ¿Cuál es la probabilidad de que la próxima salga blanco?",
+   "alternativas": [
+    "$\\dfrac{1}{2}$",
+    "Mayor que $\\dfrac{1}{2}$",
+    "$1$",
+    "Menor que $\\dfrac{1}{2}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cree que el azar compensa",
+    "D": "cree en rachas",
+    "C": "cree que es seguro"
+   },
+   "resolucion_completa": "Cada giro es independiente.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
   }
  ]
 }

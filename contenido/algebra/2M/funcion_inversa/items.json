@@ -6796,6 +6796,209 @@
     "fecha": "2026-12-06"
    },
    "errores": null
+  },
+  {
+   "id": "2M-ALG-INV-SM254",
+   "subtema": "2M-ALG-INV-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una máquina multiplica por $3$ y luego resta $5$. ¿Qué hace su máquina inversa?",
+   "alternativas": [
+    "Suma $5$ y luego multiplica por $3$",
+    "Divide por $3$ y luego suma $5$",
+    "Suma $5$ y luego divide por $3$",
+    "Resta $5$ y luego divide por $3$"
+   ],
+   "clave": "C",
+   "errores": {
+    "B": "deshace en el mismo orden",
+    "A": "no invierte la multiplicación",
+    "D": "no invierte la resta"
+   },
+   "resolucion_completa": "Se deshacen los pasos en orden inverso.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM255",
+   "subtema": "2M-ALG-INV-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una máquina multiplica por $4$ y luego suma $5$. Si salió $9$, ¿qué número entró?",
+   "alternativas": [
+    "$41$",
+    "$16$",
+    "$1$",
+    "$4$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "aplica la máquina de nuevo",
+    "D": "suma en vez de restar",
+    "B": "multiplica en vez de dividir"
+   },
+   "resolucion_completa": "$(9-5)\\div4=1$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM256",
+   "subtema": "2M-ALG-INV-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una máquina eleva al cuadrado los números. Si salió $25$, ¿qué número pudo entrar?",
+   "alternativas": [
+    "$12{,}5$",
+    "$625$",
+    "$5$ o $-5$",
+    "Solo $5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "D": "olvida el negativo",
+    "A": "divide por 2",
+    "B": "eleva de nuevo"
+   },
+   "resolucion_completa": "Dos números distintos dan el mismo cuadrado: la máquina no tiene inversa en todos los reales.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM257",
+   "subtema": "2M-ALG-INV-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Si $f(-1)=8$, ¿qué par pertenece a $f^{-1}$?",
+   "alternativas": [
+    "$(-1,8)$",
+    "$(-8,1)$",
+    "$(1,-8)$",
+    "$(8,-1)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no invierte el par",
+    "C": "cambia los signos",
+    "B": "invierte y cambia signos"
+   },
+   "resolucion_completa": "La inversa intercambia las coordenadas.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM258",
+   "subtema": "2M-ALG-INV-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con la tabla, ¿cuánto vale $f^{-1}(9)$?\\\\ $\\begin{array}{|c|c|c|c|c|}\\hline x & 1 & 2 & 3 & 4\\\\\\hline f(x) & 5 & 7 & 9 & 11\\\\\\hline\\end{array}$",
+   "alternativas": [
+    "$4$",
+    "$21$",
+    "$9$",
+    "$3$"
+   ],
+   "clave": "D",
+   "errores": {
+    "B": "aplica $f$ en vez de $f^{-1}$",
+    "C": "repite el valor",
+    "A": "lee la columna vecina"
+   },
+   "resolucion_completa": "$f(3)=9$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM259",
+   "subtema": "2M-ALG-INV-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Cuánto vale $f^{-1}(f(-3))$?",
+   "alternativas": [
+    "$-3$",
+    "No se puede saber sin la fórmula",
+    "$0$",
+    "$3$"
+   ],
+   "clave": "A",
+   "errores": {
+    "C": "cree que se anulan",
+    "D": "cambia el signo",
+    "B": "no conoce la propiedad"
+   },
+   "resolucion_completa": "La inversa deshace a la función.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "2M-ALG-INV-SM260",
+   "subtema": "2M-ALG-INV-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Cuál es la inversa de $f(x)=4x-7$?",
+   "alternativas": [
+    "$f^{-1}(x)=4x+7$",
+    "$f^{-1}(x)=\\dfrac{x+7}{4}$",
+    "$f^{-1}(x)=\\dfrac{1}{4x-7}$",
+    "$f^{-1}(x)=\\dfrac{x-7}{4}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "D": "no cambia el signo",
+    "A": "solo cambia el signo de $n$",
+    "C": "confunde inversa con recíproco"
+   },
+   "resolucion_completa": "Se despeja $x$ e intercambian variables.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
   }
  ]
 }
