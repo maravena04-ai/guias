@@ -1,0 +1,677 @@
+{
+ "contenido": "7B-ALG-ECU",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Ecuaciones e inecuaciones lineales",
+  "oa": {
+   "numero": "9",
+   "texto": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma: $ax=b$; $\\dfrac{x}{a}=b$ ($a,b\\in\\mathbb{Z}$; $a\\neq0$); $ax<b$; $ax>b$; $\\dfrac{x}{a}<b$; $\\dfrac{x}{a}>b$ ($a,b\\in\\mathbb{N}$; $a\\neq0$)."
+  },
+  "objetivo": "Resolver ecuaciones e inecuaciones lineales simples y usarlas para modelar y resolver problemas.",
+  "indicadores": [
+   "Comprueban si un número es solución de una ecuación o inecuación.",
+   "Resuelven ecuaciones de la forma $ax=b$, $\\dfrac{x}{a}=b$ y $ax+b=c$.",
+   "Resuelven inecuaciones de la forma $ax<b$, $ax>b$, $\\dfrac{x}{a}<b$ y $\\dfrac{x}{a}>b$.",
+   "Representan la solución de una inecuación en la recta numérica.",
+   "Modelan situaciones con ecuaciones e inecuaciones y responden en el contexto."
+  ],
+  "definicion": "Una \\textbf{ecuación} es una igualdad con una incógnita; una \\textbf{inecuación} es una desigualdad con una incógnita.",
+  "ejemplo": "$3x+4=19$ tiene solución $x=5$; $2x<10$ tiene como soluciones todos los $x<5$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "7B-ALG-ECU-01",
+   "titulo": "Igualdad, ecuación y solución",
+   "explicacion": "Una \\textbf{ecuación} es una igualdad con un valor desconocido, la \\textbf{incógnita}, que se escribe con una letra. \\textbf{Resolver} una ecuación es encontrar el valor de la incógnita que hace verdadera la igualdad: ese valor es la \\textbf{solución}. Una ecuación se parece a una balanza en equilibrio: si se hace lo mismo en ambos platillos, sigue en equilibrio.",
+   "definicion": "3x+4=19\\quad\\Rightarrow\\quad x=5\\ \\text{es solución, porque }3\\cdot5+4=19",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Para saber si un número es solución hay que reemplazarlo y verificar que ambos lados den lo mismo: estar «cerca» no basta."
+   ],
+   "observacion": [
+    "En una balanza en equilibrio, lo que hay en un platillo pesa lo mismo que lo del otro: eso es una igualdad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es $x=4$ solución de $2x+3=11$?",
+     "resolucion": "$2\\cdot4+3=11$: \\ro{sí es solución}."
+    },
+    {
+     "enunciado": "¿Es $x=6$ solución de $3x-5=12$?",
+     "resolucion": "$3\\cdot6-5=13\\neq12$: \\ro{no es solución}."
+    },
+    {
+     "enunciado": "Una balanza tiene $3$ cajas iguales y $2$ kg en un platillo, y $14$ kg en el otro. Escribe la ecuación.",
+     "resolucion": "$\\ro{3x+2=14}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Reemplaza el valor indicado y decide si es solución de la ecuación.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4x+6=42$, con $x=9$",
+      "solucion": "$4\\cdot9+6=42$ $=42$: \\ro{sí es solución}."
+     },
+     {
+      "enunciado": "$4x+4=24$, con $x=6$",
+      "solucion": "$4\\cdot6+4=28$ $\\neq 24$: \\ro{no es solución}."
+     },
+     {
+      "enunciado": "$4x+6=18$, con $x=3$",
+      "solucion": "$4\\cdot3+6=18$ $=18$: \\ro{sí es solución}."
+     },
+     {
+      "enunciado": "$2x+2=12$, con $x=6$",
+      "solucion": "$2\\cdot6+2=14$ $\\neq 12$: \\ro{no es solución}."
+     },
+     {
+      "enunciado": "$6x+7=31$, con $x=4$",
+      "solucion": "$6\\cdot4+7=31$ $=31$: \\ro{sí es solución}."
+     },
+     {
+      "enunciado": "$9x+10=73$, con $x=6$",
+      "solucion": "$9\\cdot6+10=64$ $\\neq 73$: \\ro{no es solución}."
+     },
+     {
+      "enunciado": "$8x+5=29$, con $x=3$",
+      "solucion": "$8\\cdot3+5=29$ $=29$: \\ro{sí es solución}."
+     },
+     {
+      "enunciado": "$5x+7=22$; números: $2$, $3$, $4$, $5$",
+      "solucion": "Solo con $x=3$ se cumple: $5\\cdot3+7=22$. La solución es $\\ro{x=3}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una ecuación es una igualdad con una incógnita; su solución es el número que la hace verdadera.",
+   "definicion_lectura": [
+    "$x$ es la incógnita, el número que se busca.",
+    "Comprobar es reemplazar $x$ por el número y ver si la igualdad se cumple."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-02",
+   "titulo": "Ecuaciones de la forma $ax=b$",
+   "explicacion": "En $ax=b$ la incógnita está \\textbf{multiplicada} por $a$. Para despejarla se aplica la operación inversa: se \\textbf{dividen} ambos lados por $a$. La solución es $x=\\dfrac{b}{a}$, que puede ser un número natural o una fracción.",
+   "definicion": "ax=b\\quad\\Rightarrow\\quad x=\\dfrac{b}{a}\\quad(a\\neq0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$5x$ significa $5$ por $x$: se despeja dividiendo por $5$, no restando $5$."
+   ],
+   "observacion": [
+    "Si $b$ no es múltiplo de $a$, la solución es una fracción: $4x=6$ da $x=\\dfrac{3}{2}$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$6x=42$",
+     "resolucion": "$x=42:6=\\ro{7}$."
+    },
+    {
+     "enunciado": "$9x=72$",
+     "resolucion": "$x=72:9=\\ro{8}$."
+    },
+    {
+     "enunciado": "$4x=10$",
+     "resolucion": "$x=\\dfrac{10}{4}=\\ro{\\dfrac{5}{2}}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada ecuación y comprueba la solución.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$5x=65$",
+      "solucion": "$5x=65\\ \\Rightarrow\\ x=65:5=\\ro{13}$"
+     },
+     {
+      "enunciado": "$6x=42$",
+      "solucion": "$6x=42\\ \\Rightarrow\\ x=42:6=\\ro{7}$"
+     },
+     {
+      "enunciado": "$2x=20$",
+      "solucion": "$2x=20\\ \\Rightarrow\\ x=20:2=\\ro{10}$"
+     },
+     {
+      "enunciado": "$12x=48$",
+      "solucion": "$12x=48\\ \\Rightarrow\\ x=48:12=\\ro{4}$"
+     },
+     {
+      "enunciado": "$10x=110$",
+      "solucion": "$10x=110\\ \\Rightarrow\\ x=110:10=\\ro{11}$"
+     },
+     {
+      "enunciado": "$10x=120$",
+      "solucion": "$10x=120\\ \\Rightarrow\\ x=120:10=\\ro{12}$"
+     },
+     {
+      "enunciado": "$2x=22$",
+      "solucion": "$2x=22\\ \\Rightarrow\\ x=22:2=\\ro{11}$"
+     },
+     {
+      "enunciado": "$12x=168$",
+      "solucion": "$12x=168\\ \\Rightarrow\\ x=168:12=\\ro{14}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una ecuación de la forma $ax=b$ se resuelve dividiendo ambos lados por el número que multiplica a la incógnita.",
+   "definicion_lectura": [
+    "$a$ es el número que multiplica a $x$.",
+    "$b$ es el resultado de esa multiplicación.",
+    "$\\dfrac{b}{a}$ es la solución."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-03",
+   "titulo": "Ecuaciones de la forma $\\dfrac{x}{a}=b$",
+   "explicacion": "En $\\dfrac{x}{a}=b$ la incógnita está \\textbf{dividida} por $a$. La operación inversa de dividir es multiplicar: se \\textbf{multiplican} ambos lados por $a$ y se obtiene $x=b\\cdot a$.",
+   "definicion": "\\dfrac{x}{a}=b\\quad\\Rightarrow\\quad x=b\\cdot a\\quad(a\\neq0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "En $\\dfrac{x}{4}=3$ no se divide $3$ por $4$: se multiplica, $x=3\\cdot4=12$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{x}{5}=8$",
+     "resolucion": "$x=8\\cdot5=\\ro{40}$."
+    },
+    {
+     "enunciado": "$\\dfrac{x}{3}=12$",
+     "resolucion": "$x=12\\cdot3=\\ro{36}$."
+    },
+    {
+     "enunciado": "Un pastel se cortó en $8$ trozos iguales de $150$ g. ¿Cuánto pesaba?",
+     "resolucion": "$\\dfrac{x}{8}=150$, $x=\\ro{1\\,200}$ g."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada ecuación y comprueba la solución.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{x}{8}=3$",
+      "solucion": "$x=3\\cdot8=\\ro{24}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{2}=2$",
+      "solucion": "$x=2\\cdot2=\\ro{4}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}=8$",
+      "solucion": "$x=8\\cdot5=\\ro{40}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{9}=9$",
+      "solucion": "$x=9\\cdot9=\\ro{81}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}=5$",
+      "solucion": "$x=5\\cdot5=\\ro{25}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{7}=14$",
+      "solucion": "$x=14\\cdot7=\\ro{98}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}=15$",
+      "solucion": "$x=15\\cdot5=\\ro{75}$"
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}=13$",
+      "solucion": "$x=13\\cdot5=\\ro{65}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una ecuación de la forma $\\dfrac{x}{a}=b$ se resuelve multiplicando ambos lados por el divisor.",
+   "definicion_lectura": [
+    "$a$ es el número que divide a $x$.",
+    "$b$ es el resultado de la división.",
+    "$b\\cdot a$ es la solución."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-04",
+   "titulo": "Ecuaciones de la forma $ax+b=c$",
+   "explicacion": "En $ax+b=c$ hay dos operaciones sobre la incógnita: se multiplica por $a$ y se suma $b$. Se deshacen en orden inverso: primero se \\textbf{resta} $b$ en ambos lados y después se \\textbf{divide} por $a$.",
+   "definicion": "ax+b=c\\quad\\Rightarrow\\quad ax=c-b\\quad\\Rightarrow\\quad x=\\dfrac{c-b}{a}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Si se divide primero, hay que dividir \\emph{todos} los términos: en $2x+6=20$ queda $x+3=10$, no $x+6=10$."
+   ],
+   "observacion": [
+    "Con $ax-b=c$ se hace lo contrario: primero se suma $b$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$3x+5=26$",
+     "resolucion": "$3x=21$, $x=\\ro{7}$."
+    },
+    {
+     "enunciado": "$4x-7=21$",
+     "resolucion": "$4x=28$, $x=\\ro{7}$."
+    },
+    {
+     "enunciado": "$\\dfrac{x}{2}+3=11$",
+     "resolucion": "$\\dfrac{x}{2}=8$, $x=\\ro{16}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada ecuación deshaciendo las operaciones en orden inverso.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$3x+2=29$",
+      "solucion": "$3x=29-2=27\\ \\Rightarrow\\ x=27:3=\\ro{9}$"
+     },
+     {
+      "enunciado": "$7x+5=68$",
+      "solucion": "$7x=68-5=63\\ \\Rightarrow\\ x=63:7=\\ro{9}$"
+     },
+     {
+      "enunciado": "$9x+3=93$",
+      "solucion": "$9x=93-3=90\\ \\Rightarrow\\ x=90:9=\\ro{10}$"
+     },
+     {
+      "enunciado": "$4x+16=56$",
+      "solucion": "$4x=56-16=40\\ \\Rightarrow\\ x=40:4=\\ro{10}$"
+     },
+     {
+      "enunciado": "$5x+5=15$",
+      "solucion": "$5x=15-5=10\\ \\Rightarrow\\ x=10:5=\\ro{2}$"
+     },
+     {
+      "enunciado": "$6x+9=51$",
+      "solucion": "$6x=51-9=42\\ \\Rightarrow\\ x=42:6=\\ro{7}$"
+     },
+     {
+      "enunciado": "$9x+8=116$",
+      "solucion": "$9x=116-8=108\\ \\Rightarrow\\ x=108:9=\\ro{12}$"
+     },
+     {
+      "enunciado": "$5x+9=64$",
+      "solucion": "$5x=64-9=55\\ \\Rightarrow\\ x=55:5=\\ro{11}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una ecuación de la forma $ax+b=c$ se resuelve deshaciendo las operaciones en orden inverso: primero se resta y luego se divide.",
+   "definicion_lectura": [
+    "$b$ es el número que se suma: se resta en ambos lados.",
+    "$a$ es el número que multiplica: se divide al final.",
+    "$c$ es el resultado total."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-05",
+   "titulo": "Desigualdades e inecuaciones",
+   "explicacion": "Una \\textbf{desigualdad} compara dos cantidades con los signos $<$ (menor que), $>$ (mayor que), $\\leq$ (menor o igual que) o $\\geq$ (mayor o igual que). Una \\textbf{inecuación} es una desigualdad con una incógnita; a diferencia de una ecuación, suele tener \\textbf{muchas} soluciones.",
+   "definicion": "x<4:\\ \\text{menor que }4\\qquad x\\leq4:\\ \\text{menor o igual que }4",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "$12>12$ es falso, pero $12\\geq12$ es verdadero."
+   ],
+   "observacion": [
+    "«Al menos» se escribe $\\geq$; «a lo más» o «no supera» se escribe $\\leq$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cumple $x=5$ la inecuación $2x>9$?",
+     "resolucion": "$2\\cdot5=10>9$: \\ro{sí}."
+    },
+    {
+     "enunciado": "¿Qué naturales del $1$ al $5$ cumplen $3x<10$?",
+     "resolucion": "$\\ro{1,\\ 2\\ \\text{y}\\ 3}$."
+    },
+    {
+     "enunciado": "Traduce: «la velocidad $v$ no supera los $50$ km/h».",
+     "resolucion": "$\\ro{v\\leq50}$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Decide si el valor indicado cumple la inecuación.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4x<5$, con $x=5$",
+      "solucion": "$4\\cdot5=20$ y $20<5$ es \\ro{falso}: no la cumple."
+     },
+     {
+      "enunciado": "$7x>30$, con $x=2$",
+      "solucion": "$7\\cdot2=14$ y $14>30$ es \\ro{falso}: no la cumple."
+     },
+     {
+      "enunciado": "$7x>27$, con $x=7$",
+      "solucion": "$7\\cdot7=49$ y $49>27$ es \\ro{verdadero}: sí la cumple."
+     },
+     {
+      "enunciado": "$5x>39$, con $x=8$",
+      "solucion": "$5\\cdot8=40$ y $40>39$ es \\ro{verdadero}: sí la cumple."
+     },
+     {
+      "enunciado": "$4x>23$, con $x=6$",
+      "solucion": "$4\\cdot6=24$ y $24>23$ es \\ro{verdadero}: sí la cumple."
+     },
+     {
+      "enunciado": "$3x>17$",
+      "solucion": "Cumplen: $\\ro{6,\\ 7,\\ 8}$."
+     },
+     {
+      "enunciado": "$3x<11$",
+      "solucion": "Cumplen: $\\ro{1,\\ 2,\\ 3}$."
+     },
+     {
+      "enunciado": "$6x>10$",
+      "solucion": "Cumplen: $\\ro{2,\\ 3,\\ 4,\\ 5,\\ 6,\\ 7,\\ 8}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una inecuación es una desigualdad con una incógnita; sus soluciones son todos los números que la hacen verdadera.",
+   "definicion_lectura": [
+    "$<$ y $>$ no incluyen el número del borde.",
+    "$\\leq$ y $\\geq$ sí lo incluyen."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-06",
+   "titulo": "Inecuaciones de la forma $ax<b$ y $ax>b$",
+   "explicacion": "Las inecuaciones $ax<b$ y $ax>b$, con $a$ positivo, se resuelven como las ecuaciones: se dividen ambos lados por $a$. Como $a$ es positivo, el sentido de la desigualdad \\textbf{se mantiene}.",
+   "definicion": "ax<b\\quad\\Rightarrow\\quad x<\\dfrac{b}{a}\\qquad(a>0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Al dividir por un número positivo, el signo no cambia de sentido."
+   ],
+   "observacion": [
+    "Si se pide un número natural, se mira entre qué naturales queda $\\dfrac{b}{a}$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$4x<28$",
+     "resolucion": "$x<\\ro{7}$."
+    },
+    {
+     "enunciado": "$3x\\geq14$",
+     "resolucion": "$x\\geq\\ro{\\dfrac{14}{3}}$."
+    },
+    {
+     "enunciado": "Mayor natural que cumple $6x<40$",
+     "resolucion": "$x<6{,}\\overline{6}$: el \\ro{$6$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada inecuación.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$4x\\geq36$",
+      "solucion": "$x\\geq\\dfrac{36}{4}$, es decir, $\\ro{x\\geq9}$"
+     },
+     {
+      "enunciado": "$3x>27$",
+      "solucion": "$x>\\dfrac{27}{3}$, es decir, $\\ro{x>9}$"
+     },
+     {
+      "enunciado": "$9x\\geq81$",
+      "solucion": "$x\\geq\\dfrac{81}{9}$, es decir, $\\ro{x\\geq9}$"
+     },
+     {
+      "enunciado": "$6x>18$",
+      "solucion": "$x>\\dfrac{18}{6}$, es decir, $\\ro{x>3}$"
+     },
+     {
+      "enunciado": "$3x>33$",
+      "solucion": "$x>\\dfrac{33}{3}$, es decir, $\\ro{x>11}$"
+     },
+     {
+      "enunciado": "$7x>18$",
+      "solucion": "$x>\\dfrac{18}{7}$, es decir, $\\ro{x>\\dfrac{18}{7}}$"
+     },
+     {
+      "enunciado": "$6x\\geq59$",
+      "solucion": "$x\\geq\\dfrac{59}{6}$, es decir, $\\ro{x\\geq\\dfrac{59}{6}}$"
+     },
+     {
+      "enunciado": "$3x\\geq25$",
+      "solucion": "$x\\geq\\dfrac{25}{3}$, es decir, $\\ro{x\\geq\\dfrac{25}{3}}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una inecuación de la forma $ax<b$ con $a$ positivo se resuelve dividiendo por $a$ y manteniendo el sentido del signo.",
+   "definicion_lectura": [
+    "$a$ es el número positivo que multiplica a $x$.",
+    "$\\dfrac{b}{a}$ es el borde de la solución.",
+    "Vale igual con $>$, $\\leq$ y $\\geq$."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-07",
+   "titulo": "Inecuaciones de la forma $\\dfrac{x}{a}<b$ y su representación",
+   "explicacion": "En $\\dfrac{x}{a}<b$ se multiplican ambos lados por $a$ (positivo) y se obtiene $x<a\\cdot b$. La solución se dibuja en la recta numérica: un \\textbf{círculo} en el borde, \\textbf{abierto} si el borde no se incluye ($<$, $>$) y \\textbf{cerrado} si se incluye ($\\leq$, $\\geq$), y una \\textbf{flecha} hacia los números que cumplen.",
+   "definicion": "\\dfrac{x}{a}<b\\quad\\Rightarrow\\quad x<a\\cdot b\\qquad(a>0)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El círculo abierto significa que el borde \\emph{no} es solución."
+   ],
+   "observacion": [
+    "Flecha a la izquierda: números menores. Flecha a la derecha: números mayores."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$\\dfrac{x}{3}<5$",
+     "resolucion": "$\\ro{x<15}$: círculo abierto en $15$, flecha a la izquierda."
+    },
+    {
+     "enunciado": "$\\dfrac{x}{2}\\geq4$",
+     "resolucion": "$\\ro{x\\geq8}$: círculo cerrado en $8$, flecha a la derecha."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Resuelve cada inecuación y describe su representación en la recta numérica.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$\\dfrac{x}{6}>3$",
+      "solucion": "$\\ro{x>18}$: círculo abierto en $18$ y flecha hacia la derecha."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}>9$",
+      "solucion": "$\\ro{x>27}$: círculo abierto en $27$ y flecha hacia la derecha."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{4}\\geq7$",
+      "solucion": "$\\ro{x\\geq28}$: círculo cerrado en $28$ y flecha hacia la derecha."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}<7$",
+      "solucion": "$\\ro{x<35}$: círculo abierto en $35$ y flecha hacia la izquierda."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}\\geq5$",
+      "solucion": "$\\ro{x\\geq25}$: círculo cerrado en $25$ y flecha hacia la derecha."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}\\leq3$",
+      "solucion": "$\\ro{x\\leq9}$: círculo cerrado en $9$ y flecha hacia la izquierda."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{3}>7$",
+      "solucion": "$\\ro{x>21}$: círculo abierto en $21$ y flecha hacia la derecha."
+     },
+     {
+      "enunciado": "$\\dfrac{x}{5}<4$",
+      "solucion": "$\\ro{x<20}$: círculo abierto en $20$ y flecha hacia la izquierda."
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Una inecuación de la forma $\\dfrac{x}{a}<b$ con $a$ positivo se resuelve multiplicando por $a$, sin cambiar el sentido.",
+   "definicion_lectura": [
+    "$a$ es el divisor positivo.",
+    "$a\\cdot b$ es el borde de la solución.",
+    "En la recta: círculo abierto con $<$ o $>$, cerrado con $\\leq$ o $\\geq$."
+   ]
+  },
+  {
+   "subtema": "7B-ALG-ECU-08",
+   "titulo": "Modelar con ecuaciones e inecuaciones",
+   "explicacion": "\\textbf{Modelar} es escribir una ecuación o inecuación que represente una situación. Se elige una letra para lo desconocido y se traduce cada frase: «el doble» es $2x$, «la tercera parte» es $\\dfrac{x}{3}$, «aumentado en» es $+$, «al menos» es $\\geq$.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Traducciones frecuentes:",
+    "contenido": "\\text{el doble: }2x\\qquad\\text{la mitad: }\\dfrac{x}{2}\\qquad\\text{aumentado en }b\\text{: }x+b\\\\\\text{al menos: }\\geq\\qquad\\text{a lo más: }\\leq",
+    "concepto": "Modelar es traducir una situación en palabras a una ecuación o inecuación.",
+    "lectura": [
+     "$x$ es la cantidad desconocida.",
+     "$b$ es un número dado en la situación."
+    ]
+   },
+   "importante": [
+    "«El doble de un número aumentado en $3$» es $2x+3$; «el doble de un número aumentado en $3$» con paréntesis, $2(x+3)$, dobla también el $3$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "«El triple de un número es $27$».",
+     "resolucion": "$\\ro{3x=27}$, $x=9$."
+    },
+    {
+     "enunciado": "«La cuarta parte de un número es menor que $5$».",
+     "resolucion": "$\\ro{\\dfrac{x}{4}<5}$, $x<20$."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe la ecuación o inecuación que representa cada frase y resuélvela.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El doble de un número es $18$.",
+      "solucion": "$\\ro{2x=18}$; la solución es $x=\\ro{9}$."
+     },
+     {
+      "enunciado": "Un número dividido por $5$ es $7$.",
+      "solucion": "$\\ro{\\dfrac{x}{5}=7}$; la solución es $x=\\ro{35}$."
+     },
+     {
+      "enunciado": "El triple de un número aumentado en $4$ es $25$.",
+      "solucion": "$\\ro{3x+4=25}$; la solución es $x=\\ro{7}$."
+     },
+     {
+      "enunciado": "La mitad de un número es $13$.",
+      "solucion": "$\\ro{\\dfrac{x}{2}=13}$; la solución es $x=\\ro{26}$."
+     },
+     {
+      "enunciado": "El cuádruple de un número disminuido en $6$ es $30$.",
+      "solucion": "$\\ro{4x-6=30}$; la solución es $x=\\ro{9}$."
+     },
+     {
+      "enunciado": "Seis veces un número es $54$.",
+      "solucion": "$\\ro{6x=54}$; la solución es $x=\\ro{9}$."
+     },
+     {
+      "enunciado": "El doble de un número es menor que $14$.",
+      "solucion": "$\\ro{2x<14}$; la solución es $\\ro{x<7}$."
+     },
+     {
+      "enunciado": "Un número dividido por $3$ es mayor que $5$.",
+      "solucion": "$\\ro{\\dfrac{x}{3}>5}$; la solución es $\\ro{x>15}$."
+     }
+    ]
+   },
+   "figuras": []
+  },
+  {
+   "subtema": "7B-ALG-ECU-09",
+   "titulo": "Resolución de problemas",
+   "explicacion": "Para resolver un problema con ecuaciones o inecuaciones: se define la incógnita, se plantea con los datos, se resuelve, se comprueba y se responde con una oración, con sus unidades.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Define la incógnita.}\\\\\\text{2) Plantea la ecuación o inecuación con los datos.}\\\\\\text{3) Resuelve.}\\\\\\text{4) Comprueba y responde en el contexto.}",
+    "concepto": "Resolver un problema es pasar de una situación descrita en palabras a una respuesta comprobada, siguiendo estos pasos."
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un taxi cobra $\\$400$ fijos más $\\$300$ por tramo. Un viaje costó $\\$2{.}800$. ¿Cuántos tramos fueron?",
+     "resolucion": "$300x+400=2\\,800$, $300x=2\\,400$, $x=\\ro{8}$ tramos.",
+     "pasos": [
+      "$x$: número de tramos.",
+      "$300x+400=2\\,800$.",
+      "$300x=2\\,400$, $x=8$.",
+      "$300\\cdot8+400=2\\,800$ \\checkmark. Fueron \\ro{$8$ tramos}."
+     ]
+    },
+    {
+     "enunciado": "Un ascensor soporta a lo más $400$ kg. ¿Cuántas cajas de $30$ kg puede llevar?",
+     "resolucion": "$30x\\leq400$, $x\\leq13{,}\\overline{3}$: como máximo \\ro{$13$ cajas}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea, resuelve y responde cada problema con una oración.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Un cine cobra $\\$4{.}500$ por entrada. Un curso pagó $\\$135{.}000$. ¿Cuántas entradas compraron?",
+      "solucion": "$\\ 4\\,500x=135\\,000$; $x=\\ro{30}$. Respuesta: 30 entradas."
+     },
+     {
+      "enunciado": "Un taxi cobra $\\$400$ fijos más $\\$300$ por cada $200$ m. Un viaje costó $\\$3{.}700$. ¿Cuántos tramos de $200$ m se recorrieron?",
+      "solucion": "$\\ 300x+400=3\\,700$; $x=\\ro{11}$. Respuesta: 11 tramos."
+     },
+     {
+      "enunciado": "Una cuerda se divide en $8$ trozos iguales de $12$ cm. ¿Cuánto medía la cuerda?",
+      "solucion": "$\\ \\dfrac{x}{8}=12$; $x=\\ro{96}$. Respuesta: 96 cm."
+     },
+     {
+      "enunciado": "En una tienda, $5$ poleras iguales cuestan $\\$37{.}500$. ¿Cuánto cuesta cada polera?",
+      "solucion": "$\\ 5x=37\\,500$; $x=\\ro{7{.}500}$. Respuesta: 7{.}500 pesos."
+     },
+     {
+      "enunciado": "Una piscina tiene $1{.}200$ L y se llena con $250$ L por minuto. ¿Cuántos minutos faltan para que tenga $6{.}200$ L?",
+      "solucion": "$\\ 250x+1\\,200=6\\,200$; $x=\\ro{20}$. Respuesta: 20 minutos."
+     },
+     {
+      "enunciado": "Paula tiene $\\$2{.}000$ y ahorra $\\$1{.}500$ por semana. ¿En cuántas semanas tendrá $\\$14{.}000$?",
+      "solucion": "$\\ 1\\,500x+2\\,000=14\\,000$; $x=\\ro{8}$. Respuesta: 8 semanas."
+     }
+    ]
+   },
+   "figuras": [],
+   "tipo": "problemas",
+   "explicacion_estandar": true
+  }
+ ]
+}

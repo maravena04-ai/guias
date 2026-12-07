@@ -1,0 +1,365 @@
+{
+ "contenido": "7B-ALG-ECU",
+ "bloques": [
+  {
+   "subtema": "7B-ALG-ECU-01",
+   "objetivo": "Reconocer una ecuación y comprobar si un número es su solución.",
+   "explicacion": [
+    "Una \\textbf{ecuación} es una igualdad en la que hay un número desconocido, la \\textbf{incógnita}, que se representa con una letra, por ejemplo $x$.",
+    "Resolver una ecuación es encontrar el número que hace verdadera la igualdad. Ese número es la \\textbf{solución}. Para comprobarlo, se reemplaza la letra por el número y se verifica que ambos lados den lo mismo.",
+    "La balanza ayuda a entenderlo: si está en equilibrio, ambos platillos pesan lo mismo, y si se quita o se agrega lo mismo en ambos lados, sigue en equilibrio."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Solución de una ecuación",
+     "contenido": "3x+4=19\\ \\text{y}\\ 3\\cdot5+4=19\\ \\Rightarrow\\ x=5\\ \\text{es solución}",
+     "concepto": "La solución de una ecuación es el número que, al reemplazar la incógnita, hace que ambos lados sean iguales.",
+     "lectura": [
+      "$x$ es la incógnita.",
+      "Se reemplaza $x$ por $5$ y se calcula cada lado."
+     ]
+    }
+   ],
+   "pasos": [
+    "Reemplaza la incógnita por el número.",
+    "Calcula el lado izquierdo y el derecho.",
+    "Si son iguales, el número es solución."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Es $x=4$ solución de $2x+3=11$?",
+     "pasos": [
+      "$2\\cdot4+3=8+3=11$.",
+      "El lado derecho también es $11$."
+     ],
+     "resultado": "\\ro{sí es solución}"
+    },
+    {
+     "enunciado": "¿Cuál de los números $3$, $4$ o $5$ es solución de $4x-1=15$?",
+     "pasos": [
+      "$4\\cdot3-1=11$, $4\\cdot4-1=15$, $4\\cdot5-1=19$."
+     ],
+     "resultado": "$\\ro{x=4}$"
+    }
+   ],
+   "error_frecuente": "Aceptar un número porque da un resultado «parecido».",
+   "consejo": "Comprueba siempre reemplazando: es la forma más segura de saber si acertaste."
+  },
+  {
+   "subtema": "7B-ALG-ECU-02",
+   "objetivo": "Resolver ecuaciones de la forma $ax=b$.",
+   "explicacion": [
+    "En $ax=b$ la incógnita está multiplicada por $a$. Para despejarla se usa la operación inversa de multiplicar, que es dividir.",
+    "Se dividen ambos lados por $a$ y queda $x=\\dfrac{b}{a}$. Si $b$ es múltiplo de $a$, la solución es un número natural; si no, es una fracción."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuación $ax=b$",
+     "contenido": "ax=b\\ \\Rightarrow\\ x=\\dfrac{b}{a}",
+     "concepto": "La ecuación $ax=b$ se resuelve dividiendo ambos lados por el coeficiente de la incógnita.",
+     "lectura": [
+      "$a$ es el coeficiente de $x$ (distinto de $0$).",
+      "$b$ es el número del otro lado."
+     ]
+    }
+   ],
+   "pasos": [
+    "Identifica el número que multiplica a $x$.",
+    "Divide ambos lados por ese número.",
+    "Comprueba multiplicando."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $7x=56$.",
+     "pasos": [
+      "Se divide por $7$: $x=56:7$."
+     ],
+     "resultado": "$\\ro{x=8}$"
+    },
+    {
+     "enunciado": "Resuelve $6x=15$.",
+     "pasos": [
+      "$x=\\dfrac{15}{6}$ y se simplifica por $3$."
+     ],
+     "resultado": "$\\ro{x=\\dfrac{5}{2}}$"
+    }
+   ],
+   "error_frecuente": "Restar el coeficiente en vez de dividir: en $5x=35$ escribir $x=30$.",
+   "consejo": "«Por» se deshace con «dividido»."
+  },
+  {
+   "subtema": "7B-ALG-ECU-03",
+   "objetivo": "Resolver ecuaciones de la forma $\\dfrac{x}{a}=b$.",
+   "explicacion": [
+    "En $\\dfrac{x}{a}=b$ la incógnita está dividida por $a$. Para despejarla se multiplica por $a$ en ambos lados.",
+    "Así, $x=b\\cdot a$. Es útil en situaciones de reparto: si algo se repartió en $a$ partes iguales de $b$ cada una, el total era $a\\cdot b$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuación $\\dfrac{x}{a}=b$",
+     "contenido": "\\dfrac{x}{a}=b\\ \\Rightarrow\\ x=a\\cdot b",
+     "concepto": "La ecuación $\\dfrac{x}{a}=b$ se resuelve multiplicando ambos lados por el divisor.",
+     "lectura": [
+      "$a$ es el divisor (distinto de $0$).",
+      "$b$ es el resultado de la división."
+     ]
+    }
+   ],
+   "pasos": [
+    "Identifica el número que divide a $x$.",
+    "Multiplica ambos lados por ese número.",
+    "Comprueba dividiendo."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $\\dfrac{x}{6}=9$.",
+     "pasos": [
+      "Se multiplica por $6$: $x=9\\cdot6$."
+     ],
+     "resultado": "$\\ro{x=54}$"
+    },
+    {
+     "enunciado": "Una cinta se cortó en $5$ trozos de $18$ cm. ¿Cuánto medía?",
+     "pasos": [
+      "$\\dfrac{x}{5}=18$.",
+      "$x=18\\cdot5=90$."
+     ],
+     "resultado": "\\ro{$90$ cm}"
+    }
+   ],
+   "error_frecuente": "Dividir $b$ por $a$ en vez de multiplicar.",
+   "consejo": "«Dividido» se deshace con «por»."
+  },
+  {
+   "subtema": "7B-ALG-ECU-04",
+   "objetivo": "Resolver ecuaciones de la forma $ax+b=c$.",
+   "explicacion": [
+    "En $ax+b=c$ a la incógnita se le aplicaron dos operaciones: se multiplicó por $a$ y se le sumó $b$.",
+    "Para despejarla se deshacen en orden inverso, como al desenvolver un regalo: primero se resta $b$ en ambos lados y después se divide por $a$."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Ecuación $ax+b=c$",
+     "contenido": "ax+b=c\\ \\Rightarrow\\ ax=c-b\\ \\Rightarrow\\ x=\\dfrac{c-b}{a}",
+     "concepto": "La ecuación $ax+b=c$ se resuelve restando primero el término independiente y dividiendo después por el coeficiente.",
+     "lectura": [
+      "$a$ multiplica a $x$.",
+      "$b$ se suma a $ax$.",
+      "$c$ es el resultado."
+     ]
+    }
+   ],
+   "pasos": [
+    "Resta $b$ en ambos lados.",
+    "Divide por $a$.",
+    "Comprueba reemplazando en la ecuación original."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $5x+3=38$.",
+     "pasos": [
+      "$5x=38-3=35$.",
+      "$x=35:5$."
+     ],
+     "resultado": "$\\ro{x=7}$"
+    },
+    {
+     "enunciado": "Resuelve $3x-4=20$.",
+     "pasos": [
+      "Se suma $4$: $3x=24$.",
+      "$x=24:3$."
+     ],
+     "resultado": "$\\ro{x=8}$"
+    }
+   ],
+   "error_frecuente": "Dividir solo uno de los términos: en $2x+6=20$ escribir $x+6=10$.",
+   "consejo": "Primero lo que se suma o se resta; al final, lo que multiplica."
+  },
+  {
+   "subtema": "7B-ALG-ECU-05",
+   "objetivo": "Comprender desigualdades e inecuaciones.",
+   "explicacion": [
+    "Una desigualdad compara dos cantidades: $3<5$ (tres es menor que cinco) o $7>2$. Los signos $\\leq$ y $\\geq$ agregan «o igual».",
+    "Una \\textbf{inecuación} tiene una incógnita, como $2x<10$. A diferencia de una ecuación, tiene muchas soluciones: todos los números que la hacen verdadera."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Signos de desigualdad",
+     "contenido": "<\\ \\text{menor}\\qquad>\\ \\text{mayor}\\qquad\\leq\\ \\text{menor o igual}\\qquad\\geq\\ \\text{mayor o igual}",
+     "concepto": "Una desigualdad compara dos cantidades indicando cuál es menor o mayor.",
+     "lectura": [
+      "$<$ y $>$ no incluyen el borde.",
+      "$\\leq$ y $\\geq$ incluyen el borde."
+     ]
+    }
+   ],
+   "pasos": [
+    "Reemplaza la incógnita por el número.",
+    "Calcula y compara.",
+    "Revisa si el signo incluye o no la igualdad."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "¿Cumple $x=6$ la inecuación $3x\\geq18$?",
+     "pasos": [
+      "$3\\cdot6=18$ y $18\\geq18$ es verdadero."
+     ],
+     "resultado": "\\ro{sí}"
+    },
+    {
+     "enunciado": "Traduce «al menos $16$ años».",
+     "pasos": [
+      "«Al menos» incluye el $16$ y los mayores."
+     ],
+     "resultado": "$\\ro{e\\geq16}$"
+    }
+   ],
+   "error_frecuente": "Creer que $12>12$ es verdadero.",
+   "consejo": "Lee el signo en voz alta: «mayor que» o «mayor o igual que»."
+  },
+  {
+   "subtema": "7B-ALG-ECU-06",
+   "objetivo": "Resolver inecuaciones de la forma $ax<b$ y $ax>b$.",
+   "explicacion": [
+    "Las inecuaciones $ax<b$ y $ax>b$ se resuelven como las ecuaciones: se divide por $a$.",
+    "Cuando $a$ es positivo, el sentido de la desigualdad se mantiene. Si se piden soluciones naturales, se ubica $\\dfrac{b}{a}$ entre dos naturales."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Inecuación $ax<b$",
+     "contenido": "ax<b\\ \\Rightarrow\\ x<\\dfrac{b}{a}\\quad(a>0)",
+     "concepto": "La inecuación $ax<b$ con $a$ positivo se resuelve dividiendo por $a$ sin cambiar el sentido.",
+     "lectura": [
+      "$a$ es un número positivo.",
+      "$\\dfrac{b}{a}$ es el borde de las soluciones."
+     ]
+    }
+   ],
+   "pasos": [
+    "Divide ambos lados por $a$.",
+    "Mantén el sentido del signo.",
+    "Si se piden naturales, elige los que cumplen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $5x<45$.",
+     "pasos": [
+      "$x<45:5$."
+     ],
+     "resultado": "$\\ro{x<9}$"
+    },
+    {
+     "enunciado": "¿Cuál es el menor natural que cumple $3x>20$?",
+     "pasos": [
+      "$x>\\dfrac{20}{3}\\approx6{,}7$.",
+      "El siguiente natural es $7$."
+     ],
+     "resultado": "\\ro{$7$}"
+    }
+   ],
+   "error_frecuente": "Restar el coeficiente en vez de dividir.",
+   "consejo": "Comprueba con un número que cumpla y otro que no."
+  },
+  {
+   "subtema": "7B-ALG-ECU-07",
+   "objetivo": "Resolver inecuaciones de la forma $\\dfrac{x}{a}<b$ y representarlas en la recta numérica.",
+   "explicacion": [
+    "En $\\dfrac{x}{a}<b$ se multiplica por $a$ y queda $x<a\\cdot b$.",
+    "Para representar la solución en la recta numérica se marca el borde con un círculo, abierto si no se incluye y cerrado si se incluye, y se dibuja una flecha hacia los números que cumplen."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Inecuación $\\dfrac{x}{a}<b$",
+     "contenido": "\\dfrac{x}{a}<b\\ \\Rightarrow\\ x<a\\cdot b\\quad(a>0)",
+     "concepto": "La inecuación $\\dfrac{x}{a}<b$ con $a$ positivo se resuelve multiplicando por $a$.",
+     "lectura": [
+      "$a$ es el divisor positivo.",
+      "$a\\cdot b$ es el borde."
+     ]
+    }
+   ],
+   "pasos": [
+    "Multiplica por $a$.",
+    "Marca el borde: círculo abierto con $<$ o $>$, cerrado con $\\leq$ o $\\geq$.",
+    "Dibuja la flecha hacia los números que cumplen."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Resuelve $\\dfrac{x}{4}>3$ y represéntala.",
+     "pasos": [
+      "$x>12$.",
+      "Círculo abierto en $12$, flecha a la derecha."
+     ],
+     "resultado": "$\\ro{x>12}$"
+    }
+   ],
+   "error_frecuente": "Dibujar un círculo cerrado con $<$ o $>$.",
+   "consejo": "Abierto: el borde queda afuera. Cerrado: el borde está incluido."
+  },
+  {
+   "subtema": "7B-ALG-ECU-08",
+   "objetivo": "Modelar situaciones con ecuaciones e inecuaciones.",
+   "explicacion": [
+    "Modelar es escribir una ecuación o inecuación que describa una situación. Primero se decide qué representa la letra.",
+    "Después se traduce cada parte de la frase: los números que multiplican, los que se suman y la relación (igual, menor, mayor)."
+   ],
+   "definiciones": [
+    {
+     "titulo": "Traducción",
+     "contenido": "\\text{el triple de un número, aumentado en }5\\text{, es }26:\\ 3x+5=26",
+     "concepto": "Modelar es traducir una situación en palabras a una ecuación o inecuación.",
+     "lectura": [
+      "$x$ es el número desconocido.",
+      "«El triple» es $3x$ y «aumentado en $5$» es $+5$."
+     ]
+    }
+   ],
+   "pasos": [
+    "Define la letra.",
+    "Traduce cada parte de la frase.",
+    "Escribe la ecuación o inecuación y resuélvela."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Escribe y resuelve: «la mitad de un número disminuida en $3$ es $5$».",
+     "pasos": [
+      "$\\dfrac{x}{2}-3=5$.",
+      "$\\dfrac{x}{2}=8$, $x=16$."
+     ],
+     "resultado": "$\\ro{x=16}$"
+    }
+   ],
+   "error_frecuente": "Confundir «el doble de un número aumentado en $3$» ($2x+3$) con «el doble de la suma» ($2(x+3)$).",
+   "consejo": "Lee la frase por partes."
+  },
+  {
+   "subtema": "7B-ALG-ECU-09",
+   "objetivo": "Resolver problemas con ecuaciones e inecuaciones.",
+   "explicacion": [
+    "Muchas situaciones cotidianas se resuelven con una ecuación: cuánto cuesta cada cosa, cuántos tramos se recorrieron, cuántas semanas faltan.",
+    "Cuando hay un límite («a lo más», «al menos»), se usa una inecuación y se responde con el número natural que corresponde."
+   ],
+   "definiciones": [],
+   "pasos": [
+    "Define la incógnita.",
+    "Plantea la ecuación o inecuación.",
+    "Resuélvela.",
+    "Comprueba y responde con una oración y unidades."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Paula tiene $\\$2{.}000$ y ahorra $\\$1{.}500$ por semana. ¿En cuántas semanas tendrá $\\$14{.}000$?",
+     "pasos": [
+      "$1\\,500x+2\\,000=14\\,000$.",
+      "$1\\,500x=12\\,000$.",
+      "$x=8$."
+     ],
+     "resultado": "\\ro{$8$ semanas}"
+    }
+   ],
+   "error_frecuente": "Responder solo con el número, sin la unidad ni el contexto.",
+   "consejo": "Antes de responder, relee la pregunta."
+  }
+ ],
+ "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."
+}
