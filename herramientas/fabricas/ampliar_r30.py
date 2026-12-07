@@ -145,7 +145,7 @@ class Banco:
                     x = p(rng)
                     if not x:
                         continue
-                    reg = {"subtema": sub, "enunciado": x["enunciado"], **({"seccion": self.seccion(sub)} if tipo == "ej" else {})}
+                    reg = {"subtema": sub, "enunciado": x["enunciado"], **({"seccion": self.seccion(sub), "instruccion": x["instruccion"]} if tipo == "ej" else {})}
                     k = grupo(self.cod, reg)
                     if g.get(k, 0) >= vuelta or x["enunciado"] in self.textos:
                         continue
@@ -183,9 +183,9 @@ def ampliar(c):
         if ce < META_EJ or cs < META_SM:
             cortas.append(f"{s['id']} (ej {ce}, sm {cs})")
     b.guardar()
-    # figuras -Q de plantillas que se probaron y no quedaron: se borran
+    # figuras -Z de plantillas que se probaron y no quedaron: se borran
     usadas = set(re.findall(r"\[\[fig:([A-Za-z0-9-]+)\]\]", json.dumps(b.nuevos_ej + b.nuevos_it, ensure_ascii=False)))
-    for f in glob.glob(os.path.join(RAIZ, "figuras", f"{c['id']}-Q*.tex")):
+    for f in glob.glob(os.path.join(RAIZ, "figuras", f"{c['id']}-Z*.tex")):
         k = os.path.basename(f)[:-4]
         if k not in usadas:
             os.remove(f)
