@@ -1,0 +1,43 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (0,3.8);
+  \draw[gray!28, very thin] (1,0) -- (1,3.8);
+  \draw[gray!28, very thin] (2,0) -- (2,3.8);
+  \draw[gray!28, very thin] (3,0) -- (3,3.8);
+  \draw[gray!28, very thin] (4,0) -- (4,3.8);
+  \draw[gray!28, very thin] (5,0) -- (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (5,0);
+  \draw[gray!28, very thin] (0,0.543) -- (5,0.543);
+  \draw[gray!28, very thin] (0,1.086) -- (5,1.086);
+  \draw[gray!28, very thin] (0,1.629) -- (5,1.629);
+  \draw[gray!28, very thin] (0,2.171) -- (5,2.171);
+  \draw[gray!28, very thin] (0,2.714) -- (5,2.714);
+  \draw[gray!28, very thin] (0,3.257) -- (5,3.257);
+  \draw[gray!28, very thin] (0,3.8) -- (5,3.8);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (5.35,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.15);
+  \node[below, inner sep=2pt] at (2.5,-0.42) {año};
+  \node[above right, inner sep=2pt] at (-0.3,4.18) {saldo (\$)};
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \end{scope}
+  \draw (1,0.06) -- (1,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2,0.06) -- (2,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (3,0.06) -- (3,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (4,0.06) -- (4,-0.06) node[below, inner sep=1.5pt] {$4$};
+  \draw (5,0.06) -- (5,-0.06) node[below, inner sep=1.5pt] {$5$};
+  \draw (0.06,1.086) -- (-0.06,1.086) node[left, inner sep=1.5pt] {$1000$};
+  \draw (0.06,2.171) -- (-0.06,2.171) node[left, inner sep=1.5pt] {$2000$};
+  \draw (0.06,3.257) -- (-0.06,3.257) node[left, inner sep=1.5pt] {$3000$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[tinta] (0,2.171) circle (2.3pt);
+  \draw[tinta, fill=white, line width=0.8pt] (0,2.171) circle (2.2pt);
+  \fill[tinta] (1,2.389) circle (2.3pt);
+  \draw[tinta, fill=white, line width=0.8pt] (1,2.389) circle (2.2pt);
+  \fill[tinta] (2,2.627) circle (2.3pt);
+  \draw[tinta, fill=white, line width=0.8pt] (2,2.606) circle (2.2pt);
+  \fill[tinta] (3,2.89) circle (2.3pt);
+  \draw[tinta, fill=white, line width=0.8pt] (3,2.823) circle (2.2pt);
+  \fill[tinta] (4,3.179) circle (2.3pt);
+  \draw[tinta, fill=white, line width=0.8pt] (4,3.04) circle (2.2pt);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,41 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (0,3.8);
+  \draw[gray!28, very thin] (1.25,0) -- (1.25,3.8);
+  \draw[gray!28, very thin] (2.5,0) -- (2.5,3.8);
+  \draw[gray!28, very thin] (3.75,0) -- (3.75,3.8);
+  \draw[gray!28, very thin] (5,0) -- (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (5,0);
+  \draw[gray!28, very thin] (0,0.633) -- (5,0.633);
+  \draw[gray!28, very thin] (0,1.267) -- (5,1.267);
+  \draw[gray!28, very thin] (0,1.9) -- (5,1.9);
+  \draw[gray!28, very thin] (0,2.533) -- (5,2.533);
+  \draw[gray!28, very thin] (0,3.167) -- (5,3.167);
+  \draw[gray!28, very thin] (0,3.8) -- (5,3.8);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (5.35,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.15);
+  \node[below, inner sep=2pt] at (2.5,-0.42) {rebaja};
+  \node[above right, inner sep=2pt] at (-0.3,4.18) {precio (\$)};
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \end{scope}
+  \draw (1.25,0.06) -- (1.25,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2.5,0.06) -- (2.5,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (3.75,0.06) -- (3.75,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (5,0.06) -- (5,-0.06) node[below, inner sep=1.5pt] {$4$};
+  \draw (0.06,0.633) -- (-0.06,0.633) node[left, inner sep=1.5pt] {$2000$};
+  \draw (0.06,1.267) -- (-0.06,1.267) node[left, inner sep=1.5pt] {$4000$};
+  \draw (0.06,1.9) -- (-0.06,1.9) node[left, inner sep=1.5pt] {$6000$};
+  \draw (0.06,2.533) -- (-0.06,2.533) node[left, inner sep=1.5pt] {$8000$};
+  \draw (0.06,3.167) -- (-0.06,3.167) node[left, inner sep=1.5pt] {$10000$};
+  \draw (0.06,3.8) -- (-0.06,3.8) node[left, inner sep=1.5pt] {$12000$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[tinta] (0,3.167) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (0,3.167) {$10000$};
+  \fill[tinta] (1.25,2.533) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (1.25,2.533) {$8000$};
+  \fill[tinta] (2.5,2.027) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (2.5,2.027) {$6400$};
+  \fill[tinta] (3.75,1.621) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (3.75,1.621) {$5120$};
+\end{tikzpicture}\end{center}

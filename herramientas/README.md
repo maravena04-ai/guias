@@ -11,7 +11,7 @@
 | `huellas.py` | Congela lo aprobado y libera cambios (`--liberar ID`). |
 | `publicar_biblioteca.py` | Arma la carpeta «vigente» completa de entrega. |
 | `latex.py`, `editorial.py`, `guia_tp.py`, `graficas.py`, `graficos_teoria.py`, `secuencia.py`, `objetivos.py`, `ajuste_paginas.py`, `huecos.py`, `planificacion.py`, `muestra.py` | Módulos que usa el motor. |
-| `fabricas/` | Fábricas que amplían los bancos: `graficos_complemento.py`, `ampliacion_120.py`, `evaluaciones_docente.py`, `graficas_funciones.py`, `graficas_geometria.py`, y los módulos que usan (ver «Fábricas» en `docs/LEEME.md`). |
+| `fabricas/` | Fábricas que amplían los bancos: `graficos_complemento.py`, `ampliacion_120.py`, `figuras_ejercicios.py`, `evaluaciones_docente.py`, `graficas_funciones.py`, `graficas_geometria.py`, y los módulos que usan (ver «Fábricas» en `docs/LEEME.md`). |
 | `web/` | Exportación para la app, el generador web y los juegos. |
 | `aprobacion/` | Menús de aprobación que siguen pendientes: pistas y errores de la app (`menu_app_etapa2.py`) y tiempo y espacio del generador (`menu_estimaciones.py`); `menu_aprobacion_algebra.py` y la plantilla HTML son su base. |
 

@@ -1,0 +1,45 @@
+\begin{center}\begin{tikzpicture}[scale=1, font=\scriptsize]
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (0,3.8);
+  \draw[gray!28, very thin] (1.25,0) -- (1.25,3.8);
+  \draw[gray!28, very thin] (2.5,0) -- (2.5,3.8);
+  \draw[gray!28, very thin] (3.75,0) -- (3.75,3.8);
+  \draw[gray!28, very thin] (5,0) -- (5,3.8);
+  \draw[gray!28, very thin] (0,0) -- (5,0);
+  \draw[gray!28, very thin] (0,0.475) -- (5,0.475);
+  \draw[gray!28, very thin] (0,0.95) -- (5,0.95);
+  \draw[gray!28, very thin] (0,1.425) -- (5,1.425);
+  \draw[gray!28, very thin] (0,1.9) -- (5,1.9);
+  \draw[gray!28, very thin] (0,2.375) -- (5,2.375);
+  \draw[gray!28, very thin] (0,2.85) -- (5,2.85);
+  \draw[gray!28, very thin] (0,3.325) -- (5,3.325);
+  \draw[gray!28, very thin] (0,3.8) -- (5,3.8);
+  \end{scope}
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (5.35,0);
+  \draw[-{Latex[length=1.6mm]}, thin] (0,0) -- (0,4.15);
+  \node[below, inner sep=2pt] at (2.5,-0.42) {año};
+  \node[above right, inner sep=2pt] at (-0.3,4.18) {saldo (\$)};
+  \begin{scope}\clip (0,0) rectangle (5,3.8);
+  \end{scope}
+  \draw (1.25,0.06) -- (1.25,-0.06) node[below, inner sep=1.5pt] {$1$};
+  \draw (2.5,0.06) -- (2.5,-0.06) node[below, inner sep=1.5pt] {$2$};
+  \draw (3.75,0.06) -- (3.75,-0.06) node[below, inner sep=1.5pt] {$3$};
+  \draw (5,0.06) -- (5,-0.06) node[below, inner sep=1.5pt] {$4$};
+  \draw (0.06,0.475) -- (-0.06,0.475) node[left, inner sep=1.5pt] {$500$};
+  \draw (0.06,0.95) -- (-0.06,0.95) node[left, inner sep=1.5pt] {$1000$};
+  \draw (0.06,1.425) -- (-0.06,1.425) node[left, inner sep=1.5pt] {$1500$};
+  \draw (0.06,1.9) -- (-0.06,1.9) node[left, inner sep=1.5pt] {$2000$};
+  \draw (0.06,2.375) -- (-0.06,2.375) node[left, inner sep=1.5pt] {$2500$};
+  \draw (0.06,2.85) -- (-0.06,2.85) node[left, inner sep=1.5pt] {$3000$};
+  \draw (0.06,3.325) -- (-0.06,3.325) node[left, inner sep=1.5pt] {$3500$};
+  \draw (0.06,3.8) -- (-0.06,3.8) node[left, inner sep=1.5pt] {$4000$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$0$};
+  \fill[tinta] (0,1.52) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (0,1.52) {$1600$};
+  \fill[tinta] (1.25,1.9) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (1.25,1.9) {$2000$};
+  \fill[tinta] (2.5,2.375) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (2.5,2.375) {$2500$};
+  \fill[tinta] (3.75,2.969) circle (2.3pt);
+  \node[above right, inner sep=1.5pt] at (3.75,2.969) {$3125$};
+\end{tikzpicture}\end{center}
