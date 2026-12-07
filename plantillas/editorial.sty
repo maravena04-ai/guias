@@ -31,6 +31,10 @@
   attach boxed title to top left={xshift=8pt, yshift=-8pt}, boxed title style={arc=2pt, boxrule=0pt}}}
 \newtcolorbox{eddefinicion}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc},
   boxed title style={colback=uc}, title={#1}}
+% Lectura de una fórmula, debajo de ella y dentro del mismo recuadro: una línea natural por símbolo (04-12-2026)
+% \edconcepto: frase que define el concepto, antes de la fórmula (04-12-2026)
+\newcommand{\edconcepto}[1]{{\setlength{\parindent}{0pt}\raggedright #1\par}}
+\newcommand{\edlectura}[1]{\par\vspace{-4pt}{\small\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}\raggedright\color{black!85}#1\par}}
 \newtcolorbox{edpropiedad}[1]{edbase, colback=uc!6, colframe=uc, borderline west={3pt}{0pt}{uc!70!black},
   boxed title style={colback=uc!70!black}, title={#1}}
 \newtcolorbox{edejemplo}[1]{edbase, colback=grisclaro, colframe=gris, borderline west={3pt}{0pt}{gris},

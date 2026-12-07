@@ -11,7 +11,13 @@
    "definiciones": [
     {
      "titulo": "Bernoulli",
-     "contenido": "P(X=1)=p\\qquad P(X=0)=q=1-p\\qquad E(X)=p\\qquad V(X)=pq"
+     "contenido": "P(X=1)=p\\qquad P(X=0)=q=1-p\\qquad E(X)=p\\qquad V(X)=pq",
+     "lectura": [
+      "$X$ vale $1$ si hay éxito y $0$ si hay fracaso.",
+      "$p$ es la probabilidad de éxito y $q$ la de fracaso.",
+      "$E(X)$ es el valor esperado y $V(X)$ la varianza."
+     ],
+     "concepto": "Un experimento de Bernoulli tiene solo dos resultados: éxito o fracaso."
     }
    ],
    "pasos": [
@@ -55,7 +61,11 @@
    "definiciones": [
     {
      "titulo": "Coeficiente binomial",
-     "contenido": "\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}\\qquad\\dbinom{n}{k}=\\dbinom{n-1}{k-1}+\\dbinom{n-1}{k}"
+     "contenido": "\\dbinom{n}{k}=\\dfrac{n!}{k!\\,(n-k)!}\\qquad\\dbinom{n}{k}=\\dbinom{n-1}{k-1}+\\dbinom{n-1}{k}",
+     "lectura": [
+      "$\\dbinom nk$ se lee «$n$ sobre $k$»."
+     ],
+     "concepto": "El coeficiente binomial cuenta las formas de elegir $k$ elementos de $n$, y forma el triángulo de Pascal."
     }
    ],
    "pasos": [
@@ -99,7 +109,13 @@
    "definiciones": [
     {
      "titulo": "Distribución binomial",
-     "contenido": "P(X=k)=\\dbinom{n}{k}\\,p^k\\,q^{\\,n-k},\\quad k=0,1,\\ldots,n"
+     "contenido": "P(X=k)=\\dbinom{n}{k}\\,p^k\\,q^{\\,n-k},\\quad k=0,1,\\ldots,n",
+     "lectura": [
+      "$n$ es el número de ensayos.",
+      "$k$ es el número de éxitos.",
+      "$p$ es la probabilidad de éxito y $q=1-p$ la de fracaso."
+     ],
+     "concepto": "La distribución binomial da la probabilidad de obtener $k$ éxitos en $n$ ensayos de Bernoulli independientes."
     }
    ],
    "pasos": [
@@ -143,7 +159,12 @@
    "definiciones": [
     {
      "titulo": "Probabilidades acumuladas",
-     "contenido": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)\\qquad P(X\\ge1)=1-q^n"
+     "contenido": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)\\qquad P(X\\ge1)=1-q^n",
+     "lectura": [
+      "$P(X\\le k)$ es la probabilidad de obtener hasta $k$ éxitos.",
+      "$q^n$ es la probabilidad de no tener ningún éxito en $n$ ensayos."
+     ],
+     "concepto": "La probabilidad acumulada suma las probabilidades de todos los valores hasta $k$."
     }
    ],
    "pasos": [
@@ -187,7 +208,12 @@
    "definiciones": [
     {
      "titulo": "Media y varianza",
-     "contenido": "E(X)=np\\qquad V(X)=npq\\qquad\\sigma=\\sqrt{npq}"
+     "contenido": "E(X)=np\\qquad V(X)=npq\\qquad\\sigma=\\sqrt{npq}",
+     "lectura": [
+      "$n$ es el número de ensayos, $p$ la probabilidad de éxito y $q$ la de fracaso.",
+      "$E(X)$ es el valor esperado, $V(X)$ la varianza y $\\sigma$ la desviación estándar."
+     ],
+     "concepto": "En una binomial, el valor esperado es el número de ensayos por la probabilidad de éxito."
     }
    ],
    "pasos": [
@@ -231,7 +257,13 @@
    "definiciones": [
     {
      "titulo": "Resultado sorprendente",
-     "contenido": "|x-np|>2\\sigma"
+     "contenido": "|x-np|>2\\sigma",
+     "lectura": [
+      "$x$ es el número de éxitos observado.",
+      "$np$ es el número de éxitos esperado.",
+      "$\\sigma$ es la desviación estándar."
+     ],
+     "concepto": "Un resultado es sorprendente si se aleja del esperado en más de dos desviaciones estándar."
     }
    ],
    "pasos": [

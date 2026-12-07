@@ -373,6 +373,12 @@ body.dis .nav .pildora{display:none}
 .jg p{margin:0;opacity:.92;font-size:.93rem}
 .jg .ir{font-family:var(--f-tit);font-weight:600;margin-top:4px}
 @media (max-width:760px){.juegosM{display:none}} /* en celular se llega por la barra inferior */
+.ped{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:4vh 12px;overflow:auto}.ped[hidden]{display:none}
+.pedc{background:#fff;border-radius:12px;max-width:760px;width:100%;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.pedh{display:flex;justify-content:space-between;align-items:center;gap:10px}.pedh h3{margin:0}
+.peda{background:#F3F4F6;border-left:3px solid #9CA3AF;padding:8px 10px;border-radius:4px;margin:6px 0 10px;font-size:14px}
+.pedo{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.pedo>li{display:flex;gap:12px;align-items:center;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px}
+.pedo>li .pedt{flex:1 1 auto;min-width:0;font-size:14px}.pedo>li .generar{flex:0 0 auto;width:auto;margin:0;padding:6px 14px;font-size:13px;white-space:nowrap}.pedd{display:block;font-size:12px;color:#5B6B82;margin-bottom:3px}
 </style>
 <style id="pvCss">
 /* Vista previa con el estilo editorial de las guías en PDF (plantillas/editorial.sty): Palatino, banda de título,
@@ -410,6 +416,7 @@ body.dis .nav .pildora{display:none}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
 .pimp{border-left-color:color-mix(in srgb,var(--pc) 70%,#000)}.pimp>i{background:color-mix(in srgb,var(--pc) 70%,#000)}
 .pejm{background:#F3F4F6;border-left-color:#6B7280}.pejm>i{background:#6B7280}.pres{margin-top:3px;padding-top:3px;border-top:1px dashed #bbb}.psol{color:#B3261E;font-size:10pt;margin-top:2px}.perr{font-size:9pt;color:#7F1D1D}
+.pcon{text-align:left;margin:3px 0 2px}.plec{font-size:9.8pt;line-height:1.4;color:#222;margin-top:3px;text-align:left}.plis,.ppas{margin:3px 0 4px;padding-left:20px}.ppas li::marker{color:var(--pc);font-weight:700}.pplis{margin:2px 0 3px;padding-left:16px}.perrf{background:#FDF2F2;border-left-color:#B3261E}.perrf>i{background:#B3261E}.pcons{background:#FBF5EA;border-left-color:#B7791F}.pcons>i{background:#B7791F}
 .ptp{width:100%;border-collapse:collapse;margin-top:4px;font-size:10.5pt}.ptp td,.ptp th{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
 .phr{border-collapse:collapse;font-size:9.5pt;margin-top:4px}.phr td{border:1px solid color-mix(in srgb,var(--pc) 50%,#fff);text-align:center;padding:2px 4px;min-width:2.3em;height:2.2em}
 .ppie{position:absolute;left:0;right:0;bottom:.7cm;display:flex;justify-content:center}.ppie span{width:18px;height:18px;border-radius:50%;background:var(--pc);color:#fff;font:700 8.5pt/18px Lato,Arial,sans-serif;text-align:center}
@@ -583,6 +590,8 @@ body.dis .nav .pildora{display:none}
     <h2><span class="num">4</span>Tipo de guía</h2>
     <div class="tipos" id="tipos"></div>
     <div id="cantUna" class="cant" hidden></div>
+    <label class="campo" style="margin-top:12px">Nombre de la guía<input id="nomGuia" type="text" maxlength="90" placeholder="Teórico-práctica: transformaciones isométricas"></label>
+    <p class="ayuda" style="margin:4px 0 0">Te proponemos un título según el tipo y los contenidos; puedes cambiarlo. Si lo dejas vacío, se usa el propuesto.</p>
   </section>
 
   <section class="paso" id="paso5">
@@ -639,6 +648,16 @@ body.dis .nav .pildora{display:none}
   <div id="pvBox" hidden>
     <div class="pvbar"><span class="chips" id="pvGuias"></span><button type="button" class="lnk" id="pvOtra">Otras preguntas</button><button type="button" class="lnk" id="pvDoc" aria-pressed="false">Versión docente</button><button type="button" class="generar" id="pvBajar">Descargar para imprimir</button></div>
     <p class="ayuda" id="pvEstado"></p>
+    <div class="ped" id="pvEd" hidden role="dialog" aria-modal="true" aria-labelledby="pvEdTit">
+      <div class="pedc">
+        <div class="pedh"><h3 id="pvEdTit">Elegir otra pregunta</h3><button type="button" class="lnk" id="pvEdCerrar" aria-label="Cerrar">Cerrar</button></div>
+        <p class="ayuda" id="pvEdSub"></p>
+        <div class="peda" id="pvEdAct"></div>
+        <div class="chips" id="pvEdDif" role="group" aria-label="Dificultad"></div>
+        <ol class="pedo" id="pvEdOps"></ol>
+        <button type="button" class="lnk" id="pvEdMas">Ver otras 5</button>
+      </div>
+    </div>
     <div class="pvhojas" id="pvHojas"></div>
   </div>
 </section>
@@ -758,6 +777,7 @@ $("btnMas").onclick=()=>{$("masBox").hidden=!$("masBox").hidden};
 $("mUna").onclick=()=>{st.modo="una";render()};$("mPlan").onclick=()=>{st.modo="plan";render()};
 $("pCarta").onclick=()=>{st.papel="carta";render();if(!$("vista").hidden)vista(vistaTipos,seleccion())};$("pOficio").onclick=()=>{st.papel="oficio";render();if(!$("vista").hidden)vista(vistaTipos,seleccion())};
 ["est","doc"].forEach(i=>$(i).oninput=resumen);
+$("nomGuia").oninput=e=>{e.target.dataset.propio=e.target.value.trim()?"1":"";resumen()};
 $("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
 
 function seleccion(){return st.conts.flatMap(c=>c.s.filter(s=>st.subs.has(s.id)).map(s=>subIdx[s.id]))}// orden: contenidos del nivel y luego los agregados
@@ -769,7 +789,10 @@ function resumen(){
   const c=principal(),sel=seleccion();
   $("pEst").textContent=$("est").value||"Establecimiento";$("pDoc").textContent="Prof. "+($("doc").value||"");
   $("pCur").textContent=c?`Matemática ${c.nt} · ${c.t}`:"Matemática";
-  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():"");
+  // título referencial: se propone según tipo y contenidos y se escribe en el campo mientras el docente no lo cambie
+  const tRef=nombreTipo(st.tipo)+(c?": "+titulo(sel).toLowerCase():""),ng=$("nomGuia");
+  if(ng){ng.placeholder=tRef;if(!ng.dataset.propio||!ng.value.trim()){ng.value=tRef;ng.dataset.propio=""}}
+  $("pTit").textContent=(st.modo==="plan"?"Clase 1 · ":"")+((ng&&ng.value.trim())||tRef);
   $("pObj").innerHTML=`<div class="h">Objetivo de aprendizaje de esta guía</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
     (c?`<div class="oa"><b>${[...new Set(sel.map(x=>x.c.oa))].join(", ")} (Bases Curriculares):</b> ${c.oat.length>140?c.oat.slice(0,140)+"…":c.oat}</div>`:"");
   $("pTema").textContent=sel.length?sel[0].n:"";
@@ -800,7 +823,9 @@ function cuenta(foco,dif,n){// toma ejercicios sin repetir, reparte entre subtem
 function receta(cl,idx){
   const c=principal(),h={papel:st.papel,establecimiento:$("est").value,docente:$("doc").value,logo:st.logo?"logo_subido.png":null};
   const subs=cl.foco.map(s=>s.id),tema=(cl.foco.length===1?cl.foco[0].n:titulo(cl.foco)).toLowerCase(),tit=nombreTipo(cl.tipo)+": "+tema.charAt(0).toUpperCase()+tema.slice(1);
-  const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba",ej:"ejercicios"}[cl.tipo],titulo:(idx!=null?`Clase ${idx+1} · `:"")+tit,subtemas:subs,hoja:h,excluir_vistos:true};
+  // nombre escrito por el docente (solo en «una guía»; en la planificación cada clase lleva su propio título)
+  const propio=$("nomGuia")&&$("nomGuia").dataset.propio&&$("nomGuia").value.trim();
+  const base={...(st.color==="eje"?{}:{color:st.color==="gris"?"gris":st.inst.toUpperCase()}),tipo:{tp:"teoria",al:"alternativas",ti:"ticket",ev:"prueba",ej:"ejercicios"}[cl.tipo],titulo:idx!=null?`Clase ${idx+1} · `+tit:(propio||tit),subtemas:subs,hoja:h,excluir_vistos:true};
   if(cl.tipo==="tp")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:st.disp,espacio:st.esp,dificultad:cl.dif,espacio_respuesta:true,...(st.pp.on?{ponte_a_prueba:st.pp.n}:{})});
   if(cl.tipo==="al")Object.assign(base,{cantidad:st.alN,dificultad:cl.dif});
   if(cl.tipo==="ej")Object.assign(base,{ejercicios_por_subtema:st.tpN,disposicion:"una_columna",espacio:st.esp,desarrollo_tipo:st.ejTipo,dificultad:cl.dif,espacio_respuesta:true,...(st.ejSm.on?{ponte_a_prueba:st.ejSm.n}:{})});
@@ -965,8 +990,8 @@ function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista
 function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
   const lis=alts.map((a,k)=>`<li class="${PV.docente&&L[k]===it.clave?"pok":""}"><b>${L[k]})</b> ${pvTexto(a,svgs)}</li>`).join("");
   const er=PV.docente&&it.errores?Object.entries(it.errores).filter(([k,v])=>v&&k!==it.clave).sort():[];
-  return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol>${er.length?`<div class="psol perr">${er.map(([k,v])=>`<b>${k})</b> ${pvTexto(v,svgs)}`).join(" · ")}</div>`:""}</div></div>`}
-function pvVF(it,n,svgs){return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
+  return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc">${pvTexto(it.enunciado,svgs)}<ol class="palts">${lis}</ol>${er.length?`<div class="psol perr">${er.map(([k,v])=>`<b>${k})</b> ${pvTexto(v,svgs)}`).join(" · ")}</div>`:""}</div></div>`}
+function pvVF(it,n,svgs){return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
 function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
   return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
 function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k=(cols===1?2:0)+(esp==="optimizado"?1:0);
@@ -974,8 +999,33 @@ function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k
 function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
   const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
   const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
-  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 // Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
+// Teoría de la teórico-práctica, en el mismo orden que el PDF (editorial.py): explicación, ilustración, fórmulas con su
+// lectura (una línea natural por símbolo, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.
+// Sin teoría ampliada se usa el bloque base.
+function pvCaja(cls,tit,f,lec,svgs,con){return`<div class="pcj ${cls}"><i>${pvTexto(String(tit).replace(/:\s*$/,""),svgs)}</i>${con?`<div class="pcon">${pvTexto(con,svgs)}</div>`:""}${pvMath(f,true)}${lec?`<div class="plec">${(Array.isArray(lec)?lec:[lec]).map(x=>`<div>${pvTexto(x,svgs)}</div>`).join("")}</div>`:""}</div>`}
+function pvTeoria(t,a,bl,B,svgs){a=a||{};const P=x=>bl.push(B(x)),ex=a.explicacion||(t.explicacion?[t.explicacion]:[]);
+  (Array.isArray(ex)?ex:[ex]).forEach(x=>P(`<p>${pvTexto(x,svgs)}</p>`));
+  if(a.lista)P(`<ul class="plis">${a.lista.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ul>`);
+  if(t.ilustracion)P(pvIlus(t,svgs));
+  const defs=a.definiciones||[],sin=x=>String(x||"").replace(/\s/g,"");
+  if(t.recuadro&&!defs.some(d=>sin(d.contenido)===sin(t.recuadro.contenido)))P(pvCaja("pimp",t.recuadro.titulo,t.recuadro.contenido,t.recuadro.lectura,svgs,t.recuadro.concepto));
+  if(t.definicion&&!defs.length)P(pvCaja("pimp","En resumen",t.definicion,t.definicion_lectura,svgs,t.definicion_concepto));
+  defs.forEach(d=>P(pvCaja("pdef",d.titulo,d.contenido,d.lectura,svgs,d.concepto)));
+  if(a.recordemos&&a.recordemos.length)a.recordemos.forEach(x=>P(`<div class="pcj pimp"><i>Recordemos que</i>${pvTexto(x,svgs)}</div>`));
+  else if(t.recordemos)P(pvCaja("pimp","Recordemos que",t.recordemos,t.recordemos_lectura,svgs,t.recordemos_concepto));
+  [...(t.importante||[]),...(a.importante||[])].forEach(x=>P(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`));
+  (t.observacion||[]).forEach(x=>P(`<div class="pcj pejm"><i>Observación</i>${pvTexto(x,svgs)}</div>`));
+  if(a.pasos&&a.pasos.length){bl.push(B(`<h4 class="psub">${pvTexto(String(a.pasos_titulo||"Pasos a seguir").replace(/:\s*$/,""),svgs)}</h4>`,{titulo:true}));
+    P(`<ol class="ppas">${a.pasos.map(x=>`<li>${pvTexto(x,svgs)}</li>`).join("")}</ol>`)}
+  const ej=a.ejemplos||(t.ejemplos||[]).map(x=>({enunciado:x.enunciado,pasos:[],resultado:x.resolucion}));
+  if(ej.length)bl.push(B(`<h4 class="psub">Ejemplos resueltos</h4>`,{titulo:true}));
+  ej.forEach((x,j)=>P(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}`
+    +((x.pasos||[]).length?`<div class="pres"><b>Solución.</b><ul class="pplis">${x.pasos.map(y=>`<li>${pvTexto(y,svgs)}</li>`).join("")}</ul></div>`:"")
+    +(x.resultado?`<div><b>Respuesta:</b> ${pvTexto(x.resultado,svgs)}</div>`:"")+`</div>`));
+  if(a.error_frecuente)P(`<div class="pcj perrf"><i>✗ Error frecuente</i>${pvTexto(a.error_frecuente,svgs)}</div>`);
+  if(a.consejo)P(`<div class="pcj pcons"><i>★ Estrategia del experto</i>${pvTexto(a.consejo,svgs)}</div>`)}
 function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];
   if(!q[0].c||!svgs[q[0].c])return`<div class="pcen">${pvTexto(t.ilustracion,svgs)}</div>`;
   return`<div class="pilus${q.length>1?"":" uno"}">${q.map(x=>`<figure class="pilu"><div class="pilf">${pvFig(x.c,svgs)}</div>${x.p?`<figcaption>${pvTexto(x.p,svgs)}</figcaption>`:""}</figure>`).join("")}</div>`}
@@ -996,9 +1046,9 @@ function pvSust(el){return el.map(x=>{const y=PV.cambios[x.id]&&PV.idx[PV.cambio
 function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o||{})}
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
-  const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));
+  const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));PV.svgs=svgs;
   const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
-  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={};ds.forEach(d=>(d.teo||[]).forEach(b=>teo[b.subtema]=b));
+  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
   PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
@@ -1024,14 +1074,8 @@ async function pvBloques(r){
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
     subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
       bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvTexto(nom,svgs)}</h3>`,{titulo:true}));
-      if(r.tipo==="teoria"&&t){
-        if(t.explicacion)bl.push(B(`<p>${pvTexto(t.explicacion,svgs)}</p>`));
-        if(t.definicion)bl.push(B(`<div class="pcj pdef"><i>Definición</i>${pvMath(t.definicion,true)}</div>`));
-        if(t.recordemos)bl.push(B(`<div class="pcj pdef"><i>Recordemos que</i>${pvMath(t.recordemos,true)}</div>`));
-        if(t.ilustracion)bl.push(B(pvIlus(t,svgs)));
-        (t.importante||[]).forEach(x=>bl.push(B(`<div class="pcj pimp"><i>Importante</i>${pvTexto(x,svgs)}</div>`)));
-        (t.ejemplos||[]).forEach((x,j)=>bl.push(B(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}<div class="pres">${pvTexto(x.resolucion,svgs)}</div></div>`)));
-        bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}))}
+      if(r.tipo==="teoria"&&(t||teoA[s]))pvTeoria(t||{},teoA[s],bl,B,svgs);
+      if(r.tipo==="teoria"&&(t||teoA[s]))bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}));
       let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
       let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
       el.sort((a,b)=>(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
@@ -1157,12 +1201,38 @@ $("pvOtra").onclick=()=>{PV.semilla++;PV.cambios={};previa(PV.recetas)};
 // «Cambiar» un ejercicio: otro similar (misma temática, instrucción y dificultad), uno más fácil o uno más difícil
 $("pvHojas").addEventListener("click",ev=>{const b=ev.target.closest(".pcam button");if(!b)return;
   const id=b.parentNode.dataset.id,x=PV.idx[id];if(!x)return;const O="BMA",d=O.indexOf(x.dificultad),c=b.dataset.c;
+  if(c==="e")return pvEditor(id);
   const quiere=c==="f"?O[Math.max(0,d-1)]:c==="d"?O[Math.min(2,d+1)]:x.dificultad,ins=y=>y.instruccion||y.instruccion_original||"";
   const cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id));
   let pick=cand.filter(y=>y.dificultad===quiere&&ins(y)===ins(x));if(!pick.length)pick=cand.filter(y=>y.dificultad===quiere);
   if(!pick.length){$("pvEstado").textContent=`No quedan ejercicios ${c==="f"?"más fáciles":c==="d"?"más difíciles":"parecidos"} de esa temática.`;return}
-  const nuevo=pick[Math.floor(Math.random()*pick.length)],orig=Object.keys(PV.cambios).find(k=>PV.cambios[k]===id)||id;
-  PV.cambios[orig]=nuevo.id;const y0=scrollY;previa(PV.recetas).then(()=>scrollTo(0,y0))});
+  pvReemplaza(id,pick[Math.floor(Math.random()*pick.length)].id)});
+function pvReemplaza(id,nuevo){const orig=Object.keys(PV.cambios).find(k=>PV.cambios[k]===id)||id;
+  PV.cambios[orig]=nuevo;const y0=scrollY;return previa(PV.recetas).then(()=>scrollTo(0,y0))}
+// Editor de preguntas (pedido del docente, 04-12-2026): para cambiar una pregunta, el docente elige entre 5 opciones
+// de la misma temática y tipo que no estén ya en la guía. «Ver otras 5» muestra las siguientes sin repetir las vistas;
+// el filtro de dificultad acota la lista. Las de la misma instrucción van primero, para que el grupo siga calzando.
+const PVE={id:null,vistas:new Set(),dif:""};
+function pvEditor(id){PVE.id=id;PVE.vistas=new Set();PVE.dif="";$("pvEd").hidden=false;pvEdLista();$("pvEdCerrar").focus()}
+function pvEdLista(){const x=PV.idx[PVE.id];if(!x)return;const ins=y=>y.instruccion||y.instruccion_original||"";
+  let cand=Object.values(PV.idx).filter(y=>y.subtema===x.subtema&&(y.tipo||"ej")===(x.tipo||"ej")&&!PV.enGuia.has(y.id)&&(!PVE.dif||y.dificultad===PVE.dif));
+  let nuevas=cand.filter(y=>!PVE.vistas.has(y.id));if(!nuevas.length&&cand.length){PVE.vistas=new Set();nuevas=cand}// se dio la vuelta
+  const r=pvAzar(PV.semilla*7919+PVE.vistas.size+[...PVE.id].reduce((a,ch)=>a+ch.charCodeAt(0),0));
+  nuevas.sort((a,b)=>(ins(a)===ins(x)?0:1)-(ins(b)===ins(x)?0:1)||r()-.5);const cinco=nuevas.slice(0,5);cinco.forEach(y=>PVE.vistas.add(y.id));
+  const DN={B:"Básica",M:"Media",A:"Alta"},svgs=PV.svgs||{};
+  $("pvEdDif").innerHTML=[["","Todas"],["B","Básica"],["M","Media"],["A","Alta"]].map(([k,t])=>`<button type="button" class="chip" data-d="${k}" aria-pressed="${PVE.dif===k}">${t}</button>`).join("");
+  $("pvEdSub").textContent=`Pregunta actual: ${DN[x.dificultad]||""} · ${cand.length} disponible${cand.length===1?"":"s"} en la temática sin repetir las de la guía`;
+  $("pvEdAct").innerHTML=pvTexto(x.enunciado,svgs);
+  $("pvEdOps").innerHTML=cinco.length?cinco.map(y=>`<li><div class="pedt"><span class="pedd">${DN[y.dificultad]||""}${ins(y)&&ins(y)!==ins(x)?" · otra instrucción":""}</span><div>${pvTexto(y.enunciado,svgs)}</div>${y.alternativas?`<ol class="palts dos">${y.alternativas.map((a,k)=>`<li><b>${"ABCDE"[k]}</b> ${pvTexto(a,svgs)}</li>`).join("")}</ol>`:""}</div><button type="button" class="generar" data-u="${y.id}">Usar esta</button></li>`).join(""):`<li class="vacio">No quedan preguntas de esta temática${PVE.dif?" con esa dificultad":""} que no estén ya en la guía.</li>`;
+  $("pvEdMas").disabled=cand.length<=5}
+function pvAzar(n){let t=n>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let z=t;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296}}
+$("pvEd").addEventListener("click",ev=>{const u=ev.target.closest("[data-u]"),dd=ev.target.closest("[data-d]");
+  if(u){$("pvEd").hidden=true;pvReemplaza(PVE.id,u.dataset.u).then(()=>{$("pvEstado").textContent="Pregunta cambiada por la que elegiste."})}
+  else if(dd){PVE.dif=dd.dataset.d;PVE.vistas=new Set();pvEdLista()}
+  else if(ev.target===$("pvEd"))$("pvEd").hidden=true});
+document.body.appendChild($("pvEd"));// el panel flota sobre toda la página, fuera de la vista previa
+$("pvEdMas").onclick=pvEdLista;$("pvEdCerrar").onclick=()=>{$("pvEd").hidden=true};
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("pvEd").hidden)$("pvEd").hidden=true});
 $("pvDoc").onclick=()=>{PV.docente=!PV.docente;$("pvDoc").setAttribute("aria-pressed",PV.docente);previa(PV.recetas)};
 $("pvBajar").onclick=async()=>{const est=$("pvEstado");
   try{const dl=window.claude&&await window.claude.use("downloads");

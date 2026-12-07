@@ -24,6 +24,17 @@ PRE = r"""\documentclass[10pt,letterpaper]{article}
 
 
 
+def _con(c):
+    """Frase que define el concepto, antes de la fórmula (04-12-2026)."""
+    return f"\\par {L.tx(c)}" if c else ""
+
+
+def _lec(lec):
+    """Lectura de la fórmula: una línea natural por símbolo, en letra pequeña bajo la fórmula (04-12-2026)."""
+    t = L.lectura_tex(lec)
+    return f"\\par\\smallskip{{\\small\\raggedright {t}\\par}}" if t else ""
+
+
 def mlines(tex):
     """Una \\mathline por renglón (el entorno $...$ no admite \\\\)."""
     partes = [tex] if "\\begin" in tex else tex.split("\\\\")
@@ -74,9 +85,9 @@ def _teoria(b, k, oscuro):
         t.append(f"\\sectitle{{{oscuro}}}{{{k}. {b['titulo']}}}")
         t.append(L.tx(b["explicacion"]))
         if b.get("definicion"):
-            t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + mlines(L.tx(b['definicion'])) + "\\end{keybox}")
+            t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + _con(b.get("definicion_concepto")) + mlines(L.tx(b['definicion'])) + _lec(b.get("definicion_lectura")) + "\\end{keybox}")
         if b.get("recuadro"):
-            t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + mlines(L.tx(b['recuadro']['contenido'])) + "\\end{keybox}")
+            t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + _con(b['recuadro'].get('concepto')) + mlines(L.tx(b['recuadro']['contenido'])) + _lec(b['recuadro'].get('lectura')) + "\\end{keybox}")
         varios = len(b["ejemplos"]) > 1
         for n, ej in enumerate(b["ejemplos"], 1):
             t.append(f"\\begin{{guidedexample}}{{{oscuro}}}\n\\exampletitle{{{oscuro}}}{{{n if varios else ''}}}\n{L.tx(ej['enunciado'])}")
@@ -89,9 +100,9 @@ def _teoria(b, k, oscuro):
     t.append(f"\\sectitle{{{oscuro}}}{{{k}. {b['titulo']}}}")
     t.append(L.tx(b["explicacion"]))
     if b.get("definicion"):
-        t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + mlines(L.tx(b['definicion'])) + "\\end{keybox}")
+        t.append(f"\\begin{{keybox}}\\textbf{{Definición.}}" + _con(b.get("definicion_concepto")) + mlines(L.tx(b['definicion'])) + _lec(b.get("definicion_lectura")) + "\\end{keybox}")
     if b.get("recuadro"):
-        t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + mlines(L.tx(b['recuadro']['contenido'])) + "\\end{keybox}")
+        t.append(f"\\begin{{keybox}}\\textbf{{{L.tx(b['recuadro']['titulo'])}}}" + _con(b['recuadro'].get('concepto')) + mlines(L.tx(b['recuadro']['contenido'])) + _lec(b['recuadro'].get('lectura')) + "\\end{keybox}")
     if b.get("ilustracion"):
         t.append(L.tx(b["ilustracion"]))
     for x in b.get("importante", []):

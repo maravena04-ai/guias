@@ -30,8 +30,13 @@ CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas
                "columna_a", "columna_b", "pares", "habilidad", "errores")
 CAMPOS_EJ = ("id", "subtema", "actividad", "dificultad", "instruccion", "instruccion_original", "enunciado", "solucion",
              "figura", "ayuda", "seccion")
-CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "recordemos", "recuadro", "importante", "observacion",
-              "ejemplos", "ilustracion")
+CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "definicion_lectura", "definicion_concepto", "recordemos",
+              "recordemos_lectura", "recordemos_concepto",
+              "recuadro", "importante", "observacion", "ejemplos", "ilustracion")
+# teoría ampliada: la misma que usa el PDF de la teórico-práctica (editorial.py), para que la vista previa web muestre
+# la misma explicación, las fórmulas con su lectura, los pasos y los ejemplos resueltos paso a paso
+CAMPOS_TEOA = ("subtema", "explicacion", "lista", "definiciones", "recordemos", "importante", "pasos", "pasos_titulo",
+               "ejemplos", "error_frecuente", "consejo")
 
 
 def con_complemento(i):
@@ -78,6 +83,16 @@ def main():
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]
+        if os.path.exists(os.path.join(d, "teoria_ampliada.json")):
+            ta = json.load(open(os.path.join(d, "teoria_ampliada.json"), encoding="utf-8"))
+            datos["teoA"] = [recorta(b, CAMPOS_TEOA) for b in ta["bloques"]]
+            con_defs = {b["subtema"] for b in ta["bloques"] if b.get("definiciones")}
+            # como en el PDF: el «En resumen» del bloque base no va si hay definiciones o si es redundante
+            for b, b0 in zip(datos.get("teo", []), te["bloques"] if os.path.exists(os.path.join(d, "teoria.json")) else []):
+                if b.get("definicion") and (b["subtema"] in con_defs or L.definicion_redundante(b0)):
+                    b.pop("definicion", None)
+                    b.pop("definicion_lectura", None)
+                    b.pop("definicion_concepto", None)
         # ilustraciones con varios dibujos: un cuadro por dibujo, con su rótulo (ver ilustraciones.py)
         svg = {}
         cods = [m for b in datos.get("teo", []) for m in FIG.findall(b.get("ilustracion", ""))]

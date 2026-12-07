@@ -12,7 +12,12 @@
    "definiciones": [
     {
      "titulo": "Signo de una potencia",
-     "contenido": "(-a)^n=\\begin{cases}a^n & n\\text{ par}\\\\ -a^n & n\\text{ impar}\\end{cases}\\qquad -a^n=-(a^n)"
+     "contenido": "(-a)^n=\\begin{cases}a^n & n\\text{ par}\\\\ -a^n & n\\text{ impar}\\end{cases}\\qquad -a^n=-(a^n)",
+     "lectura": [
+      "$a$ es un número positivo.",
+      "$n$ es el exponente."
+     ],
+     "concepto": "Una potencia de base negativa es positiva si el exponente es par y negativa si es impar."
     }
    ],
    "pasos": [
@@ -61,7 +66,12 @@
    "definiciones": [
     {
      "titulo": "Potencia de una fracción",
-     "contenido": "\\left(\\dfrac{a}{b}\\right)^n=\\dfrac{a^n}{b^n},\\quad b\\neq0"
+     "contenido": "\\left(\\dfrac{a}{b}\\right)^n=\\dfrac{a^n}{b^n},\\quad b\\neq0",
+     "lectura": [
+      "$a$ es el numerador y $b$ el denominador, distinto de $0$.",
+      "$n$ es el exponente."
+     ],
+     "concepto": "Una fracción elevada a un exponente es el numerador y el denominador elevados a ese exponente."
     }
    ],
    "pasos": [
@@ -108,7 +118,12 @@
    "definiciones": [
     {
      "titulo": "Decimal como fracción",
-     "contenido": "(0{,}a)^n=\\left(\\dfrac{a}{10}\\right)^n=\\dfrac{a^n}{10^n}"
+     "contenido": "(0{,}a)^n=\\left(\\dfrac{a}{10}\\right)^n=\\dfrac{a^n}{10^n}",
+     "lectura": [
+      "$0{,}a$ es un decimal con una cifra después de la coma.",
+      "$n$ es el exponente."
+     ],
+     "concepto": "Una potencia de base decimal se calcula escribiendo el decimal como fracción."
     }
    ],
    "pasos": [
@@ -156,7 +171,11 @@
    "definiciones": [
     {
      "titulo": "Exponente cero",
-     "contenido": "a^0=1,\\qquad a\\neq0\\qquad(0^0\\text{ no está definido})"
+     "contenido": "a^0=1,\\qquad a\\neq0\\qquad(0^0\\text{ no está definido})",
+     "lectura": [
+      "$a$ es la base, distinta de $0$."
+     ],
+     "concepto": "Toda potencia con exponente cero y base distinta de cero vale 1."
     }
    ],
    "pasos": [
@@ -202,7 +221,12 @@
    "definiciones": [
     {
      "titulo": "Exponente negativo",
-     "contenido": "a^{-n}=\\dfrac{1}{a^n}\\qquad\\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^n\\qquad(a,b\\neq0)"
+     "contenido": "a^{-n}=\\dfrac{1}{a^n}\\qquad\\left(\\dfrac{a}{b}\\right)^{-n}=\\left(\\dfrac{b}{a}\\right)^n\\qquad(a,b\\neq0)",
+     "lectura": [
+      "$a$ y $b$ son números distintos de $0$.",
+      "$n$ es el exponente."
+     ],
+     "concepto": "Un exponente negativo indica el inverso de la potencia: la fracción se da vuelta y el exponente queda positivo."
     }
    ],
    "pasos": [
@@ -249,7 +273,12 @@
    "definiciones": [
     {
      "titulo": "Multiplicación",
-     "contenido": "a^m\\cdot a^n=a^{m+n}\\qquad a^n\\cdot b^n=(a\\cdot b)^n"
+     "contenido": "a^m\\cdot a^n=a^{m+n}\\qquad a^n\\cdot b^n=(a\\cdot b)^n",
+     "lectura": [
+      "$a$ y $b$ son las bases.",
+      "$m$ y $n$ son los exponentes."
+     ],
+     "concepto": "Al multiplicar potencias de igual base se suman los exponentes, y si tienen igual exponente se multiplican las bases."
     }
    ],
    "pasos": [
@@ -297,7 +326,12 @@
    "definiciones": [
     {
      "titulo": "División",
-     "contenido": "a^m:a^n=a^{m-n}\\qquad a^n:b^n=(a:b)^n"
+     "contenido": "a^m:a^n=a^{m-n}\\qquad a^n:b^n=(a:b)^n",
+     "lectura": [
+      "$a$ y $b$ son las bases.",
+      "$m$ y $n$ son los exponentes."
+     ],
+     "concepto": "Al dividir potencias de igual base se restan los exponentes, y si tienen igual exponente se dividen las bases."
     }
    ],
    "pasos": [
@@ -345,7 +379,12 @@
    "definiciones": [
     {
      "titulo": "Potencia de una potencia",
-     "contenido": "\\left(a^m\\right)^n=a^{m\\cdot n}"
+     "contenido": "\\left(a^m\\right)^n=a^{m\\cdot n}",
+     "lectura": [
+      "$a$ es la base.",
+      "$m$ y $n$ son los exponentes."
+     ],
+     "concepto": "Al elevar una potencia a otro exponente, se conserva la base y se multiplican los exponentes."
     }
    ],
    "pasos": [
@@ -436,7 +475,12 @@
    "definiciones": [
     {
      "titulo": "Notación científica",
-     "contenido": "a\\cdot10^{n},\\quad 1\\le a<10,\\quad n\\in\\mathbb{Z}"
+     "contenido": "a\\cdot10^{n},\\quad 1\\le a<10,\\quad n\\in\\mathbb{Z}",
+     "lectura": [
+      "$a$ es un número mayor o igual que $1$ y menor que $10$.",
+      "$n$ es un número entero."
+     ],
+     "concepto": "La notación científica escribe un número como un decimal entre 1 y 10 multiplicado por una potencia de 10."
     }
    ],
    "pasos": [
@@ -482,7 +526,12 @@
    "definiciones": [
     {
      "titulo": "Operaciones",
-     "contenido": "(a\\cdot10^m)(b\\cdot10^n)=(a\\cdot b)\\cdot10^{m+n}\\qquad\\dfrac{a\\cdot10^m}{b\\cdot10^n}=\\dfrac{a}{b}\\cdot10^{m-n}"
+     "contenido": "(a\\cdot10^m)(b\\cdot10^n)=(a\\cdot b)\\cdot10^{m+n}\\qquad\\dfrac{a\\cdot10^m}{b\\cdot10^n}=\\dfrac{a}{b}\\cdot10^{m-n}",
+     "lectura": [
+      "$a$ y $b$ son los números que acompañan a las potencias de $10$.",
+      "$m$ y $n$ son los exponentes."
+     ],
+     "concepto": "En notación científica, se operan por separado los números y las potencias de 10."
     }
    ],
    "pasos": [
@@ -529,7 +578,13 @@
    "definiciones": [
     {
      "titulo": "Modelo",
-     "contenido": "N=C\\cdot k^{n}"
+     "contenido": "N=C\\cdot k^{n}",
+     "lectura": [
+      "$N$ es la cantidad después de $n$ etapas.",
+      "$C$ es la cantidad inicial.",
+      "$k$ es el factor por el que se multiplica en cada etapa."
+     ],
+     "concepto": "Cuando una cantidad se multiplica por el mismo factor en cada etapa, se modela con una potencia."
     }
    ],
    "pasos": [

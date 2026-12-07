@@ -411,6 +411,22 @@ INTRO_PROBLEMAS = (r"Aplica los cuatro pasos: \textbf{1)} identificar qué se pr
                    r"los datos útiles, \textbf{3)} pensar una estrategia y llevarla a cabo, \textbf{4)} comprobar la solución.")
 
 
+def lectura_tex(lec):
+    """Lectura de una fórmula (lecturas_formulas.py): una línea natural por símbolo, separadas por \\par."""
+    if not lec:
+        return ""
+    return "\\par ".join(tx(x) for x in ([lec] if isinstance(lec, str) else lec))
+
+
+def caja(titulo, formula, lectura=None, concepto=None):
+    """Recuadro de la ficha: frase que define el concepto, la fórmula y la lectura de sus símbolos (04-12-2026)."""
+    lt = lectura_tex(lectura)
+    if concepto:
+        return f"\\recuadroc{{{tx(titulo)}}}{{{tx(concepto)}}}{{{tx(formula)}}}{{{lt}}}"
+    return (f"\\recuadrol{{{tx(titulo)}}}{{{tx(formula)}}}{{{lt}}}" if lt
+            else f"\\recuadro{{{tx(titulo)}}}{{{tx(formula)}}}")
+
+
 def _recuadros(b):
     return [f"\\importante{{{tx(x)}}}" for x in b.get("importante", [])] + \
            [f"\\observacion{{{tx(x)}}}" for x in b.get("observacion", [])]
@@ -440,12 +456,13 @@ def bloque_ampliado(b, a):
     t += [r"\begin{center}" + tx(f) + r"\end{center}" for f in a.get("figuras", [])]
     if b.get("ilustracion"):
         t.append(tx(b["ilustracion"]))
-    defs = [(d["titulo"], d["contenido"]) for d in a.get("definiciones", [])]
+    defs = [(d["titulo"], d["contenido"], d.get("lectura"), d.get("concepto")) for d in a.get("definiciones", [])]
     if b.get("definicion") and not defs and not definicion_redundante(b):
-        defs.insert(0, ("En resumen:", b["definicion"]))
-    if b.get("recuadro"):
-        defs.insert(0, (b["recuadro"]["titulo"], b["recuadro"]["contenido"]))
-    t += [f"\\recuadro{{{tx(ti)}}}{{{tx(c)}}}" for ti, c in defs]
+        defs.insert(0, ("En resumen:", b["definicion"], b.get("definicion_lectura"), b.get("definicion_concepto")))
+    r = b.get("recuadro")
+    if r and not any(re.sub(r"\s", "", r["contenido"]) == re.sub(r"\s", "", c) for _, c, _, _ in defs):
+        defs.insert(0, (r["titulo"], r["contenido"], r.get("lectura"), r.get("concepto")))
+    t += [caja(ti, c, lec, con) for ti, c, lec, con in defs]
     t += [f"\\recordemostexto{{{tx(x)}}}" for x in a.get("recordemos", [])]
     t += _recuadros(b) + [f"\\importante{{{tx(x)}}}" for x in a.get("importante", [])]
     if a.get("pasos"):
@@ -473,9 +490,9 @@ def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
     if b.get("tipo") == "problemas":
         t.append(f"\\item \\textbf{{Resolución de problemas:}} {tx(b['explicacion'])}")
         if b.get("definicion"):
-            t.append(f"\\definicion{{{tx(b['definicion'])}}}")
+            t.append(caja("Definición:", b["definicion"], b.get("definicion_lectura"), b.get("definicion_concepto")))
         if b.get("recuadro"):
-            t.append(f"\\recuadro{{{tx(b['recuadro']['titulo'])}}}{{{tx(b['recuadro']['contenido'])}}}")
+            t.append(caja(b["recuadro"]["titulo"], b["recuadro"]["contenido"], b["recuadro"].get("lectura"), b["recuadro"].get("concepto")))
         t += _recuadros(b)
         varios = len(b["ejemplos"]) > 1
         for i, ej in enumerate(b["ejemplos"], 1):
@@ -497,11 +514,11 @@ def bloque_ficha(b, ejercicios=None, con_ejercicios=True):
     if b.get("ilustracion"):
         t.append(tx(b["ilustracion"]))
     if b.get("definicion"):
-        t.append(f"\\definicion{{{tx(b['definicion'])}}}")
+        t.append(caja("Definición:", b["definicion"], b.get("definicion_lectura"), b.get("definicion_concepto")))
     if b.get("recuadro"):
-        t.append(f"\\recuadro{{{tx(b['recuadro']['titulo'])}}}{{{tx(b['recuadro']['contenido'])}}}")
+        t.append(caja(b["recuadro"]["titulo"], b["recuadro"]["contenido"], b["recuadro"].get("lectura"), b["recuadro"].get("concepto")))
     if b.get("recordemos"):
-        t.append(f"\\recordemos{{{tx(b['recordemos'])}}}")
+        t.append(caja("Recordemos que:", b["recordemos"], b.get("recordemos_lectura"), b.get("recordemos_concepto")))
     t += _recuadros(b)
     if b["ejemplos"]:
         t.append(r"\textbf{Ejemplo:}")

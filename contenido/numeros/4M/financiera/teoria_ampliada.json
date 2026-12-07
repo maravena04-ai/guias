@@ -11,7 +11,12 @@
    "definiciones": [
     {
      "titulo": "Variaciones sucesivas",
-     "contenido": "V_f=V_i\\cdot(1+r_1)(1+r_2)\\cdots(1+r_n)"
+     "contenido": "V_f=V_i\\cdot(1+r_1)(1+r_2)\\cdots(1+r_n)",
+     "lectura": [
+      "$V_i$ es el valor inicial y $V_f$ el final.",
+      "$r_1, r_2, \\dots, r_n$ son los cambios de cada período, como decimal."
+     ],
+     "concepto": "Cuando un valor cambia varias veces seguidas, se multiplican los factores de cada cambio."
     }
    ],
    "pasos": [
@@ -56,7 +61,13 @@
    "definiciones": [
     {
      "titulo": "Interés simple",
-     "contenido": "I=C\\cdot r\\cdot t\\qquad M=C(1+r\\cdot t)"
+     "contenido": "I=C\\cdot r\\cdot t\\qquad M=C(1+r\\cdot t)",
+     "lectura": [
+      "$C$ es el capital.",
+      "$r$ es la tasa por período, como decimal, y $t$ el número de períodos.",
+      "$I$ es el interés y $M$ el monto final."
+     ],
+     "concepto": "En el interés simple, cada período se gana el mismo interés, calculado siempre sobre el capital inicial."
     }
    ],
    "pasos": [
@@ -102,7 +113,13 @@
    "definiciones": [
     {
      "titulo": "Interés compuesto",
-     "contenido": "M=C(1+r)^{t}"
+     "contenido": "M=C(1+r)^{t}",
+     "lectura": [
+      "$C$ es el capital.",
+      "$r$ es la tasa por período, como decimal, y $t$ el número de períodos.",
+      "$M$ es el monto final."
+     ],
+     "concepto": "En el interés compuesto, el interés de cada período se suma al capital y también gana interés."
     }
    ],
    "pasos": [
@@ -148,7 +165,12 @@
    "definiciones": [
     {
      "titulo": "Comparación",
-     "contenido": "M_s=C(1+r\\cdot t)\\qquad M_c=C(1+r)^t"
+     "contenido": "M_s=C(1+r\\cdot t)\\qquad M_c=C(1+r)^t",
+     "lectura": [
+      "$M_s$ es el monto con interés simple y $M_c$ con interés compuesto.",
+      "$C$ es el capital, $r$ la tasa y $t$ el tiempo."
+     ],
+     "concepto": "El interés simple crece de forma lineal, y el compuesto de forma exponencial."
     }
    ],
    "pasos": [
@@ -193,7 +215,13 @@
    "definiciones": [
     {
      "titulo": "Capitalización",
-     "contenido": "M=C\\left(1+\\dfrac{r}{n}\\right)^{n\\cdot t}"
+     "contenido": "M=C\\left(1+\\dfrac{r}{n}\\right)^{n\\cdot t}",
+     "lectura": [
+      "$C$ es el capital y $M$ el monto final.",
+      "$r$ es la tasa anual y $t$ el número de años.",
+      "$n$ es cuántas veces al año se capitalizan los intereses."
+     ],
+     "concepto": "Si el interés se capitaliza varias veces al año, la tasa se divide y los períodos se multiplican."
     }
    ],
    "pasos": [
@@ -239,7 +267,12 @@
    "definiciones": [
     {
      "titulo": "Tasas equivalentes",
-     "contenido": "1+r_{\\text{anual}}=(1+i_{\\text{mensual}})^{12}\\qquad i_{\\text{mensual}}=\\sqrt[12]{1+r_{\\text{anual}}}-1"
+     "contenido": "1+r_{\\text{anual}}=(1+i_{\\text{mensual}})^{12}\\qquad i_{\\text{mensual}}=\\sqrt[12]{1+r_{\\text{anual}}}-1",
+     "lectura": [
+      "$r_{\\text{anual}}$ es la tasa anual.",
+      "$i_{\\text{mensual}}$ es la tasa mensual equivalente."
+     ],
+     "concepto": "Dos tasas son equivalentes si producen el mismo monto en el mismo tiempo."
     }
    ],
    "pasos": [
@@ -284,7 +317,12 @@
    "definiciones": [
     {
      "titulo": "Despejes",
-     "contenido": "t=\\dfrac{\\log\\left(\\frac{M}{C}\\right)}{\\log(1+r)}\\qquad r=\\left(\\dfrac{M}{C}\\right)^{\\frac{1}{t}}-1"
+     "contenido": "t=\\dfrac{\\log\\left(\\frac{M}{C}\\right)}{\\log(1+r)}\\qquad r=\\left(\\dfrac{M}{C}\\right)^{\\frac{1}{t}}-1",
+     "lectura": [
+      "$M$ es el monto y $C$ el capital.",
+      "$r$ es la tasa y $t$ el tiempo."
+     ],
+     "concepto": "Los logaritmos permiten despejar el tiempo en el interés compuesto, y las raíces, la tasa."
     }
    ],
    "pasos": [
@@ -328,7 +366,13 @@
    "definiciones": [
     {
      "titulo": "Valor presente",
-     "contenido": "C=\\dfrac{M}{(1+r)^t}=M(1+r)^{-t}"
+     "contenido": "C=\\dfrac{M}{(1+r)^t}=M(1+r)^{-t}",
+     "lectura": [
+      "$C$ es el valor presente.",
+      "$M$ es el monto que se quiere tener.",
+      "$r$ es la tasa y $t$ el tiempo."
+     ],
+     "concepto": "El valor presente es el dinero que hay que tener hoy para alcanzar un monto en el futuro."
     }
    ],
    "pasos": [
@@ -373,7 +417,13 @@
    "definiciones": [
     {
      "titulo": "Ahorro periódico",
-     "contenido": "M=A\\cdot\\dfrac{(1+i)^n-1}{i}"
+     "contenido": "M=A\\cdot\\dfrac{(1+i)^n-1}{i}",
+     "lectura": [
+      "$M$ es el monto ahorrado.",
+      "$A$ es el depósito de cada período.",
+      "$i$ es la tasa por período y $n$ el número de depósitos."
+     ],
+     "concepto": "En un ahorro periódico, cada depósito gana interés compuesto desde que se hace."
     }
    ],
    "pasos": [
@@ -418,7 +468,13 @@
    "definiciones": [
     {
      "titulo": "Crédito en cuotas",
-     "contenido": "\\text{Cuota}=\\dfrac{C\\cdot i}{1-(1+i)^{-n}}\\qquad\\text{Intereses}=n\\cdot\\text{Cuota}-C"
+     "contenido": "\\text{Cuota}=\\dfrac{C\\cdot i}{1-(1+i)^{-n}}\\qquad\\text{Intereses}=n\\cdot\\text{Cuota}-C",
+     "lectura": [
+      "$C$ es el monto del crédito.",
+      "$i$ es la tasa por período.",
+      "$n$ es el número de cuotas."
+     ],
+     "concepto": "En un crédito en cuotas fijas, cada cuota paga intereses y una parte de la deuda."
     }
    ],
    "pasos": [
@@ -464,7 +520,12 @@
    "definiciones": [
     {
      "titulo": "Comparación",
-     "contenido": "\\text{Costo total}=n\\cdot\\text{Cuota}+\\text{gastos}\\qquad\\text{a menor CAE, crédito más barato}"
+     "contenido": "\\text{Costo total}=n\\cdot\\text{Cuota}+\\text{gastos}\\qquad\\text{a menor CAE, crédito más barato}",
+     "lectura": [
+      "$n$ es el número de cuotas.",
+      "La CAE es la carga anual equivalente: tasa y gastos en un solo porcentaje."
+     ],
+     "concepto": "Para comparar créditos se mira el costo total y la CAE, que incluye intereses y gastos."
     }
    ],
    "pasos": [
@@ -509,7 +570,13 @@
    "definiciones": [
     {
      "titulo": "Rentabilidad real",
-     "contenido": "r_{\\text{real}}=\\dfrac{1+r_{\\text{nominal}}}{1+\\text{inflación}}-1"
+     "contenido": "r_{\\text{real}}=\\dfrac{1+r_{\\text{nominal}}}{1+\\text{inflación}}-1",
+     "lectura": [
+      "$r_{\\text{real}}$ es la rentabilidad real: cuánto aumenta de verdad el poder de compra.",
+      "$r_{\\text{nominal}}$ es la tasa que paga el banco.",
+      "La inflación es cuánto suben los precios."
+     ],
+     "concepto": "La rentabilidad real es lo que de verdad aumenta el dinero después de descontar la inflación."
     }
    ],
    "pasos": [
@@ -553,7 +620,12 @@
    "definiciones": [
     {
      "titulo": "Índices",
-     "contenido": "\\text{Variación}=\\dfrac{\\text{Índice final}}{\\text{Índice inicial}}-1\\qquad\\text{Valor real}=\\dfrac{\\text{Valor nominal}}{\\text{Índice}}\\cdot100"
+     "contenido": "\\text{Variación}=\\dfrac{\\text{Índice final}}{\\text{Índice inicial}}-1\\qquad\\text{Valor real}=\\dfrac{\\text{Valor nominal}}{\\text{Índice}}\\cdot100",
+     "lectura": [
+      "El índice mide cómo cambian los precios respecto de una base de $100$.",
+      "El valor nominal es el monto en pesos de cada momento; el real, en pesos del período base."
+     ],
+     "concepto": "Un índice económico compara precios con un período base, al que se le asigna el valor 100."
     }
    ],
    "pasos": [
@@ -598,7 +670,8 @@
    "definiciones": [
     {
      "titulo": "Pasos",
-     "contenido": "\\text{1) Pregunta.}\\ \\ \\text{2) Datos.}\\ \\ \\text{3) Estrategia.}\\ \\ \\text{4) Comprobación.}"
+     "contenido": "\\text{1) Pregunta.}\\ \\ \\text{2) Datos.}\\ \\ \\text{3) Estrategia.}\\ \\ \\text{4) Comprobación.}",
+     "concepto": "Resolver un problema es pasar de una situación descrita en palabras a una respuesta comprobada, siguiendo estos pasos."
     }
    ],
    "pasos": [

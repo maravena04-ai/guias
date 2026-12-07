@@ -12,7 +12,11 @@
    "definiciones": [
     {
      "titulo": "Complemento",
-     "contenido": "P(A^c)=1-P(A)"
+     "contenido": "P(A^c)=1-P(A)",
+     "lectura": [
+      "$A^c$ es el complemento de $A$."
+     ],
+     "concepto": "El complemento de un evento es que no ocurra; su probabilidad es lo que le falta a la del evento para llegar a 1."
     }
    ],
    "pasos": [
@@ -58,7 +62,12 @@
    "definiciones": [
     {
      "titulo": "Regla aditiva",
-     "contenido": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+     "contenido": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+     "lectura": [
+      "$A\\cup B$ es que ocurra $A$ o $B$.",
+      "$A\\cap B$ es que ocurran ambos."
+     ],
+     "concepto": "La regla aditiva da la probabilidad de que ocurra un evento o el otro, sin contar dos veces lo que comparten."
     }
    ],
    "pasos": [
@@ -104,7 +113,12 @@
    "definiciones": [
     {
      "titulo": "Regla multiplicativa",
-     "contenido": "P(A\\cap B)=P(A)\\cdot P(B)"
+     "contenido": "P(A\\cap B)=P(A)\\cdot P(B)",
+     "lectura": [
+      "$A\\cap B$ es que ocurran $A$ y $B$.",
+      "$A$ y $B$ son eventos independientes."
+     ],
+     "concepto": "Dos eventos son independientes si uno no afecta al otro; la probabilidad de ambos es el producto de sus probabilidades."
     }
    ],
    "pasos": [
@@ -150,7 +164,12 @@
    "definiciones": [
     {
      "titulo": "Eventos dependientes",
-     "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\text{ dado que ocurrió }A)"
+     "contenido": "P(A\\cap B)=P(A)\\cdot P(B\\text{ dado que ocurrió }A)",
+     "lectura": [
+      "$P(A\\cap B)$ es la probabilidad de que ocurran ambos.",
+      "$P(B$ dado que ocurrió $A)$ es la probabilidad de $B$ sabiendo que ya ocurrió $A$."
+     ],
+     "concepto": "Dos eventos son dependientes si lo que pasa en el primero cambia la probabilidad del segundo."
     }
    ],
    "pasos": [
@@ -197,7 +216,8 @@
    "definiciones": [
     {
      "titulo": "Árbol",
-     "contenido": "P(\\text{evento})=\\sum\\left(\\text{producto de cada camino favorable}\\right)"
+     "contenido": "P(\\text{evento})=\\sum\\left(\\text{producto de cada camino favorable}\\right)",
+     "concepto": "En un diagrama de árbol, la probabilidad de un evento es la suma de las probabilidades de sus caminos favorables."
     }
    ],
    "pasos": [
@@ -245,7 +265,12 @@
    "definiciones": [
     {
      "titulo": "Tabla de Galton",
-     "contenido": "P(\\text{casillero }k)=\\dfrac{\\text{caminos con }k\\text{ pasos a la derecha}}{2^n}"
+     "contenido": "P(\\text{casillero }k)=\\dfrac{\\text{caminos con }k\\text{ pasos a la derecha}}{2^n}",
+     "lectura": [
+      "$n$ es el número de filas de clavos.",
+      "$k$ es cuántas veces la bolita va hacia la derecha."
+     ],
+     "concepto": "En la tabla de Galton, la probabilidad de cada casillero depende de cuántos caminos llegan a él."
     }
    ],
    "pasos": [
@@ -291,7 +316,11 @@
    "definiciones": [
     {
      "titulo": "Al menos uno",
-     "contenido": "P(\\text{al menos uno})=1-P(\\text{ninguno})"
+     "contenido": "P(\\text{al menos uno})=1-P(\\text{ninguno})",
+     "lectura": [
+      "«Al menos uno» es que ocurra una vez o más; «ninguno» es lo contrario."
+     ],
+     "concepto": "La probabilidad de que ocurra al menos una vez se calcula restando a 1 la probabilidad de que no ocurra ninguna."
     }
    ],
    "pasos": [

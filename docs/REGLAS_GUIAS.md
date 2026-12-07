@@ -178,3 +178,17 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     instrucción pasa con su fila a la página siguiente. En la vista previa web, si ningún grupo empieza con una fila
     que quepa al pie, se adelanta una fila que sí quepa, con su instrucción repetida. (`editorial._ejercicios`,
     `generador_plantilla.html`, `adelanta`)
+27. **Ninguna fórmula queda suelta** (pedido del docente, 04-12-2026). Cada recuadro de fórmula sigue este orden:
+    **primero una frase que define el concepto** (campo `concepto`; «no defines nada, das la fórmula y después
+    explicas»), **después la fórmula** y **al final** una línea natural por cada símbolo. Es decir, cada recuadro
+    lleva debajo de la fórmula una línea natural por cada símbolo («$a$ es cuánto se mueve el punto en horizontal»), sin
+    párrafos ni «¿por qué?» (el docente lo pidió así: «quiero que sea natural»). Las lecturas
+    están en `herramientas/fabricas/lecturas_formulas.json` (se escriben con `lecturas_formulas.py`); una fórmula nueva
+    se agrega con su lectura. Un recuadro que repite la fórmula de una definición no se muestra dos veces. La vista
+    previa web usa la misma teoría ampliada que el PDF. Vale en **todos los formatos**: teórico-práctica del generador
+    (`editorial.py`), fichas y teoría por nivel (`latex.py`, macro `\recuadrol`), recetas `guia_tp` (`guia_tp.py`) y los
+    datos de la app (`exportar_app.py`: `definicion_lectura`, `recordemos_lectura`, `recuadro.lectura`).
+28. **Generador: nombre de la guía y editor de preguntas** (04-12-2026). El paso «Tipo de guía» propone un título
+    referencial que el docente puede cambiar (en la planificación cada clase conserva su título). En la vista previa,
+    «Elegir…» abre un panel con 5 preguntas de la misma temática y tipo que no están en la guía (primero las de la
+    misma instrucción), con filtro de dificultad y «Ver otras 5» sin repetir las ya mostradas.

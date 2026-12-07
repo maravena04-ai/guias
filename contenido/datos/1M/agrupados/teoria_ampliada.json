@@ -12,7 +12,13 @@
    "definiciones": [
     {
      "titulo": "Amplitud y marca de clase",
-     "contenido": "A=L_s-L_i\\qquad x_i=\\dfrac{L_i+L_s}{2}"
+     "contenido": "A=L_s-L_i\\qquad x_i=\\dfrac{L_i+L_s}{2}",
+     "lectura": [
+      "$A$ es la amplitud del intervalo.",
+      "$L_i$ y $L_s$ son el límite inferior y el superior.",
+      "$x_i$ es la marca de clase."
+     ],
+     "concepto": "La amplitud es el ancho de un intervalo, y la marca de clase es su punto medio."
     }
    ],
    "pasos": [
@@ -61,7 +67,12 @@
    "definiciones": [
     {
      "titulo": "Columnas de la tabla",
-     "contenido": "\\text{Intervalo}\\ \\mid\\ x_i\\ \\mid\\ f_i\\ \\mid\\ F_i"
+     "contenido": "\\text{Intervalo}\\ \\mid\\ x_i\\ \\mid\\ f_i\\ \\mid\\ F_i",
+     "lectura": [
+      "$x_i$ es la marca de clase.",
+      "$f_i$ es la frecuencia absoluta y $F_i$ la acumulada."
+     ],
+     "concepto": "Una tabla de datos agrupados organiza los datos en intervalos, con su marca de clase y sus frecuencias."
     }
    ],
    "pasos": [
@@ -107,7 +118,13 @@
    "definiciones": [
     {
      "titulo": "Media de datos agrupados",
-     "contenido": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}"
+     "contenido": "\\bar x=\\dfrac{\\sum x_i\\cdot f_i}{n}",
+     "lectura": [
+      "$\\bar x$ es la media.",
+      "$x_i$ es la marca de clase de cada intervalo y $f_i$ su frecuencia.",
+      "$n$ es el total de datos y $\\sum$ significa «suma de»."
+     ],
+     "concepto": "La media de datos agrupados se calcula usando la marca de clase como representante de cada intervalo."
     }
    ],
    "pasos": [
@@ -155,7 +172,14 @@
    "definiciones": [
     {
      "titulo": "Moda y mediana",
-     "contenido": "Mo=L+\\dfrac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}\\cdot A\\qquad Me=L+\\dfrac{\\frac{n}{2}-F_a}{f_m}\\cdot A"
+     "contenido": "Mo=L+\\dfrac{f_m-f_a}{(f_m-f_a)+(f_m-f_b)}\\cdot A\\qquad Me=L+\\dfrac{\\frac{n}{2}-F_a}{f_m}\\cdot A",
+     "lectura": [
+      "$L$ es el límite inferior del intervalo de la moda o de la mediana.",
+      "$A$ es la amplitud y $f_m$ la frecuencia de ese intervalo.",
+      "$f_a$ y $f_b$ son las frecuencias del intervalo anterior y del siguiente.",
+      "$F_a$ es la frecuencia acumulada anterior y $n$ el total de datos."
+     ],
+     "concepto": "En datos agrupados, la moda y la mediana se estiman dentro del intervalo donde están."
     }
    ],
    "pasos": [
@@ -202,7 +226,13 @@
    "definiciones": [
     {
      "titulo": "Medida de posición",
-     "contenido": "P=L+\\dfrac{k\\cdot\\frac{n}{K}-F_a}{f_i}\\cdot A"
+     "contenido": "P=L+\\dfrac{k\\cdot\\frac{n}{K}-F_a}{f_i}\\cdot A",
+     "lectura": [
+      "$K$ es en cuántas partes se dividen los datos y $k$ cuál se busca.",
+      "$L$ es el límite inferior del intervalo donde cae esa posición.",
+      "$F_a$ es la frecuencia acumulada anterior, $f_i$ la frecuencia del intervalo y $A$ su amplitud."
+     ],
+     "concepto": "Los cuartiles y percentiles de datos agrupados se estiman dentro del intervalo que contiene su posición."
     }
    ],
    "pasos": [
@@ -250,7 +280,11 @@
    "definiciones": [
     {
      "titulo": "Asimetría",
-     "contenido": "\\text{cola a la derecha: }\\bar x>Me\\qquad\\text{cola a la izquierda: }\\bar x<Me"
+     "contenido": "\\text{cola a la derecha: }\\bar x>Me\\qquad\\text{cola a la izquierda: }\\bar x<Me",
+     "lectura": [
+      "$\\bar x$ es la media y $Me$ la mediana."
+     ],
+     "concepto": "Un gráfico es asimétrico cuando se alarga hacia un lado; esa cola mueve la media en esa dirección."
     }
    ],
    "pasos": [
