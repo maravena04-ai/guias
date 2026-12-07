@@ -591,7 +591,7 @@ def s10_mayor(r):
 def s10_dinero(r):
     q = r.choice([F(1, 4), F(3, 4), F(2, 5)])
     return S(f"¿Cuántos pesos son ${t(q)}$ de $\\$1{{.}}000$?", f"$\\${num(int(q * 1000))}$",
-             [(f"$\\${q.numerator * 100}$", "toma el numerador como centenas"), (f"$\\${int(1000 / q.denominator)}$", "olvida multiplicar por el numerador"), (f"$\\${1000 - int(q * 1000)}$", "da lo que falta")],
+             [(f"$\\${q.numerator * 100 + 5}$" if q.numerator * 100 in (int(1000 / q.denominator), 1000 - int(q * 1000)) else f"$\\${q.numerator * 100}$", "toma el numerador como centenas"), (f"$\\${int(1000 / q.denominator)}$", "olvida multiplicar por el numerador"), (f"$\\${q.numerator}{q.denominator}0$", "junta numerador y denominador")],
              f"${num(float(q))}\\cdot1000$.", "B")
 
 

@@ -205,12 +205,6 @@ def e6_texto(r):
     return E("Escribe el número que se obtiene.", f"${a}$ veces $10^5$ más ${b}$ veces $10^0$", f"$\\ro{{{num(a * 10 ** 5 + b)}}}$", "B")
 
 
-def e6_distancia(r):
-    a, b = r.randint(1, 9), r.randint(1, 9)
-    return E("Compón el número que expresa la distancia y responde.", f"La distancia de la Tierra a la Luna es aproximadamente $3\\cdot10^5+8\\cdot10^4$ km." if r.random() < 0.5 else f"Un estadio tiene ${a}\\cdot10^4+{b}\\cdot10^3$ asientos.",
-             "$\\ro{380{.}000}$ km" if False else None, "B", "Modelar", "problema_rutinario") if False else None
-
-
 def e6_falta(r):
     a, b, c = r.randint(1, 9), r.randint(1, 9), r.randint(1, 9)
     n = a * 10 ** 4 + b * 10 ** 2 + c
@@ -415,7 +409,7 @@ PLANTILLAS = {
     3: {"sm": [s3_cual, s3_expr, s3_porque]},
     4: {"ej": [e4_posicion, e4_forma, e4_cifra, e4_mayor, e4_suma, e4_cuantos_mil, e4_redondea, e4_cuantas, e4_cambia, e4_dos_cifras, e4_lugar]},
     5: {"ej": [e5_decimal, e5_dos_formas, e5_ceros, e5_desde_texto, e5_grande, e5_cuenta, e5_dinero, e5_error], "sm": [s5_dinero]},
-    6: {"ej": [e6_texto, e6_mayor, e6_desorden, e6_falta, e6_suma_dos, e6_distancia], "sm": [s6_texto, s6_mayor, s6_desorden, s6_falta]},
+    6: {"ej": [e6_texto, e6_mayor, e6_desorden, e6_falta, e6_suma_dos], "sm": [s6_texto, s6_mayor, s6_desorden, s6_falta]},
     7: {"ej": [e7_contexto, e7_mueve, e7_falta], "sm": [s7_coma, s7_contexto, s7_cual, s7_falta, s7_error]},
     8: {"ej": [e8_unidades, e8_contexto, e8_mueve, e8_mm, e8_falta, e8_error], "sm": [s8_unidades, s8_coma, s8_falta]},
     11: {"ej": [e11_estandar, e11_lee, e11_escribe, e11_contexto, e11_compara, e11_ordena, e11_veces, e11_error], "sm": [s11_escribe, s11_veces]},

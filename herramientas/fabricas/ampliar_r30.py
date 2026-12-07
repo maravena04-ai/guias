@@ -197,6 +197,7 @@ def ampliar(c):
 
 
 if __name__ == "__main__":
+    os.environ["R30_ESCRIBIR"] = "1"
     pedidos = set(sys.argv[1:])
     for c in catalogo_completo(RAIZ)["contenidos"]:
         if c.get("carpeta") and (not pedidos or c["id"] in pedidos):

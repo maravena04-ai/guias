@@ -245,7 +245,7 @@ def s3_uno(r):
 def s3_contexto(r):
     p, n = r.choice([(50, 18000), (25, 12000), (10, 35000)])
     return S(f"Un producto de ${plata(n)}$ tiene ${pc(p)}$ de descuento. ¿Cuánto se descuenta?", f"${plata(int(p * n / 100))}$",
-             [(f"${plata(n - int(p * n / 100))}$", "da el precio final"), (f"${plata(p * 100)}$", "usa el porcentaje como pesos"), (f"${plata(n // p)}$", "divide por el porcentaje")], "", "B", "Modelar")
+             [(f"${plata(n - int(p * n / 100))}$", "da el precio final"), (f"${plata(p * 100)}$", "usa el porcentaje como pesos"), (f"${plata(n // p)}$", "divide por el porcentaje")], "Se calcula el porcentaje del precio.", "B", "Modelar")
 
 
 def s3_verifica(r):
@@ -288,7 +288,7 @@ def e4_iva(r):
 def s4_propina(r):
     n = r.choice([12000, 18000, 24000])
     return S(f"La cuenta fue ${plata(n)}$ y se deja $10\\%$ de propina. ¿Cuánto se paga en total?", f"${plata(n + n // 10)}$",
-             [(f"${plata(n // 10)}$", "da solo la propina"), (f"${plata(n - n // 10)}$", "resta la propina"), (f"${plata(n + 1000)}$", "suma mil pesos")], "", "B", "Modelar")
+             [(f"${plata(n // 10)}$", "da solo la propina"), (f"${plata(n - n // 10)}$", "resta la propina"), (f"${plata(n + 1000)}$", "suma mil pesos")], "Se calcula el porcentaje del precio.", "B", "Modelar")
 
 
 def s4_cinco(r):
@@ -355,7 +355,7 @@ def e5_fraccion(r):
 def s5_contexto(r):
     p, n = r.choice([(35, 40), (12, 250), (45, 120)])
     return S(f"En un colegio de ${n}$ estudiantes, el ${pc(p)}$ almuerza en el casino. ¿Cuántos almuerzan en el casino?", f"${num(p * n / 100)}$",
-             [(f"${num(n - p * n / 100)}$", "da los que no almuerzan"), (f"${num(p * n / 10)}$", "divide por 10"), (f"${num(n / p, 1)}$", "divide por el porcentaje")], "", "M", "Modelar")
+             [(f"${num(n - p * n / 100)}$", "da los que no almuerzan"), (f"${num(p * n / 10)}$", "divide por 10"), (f"${num(n / p, 1)}$", "divide por el porcentaje")], "Se plantea la proporción con $100$.", "M", "Modelar")
 
 
 def s5_dos(r):
@@ -400,25 +400,25 @@ def e6_tabla_inv(r):
 def s6_razon(r):
     a, b = r.choice([(3, 5), (7, 20), (9, 25), (1, 8)])
     return S(f"Si ${a}$ de cada ${b}$ personas usa lentes, ¿qué porcentaje usa lentes?", f"${pc(a * 100 / b)}$",
-             [(f"${pc(a)}$", "usa el número como porcentaje"), (f"${pc(round(b * 100 / a, 1))}$", "invierte la razón"), (f"${pc(b - a)}$", "resta")], "", "M")
+             [(f"${pc(a)}$", "usa el número como porcentaje"), (f"${pc(round(b * 100 / a, 1))}$", "invierte la razón"), (f"${pc(b - a)}$", "resta")], "Se plantea la proporción con $100$.", "M")
 
 
 def s6_tabla(r):
     v, p = r.choice([(30, 20), (45, 15), (12, 40)])
     return S(f"Si el ${pc(p)}$ de una cantidad es ${v}$, ¿cuál es el $100\\%$?", f"${num(v * 100 / p)}$",
-             [(f"${num(v * p / 100)}$", "multiplica por el porcentaje"), (f"${v + 100 - p}$", "suma lo que falta al 100"), (f"${v * p}$", "multiplica sin dividir")], "", "M")
+             [(f"${num(v * p / 100)}$", "multiplica por el porcentaje"), (f"${v + 100 - p}$", "suma lo que falta al 100"), (f"${v * p}$", "multiplica sin dividir")], "Se plantea la proporción con $100$.", "M")
 
 
 def s6_receta(r):
     p, tot = r.choice([(20, 500), (25, 800), (40, 1200)])
     return S(f"Una mezcla de ${tot}$ g tiene ${pc(p)}$ de harina. ¿Cuántos gramos de harina tiene?", f"${num(tot * p / 100)}$ g",
-             [(f"${num(tot - tot * p / 100)}$ g", "da lo que no es harina"), (f"${p}$ g", "usa el porcentaje como gramos"), (f"${num(tot / p)}$ g", "divide por el porcentaje")], "", "B", "Modelar")
+             [(f"${num(tot - tot * p / 100)}$ g", "da lo que no es harina"), (f"${p}$ g", "usa el porcentaje como gramos"), (f"${num(tot / p)}$ g", "divide por el porcentaje")], "Se calcula el porcentaje del precio.", "B", "Modelar")
 
 
 def s6_lluvia(r):
     a, tot = r.choice([(12, 48), (18, 72)])
     return S(f"Llovió ${a}$ de ${tot}$ días. ¿Qué porcentaje de los días llovió?", f"${pc(a * 100 / tot)}$",
-             [(f"${pc(a)}$", "usa los días como porcentaje"), (f"${pc(100 - a * 100 / tot)}$", "da los días sin lluvia"), (f"${pc(tot - a)}$", "resta")], "", "M", "Modelar")
+             [(f"${pc(a)}$", "usa los días como porcentaje"), (f"${pc(100 - a * 100 / tot)}$", "da los días sin lluvia"), (f"${pc(tot - a)}$", "resta")], "Se plantea la proporción con $100$.", "M", "Modelar")
 
 
 # 07 · qué porcentaje es
@@ -486,12 +486,12 @@ def e9_error(r):
 def s9_crecio(r):
     a, b = r.choice([(40, 60), (25, 75), (50, 120)])
     return S(f"Una planta creció de ${a}$ cm a ${b}$ cm. ¿Qué porcentaje de la altura inicial es la altura actual?", f"${pc(b * 100 / a)}$",
-             [(f"${pc((b - a) * 100 / a)}$", "da el aumento"), (f"${pc(round(a * 100 / b, 1))}$", "invierte"), (f"${pc(b - a)}$", "resta")], "", "M", "Modelar")
+             [(f"${pc((b - a) * 100 / a)}$", "da el aumento"), (f"${pc(round(a * 100 / b, 1))}$", "invierte"), (f"${pc(b - a)}$", "resta")], "Se plantea la proporción con $100$.", "M", "Modelar")
 
 
 def s9_decimal(r):
     p = r.choice([150, 250, 0.5])
-    return S(f"¿Qué número decimal es ${pc(p)}$?", f"${num(p / 100)}$", [(f"${num(p / 10)}$", "divide por 10"), (f"${num(p)}$", "no divide"), (f"${num(p / 1000)}$", "divide por 1.000")], "", "B")
+    return S(f"¿Qué número decimal es ${pc(p)}$?", f"${num(p / 100)}$", [(f"${num(p / 10)}$", "divide por 10"), (f"${num(p)}$", "no divide"), (f"${num(p / 1000)}$", "divide por 1.000")], "Se divide por $100$.", "B")
 
 
 def s9_comision(r):
@@ -538,7 +538,7 @@ def s10_frac(r):
 def s10_dif(r):
     a, b = r.choice([(35, 28), (60, 45), (18, 12)])
     return S(f"En una encuesta, el ${pc(a)}$ prefiere la opción A y el ${pc(b)}$ la B. ¿Cuántos puntos porcentuales más tiene A?", f"${a - b}$",
-             [(f"${a + b}$", "suma"), (f"${num(round(a * 100 / b - 100, 1))}$", "calcula el porcentaje de aumento"), (f"${100 - a}$", "resta de 100")], "", "B", "Argumentar")
+             [(f"${a + b}$", "suma"), (f"${num(round(a * 100 / b - 100, 1))}$", "calcula el porcentaje de aumento"), (f"${100 - a}$", "resta de 100")], "Se restan los porcentajes.", "B", "Argumentar")
 
 
 def s10_mismo(r):

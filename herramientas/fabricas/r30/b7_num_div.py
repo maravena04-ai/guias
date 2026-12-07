@@ -440,7 +440,7 @@ def s6_suma(r):
 def s6_siguiente(r):
     p = r.choice([2, 3])
     return S(f"En la criba, después de tachar los múltiplos de ${p}$, ¿cuál es el siguiente número que queda sin tachar?", f"${3 if p == 2 else 5}$",
-             [(f"${4 if p == 2 else 4}$", "no ve que ya está tachado"), (f"${p * p}$", "da el primer múltiplo que se tacha"), (f"${p + 2 if p == 3 else 9}$", "salta un primo")],
+             [("$4$", "no ve que ya está tachado"), ("$9$", "toma un múltiplo de 3"), (f"${5 if p == 2 else 7}$", "salta un primo")],
              "El siguiente no tachado es primo.", "B")
 
 
@@ -510,7 +510,7 @@ def s7_tres(r):
     a, b, c = r.choice([(12, 18, 30), (8, 12, 20), (16, 24, 40)])
     d = [x for x in divisores(a) if b % x == 0 and c % x == 0]
     return S(f"¿Cuál es el conjunto de divisores comunes de ${a}$, ${b}$ y ${c}$?", f"$\\{{{lista(d)}\\}}$",
-             [(f"$\\{{{lista([x for x in divisores(a) if b % x == 0])}\\}}$", f"no revisa el ${c}$"), (f"$\\{{{lista(d[1:])}\\}}$", "olvida el $1$"), (f"$\\{{{lista(d + [max(d) * 2])}\\}}$", "incluye un número que no divide a todos")],
+             [(f"$\\{{{lista(divisores(a))}\\}}$", f"da solo los divisores de ${a}$"), (f"$\\{{{lista(d[1:])}\\}}$", "olvida el $1$"), (f"$\\{{{lista(d + [max(d) * 2])}\\}}$", "incluye un número que no divide a todos")],
              "Se revisan los tres números.", "A")
 
 
