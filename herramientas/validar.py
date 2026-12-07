@@ -6,7 +6,8 @@ Estructura (si falla, es ERROR y el contenido no pasa a la app):
   3. Cada contenido de numeros.json corresponde a una celda de progresion.json, con la misma fase.
   4. dificultad, actividad y tipo usan solo valores de sus listas cerradas (curriculo/listas.json).
   5. Cada ítem de selección múltiple tiene 4 alternativas distintas, una clave y un error escrito para cada distractor.
-  6. El texto solo usa comandos LaTeX permitidos, y cada figura citada existe en figuras/ (.tex y .svg).
+  6. El texto solo usa comandos LaTeX permitidos, y cada figura citada existe en figuras/ (.tex y .svg). Todo signo %
+     va escrito \\% (en LaTeX un % solo borra el resto de la línea: el texto sale cortado o la guía no compila).
 Cobertura (si falla, es AVISO para el docente):
   7. Cada subtema tiene definición (o recuadro) y al menos 2 ejemplos en teoria.json. El subtema de resolución de
      problemas (tipo "problemas") no necesita definición y le basta 1 ejemplo resuelto en 4 pasos. (Auditoría D05)
@@ -114,6 +115,8 @@ def revisar_latex(inf, donde, reg, permitidos, entornos):
             inf.error(6, donde + ruta, "llaves desbalanceadas")
         if (s.count("$") - s.count("\\$")) % 2:
             inf.error(6, donde + ruta, "cantidad impar de $")
+        if re.search(r"(?<!\\)%", s):
+            inf.error(6, donde + ruta, "signo % sin escribir como \\% (corta el texto en el PDF)")
 
 
 def main():
