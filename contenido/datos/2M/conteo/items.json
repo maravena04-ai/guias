@@ -820,7 +820,7 @@
    "id": "2M-EST-COMB-SM47",
    "subtema": "2M-EST-COMB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿De cuántas formas pueden ordenarse $5$ corredores en la línea de partida?",
    "alternativas": [
     "$25$",
@@ -848,6 +848,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -888,7 +894,7 @@
    "id": "2M-EST-COMB-SM03",
    "subtema": "2M-EST-COMB-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "¿De cuántas formas se pueden sentar $6$ personas alrededor de una mesa redonda?",
    "alternativas": [
     "$720$",
@@ -914,6 +920,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "A"
    }
   },
   {
@@ -1055,7 +1067,7 @@
    "id": "2M-EST-COMB-SM17",
    "subtema": "2M-EST-COMB-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántas palabras distintas se forman con todas las letras de PAPA?",
    "alternativas": [
     "$6$",
@@ -1082,13 +1094,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "2M-EST-COMB-SM35",
    "subtema": "2M-EST-COMB-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántas palabras distintas se forman con todas las letras de SALSA?",
    "alternativas": [
     "$120$",
@@ -1115,13 +1133,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "2M-EST-COMB-SM39",
    "subtema": "2M-EST-COMB-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántas palabras distintas se forman con todas las letras de COCO?",
    "alternativas": [
     "$24$",
@@ -1148,6 +1172,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -3657,7 +3687,7 @@
    "id": "2M-EST-COMB-SM26",
    "subtema": "2M-EST-COMB-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "¿De cuántas formas se pueden elegir $3$ personas de un grupo de $9$ para una comisión?",
    "alternativas": [
     "$504$",
@@ -3684,6 +3714,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "A"
    }
   },
   {
@@ -5219,6 +5255,1025 @@
    }
   },
   {
+   "id": "2M-EST-COMB-SM233",
+   "subtema": "2M-EST-COMB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Josefa calculó de cuántas formas se elige un grupo de $2$ estudiantes entre $6$ para una comisión:\\newline Paso 1: En una comisión no importa el orden.\\newline Paso 2: Se usan variaciones: $V=30$\\newline Paso 3: Hay $30$ formas\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "el error está en el paso 2: si no importa el orden se usan combinaciones: $\\binom{6}{2}=15$",
+    "C": "el error está en el paso 2: si no importa el orden se usan combinaciones: $\\binom{6}{2}=15$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-EST-COMB-SM234",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de formar claves de $4$ dígitos distintos?",
+   "alternativas": [
+    "Variación (importa el orden)",
+    "Combinación (no importa el orden)",
+    "Permutación",
+    "Principio aditivo (sumar casos)"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "no distingue si importa el orden",
+    "C": "elige una técnica que no corresponde",
+    "D": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM235",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $13$ personas se elige al azar una comisión de $2$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{1}{\\binom{13}{2}}$",
+    "$\\dfrac{1}{13}$",
+    "$\\dfrac{\\binom{12}{1}}{\\binom{13}{2}}$",
+    "$\\dfrac{\\binom{12}{2}}{\\binom{13}{2}}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta una sola comisión favorable",
+    "B": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM236",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de elegir $5$ cartas de un mazo?",
+   "alternativas": [
+    "Permutación",
+    "Variación (importa el orden)",
+    "Principio aditivo (sumar casos)",
+    "Combinación (no importa el orden)"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no distingue si importa el orden",
+    "B": "elige una técnica que no corresponde",
+    "C": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM237",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $15$ personas se elige al azar una comisión de $2$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{1}{\\binom{15}{2}}$",
+    "$\\dfrac{1}{15}$",
+    "$\\dfrac{\\binom{14}{1}}{\\binom{15}{2}}$",
+    "$\\dfrac{\\binom{14}{2}}{\\binom{15}{2}}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta una sola comisión favorable",
+    "B": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM238",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de ordenar $n$ libros distintos en un estante?",
+   "alternativas": [
+    "Combinación (no importa el orden)",
+    "Variación (importa el orden)",
+    "Principio aditivo (sumar casos)",
+    "Permutación"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no distingue si importa el orden",
+    "B": "elige una técnica que no corresponde",
+    "C": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM239",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $15$ personas se elige al azar una comisión de $3$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{\\binom{14}{2}}{\\binom{15}{3}}$",
+    "$\\dfrac{1}{\\binom{15}{3}}$",
+    "$\\dfrac{1}{15}$",
+    "$\\dfrac{\\binom{14}{3}}{\\binom{15}{3}}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta una sola comisión favorable",
+    "C": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM240",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de sentar a $n$ personas en una fila?",
+   "alternativas": [
+    "Variación (importa el orden)",
+    "Permutación",
+    "Combinación (no importa el orden)",
+    "Principio aditivo (sumar casos)"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "no distingue si importa el orden",
+    "C": "elige una técnica que no corresponde",
+    "D": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM241",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $6$ personas se elige al azar una comisión de $3$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{1}{\\binom{6}{3}}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{\\binom{5}{2}}{\\binom{6}{3}}$",
+    "$\\dfrac{\\binom{5}{3}}{\\binom{6}{3}}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "cuenta una sola comisión favorable",
+    "B": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM242",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $8$ personas se elige al azar una comisión de $3$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{1}{\\binom{8}{3}}$",
+    "$\\dfrac{\\binom{7}{2}}{\\binom{8}{3}}$",
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{\\binom{7}{3}}{\\binom{8}{3}}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "cuenta una sola comisión favorable",
+    "C": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM243",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de elegir $3$ delegados iguales entre $n$ estudiantes?",
+   "alternativas": [
+    "Variación (importa el orden)",
+    "Permutación",
+    "Principio aditivo (sumar casos)",
+    "Combinación (no importa el orden)"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no distingue si importa el orden",
+    "B": "elige una técnica que no corresponde",
+    "C": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM244",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $9$ personas se elige al azar una comisión de $2$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{\\binom{8}{1}}{\\binom{9}{2}}$",
+    "$\\dfrac{1}{\\binom{9}{2}}$",
+    "$\\dfrac{1}{9}$",
+    "$\\dfrac{\\binom{8}{2}}{\\binom{9}{2}}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta una sola comisión favorable",
+    "C": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM245",
+   "subtema": "2M-EST-COMB-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué técnica de conteo modela la situación de elegir presidente, secretario y tesorero entre $n$ socios?",
+   "alternativas": [
+    "Combinación (no importa el orden)",
+    "Permutación",
+    "Principio aditivo (sumar casos)",
+    "Variación (importa el orden)"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no distingue si importa el orden",
+    "B": "elige una técnica que no corresponde",
+    "C": "elige una técnica que no corresponde"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_tecnica"
+  },
+  {
+   "id": "2M-EST-COMB-SM246",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "De un grupo de $10$ personas se elige al azar una comisión de $4$ integrantes. Ana está en el grupo. ¿Qué expresión da la probabilidad de que Ana quede en la comisión?",
+   "alternativas": [
+    "$\\dfrac{\\binom{9}{3}}{\\binom{10}{4}}$",
+    "$\\dfrac{1}{\\binom{10}{4}}$",
+    "$\\dfrac{1}{10}$",
+    "$\\dfrac{\\binom{9}{4}}{\\binom{10}{4}}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "cuenta una sola comisión favorable",
+    "C": "olvida que se eligen varios",
+    "D": "cuenta las comisiones sin Ana"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "comb_comision"
+  },
+  {
+   "id": "2M-EST-COMB-SM247",
+   "subtema": "2M-EST-COMB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «¿Cuántos grupos de $3$ estudiantes se pueden formar con $5$ estudiantes?» y marcó $125$. ¿Qué error cometió?",
+   "alternativas": [
+    "Considera el orden.",
+    "Multiplica $n$ por $k$.",
+    "Permite repeticiones y orden.",
+    "Permite repetir."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM96"
+  },
+  {
+   "id": "2M-EST-COMB-SM248",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Benjamín respondió esta pregunta: «En un concurso hay $10$ finalistas. ¿De cuántas maneras se pueden asignar el primer, segundo y tercer lugar?» y marcó $120$. ¿Qué error cometió?",
+   "alternativas": [
+    "Permite repetir.",
+    "Usa combinaciones.",
+    "Usa cuatro lugares.",
+    "Ordena a todos los candidatos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM209"
+  },
+  {
+   "id": "2M-EST-COMB-SM249",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «En una carrera de $8$ atletas, ¿de cuántas formas se puede formar el podio (1.°, 2.° y 3.°)?» y marcó $24$. ¿Qué error cometió?",
+   "alternativas": [
+    "No considera el orden.",
+    "Permite repetir atletas.",
+    "Usa combinación.",
+    "Calcula $3!\\cdot4$."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM05"
+  },
+  {
+   "id": "2M-EST-COMB-SM250",
+   "subtema": "2M-EST-COMB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «¿De cuántas formas pueden ordenarse $5$ corredores en la línea de partida?» y marcó $15$. ¿Qué error cometió?",
+   "alternativas": [
+    "Suma $1+\\dots+5$.",
+    "Eleva al cuadrado.",
+    "Cuenta corredores.",
+    "Deja fijo al arquero."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM47"
+  },
+  {
+   "id": "2M-EST-COMB-SM251",
+   "subtema": "2M-EST-COMB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «¿Cuántos grupos de $3$ estudiantes se pueden formar con $6$ estudiantes?» y marcó $120$. ¿Qué error cometió?",
+   "alternativas": [
+    "Permite repeticiones y orden.",
+    "Considera el orden.",
+    "Multiplica $n$ por $k$.",
+    "Permite repetir."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM86"
+  },
+  {
+   "id": "2M-EST-COMB-SM252",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Fernanda respondió esta pregunta: «Un grupo tiene $4$ mujeres y $5$ hombres. Se eligen $2$ personas al azar. ¿Cuál es la probabilidad de que ambas sean mujeres?» y marcó $\\dfrac{16}{81}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Considera una sola elección.",
+    "Mezcla orden y no orden.",
+    "Supone que hay reposición.",
+    "Divide por el total de personas."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM108"
+  },
+  {
+   "id": "2M-EST-COMB-SM253",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «En un concurso de $9$ participantes se premia al 1.° y al 2.° lugar. ¿De cuántas formas?» y marcó $36$. ¿Qué error cometió?",
+   "alternativas": [
+    "Permite repetir.",
+    "No considera el orden.",
+    "Suma los lugares.",
+    "Permite que una persona tenga dos cargos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM36"
+  },
+  {
+   "id": "2M-EST-COMB-SM254",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «En un curso de $8$ candidatos se elige presidente, secretario y tesorero. ¿De cuántas formas puede hacerse?» y marcó $512$. ¿Qué error cometió?",
+   "alternativas": [
+    "No considera el orden de los cargos.",
+    "Ordena a todos los candidatos.",
+    "Permite que una persona tenga dos cargos.",
+    "Permite repetir."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM72"
+  },
+  {
+   "id": "2M-EST-COMB-SM255",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «En un curso de $9$ candidatos se elige presidente y secretario. ¿De cuántas formas puede hacerse?» y marcó $36$. ¿Qué error cometió?",
+   "alternativas": [
+    "Permite que una persona tenga dos cargos.",
+    "Ordena a todos los candidatos.",
+    "Permite repetir.",
+    "No considera el orden de los cargos."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM78"
+  },
+  {
+   "id": "2M-EST-COMB-SM256",
+   "subtema": "2M-EST-COMB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «¿De cuántas maneras se pueden elegir $4$ sabores de helado entre $5$ disponibles?» y marcó $20$. ¿Qué error cometió?",
+   "alternativas": [
+    "Multiplica $n$ por $k$.",
+    "Considera el orden.",
+    "Permite repeticiones y orden.",
+    "Cuenta dos veces."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM79"
+  },
+  {
+   "id": "2M-EST-COMB-SM257",
+   "subtema": "2M-EST-COMB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Catalina respondió esta pregunta: «Un grupo tiene $6$ mujeres y $4$ hombres. Se eligen $2$ personas al azar. ¿Cuál es la probabilidad de que ambas sean mujeres?» y marcó $\\dfrac{9}{25}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Considera una sola elección.",
+    "Mezcla orden y no orden.",
+    "Supone que hay reposición.",
+    "Usa un total con orden y repetición."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM120"
+  },
+  {
+   "id": "2M-EST-COMB-SM258",
+   "subtema": "2M-EST-COMB-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «¿De cuántas maneras se pueden elegir $2$ sabores de helado entre $9$ disponibles?» y marcó $81$. ¿Qué error cometió?",
+   "alternativas": [
+    "Permite repeticiones y orden.",
+    "Considera el orden.",
+    "Multiplica $n$ por $k$.",
+    "Cuenta solo las de hombres."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM80"
+  },
+  {
+   "id": "2M-EST-COMB-SM259",
+   "subtema": "2M-EST-COMB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Joaquín respondió esta pregunta: «¿De cuántas formas se pueden ordenar $5$ libros distintos en un estante?» y marcó $5$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula $5^2$.",
+    "Cuenta los libros.",
+    "Suma $1+2+3+4+5$.",
+    "Solo dos puestos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM02"
+  },
+  {
+   "id": "2M-EST-COMB-SM260",
+   "subtema": "2M-EST-COMB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Agustín respondió esta pregunta: «¿Cuántas palabras distintas se forman con todas las letras de COCO?» y marcó $24$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cuenta las letras.",
+    "Divide por un solo factorial.",
+    "Eleva al cuadrado.",
+    "No considera letras repetidas."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM39"
+  },
+  {
+   "id": "2M-EST-COMB-SM261",
+   "subtema": "2M-EST-COMB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Catalina respondió esta pregunta: «¿Cuántas palabras distintas se forman con todas las letras de PAPA?» y marcó $12$. ¿Qué error cometió?",
+   "alternativas": [
+    "No considera letras repetidas.",
+    "Divide por un solo factorial.",
+    "Cuenta las letras.",
+    "Eleva al cuadrado."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM17"
+  },
+  {
+   "id": "2M-EST-COMB-SM262",
+   "subtema": "2M-EST-COMB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «En un curso de $12$ candidatos se elige presidente y secretario. ¿De cuántas formas puede hacerse?» y marcó $144$. ¿Qué error cometió?",
+   "alternativas": [
+    "No considera el orden de los cargos.",
+    "Ordena a todos los candidatos.",
+    "Permite repetir atletas.",
+    "Permite que una persona tenga dos cargos."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-EST-COMB-SM75"
+  },
+  {
    "id": "2M-EST-COMB-VF06",
    "subtema": "2M-EST-COMB-01",
    "tipo": "verdadero_falso",
@@ -6081,39 +7136,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "2M-EST-COMB-SM233",
-   "subtema": "2M-EST-COMB-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Josefa calculó de cuántas formas se elige un grupo de $2$ estudiantes entre $6$ para una comisión:\\newline Paso 1: En una comisión no importa el orden.\\newline Paso 2: Se usan variaciones: $V=30$\\newline Paso 3: Hay $30$ formas\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "el error está en el paso 2: si no importa el orden se usan combinaciones: $\\binom{6}{2}=15$",
-    "C": "el error está en el paso 2: si no importa el orden se usan combinaciones: $\\binom{6}{2}=15$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

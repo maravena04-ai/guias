@@ -2631,7 +2631,7 @@
    "id": "8B-GEO-PIT-SM41",
    "subtema": "8B-GEO-PIT-06",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Un trapecio isósceles tiene bases $16$ y $10$ y lados no paralelos de $5$. ¿Cuánto mide su altura?\\\\[[fig:8B-GEO-PIT-FSM41]]",
    "alternativas": [
     "$3$",
@@ -2658,6 +2658,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -2703,7 +2709,7 @@
    "id": "8B-GEO-PIT-SM201",
    "subtema": "8B-GEO-PIT-06",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Un paralelepípedo tiene $6$ cm de largo, $2$ cm de ancho y $3$ cm de alto. ¿Cuánto mide su diagonal $D$?\\\\[[fig:8B-GEO-PIT-DOC001]]",
    "alternativas": [
     "$7$ cm",
@@ -2731,6 +2737,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4160,7 +4172,7 @@
    "id": "8B-GEO-PIT-SM48",
    "subtema": "8B-GEO-PIT-07",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Una rampa sube $1$ m en un recorrido horizontal de $7$ m. ¿Cuánto mide aproximadamente la rampa?\\\\[[fig:8B-GEO-PIT-FSM48]]",
    "alternativas": [
     "$8$ m",
@@ -4188,6 +4200,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4467,6 +4485,955 @@
    }
   },
   {
+   "id": "8B-GEO-PIT-SM211",
+   "subtema": "8B-GEO-PIT-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía calculó un cateto de un triángulo rectángulo con hipotenusa $13$ y el otro cateto $5$:\\newline Paso 1: $x^2+5^2=13^2$\\newline Paso 2: $x^2=169+25$\\newline Paso 3: $x=\\sqrt{194}$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "el error está en el paso 2: se debe restar: $x^2=169-25=144$",
+    "C": "el error está en el paso 2: se debe restar: $x^2=169-25=144$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-GEO-PIT-SM212",
+   "subtema": "8B-GEO-PIT-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de un triángulo de lados $6$, $8$ y $10$ cm:\\newline I) Es un triángulo rectángulo.\\newline II) El lado mayor mide $10$ cm.\\newline III) Su perímetro es $25$ cm.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo I y II",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-GEO-PIT-SM213",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un poste de $8$ m se afirma con un cable desde su punta hasta un punto del suelo a $6$ m de su base. ¿Cuánto mide el cable?",
+   "alternativas": [
+    "$14$ m",
+    "$10$ m",
+    "$\\sqrt{28}$ m",
+    "$100$ m"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma los catetos",
+    "C": "resta los cuadrados",
+    "D": "olvida sacar la raíz"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-GEO-PIT-SM214",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $5$ m se apoya en un muro con su base a $3$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{5^2+3^2}$",
+    "$5-3$",
+    "$\\sqrt{5-3}$",
+    "$\\sqrt{5^2-3^2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma los cuadrados como si buscara la hipotenusa",
+    "B": "resta las medidas",
+    "C": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM215",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una cancha rectangular mide $100$ m por $60$ m. ¿Qué expresión da la distancia en diagonal de una esquina a la opuesta?",
+   "alternativas": [
+    "$100+60$",
+    "$\\sqrt{100^2-60^2}$",
+    "$\\sqrt{100^2+60^2}$",
+    "$\\sqrt{100+60}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma los lados",
+    "B": "resta los cuadrados",
+    "D": "saca raíz de la suma sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_cancha"
+  },
+  {
+   "id": "8B-GEO-PIT-SM216",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $80$ cm de ancho y $60$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$\\sqrt{80^2+60^2}$",
+    "$80+60$",
+    "$\\sqrt{80^2-60^2}$",
+    "$\\dfrac{80+60}{2}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma los lados",
+    "C": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM217",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $7$ m se apoya en un muro con su base a $2$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{7^2+2^2}$",
+    "$7-2$",
+    "$\\sqrt{7^2-2^2}$",
+    "$\\sqrt{7-2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma los cuadrados como si buscara la hipotenusa",
+    "B": "resta las medidas",
+    "D": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM218",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una cancha rectangular mide $60$ m por $25$ m. ¿Qué expresión da la distancia en diagonal de una esquina a la opuesta?",
+   "alternativas": [
+    "$60+25$",
+    "$\\sqrt{60^2-25^2}$",
+    "$\\sqrt{60+25}$",
+    "$\\sqrt{60^2+25^2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma los lados",
+    "B": "resta los cuadrados",
+    "C": "saca raíz de la suma sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_cancha"
+  },
+  {
+   "id": "8B-GEO-PIT-SM219",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $48$ cm de ancho y $36$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$\\sqrt{48^2+36^2}$",
+    "$48+36$",
+    "$\\sqrt{48^2-36^2}$",
+    "$\\dfrac{48+36}{2}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma los lados",
+    "C": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM220",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $13$ m se apoya en un muro con su base a $5$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{13^2+5^2}$",
+    "$13-5$",
+    "$\\sqrt{13-5}$",
+    "$\\sqrt{13^2-5^2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma los cuadrados como si buscara la hipotenusa",
+    "B": "resta las medidas",
+    "C": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM221",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $40$ cm de ancho y $30$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$40+30$",
+    "$\\sqrt{40^2-30^2}$",
+    "$\\sqrt{40^2+30^2}$",
+    "$\\dfrac{40+30}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma los lados",
+    "B": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM222",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $8$ m se apoya en un muro con su base a $3$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{8^2+3^2}$",
+    "$8-3$",
+    "$\\sqrt{8-3}$",
+    "$\\sqrt{8^2-3^2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma los cuadrados como si buscara la hipotenusa",
+    "B": "resta las medidas",
+    "C": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM223",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $120$ cm de ancho y $90$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$120+90$",
+    "$\\sqrt{120^2-90^2}$",
+    "$\\sqrt{120^2+90^2}$",
+    "$\\dfrac{120+90}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma los lados",
+    "B": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM224",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una cancha rectangular mide $24$ m por $18$ m. ¿Qué expresión da la distancia en diagonal de una esquina a la opuesta?",
+   "alternativas": [
+    "$\\sqrt{24^2+18^2}$",
+    "$24+18$",
+    "$\\sqrt{24^2-18^2}$",
+    "$\\sqrt{24+18}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma los lados",
+    "C": "resta los cuadrados",
+    "D": "saca raíz de la suma sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_cancha"
+  },
+  {
+   "id": "8B-GEO-PIT-SM225",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $6$ m se apoya en un muro con su base a $2$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{6^2+2^2}$",
+    "$6-2$",
+    "$\\sqrt{6-2}$",
+    "$\\sqrt{6^2-2^2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma los cuadrados como si buscara la hipotenusa",
+    "B": "resta las medidas",
+    "C": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM226",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $64$ cm de ancho y $48$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$64+48$",
+    "$\\sqrt{64^2-48^2}$",
+    "$\\sqrt{64^2+48^2}$",
+    "$\\dfrac{64+48}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma los lados",
+    "B": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM227",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una escalera de $10$ m se apoya en un muro con su base a $6$ m del muro. ¿Qué expresión da la altura que alcanza en el muro?",
+   "alternativas": [
+    "$\\sqrt{10^2-6^2}$",
+    "$\\sqrt{10^2+6^2}$",
+    "$10-6$",
+    "$\\sqrt{10-6}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma los cuadrados como si buscara la hipotenusa",
+    "C": "resta las medidas",
+    "D": "saca raíz de la diferencia sin elevar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_escalera"
+  },
+  {
+   "id": "8B-GEO-PIT-SM228",
+   "subtema": "8B-GEO-PIT-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una pantalla rectangular mide $72$ cm de ancho y $54$ cm de alto. ¿Qué expresión da la medida de su diagonal?",
+   "alternativas": [
+    "$72+54$",
+    "$\\sqrt{72^2+54^2}$",
+    "$\\sqrt{72^2-54^2}$",
+    "$\\dfrac{72+54}{2}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma los lados",
+    "C": "resta los cuadrados",
+    "D": "promedia los lados"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pit_tele"
+  },
+  {
+   "id": "8B-GEO-PIT-SM229",
+   "subtema": "8B-GEO-PIT-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «En el triángulo rectángulo, $a=8$ cm y $b=7$ cm. ¿Cuánto mide la hipotenusa $c$?» y marcó $113\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q021]]",
+   "alternativas": [
+    "Suma los catetos.",
+    "No extrae la raíz.",
+    "No eleva los catetos.",
+    "Copia un cateto."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM62"
+  },
+  {
+   "id": "8B-GEO-PIT-SM230",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Florencia respondió esta pregunta: «Un paralelepípedo tiene $6$ cm de largo, $2$ cm de ancho y $3$ cm de alto. ¿Cuánto mide su diagonal $D$?» y marcó $11$ cm. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-DOC001]]",
+   "alternativas": [
+    "Usa solo el largo y el ancho y suma mal.",
+    "Toma el largo.",
+    "Calcula el perímetro.",
+    "Suma las tres dimensiones."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM201"
+  },
+  {
+   "id": "8B-GEO-PIT-SM231",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Agustín respondió esta pregunta: «Las diagonales de un rombo miden $6$ cm y $8$ cm. ¿Cuánto mide su lado $\\ell$?» y marcó $10\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q007]]",
+   "alternativas": [
+    "Promedia las diagonales.",
+    "Calcula el perímetro.",
+    "No usa la mitad de las diagonales.",
+    "Suma las medidas."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM115"
+  },
+  {
+   "id": "8B-GEO-PIT-SM232",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Emilia respondió esta pregunta: «Las diagonales de un rombo miden $12$ cm y $16$ cm. ¿Cuánto mide su lado $\\ell$?» y marcó $20\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q007]]",
+   "alternativas": [
+    "No usa la mitad de las diagonales.",
+    "Promedia las diagonales.",
+    "Calcula el perímetro.",
+    "Suma dos lados."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM112"
+  },
+  {
+   "id": "8B-GEO-PIT-SM233",
+   "subtema": "8B-GEO-PIT-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Emilia respondió esta pregunta: «En el triángulo rectángulo, $a=5$ cm y $b=12$ cm. ¿Cuánto mide la hipotenusa $c$?» y marcó $\\sqrt{119}\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q015]]",
+   "alternativas": [
+    "Resta los cuadrados.",
+    "Suma los catetos.",
+    "No extrae la raíz.",
+    "Error decimal."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM53"
+  },
+  {
+   "id": "8B-GEO-PIT-SM234",
+   "subtema": "8B-GEO-PIT-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Valentina respondió esta pregunta: «¿Cuánto mide la altura $h$ de un triángulo equilátero de lado $3$ cm?» y marcó $1{,}5\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q009]]",
+   "alternativas": [
+    "No divide por $2$.",
+    "Da la mitad del lado.",
+    "Usa la diagonal del cuadrado.",
+    "Da la mitad de la base."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM82"
+  },
+  {
+   "id": "8B-GEO-PIT-SM235",
+   "subtema": "8B-GEO-PIT-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «En el triángulo rectángulo, $a=1$ cm y $b=5$ cm. ¿Cuánto mide la hipotenusa $c$?» y marcó $6\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q023]]",
+   "alternativas": [
+    "No extrae la raíz.",
+    "No eleva los catetos.",
+    "Resta los cuadrados.",
+    "Suma los catetos."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM63"
+  },
+  {
+   "id": "8B-GEO-PIT-SM236",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «¿Cuánto mide la diagonal $d$ de un cuadrado de lado $a=9$ cm?» y marcó $18\\text{ cm}$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-Q004]]",
+   "alternativas": [
+    "No extrae la raíz.",
+    "Suma los lados dentro de la raíz.",
+    "Suma dos lados.",
+    "Suma las medidas."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM93"
+  },
+  {
+   "id": "8B-GEO-PIT-SM237",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Tomás respondió esta pregunta: «En el triángulo $ABC$, $\\overline{CD}$ es la altura sobre el lado $\\overline{AB}$. Se sabe que $AD=6$ cm, $DB=15$ cm y $CD=8$ cm. ¿Cuál es el perímetro del triángulo $ABC$?» y marcó $84$ cm. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-DOC002]]",
+   "alternativas": [
+    "Calcula el área.",
+    "Olvida el lado $\\overline{AB}$.",
+    "Usa $CD$ como un lado.",
+    "Da la proyección."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM202"
+  },
+  {
+   "id": "8B-GEO-PIT-SM238",
+   "subtema": "8B-GEO-PIT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Martín respondió esta pregunta: «La cara lateral de una rampa tiene forma de triángulo rectángulo. Su base horizontal mide $24$ dm y la superficie inclinada mide $26$ dm. ¿Cuál es el área de la cara lateral?» y marcó $312$ dm$^2$. ¿Qué error cometió?\\\\[[fig:8B-GEO-PIT-DOC003]]",
+   "alternativas": [
+    "Divide dos veces por $2$.",
+    "Usa la hipotenusa como altura y $10$ como base.",
+    "Suma los lados dentro de la raíz.",
+    "Multiplica $24\\cdot26$ y divide por $2$."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-GEO-PIT-SM203"
+  },
+  {
    "id": "8B-GEO-PIT-VF02",
    "subtema": "8B-GEO-PIT-01",
    "tipo": "verdadero_falso",
@@ -4706,7 +5673,7 @@
    "id": "8B-GEO-PIT-VF13",
    "subtema": "8B-GEO-PIT-04",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El triángulo de lados $2$, $3$ y $4$ es rectángulo.",
    "valor": false,
    "justificacion": "$4+9=13\\neq16$.",
@@ -4724,6 +5691,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5306,105 +6279,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-GEO-PIT-SM211",
-   "subtema": "8B-GEO-PIT-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Sofía calculó un cateto de un triángulo rectángulo con hipotenusa $13$ y el otro cateto $5$:\\newline Paso 1: $x^2+5^2=13^2$\\newline Paso 2: $x^2=169+25$\\newline Paso 3: $x=\\sqrt{194}$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "el error está en el paso 2: se debe restar: $x^2=169-25=144$",
-    "C": "el error está en el paso 2: se debe restar: $x^2=169-25=144$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-GEO-PIT-SM212",
-   "subtema": "8B-GEO-PIT-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de un triángulo de lados $6$, $8$ y $10$ cm:\\newline I) Es un triángulo rectángulo.\\newline II) El lado mayor mide $10$ cm.\\newline III) Su perímetro es $25$ cm.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo I y II",
-    "Solo I y III",
-    "I, II y III"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-GEO-PIT-SM213",
-   "subtema": "8B-GEO-PIT-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Un poste de $8$ m se afirma con un cable desde su punta hasta un punto del suelo a $6$ m de su base. ¿Cuánto mide el cable?",
-   "alternativas": [
-    "$14$ m",
-    "$10$ m",
-    "$\\sqrt{28}$ m",
-    "$100$ m"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "suma los catetos",
-    "C": "resta los cuadrados",
-    "D": "olvida sacar la raíz"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

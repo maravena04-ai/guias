@@ -3310,7 +3310,7 @@
    "id": "7B-EST-PROB-SM208",
    "subtema": "7B-EST-PROB-04",
    "tipo": "seleccion_multiple",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "En una encuesta a $120$ estudiantes sobre su música preferida, el $15\\%$ eligió clásica, el $15\\%$ reggaetón, el $25\\%$ rock y el $45\\%$ pop. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que prefiera rock o pop?",
    "alternativas": [
     "$\\dfrac{3}{10}$",
@@ -3339,6 +3339,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Representar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
    }
   },
   {
@@ -3823,7 +3829,7 @@
    "id": "7B-EST-PROB-SM83",
    "subtema": "7B-EST-PROB-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "Se lanza una moneda ($C$: cara, $S$: sello) y luego se hace un segundo experimento; el diagrama de árbol muestra todos los resultados, que son igualmente probables. ¿Cuál es la probabilidad de obtener $C$ y luego $3$?\\\\[[fig:7B-EST-PROB-P011]]",
    "alternativas": [
     "$\\dfrac{1}{5}$",
@@ -3853,6 +3859,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Representar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4467,6 +4479,794 @@
    }
   },
   {
+   "id": "7B-EST-PROB-SM211",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "En una caja hay $3$ dulces de frutilla, $2$ de menta y $3$ de limón. Si se saca uno al azar, ¿cuál es la probabilidad de que no sea de menta?",
+   "alternativas": [
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{6}{2}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "calcula la probabilidad de menta",
+    "C": "divide por los casos desfavorables",
+    "D": "supone que los tres sabores son igual de probables"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM212",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Una bolsa tiene $2$ bolitas rojas y $4$ azules. Se saca una al azar:\\newline I) $P(\\text{roja})=\\dfrac{2}{6}$\\newline II) $P(\\text{roja})+P(\\text{azul})=1$\\newline III) Es más probable sacar roja que azul.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo III",
+    "Solo I y II",
+    "I, II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM213",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $8$ bolitas blancas, $7$ verdes y $5$ azules. ¿Qué expresión da la probabilidad de sacar al azar una bolita blancas?",
+   "alternativas": [
+    "$\\dfrac{8}{7+5}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{8+7+5}{8}$",
+    "$\\dfrac{8}{8+7+5}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "C": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM214",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $4$ bolitas negras, $4$ azules y $2$ rojas. ¿Qué expresión da la probabilidad de sacar al azar una bolita negras?",
+   "alternativas": [
+    "$\\dfrac{4}{4+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{4+4+2}{4}$",
+    "$\\dfrac{4}{4+4+2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "C": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM215",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $4$ bolitas amarillas, $4$ azules y $6$ rojas. ¿Qué expresión da la probabilidad de sacar al azar una bolita amarillas?",
+   "alternativas": [
+    "$\\dfrac{4}{4+6}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{4}{4+4+6}$",
+    "$\\dfrac{4+4+6}{4}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM216",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $8$ bolitas verdes, $8$ amarillas y $2$ rojas. ¿Qué expresión da la probabilidad de sacar al azar una bolita verdes?",
+   "alternativas": [
+    "$\\dfrac{8}{8+2}$",
+    "$\\dfrac{8}{8+8+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{8+8+2}{8}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM217",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $7$ bolitas negras, $7$ amarillas y $3$ azules. ¿Qué expresión da la probabilidad de sacar al azar una bolita negras?",
+   "alternativas": [
+    "$\\dfrac{7}{7+3}$",
+    "$\\dfrac{7}{7+7+3}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{7+7+3}{7}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM218",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $2$ bolitas verdes, $8$ negras y $4$ rojas. ¿Qué expresión da la probabilidad de sacar al azar una bolita verdes?",
+   "alternativas": [
+    "$\\dfrac{2}{2+8+4}$",
+    "$\\dfrac{2}{8+4}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2+8+4}{2}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM219",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $9$ bolitas amarillas, $7$ azules y $5$ blancas. ¿Qué expresión da la probabilidad de sacar al azar una bolita amarillas?",
+   "alternativas": [
+    "$\\dfrac{9}{7+5}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{9+7+5}{9}$",
+    "$\\dfrac{9}{9+7+5}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "C": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM220",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $5$ bolitas verdes, $9$ amarillas y $5$ blancas. ¿Qué expresión da la probabilidad de sacar al azar una bolita verdes?",
+   "alternativas": [
+    "$\\dfrac{5}{9+5}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{5}{5+9+5}$",
+    "$\\dfrac{5+9+5}{5}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM221",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $2$ bolitas rojas, $5$ blancas y $2$ negras. ¿Qué expresión da la probabilidad de sacar al azar una bolita rojas?",
+   "alternativas": [
+    "$\\dfrac{2}{5+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2+5+2}{2}$",
+    "$\\dfrac{2}{2+5+2}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "C": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM222",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $5$ bolitas amarillas, $6$ verdes y $2$ blancas. ¿Qué expresión da la probabilidad de sacar al azar una bolita amarillas?",
+   "alternativas": [
+    "$\\dfrac{5}{5+6+2}$",
+    "$\\dfrac{5}{6+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{5+6+2}{5}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM223",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $2$ bolitas blancas, $4$ azules y $2$ negras. ¿Qué expresión da la probabilidad de sacar al azar una bolita blancas?",
+   "alternativas": [
+    "$\\dfrac{2}{4+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{2+4+2}$",
+    "$\\dfrac{2+4+2}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM224",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $6$ bolitas rojas, $5$ amarillas y $2$ azules. ¿Qué expresión da la probabilidad de sacar al azar una bolita rojas?",
+   "alternativas": [
+    "$\\dfrac{6}{5+2}$",
+    "$\\dfrac{6}{6+5+2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{6+5+2}{6}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM225",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $5$ bolitas blancas, $5$ azules y $1$ amarillas. ¿Qué expresión da la probabilidad de sacar al azar una bolita blancas?",
+   "alternativas": [
+    "$\\dfrac{5}{5+1}$",
+    "$\\dfrac{5}{5+5+1}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{5+5+1}{5}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "C": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM226",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una bolsa tiene $6$ bolitas amarillas, $5$ azules y $1$ blancas. ¿Qué expresión da la probabilidad de sacar al azar una bolita amarillas?",
+   "alternativas": [
+    "$\\dfrac{6}{5+1}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{6+5+1}{6}$",
+    "$\\dfrac{6}{6+5+1}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "C": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
+   }
+  },
+  {
+   "id": "7B-EST-PROB-SM227",
+   "subtema": "7B-EST-PROB-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Una bolsa tiene $2$ bolitas negras, $6$ azules y $6$ amarillas. ¿Qué expresión da la probabilidad de sacar al azar una bolita negras?",
+   "alternativas": [
+    "$\\dfrac{2}{6+6}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{2}{2+6+6}$",
+    "$\\dfrac{2+6+6}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por las otras bolitas",
+    "B": "considera que los tres colores son igual de probables",
+    "D": "invierte la fracción"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_bolsa"
+  },
+  {
+   "id": "7B-EST-PROB-SM228",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 3?» y marcó $\\dfrac{1}{9}$. ¿Qué error cometió?\\\\[[fig:7B-EST-PROB-P007]]",
+   "alternativas": [
+    "Divide por los lanzamientos en que no salió esa cara.",
+    "Da la probabilidad teórica en vez de la frecuencia relativa.",
+    "Da la frecuencia absoluta.",
+    "Supone dos resultados equiprobables."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-PROB-SM52"
+  },
+  {
+   "id": "7B-EST-PROB-SM229",
+   "subtema": "7B-EST-PROB-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «Se lanzó un dado 50 veces y el gráfico muestra cuántas veces salió cada cara. ¿Cuál es la frecuencia relativa de la cara 5?» y marcó $\\dfrac{1}{6}$. ¿Qué error cometió?\\\\[[fig:7B-EST-PROB-Q003]]",
+   "alternativas": [
+    "Da la frecuencia absoluta.",
+    "Divide por los lanzamientos en que no salió esa cara.",
+    "Divide al revés.",
+    "Da la probabilidad teórica en vez de la frecuencia relativa."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-PROB-SM85"
+  },
+  {
+   "id": "7B-EST-PROB-SM230",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Matías respondió esta pregunta: «El gráfico muestra cuántas bolitas de cada color hay en una caja. Se saca una al azar. ¿Cuál es la probabilidad de que sea amarilla?» y marcó $\\dfrac{7}{13}$. ¿Qué error cometió?\\\\[[fig:7B-EST-PROB-Q027]]",
+   "alternativas": [
+    "Supone que cada color tiene la misma probabilidad.",
+    "Calcula la probabilidad de no sacar ese color.",
+    "Divide por las bolitas de los otros colores.",
+    "Divide al revés."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-PROB-SM107"
+  },
+  {
+   "id": "7B-EST-PROB-SM231",
+   "subtema": "7B-EST-PROB-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «Se gira una vez la ruleta de sectores iguales. ¿Cuál es la probabilidad, en porcentaje, de obtener un número impar?» y marcó $40\\%$. ¿Qué error cometió?\\\\[[fig:7B-EST-PROB-P002]]",
+   "alternativas": [
+    "Calcula el porcentaje del evento contrario.",
+    "Usa los casos favorables como porcentaje.",
+    "Considera un solo sector.",
+    "Convierte mal la fracción a porcentaje."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-PROB-SM77"
+  },
+  {
+   "id": "7B-EST-PROB-SM232",
+   "subtema": "7B-EST-PROB-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «La ruleta tiene sectores iguales y se gira una vez. ¿Cuál es la probabilidad de obtener un múltiplo de 3?» y marcó $\\dfrac{3}{7}$. ¿Qué error cometió?\\\\[[fig:7B-EST-PROB-P013]]",
+   "alternativas": [
+    "Calcula la probabilidad de no obtenerlo.",
+    "Divide los favorables por los desfavorables.",
+    "Considera un solo caso favorable.",
+    "Supone que cada color tiene la misma probabilidad."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-EST-PROB-SM74"
+  },
+  {
    "id": "7B-EST-PROB-VF01",
    "subtema": "7B-EST-PROB-01",
    "tipo": "verdadero_falso",
@@ -4656,7 +5456,7 @@
    "id": "7B-EST-PROB-VF02",
    "subtema": "7B-EST-PROB-03",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "Si una chinche puede caer de dos formas, la probabilidad de cada una es $\\dfrac12$.",
    "valor": false,
    "justificacion": "Las dos formas no son igualmente probables; Laplace no aplica.",
@@ -4672,6 +5472,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5130,7 +5936,7 @@
    "id": "7B-EST-PROB-TP01",
    "subtema": "7B-EST-PROB-04",
    "tipo": "terminos_pareados",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "Relaciona cada probabilidad con su porcentaje.",
    "columna_a": [
     "$\\dfrac14$",
@@ -5163,6 +5969,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "B"
    }
   },
   {
@@ -5311,78 +6123,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM211",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "En una caja hay $3$ dulces de frutilla, $2$ de menta y $3$ de limón. Si se saca uno al azar, ¿cuál es la probabilidad de que no sea de menta?",
-   "alternativas": [
-    "$\\dfrac{3}{4}$",
-    "$\\dfrac{1}{4}$",
-    "$\\dfrac{6}{2}$",
-    "$\\dfrac{1}{3}$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "calcula la probabilidad de menta",
-    "C": "divide por los casos desfavorables",
-    "D": "supone que los tres sabores son igual de probables"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-EST-PROB-SM212",
-   "subtema": "7B-EST-PROB-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Una bolsa tiene $2$ bolitas rojas y $4$ azules. Se saca una al azar:\\newline I) $P(\\text{roja})=\\dfrac{2}{6}$\\newline II) $P(\\text{roja})+P(\\text{azul})=1$\\newline III) Es más probable sacar roja que azul.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo III",
-    "Solo I y II",
-    "I, II y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   }
  ]

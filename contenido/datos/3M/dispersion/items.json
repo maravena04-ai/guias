@@ -1146,7 +1146,7 @@
    "id": "3M-EST-DISP-SM02",
    "subtema": "3M-EST-DISP-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Los datos $2$, $4$, $6$, $8$ tienen media $5$. Su desviación media es:",
    "alternativas": [
     "$0$",
@@ -1172,13 +1172,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "3M-EST-DISP-SM17",
    "subtema": "3M-EST-DISP-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "La desviación media de $2$, $4$, $4$, $6$ y $9$ (media $5$) es:",
    "alternativas": [
     "$2$",
@@ -1205,6 +1211,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -1244,7 +1256,7 @@
    "id": "3M-EST-DISP-SM21",
    "subtema": "3M-EST-DISP-02",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "La desviación media de $11$, $15$, $7$, $13$ y $9$ (media $11$) es:",
    "alternativas": [
     "$2{,}4$",
@@ -1271,6 +1283,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4063,7 +4081,7 @@
    "id": "3M-EST-DISP-SM81",
    "subtema": "3M-EST-DISP-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "El gráfico muestra la frecuencia de cada valor. ¿Cuál es la desviación estándar de los datos (dividiendo por $n$)?\\\\[[fig:3M-EST-DISP-P016]]",
    "alternativas": [
     "$9$",
@@ -4092,19 +4110,13 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "A"
    }
   },
   {
    "id": "3M-EST-DISP-SM82",
    "subtema": "3M-EST-DISP-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "El gráfico muestra la frecuencia de cada valor. ¿Cuál es la desviación estándar de los datos (dividiendo por $n$)?\\\\[[fig:3M-EST-DISP-P022]]",
    "alternativas": [
     "$3$",
@@ -4133,19 +4145,13 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "A"
    }
   },
   {
    "id": "3M-EST-DISP-SM83",
    "subtema": "3M-EST-DISP-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "A",
    "enunciado": "El gráfico muestra la frecuencia de cada valor. ¿Cuál es la desviación estándar de los datos (dividiendo por $n$)?\\\\[[fig:3M-EST-DISP-P027]]",
    "alternativas": [
     "$2$",
@@ -4174,12 +4180,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "A"
    }
   },
   {
@@ -5451,6 +5451,718 @@
    }
   },
   {
+   "id": "3M-EST-DISP-SM236",
+   "subtema": "3M-EST-DISP-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina calculó la varianza de $1, 3, 5, 7$:\\newline Paso 1: $\\bar x=4$\\newline Paso 2: Desviaciones al cuadrado: $9, 1, 1, 9$\\newline Paso 3: $\\sigma^2=\\sqrt{\\dfrac{20}{4}}$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: la varianza no lleva raíz: $\\sigma^2=5$",
+    "B": "el error está en el paso 3: la varianza no lleva raíz: $\\sigma^2=5$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "3M-EST-DISP-SM237",
+   "subtema": "3M-EST-DISP-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de las medidas de dispersión:\\newline I) La desviación estándar es la raíz de la varianza.\\newline II) La varianza puede ser negativa.\\newline III) Si todos los datos son iguales, la desviación es $0$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo I y III",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "3M-EST-DISP-SM238",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $5$ g y la B, $11$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango",
+    "Elegir la de menor desviación estándar: la A"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "C": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM239",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $4$ g y la B, $11$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango",
+    "Elegir la de menor desviación estándar: la A"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "C": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM240",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $2$ g y la B, $10$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de menor desviación estándar: la A",
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM241",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $5$ g y la B, $8$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango",
+    "Elegir la de menor desviación estándar: la A"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "C": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM242",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $2$ g y la B, $8$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "Elegir la de menor desviación estándar: la A",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM243",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $2$ g y la B, $7$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Elegir la de menor desviación estándar: la A",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM244",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $4$ g y la B, $8$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de menor desviación estándar: la A",
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM245",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $5$ g y la B, $9$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de menor desviación estándar: la A",
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM246",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $3$ g y la B, $9$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Elegir la de menor desviación estándar: la A",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM247",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $3$ g y la B, $10$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "Elegir la de menor desviación estándar: la A",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM248",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $5$ g y la B, $12$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango",
+    "Elegir la de menor desviación estándar: la A"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "C": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM249",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $6$ g y la B, $12$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de menor desviación estándar: la A",
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM250",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $2$ g y la B, $12$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "Elegir la de menor desviación estándar: la A",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM251",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $4$ g y la B, $10$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Elegir la de menor desviación estándar: la A",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "C": "no lee que las medias son iguales",
+    "D": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM252",
+   "subtema": "3M-EST-DISP-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos máquinas llenan bolsas con la misma media. La A tiene desviación estándar $6$ g y la B, $9$ g. Para elegir la más regular, ¿qué criterio corresponde usar?",
+   "alternativas": [
+    "Elegir la de mayor desviación estándar: la B",
+    "Comparar las medias, porque son distintas",
+    "No se puede decidir sin conocer el rango",
+    "Elegir la de menor desviación estándar: la A"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "confunde regularidad con dispersión",
+    "B": "no lee que las medias son iguales",
+    "C": "cree que el rango es indispensable"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "disp_regular"
+  },
+  {
+   "id": "3M-EST-DISP-SM253",
+   "subtema": "3M-EST-DISP-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «Los diagramas muestran los datos de dos grupos con la misma media. ¿Qué grupo tiene mayor desviación estándar?» y marcó El grupo B, porque sus datos están más alejados de la media.. ¿Qué error cometió?\\\\[[fig:3M-EST-DISP-P026]]",
+   "alternativas": [
+    "Cree que igual media implica igual dispersión.",
+    "Confunde cuál grupo está más concentrado.",
+    "Confunde la moda con la dispersión.",
+    "Divide la media por la desviación."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:3M-EST-DISP-SM88"
+  },
+  {
+   "id": "3M-EST-DISP-SM254",
+   "subtema": "3M-EST-DISP-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Tomás respondió esta pregunta: «Cada punto del diagrama es un dato. ¿Cuál es el rango?» y marcó $2$. ¿Qué error cometió?\\\\[[fig:3M-EST-DISP-P007]]",
+   "alternativas": [
+    "Da el valor máximo.",
+    "Cuenta los datos.",
+    "Resta las frecuencias.",
+    "Calcula el rango en vez del rango intercuartílico."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:3M-EST-DISP-SM55"
+  },
+  {
+   "id": "3M-EST-DISP-SM255",
+   "subtema": "3M-EST-DISP-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Benjamín respondió esta pregunta: «Cada punto del diagrama es un dato. ¿Cuál es la varianza de los datos (dividiendo por $n$)?» y marcó $2{,}33$. ¿Qué error cometió?\\\\[[fig:3M-EST-DISP-Q008]]",
+   "alternativas": [
+    "Calcula la desviación media.",
+    "Calcula la desviación estándar.",
+    "Cree que no cambia.",
+    "Divide por $n-1$."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:3M-EST-DISP-SM109"
+  },
+  {
+   "id": "3M-EST-DISP-SM256",
+   "subtema": "3M-EST-DISP-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Agustín respondió esta pregunta: «Cinco emprendimientos invirtieron $12$, $15$, $18$, $20$ y $25$ mil dólares. ¿Cuál es la desviación respecto de la media del dato $12$?» y marcó $6$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el signo.",
+    "Invierte el signo.",
+    "Usa otra media.",
+    "Calcula la varianza."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:3M-EST-DISP-SM207"
+  },
+  {
    "id": "3M-EST-DISP-VF06",
    "subtema": "3M-EST-DISP-01",
    "tipo": "verdadero_falso",
@@ -6294,72 +7006,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "3M-EST-DISP-SM236",
-   "subtema": "3M-EST-DISP-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Catalina calculó la varianza de $1, 3, 5, 7$:\\newline Paso 1: $\\bar x=4$\\newline Paso 2: Desviaciones al cuadrado: $9, 1, 1, 9$\\newline Paso 3: $\\sigma^2=\\sqrt{\\dfrac{20}{4}}$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: la varianza no lleva raíz: $\\sigma^2=5$",
-    "B": "el error está en el paso 3: la varianza no lleva raíz: $\\sigma^2=5$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "3M-EST-DISP-SM237",
-   "subtema": "3M-EST-DISP-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de las medidas de dispersión:\\newline I) La desviación estándar es la raíz de la varianza.\\newline II) La varianza puede ser negativa.\\newline III) Si todos los datos son iguales, la desviación es $0$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo I y III",
-    "Solo II y III",
-    "I, II y III"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

@@ -3131,7 +3131,7 @@
    "id": "8B-EST-POS-SM218",
    "subtema": "8B-EST-POS-03",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "La tabla muestra los libros leídos por $20$ estudiantes en abril. ¿Cuál es el tercer cuartil? \\newline $\\begin{array}{|c|c|}\\hline \\text{Libros} & \\text{Frecuencia} \\\\ \\hline 3 & 2 \\\\ \\hline 4 & 3 \\\\ \\hline 5 & 4 \\\\ \\hline 6 & 5 \\\\ \\hline 7 & 3 \\\\ \\hline 8 & 2 \\\\ \\hline 9 & 1 \\\\ \\hline\\end{array}$ \\newline ",
    "alternativas": [
     "$6$",
@@ -3160,12 +3160,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4570,7 +4564,7 @@
    "id": "8B-EST-POS-SM208",
    "subtema": "8B-EST-POS-04",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "En un diagrama de cajón de las notas de un examen, el mínimo es $3{,}0$, $Q_1=4{,}5$, la mediana es $5{,}2$, $Q_3=6{,}0$ y el máximo es $7{,}0$. ¿Qué se puede concluir?",
    "alternativas": [
     "La distribución es simétrica porque la mediana coincide con el promedio.",
@@ -4599,12 +4593,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Representar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4681,7 +4669,7 @@
    "id": "8B-EST-POS-SM221",
    "subtema": "8B-EST-POS-04",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "En un diagrama de cajón de una evaluación, el mínimo es $3{,}0$, $Q_1=4{,}0$, la mediana es $5{,}0$, $Q_3=6{,}8$ y el máximo es $7{,}5$. ¿Cuál conclusión es correcta?",
    "alternativas": [
     "La mitad obtuvo entre $4{,}0$ y $6{,}8$.",
@@ -4710,12 +4698,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Representar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4986,6 +4968,592 @@
    }
   },
   {
+   "id": "8B-EST-POS-SM224",
+   "subtema": "8B-EST-POS-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quiere comparar la dispersión de los tiempos de dos equipos usando cuartiles. ¿Qué representación es la más adecuada?",
+   "alternativas": [
+    "Un gráfico circular",
+    "Un gráfico de líneas",
+    "Una tabla de doble entrada",
+    "Un diagrama de cajón"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "sirve para partes de un todo",
+    "B": "sirve para cambios en el tiempo",
+    "C": "cruza dos variables cualitativas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_cajon"
+  },
+  {
+   "id": "8B-EST-POS-SM225",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $120$ estudiantes. ¿Qué expresión da la posición del percentil $90$?",
+   "alternativas": [
+    "$\\dfrac{90}{120}\\cdot100$",
+    "$90+120$",
+    "$\\dfrac{120}{90}$",
+    "$\\dfrac{90}{100}\\cdot120$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "C": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM226",
+   "subtema": "8B-EST-POS-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quiere comparar los puntajes de dos cursos mostrando la mediana, los cuartiles y los extremos. ¿Qué representación es la más adecuada?",
+   "alternativas": [
+    "Un gráfico circular",
+    "Un diagrama de cajón",
+    "Un gráfico de líneas",
+    "Una tabla de doble entrada"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "sirve para partes de un todo",
+    "C": "sirve para cambios en el tiempo",
+    "D": "cruza dos variables cualitativas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_cajon"
+  },
+  {
+   "id": "8B-EST-POS-SM227",
+   "subtema": "8B-EST-POS-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quiere mostrar en un solo gráfico dónde está la mitad central de las estaturas de dos grupos. ¿Qué representación es la más adecuada?",
+   "alternativas": [
+    "Un gráfico circular",
+    "Un gráfico de líneas",
+    "Un diagrama de cajón",
+    "Una tabla de doble entrada"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "sirve para partes de un todo",
+    "B": "sirve para cambios en el tiempo",
+    "D": "cruza dos variables cualitativas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_cajon"
+  },
+  {
+   "id": "8B-EST-POS-SM228",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $40$ estudiantes. ¿Qué expresión da la posición del percentil $20$?",
+   "alternativas": [
+    "$\\dfrac{20}{100}\\cdot40$",
+    "$\\dfrac{20}{40}\\cdot100$",
+    "$20+40$",
+    "$\\dfrac{40}{20}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM229",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $120$ estudiantes. ¿Qué expresión da la posición del percentil $10$?",
+   "alternativas": [
+    "$\\dfrac{10}{120}\\cdot100$",
+    "$10+120$",
+    "$\\dfrac{120}{10}$",
+    "$\\dfrac{10}{100}\\cdot120$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "C": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM230",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $50$ estudiantes. ¿Qué expresión da la posición del percentil $10$?",
+   "alternativas": [
+    "$\\dfrac{10}{100}\\cdot50$",
+    "$\\dfrac{10}{50}\\cdot100$",
+    "$10+50$",
+    "$\\dfrac{50}{10}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM231",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $50$ estudiantes. ¿Qué expresión da la posición del percentil $30$?",
+   "alternativas": [
+    "$\\dfrac{30}{50}\\cdot100$",
+    "$\\dfrac{30}{100}\\cdot50$",
+    "$30+50$",
+    "$\\dfrac{50}{30}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM232",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $60$ estudiantes. ¿Qué expresión da la posición del percentil $10$?",
+   "alternativas": [
+    "$\\dfrac{10}{60}\\cdot100$",
+    "$10+60$",
+    "$\\dfrac{10}{100}\\cdot60$",
+    "$\\dfrac{60}{10}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM233",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $60$ estudiantes. ¿Qué expresión da la posición del percentil $30$?",
+   "alternativas": [
+    "$\\dfrac{30}{60}\\cdot100$",
+    "$30+60$",
+    "$\\dfrac{30}{100}\\cdot60$",
+    "$\\dfrac{60}{30}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-EST-POS-SM234",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $40$ estudiantes. ¿Qué expresión da la posición del percentil $80$?",
+   "alternativas": [
+    "$\\dfrac{80}{40}\\cdot100$",
+    "$80+40$",
+    "$\\dfrac{40}{80}$",
+    "$\\dfrac{80}{100}\\cdot40$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "C": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
+   "id": "8B-EST-POS-SM235",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $120$ estudiantes. ¿Qué expresión da la posición del percentil $25$?",
+   "alternativas": [
+    "$\\dfrac{25}{100}\\cdot120$",
+    "$\\dfrac{25}{120}\\cdot100$",
+    "$25+120$",
+    "$\\dfrac{120}{25}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
+   "id": "8B-EST-POS-SM236",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $120$ estudiantes. ¿Qué expresión da la posición del percentil $20$?",
+   "alternativas": [
+    "$\\dfrac{20}{120}\\cdot100$",
+    "$\\dfrac{20}{100}\\cdot120$",
+    "$20+120$",
+    "$\\dfrac{120}{20}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
+   "id": "8B-EST-POS-SM237",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $50$ estudiantes. ¿Qué expresión da la posición del percentil $80$?",
+   "alternativas": [
+    "$\\dfrac{80}{50}\\cdot100$",
+    "$80+50$",
+    "$\\dfrac{80}{100}\\cdot50$",
+    "$\\dfrac{50}{80}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
+   "id": "8B-EST-POS-SM238",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $80$ estudiantes. ¿Qué expresión da la posición del percentil $30$?",
+   "alternativas": [
+    "$\\dfrac{30}{100}\\cdot80$",
+    "$\\dfrac{30}{80}\\cdot100$",
+    "$30+80$",
+    "$\\dfrac{80}{30}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte los datos",
+    "C": "suma el percentil y la cantidad de datos",
+    "D": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
+   "id": "8B-EST-POS-SM239",
+   "subtema": "8B-EST-POS-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se ordenan de menor a mayor los puntajes de $50$ estudiantes. ¿Qué expresión da la posición del percentil $20$?",
+   "alternativas": [
+    "$\\dfrac{20}{50}\\cdot100$",
+    "$20+50$",
+    "$\\dfrac{50}{20}$",
+    "$\\dfrac{20}{100}\\cdot50$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte los datos",
+    "B": "suma el percentil y la cantidad de datos",
+    "C": "divide la cantidad por el percentil"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "pos_percentil"
+  },
+  {
    "id": "8B-EST-POS-VF01",
    "subtema": "8B-EST-POS-01",
    "tipo": "verdadero_falso",
@@ -5153,7 +5721,7 @@
    "id": "8B-EST-POS-VF02",
    "subtema": "8B-EST-POS-02",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El quintil $1$ es igual al percentil $20$.",
    "valor": true,
    "justificacion": "Los quintiles dividen en partes de $20\\%$.",
@@ -5170,6 +5738,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5360,7 +5934,7 @@
    "id": "8B-EST-POS-VF08",
    "subtema": "8B-EST-POS-05",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El percentil $50$ es la mediana.",
    "valor": true,
    "justificacion": "Deja la mitad de los datos bajo él.",
@@ -5378,6 +5952,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5569,7 +6149,7 @@
    "id": "8B-EST-POS-TP04",
    "subtema": "8B-EST-POS-02",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Relaciona cada percentil con su significado.",
    "columna_a": [
     "$P_{10}$",
@@ -5600,6 +6180,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {

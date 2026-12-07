@@ -4551,6 +4551,1117 @@
    }
   },
   {
+   "id": "4M-EST-BIN-SM215",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Josefa calculó $P(X=3)$ para $X\\sim B(4;\\,0{,}5)$:\\newline Paso 1: $P(X=3)=\\binom{4}{3}\\,0{,}5^3\\,0{,}5^{1}$\\newline Paso 2: $\\binom{4}{3}=12$\\newline Paso 3: $P=\\dfrac{3}{4}$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "el error está en el paso 2: $\\binom{4}{3}=4$",
+    "C": "el error está en el paso 2: $\\binom{4}{3}=4$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM216",
+   "subtema": "4M-EST-BIN-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El $40\\%$ de los clientes de una tienda paga con tarjeta. Si llegan $50$ clientes, ¿cuántos se espera que paguen con tarjeta?",
+   "alternativas": [
+    "$30$",
+    "$40$",
+    "$20$",
+    "$3{,}5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula los que no pagan con tarjeta",
+    "B": "da el porcentaje",
+    "D": "calcula la desviación estándar"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM217",
+   "subtema": "4M-EST-BIN-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim B(10;\\,0{,}5)$:\\newline I) $E(X)=5$\\newline II) $\\operatorname{Var}(X)=\\dfrac{5}{2}$\\newline III) Los ensayos son dependientes.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo I y II",
+    "Solo I y III",
+    "Solo II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM218",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{10}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "alternativas": [
+    "$3\\cdot\\dfrac{1}{10}$",
+    "$\\left(\\dfrac{1}{10}\\right)^{3}$",
+    "$\\left(1-\\dfrac{1}{10}\\right)^{3}$",
+    "$1-\\left(1-\\dfrac{1}{10}\\right)^{3}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "C": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM219",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{1}{4}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $8$ tiros?",
+   "alternativas": [
+    "$\\binom{8}{3}\\left(\\dfrac{1}{4}\\right)^{3}\\left(\\dfrac{3}{4}\\right)^{5}$",
+    "$\\left(\\dfrac{1}{4}\\right)^{3}\\left(\\dfrac{3}{4}\\right)^{5}$",
+    "$\\binom{8}{3}\\left(\\dfrac{1}{4}\\right)^{5}\\left(\\dfrac{3}{4}\\right)^{3}$",
+    "$3\\cdot\\dfrac{1}{4}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida el coeficiente binomial",
+    "C": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM220",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{6}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $4$ intentos?",
+   "alternativas": [
+    "$4\\cdot\\dfrac{1}{6}$",
+    "$\\left(\\dfrac{1}{6}\\right)^{4}$",
+    "$\\left(1-\\dfrac{1}{6}\\right)^{4}$",
+    "$1-\\left(1-\\dfrac{1}{6}\\right)^{4}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "C": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM221",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{1}{2}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $10$ tiros?",
+   "alternativas": [
+    "$\\left(\\dfrac{1}{2}\\right)^{3}\\left(\\dfrac{1}{2}\\right)^{7}$",
+    "$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{7}\\left(\\dfrac{1}{2}\\right)^{3}$",
+    "$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{3}\\left(\\dfrac{1}{2}\\right)^{7}$",
+    "$3\\cdot\\dfrac{1}{2}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "B": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros"
+  },
+  {
+   "id": "4M-EST-BIN-SM222",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{4}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $6$ intentos?",
+   "alternativas": [
+    "$6\\cdot\\dfrac{1}{4}$",
+    "$\\left(\\dfrac{1}{4}\\right)^{6}$",
+    "$1-\\left(1-\\dfrac{1}{4}\\right)^{6}$",
+    "$\\left(1-\\dfrac{1}{4}\\right)^{6}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM223",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{1}{3}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $4$ de $5$ tiros?",
+   "alternativas": [
+    "$\\left(\\dfrac{1}{3}\\right)^{4}\\left(\\dfrac{2}{3}\\right)^{1}$",
+    "$\\binom{5}{4}\\left(\\dfrac{1}{3}\\right)^{1}\\left(\\dfrac{2}{3}\\right)^{4}$",
+    "$4\\cdot\\dfrac{1}{3}$",
+    "$\\binom{5}{4}\\left(\\dfrac{1}{3}\\right)^{4}\\left(\\dfrac{2}{3}\\right)^{1}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "B": "intercambia los exponentes",
+    "C": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM224",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{2}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $3$ intentos?",
+   "alternativas": [
+    "$1-\\left(1-\\dfrac{1}{2}\\right)^{3}$",
+    "$3\\cdot\\dfrac{1}{2}$",
+    "$\\left(\\dfrac{1}{2}\\right)^{3}$",
+    "$\\left(1-\\dfrac{1}{2}\\right)^{3}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma las probabilidades de cada intento",
+    "C": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM225",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{2}{5}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $8$ tiros?",
+   "alternativas": [
+    "$\\binom{8}{3}\\left(\\dfrac{2}{5}\\right)^{3}\\left(\\dfrac{3}{5}\\right)^{5}$",
+    "$\\left(\\dfrac{2}{5}\\right)^{3}\\left(\\dfrac{3}{5}\\right)^{5}$",
+    "$\\binom{8}{3}\\left(\\dfrac{2}{5}\\right)^{5}\\left(\\dfrac{3}{5}\\right)^{3}$",
+    "$3\\cdot\\dfrac{2}{5}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida el coeficiente binomial",
+    "C": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM226",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{10}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $6$ intentos?",
+   "alternativas": [
+    "$6\\cdot\\dfrac{1}{10}$",
+    "$\\left(\\dfrac{1}{10}\\right)^{6}$",
+    "$1-\\left(1-\\dfrac{1}{10}\\right)^{6}$",
+    "$\\left(1-\\dfrac{1}{10}\\right)^{6}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "B": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM227",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{1}{4}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $9$ tiros?",
+   "alternativas": [
+    "$\\left(\\dfrac{1}{4}\\right)^{3}\\left(\\dfrac{3}{4}\\right)^{6}$",
+    "$\\binom{9}{3}\\left(\\dfrac{1}{4}\\right)^{6}\\left(\\dfrac{3}{4}\\right)^{3}$",
+    "$3\\cdot\\dfrac{1}{4}$",
+    "$\\binom{9}{3}\\left(\\dfrac{1}{4}\\right)^{3}\\left(\\dfrac{3}{4}\\right)^{6}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "B": "intercambia los exponentes",
+    "C": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM228",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un juego se gana con probabilidad $\\dfrac{1}{2}$ en cada intento, de forma independiente. ¿Qué expresión da la probabilidad de ganar al menos una vez en $6$ intentos?",
+   "alternativas": [
+    "$6\\cdot\\dfrac{1}{2}$",
+    "$1-\\left(1-\\dfrac{1}{2}\\right)^{6}$",
+    "$\\left(\\dfrac{1}{2}\\right)^{6}$",
+    "$\\left(1-\\dfrac{1}{2}\\right)^{6}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma las probabilidades de cada intento",
+    "C": "calcula ganar todas las veces",
+    "D": "calcula no ganar nunca"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "prob_almenos"
+  },
+  {
+   "id": "4M-EST-BIN-SM229",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{3}{4}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $4$ de $5$ tiros?",
+   "alternativas": [
+    "$\\left(\\dfrac{3}{4}\\right)^{4}\\left(\\dfrac{1}{4}\\right)^{1}$",
+    "$\\binom{5}{4}\\left(\\dfrac{3}{4}\\right)^{1}\\left(\\dfrac{1}{4}\\right)^{4}$",
+    "$\\binom{5}{4}\\left(\\dfrac{3}{4}\\right)^{4}\\left(\\dfrac{1}{4}\\right)^{1}$",
+    "$4\\cdot\\dfrac{3}{4}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "B": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM230",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{2}{5}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $4$ de $10$ tiros?",
+   "alternativas": [
+    "$\\left(\\dfrac{2}{5}\\right)^{4}\\left(\\dfrac{3}{5}\\right)^{6}$",
+    "$\\binom{10}{4}\\left(\\dfrac{2}{5}\\right)^{4}\\left(\\dfrac{3}{5}\\right)^{6}$",
+    "$\\binom{10}{4}\\left(\\dfrac{2}{5}\\right)^{6}\\left(\\dfrac{3}{5}\\right)^{4}$",
+    "$4\\cdot\\dfrac{2}{5}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "olvida el coeficiente binomial",
+    "C": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros"
+  },
+  {
+   "id": "4M-EST-BIN-SM231",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{3}{4}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $7$ tiros?",
+   "alternativas": [
+    "$\\binom{7}{3}\\left(\\dfrac{3}{4}\\right)^{3}\\left(\\dfrac{1}{4}\\right)^{4}$",
+    "$\\left(\\dfrac{3}{4}\\right)^{3}\\left(\\dfrac{1}{4}\\right)^{4}$",
+    "$\\binom{7}{3}\\left(\\dfrac{3}{4}\\right)^{4}\\left(\\dfrac{1}{4}\\right)^{3}$",
+    "$3\\cdot\\dfrac{3}{4}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida el coeficiente binomial",
+    "C": "intercambia los exponentes",
+    "D": "multiplica los aciertos por la probabilidad"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "bin_tiros"
+  },
+  {
+   "id": "4M-EST-BIN-SM232",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Valentina respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{5}$. ¿Cuál es la probabilidad de obtener exactamente $3$ éxitos?» y marcó $\\binom{5}{3}\\left(\\dfrac{1}{5}\\right)^{2}\\left(\\dfrac{4}{5}\\right)^{3}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos.",
+    "Intercambia los exponentes."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM85",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM233",
+   "subtema": "4M-EST-BIN-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «El gráfico muestra la distribución de $X$: número de caras al lanzar $3$ monedas. ¿Cuál es $P(X=2)$?» y marcó $\\dfrac{1}{4}$. ¿Qué error cometió?\\\\[[fig:4M-EST-BIN-Q001]]",
+   "alternativas": [
+    "Divide por $n$.",
+    "Acumula las probabilidades.",
+    "Supone que todos los valores son igualmente probables.",
+    "Confunde con equiprobable."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM117"
+  },
+  {
+   "id": "4M-EST-BIN-SM234",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{1}{2}$. ¿Cuál es la probabilidad de obtener exactamente $5$ éxitos?» y marcó $\\binom{6}{5}\\left(\\dfrac{1}{2}\\right)^{5}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida los fracasos.",
+    "Olvida la probabilidad de fracaso."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM87"
+  },
+  {
+   "id": "4M-EST-BIN-SM235",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Emilia respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\left(\\dfrac{1}{3}\\right)^{0}\\left(\\dfrac{2}{3}\\right)^{5}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Intercambia los exponentes.",
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM88"
+  },
+  {
+   "id": "4M-EST-BIN-SM236",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Tomás respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $2$ éxitos?» y marcó $\\binom{6}{2}\\left(\\dfrac{1}{3}\\right)^{4}\\left(\\dfrac{2}{3}\\right)^{2}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Intercambia los exponentes.",
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM93",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM237",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $5$ éxitos?» y marcó $\\left(\\dfrac{1}{3}\\right)^{5}\\left(\\dfrac{2}{3}\\right)^{0}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Intercambia los exponentes.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida el coeficiente binomial.",
+    "Olvida los fracasos."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM92"
+  },
+  {
+   "id": "4M-EST-BIN-SM238",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{5}$. ¿Cuál es la probabilidad de obtener exactamente $4$ éxitos?» y marcó $\\left(\\dfrac{1}{5}\\right)^{4}\\left(\\dfrac{4}{5}\\right)^{0}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM89"
+  },
+  {
+   "id": "4M-EST-BIN-SM239",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Antonia respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{2}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\binom{4}{0}\\left(\\dfrac{1}{2}\\right)^{4}\\left(\\dfrac{1}{2}\\right)^{0}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM82",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM240",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Florencia respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{1}{4}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\binom{6}{0}\\left(\\dfrac{1}{4}\\right)^{6}\\left(\\dfrac{3}{4}\\right)^{0}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Olvida los fracasos.",
+    "Intercambia los exponentes."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM81",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM241",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «Se lanza $3$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $1$ éxito?» y marcó $\\binom{3}{1}\\left(\\dfrac{1}{3}\\right)^{1}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Intercambia los exponentes.",
+    "Olvida los fracasos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM77"
+  },
+  {
+   "id": "4M-EST-BIN-SM242",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{2}{5}$. ¿Cuál es la probabilidad de obtener exactamente $1$ éxito?» y marcó $\\binom{5}{1}\\left(\\dfrac{2}{5}\\right)^{1}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida los fracasos.",
+    "Olvida la probabilidad de fracaso."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM79"
+  },
+  {
+   "id": "4M-EST-BIN-SM243",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{1}{5}$. ¿Cuál es la probabilidad de obtener exactamente $1$ éxito?» y marcó $\\binom{6}{1}\\left(\\dfrac{1}{5}\\right)^{1}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida la probabilidad de fracaso.",
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida los fracasos."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM71"
+  },
+  {
+   "id": "4M-EST-BIN-SM244",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Javiera respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{1}{4}$. ¿Cuál es la probabilidad de obtener exactamente $6$ éxitos?» y marcó $\\binom{6}{6}\\left(\\dfrac{1}{4}\\right)^{0}\\left(\\dfrac{3}{4}\\right)^{6}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Olvida la probabilidad de fracaso.",
+    "Intercambia los exponentes.",
+    "Olvida los fracasos."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM90",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "4M-EST-BIN-SM245",
+   "subtema": "4M-EST-BIN-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «Se lanza $6$ veces un experimento con probabilidad de éxito $\\dfrac{2}{5}$. ¿Cuál es la probabilidad de obtener exactamente $5$ éxitos?» y marcó $\\binom{6}{5}\\left(\\dfrac{2}{5}\\right)^{5}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Olvida el coeficiente binomial.",
+    "Intercambia los exponentes.",
+    "Olvida la probabilidad de fracaso.",
+    "Considera una."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:4M-EST-BIN-SM75"
+  },
+  {
    "id": "4M-EST-BIN-VF10",
    "subtema": "4M-EST-BIN-01",
    "tipo": "verdadero_falso",
@@ -4623,7 +5734,7 @@
    "id": "4M-EST-BIN-VF02",
    "subtema": "4M-EST-BIN-02",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "La fila $4$ del triángulo de Pascal es $1$, $4$, $6$, $4$, $1$.",
    "valor": true,
    "justificacion": "Son $\\binom4k$ para $k=0,\\ldots,4$.",
@@ -4640,6 +5751,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5394,105 +6511,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "4M-EST-BIN-SM215",
-   "subtema": "4M-EST-BIN-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Josefa calculó $P(X=3)$ para $X\\sim B(4;\\,0{,}5)$:\\newline Paso 1: $P(X=3)=\\binom{4}{3}\\,0{,}5^3\\,0{,}5^{1}$\\newline Paso 2: $\\binom{4}{3}=12$\\newline Paso 3: $P=\\dfrac{3}{4}$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "el error está en el paso 2: $\\binom{4}{3}=4$",
-    "C": "el error está en el paso 2: $\\binom{4}{3}=4$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "4M-EST-BIN-SM216",
-   "subtema": "4M-EST-BIN-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "El $40\\%$ de los clientes de una tienda paga con tarjeta. Si llegan $50$ clientes, ¿cuántos se espera que paguen con tarjeta?",
-   "alternativas": [
-    "$30$",
-    "$40$",
-    "$20$",
-    "$3{,}5$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "calcula los que no pagan con tarjeta",
-    "B": "da el porcentaje",
-    "D": "calcula la desviación estándar"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "4M-EST-BIN-SM217",
-   "subtema": "4M-EST-BIN-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Si $X\\sim B(10;\\,0{,}5)$:\\newline I) $E(X)=5$\\newline II) $\\operatorname{Var}(X)=\\dfrac{5}{2}$\\newline III) Los ensayos son dependientes.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo I y II",
-    "Solo I y III",
-    "Solo II y III"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

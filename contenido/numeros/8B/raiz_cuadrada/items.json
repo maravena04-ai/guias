@@ -2347,7 +2347,7 @@
    "id": "8B-NUM-RAIZ-SM89",
    "subtema": "8B-NUM-RAIZ-08",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "¿Cuál es el valor de $\\sqrt{\\dfrac{25}{9}}$?",
    "alternativas": [
     "$\\dfrac{25}{3}$",
@@ -2375,19 +2375,13 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
    "id": "8B-NUM-RAIZ-SM90",
    "subtema": "8B-NUM-RAIZ-08",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "¿Cuál es el valor de $\\sqrt{\\dfrac{9}{64}}$?",
    "alternativas": [
     "$\\dfrac{3}{8}$",
@@ -2415,12 +2409,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -3103,7 +3091,7 @@
    "id": "8B-NUM-RAIZ-SM26",
    "subtema": "8B-NUM-RAIZ-09",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Calcula el valor de $\\sqrt{9}+\\sqrt{16}$.",
    "alternativas": [
     "$5$",
@@ -3130,6 +3118,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4197,6 +4191,1162 @@
    }
   },
   {
+   "id": "8B-NUM-RAIZ-SM203",
+   "subtema": "8B-NUM-RAIZ-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Agustina calculó $\\sqrt{9}+\\sqrt{16}$ así:\\newline Paso 1: $\\sqrt{9}+\\sqrt{16}=\\sqrt{9+16}$\\newline Paso 2: $=\\sqrt{25}$\\newline Paso 3: $=5$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "el error está en el paso 1: la suma de raíces no es la raíz de la suma",
+    "C": "el error está en el paso 1: la suma de raíces no es la raíz de la suma",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM204",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de las raíces cuadradas:\\newline I) $\\sqrt{144}=12$\\newline II) $\\sqrt{145}$ está entre $12$ y $13$\\newline III) $\\sqrt{576}=48$\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo III",
+    "Solo I y II",
+    "Solo II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM205",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un terreno cuadrado tiene $49$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$\\sqrt{4\\cdot49}$",
+    "$4\\cdot\\sqrt{49}$",
+    "$\\dfrac{49}{4}$",
+    "$\\sqrt{49}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "mete el 4 dentro de la raíz",
+    "C": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM206",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $16$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{16}{4}$",
+    "$\\dfrac{16}{2}$",
+    "$16^2$",
+    "$\\sqrt{16}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "C": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM207",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $25$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{25}{4}$",
+    "$\\dfrac{25}{2}$",
+    "$25^2$",
+    "$\\sqrt{25}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "C": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM208",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un terreno cuadrado tiene $81$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$\\sqrt{4\\cdot81}$",
+    "$4\\cdot\\sqrt{81}$",
+    "$\\dfrac{81}{4}$",
+    "$\\sqrt{81}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "mete el 4 dentro de la raíz",
+    "C": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM209",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un terreno cuadrado tiene $225$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$4\\cdot\\sqrt{225}$",
+    "$\\sqrt{4\\cdot225}$",
+    "$\\dfrac{225}{4}$",
+    "$\\sqrt{225}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "mete el 4 dentro de la raíz",
+    "C": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM210",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $256$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{256}{4}$",
+    "$\\dfrac{256}{2}$",
+    "$256^2$",
+    "$\\sqrt{256}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "C": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM211",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un terreno cuadrado tiene $400$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$\\sqrt{4\\cdot400}$",
+    "$4\\cdot\\sqrt{400}$",
+    "$\\dfrac{400}{4}$",
+    "$\\sqrt{400}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "mete el 4 dentro de la raíz",
+    "C": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM212",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $49$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{49}{4}$",
+    "$\\dfrac{49}{2}$",
+    "$\\sqrt{49}$",
+    "$49^2$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "D": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM213",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $169$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{169}{4}$",
+    "$\\sqrt{169}$",
+    "$\\dfrac{169}{2}$",
+    "$169^2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "C": "divide por 2",
+    "D": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM214",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $289$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\sqrt{289}$",
+    "$\\dfrac{289}{4}$",
+    "$\\dfrac{289}{2}$",
+    "$289^2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "divide por los cuatro lados",
+    "C": "divide por 2",
+    "D": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM215",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $36$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{36}{4}$",
+    "$\\dfrac{36}{2}$",
+    "$\\sqrt{36}$",
+    "$36^2$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "D": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM216",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Se quiere armar un cuadrado con $81$ baldosas cuadradas iguales. ¿Qué expresión da cuántas baldosas van en cada lado?",
+   "alternativas": [
+    "$\\dfrac{81}{4}$",
+    "$\\dfrac{81}{2}$",
+    "$81^2$",
+    "$\\sqrt{81}$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "divide por los cuatro lados",
+    "B": "divide por 2",
+    "C": "eleva al cuadrado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_lado"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM217",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un terreno cuadrado tiene $169$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$4\\cdot\\sqrt{169}$",
+    "$\\sqrt{4\\cdot169}$",
+    "$\\dfrac{169}{4}$",
+    "$\\sqrt{169}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "mete el 4 dentro de la raíz",
+    "C": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM218",
+   "subtema": "8B-NUM-RAIZ-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un terreno cuadrado tiene $100$ m$^2$ de área. ¿Qué expresión da el largo de cerco necesario para rodearlo?",
+   "alternativas": [
+    "$\\sqrt{4\\cdot100}$",
+    "$\\dfrac{100}{4}$",
+    "$4\\cdot\\sqrt{100}$",
+    "$\\sqrt{100}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "mete el 4 dentro de la raíz",
+    "B": "divide el área por 4",
+    "D": "calcula solo un lado"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "raiz_terreno"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM219",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «Un terreno cuadrado tiene un área de $225$ m$^2$. ¿Cuántos metros de malla se necesitan para cercarlo?» y marcó $30\\text{ m}$. ¿Qué error cometió?\\\\[[fig:8B-NUM-RAIZ-Q012]]",
+   "alternativas": [
+    "Da solo el lado.",
+    "Divide el área por $4$.",
+    "Suma las longitudes.",
+    "Suma solo dos lados."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM118"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM220",
+   "subtema": "8B-NUM-RAIZ-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Valentina respondió esta pregunta: «¿Qué número está entre $\\sqrt{4}$ y $\\sqrt{9}$ en la recta numérica?» y marcó $\\sqrt{3}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Compara solo los radicandos de forma equivocada.",
+    "Elige un radicando menor.",
+    "Confunde la raíz con el radicando.",
+    "Ubica el radicando y no la raíz."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM20"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM221",
+   "subtema": "8B-NUM-RAIZ-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «¿Cuál es el valor de $\\sqrt{\\dfrac{1}{16}}$?» y marcó $\\dfrac{1}{32}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Extrae la raíz solo del numerador.",
+    "Divide por $2$.",
+    "Invierte la fracción.",
+    "Suma el segundo término."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM98"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM222",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Benjamín respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{114}$?» y marcó $57\\text{ y }58$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado anterior.",
+    "Busca el cuadrado siguiente.",
+    "Divide el número por $2$.",
+    "Da el cuadrado perfecto."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM85"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM223",
+   "subtema": "8B-NUM-RAIZ-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «Un cuadrado tiene $36$ cm de perímetro. ¿Cuál es su área?» y marcó $9$ cm$^2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Confunde perímetro y área.",
+    "Eleva el perímetro al cuadrado.",
+    "Error de posición.",
+    "Da el lado como área."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM08"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM224",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Isidora respondió esta pregunta: «Un terreno cuadrado tiene un área de $625$ m$^2$. ¿Cuántos metros de malla se necesitan para cercarlo?» y marcó $625\\text{ m}$. ¿Qué error cometió?\\\\[[fig:8B-NUM-RAIZ-Q007]]",
+   "alternativas": [
+    "Divide el área por $4$.",
+    "Da solo el lado.",
+    "Suma solo dos lados.",
+    "Suma los cuadrados."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM113"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM225",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{135}$?» y marcó $67\\text{ y }68$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado anterior.",
+    "Busca el cuadrado siguiente.",
+    "Da el cuadrado perfecto.",
+    "Divide el número por $2$."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM71"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM226",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{39}$?» y marcó $19\\text{ y }20$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado anterior.",
+    "Busca el cuadrado siguiente.",
+    "Divide el número por $2$.",
+    "Da los cuadrados perfectos y no sus raíces."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM75"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM227",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Antonia respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{123}$?» y marcó $10\\text{ y }11$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado siguiente.",
+    "Busca el cuadrado anterior.",
+    "Divide el número por $2$.",
+    "Incluye ambos extremos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM80"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM228",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{21}$?» y marcó $10\\text{ y }11$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide el número por $2$.",
+    "Busca el cuadrado anterior.",
+    "Busca el cuadrado siguiente.",
+    "Da los cuadrados perfectos y no sus raíces."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM79"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM229",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{37}$?» y marcó $18\\text{ y }19$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide el número por $2$.",
+    "Busca el cuadrado anterior.",
+    "Busca el cuadrado siguiente.",
+    "Incluye un extremo."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM86"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM230",
+   "subtema": "8B-NUM-RAIZ-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Emilia respondió esta pregunta: «¿Cuál es el valor aproximado de $\\sqrt{0{,}9}$?» y marcó $0{,}03$. ¿Qué error cometió?",
+   "alternativas": [
+    "$0{,}3^2=0{,}09$, no $0{,}9$.",
+    "Divide por $2$.",
+    "Extrae la raíz solo del numerador.",
+    "Cuenta mal las cifras decimales."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM23"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM231",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{108}$?» y marcó $11\\text{ y }12$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado anterior.",
+    "Divide el número por $2$.",
+    "Busca el cuadrado siguiente.",
+    "Da el cuadrado perfecto."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM68"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM232",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Valentina respondió esta pregunta: «¿Cuántos números naturales $n$ cumplen que $\\sqrt{n}$ está entre $4$ y $5$ (sin incluirlos)?» y marcó $1$. ¿Qué error cometió?",
+   "alternativas": [
+    "Incluye un extremo.",
+    "Cree que solo hay un número entre $4$ y $5$.",
+    "Incluye ambos extremos.",
+    "Busca el cuadrado anterior."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM16"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM233",
+   "subtema": "8B-NUM-RAIZ-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «Un terreno cuadrado tiene un área de $121$ m$^2$. ¿Cuántos metros de malla se necesitan para cercarlo?» y marcó $11\\text{ m}$. ¿Qué error cometió?\\\\[[fig:8B-NUM-RAIZ-Q013]]",
+   "alternativas": [
+    "Divide el área por $4$.",
+    "Da solo el lado.",
+    "Suma solo dos lados.",
+    "Olvida extraer la raíz."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM119"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM234",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{89}$?» y marcó $8\\text{ y }9$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado siguiente.",
+    "Divide el número por $2$.",
+    "Busca el cuadrado anterior.",
+    "Incluye un extremo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM72"
+  },
+  {
+   "id": "8B-NUM-RAIZ-SM235",
+   "subtema": "8B-NUM-RAIZ-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Lucas respondió esta pregunta: «¿Entre qué números enteros consecutivos está $\\sqrt{70}$?» y marcó $7\\text{ y }8$. ¿Qué error cometió?",
+   "alternativas": [
+    "Busca el cuadrado siguiente.",
+    "Divide el número por $2$.",
+    "Da los cuadrados perfectos y no sus raíces.",
+    "Busca el cuadrado anterior."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-RAIZ-SM83"
+  },
+  {
    "id": "8B-NUM-RAIZ-VF04",
    "subtema": "8B-NUM-RAIZ-01",
    "tipo": "verdadero_falso",
@@ -4762,7 +5912,7 @@
    "id": "8B-NUM-RAIZ-TP06",
    "subtema": "8B-NUM-RAIZ-04",
    "tipo": "terminos_pareados",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "Une cada raíz con su valor.",
    "columna_a": [
     "$\\sqrt{2.500}$",
@@ -4793,12 +5943,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -5077,78 +6221,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-RAIZ-SM203",
-   "subtema": "8B-NUM-RAIZ-09",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Agustina calculó $\\sqrt{9}+\\sqrt{16}$ así:\\newline Paso 1: $\\sqrt{9}+\\sqrt{16}=\\sqrt{9+16}$\\newline Paso 2: $=\\sqrt{25}$\\newline Paso 3: $=5$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "el error está en el paso 1: la suma de raíces no es la raíz de la suma",
-    "C": "el error está en el paso 1: la suma de raíces no es la raíz de la suma",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
-   }
-  },
-  {
-   "id": "8B-NUM-RAIZ-SM204",
-   "subtema": "8B-NUM-RAIZ-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de las raíces cuadradas:\\newline I) $\\sqrt{144}=12$\\newline II) $\\sqrt{145}$ está entre $12$ y $13$\\newline III) $\\sqrt{576}=48$\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo III",
-    "Solo I y II",
-    "Solo II y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

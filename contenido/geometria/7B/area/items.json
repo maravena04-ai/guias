@@ -77,7 +77,7 @@
    "id": "7B-GEO-AREA-SM02",
    "subtema": "7B-GEO-AREA-01",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántas diagonales tiene un decágono?",
    "alternativas": [
     "$70$",
@@ -103,13 +103,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "7B-GEO-AREA-SM21",
    "subtema": "7B-GEO-AREA-01",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántas diagonales tiene un hexágono?",
    "alternativas": [
     "$6$",
@@ -136,6 +142,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4832,6 +4844,684 @@
    }
   },
   {
+   "id": "7B-GEO-AREA-SM222",
+   "subtema": "7B-GEO-AREA-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Diego calculó el área de un triángulo de base $11$ cm y altura $6$ cm:\\newline Paso 1: Fórmula: $A=\\dfrac{b\\cdot h}{2}$\\newline Paso 2: $A=\\dfrac{11\\cdot6}{2}$\\newline Paso 3: $A=66$ cm$^2$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: olvidó dividir por $2$",
+    "B": "el error está en el paso 3: olvidó dividir por $2$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-GEO-AREA-SM223",
+   "subtema": "7B-GEO-AREA-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se quiere cubrir con pasto un patio de $5$ m por $4$ m. El pasto cuesta $\\$10{.}000$ el m$^2$. ¿Cuánto cuesta?",
+   "alternativas": [
+    "$\\$90{.}000$",
+    "$\\$200{.}000$",
+    "$\\$100{.}000$",
+    "$\\$180{.}000$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma los lados",
+    "C": "divide por $2$ como en el triángulo",
+    "D": "usa el perímetro en vez del área"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-GEO-AREA-SM224",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $11$ m por $5$ m se cubrirá con pasto que cuesta $4{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$11\\cdot5\\cdot4{.}000$",
+    "$2(11+5)\\cdot4{.}000$",
+    "$(11+5)\\cdot4{.}000$",
+    "$\\dfrac{11\\cdot5}{4{.}000}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM225",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un marco cuadrado de $40$ cm de lado tiene un hueco cuadrado de $25$ cm de lado. ¿Qué expresión da el área del marco?",
+   "alternativas": [
+    "$(40-25)^2$",
+    "$4\\cdot40-4\\cdot25$",
+    "$40^2+25^2$",
+    "$40^2-25^2$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "eleva la diferencia de lados",
+    "B": "resta perímetros",
+    "C": "suma las áreas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_marco"
+  },
+  {
+   "id": "7B-GEO-AREA-SM226",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $22$ m por $7$ m se cubrirá con pasto que cuesta $6{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$22\\cdot7\\cdot6{.}000$",
+    "$2(22+7)\\cdot6{.}000$",
+    "$(22+7)\\cdot6{.}000$",
+    "$\\dfrac{22\\cdot7}{6{.}000}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM227",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $10$ m por $5$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(10+5)\\cdot5{.}000$",
+    "$10\\cdot5\\cdot5{.}000$",
+    "$(10+5)\\cdot5{.}000$",
+    "$\\dfrac{10\\cdot5}{5{.}000}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM228",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un marco cuadrado de $24$ cm de lado tiene un hueco cuadrado de $16$ cm de lado. ¿Qué expresión da el área del marco?",
+   "alternativas": [
+    "$(24-16)^2$",
+    "$4\\cdot24-4\\cdot16$",
+    "$24^2+16^2$",
+    "$24^2-16^2$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "eleva la diferencia de lados",
+    "B": "resta perímetros",
+    "C": "suma las áreas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_marco"
+  },
+  {
+   "id": "7B-GEO-AREA-SM229",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $22$ m por $15$ m se cubrirá con pasto que cuesta $6{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$22\\cdot15\\cdot6{.}000$",
+    "$2(22+15)\\cdot6{.}000$",
+    "$(22+15)\\cdot6{.}000$",
+    "$\\dfrac{22\\cdot15}{6{.}000}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM230",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $19$ m por $12$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(19+12)\\cdot5{.}000$",
+    "$(19+12)\\cdot5{.}000$",
+    "$19\\cdot12\\cdot5{.}000$",
+    "$\\dfrac{19\\cdot12}{5{.}000}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "B": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM231",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $25$ m por $6$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(25+6)\\cdot5{.}000$",
+    "$(25+6)\\cdot5{.}000$",
+    "$\\dfrac{25\\cdot6}{5{.}000}$",
+    "$25\\cdot6\\cdot5{.}000$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "B": "suma los lados",
+    "C": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM232",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $11$ m por $10$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(11+10)\\cdot5{.}000$",
+    "$11\\cdot10\\cdot5{.}000$",
+    "$(11+10)\\cdot5{.}000$",
+    "$\\dfrac{11\\cdot10}{5{.}000}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM233",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un marco cuadrado de $50$ cm de lado tiene un hueco cuadrado de $30$ cm de lado. ¿Qué expresión da el área del marco?",
+   "alternativas": [
+    "$50^2-30^2$",
+    "$(50-30)^2$",
+    "$4\\cdot50-4\\cdot30$",
+    "$50^2+30^2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "eleva la diferencia de lados",
+    "C": "resta perímetros",
+    "D": "suma las áreas"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_marco"
+  },
+  {
+   "id": "7B-GEO-AREA-SM234",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $24$ m por $11$ m se cubrirá con pasto que cuesta $8{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(24+11)\\cdot8{.}000$",
+    "$24\\cdot11\\cdot8{.}000$",
+    "$(24+11)\\cdot8{.}000$",
+    "$\\dfrac{24\\cdot11}{8{.}000}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM235",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $12$ m por $7$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(12+7)\\cdot5{.}000$",
+    "$(12+7)\\cdot5{.}000$",
+    "$\\dfrac{12\\cdot7}{5{.}000}$",
+    "$12\\cdot7\\cdot5{.}000$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "B": "suma los lados",
+    "C": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM236",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $8$ m por $8$ m se cubrirá con pasto que cuesta $5{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(8+8)\\cdot5{.}000$",
+    "$(8+8)\\cdot5{.}000$",
+    "$8\\cdot8\\cdot5{.}000$",
+    "$\\dfrac{8\\cdot8}{5{.}000}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "B": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM237",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un jardín rectangular de $11$ m por $7$ m se cubrirá con pasto que cuesta $6{.}000$ pesos el metro cuadrado. ¿Qué expresión da el costo total?",
+   "alternativas": [
+    "$2(11+7)\\cdot6{.}000$",
+    "$11\\cdot7\\cdot6{.}000$",
+    "$(11+7)\\cdot6{.}000$",
+    "$\\dfrac{11\\cdot7}{6{.}000}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa el perímetro en vez del área",
+    "C": "suma los lados",
+    "D": "divide por el precio"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "area_pasto"
+  },
+  {
+   "id": "7B-GEO-AREA-SM238",
+   "subtema": "7B-GEO-AREA-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda respondió esta pregunta: «El piso de una sala de $4{,}2$ m por $3{,}6$ m se cubrirá con cerámicas cuadradas de $30$ cm de lado, que se venden en cajas de $10$ unidades. ¿Cuántas cajas se deben comprar como mínimo?» y marcó $168$. ¿Qué error cometió?\\\\[[fig:7B-GEO-AREA-DOC011]]",
+   "alternativas": [
+    "Redondea hacia abajo.",
+    "Cuenta solo las cerámicas de un borde.",
+    "Calcula el área del piso.",
+    "Da el número de cerámicas."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-AREA-SM212"
+  },
+  {
+   "id": "7B-GEO-AREA-SM239",
+   "subtema": "7B-GEO-AREA-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Benjamín respondió esta pregunta: «¿Cuál es el área de un paralelogramo de base $b=12$ cm y altura $h=10$ cm?» y marcó $22\\text{ cm}^2$. ¿Qué error cometió?\\\\[[fig:7B-GEO-AREA-Q005]]",
+   "alternativas": [
+    "Divide por $2$ como en el triángulo.",
+    "Calcula un perímetro.",
+    "Suma las medidas.",
+    "Da el área del rectángulo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-AREA-SM52"
+  },
+  {
+   "id": "7B-GEO-AREA-SM240",
+   "subtema": "7B-GEO-AREA-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «Un terreno tiene forma de trapecio con lados paralelos de $40$ y $60$ m, separados $30$ m. ¿Cuál es su área?» y marcó $72.000$ m$^2$. ¿Qué error cometió?\\\\[[fig:7B-GEO-AREA-FSM40]]",
+   "alternativas": [
+    "Multiplica todo.",
+    "No divide por $2$.",
+    "Suma longitudes.",
+    "Multiplica todas las medidas."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-AREA-SM40"
+  },
+  {
+   "id": "7B-GEO-AREA-SM241",
+   "subtema": "7B-GEO-AREA-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Isidora respondió esta pregunta: «Una señal de tránsito «PARE» tiene forma de octágono regular de $30$ cm de lado, y su apotema $a$ mide aproximadamente $36{,}2$ cm. ¿Cuál es el área aproximada de la señal?» y marcó $2.172$ cm$^2$. ¿Qué error cometió?\\\\[[fig:7B-GEO-AREA-DOC007]]",
+   "alternativas": [
+    "Usa dos lados.",
+    "Usa seis lados.",
+    "Usa cuatro lados.",
+    "Toma un cuarto del hexágono."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-AREA-SM207"
+  },
+  {
    "id": "7B-GEO-AREA-VF01",
    "subtema": "7B-GEO-AREA-01",
    "tipo": "verdadero_falso",
@@ -5656,72 +6346,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-GEO-AREA-SM222",
-   "subtema": "7B-GEO-AREA-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Diego calculó el área de un triángulo de base $11$ cm y altura $6$ cm:\\newline Paso 1: Fórmula: $A=\\dfrac{b\\cdot h}{2}$\\newline Paso 2: $A=\\dfrac{11\\cdot6}{2}$\\newline Paso 3: $A=66$ cm$^2$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: olvidó dividir por $2$",
-    "B": "el error está en el paso 3: olvidó dividir por $2$",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-GEO-AREA-SM223",
-   "subtema": "7B-GEO-AREA-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Se quiere cubrir con pasto un patio de $5$ m por $4$ m. El pasto cuesta $\\$10{.}000$ el m$^2$. ¿Cuánto cuesta?",
-   "alternativas": [
-    "$\\$90{.}000$",
-    "$\\$200{.}000$",
-    "$\\$100{.}000$",
-    "$\\$180{.}000$"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "suma los lados",
-    "C": "divide por $2$ como en el triángulo",
-    "D": "usa el perímetro en vez del área"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

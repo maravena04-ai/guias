@@ -1929,7 +1929,7 @@
    "id": "2M-NUM-LOG-SM16",
    "subtema": "2M-NUM-LOG-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "$\\log 450$ está entre:",
    "alternativas": [
     "$3$ y $4$",
@@ -1955,6 +1955,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5100,6 +5106,1058 @@
    }
   },
   {
+   "id": "2M-NUM-LOG-SM232",
+   "subtema": "2M-NUM-LOG-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Fernanda desarrolló $\\log\\left(\\dfrac{6x^2}{5}\\right)$ así:\\newline Paso 1: $\\log(6x^2)-\\log5$\\newline Paso 2: $=\\log6+\\log x^2-\\log5$\\newline Paso 3: $=\\log6+(\\log x)^2-\\log5$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "el error está en el paso 3: $\\log x^2=2\\log x$",
+    "B": "el error está en el paso 3: $\\log x^2=2\\log x$",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-NUM-LOG-SM233",
+   "subtema": "2M-NUM-LOG-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de los logaritmos:\\newline I) $\\log_2 32=5$\\newline II) $\\log(a+b)=\\log a+\\log b$\\newline III) $\\log 1=0$\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo III",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "2M-NUM-LOG-SM234",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se duplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $16$?",
+   "alternativas": [
+    "$\\log_{16}2$",
+    "$\\log_{2}16$",
+    "$\\dfrac{16}{2}$",
+    "$2^{16}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "C": "divide en vez de usar logaritmo",
+    "D": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM235",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{5}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$10\\cdot\\log\\left(10^{5}\\right)$",
+    "$\\log\\left(10\\cdot10^{5}\\right)$",
+    "$10^{5}\\cdot10$",
+    "$10\\cdot5^{10}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "mete el 10 dentro del logaritmo",
+    "C": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM236",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se duplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $128$?",
+   "alternativas": [
+    "$\\log_{128}2$",
+    "$\\log_{2}128$",
+    "$\\dfrac{128}{2}$",
+    "$2^{128}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "C": "divide en vez de usar logaritmo",
+    "D": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM237",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{4}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$\\log\\left(10\\cdot10^{4}\\right)$",
+    "$10^{4}\\cdot10$",
+    "$10\\cdot\\log\\left(10^{4}\\right)$",
+    "$10\\cdot4^{10}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "mete el 10 dentro del logaritmo",
+    "B": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM238",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se duplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $64$?",
+   "alternativas": [
+    "$\\log_{64}2$",
+    "$\\dfrac{64}{2}$",
+    "$2^{64}$",
+    "$\\log_{2}64$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "B": "divide en vez de usar logaritmo",
+    "C": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM239",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se triplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $243$?",
+   "alternativas": [
+    "$\\log_{243}3$",
+    "$\\log_{3}243$",
+    "$\\dfrac{243}{3}$",
+    "$3^{243}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "C": "divide en vez de usar logaritmo",
+    "D": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM240",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{6}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$10\\cdot\\log\\left(10^{6}\\right)$",
+    "$\\log\\left(10\\cdot10^{6}\\right)$",
+    "$10^{6}\\cdot10$",
+    "$10\\cdot6^{10}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "mete el 10 dentro del logaritmo",
+    "C": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM241",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se triplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $81$?",
+   "alternativas": [
+    "$\\log_{81}3$",
+    "$\\dfrac{81}{3}$",
+    "$\\log_{3}81$",
+    "$3^{81}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "B": "divide en vez de usar logaritmo",
+    "D": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM242",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{3}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$10\\cdot\\log\\left(10^{3}\\right)$",
+    "$\\log\\left(10\\cdot10^{3}\\right)$",
+    "$10^{3}\\cdot10$",
+    "$10\\cdot3^{10}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "mete el 10 dentro del logaritmo",
+    "C": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM243",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se duplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $32$?",
+   "alternativas": [
+    "$\\log_{32}2$",
+    "$\\log_{2}32$",
+    "$\\dfrac{32}{2}$",
+    "$2^{32}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "C": "divide en vez de usar logaritmo",
+    "D": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM244",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{9}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$\\log\\left(10\\cdot10^{9}\\right)$",
+    "$10^{9}\\cdot10$",
+    "$10\\cdot9^{10}$",
+    "$10\\cdot\\log\\left(10^{9}\\right)$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "mete el 10 dentro del logaritmo",
+    "B": "multiplica la intensidad por 10",
+    "C": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM245",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Una población se triplica cada año. ¿Qué expresión da los años que tarda en multiplicarse por $27$?",
+   "alternativas": [
+    "$\\log_{27}3$",
+    "$\\dfrac{27}{3}$",
+    "$3^{27}$",
+    "$\\log_{3}27$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte la base y el argumento",
+    "B": "divide en vez de usar logaritmo",
+    "C": "eleva en vez de buscar el exponente"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_tiempo"
+  },
+  {
+   "id": "2M-NUM-LOG-SM246",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{8}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$\\log\\left(10\\cdot10^{8}\\right)$",
+    "$10^{8}\\cdot10$",
+    "$10\\cdot\\log\\left(10^{8}\\right)$",
+    "$10\\cdot8^{10}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "mete el 10 dentro del logaritmo",
+    "B": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM247",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "El nivel de un sonido en decibeles es $10\\cdot\\log\\left(\\dfrac{I}{I_0}\\right)$. Si un sonido es $10^{7}$ veces más intenso que $I_0$, ¿qué expresión da su nivel?",
+   "alternativas": [
+    "$\\log\\left(10\\cdot10^{7}\\right)$",
+    "$10\\cdot\\log\\left(10^{7}\\right)$",
+    "$10^{7}\\cdot10$",
+    "$10\\cdot7^{10}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "mete el 10 dentro del logaritmo",
+    "C": "multiplica la intensidad por 10",
+    "D": "eleva el exponente a 10"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "log_sonido"
+  },
+  {
+   "id": "2M-NUM-LOG-SM248",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Sofía respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $5$ que la de uno de magnitud $4$?» y marcó $1$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Divide las magnitudes.",
+    "Cuenta una potencia de más.",
+    "Divide los pH."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM116"
+  },
+  {
+   "id": "2M-NUM-LOG-SM249",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $7$ que la de uno de magnitud $5$?» y marcó $1{,}4$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide las magnitudes.",
+    "Cree que la escala es lineal.",
+    "Multiplica la diferencia por $10$.",
+    "Cuenta los ceros mal."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM112"
+  },
+  {
+   "id": "2M-NUM-LOG-SM250",
+   "subtema": "2M-NUM-LOG-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Vicente respondió esta pregunta: «Si $5\\log x-10=0$, ¿cuál es el valor de $\\log\\left(\\sqrt[5]{x^3}\\right)$?» y marcó $\\dfrac{10}{3}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Toma $\\log x=1$.",
+    "Divide por $\\log x$ en vez de multiplicar.",
+    "Invierte la fracción del exponente.",
+    "Eleva el logaritmo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM231"
+  },
+  {
+   "id": "2M-NUM-LOG-SM251",
+   "subtema": "2M-NUM-LOG-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «Si $\\log_{3}81=4$ y $\\log_{3}27=3$, ¿cuál es el valor de $\\log_{3}\\dfrac{81}{27}$?» y marcó $-1$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide los logaritmos.",
+    "Resta en el orden contrario.",
+    "Suma los logaritmos.",
+    "Resta los argumentos."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM105"
+  },
+  {
+   "id": "2M-NUM-LOG-SM252",
+   "subtema": "2M-NUM-LOG-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «Si $\\log_{2}4=2$ y $\\log_{2}16=4$, ¿cuál es el valor de $\\log_{2}\\dfrac{4}{16}$?» y marcó $2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide los logaritmos.",
+    "Suma los logaritmos.",
+    "Divide los resultados.",
+    "Resta en el orden contrario."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM98"
+  },
+  {
+   "id": "2M-NUM-LOG-SM253",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Benjamín respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $6$ que la de uno de magnitud $5$?» y marcó $100$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Divide las magnitudes.",
+    "Da la concentración.",
+    "Cuenta una potencia de más."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM119"
+  },
+  {
+   "id": "2M-NUM-LOG-SM254",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Fernanda respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $9$ que la de uno de magnitud $7$?» y marcó $20$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Multiplica la diferencia por $10$.",
+    "Divide las magnitudes.",
+    "Invierte la concentración."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM115"
+  },
+  {
+   "id": "2M-NUM-LOG-SM255",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Vicente respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $7$ que la de uno de magnitud $6$?» y marcó $1$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Divide las magnitudes.",
+    "Cuenta una potencia de más.",
+    "Divide los pH."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM113"
+  },
+  {
+   "id": "2M-NUM-LOG-SM256",
+   "subtema": "2M-NUM-LOG-10",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Florencia respondió esta pregunta: «¿De qué otra forma se puede expresar el cociente $\\dfrac{\\log 25}{\\log 15}$?» y marcó $\\dfrac{5}{3}$. ¿Qué error cometió?",
+   "alternativas": [
+    "Resta los argumentos.",
+    "Invierte base y argumento.",
+    "Simplifica los argumentos.",
+    "Mezcla bases."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM218"
+  },
+  {
+   "id": "2M-NUM-LOG-SM257",
+   "subtema": "2M-NUM-LOG-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Benjamín respondió esta pregunta: «Si $\\log_{10}10=1$ y $\\log_{10}1000=3$, ¿cuál es el valor de $\\log_{10}\\dfrac{10}{1000}$?» y marcó $0{,}33$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide los logaritmos.",
+    "Resta en el orden contrario.",
+    "Suma los logaritmos.",
+    "Resta los argumentos."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM102"
+  },
+  {
+   "id": "2M-NUM-LOG-SM258",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Tomás respondió esta pregunta: «Una sustancia tiene pH $3$ y otra pH $5$. ¿Cuántas veces mayor es la concentración $\\left[H^+\\right]$ de la primera?» y marcó $2$. ¿Qué error cometió?",
+   "alternativas": [
+    "Invierte la comparación.",
+    "Divide los pH.",
+    "Divide las magnitudes.",
+    "Resta los pH."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM38"
+  },
+  {
+   "id": "2M-NUM-LOG-SM259",
+   "subtema": "2M-NUM-LOG-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «Si $\\log_{3}27=3$ y $\\log_{3}9=2$, ¿cuál es el valor de $\\log_{3}\\dfrac{27}{9}$?» y marcó $-1$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide los logaritmos.",
+    "Resta en el orden contrario.",
+    "Suma los logaritmos.",
+    "Olvida aplicar el logaritmo al cociente."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM96"
+  },
+  {
+   "id": "2M-NUM-LOG-SM260",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Isidora respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $9$ que la de uno de magnitud $6$?» y marcó $30$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Divide las magnitudes.",
+    "Multiplica la diferencia por $10$.",
+    "Multiplica logaritmos."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM118"
+  },
+  {
+   "id": "2M-NUM-LOG-SM261",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Antonia respondió esta pregunta: «Cada grado de la escala de Richter multiplica la amplitud por $10$. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $8$ que la de uno de $5$?» y marcó $3$. ¿Qué error cometió?",
+   "alternativas": [
+    "Multiplica la diferencia por $10$.",
+    "Divide las magnitudes.",
+    "Resta las magnitudes.",
+    "Cree que la escala es lineal."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM37"
+  },
+  {
+   "id": "2M-NUM-LOG-SM262",
+   "subtema": "2M-NUM-LOG-12",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Javiera respondió esta pregunta: «En la escala de Richter, cada punto de magnitud equivale a multiplicar por $10$ la amplitud de la onda. ¿Cuántas veces mayor es la amplitud de un sismo de magnitud $6$ que la de uno de magnitud $4$?» y marcó $20$. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que la escala es lineal.",
+    "Multiplica la diferencia por $10$.",
+    "Divide las magnitudes.",
+    "Divide los pH."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:2M-NUM-LOG-SM120"
+  },
+  {
    "id": "2M-NUM-LOG-VF01",
    "subtema": "2M-NUM-LOG-01",
    "tipo": "verdadero_falso",
@@ -5691,7 +6749,7 @@
    "id": "2M-NUM-LOG-TP05",
    "subtema": "2M-NUM-LOG-05",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Une cada número con su logaritmo decimal.",
    "columna_a": [
     "$100$",
@@ -5725,6 +6783,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5921,7 +6985,7 @@
    "id": "2M-NUM-LOG-TP10",
    "subtema": "2M-NUM-LOG-12",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Une cada situación con el logaritmo que la mide.",
    "columna_a": [
     "acidez de una solución",
@@ -5952,72 +7016,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "2M-NUM-LOG-SM232",
-   "subtema": "2M-NUM-LOG-08",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Fernanda desarrolló $\\log\\left(\\dfrac{6x^2}{5}\\right)$ así:\\newline Paso 1: $\\log(6x^2)-\\log5$\\newline Paso 2: $=\\log6+\\log x^2-\\log5$\\newline Paso 3: $=\\log6+(\\log x)^2-\\log5$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "el error está en el paso 3: $\\log x^2=2\\log x$",
-    "B": "el error está en el paso 3: $\\log x^2=2\\log x$",
-    "D": "no detecta el error"
    },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
+   "dificultad_revision": {
     "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "2M-NUM-LOG-SM233",
-   "subtema": "2M-NUM-LOG-02",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de los logaritmos:\\newline I) $\\log_2 32=5$\\newline II) $\\log(a+b)=\\log a+\\log b$\\newline III) $\\log 1=0$\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo III",
-    "Solo I y III",
-    "I, II y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   }
  ]

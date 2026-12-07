@@ -2354,7 +2354,7 @@
    "id": "8B-NUM-ENT-SM47",
    "subtema": "8B-NUM-ENT-08",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "¿Cuántos divisores enteros (positivos y negativos) tiene $6$?",
    "alternativas": [
     "$4$",
@@ -2381,6 +2381,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -3743,7 +3749,7 @@
    "id": "8B-NUM-ENT-SM99",
    "subtema": "8B-NUM-ENT-11",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "La tabla muestra la temperatura mínima de cada día en una ciudad del sur. ¿Cuál fue la temperatura mínima promedio?\\\\[[fig:8B-NUM-ENT-Q001]]",
    "alternativas": [
     "$2{,}4^\\circ\\text{C}$",
@@ -3773,12 +3779,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -3821,7 +3821,7 @@
    "id": "8B-NUM-ENT-SM101",
    "subtema": "8B-NUM-ENT-11",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "La tabla muestra la temperatura mínima de cada día en una ciudad del sur. ¿Cuál fue la temperatura mínima promedio?\\\\[[fig:8B-NUM-ENT-Q003]]",
    "alternativas": [
     "$6{,}4^\\circ\\text{C}$",
@@ -3851,19 +3851,13 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
    "id": "8B-NUM-ENT-SM102",
    "subtema": "8B-NUM-ENT-11",
    "tipo": "seleccion_multiple",
-   "dificultad": "A",
+   "dificultad": "M",
    "enunciado": "La tabla muestra la temperatura mínima de cada día en una ciudad del sur. ¿Cuál fue la temperatura mínima promedio?\\\\[[fig:8B-NUM-ENT-Q005]]",
    "alternativas": [
     "$-1^\\circ\\text{C}$",
@@ -3893,12 +3887,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Modelar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4869,6 +4857,981 @@
    }
   },
   {
+   "id": "8B-NUM-ENT-SM224",
+   "subtema": "8B-NUM-ENT-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Fernanda calculó $(-2)\\cdot2\\cdot(-5)$ así:\\newline Paso 1: $(-2)\\cdot2=-4$\\newline Paso 2: $(-4)\\cdot(-5)=20$\\newline Paso 3: Resultado: $20$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "el procedimiento está correcto",
+    "B": "el procedimiento está correcto",
+    "C": "el procedimiento está correcto"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM225",
+   "subtema": "8B-NUM-ENT-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $a=-8$ y $b=-4$:\\newline I) $a\\cdot b=32$\\newline II) $a:b>0$\\newline III) $a+b=12$\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo II",
+    "Solo I y II",
+    "Solo I y III",
+    "I, II y III"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM226",
+   "subtema": "8B-NUM-ENT-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Un submarino baja $3$ m cada minuto desde la superficie. ¿En qué posición está después de $9$ minutos?",
+   "alternativas": [
+    "$-27$ m",
+    "$27$ m",
+    "$-3$ m",
+    "$-12$ m"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida que está bajo el nivel del mar",
+    "C": "considera solo un minuto",
+    "D": "suma en vez de multiplicar"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM227",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un buzo parte desde la superficie y desciende $5$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $9$ minutos?",
+   "alternativas": [
+    "$5\\cdot9$",
+    "$-5+9$",
+    "$(-5)\\cdot9$",
+    "$\\dfrac{-5}{9}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida que descender es negativo",
+    "B": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM228",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-3^\\circ$C. Hasta las 10:00 bajó $9^\\circ$C y luego subió $5^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-3)+9-5$",
+    "$3-9+5$",
+    "$(-3)-9+5$",
+    "$9+5$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "B": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM229",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un buzo parte desde la superficie y desciende $2$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $4$ minutos?",
+   "alternativas": [
+    "$(-2)\\cdot4$",
+    "$2\\cdot4$",
+    "$-2+4$",
+    "$\\dfrac{-2}{4}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida que descender es negativo",
+    "C": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM230",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "A las 6:00 la temperatura era $4^\\circ$C. Hasta las 10:00 bajó $7^\\circ$C y luego subió $2^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$4+7-2$",
+    "$4-7+2$",
+    "$-4-7+2$",
+    "$7+2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "C": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp"
+  },
+  {
+   "id": "8B-NUM-ENT-SM231",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un buzo parte desde la superficie y desciende $4$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $5$ minutos?",
+   "alternativas": [
+    "$4\\cdot5$",
+    "$-4+5$",
+    "$(-4)\\cdot5$",
+    "$\\dfrac{-4}{5}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida que descender es negativo",
+    "B": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM232",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-1^\\circ$C. Hasta las 10:00 bajó $7^\\circ$C y luego subió $8^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-1)+7-8$",
+    "$1-7+8$",
+    "$7+8$",
+    "$(-1)-7+8$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "B": "cambia el signo de la temperatura inicial",
+    "C": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM233",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un buzo parte desde la superficie y desciende $2$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $9$ minutos?",
+   "alternativas": [
+    "$(-2)\\cdot9$",
+    "$2\\cdot9$",
+    "$-2+9$",
+    "$\\dfrac{-2}{9}$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "olvida que descender es negativo",
+    "C": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo"
+  },
+  {
+   "id": "8B-NUM-ENT-SM234",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "A las 6:00 la temperatura era $4^\\circ$C. Hasta las 10:00 bajó $4^\\circ$C y luego subió $5^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$4+4-5$",
+    "$-4-4+5$",
+    "$4+5$",
+    "$4-4+5$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "B": "cambia el signo de la temperatura inicial",
+    "C": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp"
+  },
+  {
+   "id": "8B-NUM-ENT-SM235",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-6^\\circ$C. Hasta las 10:00 bajó $6^\\circ$C y luego subió $5^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-6)+6-5$",
+    "$(-6)-6+5$",
+    "$6-6+5$",
+    "$6+5$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "C": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM236",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un buzo parte desde la superficie y desciende $2$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $8$ minutos?",
+   "alternativas": [
+    "$2\\cdot8$",
+    "$-2+8$",
+    "$(-2)\\cdot8$",
+    "$\\dfrac{-2}{8}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida que descender es negativo",
+    "B": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo"
+  },
+  {
+   "id": "8B-NUM-ENT-SM237",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-3^\\circ$C. Hasta las 10:00 bajó $8^\\circ$C y luego subió $2^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-3)-8+2$",
+    "$(-3)+8-2$",
+    "$3-8+2$",
+    "$8+2$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte el sentido de las variaciones",
+    "C": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM238",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un buzo parte desde la superficie y desciende $5$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $6$ minutos?",
+   "alternativas": [
+    "$5\\cdot6$",
+    "$-5+6$",
+    "$(-5)\\cdot6$",
+    "$\\dfrac{-5}{6}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "olvida que descender es negativo",
+    "B": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo"
+  },
+  {
+   "id": "8B-NUM-ENT-SM239",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-7^\\circ$C. Hasta las 10:00 bajó $6^\\circ$C y luego subió $4^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-7)+6-4$",
+    "$(-7)-6+4$",
+    "$7-6+4$",
+    "$6+4$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "C": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM240",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "A las 6:00 la temperatura era $2^\\circ$C. Hasta las 10:00 bajó $5^\\circ$C y luego subió $3^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$2+5-3$",
+    "$-2-5+3$",
+    "$5+3$",
+    "$2-5+3$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "B": "cambia el signo de la temperatura inicial",
+    "C": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp"
+  },
+  {
+   "id": "8B-NUM-ENT-SM241",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un buzo parte desde la superficie y desciende $6$ metros por minuto. Si las profundidades se escriben con números negativos, ¿qué expresión da su posición después de $5$ minutos?",
+   "alternativas": [
+    "$6\\cdot5$",
+    "$(-6)\\cdot5$",
+    "$-6+5$",
+    "$\\dfrac{-6}{5}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "olvida que descender es negativo",
+    "C": "suma en vez de multiplicar",
+    "D": "divide en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_buceo"
+  },
+  {
+   "id": "8B-NUM-ENT-SM242",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "A las 6:00 la temperatura era $-1^\\circ$C. Hasta las 10:00 bajó $7^\\circ$C y luego subió $4^\\circ$C. ¿Qué expresión permite calcular la temperatura final?",
+   "alternativas": [
+    "$(-1)+7-4$",
+    "$1-7+4$",
+    "$(-1)-7+4$",
+    "$7+4$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "invierte el sentido de las variaciones",
+    "B": "cambia el signo de la temperatura inicial",
+    "D": "olvida la temperatura inicial"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "ent_temp",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM243",
+   "subtema": "8B-NUM-ENT-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «¿Cuál es el resultado de $-7+2\\cdot(-1)-6$?» y marcó $-3$. ¿Qué error cometió?",
+   "alternativas": [
+    "Suma antes de multiplicar.",
+    "Se equivoca en el signo del producto.",
+    "Suma los valores absolutos de los productos.",
+    "Se equivoca con el signo de la resta."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM84"
+  },
+  {
+   "id": "8B-NUM-ENT-SM244",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «Un buzo desciende $6$ metros por minuto desde la superficie. Si la superficie corresponde a $0$ m, ¿en qué posición está después de $9$ minutos?» y marcó $54\\text{ m}$. ¿Qué error cometió?",
+   "alternativas": [
+    "No usa el signo negativo para la profundidad.",
+    "Suma en vez de multiplicar.",
+    "Cuenta un minuto menos.",
+    "Da la variación total."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM116"
+  },
+  {
+   "id": "8B-NUM-ENT-SM245",
+   "subtema": "8B-NUM-ENT-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Tomás respondió esta pregunta: «¿Cuál es el resultado de $5-2\\left[3-4(-2+5)\\right]+(-36):6$?» y marcó $5$. ¿Qué error cometió?",
+   "alternativas": [
+    "Resuelve $3-4\\cdot 3$ como $-1\\cdot 3$.",
+    "Suma $6$ en vez de restarlo.",
+    "Multiplica $-2\\cdot(-9)$ como $-18$.",
+    "Se equivoca en el signo del producto."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM207"
+  },
+  {
+   "id": "8B-NUM-ENT-SM246",
+   "subtema": "8B-NUM-ENT-13",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Javiera respondió esta pregunta: «Se compraron $20$ poleras en $\\$\\,24{.}000$. ¿A qué precio, como mínimo, debe venderse cada polera para obtener una ganancia de al menos $\\$\\,12{.}000$?» y marcó $\\$\\,1{.}500$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da el precio de compra por polera.",
+    "Reparte solo la ganancia.",
+    "Cuenta un minuto menos.",
+    "Suma mal la ganancia."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM220",
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-ENT-SM247",
+   "subtema": "8B-NUM-ENT-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «Un número entero $m$ es negativo y otro número entero $n$ es positivo. Si se calcula $m\\cdot n\\cdot(-5)$, ¿qué signo tendrá necesariamente el resultado?» y marcó Negativo, porque hay un número negativo.. ¿Qué error cometió?",
+   "alternativas": [
+    "Cree que faltan datos.",
+    "Confunde la regla de la adición con la de la multiplicación.",
+    "Cree que basta un factor negativo.",
+    "Suma en vez de multiplicar."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM203"
+  },
+  {
+   "id": "8B-NUM-ENT-SM248",
+   "subtema": "8B-NUM-ENT-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Diego respondió esta pregunta: «¿Qué número dividido por $-4$ da como resultado $5$?» y marcó $5$. ¿Qué error cometió?",
+   "alternativas": [
+    "Suma en vez de multiplicar.",
+    "Da el cociente.",
+    "Olvida el signo.",
+    "Cambia el signo del resultado."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM219"
+  },
+  {
+   "id": "8B-NUM-ENT-SM249",
+   "subtema": "8B-NUM-ENT-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Javiera respondió esta pregunta: «¿Cuál es el resultado de $-4+4\\cdot(-3)-5$?» y marcó $-11$. ¿Qué error cometió?",
+   "alternativas": [
+    "Se equivoca con el signo de la resta.",
+    "Suma antes de multiplicar.",
+    "Se equivoca en el signo del producto.",
+    "Resta antes de multiplicar dentro del corchete."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM95"
+  },
+  {
+   "id": "8B-NUM-ENT-SM250",
+   "subtema": "8B-NUM-ENT-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «¿Cuál es el resultado de $2+3\\cdot(-6)-(-6)$?» y marcó $-22$. ¿Qué error cometió?",
+   "alternativas": [
+    "Suma antes de multiplicar.",
+    "Se equivoca en el signo del producto.",
+    "Se equivoca con el signo de la resta.",
+    "Multiplica antes de dividir."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-ENT-SM90"
+  },
+  {
    "id": "8B-NUM-ENT-VF01",
    "subtema": "8B-NUM-ENT-01",
    "tipo": "verdadero_falso",
@@ -5574,7 +6537,7 @@
    "id": "8B-NUM-ENT-TP10",
    "subtema": "8B-NUM-ENT-10",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Une cada expresión con su forma sin paréntesis.",
    "columna_a": [
     "$-(a+b)$",
@@ -5605,13 +6568,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "8B-NUM-ENT-TP07",
    "subtema": "8B-NUM-ENT-11",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Une cada conjunto con su promedio.",
    "columna_a": [
     "$-2$, $4$, $-8$",
@@ -5642,6 +6611,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -5715,105 +6690,6 @@
     "fecha": "2026-12-02",
     "obs": "Aprobada por el docente en la página de revisión."
    },
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-ENT-SM224",
-   "subtema": "8B-NUM-ENT-04",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Fernanda calculó $(-2)\\cdot2\\cdot(-5)$ así:\\newline Paso 1: $(-2)\\cdot2=-4$\\newline Paso 2: $(-4)\\cdot(-5)=20$\\newline Paso 3: Resultado: $20$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "el procedimiento está correcto",
-    "B": "el procedimiento está correcto",
-    "C": "el procedimiento está correcto"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-ENT-SM225",
-   "subtema": "8B-NUM-ENT-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Si $a=-8$ y $b=-4$:\\newline I) $a\\cdot b=32$\\newline II) $a:b>0$\\newline III) $a+b=12$\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo II",
-    "Solo I y II",
-    "Solo I y III",
-    "I, II y III"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-ENT-SM226",
-   "subtema": "8B-NUM-ENT-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Un submarino baja $3$ m cada minuto desde la superficie. ¿En qué posición está después de $9$ minutos?",
-   "alternativas": [
-    "$-27$ m",
-    "$27$ m",
-    "$-3$ m",
-    "$-12$ m"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "olvida que está bajo el nivel del mar",
-    "C": "considera solo un minuto",
-    "D": "suma en vez de multiplicar"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

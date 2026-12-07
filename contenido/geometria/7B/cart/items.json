@@ -2793,7 +2793,7 @@
    "id": "7B-GEO-CART-SM11",
    "subtema": "7B-GEO-CART-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El área del triángulo $(1,1)$, $(7,1)$, $(4,5)$ es:\\\\[[fig:7B-GEO-CART-FSM11]]",
    "alternativas": [
     "$24$",
@@ -2819,6 +2819,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4072,6 +4078,855 @@
    }
   },
   {
+   "id": "7B-GEO-CART-SM121",
+   "subtema": "7B-GEO-CART-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto del punto $P(-2,7)$:\\newline I) Está en el segundo cuadrante.\\newline II) Su reflejo respecto del eje $Y$ es $(2,7)$.\\newline III) Su reflejo respecto del eje $X$ es $(2,-7)$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo II",
+    "Solo I y II",
+    "Solo I y III"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "7B-GEO-CART-SM122",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-3,-1)$ y se mueve según el vector $(2,-3)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-3-(2),\\ -1-(-3))$",
+    "$(-3+(2),\\ -1+(-3))$",
+    "$(-3\\cdot(2),\\ -1\\cdot(-3))$",
+    "$(-3+(-3),\\ -1+(2))$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM123",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(0,-2)$ y se mueve según el vector $(-1,-2)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(0-(-1),\\ -2-(-2))$",
+    "$(0\\cdot(-1),\\ -2\\cdot(-2))$",
+    "$(0+(-2),\\ -2+(-1))$",
+    "$(0+(-1),\\ -2+(-2))$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "C": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM124",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(0,0)$ y se mueve según el vector $(3,-3)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(0+(3),\\ 0+(-3))$",
+    "$(0-(3),\\ 0-(-3))$",
+    "$(0\\cdot(3),\\ 0\\cdot(-3))$",
+    "$(0+(-3),\\ 0+(3))$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM125",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(3,0)$ y se mueve según el vector $(4,-3)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(3+(4),\\ 0+(-3))$",
+    "$(3-(4),\\ 0-(-3))$",
+    "$(3\\cdot(4),\\ 0\\cdot(-3))$",
+    "$(3+(-3),\\ 0+(4))$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM126",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-5,-5)$ y se mueve según el vector $(-1,4)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-5-(-1),\\ -5-(4))$",
+    "$(-5\\cdot(-1),\\ -5\\cdot(4))$",
+    "$(-5+(4),\\ -5+(-1))$",
+    "$(-5+(-1),\\ -5+(4))$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "C": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM127",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-2,-3)$ y se mueve según el vector $(-4,-1)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-2-(-4),\\ -3-(-1))$",
+    "$(-2+(-4),\\ -3+(-1))$",
+    "$(-2\\cdot(-4),\\ -3\\cdot(-1))$",
+    "$(-2+(-1),\\ -3+(-4))$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM128",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-1,3)$ y se mueve según el vector $(1,-3)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-1-(1),\\ 3-(-3))$",
+    "$(-1\\cdot(1),\\ 3\\cdot(-3))$",
+    "$(-1+(1),\\ 3+(-3))$",
+    "$(-1+(-3),\\ 3+(1))$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM129",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(5,1)$ y se mueve según el vector $(-1,-4)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(5+(-1),\\ 1+(-4))$",
+    "$(5-(-1),\\ 1-(-4))$",
+    "$(5\\cdot(-1),\\ 1\\cdot(-4))$",
+    "$(5+(-4),\\ 1+(-1))$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM130",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(5,2)$ y se mueve según el vector $(-3,-1)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(5-(-3),\\ 2-(-1))$",
+    "$(5\\cdot(-3),\\ 2\\cdot(-1))$",
+    "$(5+(-3),\\ 2+(-1))$",
+    "$(5+(-1),\\ 2+(-3))$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM131",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-2,-5)$ y se mueve según el vector $(-1,-4)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-2-(-1),\\ -5-(-4))$",
+    "$(-2\\cdot(-1),\\ -5\\cdot(-4))$",
+    "$(-2+(-4),\\ -5+(-1))$",
+    "$(-2+(-1),\\ -5+(-4))$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "C": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM132",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(0,2)$ y se mueve según el vector $(-2,1)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(0-(-2),\\ 2-(1))$",
+    "$(0+(-2),\\ 2+(1))$",
+    "$(0\\cdot(-2),\\ 2\\cdot(1))$",
+    "$(0+(1),\\ 2+(-2))$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM133",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(2,2)$ y se mueve según el vector $(-4,-2)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(2-(-4),\\ 2-(-2))$",
+    "$(2\\cdot(-4),\\ 2\\cdot(-2))$",
+    "$(2+(-2),\\ 2+(-4))$",
+    "$(2+(-4),\\ 2+(-2))$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "C": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM134",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(4,0)$ y se mueve según el vector $(-1,4)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(4+(-1),\\ 0+(4))$",
+    "$(4-(-1),\\ 0-(4))$",
+    "$(4\\cdot(-1),\\ 0\\cdot(4))$",
+    "$(4+(4),\\ 0+(-1))$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "resta el vector",
+    "C": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM135",
+   "subtema": "7B-GEO-CART-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Un robot está en el punto $(-2,0)$ y se mueve según el vector $(-1,2)$. ¿Qué expresión da su nueva posición?",
+   "alternativas": [
+    "$(-2-(-1),\\ 0-(2))$",
+    "$(-2\\cdot(-1),\\ 0\\cdot(2))$",
+    "$(-2+(-1),\\ 0+(2))$",
+    "$(-2+(2),\\ 0+(-1))$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "resta el vector",
+    "B": "multiplica las coordenadas",
+    "D": "intercambia las componentes"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "cart_robot"
+  },
+  {
+   "id": "7B-GEO-CART-SM136",
+   "subtema": "7B-GEO-CART-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Florencia respondió esta pregunta: «¿Cuál es el área del paralelogramo de vértices $(0,0)$, $(5,0)$, $(7,3)$ y $(2,3)$?» y marcó $7{,}5$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-FSM39]]",
+   "alternativas": [
+    "Usa $7\\cdot3$.",
+    "Divide por $2$.",
+    "Usa $5\\cdot2$.",
+    "Resta sin considerar el signo."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM39"
+  },
+  {
+   "id": "7B-GEO-CART-SM137",
+   "subtema": "7B-GEO-CART-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «¿Cuáles son las coordenadas del simétrico del punto $P$ respecto del eje $X$?» y marcó $(-2,-4)$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-P009]]",
+   "alternativas": [
+    "Refleja respecto del otro eje.",
+    "Aplica otra simetría.",
+    "Deja el punto igual.",
+    "Cambia un signo."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM62"
+  },
+  {
+   "id": "7B-GEO-CART-SM138",
+   "subtema": "7B-GEO-CART-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Agustín respondió esta pregunta: «¿Cuál es el área del rectángulo $ABCD$ (la unidad es un cuadrito)?» y marcó $5$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-Q005]]",
+   "alternativas": [
+    "Calcula el perímetro en vez del área.",
+    "Cuenta los puntos de la cuadrícula en vez de las unidades.",
+    "Resta sin signo.",
+    "Suma solo dos lados."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM106"
+  },
+  {
+   "id": "7B-GEO-CART-SM139",
+   "subtema": "7B-GEO-CART-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «¿Cuál es el área del rectángulo de vértices $(-2,-1)$, $(3,-1)$, $(3,2)$ y $(-2,2)$?» y marcó $5$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-FSM50]]",
+   "alternativas": [
+    "Multiplica mal.",
+    "Calcula el perímetro.",
+    "Usa $3-(-2)=1$.",
+    "Suma solo dos lados."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM50"
+  },
+  {
+   "id": "7B-GEO-CART-SM140",
+   "subtema": "7B-GEO-CART-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «¿Cuáles son las coordenadas del simétrico del punto $P$ respecto del eje $Y$?» y marcó $(3,-2)$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-P015]]",
+   "alternativas": [
+    "Refleja respecto del otro eje.",
+    "Aplica otra simetría.",
+    "Deja el punto igual.",
+    "Intercambia las coordenadas."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM63"
+  },
+  {
+   "id": "7B-GEO-CART-SM141",
+   "subtema": "7B-GEO-CART-04",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Martín respondió esta pregunta: «¿Cuáles son las componentes del vector $\\vec{AB}$?» y marcó $(-4,-2)$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-P022]]",
+   "alternativas": [
+    "Da las coordenadas del extremo.",
+    "Invierte las componentes.",
+    "Resta el origen menos el extremo.",
+    "Suma en vez de restar."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM68"
+  },
+  {
+   "id": "7B-GEO-CART-SM142",
+   "subtema": "7B-GEO-CART-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «¿Cuáles son las coordenadas del simétrico del punto $P$ respecto del origen?» y marcó $(3,-2)$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-Q003]]",
+   "alternativas": [
+    "Refleja respecto del otro eje.",
+    "Deja el punto igual.",
+    "Cambia un signo.",
+    "Aplica otra simetría."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM91"
+  },
+  {
+   "id": "7B-GEO-CART-SM143",
+   "subtema": "7B-GEO-CART-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Antonia respondió esta pregunta: «¿Cuál es el perímetro del rectángulo $ABCD$ (la unidad es un cuadrito)?» y marcó $9$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-Q035]]",
+   "alternativas": [
+    "Calcula el área en vez del perímetro.",
+    "Suma solo dos lados.",
+    "Cuenta los puntos de la cuadrícula en vez de las unidades.",
+    "Resta y divide."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM111"
+  },
+  {
+   "id": "7B-GEO-CART-SM144",
+   "subtema": "7B-GEO-CART-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Sofía respondió esta pregunta: «Un rectángulo tiene vértices $(1,1)$, $(6,1)$, $(6,4)$ y $(1,4)$. ¿Cuál es su perímetro?» y marcó $15$. ¿Qué error cometió?\\\\[[fig:7B-GEO-CART-FSM36]]",
+   "alternativas": [
+    "Calcula el área.",
+    "Suma dos lados.",
+    "Usa lados $5$ y $5$.",
+    "Cuenta los puntos de la cuadrícula en vez de las unidades."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM36"
+  },
+  {
+   "id": "7B-GEO-CART-SM145",
+   "subtema": "7B-GEO-CART-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Agustín respondió esta pregunta: «¿Para qué valores de $k$ el punto $(3,\\ k+4)$ está en el cuadrante IV?» y marcó $k>-4$. ¿Qué error cometió?",
+   "alternativas": [
+    "Error de signo.",
+    "Confunde con el eje.",
+    "Cambia ambos signos.",
+    "Invierte la desigualdad."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:7B-GEO-CART-SM23"
+  },
+  {
    "id": "7B-GEO-CART-VF01",
    "subtema": "7B-GEO-CART-01",
    "tipo": "verdadero_falso",
@@ -4422,7 +5277,7 @@
    "id": "7B-GEO-CART-VF16",
    "subtema": "7B-GEO-CART-05",
    "tipo": "verdadero_falso",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "La distancia entre $(1,4)$ y $(1,9)$ es $5$.",
    "valor": true,
    "justificacion": "Misma abscisa: $|9-4|=5$.",
@@ -4440,6 +5295,12 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4693,7 +5554,7 @@
    "id": "7B-GEO-CART-TP02",
    "subtema": "7B-GEO-CART-03",
    "tipo": "terminos_pareados",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "Relaciona cada simetría de $P(4,-1)$ con su imagen.",
    "columna_a": [
     "eje $X$",
@@ -4723,6 +5584,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4907,39 +5774,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "7B-GEO-CART-SM121",
-   "subtema": "7B-GEO-CART-03",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto del punto $P(-2,7)$:\\newline I) Está en el segundo cuadrante.\\newline II) Su reflejo respecto del eje $Y$ es $(2,7)$.\\newline III) Su reflejo respecto del eje $X$ es $(2,-7)$.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo II",
-    "Solo I y II",
-    "Solo I y III"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",

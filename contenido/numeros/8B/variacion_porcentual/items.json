@@ -1146,7 +1146,7 @@
    "id": "8B-NUM-PORC-SM62",
    "subtema": "8B-NUM-PORC-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El valor de un artículo cambió de $\\$4{.}200$ a $\\$6{.}300$. ¿Cuál fue la variación porcentual?",
    "alternativas": [
     "$+50\\%$",
@@ -1174,6 +1174,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -1220,7 +1226,7 @@
    "id": "8B-NUM-PORC-SM64",
    "subtema": "8B-NUM-PORC-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El valor de un artículo cambió de $\\$4{.}000$ a $\\$4{.}800$. ¿Cuál fue la variación porcentual?",
    "alternativas": [
     "$-20\\%$",
@@ -1248,13 +1254,19 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
    "id": "8B-NUM-PORC-SM65",
    "subtema": "8B-NUM-PORC-05",
    "tipo": "seleccion_multiple",
-   "dificultad": "M",
+   "dificultad": "B",
    "enunciado": "El valor de un artículo cambió de $\\$3{.}000$ a $\\$3{.}600$. ¿Cuál fue la variación porcentual?",
    "alternativas": [
     "$-20\\%$",
@@ -1282,6 +1294,12 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
    }
   },
   {
@@ -4207,6 +4225,1203 @@
    }
   },
   {
+   "id": "8B-NUM-PORC-SM121",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Gaspar calculó el precio de un artículo de $\\$26{.}000$ que sube un $10\\%$ y después baja un $10\\%$:\\newline Paso 1: Factor de subida: $1{,}1$; factor de bajada: $0{,}9$\\newline Paso 2: Variación total: $10\\%-10\\%=0\\%$\\newline Paso 3: Precio final: $\\$26{.}000$\\newline ¿En qué paso cometió el primer error?",
+   "alternativas": [
+    "En el paso 1",
+    "En el paso 2",
+    "En el paso 3",
+    "No cometió errores"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "el error está en el paso 2: los factores se multiplican; no se restan los porcentajes",
+    "C": "el error está en el paso 2: los factores se multiplican; no se restan los porcentajes",
+    "D": "no detecta el error"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-PORC-SM122",
+   "subtema": "8B-NUM-PORC-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Respecto de las variaciones porcentuales:\\newline I) Aumentar un $25\\%$ es multiplicar por $1{,}25$.\\newline II) Disminuir un $25\\%$ es multiplicar por $0{,}25$.\\newline III) Subir un $25\\%$ y luego bajar un $25\\%$ deja el precio igual.\\newline ¿Cuál(es) es (son) verdadera(s)?",
+   "alternativas": [
+    "Solo I",
+    "Solo III",
+    "Solo II y III",
+    "I, II y III"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
+    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-PORC-SM123",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Un producto vale $\\$15{.}000$ más IVA ($19\\%$). ¿Cuánto se paga?",
+   "alternativas": [
+    "$\\$15{.}019$",
+    "$\\$12{.}150$",
+    "$\\$17{.}850$",
+    "$\\$2{.}850$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma $19$ pesos",
+    "B": "descuenta el IVA",
+    "D": "da solo el IVA"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-PORC-SM124",
+   "subtema": "8B-NUM-PORC-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El pasaje en micro subió de $\\$800$ a $\\$1{.}000$. ¿En qué porcentaje subió?",
+   "alternativas": [
+    "$125\\%$",
+    "$20\\%$",
+    "$200\\%$",
+    "$25\\%$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no resta el $100\\%$ inicial",
+    "B": "divide por el valor final",
+    "C": "toma la diferencia en pesos como porcentaje"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "dificultad_revision": {
+    "estado": "revisada",
+    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
+    "fecha": "2026-12-06",
+    "anterior": "M"
+   }
+  },
+  {
+   "id": "8B-NUM-PORC-SM125",
+   "subtema": "8B-NUM-PORC-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $20\\%$ de descuento se pagan $\\$22{.}400$. ¿Cuál era el precio original?",
+   "alternativas": [
+    "$\\$28{.}000$",
+    "$\\$24{.}400$",
+    "$\\$4{.}480$",
+    "$\\$26{.}880$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma $20$ cientos",
+    "C": "calcula el $20\\%$ del precio pagado",
+    "D": "suma el $20\\%$ al precio con descuento"
+   },
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "variedad",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   }
+  },
+  {
+   "id": "8B-NUM-PORC-SM126",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El precio neto de un artículo es $46{.}000$ pesos. ¿Qué expresión da su precio con IVA ($19\\%$)?",
+   "alternativas": [
+    "$46{.}000\\cdot0{,}19$",
+    "$46{.}000+19$",
+    "$\\dfrac{46{.}000}{1{,}19}$",
+    "$46{.}000\\cdot1{,}19$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "calcula solo el impuesto",
+    "B": "suma $19$ pesos",
+    "C": "divide por el factor en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_iva"
+  },
+  {
+   "id": "8B-NUM-PORC-SM127",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un precio de $69{.}000$ pesos sube un $25\\%$ y después baja un $10\\%$. ¿Qué expresión da el precio final?",
+   "alternativas": [
+    "$69{.}000\\cdot1{,}15$",
+    "$69{.}000\\cdot0{,}25\\cdot0{,}1$",
+    "$69{.}000\\cdot1{,}25\\cdot0{,}9$",
+    "$69{.}000+25-10$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "suma y resta los porcentajes en un solo cambio",
+    "B": "multiplica por los porcentajes y no por los factores",
+    "D": "suma y resta los porcentajes como pesos"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_sucesivo"
+  },
+  {
+   "id": "8B-NUM-PORC-SM128",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se depositan $1{.}000{.}000$ pesos a interés simple del $2\\%$ anual. ¿Qué expresión da el interés ganado en $2$ años?",
+   "alternativas": [
+    "$1{.}000{.}000\\cdot1{,}02^{2}$",
+    "$1{.}000{.}000\\cdot0{,}02\\cdot2$",
+    "$1{.}000{.}000\\cdot2\\cdot2$",
+    "$1{.}000{.}000\\cdot0{,}02+2$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "usa interés compuesto",
+    "C": "no divide el porcentaje por 100",
+    "D": "suma los años en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_interes"
+  },
+  {
+   "id": "8B-NUM-PORC-SM129",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El precio neto de un artículo es $66{.}000$ pesos. ¿Qué expresión da su precio con IVA ($19\\%$)?",
+   "alternativas": [
+    "$66{.}000\\cdot0{,}19$",
+    "$66{.}000\\cdot1{,}19$",
+    "$66{.}000+19$",
+    "$\\dfrac{66{.}000}{1{,}19}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula solo el impuesto",
+    "C": "suma $19$ pesos",
+    "D": "divide por el factor en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_iva"
+  },
+  {
+   "id": "8B-NUM-PORC-SM130",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un precio de $36{.}000$ pesos sube un $25\\%$ y después baja un $10\\%$. ¿Qué expresión da el precio final?",
+   "alternativas": [
+    "$36{.}000\\cdot1{,}15$",
+    "$36{.}000\\cdot0{,}25\\cdot0{,}1$",
+    "$36{.}000+25-10$",
+    "$36{.}000\\cdot1{,}25\\cdot0{,}9$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "suma y resta los porcentajes en un solo cambio",
+    "B": "multiplica por los porcentajes y no por los factores",
+    "C": "suma y resta los porcentajes como pesos"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_sucesivo"
+  },
+  {
+   "id": "8B-NUM-PORC-SM131",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se depositan $500{.}000$ pesos a interés simple del $4\\%$ anual. ¿Qué expresión da el interés ganado en $6$ años?",
+   "alternativas": [
+    "$500{.}000\\cdot0{,}04\\cdot6$",
+    "$500{.}000\\cdot1{,}04^{6}$",
+    "$500{.}000\\cdot4\\cdot6$",
+    "$500{.}000\\cdot0{,}04+6$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "usa interés compuesto",
+    "C": "no divide el porcentaje por 100",
+    "D": "suma los años en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_interes"
+  },
+  {
+   "id": "8B-NUM-PORC-SM132",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El precio neto de un artículo es $55{.}000$ pesos. ¿Qué expresión da su precio con IVA ($19\\%$)?",
+   "alternativas": [
+    "$55{.}000\\cdot0{,}19$",
+    "$55{.}000+19$",
+    "$55{.}000\\cdot1{,}19$",
+    "$\\dfrac{55{.}000}{1{,}19}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula solo el impuesto",
+    "B": "suma $19$ pesos",
+    "D": "divide por el factor en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_iva"
+  },
+  {
+   "id": "8B-NUM-PORC-SM133",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un precio de $21{.}000$ pesos sube un $20\\%$ y después baja un $5\\%$. ¿Qué expresión da el precio final?",
+   "alternativas": [
+    "$21{.}000\\cdot1{,}2\\cdot0{,}95$",
+    "$21{.}000\\cdot1{,}15$",
+    "$21{.}000\\cdot0{,}2\\cdot0{,}05$",
+    "$21{.}000+20-5$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma y resta los porcentajes en un solo cambio",
+    "C": "multiplica por los porcentajes y no por los factores",
+    "D": "suma y resta los porcentajes como pesos"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_sucesivo"
+  },
+  {
+   "id": "8B-NUM-PORC-SM134",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se depositan $900{.}000$ pesos a interés simple del $2\\%$ anual. ¿Qué expresión da el interés ganado en $5$ años?",
+   "alternativas": [
+    "$900{.}000\\cdot1{,}02^{5}$",
+    "$900{.}000\\cdot2\\cdot5$",
+    "$900{.}000\\cdot0{,}02+5$",
+    "$900{.}000\\cdot0{,}02\\cdot5$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "usa interés compuesto",
+    "B": "no divide el porcentaje por 100",
+    "C": "suma los años en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_interes"
+  },
+  {
+   "id": "8B-NUM-PORC-SM135",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El precio neto de un artículo es $28{.}000$ pesos. ¿Qué expresión da su precio con IVA ($19\\%$)?",
+   "alternativas": [
+    "$28{.}000\\cdot0{,}19$",
+    "$28{.}000+19$",
+    "$28{.}000\\cdot1{,}19$",
+    "$\\dfrac{28{.}000}{1{,}19}$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "calcula solo el impuesto",
+    "B": "suma $19$ pesos",
+    "D": "divide por el factor en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_iva"
+  },
+  {
+   "id": "8B-NUM-PORC-SM136",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un precio de $49{.}000$ pesos sube un $10\\%$ y después baja un $10\\%$. ¿Qué expresión da el precio final?",
+   "alternativas": [
+    "$49{.}000\\cdot1$",
+    "$49{.}000\\cdot1{,}1\\cdot0{,}9$",
+    "$49{.}000\\cdot0{,}1\\cdot0{,}1$",
+    "$49{.}000+10-10$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "suma y resta los porcentajes en un solo cambio",
+    "C": "multiplica por los porcentajes y no por los factores",
+    "D": "suma y resta los porcentajes como pesos"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_sucesivo"
+  },
+  {
+   "id": "8B-NUM-PORC-SM137",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se depositan $500{.}000$ pesos a interés simple del $2\\%$ anual. ¿Qué expresión da el interés ganado en $4$ años?",
+   "alternativas": [
+    "$500{.}000\\cdot1{,}02^{4}$",
+    "$500{.}000\\cdot2\\cdot4$",
+    "$500{.}000\\cdot0{,}02\\cdot4$",
+    "$500{.}000\\cdot0{,}02+4$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "usa interés compuesto",
+    "B": "no divide el porcentaje por 100",
+    "D": "suma los años en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_interes"
+  },
+  {
+   "id": "8B-NUM-PORC-SM138",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "El precio neto de un artículo es $29{.}000$ pesos. ¿Qué expresión da su precio con IVA ($19\\%$)?",
+   "alternativas": [
+    "$29{.}000\\cdot0{,}19$",
+    "$29{.}000\\cdot1{,}19$",
+    "$29{.}000+19$",
+    "$\\dfrac{29{.}000}{1{,}19}$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "calcula solo el impuesto",
+    "C": "suma $19$ pesos",
+    "D": "divide por el factor en vez de multiplicar"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_iva"
+  },
+  {
+   "id": "8B-NUM-PORC-SM139",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un precio de $45{.}000$ pesos sube un $20\\%$ y después baja un $5\\%$. ¿Qué expresión da el precio final?",
+   "alternativas": [
+    "$45{.}000\\cdot1{,}2\\cdot0{,}95$",
+    "$45{.}000\\cdot1{,}15$",
+    "$45{.}000\\cdot0{,}2\\cdot0{,}05$",
+    "$45{.}000+20-5$"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "suma y resta los porcentajes en un solo cambio",
+    "C": "multiplica por los porcentajes y no por los factores",
+    "D": "suma y resta los porcentajes como pesos"
+   },
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "porc_sucesivo"
+  },
+  {
+   "id": "8B-NUM-PORC-SM140",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «El precio neto de un servicio es $\\$62{.}000$. ¿Cuánto se paga al agregarle el IVA de $19\\%$?» y marcó $\\${}\\,50{.}220$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da solo el IVA.",
+    "Suma $19$ pesos.",
+    "Cuenta mal los ceros.",
+    "Descuenta en vez de agregar."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM77"
+  },
+  {
+   "id": "8B-NUM-PORC-SM141",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «Se depositan $\\$2{.}000{.}000$ a un interés simple de $3\\%$ anual. ¿Cuánto interés se gana en $3$ años?» y marcó $\\${}\\,185{.}454$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula el interés de un solo año.",
+    "Calcula interés compuesto.",
+    "Da el monto total y no solo el interés.",
+    "Corre mal la coma."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM108"
+  },
+  {
+   "id": "8B-NUM-PORC-SM142",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «Se depositan $\\$1{.}300{.}000$ a un interés simple de $5\\%$ anual. ¿Cuánto interés se gana en $5$ años?» y marcó $\\${}\\,3{.}250{.}000$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula el interés de un solo año.",
+    "Da el monto total y no solo el interés.",
+    "Corre mal la coma.",
+    "Calcula interés compuesto."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM111"
+  },
+  {
+   "id": "8B-NUM-PORC-SM143",
+   "subtema": "8B-NUM-PORC-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Joaquín respondió esta pregunta: «¿Cuánto es el IVA ($19\\%$) de un producto con precio neto de $\\$\\,50{.}000$?» y marcó $\\$\\,950$. ¿Qué error cometió?",
+   "alternativas": [
+    "Da el precio con IVA.",
+    "Resta el IVA al neto.",
+    "Descuenta en vez de agregar.",
+    "Cuenta mal los ceros."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM21"
+  },
+  {
+   "id": "8B-NUM-PORC-SM144",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «Se depositan $\\$1{.}000{.}000$ a un interés simple de $2\\%$ anual. ¿Cuánto interés se gana en $2$ años?» y marcó $\\${}\\,40{.}400$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula interés compuesto.",
+    "Calcula el interés de un solo año.",
+    "Da el monto total y no solo el interés.",
+    "Corre mal la coma."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM110"
+  },
+  {
+   "id": "8B-NUM-PORC-SM145",
+   "subtema": "8B-NUM-PORC-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Fernanda respondió esta pregunta: «Observa la promoción. ¿Qué porcentaje de descuento se obtiene al llevar 3 unidades?» y marcó $66{,}7\\%$. ¿Qué error cometió?\\\\[[fig:8B-NUM-PORC-Q009]]",
+   "alternativas": [
+    "Divide por las unidades pagadas.",
+    "Usa la unidad gratis como porcentaje.",
+    "Da el porcentaje que se paga.",
+    "Calcula solo la disminución."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM56"
+  },
+  {
+   "id": "8B-NUM-PORC-SM146",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Lucas respondió esta pregunta: «Un producto de $\\$18{.}000$ sube un $10\\%$ y luego baja un $20\\%$. ¿Cuál es su precio final?» y marcó $\\${}\\,16{.}200$. ¿Qué error cometió?",
+   "alternativas": [
+    "Suma y resta los porcentajes directamente.",
+    "Cree que los cambios se compensan.",
+    "Olvida la disminución.",
+    "Considera uno."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM92"
+  },
+  {
+   "id": "8B-NUM-PORC-SM147",
+   "subtema": "8B-NUM-PORC-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Matías respondió esta pregunta: «El valor de un artículo cambió de $\\$1{.}300$ a $\\$1{.}430$. ¿Cuál fue la variación porcentual?» y marcó $-10\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Divide por el valor final.",
+    "Se equivoca en el sentido del cambio.",
+    "Da el porcentaje del valor final respecto del inicial.",
+    "Da la diferencia como porcentaje."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM68"
+  },
+  {
+   "id": "8B-NUM-PORC-SM148",
+   "subtema": "8B-NUM-PORC-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Catalina respondió esta pregunta: «El valor de un artículo cambió de $\\$4{.}100$ a $\\$4{.}510$. ¿Cuál fue la variación porcentual?» y marcó $110\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Se equivoca en el sentido del cambio.",
+    "Divide por el valor final.",
+    "Olvida el signo.",
+    "Da el porcentaje del valor final respecto del inicial."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM66"
+  },
+  {
+   "id": "8B-NUM-PORC-SM149",
+   "subtema": "8B-NUM-PORC-08",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Diego respondió esta pregunta: «Un precio baja un $10\\%$ y luego otro $10\\%$. ¿Cuál es el descuento total?» y marcó $10\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Considera uno.",
+    "Suma los descuentos.",
+    "Multiplica porcentajes.",
+    "Aplica solo la subida."
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM46"
+  },
+  {
+   "id": "8B-NUM-PORC-SM150",
+   "subtema": "8B-NUM-PORC-03",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Valentina respondió esta pregunta: «Observa la promoción. ¿Qué porcentaje de descuento se obtiene al llevar 4 unidades?» y marcó $33{,}3\\%$. ¿Qué error cometió?\\\\[[fig:8B-NUM-PORC-Q002]]",
+   "alternativas": [
+    "Usa la unidad gratis como porcentaje.",
+    "Divide por las unidades pagadas.",
+    "Da el porcentaje que se paga.",
+    "Suma en vez de restar."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM51"
+  },
+  {
+   "id": "8B-NUM-PORC-SM151",
+   "subtema": "8B-NUM-PORC-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Vicente respondió esta pregunta: «La matrícula de un liceo pasó de $120$ a $150$ estudiantes. ¿Cuál fue la variación porcentual?» y marcó $+20\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Toma la diferencia como porcentaje.",
+    "No resta el $100\\%$.",
+    "Da el porcentaje del valor final respecto del inicial.",
+    "Divide por el valor final."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM13"
+  },
+  {
+   "id": "8B-NUM-PORC-SM152",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Vicente respondió esta pregunta: «Se depositan $\\$100{.}000$ a un interés simple de $6\\%$ anual. ¿Cuánto interés se gana en $2$ años?» y marcó $\\${}\\,12{.}360$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula el interés de un solo año.",
+    "Da el monto total y no solo el interés.",
+    "Calcula interés compuesto.",
+    "Corre mal la coma."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM113"
+  },
+  {
+   "id": "8B-NUM-PORC-SM153",
+   "subtema": "8B-NUM-PORC-05",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Antonia respondió esta pregunta: «El valor de un artículo cambió de $\\$4{.}400$ a $\\$4{.}620$. ¿Cuál fue la variación porcentual?» y marcó $4{,}8\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Se equivoca en el sentido del cambio.",
+    "Divide por el valor final.",
+    "Da el porcentaje del valor final respecto del inicial.",
+    "Toma la diferencia como porcentaje."
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM75"
+  },
+  {
+   "id": "8B-NUM-PORC-SM154",
+   "subtema": "8B-NUM-PORC-11",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Matías respondió esta pregunta: «Las ventas fueron $200$ en enero y $250$ en febrero. ¿Cuál fue la variación porcentual?» y marcó $+20\\%$. ¿Qué error cometió?",
+   "alternativas": [
+    "Toma la diferencia como porcentaje.",
+    "Da el porcentaje del valor final.",
+    "Divide por el valor final.",
+    "Basta calcular ambas variaciones."
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "D": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM34"
+  },
+  {
+   "id": "8B-NUM-PORC-SM155",
+   "subtema": "8B-NUM-PORC-09",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Benjamín respondió esta pregunta: «Se depositan $\\$200{.}000$ a un interés simple de $6\\%$ anual. ¿Cuánto interés se gana en $2$ años?» y marcó $\\${}\\,24{.}720$. ¿Qué error cometió?",
+   "alternativas": [
+    "Calcula el interés de un solo año.",
+    "Da el monto total y no solo el interés.",
+    "Considera un año.",
+    "Calcula interés compuesto."
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "describe el error de otra alternativa",
+    "B": "describe el error de otra alternativa",
+    "C": "describe el error de otra alternativa"
+   },
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06"
+   },
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "modelar_argumentar",
+   "plantilla": "detecta_error:8B-NUM-PORC-SM117"
+  },
+  {
    "id": "8B-NUM-PORC-VF01",
    "subtema": "8B-NUM-PORC-01",
    "tipo": "verdadero_falso",
@@ -4425,7 +5640,7 @@
    "id": "8B-NUM-PORC-VF18",
    "subtema": "8B-NUM-PORC-05",
    "tipo": "verdadero_falso",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "Si un valor se duplica, su variación porcentual es $+100\\%$.",
    "valor": true,
    "justificacion": "Aumenta en una vez su valor inicial.",
@@ -4443,12 +5658,6 @@
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06",
     "anterior": "Argumentar"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -4974,7 +6183,7 @@
    "id": "8B-NUM-PORC-TP07",
    "subtema": "8B-NUM-PORC-07",
    "tipo": "terminos_pareados",
-   "dificultad": "B",
+   "dificultad": "M",
    "enunciado": "Une cada precio neto con su precio con IVA ($19\\%$).",
    "columna_a": [
     "$\\$\\,1.000$",
@@ -5005,12 +6214,6 @@
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
     "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
    }
   },
   {
@@ -5124,183 +6327,6 @@
     "obs": "Aprobada por el docente en la página de revisión."
    },
    "origen": "ampliacion_bancos",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-PORC-SM121",
-   "subtema": "8B-NUM-PORC-08",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Gaspar calculó el precio de un artículo de $\\$26{.}000$ que sube un $10\\%$ y después baja un $10\\%$:\\newline Paso 1: Factor de subida: $1{,}1$; factor de bajada: $0{,}9$\\newline Paso 2: Variación total: $10\\%-10\\%=0\\%$\\newline Paso 3: Precio final: $\\$26{.}000$\\newline ¿En qué paso cometió el primer error?",
-   "alternativas": [
-    "En el paso 1",
-    "En el paso 2",
-    "En el paso 3",
-    "No cometió errores"
-   ],
-   "clave": "B",
-   "errores": {
-    "A": "el error está en el paso 2: los factores se multiplican; no se restan los porcentajes",
-    "C": "el error está en el paso 2: los factores se multiplican; no se restan los porcentajes",
-    "D": "no detecta el error"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-PORC-SM122",
-   "subtema": "8B-NUM-PORC-01",
-   "tipo": "seleccion_multiple",
-   "dificultad": "M",
-   "enunciado": "Respecto de las variaciones porcentuales:\\newline I) Aumentar un $25\\%$ es multiplicar por $1{,}25$.\\newline II) Disminuir un $25\\%$ es multiplicar por $0{,}25$.\\newline III) Subir un $25\\%$ y luego bajar un $25\\%$ deja el precio igual.\\newline ¿Cuál(es) es (son) verdadera(s)?",
-   "alternativas": [
-    "Solo I",
-    "Solo III",
-    "Solo II y III",
-    "I, II y III"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "C": "considera verdadera una afirmación falsa o descarta una verdadera",
-    "D": "considera verdadera una afirmación falsa o descarta una verdadera"
-   },
-   "habilidad": "Argumentar",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   }
-  },
-  {
-   "id": "8B-NUM-PORC-SM123",
-   "subtema": "8B-NUM-PORC-07",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "Un producto vale $\\$15{.}000$ más IVA ($19\\%$). ¿Cuánto se paga?",
-   "alternativas": [
-    "$\\$15{.}019$",
-    "$\\$12{.}150$",
-    "$\\$17{.}850$",
-    "$\\$2{.}850$"
-   ],
-   "clave": "C",
-   "errores": {
-    "A": "suma $19$ pesos",
-    "B": "descuenta el IVA",
-    "D": "da solo el IVA"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
-   }
-  },
-  {
-   "id": "8B-NUM-PORC-SM124",
-   "subtema": "8B-NUM-PORC-05",
-   "tipo": "seleccion_multiple",
-   "dificultad": "B",
-   "enunciado": "El pasaje en micro subió de $\\$800$ a $\\$1{.}000$. ¿En qué porcentaje subió?",
-   "alternativas": [
-    "$125\\%$",
-    "$20\\%$",
-    "$200\\%$",
-    "$25\\%$"
-   ],
-   "clave": "D",
-   "errores": {
-    "A": "no resta el $100\\%$ inicial",
-    "B": "divide por el valor final",
-    "C": "toma la diferencia en pesos como porcentaje"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
-   "habilidad_revision": {
-    "estado": "revisada",
-    "criterio": "ESPECIFICACION_MAESTRA §3",
-    "fecha": "2026-12-06"
-   },
-   "dificultad_revision": {
-    "estado": "revisada",
-    "criterio": "puntaje de complejidad dentro del contenido (fabricas/dificultad.py)",
-    "fecha": "2026-12-06",
-    "anterior": "M"
-   }
-  },
-  {
-   "id": "8B-NUM-PORC-SM125",
-   "subtema": "8B-NUM-PORC-06",
-   "tipo": "seleccion_multiple",
-   "dificultad": "A",
-   "enunciado": "Con $20\\%$ de descuento se pagan $\\$22{.}400$. ¿Cuál era el precio original?",
-   "alternativas": [
-    "$\\$28{.}000$",
-    "$\\$24{.}400$",
-    "$\\$4{.}480$",
-    "$\\$26{.}880$"
-   ],
-   "clave": "A",
-   "errores": {
-    "B": "suma $20$ cientos",
-    "C": "calcula el $20\\%$ del precio pagado",
-    "D": "suma el $20\\%$ al precio con descuento"
-   },
-   "habilidad": "Resolver problemas",
-   "habilidad_verificada": false,
-   "verificado": true,
-   "revision": {
-    "estado": "pendiente",
-    "fecha": "",
-    "obs": ""
-   },
-   "origen": "variedad",
    "habilidad_revision": {
     "estado": "revisada",
     "criterio": "ESPECIFICACION_MAESTRA §3",
