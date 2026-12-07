@@ -7058,6 +7058,186 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-BIN-E274",
+   "subtema": "4M-EST-BIN-01",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Identifica el éxito, calcula $p$ y $q$, y escribe la esperanza y la varianza de la variable de Bernoulli.",
+   "instruccion_original": "Identifica el éxito, calcula $p$ y $q$, y escribe la esperanza y la varianza de la variable de Bernoulli.",
+   "enunciado": "Experimento: lanzar un dado. Éxito: sale un número primo.",
+   "solucion": "$p=0{,}5$, $q=0{,}5$, $E(X)=p=0{,}5$, $V(X)=pq=0{,}25$.",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E275",
+   "subtema": "4M-EST-BIN-01",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Calcula la varianza de la variable de Bernoulli y explica para qué valor de $p$ es máxima.",
+   "instruccion_original": "Calcula la varianza de la variable de Bernoulli y explica para qué valor de $p$ es máxima.",
+   "enunciado": "$p=0{,}5$",
+   "solucion": "$V(X)=p(1-p)=0{,}25$. Es máxima cuando $p=0{,}5$ (vale $0{,}25$).",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E276",
+   "subtema": "4M-EST-BIN-01",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Decide si el experimento es de Bernoulli y justifica.",
+   "instruccion_original": "Decide si el experimento es de Bernoulli y justifica.",
+   "enunciado": "Medir la estatura de una persona.",
+   "solucion": "No es de Bernoulli tal como está: tiene más de dos resultados. Se convierte en Bernoulli si se define un éxito (por ejemplo, «sale 6») y un fracaso.",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E277",
+   "subtema": "4M-EST-BIN-02",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Escribe la fila del triángulo de Pascal y úsala para responder.",
+   "instruccion_original": "Escribe la fila del triángulo de Pascal y úsala para responder.",
+   "enunciado": "Fila $4$. ¿Cuánto vale $\\dbinom{4}{2}$?",
+   "solucion": "Fila $4$: $1, 4, 6, 4, 1$. $\\dbinom{4}{2}=\\ro{6}$.",
+   "verificado": true,
+   "seccion": 2,
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E278",
+   "subtema": "4M-EST-BIN-02",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Usa la simetría $\\dbinom{n}{k}=\\dbinom{n}{n-k}$ para calcular con menos operaciones.",
+   "instruccion_original": "Usa la simetría $\\dbinom{n}{k}=\\dbinom{n}{n-k}$ para calcular con menos operaciones.",
+   "enunciado": "$\\dbinom{9}{8}$",
+   "solucion": "$\\dbinom{9}{8}=\\dbinom{9}{1}=\\ro{9}$.",
+   "verificado": true,
+   "seccion": 2,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E279",
+   "subtema": "4M-EST-BIN-02",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Calcula la suma de todos los coeficientes de la fila y explica el resultado.",
+   "instruccion_original": "Calcula la suma de todos los coeficientes de la fila y explica el resultado.",
+   "enunciado": "$\\dbinom{4}{0}+\\dbinom{4}{1}+\\cdots+\\dbinom{4}{4}$",
+   "solucion": "La suma es $2^{4}=\\ro{16}$: es la cantidad total de subconjuntos (o de resultados de $4$ monedas).",
+   "verificado": true,
+   "seccion": 2,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E280",
+   "subtema": "4M-EST-BIN-02",
+   "actividad": "practica",
+   "dificultad": "B",
+   "instruccion": "Calcula usando el coeficiente binomial.",
+   "instruccion_original": "Calcula usando el coeficiente binomial.",
+   "enunciado": "¿De cuántas formas se puede elegir una comisión de $3$ personas de un grupo de $9$?",
+   "solucion": "$\\dbinom{9}{3}=\\ro{84}$.",
+   "verificado": true,
+   "seccion": 2,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E281",
+   "subtema": "4M-EST-BIN-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Calcula la media y la desviación estándar de la binomial e interpreta la media.",
+   "instruccion_original": "Calcula la media y la desviación estándar de la binomial e interpreta la media.",
+   "enunciado": "$X\\sim B(50;\\,0{,}1)$",
+   "solucion": "$\\mu=np=5$, $\\sigma=\\sqrt{np(1-p)}\\approx2{,}12$. En promedio se esperan $5$ éxitos.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-BIN-E282",
+   "subtema": "4M-EST-BIN-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Describe la forma del gráfico de la distribución y explica por qué.",
+   "instruccion_original": "Describe la forma del gráfico de la distribución y explica por qué.",
+   "enunciado": "$X\\sim B(10;\\,0{,}2)$",
+   "solucion": "Es asimétrico: las probabilidades se concentran cerca de $np=2$, a la izquierda, porque $p$ está lejos de $0{,}5$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
   }
  ]
 }

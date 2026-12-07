@@ -6876,6 +6876,383 @@
     "fecha": "2026-12-06"
    },
    "errores": null
+  },
+  {
+   "id": "4M-EST-NORM-SM255",
+   "subtema": "4M-EST-NORM-01",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál de estas variables es continua?",
+   "alternativas": [
+    "El número de alumnos de un curso",
+    "La masa de una manzana",
+    "La cantidad de goles en un partido",
+    "El número de hijos de una familia"
+   ],
+   "clave": "B",
+   "errores": {
+    "D": "confunde con una discreta",
+    "C": "no ve que se cuenta",
+    "A": "confunde tamaño con medición continua"
+   },
+   "resolucion_completa": "Puede tomar cualquier valor en un intervalo.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM256",
+   "subtema": "4M-EST-NORM-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "Si $X\\sim N(170;\\,8)$, ¿dónde está el centro de la curva?",
+   "alternativas": [
+    "En $8$",
+    "En $170$",
+    "En $178$",
+    "En $0$"
+   ],
+   "clave": "B",
+   "errores": {
+    "A": "confunde la media con la desviación",
+    "C": "suma una desviación",
+    "D": "la confunde con la normal estándar"
+   },
+   "resolucion_completa": "La media ubica el centro.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM257",
+   "subtema": "4M-EST-NORM-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Dos variables normales tienen la misma media; una con $\\sigma=2$ y otra con $\\sigma=15$. ¿Cuál tiene la curva más ancha y baja?",
+   "alternativas": [
+    "La de $\\sigma=15$",
+    "La de $\\sigma=2$",
+    "Son iguales",
+    "No se puede saber"
+   ],
+   "clave": "A",
+   "errores": {
+    "B": "invierte el efecto de $\\sigma$",
+    "C": "cree que solo importa la media",
+    "D": "no conoce el papel de $\\sigma$"
+   },
+   "resolucion_completa": "Mayor $\\sigma$, más dispersa.",
+   "habilidad": "Representar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM258",
+   "subtema": "4M-EST-NORM-02",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si $X\\sim N(170;\\,8)$, ¿aproximadamente qué porcentaje de los datos está entre $162$ y $178$?",
+   "alternativas": [
+    "$68\\%$",
+    "$99{,}7\\%$",
+    "$50\\%$",
+    "$95\\%$"
+   ],
+   "clave": "A",
+   "errores": {
+    "D": "usa dos desviaciones",
+    "C": "piensa en la mitad",
+    "B": "usa tres desviaciones"
+   },
+   "resolucion_completa": "Regla 68-95-99,7.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM259",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "¿Qué normal aproxima a $B(200;\\,0{,}3)$?",
+   "alternativas": [
+    "$N(60;\\,6{,}48)$",
+    "$N(200;\\,0{,}3)$",
+    "$N(60;\\,42)$",
+    "$N(60;\\,7{,}75)$"
+   ],
+   "clave": "A",
+   "errores": {
+    "C": "usa la varianza en vez de la desviación",
+    "B": "copia los parámetros",
+    "D": "olvida el factor $1-p$"
+   },
+   "resolucion_completa": "$\\mu=np$, $\\sigma=\\sqrt{np(1-p)}$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM260",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Para aproximar $B(60;\\,0{,}05)$ por una normal se exige $np\\ge5$ y $n(1-p)\\ge5$. ¿Se puede?",
+   "alternativas": [
+    "No, porque $np<5$",
+    "Solo si $p=0{,}5$",
+    "Sí, cumple ambas condiciones",
+    "Siempre se puede"
+   ],
+   "clave": "A",
+   "errores": {
+    "C": "calcula mal $np$",
+    "D": "ignora las condiciones",
+    "B": "cree que $p$ debe ser 0,5"
+   },
+   "resolucion_completa": "$np=3$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM261",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "B",
+   "enunciado": "¿Cuál es la media de la normal que aproxima a $B(300;\\,0{,}2)$?",
+   "alternativas": [
+    "$0{,}2$",
+    "$60$",
+    "$240$",
+    "$48$"
+   ],
+   "clave": "B",
+   "errores": {
+    "D": "da la varianza",
+    "C": "usa $1-p$",
+    "A": "da la probabilidad"
+   },
+   "resolucion_completa": "$\\mu=np$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM262",
+   "subtema": "4M-EST-NORM-06",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Se lanzan $100$ monedas. ¿Cuál es la desviación estándar del número de caras?",
+   "alternativas": [
+    "$50$",
+    "$25$",
+    "$5$",
+    "$10$"
+   ],
+   "clave": "C",
+   "errores": {
+    "B": "da la varianza",
+    "A": "da la media",
+    "D": "saca raíz de 100"
+   },
+   "resolucion_completa": "$\\sqrt{100\\cdot0{,}5\\cdot0{,}5}=5$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM263",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Con $\\bar x=50$, $\\sigma=8$, $n=64$ y $95\\%$ de confianza ($z=1{,}96$), ¿cuál es el intervalo para $\\mu$?",
+   "alternativas": [
+    "$[49;\\ 51]$",
+    "$[49{,}76;\\ 50{,}24]$",
+    "$[48{,}04;\\ 51{,}96]$",
+    "$[34{,}32;\\ 65{,}68]$"
+   ],
+   "clave": "C",
+   "errores": {
+    "D": "no divide por $\\sqrt n$",
+    "A": "olvida el valor $z$",
+    "B": "divide por $n$"
+   },
+   "resolucion_completa": "$E=1{,}96\\cdot\\dfrac{8}{\\sqrt{64}}=1{,}96$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM264",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Con $\\sigma=20$, $n=400$ y $z=1{,}96$, ¿cuál es el error del intervalo?",
+   "alternativas": [
+    "$39{,}2$",
+    "$1$",
+    "$0{,}098$",
+    "$1{,}96$"
+   ],
+   "clave": "D",
+   "errores": {
+    "A": "no divide por $\\sqrt n$",
+    "B": "olvida $z$",
+    "C": "divide por $n$"
+   },
+   "resolucion_completa": "$E=z\\dfrac{\\sigma}{\\sqrt n}$.",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM265",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Si se cuadruplica el tamaño de la muestra, el error del intervalo de confianza:",
+   "alternativas": [
+    "no cambia",
+    "se duplica",
+    "se reduce a la cuarta parte",
+    "se reduce a la mitad"
+   ],
+   "clave": "D",
+   "errores": {
+    "C": "olvida la raíz cuadrada",
+    "B": "invierte el efecto",
+    "A": "no ve la dependencia de $n$"
+   },
+   "resolucion_completa": "El error es proporcional a $\\dfrac{1}{\\sqrt n}$.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM266",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "M",
+   "enunciado": "Si se aumenta el nivel de confianza de $90\\%$ a $99\\%$ con la misma muestra, el intervalo:",
+   "alternativas": [
+    "no cambia",
+    "se hace más angosto",
+    "se desplaza",
+    "se hace más ancho"
+   ],
+   "clave": "D",
+   "errores": {
+    "B": "cree que más confianza da más precisión",
+    "A": "no considera el valor $z$",
+    "C": "confunde ancho con centro"
+   },
+   "resolucion_completa": "Un $z$ mayor aumenta el error.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-SM267",
+   "subtema": "4M-EST-NORM-07",
+   "tipo": "seleccion_multiple",
+   "dificultad": "A",
+   "enunciado": "Un intervalo del $95\\%$ para la media es $[58;\\,62]$. ¿Qué significa?",
+   "alternativas": [
+    "El $95\\%$ de los datos está entre $58$ y $62$",
+    "La media real es exactamente $60$",
+    "Con el método usado, en el $95\\%$ de las muestras el intervalo contiene a la media real",
+    "Hay $95$ datos entre $58$ y $62$"
+   ],
+   "clave": "C",
+   "errores": {
+    "A": "confunde la media con los datos",
+    "B": "confunde estimación con certeza",
+    "D": "lee el porcentaje como cantidad"
+   },
+   "resolucion_completa": "La confianza se refiere al método.",
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "verificado": true,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
   }
  ]
 }

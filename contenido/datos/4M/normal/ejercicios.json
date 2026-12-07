@@ -8336,6 +8336,406 @@
     "fecha": "",
     "obs": ""
    }
+  },
+  {
+   "id": "4M-EST-NORM-E321",
+   "subtema": "4M-EST-NORM-01",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Calcula la probabilidad como un área bajo la función de densidad.",
+   "instruccion_original": "Calcula la probabilidad como un área bajo la función de densidad.",
+   "enunciado": "$X$ es uniforme entre $0$ y $10$ (densidad $f(x)=\\dfrac{1}{10}$). Calcula $P(2\\le X\\le3)$.",
+   "solucion": "Área de un rectángulo: $(3-2)\\cdot\\dfrac{1}{10}=\\ro{0{,}1}$.",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E322",
+   "subtema": "4M-EST-NORM-01",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Responde y justifica.",
+   "instruccion_original": "Responde y justifica.",
+   "enunciado": "$X$ es una variable continua. ¿Cuánto vale $P(X=8)$? ¿Es lo mismo $P(X<8)$ que $P(X\\le8)$?",
+   "solucion": "$P(X=8)=0$ porque el área sobre un punto es cero; por eso $P(X<8)=P(X\\le8)$.",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E323",
+   "subtema": "4M-EST-NORM-01",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Encuentra el valor que hace que la función sea una densidad (área total $1$).",
+   "instruccion_original": "Encuentra el valor que hace que la función sea una densidad (área total $1$).",
+   "enunciado": "$f(x)=c$ para $0\\le x\\le2$ y $0$ fuera.",
+   "solucion": "$c\\cdot2=1\\Rightarrow c=\\ro{\\dfrac{1}{2}}$.",
+   "verificado": true,
+   "seccion": 1,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E324",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Estandariza el valor y calcula la probabilidad con la tabla de la normal estándar.",
+   "instruccion_original": "Estandariza el valor y calcula la probabilidad con la tabla de la normal estándar.",
+   "enunciado": "$X\\sim N(500;\\,100)$. Calcula $P(X\\le550)$.",
+   "solucion": "$z=\\dfrac{550-500}{100}=0{,}5$; $P(Z\\le0{,}5)\\approx\\ro{0{,}6915}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E325",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Calcula usando la simetría de la normal estándar.",
+   "instruccion_original": "Calcula usando la simetría de la normal estándar.",
+   "enunciado": "Usa $P(Z\\le1{,}5)=0{,}9332$ para calcular $P(Z\\le-1{,}5)$.",
+   "solucion": "Por simetría, $P(Z\\le-1{,}5)=1-0{,}9332=\\ro{0{,}0668}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E326",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Calcula la probabilidad de estar entre dos valores simétricos.",
+   "instruccion_original": "Calcula la probabilidad de estar entre dos valores simétricos.",
+   "enunciado": "Usa $P(Z\\le1{,}5)=0{,}9332$ para calcular $P(-1{,}5\\le Z\\le1{,}5)$.",
+   "solucion": "$2\\cdot0{,}9332-1=\\ro{0{,}8664}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E327",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Resuelve el problema estandarizando y usando la tabla.",
+   "instruccion_original": "Resuelve el problema estandarizando y usando la tabla.",
+   "enunciado": "Un puntaje sigue $N(500;\\,100)$. ¿Qué porcentaje supera $650$?",
+   "solucion": "$z=1{,}5$; $P(Z>1{,}5)=1-0{,}9332\\approx\\ro{6{,}68\\%}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E328",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Calcula cuántas personas se espera que cumplan la condición.",
+   "instruccion_original": "Calcula cuántas personas se espera que cumplan la condición.",
+   "enunciado": "Los puntajes de $5{.}000$ postulantes siguen $N(500;\\,100)$. ¿Cuántos se espera que obtengan menos de $700$?",
+   "solucion": "$z=2$; $P(Z<2)\\approx0{,}9772$; $5{.}000\\cdot0{,}9772\\approx\\ro{4{.}886}$ postulantes.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E329",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Calcula la probabilidad de estar entre dos valores, estandarizando ambos.",
+   "instruccion_original": "Calcula la probabilidad de estar entre dos valores, estandarizando ambos.",
+   "enunciado": "$X\\sim N(170;\\,10)$. Calcula $P(160\\le X\\le190)$.",
+   "solucion": "$z_1=-1$, $z_2=2$: $0{,}9772-0{,}1587=\\ro{0{,}8186}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E330",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Encuentra el valor de $X$ que deja bajo él la probabilidad indicada.",
+   "instruccion_original": "Encuentra el valor de $X$ que deja bajo él la probabilidad indicada.",
+   "enunciado": "$X\\sim N(500;\\,100)$ y $P(Z\\le1{,}28)\\approx0{,}9$. ¿Qué valor deja bajo él el $90\\%$ de los datos?",
+   "solucion": "$x=500+1{,}28\\cdot100=\\ro{628}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E331",
+   "subtema": "4M-EST-NORM-04",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Estandariza el valor y calcula la probabilidad con la tabla de la normal estándar.",
+   "instruccion_original": "Estandariza el valor y calcula la probabilidad con la tabla de la normal estándar.",
+   "enunciado": "$X\\sim N(60;\\,5)$. Calcula $P(X\\le67{,}5)$.",
+   "solucion": "$z=\\dfrac{67{,}5-60}{5}=1{,}5$; $P(Z\\le1{,}5)\\approx\\ro{0{,}9332}$.",
+   "verificado": true,
+   "seccion": 4,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E332",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Verifica que se puede aproximar por una normal ($np\\ge5$ y $n(1-p)\\ge5$) e indica sus parámetros.",
+   "instruccion_original": "Verifica que se puede aproximar por una normal ($np\\ge5$ y $n(1-p)\\ge5$) e indica sus parámetros.",
+   "enunciado": "$X\\sim B(200;\\,0{,}4)$",
+   "solucion": "$np=80$ y $n(1-p)=120$, ambos $\\ge5$. $N(80;\\,6{,}93)$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E333",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Aproxima con la normal (sin corrección por continuidad) y calcula la probabilidad.",
+   "instruccion_original": "Aproxima con la normal (sin corrección por continuidad) y calcula la probabilidad.",
+   "enunciado": "$X\\sim B(400;\\,0{,}5)$. Calcula aproximadamente $P(X\\ge220)$.",
+   "solucion": "$\\mu=200$, $\\sigma=10$, $z=2$: $P\\approx1-0{,}9772=\\ro{0{,}0228}$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E334",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Decide si es adecuado aproximar la binomial por una normal y justifica.",
+   "instruccion_original": "Decide si es adecuado aproximar la binomial por una normal y justifica.",
+   "enunciado": "$X\\sim B(50;\\,0{,}05)$",
+   "solucion": "$np=2{,}5$: no cumple $np\\ge5$, así que no conviene aproximar.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E335",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Usa la aproximación normal para estimar.",
+   "instruccion_original": "Usa la aproximación normal para estimar.",
+   "enunciado": "Se lanzan $100$ monedas. ¿Entre qué valores estará el número de caras con probabilidad cercana al $95\\%$?",
+   "solucion": "$\\mu=50$, $\\sigma=5$: entre $40$ y $60$ caras.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E336",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Indica la normal que aproxima al número de seis y calcula su media y desviación.",
+   "instruccion_original": "Indica la normal que aproxima al número de seis y calcula su media y desviación.",
+   "enunciado": "Se lanza un dado $600$ veces y $X$ es el número de veces que sale $6$.",
+   "solucion": "$X\\sim B(600;\\,\\tfrac16)$; $\\mu=100$, $\\sigma\\approx9{,}13$: $N(100;\\,9{,}13)$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E337",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Usa la aproximación normal para responder.",
+   "instruccion_original": "Usa la aproximación normal para responder.",
+   "enunciado": "El $30\\%$ de una ciudad apoya un proyecto. En una muestra de $900$ personas, ¿cuántas se espera que lo apoyen y con qué desviación?",
+   "solucion": "$\\mu=270$, $\\sigma\\approx13{,}75$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E338",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Explica con tus palabras por qué una binomial con $n$ grande se parece a una normal.",
+   "instruccion_original": "Explica con tus palabras por qué una binomial con $n$ grande se parece a una normal.",
+   "enunciado": "Piensa en el gráfico de $B(50;\\,0{,}5)$.",
+   "solucion": "Al aumentar $n$, las barras se vuelven muchas y angostas y el contorno toma forma de campana, simétrica alrededor de $np$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E339",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "A",
+   "instruccion": "Aproxima con la normal y decide si el resultado es sospechoso.",
+   "instruccion_original": "Aproxima con la normal y decide si el resultado es sospechoso.",
+   "enunciado": "Una máquina produce un $5\\%$ de piezas defectuosas. En un lote de $400$ aparecen $30$ defectuosas. ¿Es un resultado raro?",
+   "solucion": "$\\mu=20$, $\\sigma\\approx4{,}36$, $z\\approx2{,}29$: está a más de dos desviaciones, así que es poco común y conviene revisar la máquina.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
+  },
+  {
+   "id": "4M-EST-NORM-E340",
+   "subtema": "4M-EST-NORM-06",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Verifica que se puede aproximar por una normal ($np\\ge5$ y $n(1-p)\\ge5$) e indica sus parámetros.",
+   "instruccion_original": "Verifica que se puede aproximar por una normal ($np\\ge5$ y $n(1-p)\\ge5$) e indica sus parámetros.",
+   "enunciado": "$X\\sim B(100;\\,0{,}5)$",
+   "solucion": "$np=50$ y $n(1-p)=50$, ambos $\\ge5$. $N(50;\\,5)$.",
+   "verificado": true,
+   "seccion": 6,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "origen": "regla30"
   }
  ]
 }
