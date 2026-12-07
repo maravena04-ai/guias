@@ -792,7 +792,8 @@
     "1M-GEO-SEM"
    ],
    "continua_en": [
-    "2M-GEO-VEC"
+    "2M-GEO-VEC",
+    "4M-GEO-FTRIG"
    ],
    "estado": "migrado",
    "carpeta": "contenido/geometria/2M/trig",
@@ -954,10 +955,10 @@
    "eje": "GEO",
    "linea": "plano_cartesiano_y_vectores",
    "fase": "C",
-   "titulo": "Geometría analítica: distancia, punto medio y circunferencia",
+   "titulo": "Geometría analítica: distancia, punto medio, recta y circunferencia",
    "oa_numero": "OA 2",
    "oa_oficial": "Resolver problemas en el plano cartesiano usando la distancia entre dos puntos, el punto medio de un segmento y la ecuación de la circunferencia.",
-   "oa_resumen": "Distancia, punto medio y ecuación de la circunferencia.",
+   "oa_resumen": "Distancia, punto medio, ecuación de la recta y ecuación de la circunferencia.",
    "oa_verificado": true,
    "oa_nota": "Borrador: el número y el texto del OA son una redacción provisoria; contrastar con curriculumnacional.cl. La ecuación de la circunferencia se redactó sin material de origen.",
    "prerrequisitos": [
@@ -972,7 +973,7 @@
    "fuentes": [
     "07_plano_cartesiano.tex"
    ],
-   "nota": "La ecuación de la recta ya está en 1M-ALG-RECTA. Falta material para la ecuación de la circunferencia.",
+   "nota": "La ecuación de la recta se introduce en 1M-ALG-RECTA y se retoma aquí (subtema -06, etapa 6 de la auditoría): paralelas, perpendiculares, intersección y mediatriz. Falta material para la ecuación de la circunferencia.",
    "subtemas": [
     {
      "id": "4M-GEO-ANAL-01",
@@ -991,11 +992,74 @@
      "nombre": "Ecuación de la circunferencia"
     },
     {
+     "id": "4M-GEO-ANAL-06",
+     "nombre": "Ecuación de la recta"
+    },
+    {
      "id": "4M-GEO-ANAL-05",
      "nombre": "Problemas"
     }
    ],
    "graficos": true
+  },
+  {
+   "id": "4M-GEO-FTRIG",
+   "nivel": "4M",
+   "eje": "GEO",
+   "linea": "trigonometria",
+   "fase": "C",
+   "titulo": "Funciones seno y coseno",
+   "oa_numero": "OA 3",
+   "oa_oficial": "OA 3: Construir modelos de situaciones o fenómenos de crecimiento, decrecimiento y periódicos que involucren funciones potencias de exponente entero y trigonométricas sen(x) y cos(x), de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información en ambientes digitales y redes sociales.",
+   "oa_resumen": "Funciones seno y coseno: gráficas, parámetros y modelos periódicos.",
+   "oa_verificado": true,
+   "oa_nota": "OA 3 de 4° medio (Bases Curriculares 2019) contrastado con curriculumnacional.cl. La parte de potencias está en 4M-ALG-POT.",
+   "prerrequisitos": [
+    "2M-GEO-TRIG",
+    "4M-ALG-POT"
+   ],
+   "continua_en": [],
+   "estado": "migrado",
+   "graficos": true,
+   "carpeta": "contenido/geometria/4M/funciones_trigonometricas",
+   "subtemas": [
+    {
+     "id": "4M-GEO-FTRIG-01",
+     "nombre": "Grados y radianes"
+    },
+    {
+     "id": "4M-GEO-FTRIG-02",
+     "nombre": "Circunferencia unitaria"
+    },
+    {
+     "id": "4M-GEO-FTRIG-03",
+     "nombre": "Valores notables y signos"
+    },
+    {
+     "id": "4M-GEO-FTRIG-04",
+     "nombre": "Gráfica de la función seno"
+    },
+    {
+     "id": "4M-GEO-FTRIG-05",
+     "nombre": "Gráfica de la función coseno"
+    },
+    {
+     "id": "4M-GEO-FTRIG-06",
+     "nombre": "Amplitud"
+    },
+    {
+     "id": "4M-GEO-FTRIG-07",
+     "nombre": "Período"
+    },
+    {
+     "id": "4M-GEO-FTRIG-08",
+     "nombre": "Desplazamiento vertical"
+    },
+    {
+     "id": "4M-GEO-FTRIG-09",
+     "nombre": "Modelos de fenómenos periódicos"
+    }
+   ]
   }
  ]
 }

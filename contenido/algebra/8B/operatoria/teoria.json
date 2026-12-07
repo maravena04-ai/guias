@@ -1,0 +1,576 @@
+{
+ "contenido": "8B-ALG-OPER",
+ "ficha": {
+  "numero": 1,
+  "titulo": "Operatoria de expresiones algebraicas",
+  "oa": {
+   "numero": "6",
+   "texto": "Mostrar que comprenden la operatoria de expresiones algebraicas: representándolas de manera pictórica y simbólica; relacionándolas con el área de cuadrados, rectángulos y volúmenes de paralelepípedos; determinando formas factorizadas."
+  },
+  "objetivo": "Multiplicar expresiones algebraicas, relacionarlas con áreas y volúmenes, y factorizar expresiones simples.",
+  "indicadores": [
+   "Multiplican monomios y aplican la propiedad distributiva.",
+   "Multiplican binomios y lo representan con el modelo de área.",
+   "Expresan el volumen de paralelepípedos con expresiones algebraicas.",
+   "Factorizan por factor común y trinomios simples.",
+   "Resuelven problemas geométricos con expresiones algebraicas."
+  ],
+  "definicion": "\\textbf{Multiplicar} expresiones es aplicar la propiedad distributiva; \\textbf{factorizar} es el proceso inverso: escribir una expresión como producto.",
+  "ejemplo": "$x(x+3)=x^2+3x$ y, al revés, $x^2+3x=x(x+3)$.",
+  "figuras": []
+ },
+ "bloques": [
+  {
+   "subtema": "8B-ALG-OPER-01",
+   "titulo": "Multiplicación de monomios",
+   "explicacion": "Para multiplicar monomios se multiplican los \\textbf{coeficientes} y se \\textbf{suman los exponentes} de las letras iguales, porque $x^m$ significa multiplicar $x$ por sí mismo $m$ veces.",
+   "definicion": "ax^m\\cdot bx^n=(a\\cdot b)\\,x^{m+n}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Los exponentes se \\emph{suman}, no se multiplican: $x^2\\cdot x^3=x^5$."
+   ],
+   "observacion": [
+    "Una letra sin exponente tiene exponente $1$: $x=x^1$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$3x^2\\cdot4x^3$",
+     "resolucion": "$\\ro{12x^5}$"
+    },
+    {
+     "enunciado": "$-2x\\cdot5x^2$",
+     "resolucion": "$\\ro{-10x^3}$"
+    },
+    {
+     "enunciado": "$2xy\\cdot3x^2y$",
+     "resolucion": "$\\ro{6x^3y^2}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica los monomios.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x\\cdot 7x$",
+      "solucion": "$\\ro{14x^2}$"
+     },
+     {
+      "enunciado": "$6x\\cdot 8x^3$",
+      "solucion": "$\\ro{48x^4}$"
+     },
+     {
+      "enunciado": "$3x^4\\cdot 8x$",
+      "solucion": "$\\ro{24x^5}$"
+     },
+     {
+      "enunciado": "$5x^3\\cdot 5x$",
+      "solucion": "$\\ro{25x^4}$"
+     },
+     {
+      "enunciado": "$(-4x)\\cdot 8x^2$",
+      "solucion": "$\\ro{-32x^3}$"
+     },
+     {
+      "enunciado": "$(-8x^4y)\\cdot 3xy^2$",
+      "solucion": "$\\ro{-24x^5y^3}$"
+     },
+     {
+      "enunciado": "$(-8x^2y^2)\\cdot 8xy$",
+      "solucion": "$\\ro{-64x^3y^3}$"
+     },
+     {
+      "enunciado": "$(-8x^3y^2)\\cdot 6x^2y^2$",
+      "solucion": "$\\ro{-48x^5y^4}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "El producto de dos monomios tiene como coeficiente el producto de los coeficientes y como exponente la suma de los exponentes.",
+   "definicion_lectura": [
+    "$a$ y $b$ son los coeficientes.",
+    "$m$ y $n$ son los exponentes de $x$."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-02",
+   "titulo": "Monomio por polinomio",
+   "explicacion": "Para multiplicar un monomio por un polinomio se usa la \\textbf{propiedad distributiva}: el monomio multiplica a \\emph{cada} término del polinomio, cuidando los signos.",
+   "definicion": "a(b+c)=ab+ac",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Hay que multiplicar \\emph{todos} los términos del paréntesis."
+   ],
+   "observacion": [
+    "Un signo menos delante cambia el signo de cada término: $-2(x-3)=-2x+6$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$3x(2x+5)$",
+     "resolucion": "$\\ro{6x^2+15x}$"
+    },
+    {
+     "enunciado": "$-4x(x-2)$",
+     "resolucion": "$\\ro{-4x^2+8x}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Aplica la propiedad distributiva.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$2x(9x+5)$",
+      "solucion": "$\\ro{18x^2+10x}$"
+     },
+     {
+      "enunciado": "$3x(6x+7)$",
+      "solucion": "$\\ro{18x^2+21x}$"
+     },
+     {
+      "enunciado": "$3x(9x+9)$",
+      "solucion": "$\\ro{27x^2+27x}$"
+     },
+     {
+      "enunciado": "$5x(9x-4)$",
+      "solucion": "$\\ro{45x^2-20x}$"
+     },
+     {
+      "enunciado": "$4x(x+9)$",
+      "solucion": "$\\ro{4x^2+36x}$"
+     },
+     {
+      "enunciado": "$-2x(5x-9)$",
+      "solucion": "$\\ro{-10x^2+18x}$"
+     },
+     {
+      "enunciado": "$-4x(4x+5)$",
+      "solucion": "$\\ro{-16x^2-20x}$"
+     },
+     {
+      "enunciado": "$-6x(9x+4)$",
+      "solucion": "$\\ro{-54x^2-24x}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "La propiedad distributiva dice que multiplicar por una suma es lo mismo que multiplicar por cada sumando y sumar los resultados.",
+   "definicion_lectura": [
+    "$a$ es el monomio que multiplica.",
+    "$b$ y $c$ son los términos del paréntesis."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-03",
+   "titulo": "Multiplicación de binomios",
+   "explicacion": "Para multiplicar dos binomios se multiplica \\textbf{cada término del primero por cada término del segundo} y luego se reducen los términos semejantes. Son cuatro productos.",
+   "definicion": "(x+a)(x+b)=x^2+(a+b)x+ab",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "No olvides los productos cruzados: $(x+3)^2\\neq x^2+9$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$(x+2)(x+5)$",
+     "resolucion": "$x^2+5x+2x+10=\\ro{x^2+7x+10}$"
+    },
+    {
+     "enunciado": "$(x-3)(x+4)$",
+     "resolucion": "$x^2+4x-3x-12=\\ro{x^2+x-12}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Multiplica los binomios y reduce.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$(x+7)(x+3)$",
+      "solucion": "$\\ro{x^2+10x+21}$"
+     },
+     {
+      "enunciado": "$(x+4)(x+4)$",
+      "solucion": "$\\ro{x^2+8x+16}$"
+     },
+     {
+      "enunciado": "$(x+6)(x+3)$",
+      "solucion": "$\\ro{x^2+9x+18}$"
+     },
+     {
+      "enunciado": "$(x+6)(x+1)$",
+      "solucion": "$\\ro{x^2+7x+6}$"
+     },
+     {
+      "enunciado": "$(x+7)(x+9)$",
+      "solucion": "$\\ro{x^2+16x+63}$"
+     },
+     {
+      "enunciado": "$(x-2)(x-2)$",
+      "solucion": "$\\ro{x^2-4x+4}$"
+     },
+     {
+      "enunciado": "$(x+9)(x-6)$",
+      "solucion": "$\\ro{x^2+3x-54}$"
+     },
+     {
+      "enunciado": "$(x-3)(x+3)$",
+      "solucion": "$\\ro{x^2-9}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "El producto de dos binomios con un término común $x$ da un trinomio: $x^2$, más la suma de los números por $x$, más su producto.",
+   "definicion_lectura": [
+    "$a$ y $b$ son los números de cada binomio.",
+    "$a+b$ acompaña a $x$; $ab$ es el término libre."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-04",
+   "titulo": "Modelo de área de un producto",
+   "explicacion": "Un producto de binomios se puede dibujar como un \\textbf{rectángulo}: sus lados son los factores y su área, el producto. Si los lados son $x+a$ y $x+b$, el rectángulo se divide en un cuadrado $x^2$, dos rectángulos $ax$ y $bx$, y un rectángulo $ab$.",
+   "definicion": "\\text{Área}=(x+a)(x+b)=x^2+ax+bx+ab",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "El modelo de área muestra por qué aparecen los productos cruzados."
+   ],
+   "observacion": [
+    "Un cuadrado de lado $x+a$ tiene dos rectángulos iguales de área $ax$."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "Rectángulo de lados $x+3$ y $x+2$.",
+     "resolucion": "$x^2+3x+2x+6=\\ro{x^2+5x+6}$"
+    },
+    {
+     "enunciado": "Cuadrado de lado $x+4$.",
+     "resolucion": "$\\ro{x^2+8x+16}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe el área de cada parte y el área total.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Lados $x+4$ y $x+2$.",
+      "solucion": "Partes: $x^2$, $4x$, $2x$ y $8$. Total: $\\ro{x^2+6x+8}$."
+     },
+     {
+      "enunciado": "Lados $x+3$ y $x+2$.",
+      "solucion": "Partes: $x^2$, $3x$, $2x$ y $6$. Total: $\\ro{x^2+5x+6}$."
+     },
+     {
+      "enunciado": "Lados $x+6$ y $x+2$.",
+      "solucion": "Partes: $x^2$, $6x$, $2x$ y $12$. Total: $\\ro{x^2+8x+12}$."
+     },
+     {
+      "enunciado": "Lados $x+7$ y $x+2$.",
+      "solucion": "Partes: $x^2$, $7x$, $2x$ y $14$. Total: $\\ro{x^2+9x+14}$."
+     },
+     {
+      "enunciado": "Lados $x+3$ y $x+2$.",
+      "solucion": "Partes: $x^2$, $3x$, $2x$ y $6$. Total: $\\ro{x^2+5x+6}$."
+     },
+     {
+      "enunciado": "Lados $x+5$ y $x+3$.",
+      "solucion": "Partes: $x^2$, $5x$, $3x$ y $15$. Total: $\\ro{x^2+8x+15}$."
+     },
+     {
+      "enunciado": "Un rectángulo tiene lados $5x$ y $x+2$.",
+      "solucion": "$5x(x+2)=\\ro{5x^2+10x}$."
+     },
+     {
+      "enunciado": "Un rectángulo tiene lados $5x$ y $x+2$.",
+      "solucion": "$5x(x+2)=\\ro{5x^2+10x}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "El área de un rectángulo es la suma de las áreas de las partes en que se divide.",
+   "definicion_lectura": [
+    "$x+a$ y $x+b$ son los lados.",
+    "$x^2$, $ax$, $bx$ y $ab$ son las áreas de las cuatro partes."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-05",
+   "titulo": "Volumen de paralelepípedos",
+   "explicacion": "El volumen de un paralelepípedo (una caja) es el producto de sus tres aristas: largo, ancho y alto. Si las aristas son expresiones algebraicas, el volumen se obtiene multiplicándolas.",
+   "definicion": "V=\\text{largo}\\cdot\\text{ancho}\\cdot\\text{alto}",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Un cubo de arista $a$ tiene volumen $a^3$: $(2x)^3=8x^3$."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Aristas $2$, $x$ y $x+3$.",
+     "resolucion": "$2x(x+3)=\\ro{2x^2+6x}$"
+    },
+    {
+     "enunciado": "Aristas $x$, $x+1$ y $x+2$.",
+     "resolucion": "$x(x^2+3x+2)=\\ro{x^3+3x^2+2x}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Escribe el volumen como polinomio.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "Aristas: $3$, $x$ y $x+3$.",
+      "solucion": "$V=3\\cdot x(x+3)=\\ro{3x^2+9x}$."
+     },
+     {
+      "enunciado": "Aristas: $3$, $x$ y $x+1$.",
+      "solucion": "$V=3\\cdot x(x+1)=\\ro{3x^2+3x}$."
+     },
+     {
+      "enunciado": "Aristas: $4$, $x$ y $x+5$.",
+      "solucion": "$V=4\\cdot x(x+5)=\\ro{4x^2+20x}$."
+     },
+     {
+      "enunciado": "Aristas: $3$, $x$ y $x+6$.",
+      "solucion": "$V=3\\cdot x(x+6)=\\ro{3x^2+18x}$."
+     },
+     {
+      "enunciado": "Aristas: $5$, $x$ y $x+4$.",
+      "solucion": "$V=5\\cdot x(x+4)=\\ro{5x^2+20x}$."
+     },
+     {
+      "enunciado": "Aristas: $x$, $x+3$ y $x+4$.",
+      "solucion": "$V=x(x+3)(x+4)=\\ro{x^3+7x^2+12x}$."
+     },
+     {
+      "enunciado": "Aristas: $x$, $x+3$ y $x+1$.",
+      "solucion": "$V=x(x+3)(x+1)=\\ro{x^3+4x^2+3x}$."
+     },
+     {
+      "enunciado": "Aristas: $x$, $x+2$ y $x+4$.",
+      "solucion": "$V=x(x+2)(x+4)=\\ro{x^3+6x^2+8x}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "El volumen de un paralelepípedo es el producto de sus tres aristas.",
+   "definicion_lectura": [
+    "largo, ancho y alto son las tres aristas."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-06",
+   "titulo": "Factor común",
+   "explicacion": "\\textbf{Factorizar} es escribir una expresión como un producto. Cuando todos los términos comparten un factor, se extrae el \\textbf{mayor factor común} y se divide cada término por él. Es la propiedad distributiva al revés.",
+   "definicion": "ab+ac=a(b+c)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Extrae el \\emph{mayor} factor común: $12x^2+8x=4x(3x+2)$, no $4(3x^2+2x)$."
+   ],
+   "observacion": [
+    "Comprueba multiplicando: debe resultar la expresión original."
+   ],
+   "ejemplos": [
+    {
+     "enunciado": "$6x+15$",
+     "resolucion": "$\\ro{3(2x+5)}$"
+    },
+    {
+     "enunciado": "$10x^2-4x$",
+     "resolucion": "$\\ro{2x(5x-2)}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza extrayendo el mayor factor común.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$18x+30$",
+      "solucion": "$\\ro{6(3x+5)}$"
+     },
+     {
+      "enunciado": "$30x+42$",
+      "solucion": "$\\ro{6(5x+7)}$"
+     },
+     {
+      "enunciado": "$15x+9$",
+      "solucion": "$\\ro{3(5x+3)}$"
+     },
+     {
+      "enunciado": "$8x^2+10x$",
+      "solucion": "$\\ro{2x(4x+5)}$"
+     },
+     {
+      "enunciado": "$35x^2+10x$",
+      "solucion": "$\\ro{5x(7x+2)}$"
+     },
+     {
+      "enunciado": "$28x^2+20x$",
+      "solucion": "$\\ro{4x(7x+5)}$"
+     },
+     {
+      "enunciado": "$28x^2+28x$",
+      "solucion": "$\\ro{4x(7x+7)}$"
+     },
+     {
+      "enunciado": "$3x^2+21x$",
+      "solucion": "$\\ro{3x(x+7)}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Factorizar por factor común es escribir una suma como el producto del factor común por lo que queda.",
+   "definicion_lectura": [
+    "$a$ es el factor que se repite en ambos términos.",
+    "$b+c$ es lo que queda al dividir por $a$."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-07",
+   "titulo": "Factorizar con el modelo de área",
+   "explicacion": "Un trinomio $x^2+sx+p$ se puede factorizar si se encuentran dos números cuyo \\textbf{producto} es $p$ y cuya \\textbf{suma} es $s$. En el modelo de área, esos números son las medidas que se agregan a $x$ en cada lado del rectángulo.",
+   "definicion": "x^2+(a+b)x+ab=(x+a)(x+b)",
+   "recordemos": "",
+   "recuadro": null,
+   "importante": [
+    "Primero busca los pares con el producto correcto y luego revisa la suma."
+   ],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "$x^2+7x+12$",
+     "resolucion": "$3\\cdot4=12$, $3+4=7$: $\\ro{(x+3)(x+4)}$"
+    },
+    {
+     "enunciado": "$x^2+6x+5$",
+     "resolucion": "$1\\cdot5=5$, $1+5=6$: $\\ro{(x+1)(x+5)}$"
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Factoriza cada trinomio.",
+    "columnas": 2,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "$x^2+3x+2$",
+      "solucion": "$\\ro{(x+1)(x+2)}$"
+     },
+     {
+      "enunciado": "$x^2+4x+3$",
+      "solucion": "$\\ro{(x+1)(x+3)}$"
+     },
+     {
+      "enunciado": "$x^2+5x+6$",
+      "solucion": "$\\ro{(x+2)(x+3)}$"
+     },
+     {
+      "enunciado": "$x^2+5x+4$",
+      "solucion": "$\\ro{(x+1)(x+4)}$"
+     },
+     {
+      "enunciado": "$x^2+6x+8$",
+      "solucion": "$\\ro{(x+2)(x+4)}$"
+     },
+     {
+      "enunciado": "$x^2+7x+12$",
+      "solucion": "$\\ro{(x+3)(x+4)}$"
+     },
+     {
+      "enunciado": "$x^2+7x+10$",
+      "solucion": "$\\ro{(x+2)(x+5)}$"
+     },
+     {
+      "enunciado": "$x^2+8x+15$",
+      "solucion": "$\\ro{(x+3)(x+5)}$"
+     }
+    ]
+   },
+   "figuras": [],
+   "definicion_concepto": "Un trinomio de la forma $x^2+sx+p$ se factoriza buscando dos números de suma $s$ y producto $p$.",
+   "definicion_lectura": [
+    "$a+b$ es el coeficiente de $x$.",
+    "$ab$ es el término libre."
+   ]
+  },
+  {
+   "subtema": "8B-ALG-OPER-08",
+   "titulo": "Resolución de problemas",
+   "explicacion": "Para resolver problemas con expresiones algebraicas se representa la situación (un rectángulo, una caja, una figura compuesta), se escribe la expresión y se simplifica.",
+   "definicion": "",
+   "recordemos": "",
+   "recuadro": {
+    "titulo": "Pasos para resolver un problema:",
+    "contenido": "\\text{1) Dibuja o representa la situación.}\\\\\\text{2) Escribe la expresión.}\\\\\\text{3) Simplifica.}\\\\\\text{4) Responde en el contexto.}",
+    "concepto": "Resolver un problema con expresiones algebraicas es representar la situación, escribir la expresión y simplificarla."
+   },
+   "importante": [],
+   "observacion": [],
+   "ejemplos": [
+    {
+     "enunciado": "Un terreno mide $x$ por $x+6$ m. Escribe su área y calcúlala si $x=4$.",
+     "resolucion": "$x^2+6x$; con $x=4$: \\ro{$40$ m$^2$}.",
+     "pasos": [
+      "Lados $x$ y $x+6$.",
+      "$A=x(x+6)$.",
+      "$A=x^2+6x$.",
+      "Con $x=4$: $16+24=40$ m$^2$."
+     ]
+    },
+    {
+     "enunciado": "El área de un rectángulo es $x^2+5x+6$ y un lado mide $x+2$. ¿Cuánto mide el otro?",
+     "resolucion": "$(x+2)(x+3)=x^2+5x+6$: mide \\ro{$x+3$}."
+    }
+   ],
+   "ilustracion": "",
+   "ejercicios": {
+    "instruccion": "Plantea la expresión y responde.",
+    "columnas": 1,
+    "numeracion": "arabic",
+    "lista": [
+     {
+      "enunciado": "El largo de un terreno mide $x+8$ m y el ancho $x$ m. Escribe su área como polinomio.",
+      "solucion": "$x(x+8)=\\ro{x^2+8x}$ m$^2$."
+     },
+     {
+      "enunciado": "Un cuadrado tiene lado $3x$. Escribe su perímetro y su área.",
+      "solucion": "Perímetro $\\ro{12x}$; área $\\ro{9x^2}$."
+     },
+     {
+      "enunciado": "Un rectángulo mide $x+5$ por $x+2$. Escribe su área y calcúlala si $x=3$.",
+      "solucion": "$x^2+7x+10$; con $x=3$: $9+21+10=\\ro{40}$."
+     },
+     {
+      "enunciado": "A un cuadrado de lado $x$ se le agrega una franja de $3$ unidades de ancho a lo largo de un lado. Escribe el área de la nueva figura.",
+      "solucion": "Lados $x$ y $x+3$: $\\ro{x^2+3x}$."
+     },
+     {
+      "enunciado": "Una caja sin tapa tiene base cuadrada de lado $x$ y altura $5$. Escribe el volumen.",
+      "solucion": "$V=5x^2$; \\ro{$5x^2$}."
+     },
+     {
+      "enunciado": "Un jardín rectangular de $x$ por $x+4$ metros tiene un camino de $1$ m de ancho alrededor. Escribe el área total del jardín más el camino.",
+      "solucion": "Lados $x+2$ y $x+6$: $\\ro{x^2+8x+12}$."
+     }
+    ]
+   },
+   "figuras": [],
+   "tipo": "problemas",
+   "explicacion_estandar": true
+  }
+ ]
+}

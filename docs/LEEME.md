@@ -75,6 +75,12 @@ dificultad y habilidades en geometría), `graficas_funciones.py` y
 módulos que ellas usan (`alg_graficos.py`, `algebra_graficos.py`, `algebra_2m.py`, `est.py`, `est_graficos.py`,
 `geo.py`, `figuras_geo.py`, `geo_dibujo.py`, `mp.py` y las plantillas `amp120_*.py`, `graficos_complemento_*.py`).
 
+Contenidos nuevos (etapa 6 de la auditoría, 07-12-2026; cada fábrica regenera su contenido completo y es idempotente):
+`nuevo_7b_ecu.py` (7B-ALG-ECU), `nuevo_8b_oper.py` (8B-ALG-OPER), `nuevo_4m_ftrig.py` (4M-GEO-FTRIG, figuras `-Fnnn`)
+y `nuevo_4m_recta.py` (subtema 4M-GEO-ANAL-06, figuras `-Rnnn`; solo agrega, sin tocar lo existente). Usan
+`nuevos_base.py` (clase `Contenido`: ejercicios, ítems, lecturas de fórmulas, catálogo y enlaces) y `polis.py`
+(polinomios pequeños sin dependencias). Después de correrlas: `figuras_svg.py` y `validar.py`.
+
 ## Ramas
 
 `main` es la versión estable. Cada cambio va en una rama `claude/...` con su PR; el docente fusiona.
