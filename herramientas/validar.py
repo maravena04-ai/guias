@@ -154,9 +154,21 @@ def main():
             subtemas[s["id"]] = c["id"]
             if not RE_ID["subtema"].match(s["id"]) or not s["id"].startswith(c["id"] + "-"):
                 inf.error(1, s["id"], "código de subtema inválido o de otro contenido")
+    # Una celda sin contenido propio puede estar cubierta por un contenido de otra línea («cubierta_por»), quedar fuera
+    # del alcance de una guía impresa («fuera_de_alcance») o esperar un contenido nuevo («pendiente»).
+    ids = {x["id"] for x in cat["contenidos"]}
+    extra = {(l["id"], c["nivel"]): c for e in prog["ejes"] if e["id"] in cat["ejes"] for l in e["lineas"] for c in l["celdas"]}
     for clave, fase in celdas.items():
-        if clave not in usadas:
-            inf.info.append(f"celda de la progresión sin contenido en el catálogo: línea '{clave[0]}', {clave[1]} (fase {fase})")
+        if clave in usadas:
+            continue
+        c = extra[clave]
+        for x in c.get("cubierta_por", []):
+            if x not in ids:
+                inf.error(3, f"{clave[0]} {clave[1]}", f"cubierta_por: el contenido {x} no existe")
+        if c.get("cubierta_por") or c.get("fuera_de_alcance"):
+            continue
+        motivo = f": {c['pendiente']}" if c.get("pendiente") else ""
+        inf.info.append(f"celda de la progresión sin contenido en el catálogo: línea '{clave[0]}', {clave[1]} (fase {fase}){motivo}")
 
     # ------------------------------------------------------------ contenido migrado
     resumen = []
