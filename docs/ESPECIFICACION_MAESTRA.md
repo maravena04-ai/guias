@@ -44,7 +44,13 @@ Cada ejercicio e ítem lleva `habilidad` (**principal**, obligatoria) y puede ll
 
 Reglas:
 - **No hay cuotas** de 25 % por habilidad. Señal de alerta (no error): un contenido con < 5 % en alguna habilidad que su OA menciona.
-- La asignación automática por palabras clave es solo una **propuesta**; queda `habilidad_verificada: false` hasta que el docente la confirma (hoy: 0 de 21.390 confirmadas).
+- La asignación automática por palabras clave es solo una **propuesta**; queda `habilidad_verificada: false` hasta que el docente la confirma.
+- **Revisión por criterio (06-12-2026):** `herramientas/fabricas/habilidades.py` revisó los 30.205 registros con esta tabla
+  y corrigió 11.200 (por ejemplo, los V/F de un cálculo concreto pasan a «Resolver problemas» y los problemas con
+  contexto que solo piden calcular dejan de ser «Modelar»). Cada registro lleva `habilidad_revision`
+  (`estado: revisada`, `anterior`) y, si corresponde, `habilidad_secundaria` («Representar» cuando los datos vienen
+  en un gráfico o tabla; «Argumentar» cuando se pide justificar un cálculo). El docente confirma por contenido con
+  `habilidades.py --confirmar <contenido>`, que deja `habilidad_verificada: true`.
 - Los V/F no son «Argumentar» por defecto: lo son solo si piden juzgar una afirmación general; un V/F de cálculo es «Resolver problemas».
 
 ## 4. Tipos de pregunta (diversidad)
