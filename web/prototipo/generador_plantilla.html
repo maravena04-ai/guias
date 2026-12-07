@@ -410,7 +410,7 @@ body.dis .nav .pildora{display:none}
 .pdif{position:absolute;right:9px;top:-5px;background:#fff;padding:0 3px;display:flex;gap:2.5px;line-height:0}.pdif i{width:5px;height:5px;border-radius:50%;border:1px solid var(--pc);background:var(--pc)}.pdif i.v{background:#fff;border-color:color-mix(in srgb,var(--pc) 45%,#fff)}
 .palts{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px 10px}.palts.dos{grid-template-columns:1fr 1fr;column-gap:10px}
 .palts b{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid var(--pc);border-radius:50%;color:var(--pc);font:700 7.5pt Lato,Arial,sans-serif;margin-right:3px;vertical-align:1px}
-.pok{color:#B3261E;font-weight:700}.pfigb{display:block;text-align:center;margin:6px 0 4px;clear:both}.pfigb img{display:block;margin:0 auto}.pfig{max-width:100%;height:auto;vertical-align:middle}
+.pok{color:#B3261E;font-weight:700}.pfigb{display:block;text-align:center;margin:6px 0 4px;clear:both}.pfigb img{display:block;margin:0 auto}.pfig{max-width:100%;height:auto;vertical-align:middle}.punir,.pinc{border-collapse:collapse;width:100%;margin-top:3px}.punir td,.pinc td{padding:2px 4px;vertical-align:middle}.pinc td{width:50%}.punir .ppt{width:12px;text-align:center;font-size:9px}.punir .pesp{width:22%}.pfigi{vertical-align:middle;margin:0 1px;width:auto}
 .pcaja{margin-top:6px;border:1px solid color-mix(in srgb,var(--pc) 40%,#fff);border-radius:2px;background-image:linear-gradient(color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pc) 20%,#fff) 1px,transparent 1px);background-size:.5cm .5cm;background-position:-1px -1px}
 .pcj{position:relative;background:color-mix(in srgb,var(--pc) 6%,#fff);border-left:3pt solid var(--pc);padding:13px 11px 6px;border-radius:3px;margin-top:9px}
 .pcj>i{position:absolute;left:8px;top:-8px;background:var(--pc);color:#fff;font-style:normal;font-weight:700;font-size:9pt;padding:1px 7px;border-radius:2px}
@@ -950,15 +950,22 @@ function pvTexto(s,svgs){
   const cmd=(nombre,abre,cierra)=>{const re=new RegExp("^\\\\"+nombre+"\\{");return re};
   while(i<s.length){
     const c=s[i];
-    if(s.startsWith("[[fig:",i)){const j=s.indexOf("]]",i);out+=`<span class="pfigb">${pvFig(s.slice(i+6,j),svgs)}</span>`;i=j+2;continue}
+    if(s.startsWith("[[fig:",i)){const j=s.indexOf("]]",i),cod=s.slice(i+6,j);i=j+2;
+      // una figura chica (ficha, símbolo: menos de 24 pt de alto) va dentro de la línea, como en el PDF; las demás, en su propio renglón
+      const h=/<svg[^>]*?\sheight="([\d.]+)"/.exec(svgs[cod]||"");
+      if(h&&+h[1]<24){const s2=svgs[cod],w=/<svg[^>]*?\swidth="([\d.]+)"/.exec(s2);out+=`<img class="pfigi" alt="" style="height:${(+h[1]*0.75*1.25).toFixed(1)}pt" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s2)}">`;continue}
+      out+=`<span class="pfigb">${pvFig(cod,svgs)}</span>`;continue}
     if(c==="$"){const dd=s[i+1]==="$";const fin=pvCierre(s,dd?"$$":"$",i+(dd?2:1));if(fin<0){out+="$";i++;continue}
       out+=pvMath(s.slice(i+(dd?2:1),fin),dd);i=fin+(dd?2:1);continue}
     if(c==="\\"){
-      const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
+      const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ;:!>])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
       const k=m[1];i+=m[0].length;
-      if(k==="\\"||k==="newline"||k==="par"){out+="<br>";continue}
+      if(k==="\\"||k==="newline"||k==="par"){if(k==="\\"&&s[i]==="["){const j=s.indexOf("]",i);if(j>0)i=j+1}out+="<br>";continue}
       if(["%","$","&","#","_","{","}"].includes(k)){out+=pvEsc(k);continue}
-      if(k===","||k===" "){out+=" ";continue}
+      if(k===","||k===" "||k===";"||k===":"||k===">"){out+=" ";continue}
+      if(k==="!"){continue}
+      if(["hspace","vspace","hspace*","vspace*"].includes(k)&&s[i]==="{"){i=pvLlave(s,i)+1;out+=k[0]==="h"?" ":"<br>";continue}
+      if(["medskip","smallskip","bigskip","noindent","centering","hfill","small","footnotesize","normalsize","large"].includes(k)){out+=k.endsWith("skip")?"<br>":"";continue}
       if(k==="quad"||k==="qquad"){out+="&emsp;";continue}
       if(k==="dots"||k==="ldots"){out+="…";continue}
       if(k==="checkmark"){out+="✓";continue}
@@ -1002,12 +1009,41 @@ function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=a
 function pvVF(it,n,svgs){return`<div class="pq"><span class="pcam" data-id="${it.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><span class="pn">${n}.</span><div class="pc"><span class="pvf">${PV.docente?(it.valor?"V":"F"):"____"}</span> ${pvTexto(it.enunciado,svgs)}${PV.docente&&it.justificacion?`<div class="psol">${pvTexto(it.justificacion,svgs)}</div>`:""}</div></div>`}
 function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
   return`<div class="pq"><div class="pc">${pvTexto(it.enunciado,svgs)}<table class="ptp"><tr><th>Columna A</th><th>Columna B</th></tr>${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>`<tr><td>${a[k]?`${k+1}. ${pvTexto(a[k],svgs)} <span class="plin">${PV.docente&&it.pares?(it.pares[k+1]||""):"____"}</span>`:""}</td><td>${b[k]?`${L[k]}) ${pvTexto(b[k],svgs)}`:""}</td></tr>`).join("")}</table></div></div>`}
+// Incisos en línea (a) b) … o (i) (ii) …), como latex.incisos: el texto común arriba y los incisos en dos columnas.
+// Si hay incisos con letras seguidos de incisos con romanos es un ejercicio de unir: dos columnas enfrentadas con un punto.
+const PV_ROM=["i","ii","iii","iv","v","vi","vii","viii"];
+function pvIncisos(t,svgs){
+  if(!t||/tikzpicture|tabular/.test(t))return pvTexto(t,svgs);
+  const re=/(^|[\s:;.,])(?:([a-h])\)|\((i|ii|iii|iv|v|vi|vii|viii)\))(?=\s)/g;let m;const ms=[];
+  while((m=re.exec(t))){ms.push({i:m.index+m[1].length,f:m.index+m[0].length,l:m[2],r:m[3],txt:m[0].slice(m[1].length)});re.lastIndex=m.index+m[0].length}
+  // fuera de fórmulas: un a) dentro de $...$ no es inciso
+  const enMath=k=>{let d=false;for(let j=0;j<k;j++){if(t[j]==="\\"){j++;continue}if(t[j]==="$")d=!d}return d};
+  const ok=ms.filter(x=>!enMath(x.i));
+  const let_=ok.filter(x=>x.l),rom=ok.filter(x=>x.r);
+  const okL=let_.length>=2&&let_.map(x=>x.l).join("")==="abcdefgh".slice(0,let_.length);
+  const okR=rom.length>=2&&rom.map(x=>x.r).join(",")===PV_ROM.slice(0,rom.length).join(",");
+  if(!okL)return pvTexto(t,svgs);
+  const usar=(okL?let_:[]).concat(okR?rom:[]).sort((a,b)=>a.i-b.i);
+  const limpia=x=>x.replace(/^(?:\s|\\\\|\\qquad|\\quad|\\;|\\,|\\ |;)+/,"").replace(/(?:\s|\\\\|\\qquad|\\quad|\\;|\\,|\\ |;)+$/,"").trim();
+  const base=limpia(t.slice(0,usar[0].i));const bloques=[];let act=[],tipo=null;
+  usar.forEach((x,k)=>{const tp=x.l?"l":"r";if(tp!==tipo&&act.length){bloques.push(act);act=[]}tipo=tp;
+    act.push([x.txt,limpia(t.slice(x.f,k+1<usar.length?usar[k+1].i:t.length))])});
+  bloques.push(act);
+  const cel=([l,x])=>`<b>${l}</b> ${pvTexto(x,svgs)}`;
+  let h=base?`<div>${pvTexto(base,svgs)}</div>`:"";
+  if(bloques.length===2&&bloques[0][0][0].endsWith(")")&&bloques[1][0][0].startsWith("(")){
+    const [a,b]=bloques;h+=`<table class="punir">${Array.from({length:Math.max(a.length,b.length)}).map((_,k)=>
+      `<tr><td>${a[k]?cel(a[k]):""}</td><td class="ppt">${a[k]?"●":""}</td><td class="pesp"></td><td class="ppt">${b[k]?"●":""}</td><td>${b[k]?cel(b[k]):""}</td></tr>`).join("")}</table>`;
+    return h}
+  for(const b of bloques){h+=`<table class="pinc">`;for(let k=0;k<b.length;k+=2)h+=`<tr><td>${cel(b[k])}</td><td>${b[k+1]?cel(b[k+1]):""}</td></tr>`;h+="</table>"}
+  return h}
 function pvAltoEj(e,esp,cols){if(esp==="solo_enunciados")return 0;const a=e._a,k=(cols===1?2:0)+(esp==="optimizado"?1:0);
   if(!a)return esp==="optimizado"?1.5:2.5;const v=a[k];return v==="recta"?1.2:v==="grafico"?5.6:+v||0}// el mismo alto que pone el PDF (latex.alto_respuesta)
 function pvEj(e,n,svgs,esp,cols){const alto=pvAltoEj(e,esp,cols);
-  const fig=e.figura&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
+  // el campo figura de un ejercicio solo anota qué figuras usa (el PDF no lo imprime): se muestra solo si trae una marca [[fig:]]
+  const fig=typeof e.figura==="string"&&e.figura.includes("[[fig:")&&!String(e.enunciado||"").includes(e.figura)?pvTexto(e.figura,svgs):"";
   const nd={B:1,M:2,A:3}[e.dificultad]||0,dif=nd?`<span class="pdif">${[1,2,3].map(k=>`<i${k>nd?' class="v"':""}></i>`).join("")}</span>`:"";
-  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvTexto(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
+  return`<div class="pq pe"><span class="pn">${n}</span>${dif}<span class="pcam" data-id="${e.id}"><button type="button" data-c="e">Elegir…</button><button type="button" data-c="s">Otro</button><button type="button" data-c="f">Más fácil</button><button type="button" data-c="d">Más difícil</button></span><div class="pc"><div class="pen">${pvIncisos(e.enunciado,svgs)}${fig?`<div>${fig}</div>`:""}${PV.docente&&e.solucion?`<div class="psol">${pvTexto(e.solucion,svgs)}</div>`:""}</div>${alto?`<div class="pcaja" style="height:${alto}cm"></div>`:""}</div></div>`}
 // Ilustración de la teoría: cada dibujo en un cuadro con su rótulo debajo (un solo dibujo: rótulo = nombre del tema)
 // Teoría de la teórico-práctica, en el mismo orden que el PDF (editorial.py): explicación, ilustración, fórmulas con su
 // lectura (una línea natural por símbolo, 04-12-2026), pasos, ejemplos resueltos paso a paso, error frecuente y consejo.

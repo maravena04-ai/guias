@@ -1,7 +1,10 @@
 \begin{center}\begin{tikzpicture}[geo, scale=0.5, font=\small]
   \plano{-5}{5}{-5}{5}
   \draw[thick, fill=azul!15] (-2,3) -- (-2,-3) -- (-1,0) -- cycle;
-  \draw[thick, fill=naranjo!25] (2,1) -- (2,-5) -- (3,-2) -- cycle;
+  \draw[thick, fill=naranjo!25, dashed] (2,1) -- (2,-5) -- (3,-2) -- cycle;
   \fill (-2,3) circle (3.5pt) node[above right, inner sep=2pt, fill=white, fill opacity=0.85, text opacity=1] {$A$};
   \fill (2,1) circle (3.5pt) node[above right, inner sep=2pt, fill=white, fill opacity=0.85, text opacity=1] {$A'$};
+% blanco y negro: F y F'
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (-1.67,0) {$F$};
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (2.33,-2) {$F'$};
 \end{tikzpicture}\end{center}

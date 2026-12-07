@@ -1,6 +1,9 @@
 \begin{center}\begin{tikzpicture}[geo, scale=0.5, font=\small]
   \plano{-5}{5}{-5}{5}
   \draw[thick, fill=azul!15] (2,1) -- (-2,2) -- (0,-2) -- cycle;
-  \draw[thick, fill=naranjo!25] (4,2) -- (-4,4) -- (0,-4) -- cycle;
+  \draw[thick, fill=naranjo!25, dashed] (4,2) -- (-4,4) -- (0,-4) -- cycle;
   \fill (0,0) circle (3pt) node[below left, inner sep=2pt] {$O$};
+% blanco y negro: F y F'
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (0,0.33) {$F$};
+  \node[font=\small, inner sep=1pt, fill=white, fill opacity=0.75, text opacity=1] at (0,0.67) {$F'$};
 \end{tikzpicture}\end{center}
