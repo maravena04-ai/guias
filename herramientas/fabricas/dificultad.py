@@ -74,11 +74,17 @@ def original(x):
     return (x.get("dificultad_revision") or {}).get("anterior", x["dificultad"])
 
 
+def decidida(x):
+    """Lo que el docente confirmó o rechazó en la página de revisión no se vuelve a mover."""
+    return (x.get("dificultad_revision") or {}).get("estado") in ("confirmada", "rechazada")
+
+
 def plan(L):
     t = len(L)
     sc = scores_rel(L)
-    lab = {x["id"]: original(x) for x in L}
+    lab = {x["id"]: (x["dificultad"] if decidida(x) else original(x)) for x in L}
     orig = dict(lab)
+    fijas = {x["id"] for x in L if decidida(x)}
     orden = "BMA"
     for _ in range(t):
         c = collections.Counter(lab.values())
@@ -88,7 +94,7 @@ def plan(L):
         exc = max(o, key=o.get)
         fal = min(o, key=o.get)
         paso = orden[orden.index(exc) + (1 if orden.index(fal) > orden.index(exc) else -1)]
-        cand = [i for i in lab if lab[i] == exc and lab[i] == orig[i]]  # cada pregunta se mueve un solo nivel
+        cand = [i for i in lab if lab[i] == exc and lab[i] == orig[i] and i not in fijas]  # cada pregunta se mueve un solo nivel
         if not cand:
             break
         sube = orden.index(paso) > orden.index(exc)
@@ -106,6 +112,8 @@ def main():
             lab = plan(d[nom])
             mod = False
             for x in d[nom]:
+                if decidida(x):
+                    continue
                 ant = original(x)
                 nuevo = lab[x["id"]]
                 if nuevo != ant:

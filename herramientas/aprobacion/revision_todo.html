@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de preguntas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de corrección de un profesor, tranquila y rápida.
+   IDEA: un fajo de pruebas que se timbran «Aprobada» o «Rechazada» con lápiz rojo; ahora con cinco carpetas.
+   PICTURE: la pregunta misma, como sale en la guía, con su figura; el timbre encima al decidir.
+   COLOUR and TYPE: verde liceo #1f5132 dominante, papel blanco, rojo corrector #d7263d de acento; Atkinson Hyperlegible.
+   LAYOUT: cifras y botón «Aprobar todo» arriba; pestañas por carpeta; filtros; una columna de tarjetas. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f2,#0f1712);--paper:light-dark(#fff,#18231c);--ink:light-dark(#17221b,#e7efe9);--muted:light-dark(#5b6b61,#9db0a3);--line:light-dark(#d9e1db,#2b3a30);--green:light-dark(#1f5132,#5fbf86);--greenbg:light-dark(#e3efe7,#1d3526);--red:light-dark(#d7263d,#ff6b7d);--redbg:light-dark(#fbe4e7,#3a1d22);--amber:light-dark(#9a6700,#e3b341)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--green);color:#fff;padding:22px max(5vw,16px) 18px}
+h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.08;text-wrap:balance}
+header p{margin:0;max-width:66ch;opacity:.92}
+.bar{margin-top:14px;height:12px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .a{background:#9fe3b8}.bar .r{background:#ff9aa8}.bar .c{background:#ffd479}
+.cifras{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px;align-items:center}
+.cifras b{font-size:19px}
+.global{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.global button{background:#fff;color:var(--green);border-color:#fff}
+.global button.seguro{background:#ffd479;border-color:#ffd479;color:#3a2a00}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px) 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:4px solid transparent;border-radius:8px 8px 0 0;font-size:15.5px;white-space:nowrap;background:transparent}
+.tabs button[aria-selected=true]{border-bottom-color:var(--green);color:var(--green);background:var(--greenbg)}
+.tabs small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.filtros{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line)}
+select{font:inherit;font-size:16px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.aviso{font-size:14px;color:var(--amber)}
+.intro{max-width:860px;margin:14px auto 0;padding:0 max(4vw,12px);color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:12px max(4vw,12px) 60px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:0 0 18px;box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--muted);margin-bottom:10px;padding-right:110px}
+.meta span{background:var(--bg);border-radius:20px;padding:2px 10px}
+.meta .n{background:var(--greenbg);color:var(--green);font-weight:700}
+.meta .tuya,.meta .nuevo{background:var(--redbg);color:var(--red);font-weight:700}
+.en{font-size:17px;margin:0 0 10px}
+.ins{font-style:italic;color:var(--muted);margin:0 0 4px}
+.fig{display:block;max-width:min(100%,420px);max-height:300px;margin:6px auto 12px;background:#fff;border-radius:8px;padding:6px}
+ol{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+ol li{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+ol li b{flex:none;width:1.4em}
+ol li em{display:none;font-style:normal;font-size:13.5px;color:var(--muted)}
+.ver ol li.ok{background:var(--greenbg);border-color:var(--green)}
+.ver ol li em{display:block}
+.sol{display:none;background:var(--greenbg);border-left:4px solid var(--green);padding:8px 12px;border-radius:6px}
+.ver .sol{display:block}
+.caja{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.caja .tit{font-weight:700;color:var(--green);margin-bottom:4px}
+.caja .f{text-align:center;margin:8px 0;font-size:18px}
+.caja .lec{font-size:15px;margin:0}
+.cambio{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:4px 0 2px}
+.cambio .de{color:var(--muted);text-decoration:line-through}
+.cuentas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.cuentas span{background:var(--greenbg);color:var(--green);border-radius:8px;padding:4px 10px;font-weight:700}
+.ejs{margin:0;padding-left:18px;font-size:15px}.ejs li{margin-bottom:4px}.ejs b{color:var(--green)}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.b-ok{border-color:var(--green);color:var(--green)}.b-no{border-color:var(--red);color:var(--red)}
+.b-ok[aria-pressed=true]{background:var(--green);color:#fff}.b-no[aria-pressed=true]{background:var(--red);color:#fff}
+.b-ver{margin-left:auto;border-style:dashed}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:80px;margin-top:10px}
+.sello{position:absolute;top:12px;right:14px;transform:rotate(-8deg);border:3px solid currentColor;border-radius:8px;padding:2px 10px;font-weight:700;letter-spacing:.04em;font-size:15px;opacity:.9;pointer-events:none}
+.sello.ok{color:var(--green)}.sello.no{color:var(--red)}
+.vacio{text-align:center;color:var(--muted);padding:40px 0}
+.mas{display:block;margin:0 auto}
+.ej{font-size:12.5px;color:var(--muted);margin-top:8px}
+.nota{font-size:14px;background:var(--greenbg);border-left:4px solid var(--green);padding:6px 10px;border-radius:6px;margin:0 0 10px}
+.todas{border-color:var(--green);background:var(--green);color:#fff}
+.todas.seguro{background:var(--amber);border-color:var(--amber)}
+.deshacer{border-style:dashed}
+@media(max-width:600px){.filtros{position:static}.filtros select{flex:1 1 45%}.card{padding:14px 12px}.b-ver{margin-left:0}.sello{font-size:13px}.meta{padding-right:0}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+</head>
+<body>
+<header>
+  <h1>Revisión de todo lo pendiente</h1>
+  <p>Aquí está todo lo que espera tu visto bueno, en cinco carpetas: las <b>preguntas</b> y los <b>ejercicios</b> nuevos o pendientes, las <b>definiciones</b> de las fórmulas, los <b>cambios de dificultad</b> y la <b>habilidad</b> de cada tema. Lee, rechaza o comenta lo que esté mal y aprueba el resto. Todo se guarda solo y Claude lo aplica al banco.</p>
+  <div class="bar" id="bar"><i class="a"></i><i class="r"></i><i class="c"></i></div>
+  <div class="cifras" id="cifras">Cargando…</div>
+  <div class="global"><button id="global" hidden></button><button class="deshacer" id="deshacerG" hidden>Deshacer</button></div>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Carpetas"></nav>
+<div class="filtros">
+  <select id="fNiv" aria-label="Nivel"><option value="">Todos los niveles</option></select>
+  <select id="fEje" aria-label="Eje"><option value="">Todos los ejes</option></select>
+  <select id="fCon" aria-label="Contenido"><option value="">Todos los contenidos</option></select>
+  <select id="fOri" aria-label="Origen"><option value="">Todo</option><option value="nuevo">Solo lo nuevo de hoy</option><option value="doc">Tus evaluaciones</option></select>
+  <select id="fEst" aria-label="Estado">
+    <option value="pend">Por revisar</option><option value="">Todas</option><option value="aprobada">Aprobadas</option>
+    <option value="rechazada">Rechazadas</option><option value="com">Con comentario</option>
+  </select>
+  <button class="todas" id="todas" hidden></button>
+  <button class="todas" id="todasF" hidden></button>
+  <button class="deshacer" id="deshacer" hidden>Deshacer</button>
+  <span class="aviso" id="aviso" hidden></span>
+</div>
+<p class="intro" id="intro"></p>
+<main id="lista"><p class="vacio">Cargando…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async id="mj"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+let P = [], D = {}, FIG = {}, db = null, mostrar = 20, enPantalla = [], ultimo = [], SEC = "Preguntas";
+const SECS = ["Preguntas","Ejercicios","Definiciones","Dificultad","Habilidades"];
+const INTRO = {
+  Preguntas: "Preguntas de alternativas, verdadero o falso y términos pareados que faltan por revisar. Las marcadas «Nuevo» son las de modelar y de «detecta el error» agregadas hoy. Toca «Ver respuesta» para ver la clave y el error de cada alternativa.",
+  Ejercicios: "Ejercicios de desarrollo pendientes. Los marcados «Nuevo» están en las secciones «Modelar situaciones» y «Detecta el error» de cada banco. Toca «Ver respuesta» para ver la solución.",
+  Definiciones: "Cada recuadro de teoría como sale en las guías: primero la frase que define, después la fórmula y al final qué es cada letra. Si apruebas, queda como texto revisado por ti.",
+  Dificultad: "Preguntas y ejercicios a los que cambié el nivel de dificultad para cumplir la mezcla 35 % básica, 45 % media y 20 % avanzada. Si rechazas, vuelve al nivel anterior.",
+  Habilidades: "Un resumen por tema de la habilidad que quedó en cada pregunta (resolver problemas, representar, modelar, argumentar), con ejemplos. Si apruebas, la habilidad de todo el tema queda confirmada por ti."
+};
+const NIV = ["7° básico","8° básico","1° medio","2° medio","3° medio","4° medio"], EJE = ["Números","Álgebra","Geometría","Datos y azar"];
+const DIF = {B:"Básica",M:"Media",A:"Avanzada"};
+const idDe = k => k.replace(/[^A-Za-z0-9_-]/g,"_");
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const pendiente = p => !D[p.k]?.estado;
+
+function guardarLocal(){ try{ localStorage.setItem("revtodo", JSON.stringify(D)); }catch(e){} }
+function cifras(){
+  const tot = P.length, a = P.filter(p => D[p.k]?.estado === "aprobada").length, r = P.filter(p => D[p.k]?.estado === "rechazada").length;
+  const c = P.filter(p => D[p.k]?.comentario && !D[p.k]?.estado).length;
+  const bar = $("#bar").children;
+  bar[0].style.width = (100*a/tot)+"%"; bar[1].style.width = (100*r/tot)+"%"; bar[2].style.width = (100*c/tot)+"%";
+  const box = $("#cifras"); box.textContent = "";
+  [[a+r, " de "+tot.toLocaleString("es-CL")+" revisadas"],[a, " aprobadas"],[r, " rechazadas"],[tot-a-r, " por revisar"]].forEach(([n,t]) => { const s = el("span"); s.append(el("b",null,n.toLocaleString("es-CL")), t); box.append(s); });
+  tabs(); botonGlobal();
+}
+function tabs(){
+  const nav = $("#tabs"); nav.textContent = "";
+  SECS.forEach(s => { const L = P.filter(p => p.sec === s), pend = L.filter(pendiente).length;
+    const b = el("button", null, s); b.setAttribute("role","tab"); b.setAttribute("aria-selected", s === SEC);
+    b.append(el("small", null, pend ? pend.toLocaleString("es-CL") + " por revisar" : "listo"));
+    b.onclick = () => { SEC = s; mostrar = 20; contenidos(); render(); }; nav.append(b); });
+}
+async function guardar(p){ if (db) { try { await db.doc("decisiones/"+idDe(p.k)).set(D[p.k]); } catch(e) { aviso("No se pudo guardar en línea; quedó en este navegador."); } } }
+async function decidir(p, cambios){
+  D[p.k] = Object.assign({k:p.k, cod:p.cod, sec:p.sec}, D[p.k] || {}, cambios, {fecha:new Date().toISOString()});
+  guardarLocal(); cifras(); await guardar(p);
+}
+function aviso(t){ const a = $("#aviso"); a.textContent = t; a.hidden = false; }
+function parrafo(cls, txt){ const e = el("p", cls); String(txt || "").split("\\newline").forEach((t,i) => { if (i) e.append(document.createElement("br")); e.append(t.trim()); }); return e; }
+function cuerpo(p, c){
+  if (p.sec === "Preguntas") {
+    c.append(parrafo("en", p.en));
+    if (p.nota) c.append(el("p","nota","Corrección hecha por Claude: "+p.nota));
+    figura(p, c);
+    const ol = el("ol");
+    p.alts.forEach((a,i) => { const L = "ABCD"[i], li = el("li", L === p.clave ? "ok" : "no"); const sp = el("span",null,a); li.append(el("b",null,L+")"), sp);
+      if (p.err && p.err[L]) sp.append(el("em",null,"Error: "+p.err[L])); if (L === p.clave) sp.append(el("em",null,"Correcta")); ol.append(li); });
+    c.append(ol); return true;
+  }
+  if (p.sec === "Ejercicios") {
+    if (p.ins) c.append(parrafo("ins", p.ins));
+    c.append(parrafo("en", p.en)); figura(p, c);
+    const s = parrafo("sol", "Solución: " + p.sol); c.append(s); return true;
+  }
+  if (p.sec === "Definiciones") {
+    const k = el("div","caja"); k.append(el("div","tit", p.tit.replace(/:\s*$/,"")), parrafo("", p.con));
+    const f = el("div","f"); f.textContent = "$\\displaystyle " + p.formula.replace(/\\\\/g," \\quad ") + "$"; k.append(f);
+    (p.lec || []).forEach(t => k.append(parrafo("lec", t)));
+    c.append(k); return false;
+  }
+  if (p.sec === "Dificultad") {
+    c.append(parrafo("en", p.en));
+    const d = el("div","cambio"); d.append(el("span","de",p.antes), "→", el("span",null,p.ahora)); c.append(d); return false;
+  }
+  if (p.sec === "Habilidades") {
+    c.append(el("p","en",p.en));
+    const cu = el("div","cuentas"); p.cuentas.forEach(([h,n]) => cu.append(el("span",null,h+": "+n))); c.append(cu);
+    const ul = el("ul","ejs"); p.ejemplos.forEach(([h,t]) => { const li = el("li"); li.append(el("b",null,h+": ")); li.append(t); ul.append(li); }); c.append(ul); return false;
+  }
+}
+function figura(p, c){ if (p.fig && FIG[p.fig]) { const im = el("img","fig"); im.loading = "lazy"; im.alt = "Figura"; im.src = "data:image/svg+xml;base64,"+FIG[p.fig]; c.append(im); } }
+function tarjeta(p){
+  const c = el("article","card"), d = D[p.k] || {};
+  const meta = el("div","meta");
+  if (p.doc) meta.append(el("span","tuya","Tu evaluación"));
+  if (p.nuevo) meta.append(el("span","nuevo","Nuevo"));
+  meta.append(el("span","n", p.tipo || p.sec));
+  [p.niv, p.tema, p.sub, DIF[p.dif], p.hab].forEach(t => t && meta.append(el("span",null,t)));
+  c.append(meta);
+  const conRespuesta = cuerpo(p, c);
+  const acc = el("div","acc"), bOk = el("button","b-ok","Aprobar"), bNo = el("button","b-no","Rechazar"), bCo = el("button",null,"Comentar");
+  acc.append(bOk, bNo, bCo);
+  if (conRespuesta) { const bVer = el("button","b-ver","Ver respuesta"); acc.append(bVer);
+    bVer.onclick = () => { c.classList.toggle("ver"); bVer.textContent = c.classList.contains("ver") ? "Ocultar respuesta" : "Ver respuesta"; }; }
+  c.append(acc);
+  const ta = el("textarea"); ta.placeholder = "Qué cambiarías"; ta.value = d.comentario || ""; ta.hidden = !d.comentario; c.append(ta);
+  const sello = el("div","sello"); c.append(sello);
+  const pintar = () => { const e = D[p.k]?.estado; sello.className = "sello " + (e === "aprobada" ? "ok" : e === "rechazada" ? "no" : ""); sello.textContent = e === "aprobada" ? "APROBADA" : e === "rechazada" ? "RECHAZADA" : ""; sello.hidden = !e;
+    bOk.setAttribute("aria-pressed", e === "aprobada"); bNo.setAttribute("aria-pressed", e === "rechazada"); };
+  pintar();
+  bOk.onclick = () => { decidir(p, {estado: D[p.k]?.estado === "aprobada" ? "" : "aprobada"}); pintar(); };
+  bNo.onclick = () => { decidir(p, {estado: D[p.k]?.estado === "rechazada" ? "" : "rechazada"}); pintar(); ta.hidden = false; ta.focus(); };
+  bCo.onclick = () => { ta.hidden = false; ta.focus(); };
+  let tm; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(() => decidir(p, {comentario: ta.value.trim()}), 700); };
+  c.append(el("div","ej", p.ej));
+  return c;
+}
+function filtrados(){
+  const n = $("#fNiv").value, e = $("#fEje").value, s = $("#fEst").value, o = $("#fOri").value, co = $("#fCon").value;
+  return P.filter(p => p.sec === SEC && (!n || p.niv === n) && (!e || p.eje === e) && (!co || p.cod === co) &&
+    (!o || (o === "doc" ? !!p.doc : !!p.nuevo)) &&
+    (s === "" ? true : s === "pend" ? pendiente(p) : s === "com" ? !!D[p.k]?.comentario : D[p.k]?.estado === s));
+}
+function render(){
+  const L = filtrados(), box = $("#lista"); box.textContent = ""; $("#intro").textContent = INTRO[SEC];
+  enPantalla = L.slice(0, mostrar); botonTodas();
+  if (!L.length) { box.append(el("p","vacio","No queda nada por revisar con estos filtros.")); return; }
+  enPantalla.forEach(p => box.append(tarjeta(p)));
+  cargaFiguras(enPantalla);
+  if (L.length > mostrar) { const b = el("button","mas","Mostrar más ("+(L.length-mostrar)+" restantes)"); b.onclick = () => { mostrar += 20; render(); }; box.append(b); }
+  tipografia(box);
+}
+function tipografia(nodo){ if (window.MathJax?.typesetPromise) MathJax.typesetPromise([nodo]).catch(()=>{}); else setTimeout(() => tipografia(nodo), 400); }
+["#fNiv","#fEje","#fEst","#fOri","#fCon"].forEach(s => $(s).addEventListener("change", () => { if (s !== "#fCon") contenidos(); mostrar = 20; render(); }));
+function contenidos(){
+  const sel = $("#fCon"), v = sel.value, n = $("#fNiv").value, e = $("#fEje").value, m = new Map();
+  P.forEach(p => { if (p.sec === SEC && (!n || p.niv === n) && (!e || p.eje === e) && pendiente(p)) m.set(p.cod, {t: p.tema, c: (m.get(p.cod)?.c || 0) + 1}); });
+  sel.length = 1; [...m].forEach(([cod, x]) => sel.append(new Option(x.t + " (" + x.c + ")", cod)));
+  sel.value = m.has(v) ? v : "";
+}
+const pedidas = new Set();
+function cargaFiguras(lista){
+  [...new Set(lista.filter(p => p.fig && !FIG[p.fig]).map(p => p.cod))].forEach(cod => {
+    if (pedidas.has(cod)) return; pedidas.add(cod);
+    fetch("figuras/" + cod + ".json").then(r => r.ok ? r.json() : {}).then(f => { Object.assign(FIG, f); if (Object.keys(f).length) render(); }).catch(() => {});
+  });
+}
+// aprobar en bloque: se respetan las rechazadas y las comentadas; pide un segundo toque y se puede deshacer
+async function aprobarLista(pend, boton, despues){
+  const ahora = new Date().toISOString();
+  pend.forEach(p => { D[p.k] = Object.assign({k:p.k, cod:p.cod, sec:p.sec}, D[p.k] || {}, {estado:"aprobada", fecha:ahora}); });
+  guardarLocal(); cifras();
+  if (db) { let i = 0; boton.disabled = true;
+    for (const p of pend) { await guardar(p); if (++i % 25 === 0) boton.textContent = "Guardando… " + i + " de " + pend.length; }
+    boton.disabled = false; }
+  ultimo = pend.map(p => p.k); despues();
+}
+function confirmar(b, texto, ms){ if (b.classList.contains("seguro")) return true; b.classList.add("seguro"); b.textContent = texto; setTimeout(() => { b.classList.remove("seguro"); botonTodas(); botonGlobal(); }, ms); return false; }
+function botonTodas(){
+  const b = $("#todas"), pend = enPantalla.filter(p => pendiente(p) && !D[p.k]?.comentario);
+  b.classList.remove("seguro"); b.hidden = !pend.length; b.textContent = "Aprobar las " + pend.length + " de esta pantalla";
+  const f = $("#todasF"), pf = filtrados().filter(p => pendiente(p) && !D[p.k]?.comentario);
+  f.classList.remove("seguro"); f.hidden = pf.length <= pend.length; f.textContent = "Aprobar las " + pf.length + " de esta carpeta con estos filtros";
+}
+function botonGlobal(){
+  const b = $("#global"), pend = P.filter(p => pendiente(p) && !D[p.k]?.comentario);
+  b.classList.remove("seguro"); b.hidden = !pend.length; b.textContent = "Aprobar todo lo pendiente (" + pend.length.toLocaleString("es-CL") + ")";
+}
+$("#todas").onclick = async () => { const b = $("#todas"), pend = enPantalla.filter(p => pendiente(p) && !D[p.k]?.comentario);
+  if (!pend.length || !confirm(b, "¿Aprobar " + pend.length + "? Toca otra vez", 4000)) return;
+  await aprobarLista(pend, b, () => { $("#deshacer").hidden = false; $("#deshacer").textContent = "Deshacer (" + ultimo.length + ")"; render(); window.scrollTo({top:0}); }); };
+$("#todasF").onclick = async () => { const b = $("#todasF"), pend = filtrados().filter(p => pendiente(p) && !D[p.k]?.comentario);
+  if (!pend.length || !confirm(b, "¿Aprobar las " + pend.length + "? Toca otra vez", 5000)) return;
+  await aprobarLista(pend, b, () => { $("#deshacer").hidden = false; $("#deshacer").textContent = "Deshacer (" + ultimo.length + ")"; contenidos(); render(); window.scrollTo({top:0}); }); };
+$("#global").onclick = async () => { const b = $("#global"), pend = P.filter(p => pendiente(p) && !D[p.k]?.comentario);
+  if (!pend.length || !confirm(b, "¿Aprobar las " + pend.length.toLocaleString("es-CL") + " de las cinco carpetas? Toca otra vez", 6000)) return;
+  await aprobarLista(pend, b, () => { $("#deshacerG").hidden = false; $("#deshacerG").textContent = "Deshacer (" + ultimo.length.toLocaleString("es-CL") + ")"; contenidos(); render(); }); };
+function confirm(b, t, ms){ return confirmar(b, t, ms); }
+async function deshacer(btn){
+  const ks = ultimo, ahora = new Date().toISOString(); btn.disabled = true;
+  for (const k of ks) { if (D[k]?.estado === "aprobada") { D[k] = Object.assign({}, D[k], {estado:"", fecha:ahora}); await guardar({k}); } }
+  guardarLocal(); ultimo = []; btn.disabled = false; btn.hidden = true; cifras(); contenidos(); render();
+}
+$("#deshacer").onclick = () => deshacer($("#deshacer"));
+$("#deshacerG").onclick = () => deshacer($("#deshacerG"));
+NIV.forEach(n => $("#fNiv").append(new Option(n,n))); EJE.forEach(e => $("#fEje").append(new Option(e,e)));
+
+(async () => {
+  try { D = JSON.parse(localStorage.getItem("revtodo") || "{}") || {}; } catch(e) { D = {}; }
+  try { P = await (await fetch("plantillas.json")).json(); } catch(e) { $("#lista").textContent = "No se pudo cargar la revisión."; return; }
+  const claves = new Set(P.map(p => p.k));
+  cifras(); contenidos(); render();
+  const tiempo = setTimeout(() => aviso("Sin conexión al guardado en línea: tus decisiones quedan en este navegador."), 10000);
+  try {
+    db = window.claude?.use ? await claude.use("db") : null;
+    clearTimeout(tiempo);
+    if (!db) { aviso("Sin guardado en línea: tus decisiones quedan en este navegador."); return; }
+    const snap = await db.collection("decisiones").get();
+    const docs = snap.docs || snap, remotos = new Set();
+    (Array.isArray(docs) ? docs : []).forEach(x => { const v = typeof x.data === "function" ? x.data() : (x.data || x); if (v && v.k && claves.has(v.k)) { D[v.k] = v; remotos.add(v.k); } });
+    for (const k in D) { if (claves.has(k) && !remotos.has(k) && D[k] && D[k].k && (D[k].estado || D[k].comentario)) { try { await db.doc("decisiones/"+idDe(k)).set(D[k]); } catch(e){} } }
+    guardarLocal(); cifras(); contenidos(); render();
+  } catch(e) { clearTimeout(tiempo); aviso("Sin guardado en línea: tus decisiones quedan en este navegador."); }
+})();
+}
+</script>
+</body>
+</html>

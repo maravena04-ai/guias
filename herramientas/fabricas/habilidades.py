@@ -112,7 +112,7 @@ def main():
             mod = False
             for x in regs:
                 total += 1
-                if x.get("origen") in ESCRITAS:  # la fábrica las escribió para esa habilidad
+                if x.get("origen") in ESCRITAS or x.get("habilidad_verificada"):  # escrita para esa habilidad, o confirmada por el docente
                     continue
                 hab, sec = propone(x)
                 rv = x.get("habilidad_revision") or {}
