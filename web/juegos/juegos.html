@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <title>Sala de juegos PAESMate</title>
+<meta name="claude:search" content="Sala de juegos de matemática con preguntas de alternativas de 7° básico a 4° medio: Escalera PAES, Batalla por equipos, Supervivencia, Memorice y Misión semanal. Se juega solo o en curso con proyector; guarda récords y racha en el navegador. Estilo pizarra con tarjetas de colores.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,7 +233,7 @@ window.MathJax = {
 <script>
 (() => {
 "use strict";
-const DUELO_URL = "https://claude.ai/artifact/CQCkZgr7eQ7Xxi78AmuK5L";
+const DUELO_URL = "https://claude.ai/artifact/CBZzrV2gHovBBRQFF3KBM5";
 const LETRAS = ["A", "B", "C", "D"], SIGNOS = ["+", "−", "×", "÷"], COLOR = ["ca", "cb", "cc", "cd"];
 const NIVELES = ["7B", "8B", "1M", "2M", "3M", "4M"];
 const NOMBRE_NIVEL = { "7B": "7° básico", "8B": "8° básico", "1M": "1° medio", "2M": "2° medio", "3M": "3° medio", "4M": "4° medio" };
@@ -260,7 +262,26 @@ const leer = (k, def) => { try { const v = localStorage.getItem("juegos." + k); 
 const azar = (arr, rnd = Math.random) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = n => Math.round(n).toLocaleString("es-CL");
 // Se compone después de que el nodo está en la página: MathJax mide mal lo que aún no está montado.
+// Figuras: fig/<contenido>.json trae los SVG de ese contenido (gzip en base64); se cargan solo cuando se usan.
+const FIGS = {};
+function cargarFiguras(cont) {
+  if (!FIGS[cont]) FIGS[cont] = fetch(`fig/${cont}.json`).then(r => r.ok ? r.json() : {}).then(async j => {
+    if (!j.gz) return {};
+    const bin = atob(j.gz), b = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  }).catch(() => ({}));
+  return FIGS[cont];
+}
+function figuras(el) {
+  for (const img of el.querySelectorAll("img[data-fig]")) {
+    const cod = img.dataset.fig, cont = img.dataset.c;
+    img.removeAttribute("data-fig");
+    cargarFiguras(cont).then(m => { if (m[cod]) img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(m[cod]); });
+  }
+}
 function tex(el) {
+  figuras(el);
   setTimeout(() => {
     if (window.__mjListo && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {});
     else (window.__mjPend = window.__mjPend || []).push(el);

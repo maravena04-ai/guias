@@ -106,9 +106,12 @@ raíz del repositorio).
 
 1. Fusionar los PR #9, #10, #3, este traspaso (#7), #11 y #12, en ese orden (y cerrar el #8, incluido en el #9).
 2. Configurar el entorno nuevo de Claude Code con LaTeX y conectar GitHub a la cuenta nueva.
-3. Volver a publicar desde la cuenta nueva las páginas que se usaban en claude.ai: el diseñador
-   (`web/prototipo/generador.html`), la Sala de juegos (`web/juegos/juegos.html`) y el Duelo (`web/juegos/duelo.html`).
-   Las direcciones antiguas dejarán de funcionar.
+3. ~~Volver a publicar las páginas de claude.ai~~ Hecho el 07-12-2026 desde la cuenta nueva (los enlaces del
+   repositorio ya apuntan aquí):
+   - Diseñador de guías: https://claude.ai/artifact/4ZKQvuEYHZrrcP5a5UGr4T (declara `downloads`)
+   - Sala de juegos: https://claude.ai/artifact/PTfR3pXxH2cNHndJo5KFVV
+   - Duelo en clase: https://claude.ai/artifact/CBZzrV2gHovBBRQFF3KBM5 (declara `room`, la sala en vivo)
+   Para que estudiantes u otros docentes las abran, marcelo debe compartirlas desde el menú Compartir de cada página.
 4. Revisar las 16 alternativas nuevas de semejanza y aprobar las 150 alternativas propuestas de 4M geometría
    analítica (`material_original/pendientes/propuesta_alternativas_4M_geometria_analitica.pdf`).
 5. ~~Revisar las preguntas nuevas de la ampliación~~ (aprobadas el 02-12-2026; falta proteger sus huellas con
