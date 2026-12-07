@@ -25,6 +25,7 @@
     "7B-ALG-ECU",
     "8B-ALG-ECU",
     "8B-ALG-INEC",
+    "8B-ALG-OPER",
     "1M-ALG-PNOT"
    ],
    "estado": "migrado",
@@ -367,6 +368,62 @@
    ]
   },
   {
+   "id": "8B-ALG-OPER",
+   "nivel": "8B",
+   "eje": "ALG",
+   "linea": "lenguaje_y_expresiones_algebraicas",
+   "fase": "P",
+   "titulo": "Operatoria de expresiones algebraicas",
+   "oa_numero": "OA 6",
+   "oa_oficial": "OA 6: Mostrar que comprenden la operatoria de expresiones algebraicas: representándolas de manera pictórica y simbólica; relacionándolas con el área de cuadrados, rectángulos y volúmenes de paralelepípedos; determinando formas factorizadas.",
+   "oa_resumen": "Multiplicación de expresiones, modelo de área y volumen, factorización simple.",
+   "oa_verificado": true,
+   "oa_nota": "OA 6 de 8° básico contrastado con el Programa de Estudio (curriculumnacional.cl).",
+   "prerrequisitos": [
+    "7B-ALG-EXPR"
+   ],
+   "continua_en": [
+    "1M-ALG-FACT",
+    "1M-ALG-PNOT"
+   ],
+   "estado": "migrado",
+   "carpeta": "contenido/algebra/8B/operatoria",
+   "subtemas": [
+    {
+     "id": "8B-ALG-OPER-01",
+     "nombre": "Multiplicación de monomios"
+    },
+    {
+     "id": "8B-ALG-OPER-02",
+     "nombre": "Monomio por polinomio"
+    },
+    {
+     "id": "8B-ALG-OPER-03",
+     "nombre": "Multiplicación de binomios"
+    },
+    {
+     "id": "8B-ALG-OPER-04",
+     "nombre": "Modelo de área de un producto"
+    },
+    {
+     "id": "8B-ALG-OPER-05",
+     "nombre": "Volumen de paralelepípedos"
+    },
+    {
+     "id": "8B-ALG-OPER-06",
+     "nombre": "Factor común"
+    },
+    {
+     "id": "8B-ALG-OPER-07",
+     "nombre": "Factorizar con el modelo de área"
+    },
+    {
+     "id": "8B-ALG-OPER-08",
+     "nombre": "Resolución de problemas"
+    }
+   ]
+  },
+  {
    "id": "1M-ALG-FACT",
    "nivel": "1M",
    "eje": "ALG",
@@ -379,6 +436,7 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (1M); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
+    "8B-ALG-OPER",
     "1M-ALG-PNOT"
    ],
    "continua_en": [
@@ -438,7 +496,8 @@
    "oa_verificado": true,
    "oa_nota": "Borrador: OA transcrito desde las Bases Curriculares (1M); falta contrastarlo con el Programa de Estudio.",
    "prerrequisitos": [
-    "7B-ALG-EXPR"
+    "7B-ALG-EXPR",
+    "8B-ALG-OPER"
    ],
    "continua_en": [
     "1M-ALG-FACT"
