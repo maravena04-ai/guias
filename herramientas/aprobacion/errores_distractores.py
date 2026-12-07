@@ -67,8 +67,30 @@ def puntos(enun):
     if not f or not os.path.exists(f):
         return {}
     t = open(f, encoding="utf-8").read()
-    return {L: (Fraction(a), Fraction(b)) for a, b, L in
-            re.findall(r"\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)\s*circle[^{]*\{\$([A-Z])\$\}", t)}
+    # Puntos rotulados: «\fill (x,y) circle ... {$A$}» o «\fill (x,y) circle; \node ... at (x,y) {$A$}».
+    pts = {L: (Fraction(a), Fraction(b)) for a, b, L in
+           re.findall(r"\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)\s*circle[^{;]*\{\$([A-Z])\$\}", t)}
+    pts.update({L: (Fraction(a), Fraction(b)) for a, b, L in
+                re.findall(r"\\node\[[^\]]*\] at \((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\) \{\$([A-Z])\$\}", t)})
+    # Algunas figuras se dibujan a escala, con el origen desplazado: las coordenadas del dibujo no son las del plano.
+    # Se convierten con los números marcados en los ejes (marcas «node[below] {$n$}» en X y «node[left] {$n$}» en Y).
+    tx = [(Fraction(a), Fraction(n)) for a, n in re.findall(r"\\draw \((-?[\d.]+),[-\d.]+\) -- \([-\d.]+,[-\d.]+\) node\[below[^\]]*\] \{\$(-?\d+)\$\}", t)]
+    ty = [(Fraction(b), Fraction(n)) for b, n in re.findall(r"\\draw \([-\d.]+,(-?[\d.]+)\) -- \([-\d.]+,[-\d.]+\) node\[left[^\]]*\] \{\$(-?\d+)\$\}", t)]
+    def escala(m):
+        if len(m) < 2:
+            return lambda v: v
+        (d0, v0), (d1, v1) = m[0], m[1]
+        k = (v1 - v0) / (d1 - d0)
+        return lambda v: v0 + (v - d0) * k
+    fx, fy = escala(tx), escala(ty)
+    return {L: (fx(a), fy(b)) for L, (a, b) in pts.items()}
+
+
+def coord(x, y):
+    """(x,y) en LaTeX; con decimales se separan con punto y coma para no confundir la coma decimal."""
+    f = lambda v: fmt(v).replace(",", "{,}")
+    sep = ";\\," if Fraction(x).denominator > 1 or Fraction(y).denominator > 1 else ","
+    return f"({f(x)}{sep}{f(y)})"
 
 
 def cuadrante(x, y):
@@ -232,7 +254,7 @@ def regla(r, L, alt, c_alt):
         pts = puntos(e)
         P = pts.get(alt.strip().strip("$"))
         if P:
-            return f"marca ${alt.strip().strip('$')}({fmt(P[0])},{fmt(P[1])})$, que está en {cuadrante(*P)}"
+            return f"marca ${alt.strip().strip('$')}{coord(*P)}$, que está en {cuadrante(*P)}"
     if "vértices consecutivos del paralelogramo" in e:
         pts, q = puntos(e), re.fullmatch(r"\$\((-?\d+),(-?\d+)\)\$", alt.strip())
         if q and all(k in pts for k in "ABC"):
