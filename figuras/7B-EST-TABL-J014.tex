@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \fill[azul!50, draw=white, line width=1pt] (0,0) -- (90:1.7) arc[start angle=90, end angle=54, radius=1.7] -- cycle;
+  \node at (72:1.088) {$10\%$};
+  \fill[naranjo!50, draw=white, line width=1pt] (0,0) -- (54:1.7) arc[start angle=54, end angle=0, radius=1.7] -- cycle;
+  \node at (27:1.088) {$15\%$};
+  \fill[verde!50, draw=white, line width=1pt] (0,0) -- (0:1.7) arc[start angle=0, end angle=-108, radius=1.7] -- cycle;
+  \node at (-54:1.088) {$30\%$};
+  \fill[morado!50, draw=white, line width=1pt] (0,0) -- (-108:1.7) arc[start angle=-108, end angle=-270, radius=1.7] -- cycle;
+  \node at (-189:1.088) {$45\%$};
+  \draw[line width=0.6pt] (0,0) circle (1.7);
+  \fill[azul!55, draw=azul!80!black] (2.3,0.64) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0.75) {Perro};
+  \fill[naranjo!55, draw=naranjo!80!black] (2.3,0.14) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,0.25) {Gato};
+  \fill[verde!55, draw=verde!80!black] (2.3,-0.36) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-0.25) {Pez};
+  \fill[morado!55, draw=morado!80!black] (2.3,-0.86) rectangle +(0.28,0.22);
+  \node[right, inner sep=2pt] at (2.62,-0.75) {Ninguna};
+\end{tikzpicture}\end{center}
