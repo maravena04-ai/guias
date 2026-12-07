@@ -63,7 +63,7 @@ def s3_abs(r):
     q = fq(r)
     if q is None:
         return None
-    return S(f"¿Cuál es el valor de $\\left|{t(q)}\\right|+{t(q)}$?", "$0$", [(f"${t(2 * q)}$", "no aplica el valor absoluto"), (f"${t(-2 * q)}$", "cambia ambos signos"), (f"${t(1 / q)}$", "usa el inverso")],
+    return S(f"¿Cuál es el valor de $\\left|{t(q)}\\right|+{f'\\left({t(q)}\\right)' if q < 0 else t(q)}$?", "$0$", [(f"${t(2 * q)}$", "no aplica el valor absoluto"), (f"${t(-2 * q)}$", "cambia ambos signos"), (f"${t(1 / q)}$", "usa el inverso")],
              "El valor absoluto y el número negativo se anulan.", "M")
 
 

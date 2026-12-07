@@ -304,7 +304,7 @@ def s11_comprueba(r):
 def s11_modulo(r):
     a, b = nz(r, -4, 4); n = a * a + b * b
     return S(f"Para calcular el inverso de $z={z(a, b)}$ se divide su conjugado por:", f"${n}$",
-             [(f"${a + b}$", "suma las partes"), (f"${a * a - b * b}$", "resta los cuadrados"), (f"$\\sqrt{{{n}}}$", "usa el módulo sin elevar al cuadrado")], f"$z\\cdot\\overline z={a}^2+{b}^2={n}$.", "M") if len({n, a + b, a * a - b * b}) == 3 and int(n ** .5) ** 2 != n else None
+             [(f"${a + b}$", "suma las partes"), (f"${a * a - b * b}$", "resta los cuadrados"), (f"$\\sqrt{{{n}}}$", "usa el módulo sin elevar al cuadrado")], f"$z\\cdot\\overline z=({a})^2+({b})^2={n}$.", "M") if len({n, a + b, a * a - b * b}) == 3 and int(n ** .5) ** 2 != n else None
 
 
 # ================================================================== 12 ecuaciones

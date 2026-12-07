@@ -220,7 +220,7 @@ def s6_temp(r):
 def s6_flecha(r):
     a, b = r.randint(-6, 6), -r.randint(2, 7)
     return S(f"¿Qué adición representa una flecha que parte en ${a}$ y termina en ${a + b}$?", f"${a}+({b})={a + b}$",
-             [(f"${a}+{-b}={a - b}$", "invierte el sentido de la flecha"), (f"${a + b}+({b})={a + 2 * b}$", "parte desde la llegada"), (f"${b}+{a + b}={a + 2 * b}$", "suma los extremos")],
+             [(f"${a}+{-b}={a - b}$", "invierte el sentido de la flecha"), (f"${a + b}+({b})={a + 2 * b}$", "parte desde la llegada"), (f"${b}+{f'({a + b})' if a + b < 0 else a + b}={a + 2 * b}$", "suma los extremos")],
              f"La flecha mide ${-b}$ hacia la izquierda: se suma ${b}$.", "A", "Representar")
 
 
