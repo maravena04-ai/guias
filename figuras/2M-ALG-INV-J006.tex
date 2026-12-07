@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[font=\small]
+\node (e) at (0,0) {$x$};
+\node[draw, thick, rounded corners=3pt, fill=gray!10, minimum height=0.9cm] (m1) at (1.9,0) {$\cdot 2$};
+\node[draw, thick, rounded corners=3pt, fill=gray!10, minimum height=0.9cm] (m2) at (3.9,0) {$+6$};
+\node (s) at (5.8,0) {$y$};
+\draw[-{Latex[length=1.8mm]}, thick] (e) -- (m1);
+\draw[-{Latex[length=1.8mm]}, thick] (m1) -- (m2);
+\draw[-{Latex[length=1.8mm]}, thick] (m2) -- (s);
+\end{tikzpicture}\end{center}
