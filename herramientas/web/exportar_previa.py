@@ -31,7 +31,60 @@ from estimar import estimar, secciones_de  # noqa: E402
 import ilustraciones  # noqa: E402
 from forma import grupo  # noqa: E402
 
+import armar_guia as A  # noqa: E402  (las mismas reglas de repetición que el PDF: 35 y 38)
+import secuencia as S  # noqa: E402  (orden académico: regla 42)
+
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
+NOMBRES = A.nombres_subtemas()
+
+
+def reglas(cod, regs):
+    """Datos para que la vista previa aplique las reglas del PDF a cada pregunta:
+    x  = 1 si repite un ejemplo resuelto o la actividad de construcción de su contenido (reglas 35 y 38);
+    k  = conceptos que usa su enunciado (regla 42); fn y fw = números y palabras de su firma (regla 38)."""
+    c, t, e, i = A.contenido(cod)
+    teo = {b["subtema"]: b for b in t["bloques"]}
+    amp = os.path.join(RAIZ, c["carpeta"], "teoria_ampliada.json")
+    if os.path.exists(amp):
+        for a in L.cargar(amp)["bloques"]:
+            if a["subtema"] in teo:
+                teo[a["subtema"]] = dict(teo[a["subtema"]], _amp=a)
+    for sub, g in A.GR.cargar(os.path.join(RAIZ, c["carpeta"])).items():
+        if sub in teo:
+            teo[sub] = dict(teo[sub], _graf=g)
+    quedan, _ = A.sin_ejemplos(regs, A.firmas_ejemplos(teo), A.textos_ejemplos(teo), True)
+    ok = {r["id"] for r in quedan}
+    for r in regs:
+        if r["id"] not in ok:
+            r["x"] = 1
+        k = sorted(S._usados(r))
+        if k:
+            r["k"] = k
+        fx = sorted(A.expresiones(r.get("enunciado", "")))
+        fh = sorted(A.figuras_propias(r.get("enunciado", "") + " " + " ".join(r.get("alternativas") or [])))
+        if fx:
+            r["fx"] = fx
+        if fh:
+            r["fh"] = fh
+        fn, fw = A.firma(r.get("enunciado", ""))
+        if fn:
+            r["fn"] = list(fn)
+        if fw:
+            r["fw"] = sorted(fw)
+
+
+def temas(cod):
+    """Qué conceptos enseña cada temática del contenido (sin los que el estudiante ya trae de niveles anteriores)."""
+    c = A.contenido(cod)[0]
+    con = S.conocidas_antes(cod[:2], NOMBRES) - S.SIEMPRE
+    subs = [s for s in NOMBRES if s.rsplit("-", 1)[0] == cod]  # orden del catálogo (no el del código)
+    ens = {}
+    for s in subs:
+        k = (S.raices(NOMBRES[s]) - con) | {x for x, (_, pn) in S._SENALES.items() if re.search(pn, S._sin_tilde(NOMBRES[s]))}
+        if k:
+            ens[s] = sorted(k)
+    nombrados = set().union(*map(set, ens.values())) if ens else set()
+    return {"orden": subs, "ens": ens, "tit": sorted(S.raices(c.get("titulo", "")) - con - nombrados)}
 
 CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas", "clave", "valor", "justificacion",
                "columna_a", "columna_b", "pares", "habilidad", "errores")
@@ -85,9 +138,11 @@ def main():
         # g: grupo de casi clones; la vista previa no pone más de 2 del mismo grupo en una guía (regla 30)
         datos = {"c": cod, "items": [dict(recorta(con_complemento(i), CAMPOS_ITEM), g=grupo(cod, i)) for i in its["items"]
                                      if i.get("revision", {}).get("estado") != "rechazado"]}
+        datos["temas"] = temas(cod)
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
             datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod), g=grupo(cod, e)) for e in ej["ejercicios"]]
+            datos["ej"] = A.unificar_instrucciones(datos["ej"])  # sin dos instrucciones casi iguales seguidas
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]
@@ -101,6 +156,7 @@ def main():
                     b.pop("definicion", None)
                     b.pop("definicion_lectura", None)
                     b.pop("definicion_concepto", None)
+        reglas(cod, datos["items"] + datos.get("ej", []))
         # ilustraciones con varios dibujos: un cuadro por dibujo, con su rótulo (ver ilustraciones.py)
         svg = {}
         cods = [m for b in datos.get("teo", []) for m in FIG.findall(b.get("ilustracion", ""))]

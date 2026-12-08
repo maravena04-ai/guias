@@ -60,7 +60,7 @@ def fun(a, h, k):
 def g_parab(a, h, k, puntos=(), xr=None, yr=None, ancho=4.6, otras=()):
     b, c = coef(a, h, k)[1:]
     xs = [h - 3, h + 3]
-    ys = [k, c]
+    ys = [k, c, a * 4 + k]  # al menos dos unidades a cada lado del vértice se ven completas (p. 69 de la revisión)
     xr = xr or rango(xs, margen=1, minimo=8)
     yr = yr or rango(ys, margen=1, minimo=8)
     p = plano(xr, yr, ancho=ancho)
@@ -114,7 +114,7 @@ def c01_dos(r, F, dif):
     if r.random() < 0.5:
         (a, h, k), (a2, h2, k2) = (a2, h2, k2), (a, h, k)
     xr = rango([h - 3, h + 3, h2 - 3, h2 + 3], margen=0, minimo=8)
-    yr = rango([k, k2], margen=2, minimo=8)
+    yr = rango([k, k2, min(k, k2) - 5], margen=1, minimo=8)  # las dos ramas se ven, no solo los vértices
     p = plano(xr, yr)
     p.curva(fun(a, h, k), nombre="$f$")
     p.curva(fun(a2, h2, k2), punteada=True, nombre="$g$")
@@ -260,9 +260,21 @@ def c04_paneles(r, F, dif):
     r.shuffle(tipos)
     planos, resp = [], []
     for t in tipos:
-        a, h, k = dat_parab(r, dif, raices=True if t == "pos" else (False if t == "neg" else None))
-        if t == "cero":
-            k = Q(0)
+        # la parábola se ve entera en su panel: vértice dentro y dos unidades a cada lado (p. 52 de la revisión del
+        # 08-12-2026). El primer intento usa r como antes (las demás versiones no cambian); si no cabe, se busca otra
+        # con un generador aparte.
+        rr = r
+        for intento in range(80):
+            a, h, k = dat_parab(rr, dif, raices=True if t == "pos" else (False if t == "neg" else None))
+            if t == "cero":
+                k = Q(0)
+            if abs(h) <= 3 and all(-5 <= float(a) * (x - float(h)) ** 2 + float(k) <= 5 for x in (float(h) - 2, float(h), float(h) + 2)):
+                break
+            if rr is r:
+                import random as _random
+                rr = _random.Random(f"c04-{t}-{a}-{h}-{k}")
+        else:
+            return None
         p = plano((-6, 6), (-6, 6), ancho=2.9)
         p.marcas = (2, 2)
         p.curva(fun(a, h, k))
@@ -415,7 +427,7 @@ def c07_compara(r, F, dif):
     if k == k2:
         return None
     xr = rango([h - 3, h + 3, h2 - 3, h2 + 3], margen=0, minimo=8)
-    yr = rango([k, k2], margen=2, minimo=8)
+    yr = rango([k, k2, min(k, k2) - 5], margen=1, minimo=8)  # las dos ramas se ven, no solo los vértices
     p = plano(xr, yr)
     p.curva(fun(a, h, k), nombre="$f$")
     p.curva(fun(a2, h2, k2), punteada=True, nombre="$g$")
@@ -512,7 +524,7 @@ def c09_ordena(r, F, dif):
     vals = [Q(v) for v in vals]
     p = plano((-4, 4), (-1, 9), ancho=4.2)
     nombres = ["$f$", "$g$", "$h$"]
-    estilos = [{}, {"punteada": True}, {"grosor": 0.6}]
+    estilos = [{}, {"punteada": True}, {"punteada": "dotted"}]
     orden = list(range(3))
     r.shuffle(orden)
     for i, j in enumerate(orden):

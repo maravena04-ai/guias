@@ -46,6 +46,31 @@ class Curva:
         self.extremos, self.grosor, self.punteada, self.discreta = list(extremos), grosor, punteada, discreta
 
 
+# Trazos de una curva. En blanco y negro (regla 31) dos curvas con nombre se distinguen por el trazo, nunca por el color
+# ni por el grosor (revisión de la guía de 2° medio, 08-12-2026: f y h eran dos líneas azules continuas).
+_TRAZO = {False: "", None: "", True: ", dashed", "dashed": ", dashed", "dotted": ", dash pattern=on 1.2pt off 1.8pt"}
+_MUESTRA = {"": r"\rule[0.55ex]{1.1em}{1.1pt}",
+            ", dashed": r"\rule[0.55ex]{0.3em}{1.1pt}\hspace{0.1em}\rule[0.55ex]{0.3em}{1.1pt}\hspace{0.1em}\rule[0.55ex]{0.3em}{1.1pt}",
+            ", dash pattern=on 1.2pt off 1.8pt": r"\rule[0.55ex]{0.12em}{1.1pt}" + r"\hspace{0.13em}\rule[0.55ex]{0.12em}{1.1pt}" * 4}
+
+
+def _trazos_distintos(curvas):
+    """Si dos curvas con nombre tienen el mismo trazo, la segunda pasa al siguiente libre (continuo, segmentado,
+    punteado)."""
+    usados = []
+    for c in curvas:
+        if not c.nombre:
+            continue
+        t = _TRAZO.get(c.punteada, ", dashed" if c.punteada else "")
+        if t in usados:
+            for nuevo in (False, "dashed", "dotted"):
+                if _TRAZO[nuevo] not in usados:
+                    c.punteada = nuevo
+                    t = _TRAZO[nuevo]
+                    break
+        usados.append(t)
+
+
 def _eval(f, x):
     try:
         y = f(x)
@@ -159,6 +184,7 @@ class Plano:
         return False
 
     def cuerpo(self):
+        _trazos_distintos(self.curvas)
         s = []
         W, H = self.X(self.x1), self.Y(self.y1)
         px, py = self.paso
@@ -198,7 +224,7 @@ class Plano:
         for c in self.curvas:
             if c.discreta is not None:
                 continue
-            st = f"{c.color}, line width={c.grosor}pt, line join=round" + (", dashed" if c.punteada else "")
+            st = f"{c.color}, line width={c.grosor}pt, line join=round" + _TRAZO.get(c.punteada, ", dashed" if c.punteada else "")
             for t in _tramos(c, self.x0, self.x1, self.y0, self.y1):
                 s.append(f"\\draw[{st}] " + " -- ".join(self.P(x, y) for x, y in t) + ";")
         s.append("\\end{scope}")
@@ -283,7 +309,7 @@ class Plano:
         items = [(c.nombre, c.color, c.punteada) for c in self.curvas if c.nombre]
         if not items:
             return []
-        txt = r"\quad ".join(f"\\textcolor{{{col}}}{{\\rule[0.55ex]{{1.1em}}{{1.1pt}}}}\\,{n}" for n, col, _ in items)
+        txt = r"\quad ".join(f"\\textcolor{{{col}}}{{{_MUESTRA[_TRAZO.get(pu, ', dashed' if pu else '')]}}}\\,{n}" for n, col, pu in items)
         y = self.Y(0 if self.y0 <= 0 <= self.y1 else self.y0)
         baja = (0.55 if self.titulos is None else 0.95) + (0.4 if self.xabajo else 0)
         return [f"\\node[below, inner sep=2pt] at ({_f(self.X(self.x1) / 2)},{_f(min(0, y) - baja)}) {{{txt}}};"]

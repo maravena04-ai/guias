@@ -125,6 +125,10 @@ VOCABULARIO = {
     "cuartil": True, "varianza": True, "desviacion": True, "factorial": True, "permutacion": True, "binomial": True,
     "generatriz": True, "apotema": True, "esfera": False, "cono": True, "cilindro": True, "piramide": True,
     "prisma": True, "criba": True, "primo": True, "primos": True,
+    # revisión de la guía de 2° medio de álgebra (08-12-2026)
+    "canonica": True, "preimagen": True, "preimagene": True, "concavidad": True, "recursiva": True, "recursivo": True,
+    "compuesto": False, "completacion": True, "factorizacion": True, "parametro": True, "dilatacion": True,
+    "contraccion": True, "vertice": True,
 }
 SIEMPRE = {"volumen", "vector", "componente", "paralelismo"}
 # Señales: conceptos que se reconocen por la forma del enunciado. clave -> (patrón en el enunciado, patrón en el
@@ -134,9 +138,11 @@ _SENALES = {
                  r"producto por un escalar"),
     "@tangente": (r"\\tan\b", r"tangente"),
     "@seno": (r"\\(sin|cos)\b|\\operatorname\{sen\}", r"\bseno\b"),
-    "@fundir": (r"\b(fund[eiea]\w*|fusi[oó]n\w*|derrit\w*)\b", r"compuest|fusion"),
+    "@fundir": (r"\b(fund[eiea]\w*|fusi[oó]n\w*|derrit\w*)\b", r"cuerpos compuestos|fusion"),
     "@combinacion": (r"combinaci[oó]n lineal", r"combinacion lineal"),
     "@cientifica": (r"notaci[oó]n cient[ií]fica", r"notacion cientifica"),
+    # una función escrita como a(x-h)^2+k está en forma canónica (revisión del 08-12-2026: T24 la usaba antes del T26)
+    "@canonica": (r"(f\(x\)|g\(x\)|h\(x\)|\by)\s*=\s*-?\d*(\\dfrac\{\d+\}\{\d+\})?\(x\s*[-+]\s*\d+\)\^2", r"forma canonica"),
 }
 _PAL = re.compile(r"[a-zñ]{4,}")
 
@@ -224,7 +230,7 @@ def ordenar_guia(registros, conts, subtemas_guia, nombres, titulos, nivel):
     """Regla 42: cada pregunta va en la temática donde ya se enseñó todo lo que pide. Si esa temática no está en la
     guía, la pregunta no se usa. conts: contenidos de la guía en su orden; nombres: {subtema: nombre};
     titulos: {contenido: título}. Devuelve (registros, movidas, quitadas)."""
-    orden = [(s, nombres[s], titulos[c]) for c in conts for s in sorted(nombres) if s.rsplit("-", 1)[0] == c]
+    orden = [(s, nombres[s], titulos[c]) for c in conts for s in nombres if s.rsplit("-", 1)[0] == c]  # orden del catálogo
     pos = {s: k for k, (s, _, _) in enumerate(orden)}
     intro = mapa_conceptos(orden, conocidas_antes(nivel, nombres))
     out, mov, qui = [], 0, 0

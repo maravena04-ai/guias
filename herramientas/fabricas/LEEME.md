@@ -19,3 +19,12 @@ cambios. Las figuras que generan van a la carpeta `figuras/` de su unidad (`herr
 
 Ojo: las de `contenidos_nuevos/` rehacen el contenido base de su unidad. Si se corren solas, borran lo que otras
 fábricas le agregaron después; hay que volver a correr también la cadena de ampliación (ver `docs/LEEME.md`).
+
+## Revisión del 08-12-2026 (guía de 2° medio de álgebra)
+
+- `contenidos_nuevos/fcuad_tabla_oferta.py`: ejercicios de tabla de valores con gráfico a mano y de oferta y demanda
+  (2M-ALG-FCUAD-01 y 11), con la respuesta calculada por código y revisión pendiente.
+- `figuras/arreglar_trazos.py`: corrige en su lugar la leyenda y los trazos de figuras antiguas (regla 45) que ya no
+  se pueden rehacer volviendo a correr su fábrica.
+- `figuras/figuras_ejercicios.py` se puede volver a correr: es determinista y no cambia ningún enunciado, solo
+  redibuja las figuras (después, `python3 herramientas/figuras_svg.py`).
