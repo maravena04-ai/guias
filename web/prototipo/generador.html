@@ -997,7 +997,27 @@ const pvTieneFig=x=>/\[\[fig:/.test((x.enunciado||"")+(x.figura||"")+(x.alternat
 const PV_MAXG=2;
 function pvG(x){return x.g||x.id}
 function pvTomar(lista,n,out){for(let t=1;t<=PV_MAXG;t++)for(const x of lista){if(out.length>=n)return;
-  if(!out.includes(x)&&(PV.gc[pvG(x)]||0)<t){out.push(x);PV.gc[pvG(x)]=(PV.gc[pvG(x)]||0)+1}}}
+  if(!out.includes(x)&&(PV.gc[pvG(x)]||0)<t&&!pvRepite(x)){out.push(x);PV.gc[pvG(x)]=(PV.gc[pvG(x)]||0)+1;PV.elegidas.push(x)}}}
+// Reglas 35 y 38 (como armar_guia.py): una guía no lleva dos problemas con los mismos datos ni casi iguales (70 % de
+// las palabras en común); dos ejercicios con figuras distintas sí pueden ir juntos. fn y fw vienen de exportar_previa.py
+const pvFigs=x=>((x.enunciado||"").match(/\[\[fig:[^\]]+\]\]/g)||[]).sort().join("|");
+function pvMismos(a,b){const na=a.fn||[],nb=b.fn||[],pa=a.fw||[],pb=b.fw||[];if(!na.length||na.join("|")!==nb.join("|")||!pa.length||!pb.length)return false;
+  const sb=new Set(pb),com=pa.filter(w=>sb.has(w)).length;if(com<Math.min(2,pa.length,pb.length))return false;const r=com/Math.min(pa.length,pb.length);
+  return na.length===1?!["0","1","2","3"].includes(na[0])&&r>=0.5:r>=0.34}
+function pvParecidos(a,b){const pa=a.fw||[],pb=b.fw||[];if(Math.min(pa.length,pb.length)<6)return false;const sb=new Set(pb),com=pa.filter(w=>sb.has(w)).length;
+  return com/(pa.length+pb.length-com)>=0.7}
+function pvRepite(x){const fx=pvFigs(x);return(PV.elegidas||[]).some(y=>{const fy=pvFigs(y);if(fx&&fy&&fx!==fy)return false;return pvParecidos(x,y)||pvMismos(x,y)})}
+// Reglas 35 y 42: fuera lo que repite un ejemplo resuelto (x) y cada pregunta va en la temática donde ya se enseñó todo
+// lo que pide (k: conceptos del enunciado; temas.ens: lo que enseña cada temática). Si esa temática no está en la guía,
+// la pregunta no se usa.
+function pvReglas(lista,ds,subs){const orden=[],intro={};
+  ds.forEach(d=>{const t=d.temas||{orden:[],ens:{}};t.orden.forEach(s=>{orden.push(s);(t.ens[s]||[]).forEach(c=>{if(!(c in intro))intro[c]=orden.length-1})})});
+  let k0=0;ds.forEach(d=>{const t=d.temas||{orden:[],tit:[]};(t.tit||[]).forEach(c=>{if(!(c in intro))intro[c]=k0});k0+=t.orden.length});
+  const pos={};orden.forEach((s,k)=>pos[s]=k);const out=[];
+  for(const x of lista){if(x.x)continue;const p=pos[x.subtema];if(p===undefined){out.push(x);continue}
+    const q=Math.max(p,...(x.k||[]).map(c=>c in intro?intro[c]:p));
+    if(q===p)out.push(x);else if(subs.includes(orden[q]))out.push(Object.assign({},x,{subtema:orden[q]}))}
+  return out.filter(x=>subs.includes(x.subtema))}
 function pvCabe(y,x){return (PV.gc[pvG(y)]||0)-(x&&pvG(x)===pvG(y)?1:0)<PV_MAXG}
 function pvElige(pool,n,dif,r,geo){
   const pref=dif&&dif.length?pool.filter(x=>dif.includes(x.dificultad)):pool.slice();
@@ -1101,8 +1121,8 @@ function B(html,o){return Object.assign({html,cols:1,titulo:false,grupo:null},o|
 async function pvBloques(r){
   const subs=r.subtemas,conts=[...new Set(subs.map(s=>s.split("-").slice(0,3).join("-")))];
   const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));PV.svgs=svgs;
-  const geo=conts.some(c=>c.includes("-GEO-")),its=ds.flatMap(d=>d.items).filter(x=>subs.includes(x.subtema));
-  const ejs=ds.flatMap(d=>d.ej||[]).filter(x=>subs.includes(x.subtema)),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
+  const geo=conts.some(c=>c.includes("-GEO-")),its=pvReglas(ds.flatMap(d=>d.items),ds,subs);PV.elegidas=[];
+  const ejs=pvReglas(ds.flatMap(d=>d.ej||[]),ds,subs),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
   const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
   PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();PV.gc={};
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");

@@ -267,6 +267,8 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     contenido o de un contenido que la guía trae después) pasa a esa temática si la guía la incluye; si no, no se usa.
     Lo que el estudiante ya trae de niveles anteriores no cuenta como materia nueva. (`ordenar_guia` en
     `herramientas/secuencia.py`, aplicado en `datos_receta` de `herramientas/armar_guia.py`.)
+    La vista previa del generador web aplica las mismas reglas 35, 38 y 42 (`pvReglas` y `pvRepite` en
+    `web/prototipo/generador_plantilla.html`, con los datos que calcula `herramientas/web/exportar_previa.py`).
 43. **Ningún enunciado suelto** (vale para todo el banco). Un enunciado se entiende solo, sin otro ejercicio al lado:
     - si cita una pregunta que dice «¿cuál de estas…?», muestra sus opciones;
     - si nombra «la figura», «la tabla» o «el gráfico», los trae;
