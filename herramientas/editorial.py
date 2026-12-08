@@ -56,11 +56,14 @@ def objetivos_guia(r, subs, teo, nom, cats=None):
     """Objetivo de aprendizaje de la guía (no el OA del currículum): [(contenido o None, [acciones])].
     Sale de la receta (objetivo: texto o lista) o de las temáticas elegidas (objetivos.py); una temática con teoría
     ampliada usa su objetivo propio."""
-    if r.get("objetivo"):
-        return [(None, [r["objetivo"]] if isinstance(r["objetivo"], str) else list(r["objetivo"]))]
     import armar_guia as A
     cats = cats or []
-    grupos = []
+    propio = [r["objetivo"]] if isinstance(r.get("objetivo"), str) else list(r.get("objetivo") or [])
+    usados = {A.contenido_de(s) for s in subs}
+    if propio and len([c for c in cats if c["id"] in usados]) <= 1:
+        return [(None, propio)]
+    # guía de varios contenidos (REGLAS_GUIAS 34): el objetivo del docente va primero y cada contenido trae el suyo
+    grupos = [(None, propio)] if propio else []
     for c in cats or [None]:
         temas = [(s, nom[s]) for s in subs if c is None or A.contenido_de(s) == c["id"]]
         if not temas:
@@ -95,7 +98,8 @@ def bases_breve(r, cats):
         return L.tx(r["oa"])
     niveles = len({c["nivel"] for c in cats}) > 1
     oas = list(dict.fromkeys((c["oa_numero"] + (f" ({L.NIVEL_TEXTO[c['nivel']]})" if niveles else ""),
-                              c.get("oa_resumen") or c.get("oa_oficial", "")[:120]) for c in cats))
+                              c.get("oa_oficial") or c.get("oa_resumen") or "")
+                             for c in cats))
     return "; ".join(f"\\textbf{{{n}:}} {t.rstrip('.')}" for n, t in oas) + "."
 
 
@@ -122,8 +126,9 @@ def _objetivos(cats, grupos):
     if dos:
         t.append(r"\end{multicols}")
     largo = sum(len(o) for _, o, _ in oas)
-    if largo and largo <= 260:
-        pie = "; ".join(f"\\textbf{{{n}:}} {o}" for n, o, _ in oas if o)
+    if largo:  # siempre el texto oficial completo de cada OA (REGLAS_GUIAS 34, pedido del docente 07-12-2026)
+        pie = "; ".join(re.sub(r"(OA \d+:)", r"\\textbf{\1}", o) if o.startswith("OA ") else f"\\textbf{{{n}:}} {o}"
+                        for n, o, _ in oas if o)
     else:
         pie = "; ".join(f"\\textbf{{{n}:}} {r or o[:90]}" for n, o, r in oas)
     t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize\textbf{\color{uc}Bases Curriculares.} "
@@ -352,7 +357,9 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         c = next((x for x in cats if s.startswith(x["id"] + "-")), None)
         if varios and c and c is not cont:  # guía de varios contenidos: banda al empezar cada uno
             cont = c
-            banda = f"\\edbanda{{{c['titulo']}}}{{{c['oa_numero']}: {c.get('oa_resumen') or ''}}}"
+            oa_txt = c.get('oa_oficial') or c.get('oa_resumen') or ''
+            pre = "" if oa_txt.startswith("OA ") else f"{c['oa_numero']} "  # «OA 9: … OA 10: …» ya trae sus números
+            banda = f"\\edbanda{{{c['titulo']}}}{{{pre}({L.NIVEL_TEXTO[c['nivel']]}): {oa_txt}}}"
         else:
             banda = ""
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría

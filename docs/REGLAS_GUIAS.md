@@ -220,3 +220,22 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     `\,`, `\\[3pt]`…) ni códigos internos (`7B-NUM-ENT-F004`); una figura chica (una ficha) va dentro del renglón,
     como en el PDF; y un ejercicio de unir (a), b)… con (i), (ii)…) se muestra en dos columnas enfrentadas, con un
     punto para trazar cada línea, igual que en el PDF.
+
+## Guías de varios contenidos y calidad de los ejercicios (revisión de la Ficha N°1, 07-12-2026)
+
+34. **Cada contenido muestra su OA completo.** El recuadro de objetivos lista el texto oficial completo de cada OA
+    (sin recortarlo ni resumirlo). Cuando una guía junta temáticas de más de un contenido, además, al comenzar cada contenido una banda repite
+    su título y su OA completo con el nivel. Si el docente escribió un objetivo propio, va primero, y debajo cada
+    contenido trae el suyo: así el objetivo nunca cubre solo una parte de la guía. (`herramientas/editorial.py`)
+35. **Los ejemplos resueltos no vuelven como ejercicios.** Un ejercicio o una alternativa con los mismos datos que un
+    ejemplo resuelto de la teoría (mismos números y mismo contexto, como el cono de $r=3$ y $h=4$) no entra a la
+    guía; tampoco entran dos ejercicios con los mismos datos en una misma guía. (`firma` y `mismos_datos` en
+    `herramientas/armar_guia.py`; la guía avisa cuántas preguntas dejó fuera por esto.)
+36. **Cada ejercicio se entiende solo y tiene sentido.** Ningún enunciado remite a «el ejercicio anterior», «la
+    pirámide anterior» o «la misma figura» (la guía elige al azar y el anterior no aparece): trae sus datos y su
+    figura. No se escriben coeficientes 1 de más («$1x$», «$1+1i$»). Las medidas son posibles: en una pirámide
+    regular de base cuadrada la apotema es mayor que la mitad del lado, y en un cono la generatriz es mayor que el
+    radio y que la altura. `validar.py` (regla 18, `herramientas/sentido.py`) lo revisa como error.
+37. **Una ficha, un objetivo.** Se recomienda que una ficha teórico-práctica cubra un solo contenido (o un grupo
+    corto de temáticas con el mismo OA) y lleve entre 6 y 8 ejercicios por temática; si junta varios contenidos,
+    aplica la regla 34.
