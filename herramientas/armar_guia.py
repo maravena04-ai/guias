@@ -152,6 +152,44 @@ def tiene_figura(r):
     return "[[fig:" in t or "tikzpicture" in t
 
 
+# REGLAS_GUIAS 35: un ejemplo resuelto de la teoría no vuelve como ejercicio para el estudiante, y una misma guía
+# no repite un problema con los mismos datos. La «firma» de un texto son sus números y sus palabras de contenido.
+_NUM = re.compile(r"\d+(?:\{,\}\d+|[.,]\d+)?")
+_PAL = re.compile(r"[a-záéíóúñ]{5,}")
+
+
+def firma(texto):
+    t = re.sub(r"\[\[fig:[^\]]*\]\]|\\[a-zA-Z]+", " ", str(texto or "")).lower()
+    return tuple(sorted(n.replace("{,}", ",") for n in _NUM.findall(t))), frozenset(_PAL.findall(t))
+
+
+def mismos_datos(a, b):
+    """Dos textos con los mismos números (dos o más, o uno distintivo) y buena parte de las palabras en común."""
+    (na, pa), (nb, pb) = a, b
+    if not na or na != nb or not pa or not pb:
+        return False
+    if len(pa & pb) < 2:  # «calcula» solo no basta: el contexto tiene que ser el mismo
+        return False
+    comunes = len(pa & pb) / min(len(pa), len(pb))
+    if len(na) == 1:
+        return na[0] not in ("0", "1", "2", "3") and comunes >= 0.5
+    return comunes >= 0.34
+
+
+def firmas_ejemplos(teo):
+    out = []
+    for b in teo.values():
+        for e in list(b.get("ejemplos") or []) + list((b.get("_amp") or {}).get("ejemplos") or []):
+            out.append(firma(e.get("enunciado", "")))
+    return [f for f in out if f[0]]
+
+
+def sin_ejemplos(registros, ejemplos):
+    """Quita del banco de la guía lo que repite los datos de un ejemplo resuelto."""
+    fuera = [r for r in registros if any(mismos_datos(firma(r["enunciado"]), f) for f in ejemplos)]
+    return [r for r in registros if r not in fuera], len(fuera)
+
+
 def unidad_con_graficos(cats, pool):
     """Unidad con gráficos: todo Geometría, los contenidos con gráficas obligatorias (graficas.json: funciones) y los
     de Datos y Azar de la lista contenidos_con_figuras de curriculo/listas.json. Cualquier otro contenido entra si al
@@ -181,6 +219,20 @@ def _muestra(cand, n, rng, vistos):
     return out
 
 
+_FIRMAS = {}  # firmas de lo ya elegido en cada guía (clave: el contador vistos de esa guía)
+
+
+_FIG_ID = re.compile(r"\[\[fig:([^\]]+)\]\]")
+
+
+def _repite(r, vistos):
+    """¿r tiene los mismos datos que algo ya elegido en esta guía? (regla 35). Dos ejercicios con figuras distintas
+    no se repiten aunque su texto diga los mismos números: los datos están en la figura."""
+    f = firma(r["enunciado"])
+    figs = frozenset(_FIG_ID.findall(r["enunciado"]))
+    return bool(f[0]) and any(mismos_datos(f, g) and not (figs and gf and figs != gf) for g, gf in _FIRMAS.get(id(vistos), []))
+
+
 def _muestra_base(cand, n, rng, vistos):
     """n registros de cand respetando la regla 30: primero uno por grupo de casi clones y, si no alcanzan, un segundo
     del mismo grupo; nunca un tercero (vistos: cuántos de cada grupo ya hay en la guía). Si ni así alcanzan, la guía
@@ -192,9 +244,10 @@ def _muestra_base(cand, n, rng, vistos):
         for r in cand:
             if len(out) == n:
                 break
-            if r not in out and vistos[grupo(r)] < tope:
+            if r not in out and vistos[grupo(r)] < tope and not _repite(r, vistos):
                 out.append(r)
                 vistos[grupo(r)] += 1
+                _FIRMAS.setdefault(id(vistos), []).append((firma(r["enunciado"]), frozenset(_FIG_ID.findall(r["enunciado"]))))
     if len(out) < n:
         print(f"  aviso: solo caben {len(out)} de los {n} pedidos sin repetir un mismo problema más de "
               f"{MAX_POR_GRUPO} veces (regla 30)")
@@ -300,6 +353,11 @@ def datos_receta(r):
                 est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
                 ejs.append(dict(x, _min=est["minutos"], _esp=est["espacio"]))
         its += [x for x in i["items"] if x["subtema"] in subtemas]
+    ejemplos = firmas_ejemplos(teo)
+    ejs, n1 = sin_ejemplos(ejs, ejemplos)
+    its, n2 = sin_ejemplos(its, ejemplos)
+    if n1 + n2:
+        print(f"  {n1 + n2} preguntas del banco no se usan porque repiten los datos de un ejemplo resuelto (regla 35)")
     orden = {s: k for k, s in enumerate(subtemas)}
     return cats, teo, ejs, its, orden
 
@@ -334,6 +392,7 @@ def armar(r):
     fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
     tipo = r["tipo"]
     vistos = collections.Counter()  # cuántos de cada grupo de casi clones lleva la guía (regla 30)
+    _FIRMAS.clear()
     sel = {"sm": [], "vf": [], "tp": [], "ej": []}
     sm = [x for x in its if x["tipo"] == "seleccion_multiple"]
     vf = [x for x in its if x["tipo"] == "verdadero_falso"]
