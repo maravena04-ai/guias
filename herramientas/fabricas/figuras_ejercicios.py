@@ -39,7 +39,7 @@ from graficos_complemento import RegP, firma  # noqa: E402
 ORIGEN = "figuras_ejercicios"
 LETRA = "J"
 VERSIONES = 3          # versiones (otros números) de cada plantilla
-CONTENIDOS = ["8B-ALG-FUN", "8B-ALG-AFIN", "1M-ALG-RECTA", "1M-ALG-SIST", "2M-ALG-FCUAD", "2M-ALG-INV",
+CONTENIDOS = ["7B-GEO-TRI", "7B-EST-TABL", "8B-ALG-FUN", "8B-ALG-AFIN", "1M-ALG-RECTA", "1M-ALG-SIST", "2M-ALG-FCUAD", "2M-ALG-INV",
               "2M-ALG-EXP", "3M-ALG-FEXP", "3M-ALG-LOG", "4M-ALG-POT"]
 FIG = re.compile(r"\[\[fig:([^\]]+)\]\]")
 

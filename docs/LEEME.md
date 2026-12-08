@@ -121,7 +121,8 @@ ya no va la línea «nivel · OA · n ejercicios y n preguntas».
 
 `herramientas/fabricas/figuras_ejercicios.py` (origen `figuras_ejercicios`, figuras `-Jnnn`) agrega a las 10 unidades
 de funciones de Álgebra (8B-ALG-FUN, 8B-ALG-AFIN, 1M-ALG-RECTA, 1M-ALG-SIST, 2M-ALG-FCUAD, 2M-ALG-INV, 2M-ALG-EXP,
-3M-ALG-FEXP, 3M-ALG-LOG y 4M-ALG-POT) ejercicios de desarrollo que se responden mirando una figura, para que las
+3M-ALG-FEXP, 3M-ALG-LOG y 4M-ALG-POT; desde el 07-12-2026 también 7B-GEO-TRI y 7B-EST-TABL, en las temáticas que no
+tenían figura) ejercicios de desarrollo que se responden mirando una figura, para que las
 guías teórico-prácticas cumplan la regla 18 (antes entre 0 % y 3 % de sus ejercicios traían figura). Cada temática
 recibe 3 o 4 plantillas (cada una es un problema distinto para la regla 30), con 3 versiones de cada una en
 dificultades B, M y A. Plantillas en `herramientas/fabricas/figej/<contenido>.py` (por ejemplo `m2_alg_fcuad.py`) y

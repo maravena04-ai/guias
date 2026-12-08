@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (1.8,1.039);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.295,-0.057) {$A$}; \node[inner sep=1pt] at (3.895,-0.057) {$B$}; \node[inner sep=1pt] at (1.8,1.339) {$C$};
+\pic[angx, "$30^\circ$"] {angle = B--A--C};
+\pic[angx, "$30^\circ$"] {angle = C--B--A};
+\end{tikzpicture}\end{center}
