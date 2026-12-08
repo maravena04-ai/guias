@@ -780,7 +780,12 @@ $("mUna").onclick=()=>{st.modo="una";render()};$("mPlan").onclick=()=>{st.modo="
 $("pCarta").onclick=()=>{st.papel="carta";render();if(!$("vista").hidden)vista(vistaTipos,seleccion())};$("pOficio").onclick=()=>{st.papel="oficio";render();if(!$("vista").hidden)vista(vistaTipos,seleccion())};
 ["est","doc"].forEach(i=>$(i).oninput=resumen);
 $("nomGuia").oninput=e=>{e.target.dataset.propio=e.target.value.trim()?"1":"";resumen()};
-$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;resumen()};r.readAsDataURL(f)};
+// El logo se achica al subirlo (máximo 360 px): una foto del celular pesa varios MB y, repetida en cada página de la
+// vista previa, superaba el largo máximo de texto del navegador («Invalid string length», docente 08-12-2026)
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();
+  im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));
+    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);st.logo=cv.toDataURL("image/png");resumen()};
+  im.onerror=()=>{st.logo=null;resumen()};im.src=r.result};r.readAsDataURL(f)};
 
 function seleccion(){return st.conts.flatMap(c=>c.s.filter(s=>st.subs.has(s.id)).map(s=>subIdx[s.id]))}// orden: contenidos del nivel y luego los agregados
 // contenido principal (título y OA): el primero con temáticas marcadas
