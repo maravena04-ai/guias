@@ -51,6 +51,7 @@ def main():
     cat = json.load(open(ruta_cat, encoding="utf-8"))
     cnt = conteos()
     cambios = []
+    orden_cur = {}  # orden de las temáticas en curriculo/ (el diseñador las muestra en ese orden: regla 42)
     oficial = {}  # número y texto de cada OA desde curriculo/ (el catálogo del diseñador los copia)
     for f in glob.glob(os.path.join(RAIZ, "curriculo", "*.json")):
         try:
@@ -60,10 +61,18 @@ def main():
         for cc in (d.get("contenidos", []) if isinstance(d, dict) else []):
             if isinstance(cc, dict) and cc.get("oa_numero"):
                 oficial[cc["id"]] = (cc["oa_numero"], cc.get("oa_oficial", ""))
+            if isinstance(cc, dict) and cc.get("subtemas"):
+                orden_cur[cc["id"]] = [x["id"] for x in cc["subtemas"]]
     for c in cat:
         if c["id"] in oficial and (c.get("oa"), c.get("oat")) != oficial[c["id"]]:
             cambios.append(f"{c['id']} OA: {c.get('oa')} -> {oficial[c['id']][0]}")
             c["oa"], c["oat"] = oficial[c["id"]]
+        if c["id"] in orden_cur:
+            pos = {x: i for i, x in enumerate(orden_cur[c["id"]])}
+            nuevo_orden = sorted(c["s"], key=lambda s_: pos.get(s_["id"], 999))
+            if [x["id"] for x in nuevo_orden] != [x["id"] for x in c["s"]]:
+                cambios.append(f"{c['id']}: orden de las temáticas")
+                c["s"] = nuevo_orden
         for s in c["s"]:
             for k in ("B", "M", "A", "pr", "sm", "vf", "tp"):
                 nuevo = cnt[s["id"]][k]

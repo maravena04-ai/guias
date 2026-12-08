@@ -18,6 +18,7 @@ Para aplicar el cambio, la receta lleva "cambiar": [{"id": ..., "por": "similar"
 
 Opción --pdf: compila con pdflatex (dos pasadas) usando la única copia de plantillas/modopaes.sty."""
 import collections
+import glob
 import json
 import re
 import unicodedata
@@ -166,6 +167,112 @@ def firma(texto):
     return tuple(sorted(n.replace("{,}", ",") for n in _NUM.findall(t))), frozenset(_PAL.findall(t)) - _VACIAS
 
 
+# Regla 44 (revisión de la guía de 2° medio de álgebra, 08-12-2026): una misma función o ecuación va a lo más una
+# vez en la guía y nunca igual a un ejemplo resuelto; un mismo gráfico (o uno idéntico con otro nombre) tampoco se
+# repite. Las figuras genéricas que el banco usa en muchas preguntas (un triángulo rotulado, un cono) no cuentan:
+# sus datos van en el texto.
+_MATE = re.compile(r"\$([^$]+)\$")
+
+
+def expresiones(texto):
+    """Funciones y ecuaciones de un texto, normalizadas: x^2+6x+5 es la misma en «f(x)=x^2+6x+5» y en «x^2+6x+5=0»."""
+    out = set()
+    for m in _MATE.findall(str(texto or "")):
+        t = re.sub(r"\\(left|right|,|;|!|quad|qquad)|\s|\\displaystyle", "", m).replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
+        for parte in re.split(r"=|\\geq?|\\leq?|<|>|,|\\text\{[^}]*\}", t):
+            parte = re.sub(r"^[a-zA-Z](\^\{?-1\}?)?\([a-z]\)$", "", parte)
+            if len(parte) >= 5 and re.search(r"[a-z]", re.sub(r"\\[a-zA-Z]+", "", parte)) and re.search(r"[-+*/^]|\\cdot|\\frac", parte):
+                out.add(parte)
+    return out
+
+
+_USO_FIG = None
+
+
+def _uso_figuras():
+    global _USO_FIG
+    if _USO_FIG is None:
+        _USO_FIG = collections.Counter()
+        for f in glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "*.json")):
+            try:
+                t = open(f, encoding="utf-8").read()
+            except OSError:
+                continue
+            for k in set(re.findall(r"\[\[fig:([^\]]+)\]\]", t)):
+                _USO_FIG[k] += t.count(f"[[fig:{k}]]")
+    return _USO_FIG
+
+
+_HUELLA_FIG = {}
+
+
+def huella_figura(cod):
+    """Huella del dibujo (su SVG o su .tex): dos figuras con otro nombre pero el mismo dibujo son la misma."""
+    if cod not in _HUELLA_FIG:
+        import hashlib
+        import rutas
+        t = ""
+        for ext in (".svg", ".tex"):
+            try:
+                r = rutas.figura(cod, ext, crear=False)
+            except Exception:
+                r = None
+            if r and os.path.exists(r):
+                t = open(r, encoding="utf-8", errors="ignore").read()
+                break
+        _HUELLA_FIG[cod] = hashlib.sha1(t.encode()).hexdigest()[:12] if t else cod
+    return _HUELLA_FIG[cod]
+
+
+def figuras_propias(texto):
+    """Huellas de las figuras específicas de un texto (las que el banco usa en 5 preguntas o menos)."""
+    uso = _uso_figuras()
+    return {huella_figura(k) for k in re.findall(r"\[\[fig:([^\]]+)\]\]", str(texto or "")) if uso[k] <= 5}
+
+
+_RELLENO = {"el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al", "cada", "con", "usando", "general",
+            "siguiente", "dado", "dada", "indicado", "indicada", "mediante", "aplicando", "y"}
+
+
+def _palabras_instr(t):
+    """Palabras de la instrucción en orden, sin artículos ni relleno, en singular (las fórmulas aparte)."""
+    t = unicodedata.normalize("NFD", re.sub(r"\$[^$]*\$", " $ ", str(t or "")).lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    out = []
+    for w in re.findall(r"[a-zñ0-9.]+|\$", t):
+        w = w.strip(".")
+        if not w or w in _RELLENO:
+            continue
+        out.append(w[:-2] if w.endswith("es") and len(w) > 6 else (w[:-1] if w.endswith("s") and len(w) > 3 else w))
+    return tuple(out)
+
+
+def _misma_instruccion(a, b):
+    """Las mismas palabras en el mismo orden, salvo artículos, singular o plural y relleno («usando», «general»)."""
+    return a == b and len(a) >= 2
+
+
+def unificar_instrucciones(registros):
+    """Dos instrucciones casi iguales de una misma temática («Resuelve la ecuación cuadrática incompleta» y «Resuelve
+    las ecuaciones cuadráticas incompletas») no van una tras otra: la segunda toma la redacción de la primera
+    (revisión de la guía de 2° medio, 08-12-2026). Devuelve los registros con la instrucción unificada."""
+    vistas = {}
+    out = []
+    for r in registros:
+        t = r.get("instruccion") or r.get("instruccion_original") or ""
+        pw = _palabras_instr(t)
+        lista = vistas.setdefault(r.get("subtema"), [])
+        mates = re.findall(r"\$[^$]*\$", t)
+        igual = next((t0 for t0, p0 in lista if t0 != t and _misma_instruccion(pw, p0)
+                      and re.findall(r"\$[^$]*\$", t0) in (mates, [])), None)
+        if igual:
+            r = dict(r, instruccion=igual)
+        elif t and all(t0 != t for t0, _ in lista):
+            lista.append((t, pw))
+        out.append(r)
+    return out
+
+
 def mismos_datos(a, b):
     """Dos textos con los mismos números (dos o más, o uno distintivo) y buena parte de las palabras en común."""
     (na, pa), (nb, pb) = a, b
@@ -197,9 +304,11 @@ def firmas_ejemplos(teo):
 
 def sin_ejemplos(registros, ejemplos, textos=(), parecido=False):
     """Quita del banco de la guía lo que repite los datos de un ejemplo resuelto (y, en las fichas, lo que es casi el
-    mismo problema que un ejemplo o que la actividad de construcción)."""
+    mismo problema que un ejemplo o que la actividad de construcción) y lo que usa la misma función (regla 44)."""
+    exp_ej = set().union(*map(expresiones, textos)) if textos else set()
     fuera = [r for r in registros if any(mismos_datos(firma(r["enunciado"]), f) for f in ejemplos)
-             or (parecido and any(parecidos(r["enunciado"], t) for t in textos))]
+             or (parecido and any(parecidos(r["enunciado"], t) for t in textos))
+             or (exp_ej and expresiones(r["enunciado"]) & exp_ej)]
     return [r for r in registros if r not in fuera], len(fuera)
 
 
@@ -232,6 +341,7 @@ def _muestra(cand, n, rng, vistos):
     return out
 
 
+_EXPR = {}  # funciones y figuras propias de lo ya elegido en cada guía (regla 44)
 _FIRMAS = {}  # firmas de lo ya elegido en cada guía (clave: el contador vistos de esa guía)
 
 
@@ -253,6 +363,10 @@ def _repite(r, vistos):
     f = firma(r["enunciado"])
     figs = frozenset(_FIG_ID.findall(r["enunciado"]))
     ya = _FIRMAS.get(id(vistos), [])
+    texto = r["enunciado"] + " " + " ".join(r.get("alternativas") or [])
+    ex, fp = expresiones(r["enunciado"]), figuras_propias(texto)
+    if any((ex & e2) or (fp & f2) for e2, f2 in _EXPR.get(id(vistos), [])):
+        return True
     if SIN_PARECIDOS and any(parecidos(r["enunciado"], t) and not (figs and gf and figs != gf) for _, gf, t in ya):
         return True
     return bool(f[0]) and any(mismos_datos(f, g) and not (figs and gf and figs != gf) for g, gf, _ in ya)
@@ -273,6 +387,7 @@ def _muestra_base(cand, n, rng, vistos):
                 out.append(r)
                 vistos[grupo(r)] += 1
                 _FIRMAS.setdefault(id(vistos), []).append((firma(r["enunciado"]), frozenset(_FIG_ID.findall(r["enunciado"])), r["enunciado"]))
+                _EXPR.setdefault(id(vistos), []).append((expresiones(r["enunciado"]), figuras_propias(r["enunciado"] + " " + " ".join(r.get("alternativas") or []))))
     if len(out) < n:
         print(f"  aviso: solo caben {len(out)} de los {n} pedidos sin repetir un mismo problema más de "
               f"{MAX_POR_GRUPO} veces (regla 30)")
@@ -369,7 +484,7 @@ def datos_receta(r):
                 teo[sub] = dict(teo[sub], _graf=g)
         instr = secciones_de(e)
         # secuencia: un ejercicio que usa un concepto de una temática posterior va en esa temática (secuencia.py)
-        temas = sorted((k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod)
+        temas = [(k, v) for k, v in nombres_subtemas().items() if contenido_de(k) == cod]  # orden del catálogo
         intro = S.introduce(temas)
         e = dict(e, ejercicios=[dict(x, subtema=S.requerida(x, temas, intro), _subtema_banco=x["subtema"]) for x in e["ejercicios"]])
         i = dict(i, items=[dict(x, subtema=S.requerida(x, temas, intro), _subtema_banco=x["subtema"]) for x in i["items"]])
@@ -387,6 +502,7 @@ def datos_receta(r):
     if m1 + m2 + q1 + q2:
         print(f"  orden académico (regla 42): {m1 + m2} preguntas pasan a la temática donde se enseña lo que piden "
               f"y {q1 + q2} no se usan porque piden materia que esta guía no enseña antes")
+    ejs = unificar_instrucciones(ejs)
     ejemplos, textos = firmas_ejemplos(teo), textos_ejemplos(teo)
     ejs, n1 = sin_ejemplos(ejs, ejemplos, textos, True)
     its, n2 = sin_ejemplos(its, ejemplos, textos, True)
@@ -427,6 +543,7 @@ def armar(r):
     tipo = r["tipo"]
     vistos = collections.Counter()  # cuántos de cada grupo de casi clones lleva la guía (regla 30)
     _FIRMAS.clear()
+    _EXPR.clear()
     global SIN_PARECIDOS
     SIN_PARECIDOS = True  # REGLAS_GUIAS 38: en todas las guías (pedido del docente, 08-12-2026)
     sel = {"sm": [], "vf": [], "tp": [], "ej": []}

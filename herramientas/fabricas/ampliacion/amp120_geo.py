@@ -413,7 +413,7 @@ def tg_identidad(r, F):
     s = Q(a, c)
     cval = Q(b, c)
     fr_ = lambda q: m(f"\\dfrac{{{q.numerator}}}{{{q.denominator}}}")  # noqa: E731
-    return SM("06", f"Si $\\alpha$ es agudo y $\\operatorname{sen}\\alpha=\\dfrac{{{a}}}{{{c}}}$, ¿cuál es el valor de $\\cos\\alpha$?", fr_(cval),
+    return SM("06", f"Si $\\alpha$ es agudo y $\\operatorname{{sen}}\\alpha=\\dfrac{{{a}}}{{{c}}}$, ¿cuál es el valor de $\\cos\\alpha$?", fr_(cval),
               opc(fr_(cval), (fr_(1 - s), "calcula $1-\\operatorname{sen}\\alpha$"), (fr_(Q(c, a)), "invierte el seno"), (fr_(Q(a, b)), "calcula la tangente"), (fr_(Q(c - a, c)), "resta los numeradores")), "M", RP)
 
 

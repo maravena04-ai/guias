@@ -166,7 +166,7 @@ def i03_cual(r, F, dif):
     p = plano((-5, 5), (-5, 5))
     p.curva(lambda x: float(m) * x + float(n), nombre="$f$")
     p.curva((lambda a, b: lambda x: float(a) * x + float(b))(curvas[0][1], curvas[0][2]), punteada=True, nombre=f"${curvas[0][0]}$")
-    p.curva((lambda a, b: lambda x: float(a) * x + float(b))(curvas[1][1], curvas[1][2]), grosor=0.5, nombre=f"${curvas[1][0]}$")
+    p.curva((lambda a, b: lambda x: float(a) * x + float(b))(curvas[1][1], curvas[1][2]), punteada="dotted", nombre=f"${curvas[1][0]}$")
     mq = F(p.figura())
     cual = next(c[0] for c in curvas if (c[1], c[2]) == (mi, ni))
     q = red(m, n)[0]
@@ -259,7 +259,7 @@ def i05_simetria(r, F, dif):
     p = plano((-6, 6), (-6, 6))
     p.curva(lambda x: x, punteada=True, grosor=0.5, color="gris", nombre="$y=x$")
     p.curva(lambda x: float(m) * x + float(n), nombre="$f$")
-    p.curva(lambda x: float(g[0]) * x + float(g[1]), grosor=0.6, nombre="$g$")
+    p.curva(lambda x: float(g[0]) * x + float(g[1]), punteada="dotted", nombre="$g$")
     mq = F(p.figura())
     q = red(m, n)[0]
     return {"enunciado": enun("¿Son $f$ y $g$ funciones inversas? Usa la recta $y=x$ y un punto para justificar.", mq),
