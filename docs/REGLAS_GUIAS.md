@@ -192,6 +192,9 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     referencial que el docente puede cambiar (en la planificación cada clase conserva su título). En la vista previa,
     «Elegir…» abre un panel con 5 preguntas de la misma temática y tipo que no están en la guía (primero las de la
     misma instrucción), con filtro de dificultad y «Ver otras 5» sin repetir las ya mostradas.
+29. **Coordenadas con decimales se separan con punto y coma** (pedido del docente, 07-12-2026: «deberías evitar tantas
+    comas»). Si una coordenada lleva coma decimal, el par se escribe $(4{,}5;\,-3{,}5)$ y no $(4{,}5,-3{,}5)$, que se lee
+    como cuatro números. Con coordenadas enteras se mantiene la coma: $(2,-2)$. `validar.py` avisa (regla 15b).
 
 ## Repetición de problemas
 
