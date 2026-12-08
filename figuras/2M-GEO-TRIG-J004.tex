@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (C) at (1.8,0); \coordinate (B) at (1.8,3.118);
+\draw[fill=gray!15] (A) -- (C) -- (B) -- cycle;
+\recto{A}{C}{B};
+\pic[angx=8mm, "$60^\circ$"] {angle = C--A--B};
+\node[above left] at ($(A)!0.5!(B)$) {$10$ m};
+\node[right] at ($(C)!0.5!(B)$) {$h$};
+\end{tikzpicture}\end{center}
