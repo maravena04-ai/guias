@@ -93,10 +93,13 @@ def h04_cuadricula(r, F, dif):
 @plantilla("Perímetro y área con la razón", "Usa que el perímetro se multiplica por $|k|$ y el área por $k^2$.", habilidad="Resolver problemas")
 def h04_razon(r, F, dif):
     from b7_geo_tri import fig_tri, por_lados
-    a, b, c = r.choice([(3, 4, 5), (5, 5, 6), (4, 5, 6), (6, 8, 10)])
+    # triángulos de área entera: el área se calcula (Herón), nunca se elige al azar (error detectado por el docente)
+    a, b, c = r.choice([(3, 4, 5), (5, 5, 6), (5, 5, 8), (6, 8, 10), (5, 12, 13)])
     k = r.choice([Q(1, 2), 2, 3, Q(3, 2)])
     P = a + b + c
-    A0 = r.choice([6, 12, 24]) if (a, b, c) != (3, 4, 5) else 6
+    sp = Q(P, 2)
+    A0 = int(round(float(sp * (sp - a) * (sp - b) * (sp - c)) ** 0.5))
+    assert A0 * A0 == sp * (sp - a) * (sp - b) * (sp - c)
     m = F(fig_tri(por_lados(a, b, c), lados={("B", "C"): f"{a}\\text{{ cm}}", ("C", "A"): f"{b}\\text{{ cm}}", ("A", "B"): f"{c}\\text{{ cm}}"}))
     return {"enunciado": enun(f"El triángulo tiene área ${A0}\\text{{ cm}}^2$. Se le aplica una homotecia de razón $k={fr(k)}$.", m, ["¿Cuál es el perímetro de la imagen?", "¿Cuál es su área?"]),
             "solucion": sol(f"${fr(k)}\\cdot{P}={ro(str(float(k * P)).replace('.0', '').replace('.', '{,}'))}$ cm", f"$\\left({fr(k)}\\right)^2\\cdot{A0}={ro(str(float(k * k * A0)).replace('.0', '').replace('.', '{,}'))}\\text{{ cm}}^2$"),

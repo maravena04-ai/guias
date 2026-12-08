@@ -242,3 +242,36 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 37. **Una ficha, un objetivo.** Se recomienda que una ficha teórico-práctica cubra un solo contenido (o un grupo
     corto de temáticas con el mismo OA) y lleve entre 6 y 8 ejercicios por temática; si junta varios contenidos,
     aplica la regla 34.
+38. **Ningún problema casi igual a otro en la misma guía** (revisión de las cuatro fichas, 08-12-2026; vale para
+    todos los tipos de guía). Dos enunciados con casi las mismas palabras (el mismo silo o el mismo cono de helado
+    con otros números, la misma plantilla con la misma figura) no van juntos, y tampoco entra un ejercicio casi igual
+    a un ejemplo resuelto o a la actividad de construcción de su temática. Dos ejercicios que traen figuras
+    distintas sí pueden ir juntos: sus datos están en la figura. (`parecidos` en `herramientas/armar_guia.py`.)
+39. **La instrucción va siempre fuera del recuadro.** Los ejercicios de una temática se agrupan por instrucción; la
+    instrucción va sobre su grupo y, si a un grupo le sobra un ejercicio, ese va a todo el ancho. Nunca se escribe una
+    instrucción en cursiva dentro del recuadro de un ejercicio. (`herramientas/editorial.py`)
+40. **Figuras que se leen y construcciones con respuesta.** Un ejercicio con plano cartesiano o con dos dibujos lado a
+    lado va a todo el ancho, y un plano nunca se dibuja a escala menor que $0{,}5$. Toda actividad de construcción que
+    pide calcular algo trae su respuesta escrita en el solucionario (`RESPUESTAS` en
+    `herramientas/fabricas/figuras/graficas_geometria.py` y `graficas_funciones.py`).
+41. **Español en todo el texto.** Las palabras se cortan con las reglas del español (paquete `texlive-lang-spanish`);
+    si ese paquete no está instalado, no se corta ninguna palabra, para no producir cortes del inglés como
+    «lat-eral». Los nombres propios van en su forma española: «teorema de Tales».
+
+## Orden académico y enunciados completos (revisión de la guía de 2° medio, 08-12-2026)
+
+42. **No se pregunta materia que se enseña después** (vale para todas las guías). Cada temática enseña los conceptos
+    de su nombre: «Seno, coseno y tangente» enseña la tangente; «Vector, componentes y módulo», el módulo; «Producto
+    por un escalar», expresiones como $4\vec u+2\vec v$; «Volumen de la esfera», el volumen; «Cuerpos compuestos», fundir
+    o derretir un cuerpo para formar otro. Una pregunta que usa un concepto de una temática posterior (de su mismo
+    contenido o de un contenido que la guía trae después) pasa a esa temática si la guía la incluye; si no, no se usa.
+    Lo que el estudiante ya trae de niveles anteriores no cuenta como materia nueva. (`ordenar_guia` en
+    `herramientas/secuencia.py`, aplicado en `datos_receta` de `herramientas/armar_guia.py`.)
+43. **Ningún enunciado suelto** (vale para todo el banco). Un enunciado se entiende solo, sin otro ejercicio al lado:
+    - si cita una pregunta que dice «¿cuál de estas…?», muestra sus opciones;
+    - si nombra «la figura», «la tabla» o «el gráfico», los trae;
+    - si habla de un objeto («el tubo de las tres pelotas»), da sus medidas;
+    - el seno se escribe $\operatorname{sen}$, nunca $\sin$.
+    El validador lo revisa como error (regla 18, `incompleto` en `herramientas/sentido.py`) y las fábricas de «Detecta
+    el error» copian las opciones de la pregunta original (`con_opciones` en
+    `herramientas/fabricas/habilidades/modelar_argumentar.py`).

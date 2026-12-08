@@ -97,7 +97,7 @@ def cambiar(r, fn):
 RECHAZAR = {
     "7B-ALG-PROP-SM15": "Dos alternativas dicen lo mismo en distinto orden («28 y 21» y «21 y 28»).",
 }
-MENCION = re.compile(r"(en la figura|de la figura|figura del reloj|figura de (Tales|Thales|Arquímedes|las tangentes|la tangente|tangentes)|"
+MENCION = re.compile(r"(en la figura|de la figura|figura del reloj|figura de (Tales|Tales|Arquímedes|las tangentes|la tangente|tangentes)|"
                      r"ejercicio anterior|pregunta anterior)", re.I)
 
 

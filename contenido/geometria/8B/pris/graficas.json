@@ -67,7 +67,8 @@
    "practica": {
     "enunciado": "Dibuja un cubo de arista $3$ cm en perspectiva y calcula su volumen.",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (Dd) at (0,3);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (4.65,1.05);\\coordinate (G) at (4.65,4.05);\\coordinate (H) at (1.65,4.05);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\node[below] at ($(A)!0.5!(B)$) {$3$};\\node[left] at ($(A)!0.5!(Dd)$) {$3$};\\node[below right] at ($(B)!0.5!(Ff)$) {$3$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $3^3=27$ cm$^3$."
    }
   },
   {
@@ -135,7 +136,8 @@
    "practica": {
     "enunciado": "Haz un esquema y resuelve: «Una lata cilíndrica tiene $8$ cm de diámetro y $12$ cm de alto. ¿Cuál es su volumen?»",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-1.5,0)--(-1.5,3.5) arc (180:360:1.5 and 0.525)--(1.5,0) arc (0:-180:1.5 and 0.525);\\draw[uc,line width=1.1pt,fill=uc!4] (0,3.5) ellipse (1.5 and 0.525);\\draw[uc,dashed] (1.5,0) arc (0:180:1.5 and 0.525);\\draw[naranjo,thick] (0,0)--(1.5,0) node[midway,below] {$4$};\\fill (0,0) circle (1.5pt);\\node[right] at (1.5,1.75) {$12$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\pi\\cdot4^2\\cdot12=192\\pi\\approx603$ cm$^3$."
    }
   }
  ]
