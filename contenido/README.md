@@ -11,6 +11,7 @@ Una carpeta por contenido: `contenido/<eje>/<nivel>/<contenido>/`, con:
 | `ejercicios.json` | Banco de desarrollo, por secciones, con solución. |
 | `items.json` | Alternativas (120 por contenido), verdadero o falso y términos pareados. |
 | `graficas.json` | Construcción de gráficas o figuras de cada subtema (funciones y geometría). |
+| `figuras/` | Las figuras de la unidad: `<código>.tex` (TikZ, fuente para el PDF) y `<código>.svg` (web y app). Detalle en [`FIGURAS.md`](FIGURAS.md). |
 
 Cada registro tiene un código único (`7B-NUM-FRAC-SM03`), subtema, dificultad (B, M, A) y, en los ítems, habilidad y el
 error de cada distractor. El campo `origen` dice qué fábrica lo agregó (sin `origen`: original del docente) y

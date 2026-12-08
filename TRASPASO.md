@@ -28,15 +28,13 @@ Idea central: **el contenido es datos (JSON)**; PDF, web y juegos se generan des
 | Carpeta | Qué tiene |
 |---|---|
 | `curriculo/` | Catálogos por eje, OA, subtemas con código (`7B-ALG-EXPR-03`), listas cerradas y huellas de lo aprobado. |
-| `contenido/<eje>/<nivel>/<contenido>/` | `teoria.json`, `ejercicios.json`, `items.json` y, en funciones, `graficas.json`. |
+| `contenido/<eje>/<nivel>/<contenido>/` | Todo lo de una unidad: `teoria.json`, `ejercicios.json`, `items.json`, `graficas.json` y `figuras/` (TikZ `.tex` para PDF y `.svg` para la web). |
 | `herramientas/` | Motor, validador, exportadores web, menús de aprobación y fábricas que crearon el contenido. |
 | `plantillas/` | Estilos LaTeX (`modopaes.sty`, `editorial.sty`) y `logos/` (logo del liceo). |
 | `recetas/` | Ejemplos de cada tipo de guía. `recetas/plataforma/usuario/` son guías reales pedidas por marcelo. |
-| `figuras/` | Una figura por archivo: TikZ (`.tex`, para PDF) y `.svg` (para la web). |
 | `web/prototipo/` | Diseñador de guías. |
 | `docs/` | Reglas y especificaciones (ver sección 4). `docs/negocio/` tiene la propuesta de planes y precios. |
 | `material_original/` | Fichas `.tex` y archivos que marcelo subió al proyecto (ver `material_original/LEEME.md`). |
-| `legado/` | Bancos escritos a mano, solo referencia. |
 | `salida/` | Lo generado; no va a Git. |
 
 ## 3. Cómo se generan guías, bancos y juegos
@@ -119,7 +117,7 @@ raíz del repositorio).
 6. Decidir planes, precios y límites de descarga (`docs/negocio/PLANES_Y_LIMITES.md`) y, con eso, construir el
    servicio real: PDF compilado en servidor, cuentas, cupos y pagos. Hoy el diseñador trae el banco completo dentro
    de la página, así que no sirve todavía para vender.
-7. `legado/bancos_a_mano/`: el banco de enteros de 1° medio escrito a mano sigue sin pasar a datos (el de 8° ya está en
+7. `material_original/pendientes/banco_1m_enteros_docente.tex`: el banco de enteros de 1° medio escrito a mano sigue sin pasar a datos (el de 8° ya está en
    `contenido/numeros/8B/enteros/`).
 
 ## 7. Qué NO quedó en el repositorio (descargar antes de cerrar la cuenta)

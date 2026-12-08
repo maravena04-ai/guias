@@ -39,6 +39,8 @@ ejercicios), áreas y perímetros de figuras planas (escaneado) y el temario PAE
 - `propuesta_alternativas_4M_geometria_analitica.pdf` y `.json`: 150 alternativas de geometría analítica de 4° medio
   que esperan la aprobación del docente.
 - `opciones_generador.png` y `selector_ejercicios_pares.png`: capturas con opciones pedidas para el diseñador web.
+- `banco_1m_enteros_docente.tex`: banco de números enteros de 1° medio escrito a mano (venía de la antigua
+  carpeta `legado/`). Todavía no pasa a datos: 1° medio no tiene un contenido de enteros donde ponerlo.
 
 ## Qué se retiró en la limpieza del 01-12-2026
 

@@ -1,4 +1,7 @@
-# figuras/
+# Figuras (carpeta `figuras/` de cada unidad)
+
+Cada unidad guarda sus figuras en `contenido/<eje>/<nivel>/<unidad>/figuras/`. `herramientas/rutas.py` encuentra la
+carpeta a partir del código (`7B-GEO-ANG-F001` es de `7B-GEO-ANG`).
 
 **Una figura por archivo**, con dos versiones del mismo dibujo:
 

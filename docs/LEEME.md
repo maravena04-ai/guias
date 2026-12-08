@@ -9,13 +9,11 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `curriculo/progresion.json` | La progresión 7° básico a 4° medio en datos: ejes, líneas, celdas (nivel, fase I/P/C/A, descripción). |
 | `curriculo/numeros.json` | Catálogo del eje Números: contenidos con código (`7B-NUM-FRAC`), OA, fase, prerrequisitos y subtemas con código (`7B-NUM-FRAC-03`). |
 | `curriculo/listas.json` | Listas cerradas: dificultad, actividades, tipos de ítem, fases y comandos LaTeX permitidos. |
-| `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución) e `items.json` (SM, V o F, pareados). |
+| `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución), `items.json` (SM, V o F, pareados) y `figuras/` (cada figura: `<código>.tex`, fuente TikZ para el PDF, y `<código>.svg` para la web). |
 | `curriculo/{algebra,geometria,datos}.json` | Los otros ejes siguen el mismo modelo (`contenido/<eje>/...`). Ver `docs/GEOMETRIA.md` y `docs/DATOS.md` (Datos y Azar). |
-| `figuras/` | Una figura por archivo: `<código>.tex` (fuente TikZ, la usa el PDF) y `<código>.svg` (la usa la web). |
 | `plantillas/` | La única copia de `modopaes.sty` y las plantillas base. |
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
 | `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (las fábricas que se siguen usando para ampliar bancos); `web/` (app, diseñador y juegos). |
-| `legado/bancos_a_mano/` | Banco de enteros de 1° medio escrito a mano (pendiente: no tiene contenido de destino). Los de 7° y 8° ya están en datos. |
 | `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
@@ -67,7 +65,7 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 ## Fábricas
 
 Desde que los cuatro ejes están en datos, la fuente es `contenido/`; las fábricas que crearon el banco original ya se
-retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` quedan solo las que se siguen usando:
+retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` (agrupadas por función desde el 07-12-2026, ver `herramientas/fabricas/LEEME.md`) quedan solo las que se siguen usando:
 `graficos_complemento.py` y `ampliacion_120.py` (amplían los bancos de alternativas, ver más abajo),
 `evaluaciones_docente.py` (preguntas de las evaluaciones del docente), `equilibrio_geo.py` (equilibra
 dificultad y habilidades en geometría), `graficas_funciones.py` y
@@ -163,7 +161,7 @@ en el plano (`evaluaciones_docente_alg1.py` a `alg4.py`) y 213 de Geometría (`e
 163 de seis guías de geometría y 50 nuevas inspiradas en el material de referencia; figuras con `geo_dibujo.py`). Quedaron con 4 alternativas, sin repetidas, corregidas cuando
 la original tenía un error (anotado en `revision.obs`) y clasificadas por contenido, subtema, dificultad y habilidad.
 Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de donde salen) y códigos `SM201` en adelante. Las
-gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `figuras/<contenido>-DOCnnn`. La respuesta se
+gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `<contenido>-DOCnnn` en la carpeta `figuras/` de su unidad. La respuesta se
 comprueba con cálculo numérico al correr el script (`verificado: true`); las conceptuales se revisaron a mano
 (`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
 volver a correrlas no cambia nada.
@@ -187,6 +185,15 @@ desequilibrios de dificultad y habilidad: fáciles en Semejanza, Isometrías, Ci
 Cono; difíciles en Ángulos y Triángulos; más Representar y Argumentar (parte 1: 72 preguntas). Origen `equilibrio_geo`,
 códigos `SM501` en adelante, figuras `-EQnnn`, clave comprobada con código y `revision.estado: pendiente`. Corre después
 de `evaluaciones_docente.py`; las fábricas de ampliación no la cuentan y no cambia las claves de las preguntas del docente.
+
+## Reordenamiento: todo de una unidad en su carpeta (07-12-2026)
+
+- Las 6.674 figuras (`.tex` y `.svg`) dejaron la carpeta raíz `figuras/` y viven en `contenido/<eje>/<nivel>/<unidad>/figuras/`.
+  Todas las herramientas encuentran una figura con `herramientas/rutas.py` (`rutas.figura(código, ".svg")`).
+- Las fábricas se agruparon en `herramientas/fabricas/<grupo>/` (ver `herramientas/fabricas/LEEME.md`). Cada una
+  agrega las seis carpetas a la ruta de Python y calcula la raíz del repositorio sin contar carpetas.
+- `legado/` se retiró: su único archivo, el banco de enteros de 1° medio escrito a mano, pasó a `material_original/pendientes/`.
+- Nuevo `docs/INDICE.md` (lo escribe `herramientas/indice.py`): carpetas y cuánto contenido tiene cada unidad.
 
 ## Limpieza del repositorio (01-12-2026)
 

@@ -25,7 +25,7 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 - `plantillas/modopaes.sty`: la única copia del estilo común.
 - `curriculo/`: `progresion.json`, `numeros.json` (catálogo con subtemas codificados) y `listas.json` (listas cerradas).
 - `contenido/numeros/<nivel>/<tema>/`: `teoria.json`, `ejercicios.json`, `items.json`. Es la fuente de los niveles migrados (hoy, 7° básico).
-- `figuras/`: `<código>.tex` + `<código>.svg`.
+- `contenido/<eje>/<nivel>/<unidad>/figuras/`: `<código>.tex` + `<código>.svg` (cada unidad guarda sus figuras).
 - `herramientas/`: `validar.py`, `armar_guia.py`, `figuras_svg.py`; `herramientas/fabricas/`: motor (`mp.py`) y un script por contenido, que ya no son la fuente de los niveles migrados.
 - `salida/`: .tex y .pdf generados (no va a Git). La antigua `salida/meta/` desaparece: los metadatos están dentro de los JSON de contenido.
 
