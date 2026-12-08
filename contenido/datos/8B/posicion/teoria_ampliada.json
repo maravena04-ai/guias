@@ -163,7 +163,8 @@
    "explicacion": [
     "El \\textbf{diagrama de cajón} (o de caja y bigotes) resume un conjunto de datos con cinco valores: el mínimo, $Q_1$, la mediana, $Q_3$ y el máximo. La caja va de $Q_1$ a $Q_3$, con una línea en la mediana, y los «bigotes» llegan hasta el mínimo y el máximo.",
     "Cada una de las cuatro partes (bigote izquierdo, dos mitades de la caja, bigote derecho) contiene el $25\\%$ de los datos. La caja contiene el $50\\%$ central y su largo es el \\textbf{rango intercuartílico} $RIC=Q_3-Q_1$.",
-    "Una parte más larga no significa más datos, sino que esos datos están \\textbf{más dispersos}."
+    "Una parte más larga no significa más datos, sino que esos datos están \\textbf{más dispersos}.",
+    "Un dato se considera \\textbf{atípico} si está más de $1{,}5\\cdot RIC$ por debajo de $Q_1$ o por encima de $Q_3$. En ese caso el bigote llega solo hasta el último dato que no es atípico, y el atípico se marca aparte con un punto o un asterisco."
    ],
    "definiciones": [
     {
@@ -174,6 +175,16 @@
       "$Q_1$ y $Q_3$ son el primer y el tercer cuartil."
      ],
      "concepto": "El rango intercuartílico es la diferencia entre el tercer y el primer cuartil: mide dónde está la mitad central de los datos."
+    },
+    {
+     "titulo": "Dato atípico",
+     "contenido": "x<Q_1-1{,}5\\cdot RIC\\quad\\text{o}\\quad x>Q_3+1{,}5\\cdot RIC",
+     "concepto": "Un dato atípico es un valor que queda demasiado lejos de la caja: a más de una vez y media el rango intercuartílico.",
+     "lectura": [
+      "$x$ es el dato que se analiza.",
+      "$Q_1$ y $Q_3$ son el primer y el tercer cuartil.",
+      "$RIC=Q_3-Q_1$ es el rango intercuartílico."
+     ]
     }
    ],
    "pasos": [
@@ -205,6 +216,15 @@
       "Un bigote largo indica datos más dispersos."
      ],
      "resultado": "\\ro{no}: hay la misma cantidad, pero más dispersa"
+    },
+    {
+     "enunciado": "En un grupo de datos, $Q_1=12$ y $Q_3=20$. ¿Es atípico el dato $35$?",
+     "pasos": [
+      "$RIC=20-12=8$ y $1{,}5\\cdot8=12$.",
+      "Límite superior: $20+12=32$.",
+      "Como $35>32$, queda fuera del límite."
+     ],
+     "resultado": "\\ro{sí}, es atípico"
     }
    ],
    "error_frecuente": "Creer que la parte más larga de la caja tiene más datos. Todas las partes tienen el $25\\%$.",

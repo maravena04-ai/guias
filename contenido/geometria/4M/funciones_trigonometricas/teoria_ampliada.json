@@ -41,7 +41,8 @@
    "objetivo": "Definir seno y coseno en la circunferencia unitaria.",
    "explicacion": [
     "En la circunferencia de radio $1$ y centro en el origen, cada ángulo determina un punto.",
-    "La abscisa de ese punto es el coseno y la ordenada, el seno. En el primer cuadrante coincide con las razones del triángulo rectángulo."
+    "La abscisa de ese punto es el coseno y la ordenada, el seno. En el primer cuadrante coincide con las razones del triángulo rectángulo.",
+    "Como el punto $(\\cos\\theta;\\,\\operatorname{sen}\\theta)$ está a distancia $1$ del origen, el teorema de Pitágoras da la \\textbf{identidad fundamental} $\\operatorname{sen}^2\\theta+\\cos^2\\theta=1$, válida para cualquier ángulo. Sirve para calcular el coseno si se conoce el seno, o al revés; el signo lo decide el cuadrante."
    ],
    "definiciones": [
     {
@@ -51,6 +52,15 @@
      "lectura": [
       "$\\cos\\theta$: abscisa.",
       "$\\operatorname{sen}\\theta$: ordenada."
+     ]
+    },
+    {
+     "titulo": "Identidad fundamental",
+     "contenido": "\\operatorname{sen}^2\\theta+\\cos^2\\theta=1",
+     "concepto": "La identidad fundamental dice que, para todo ángulo, el cuadrado del seno más el cuadrado del coseno es igual a $1$.",
+     "lectura": [
+      "$\\theta$ es cualquier ángulo.",
+      "$\\operatorname{sen}^2\\theta$ significa $(\\operatorname{sen}\\theta)^2$, y lo mismo con el coseno."
      ]
     }
    ],
@@ -66,6 +76,15 @@
       "Tres cuartos de vuelta: el punto más bajo."
      ],
      "resultado": "$\\ro{(0;\\,-1)}$"
+    },
+    {
+     "enunciado": "Si $\\operatorname{sen}\\theta=\\dfrac{3}{5}$ y $\\theta$ está en el segundo cuadrante, calcula $\\cos\\theta$.",
+     "pasos": [
+      "$\\cos^2\\theta=1-\\left(\\dfrac{3}{5}\\right)^2=1-\\dfrac{9}{25}=\\dfrac{16}{25}$.",
+      "$\\cos\\theta=\\dfrac{4}{5}$ o $\\cos\\theta=-\\dfrac{4}{5}$.",
+      "En el segundo cuadrante el coseno es negativo."
+     ],
+     "resultado": "$\\cos\\theta=\\ro{-\\dfrac{4}{5}}$"
     }
    ],
    "error_frecuente": "Intercambiar abscisa (coseno) y ordenada (seno).",
@@ -246,10 +265,12 @@
   },
   {
    "subtema": "4M-GEO-FTRIG-08",
-   "objetivo": "Interpretar el desplazamiento vertical.",
+   "objetivo": "Interpretar los desplazamientos vertical y horizontal (desfase) de las funciones seno y coseno.",
    "explicacion": [
     "Sumar $d$ sube (si $d>0$) o baja (si $d<0$) toda la gráfica.",
-    "El eje central queda en $y=d$, el máximo en $d+|a|$ y el mínimo en $d-|a|$."
+    "El eje central queda en $y=d$, el máximo en $d+|a|$ y el mínimo en $d-|a|$.",
+    "Si se reemplaza $x$ por $x-c$, la gráfica se traslada en horizontal: $c$ unidades a la derecha si $c>0$ y a la izquierda si $c<0$. Este corrimiento se llama \\textbf{desfase}. Por ejemplo, la función coseno es la función seno con desfase: $\\cos x=\\operatorname{sen}\\left(x+\\dfrac{\\pi}{2}\\right)$.",
+    "Si $b\\neq1$, primero se factoriza $b$ dentro del paréntesis: en $\\operatorname{sen}(2x-\\pi)=\\operatorname{sen}\\left(2\\left(x-\\dfrac{\\pi}{2}\\right)\\right)$ el desfase es $\\dfrac{\\pi}{2}$, no $\\pi$."
    ],
    "definiciones": [
     {
@@ -260,6 +281,17 @@
       "$|a|$: amplitud.",
       "$\\dfrac{2\\pi}{b}$: período.",
       "$d$: eje central."
+     ]
+    },
+    {
+     "titulo": "Forma general con desfase",
+     "contenido": "y=a\\operatorname{sen}\\big(b(x-c)\\big)+d",
+     "concepto": "La forma general reúne los cuatro cambios de la onda: amplitud, período, desfase y desplazamiento vertical.",
+     "lectura": [
+      "$|a|$ es la amplitud.",
+      "$\\dfrac{2\\pi}{b}$ es el período.",
+      "$c$ es el desfase: cuánto se corre la onda en horizontal.",
+      "$d$ es el desplazamiento vertical: la altura del eje central."
      ]
     }
    ],
@@ -276,10 +308,22 @@
       "Máximo $4$, mínimo $-2$."
      ],
      "resultado": "Recorrido $\\ro{[-2,4]}$"
+    },
+    {
+     "enunciado": "Describe la función $y=2\\operatorname{sen}\\left(x-\\dfrac{\\pi}{3}\\right)+1$.",
+     "pasos": [
+      "Amplitud $|a|=2$ y período $\\dfrac{2\\pi}{1}=2\\pi$.",
+      "Desfase $c=\\dfrac{\\pi}{3}$: la onda se corre $\\dfrac{\\pi}{3}$ hacia la derecha.",
+      "Eje central $y=1$: máximo $1+2=3$ y mínimo $1-2=-1$."
+     ],
+     "resultado": "amplitud \\ro{$2$}, período \\ro{$2\\pi$}, desfase \\ro{$\\dfrac{\\pi}{3}$ a la derecha} y eje \\ro{$y=1$}"
     }
    ],
    "error_frecuente": "Confundir el desplazamiento con la amplitud.",
-   "consejo": "Primero ubica el eje central y luego suma y resta la amplitud."
+   "consejo": "Primero ubica el eje central y luego suma y resta la amplitud.",
+   "importante": [
+    "En $\\operatorname{sen}\\left(x+\\dfrac{\\pi}{3}\\right)$ el desfase es $c=-\\dfrac{\\pi}{3}$: la onda se corre hacia la \\textbf{izquierda}."
+   ]
   },
   {
    "subtema": "4M-GEO-FTRIG-09",

@@ -157,7 +157,8 @@
    "objetivo": "Representar números complejos en el plano complejo.",
    "explicacion": [
     "El complejo $z=a+bi$ se representa como el punto $(a,b)$, o como el vector que va del origen a ese punto, en el \\textbf{plano complejo} (plano de Argand).",
-    "El eje horizontal es el \\textbf{eje real} y el vertical el \\textbf{eje imaginario}. Los números reales están sobre el eje horizontal y los imaginarios puros sobre el vertical."
+    "El eje horizontal es el \\textbf{eje real} y el vertical el \\textbf{eje imaginario}. Los números reales están sobre el eje horizontal y los imaginarios puros sobre el vertical.",
+    "A diferencia de los reales, los complejos \\textbf{no se pueden ordenar}: no tiene sentido decir que $2+i$ es mayor o menor que $1+3i$. Si $i$ fuera positivo, al multiplicar $i>0$ por $i$ se tendría $i^2>0$, pero $i^2=-1$; y si fuera negativo se llega a la misma contradicción. Lo que sí se puede comparar es la distancia de cada uno al origen, su módulo."
    ],
    "definiciones": [
     {
@@ -196,6 +197,14 @@
       "Primera coordenada: parte real; segunda: parte imaginaria."
      ],
      "resultado": "$\\ro{1-6i}$"
+    },
+    {
+     "enunciado": "¿Es $3i$ mayor que $2$?",
+     "pasos": [
+      "Entre complejos no están definidos «mayor» ni «menor».",
+      "Sí se pueden comparar sus módulos: $|3i|=3$ y $|2|=2$."
+     ],
+     "resultado": "\\ro{no se puede decir}; solo que $3i$ está más lejos del origen"
     }
    ],
    "error_frecuente": "Ubicar la parte imaginaria en el eje horizontal.",
