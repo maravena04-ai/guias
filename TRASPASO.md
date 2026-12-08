@@ -80,8 +80,10 @@ raíz del repositorio).
 - Los cuatro ejes y seis niveles están migrados a datos (ver `docs/DIAGNOSTICO_BANCO.md`).
 - **No hay PR abiertos.** Los PR #3, #5 a #10 y #42 a #46 están fusionados; los #11 y #12 se cerraron sin fusionar
   (su contenido llegó por otros PR). El PR #46 (Ficha N°1) se había fusionado por error en la rama
-  `claude/orden-repo` después de que esa rama ya estaba en `main`; el PR «Ajustes de orden» lo trajo a `main`.
-- Las ramas ya fusionadas se borraron de GitHub el 08-12-2026 (se pueden restaurar desde la página de cada PR).
+  `claude/orden-repo` después de que esa rama ya estaba en `main`, y la rama `claude/defectos` tenía dos commits
+  (distractores precisos y regla 29) posteriores a su PR #33; el PR «Ajustes de orden» (08-12-2026) trajo ambos a `main`.
+- Desde ese PR, todas las ramas de GitHub están fusionadas en `main` y se pueden borrar. Para que no vuelvan a
+  acumularse, conviene activar en GitHub *Settings → General → Automatically delete head branches*.
 - **Revisión pendiente:** 2.731 ítems y 5.269 ejercicios nuevos esperan revisión del docente.
 
 - Hilo que quedó esperando a marcelo, «Permitir elegir cantidad de ejercicios por guía»: lo único pendiente era que
