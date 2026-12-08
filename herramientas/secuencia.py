@@ -8,6 +8,8 @@ primera cuyo nombre lo menciona.
 
 Uso: requerida(registro, temáticas_del_contenido) -> temática donde debe ir (la suya o una posterior).
      python3 herramientas/secuencia.py  -> informe de los ejercicios e ítems que cambian de temática."""
+import json
+import os
 import re
 
 # concepto: (nombre en la temática, palabras en el enunciado, operación escrita en Números). Solo operaciones y
@@ -131,6 +133,11 @@ VOCABULARIO = {
     "contraccion": True, "vertice": True,
 }
 SIEMPRE = {"volumen", "vector", "componente", "paralelismo"}
+# Conceptos automáticos (herramientas/conceptos.py): palabras técnicas de los nombres de todas las temáticas
+_AUTO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "curriculo", "conceptos_auto.json")
+if os.path.exists(_AUTO):
+    for _w in json.load(open(_AUTO, encoding="utf-8"))["conceptos"]:
+        VOCABULARIO.setdefault(_w, True)
 # Señales: conceptos que se reconocen por la forma del enunciado. clave -> (patrón en el enunciado, patrón en el
 # nombre de la temática que lo enseña)
 _SENALES = {
@@ -176,12 +183,18 @@ def raices(texto):
     return conceptos_de(texto)
 
 
+# Lo que el estudiante ya trae de 1° a 6° básico (el banco empieza en 7° básico): no es materia nueva aunque una
+# temática de 7° lo nombre («Multiplicación y división de enteros» no enseña a dividir).
+BASICA = set("""adicion sustraccion multiplicacion division fraccion fraccione fraccionario decimal decimale primo primos
+divisore multiplo potencia exponente porcentaje frecuencia perimetro grafico""".split())
+
+
 def conocidas_antes(nivel, nombres):
-    """Conceptos de los nombres de temáticas de los niveles anteriores a nivel (7B, 8B, 1M…)."""
+    """Conceptos de los nombres de temáticas de los niveles anteriores a nivel (7B, 8B, 1M…), más lo de básica."""
     niv = ["7B", "8B", "1M", "2M", "3M", "4M"]
     if nivel not in niv:
-        return set()
-    out = set()
+        return set(BASICA)
+    out = set(BASICA)
     for s, n in nombres.items():
         if s[:2] in niv and niv.index(s[:2]) < niv.index(nivel):
             out |= raices(n)

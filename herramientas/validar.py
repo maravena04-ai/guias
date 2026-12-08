@@ -346,6 +346,15 @@ def main():
             if (reg.get("revision") or {}).get("estado") != "rechazado":
                 for p_ in SEN.problemas(reg):
                     inf.error(18, f"{cod}:{reg.get('id')}", p_)
+        # regla 18: dos ejercicios con el mismo enunciado y la misma instrucción son el mismo ejercicio (mejora 1)
+        vistos_en = {}
+        for reg in ej["ejercicios"]:
+            if (reg.get("revision") or {}).get("estado") == "rechazado":
+                continue
+            clave_en = (re.sub(r"\s+", " ", reg.get("enunciado", "")).strip(), reg.get("instruccion", ""))
+            if len(clave_en[0]) > 25 and clave_en in vistos_en:
+                inf.aviso(18, f"{cod}:{reg.get('id')}", f"mismo enunciado e instrucción que {vistos_en[clave_en]}")
+            vistos_en.setdefault(clave_en, reg.get("id"))
         sm = [i for i in it["items"] if i.get("tipo") == "seleccion_multiple"]
         if sm and (cod.split("-")[1] == "GEO" or cod in con_figuras or os.path.exists(f"{d}/graficas.json")):
             con = sum(1 for i in sm if "[[fig:" in (i.get("enunciado", "") + " ".join(i.get("alternativas", []))))

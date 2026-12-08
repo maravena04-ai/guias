@@ -76,6 +76,11 @@ class RegP:
         for k, v in self.fuentes.items():
             if usados is not None and k not in usados:
                 continue
+            try:  # regla 45: un rótulo de punto no tapa un número del eje
+                from arreglar_rotulos import arreglar as _sin_tapar
+                v = _sin_tapar(v)
+            except ImportError:
+                pass
             with open(os.path.join(d, k + ".tex"), "w", encoding="utf-8") as fh:
                 fh.write("\\begin{center}" + v + "\\end{center}\n")
         return len(self.fuentes)

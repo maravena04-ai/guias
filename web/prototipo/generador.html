@@ -1280,8 +1280,23 @@ async function previa(recetas){
   const ch=$("pvGuias");ch.innerHTML="";if(PV.recetas.length>1)PV.recetas.forEach((r,k)=>{const b=btn(ch,{className:"chip"},pvEsc(r.titulo));b.setAttribute("aria-pressed",k===PV.act);b.onclick=()=>{PV.act=k;previa(PV.recetas)}});
   const est=$("pvEstado"),hojas=$("pvHojas");est.textContent="Armando la vista previa…";hojas.innerHTML="";
   try{await pvKatex();const res=await pvPaginas(PV.recetas[PV.act]);hojas.innerHTML=pvHojasHtml(res);
-    est.textContent=`${res.pags.length} página${res.pags.length>1?"s":""} en hoja ${st.papel}${PV.docente?" · versión docente (con respuestas)":""}.`;pvZoom()}
+    est.textContent=`${res.pags.length} página${res.pags.length>1?"s":""} en hoja ${st.papel}${PV.docente?" · versión docente (con respuestas)":""}.`;pvZoom();
+    pvLargo(res.pags.length);pvFijos()}
   catch(e){est.textContent="No se pudo armar la vista previa: "+e.message}}
+// Aviso de guía larga (mejora 5, 08-12-2026): una guía para la clase rara vez necesita más de 20 páginas
+const PV_LARGA=20;
+function pvLargo(n){let a=$("pvLargo");$("pvEstado").style.marginTop="16px";// que la sombra del botón no tape el texto
+  if(!a){a=document.createElement("p");a.id="pvLargo";a.className="norep";a.style.cssText="background:#FFF4E5;border:1px solid #F0C27A;color:#5A3B00";$("pvEstado").after(a)}
+  const r=PV.recetas[PV.act]||{},subs=(r.subtemas||[]).length,conts=new Set((r.subtemas||[]).map(s=>s.split("-").slice(0,3).join("-"))).size;
+  if(n<=PV_LARGA){a.hidden=true;return}
+  a.hidden=false;a.innerHTML=`<b>Guía larga: ${n} páginas.</b> Para imprimir en clase conviene dividirla. `+
+    (conts>1?`Arma una guía por contenido (esta trae ${conts}) `:subs>1?`Arma una guía con menos temáticas (esta trae ${subs}) `:"")+
+    `o baja los ejercicios por temática${r.ejercicios_por_subtema?` (hoy ${r.ejercicios_por_subtema})`:""}.`}
+// La receta que se copia lleva las preguntas exactas de la vista previa (mejora 2): el motor de los PDF
+// (armar_guia.py) usa esas mismas, así el PDF y la vista previa traen las mismas preguntas.
+function pvFijos(){const ids=[...new Set([...$("pvHojas").querySelectorAll("[data-id]")].map(e=>e.dataset.id))];PV.fijos=ids;
+  const j=$("json");if(!j)return;try{const o=JSON.parse(j.textContent),r=o.planificacion?o.planificacion[PV.act]:o;
+    if(r){r.fijos=ids;r.solo_fijos=true;j.textContent=JSON.stringify(o,null,1)}}catch(e){}}
 function pvZoom(){const h=$("pvHojas"),w=h.clientWidth||800,z=Math.min(1,(w-8)/(21.6*CM));h.style.setProperty("--z",z.toFixed(3))}
 addEventListener("resize",()=>{if(!$("pvBox").hidden)pvZoom()});
 $("pvOtra").onclick=()=>{PV.semilla++;PV.cambios={};previa(PV.recetas)};

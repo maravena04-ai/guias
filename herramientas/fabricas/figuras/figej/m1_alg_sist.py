@@ -127,8 +127,19 @@ def s02_paneles(r, F, dif):
     tipos = ["unica", "ninguna", "infinitas", r.choice(["unica", "ninguna"])]
     r.shuffle(tipos)
     pl = []
+    def visible(m_, n_):  # largo de la recta dentro del panel [-4, 4] x [-4, 4]
+        xs = [x / 10 for x in range(-40, 41)]
+        return sum(0.1 for x in xs if -4 <= float(m_) * x + float(n_) <= 4) * (1 + float(m_) ** 2) ** 0.5
     for t in tipos:
-        (m1, n1), (m2, n2) = tipo_sist(r, t)
+        # cada recta se ve en buena parte del panel (revisión del 08-12-2026); el primer intento usa r como antes
+        rr = r
+        for _ in range(60):
+            (m1, n1), (m2, n2) = tipo_sist(rr, t)
+            if min(visible(m1, n1), visible(m2, n2)) >= 4:
+                break
+            if rr is r:
+                import random as _random
+                rr = _random.Random(f"s02-{t}-{m1}-{n1}-{m2}-{n2}")
         q = C.A.Plano((-4, 4), (-4, 4), ancho=2.9, marcas=(2, 2))
         q.curva((lambda a, b: lambda x: float(a) * x + float(b))(m1, n1), grosor=1.6 if t == "infinitas" else 1.1)
         q.curva((lambda a, b: lambda x: float(a) * x + float(b))(m2, n2), punteada=True)
