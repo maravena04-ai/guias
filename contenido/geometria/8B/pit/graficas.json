@@ -33,7 +33,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo rectángulo de catetos $9$ y $12$ cm. Calcula y mide la hipotenusa.",
     "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.274,1.866) {$c$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1.5) {$9$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.457) {$12$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.343,-0.257) {$A$};\\node at (4.401,-0.15) {$B$};\\node at (-0.238,3.357) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\sqrt{9^2+12^2}=15$ cm."
    }
   },
   {
@@ -50,7 +51,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo rectángulo de hipotenusa $17$ y cateto $8$ (a escala) y calcula el otro cateto.",
     "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4.5,0);\\coordinate (C) at (0,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.465,1.603) {$17$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,1.2) {$8$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.25,-0.457) {$15$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.378,-0.202) {$A$};\\node at (4.914,-0.11) {$B$};\\node at (-0.293,2.713) {$C$};\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\sqrt{17^2-8^2}=15$."
    }
   },
   {
@@ -67,7 +69,8 @@
    "practica": {
     "enunciado": "Construye un triángulo de lados $5$, $6$ y $8$ cm. ¿Es rectángulo? Compruébalo.",
     "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (0.78,1.95);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (2.611,1.34) {$6$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.006,1.133) {$5$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2,-0.427) {$8$};\\node at (-0.37,-0.151) {$A$};\\node at (4.386,-0.104) {$B$};\\node at (0.568,2.289) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} no: $5^2+6^2=61\\ne64=8^2$ (es obtusángulo)."
    }
   },
   {
@@ -84,7 +87,8 @@
    "practica": {
     "enunciado": "Dibuja un cuadrado de lado $3$ y su diagonal. Calcula la diagonal.",
     "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (D) at (0,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(D)--cycle;\\draw[naranjo,thick] (A)--(C);\\node[font=\\small] at (1.217,1.783) {$d$};\\node at (-0.265,-0.265) {$A$};\\node at (3.265,-0.265) {$B$};\\node at (3.265,3.265) {$C$};\\node at (-0.265,3.265) {$D$};\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $3\\sqrt2\\approx4{,}24$."
    }
   },
   {
@@ -101,7 +105,8 @@
    "practica": {
     "enunciado": "Dibuja un cubo de arista $2$ y la diagonal de una de sus caras. Calcula su medida.",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (2.5,0);\\coordinate (C) at (2.5,2.5);\\coordinate (Dd) at (0,2.5);\\coordinate (E) at (1.375,0.875);\\coordinate (Ff) at (3.875,0.875);\\coordinate (G) at (3.875,3.375);\\coordinate (H) at (1.375,3.375);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $2\\sqrt2\\approx2{,}83$."
    }
   },
   {
@@ -118,7 +123,8 @@
    "practica": {
     "enunciado": "Haz un esquema y resuelve: «Un poste de $12$ m se sujeta con un cable atado a $5$ m de su base. ¿Cuánto mide el cable?»",
     "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (2.5,0);\\coordinate (C) at (0,4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (1.638,2.242) {$13$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (-0.457,2) {$12$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (1.25,-0.457) {$5$};\\pic[draw=naranjo,angle radius=0.4cm] {right angle=B--A--C};\\node at (-0.227,-0.363) {$A$};\\node at (2.835,-0.268) {$B$};\\node at (-0.128,4.409) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\sqrt{12^2+5^2}=13$ m."
    }
   }
  ]

@@ -1188,20 +1188,80 @@ def carpeta(cod):
     raise KeyError(cod)
 
 
+RESPUESTAS = {  # respuesta escrita de cada práctica que pide calcular o responder (solucionario; pedido del docente, 08-12-2026)
+    '1M-GEO-SEM-01': r'un rectángulo de $4\times6$',
+    '1M-GEO-SEM-02': r'el pequeño cabe $3^2=9$ veces en el grande',
+    '1M-GEO-SEM-03': r'sí, por el criterio LLL: $\dfrac{6}{3}=\dfrac{8}{4}=\dfrac{10}{5}=2$',
+    '1M-GEO-SEM-04': r'el triángulo grande y los dos que forma la altura: los tres son semejantes por el criterio AA',
+    '1M-GEO-SEM-05': r'$\dfrac{2}{5}\cdot8=3{,}2$ cm y $4{,}8$ cm',
+    '2M-GEO-VEC-08': r'va en la dirección de $(2,3)$, con rapidez $\sqrt{13}\approx3{,}6$',
+    '3M-GEO-CIRC-02': r'miden lo mismo (la mitad del ángulo del centro que subtiende el arco)',
+    '3M-GEO-CIRC-04': r'por el centro de la circunferencia: son diámetros',
+    '7B-GEO-AREA-05': r'sí: ambos tienen área $\dfrac{4\cdot3}{2}=6$ cm$^2$',
+    '7B-GEO-SEC-08': r'las transversales de gravedad, las bisectrices y las simetrales',
+    '8B-GEO-PIT-04': r'no: $5^2+6^2=61\ne64=8^2$ (es obtusángulo)',
+    '1M-GEO-CONO-02': r'$4^2+4\cdot\dfrac{4\cdot5}{2}=16+40=56$',
+    '1M-GEO-CONO-03': r'$g=\sqrt{5^2+12^2}=13$',
+    '1M-GEO-CONO-04': r'$g=\sqrt{9^2+12^2}=15$; área lateral $\pi\cdot9\cdot15=135\pi\approx423{,}9$',
+    '1M-GEO-CONO-05': r'$V=\dfrac{\pi\cdot3^2\cdot7}{3}=21\pi\approx65{,}9$',
+    '1M-GEO-HOM-04': r'el área del homotético es $2^2=4$ veces la original: el pequeño cabe $4$ veces',
+    '1M-GEO-SEM-06': r'$h=\sqrt{4\cdot9}=6$',
+    '1M-GEO-SEM-07': r'$\dfrac{x}{10}=\dfrac{2}{2{,}5}$: el árbol mide $8$ m',
+    '2M-GEO-ESF-02': r'$2\pi\cdot2^2+\pi\cdot2^2=8\pi+4\pi=12\pi\approx37{,}7$',
+    '2M-GEO-ESF-03': r'$V=\dfrac{4}{3}\pi\cdot3^3=36\pi\approx113{,}1$',
+    '2M-GEO-ESF-04': r'$1^3=1$ y $3^3=27$: el volumen del grande es $27$ veces el del pequeño',
+    '2M-GEO-TRIG-02': r'hipotenusa $13$; $\operatorname{sen}\alpha=\dfrac{5}{13}$, $\cos\alpha=\dfrac{12}{13}$, $\tan\alpha=\dfrac{5}{12}$',
+    '2M-GEO-TRIG-04': r'opuesto $=8\tan40^\circ\approx6{,}71$',
+    '2M-GEO-TRIG-05': r'$\tan\alpha=\dfrac{2}{5}$: $\alpha\approx21{,}8^\circ$ y $\beta\approx68{,}2^\circ$',
+    '2M-GEO-TRIG-07': r'$d=\dfrac{30}{\tan20^\circ}\approx82{,}4$ m',
+    '2M-GEO-VEC-02': r'$\overrightarrow{PQ}=(6,-8)$, módulo $10$',
+    '3M-GEO-CIRC-06': r'radio $5$: $h=\sqrt{5^2-3^2}=4$ m',
+    '4M-GEO-ANAL-01': r'$d=\sqrt{(-6)^2+8^2}=10$',
+    '4M-GEO-ANAL-03': r'es un paralelogramo de base $4$ y altura $3$: área $12$',
+    '4M-GEO-ANAL-05': r'$\sqrt{6^2+4^2}=\sqrt{52}\approx7{,}21$ hm',
+    '7B-GEO-ANG-09': r'$2x+x+15^\circ=90^\circ$: $x=25^\circ$; los ángulos miden $50^\circ$ y $40^\circ$',
+    '7B-GEO-AREA-06': r'$\dfrac{(6+3)\cdot3}{2}=13{,}5$ cm$^2$',
+    '7B-GEO-AREA-08': r'$8\cdot5-2\cdot2=36$',
+    '7B-GEO-AREA-10': r'$4\cdot3-1{,}5\cdot1=10{,}5$ m$^2$',
+    '7B-GEO-CART-05': r'lados $5$ y $3$: perímetro $16$, área $15$',
+    '7B-GEO-CIRC-03': r'$2\cdot3{,}14\cdot3=18{,}84$ cm',
+    '7B-GEO-CIRC-04': r'$\pi\cdot2^2=4\cdot\pi\cdot1^2$: cabe $4$ veces',
+    '7B-GEO-CIRC-08': r'$3{,}14\cdot3^2-3{,}14\cdot2^2=15{,}7$ m$^2$',
+    '7B-GEO-SEC-07': r'la mitad de cada lado: $3$, $2{,}5$ y $2$ cm',
+    '7B-GEO-TRI-03': r'$180^\circ-40^\circ-75^\circ=65^\circ$',
+    '7B-GEO-TRI-04': r'$180^\circ-2\cdot55^\circ=70^\circ$',
+    '7B-GEO-TRI-05': r'sí se puede ($3+4>5$); como $3^2+4^2=5^2$, el ángulo mayor mide $90^\circ$',
+    '7B-GEO-TRI-07': r'el otro interior no adyacente mide $130^\circ-50^\circ=80^\circ$ y el adyacente $50^\circ$',
+    '8B-GEO-PIT-02': r'$\sqrt{9^2+12^2}=15$ cm',
+    '8B-GEO-PIT-03': r'$\sqrt{17^2-8^2}=15$',
+    '8B-GEO-PIT-05': r'$3\sqrt2\approx4{,}24$',
+    '8B-GEO-PIT-06': r'$2\sqrt2\approx2{,}83$',
+    '8B-GEO-PIT-07': r'$\sqrt{12^2+5^2}=13$ m',
+    '8B-GEO-PRIS-04': r'$3^3=27$ cm$^3$',
+    '8B-GEO-PRIS-08': r'$\pi\cdot4^2\cdot12=192\pi\approx603$ cm$^3$',
+}
+
+
 def main():
     total = 0
     for cod, temas in DATOS.items():
         car, subs = carpeta(cod)
         bloques = []
         for n, (ej, pr) in sorted(temas.items()):
+            if f"{cod}-{n}" in RESPUESTAS:
+                pr = dict(pr, comentario=r"\par\smallskip\textbf{Respuesta:} " + RESPUESTAS[f"{cod}-{n}"] + ".")
             b = {"subtema": f"{cod}-{n}", "ejemplo": ej, "practica": pr}
             assert b["subtema"] in subs, b["subtema"]
             errs = GR.revisar(b)
             assert not errs, (cod, n, errs)
             bloques.append(b)
         falta = set(subs) - {b["subtema"] for b in bloques}
-        assert not falta, (cod, falta)
         ruta = os.path.join(RAIZ, car, "graficas.json")
+        if falta:  # otra fábrica arma esos temas (4M-GEO-ANAL-06: nuevo_4m_recta.py): se conservan los suyos
+            previos = json.load(open(ruta, encoding="utf-8"))["bloques"] if os.path.exists(ruta) else []
+            ajenos = [b for b in previos if b["subtema"] in falta]
+            assert {b["subtema"] for b in ajenos} == falta, (cod, falta)
+            bloques = sorted(bloques + ajenos, key=lambda b: b["subtema"])
         json.dump({"contenido": cod, "nota": "Construcción de figuras (herramientas/graficas.py). Generado por "
                    "herramientas/fabricas/figuras/graficas_geometria.py: editar allí.", "bloques": bloques},
                   open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

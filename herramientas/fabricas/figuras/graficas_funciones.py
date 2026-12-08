@@ -569,11 +569,29 @@ def carpeta(cod):
     raise KeyError(cod)
 
 
+RESPUESTAS = {  # respuesta escrita de cada práctica que pide calcular o responder (solucionario; pedido del docente, 08-12-2026)
+    '1M-ALG-RECTA-03': r'negativa: $m=\dfrac{2-4}{2-(-2)}=-\dfrac12$',
+    '2M-ALG-EXP-05': r'decrece (la base $\tfrac13$ es menor que $1$)',
+    '2M-ALG-FCUAD-01': r'hacia abajo ($a=-1<0$)',
+    '2M-ALG-FCUAD-09': r'más cerrada ($|-2|>|-1|$)',
+    '2M-ALG-INV-05': r'sí: $g(f(x))=(x-4)+4=x$; son simétricas respecto de $y=x$',
+    '3M-ALG-FEXP-02': r'decreciente (la base $\tfrac13$ es menor que $1$)',
+    '3M-ALG-FEXP-03': r'una unidad hacia la derecha',
+    '8B-ALG-AFIN-01': r'en $(0,3)$',
+    '8B-ALG-AFIN-03': r'creciente ($m=3>0$)',
+    '8B-ALG-AFIN-05': r'sí: $f(0)=0$',
+    '1M-ALG-RECTA-02': r'$\overline{PQ}=\sqrt{6^2+8^2}=10$',
+    '2M-ALG-FCUAD-04': r'corta $2$ veces el eje $X$ (en $x=-1$ y $x=2$); $\Delta=1+8=9>0$',
+}
+
+
 def main():
     total = 0
     for cod, temas in DATOS.items():
         bloques = []
         for n, (ej, pr) in sorted(temas.items()):
+            if f"{cod}-{n}" in RESPUESTAS:
+                pr = dict(pr, comentario=r"\par\smallskip\textbf{Respuesta:} " + RESPUESTAS[f"{cod}-{n}"] + ".")
             b = {"subtema": f"{cod}-{n}", "ejemplo": ej, "practica": pr}
             errs = GR.revisar(b)
             assert not errs, (cod, n, errs)

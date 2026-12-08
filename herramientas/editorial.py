@@ -227,6 +227,9 @@ def _enunciado(txt):
 
 ANCHO_COL = 0.45  # caracteres por línea de una pregunta en media columna, respecto de una a todo el ancho
 _ANCHA = re.compile(r"\\begin\{tabular\}|\\hspace\{2\.6cm\}")  # tabla de datos o unir con líneas: todo el ancho
+# plano cartesiano o dos dibujos lado a lado: en media columna se achican hasta no leerse (pedido del docente, 08-12-2026)
+_ANCHA_FIG = re.compile(r"\\plano\{|\\begin\{scope\}\[shift=\{\(\s*[3-9]")
+_PLANO_CHICO = re.compile(r"(\\begin\{tikzpicture\}\[geo, scale=)0\.[1-4]\d*(\]\s*\\plano\{)")
 _FIG_OK = re.compile(r"\\ejfig\{|\\adjustbox\{max width=\\linewidth, max totalheight=\\edgrafmax\}")
 
 
@@ -238,7 +241,8 @@ def _pregunta(e, docente):
     r = "" if docente else _respuesta(e)
     a = L.alto_respuesta(e, ANCHO_COL)  # la versión docente se arma igual (mismo orden y numeración), sin cuadrícula
     figs_sueltas = en.count(r"\begin{tikzpicture}") > len(_FIG_OK.findall(en))
-    if _ANCHA.search(en) or figs_sueltas or not isinstance(a, (int, float)) or not a:
+    en = _PLANO_CHICO.sub(r"\g<1>0.5\2", en)
+    if _ANCHA.search(en) or _ANCHA_FIG.search(en) or figs_sueltas or not isinstance(a, (int, float)) or not a:
         return en, r, None
     return en, r, (0 if docente else a)
 
@@ -250,17 +254,13 @@ def _una_linea(x):
 def _ejercicios(items, docente, dos_columnas=True):
     """Ejercicios de un subtema en dos columnas (regla 14): filas de dos recuadros de igual alto. En cada fila TeX
     mide los dos enunciados y reparte la cuadrícula para que ambos terminen a la misma altura (\\edfila en
-    editorial.sty). Las filas corren de una instrucción a la siguiente: la instrucción va sobre la fila que la abre
-    y, si la pregunta de la derecha trae otra, esa va en cursiva dentro de su recuadro. Las preguntas que necesitan
+    editorial.sty). Los ejercicios se agrupan por instrucción y la instrucción va siempre sobre su grupo, fuera
+    de los recuadros; si a un grupo le sobra uno, va a todo el ancho. Las preguntas que necesitan
     todo el ancho (tabla, unir con líneas, recta o plano) van al final, una por fila, igual que una que quede sin
     pareja. Con dos_columnas=False (el docente eligió «a todo el ancho») van todas una por fila, en su orden.
     docente: sin cuadrícula (versión docente o «solo enunciados»).
     items: [(instrucción, nota, ejercicio)]. Devuelve (líneas tex, ejercicios en el orden impreso)."""
     qs = [(ins, nota, e, *_pregunta(e, docente)) for ins, nota, e in items]
-    pares = [q for q in qs if q[5] is not None] if dos_columnas else []
-    anchas = [q for q in qs if q[5] is None] if dos_columnas else qs
-    if len(pares) % 2:
-        anchas.insert(0, pares.pop())
     cab = lambda q: (q[0] + (f" {q[1]}" if q[1] else "")) if q[0] else ""  # noqa: E731
     out, ultima = [], None
 
@@ -280,24 +280,34 @@ def _ejercicios(items, docente, dos_columnas=True):
             out.append(f"\\edneed{{{alto_fila(*(fila or (q,))):.1f}cm}}\\textit{{{cab(q)}}}" + r"\par\nopagebreak")
         ultima = cab(q)
 
-    for i in range(0, len(pares), 2):
-        izq, der = pares[i], pares[i + 1]
-        instruccion(izq, izq, der)
-        en1, en2 = izq[3], der[3]
-        if cab(der) and cab(der) != cab(izq):
-            en2 = f"\\textit{{{cab(der)}}}\\par\\smallskip " + en2
-        a1, a2 = izq[5], der[5]
-        alto = max(a1, a2)
-        esp = "" if docente else f"\\espacioresp{{{alto}cm}}"
-        out.append(f"\\edfila{{{izq[2].get('dificultad', 'M')}}}{{{_una_linea(en1)}}}{{{a1}}}"
-                   f"{{{der[2].get('dificultad', 'M')}}}{{{_una_linea(en2)}}}{{{a2}}}{{{alto}}}{{{esp}}}")
-    for q in anchas:
-        instruccion(q)
-        e, en, r, a = q[2], q[3], q[4], q[5]
-        q = f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{en}" + r + r"\end{edpregunta}"
-        # con plano o figura grande: el dibujo se achica (hasta 4 cm) antes de que la pregunta salte de página
-        out.append("\\edcabe{" + q + "}" if "edgrafmax" in r + en else q)
-    return out, [q[2] for q in pares + anchas]
+    # la instrucción siempre va fuera del recuadro (pedido del docente, 08-12-2026): los ejercicios se agrupan por
+    # instrucción; cada grupo va en filas de dos y, si le sobra uno, ese va a todo el ancho bajo la misma instrucción
+    grupos = {}
+    for q in qs:
+        grupos.setdefault(cab(q), []).append(q)
+    orden = []
+    for qg in grupos.values():
+        pg = [q for q in qg if q[5] is not None] if dos_columnas else []
+        ag = [q for q in qg if q[5] is None] if dos_columnas else list(qg)
+        if len(pg) % 2:
+            ag.insert(0, pg.pop())
+        for i in range(0, len(pg), 2):
+            izq, der = pg[i], pg[i + 1]
+            instruccion(izq, izq, der)
+            a1, a2 = izq[5], der[5]
+            alto = max(a1, a2)
+            esp = "" if docente else f"\\espacioresp{{{alto}cm}}"
+            out.append(f"\\edfila{{{izq[2].get('dificultad', 'M')}}}{{{_una_linea(izq[3])}}}{{{a1}}}"
+                       f"{{{der[2].get('dificultad', 'M')}}}{{{_una_linea(der[3])}}}{{{a2}}}{{{alto}}}{{{esp}}}")
+            orden += [izq, der]
+        for q in ag:
+            instruccion(q)
+            e, en, r, a = q[2], q[3], q[4], q[5]
+            q2 = f"\\begin{{edpregunta}}[{e.get('dificultad', 'M')}]{en}" + r + r"\end{edpregunta}"
+            # con plano o figura grande: el dibujo se achica (hasta 4 cm) antes de que la pregunta salte de página
+            out.append("\\edcabe{" + q2 + "}" if "edgrafmax" in r + en else q2)
+            orden.append(q)
+    return out, [q[2] for q in orden]
 
 
 def _alternativas(it):

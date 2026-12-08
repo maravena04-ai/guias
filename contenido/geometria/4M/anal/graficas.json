@@ -16,7 +16,8 @@
    "practica": {
     "enunciado": "Dibuja $P(2,-3)$ y $Q(-4,5)$ y calcula su distancia.",
     "figura": "\\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-5,-4) grid (3,6);\n\\draw[-latex] (-5,0)--(3+0.67,0) node[right]{$x$}; \\draw[-latex] (0,-4)--(0,6+0.67) node[above]{$y$};\n\\begin{scope}\\clip (-5,-4) rectangle (3,6);\n\\end{scope}\n\\draw[uc,line width=1.2pt] (2,-3)--(-4,5);\n\\draw (-4,2pt)--(-4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-4$};\n\\draw (-3,2pt)--(-3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\fill[tinta] (2,-3) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (2,-3) {$P$};\n\\fill[tinta] (-4,5) circle (2.1pt);\n\\node[left,inner sep=1.5pt] at (-4,5) {$Q$};\n\\end{tikzpicture}",
-    "alto": 6
+    "alto": 6,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $d=\\sqrt{(-6)^2+8^2}=10$."
    }
   },
   {
@@ -50,7 +51,8 @@
    "practica": {
     "enunciado": "Dibuja el cuadrilátero $(1,1)$, $(5,1)$, $(6,4)$, $(2,4)$ y calcula su área.",
     "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,5);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,5);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(5,1)--(6,4)--(2,4)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} es un paralelogramo de base $4$ y altura $3$: área $12$."
    }
   },
   {
@@ -68,6 +70,24 @@
     "enunciado": "Dibuja la circunferencia $x^2+(y+1)^2=4$.",
     "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-4) grid (3,2);\n\\draw[-latex] (-3,0)--(3+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-4)--(0,2+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-3,-4) rectangle (3,2);\n\\end{scope}\n\\draw[uc,line width=1.2pt] (0,-1) circle (2);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,-3)--(-2pt,-3) node[left,inner sep=1pt,font=\\tiny]{$-3$};\n\\draw (2pt,-2)--(-2pt,-2) node[left,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (2pt,-1)--(-2pt,-1);\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\fill[tinta] (0,-1) circle (2.1pt);\n\\end{tikzpicture}",
     "alto": 5.5
+   }
+  },
+  {
+   "subtema": "4M-GEO-ANAL-05",
+   "ejemplo": {
+    "enunciado": "Haz un esquema: «Una antena en $(2,3)$ cubre $4$ km. ¿Una casa en $(5,6)$ tiene señal?»",
+    "pasos": [
+     "Dibuja la antena y la circunferencia de radio $4$ (zona cubierta).",
+     "Ubica la casa.",
+     "$d=\\sqrt{3^2+3^2}\\approx4{,}24>4$: queda fuera, no tiene señal."
+    ],
+    "figura": "\\begin{tikzpicture}[x=0.38cm,y=0.38cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-2) grid (7,8);\n\\draw[-latex] (-3,0)--(7+0.92,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,8+0.92) node[above]{$y$};\n\\begin{scope}\\clip (-3,-2) rectangle (7,8);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!8] (2,3) circle (4);\\draw[naranjo,dashed] (2,3)--(5,6);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,6)--(-2pt,6) node[left,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,7)--(-2pt,7) node[left,inner sep=1pt,font=\\tiny]{$7$};\n\\fill[tinta] (2,3) circle (2.1pt);\n\\node[below,inner sep=1.5pt] at (2,3) {\\scriptsize antena};\n\\fill[tinta] (5,6) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (5,6) {\\scriptsize casa};\n\\end{tikzpicture}"
+   },
+   "practica": {
+    "enunciado": "Haz un esquema: «Un parque tiene vértices $(0,0)$, $(6,0)$, $(6,4)$ y $(0,4)$ (en hm). ¿Cuánto mide el sendero diagonal?»",
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,5);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,5);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(6,0)--(6,4)--(0,4)--cycle;\\draw[naranjo,thick] (0,0)--(6,4);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\sqrt{6^2+4^2}=\\sqrt{52}\\approx7{,}21$ hm."
    }
   },
   {
@@ -105,23 +125,6 @@
       "trazo": "recta"
      }
     ]
-   }
-  },
-  {
-   "subtema": "4M-GEO-ANAL-05",
-   "ejemplo": {
-    "enunciado": "Haz un esquema: «Una antena en $(2,3)$ cubre $4$ km. ¿Una casa en $(5,6)$ tiene señal?»",
-    "pasos": [
-     "Dibuja la antena y la circunferencia de radio $4$ (zona cubierta).",
-     "Ubica la casa.",
-     "$d=\\sqrt{3^2+3^2}\\approx4{,}24>4$: queda fuera, no tiene señal."
-    ],
-    "figura": "\\begin{tikzpicture}[x=0.38cm,y=0.38cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-3,-2) grid (7,8);\n\\draw[-latex] (-3,0)--(7+0.92,0) node[right]{$x$}; \\draw[-latex] (0,-2)--(0,8+0.92) node[above]{$y$};\n\\begin{scope}\\clip (-3,-2) rectangle (7,8);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!8] (2,3) circle (4);\\draw[naranjo,dashed] (2,3)--(5,6);\n\\draw (-2,2pt)--(-2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-2$};\n\\draw (-1,2pt)--(-1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,-1)--(-2pt,-1) node[left,inner sep=1pt,font=\\tiny]{$-1$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,6)--(-2pt,6) node[left,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,7)--(-2pt,7) node[left,inner sep=1pt,font=\\tiny]{$7$};\n\\fill[tinta] (2,3) circle (2.1pt);\n\\node[below,inner sep=1.5pt] at (2,3) {\\scriptsize antena};\n\\fill[tinta] (5,6) circle (2.1pt);\n\\node[right,inner sep=1.5pt] at (5,6) {\\scriptsize casa};\n\\end{tikzpicture}"
-   },
-   "practica": {
-    "enunciado": "Haz un esquema: «Un parque tiene vértices $(0,0)$, $(6,0)$, $(6,4)$ y $(0,4)$ (en hm). ¿Cuánto mide el sendero diagonal?»",
-    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (7,5);\n\\draw[-latex] (-1,0)--(7+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (7,5);\n\\end{scope}\n\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(6,0)--(6,4)--(0,4)--cycle;\\draw[naranjo,thick] (0,0)--(6,4);\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (6,2pt)--(6,-2pt) node[below,inner sep=1pt,font=\\tiny]{$6$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}",
-    "alto": 5
    }
   }
  ]

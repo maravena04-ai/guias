@@ -33,7 +33,8 @@
    "practica": {
     "enunciado": "Dibuja una semiesfera de radio $2$ y calcula su área total (casquete más círculo).",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (-2,0) arc (180:0:2) arc (0:-180:2 and 0.6);\\draw[uc,line width=1.1pt] (2,0) arc (0:180:2 and 0.6);\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $2\\pi\\cdot2^2+\\pi\\cdot2^2=8\\pi+4\\pi=12\\pi\\approx37{,}7$."
    }
   },
   {
@@ -50,7 +51,8 @@
    "practica": {
     "enunciado": "Dibuja una esfera de radio $3$ y calcula su volumen.",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!8] (0,0) circle (1.8);\\draw[uc] (-1.8,0) arc (180:360:1.8 and 0.54);\\draw[uc,dashed] (1.8,0) arc (0:180:1.8 and 0.54);\\fill (0,0) circle (1.5pt);\\draw[naranjo,thick] (0,0)--(1.26,1.26) node[midway,above left] {$3$};\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $V=\\dfrac{4}{3}\\pi\\cdot3^3=36\\pi\\approx113{,}1$."
    }
   },
   {
@@ -67,7 +69,8 @@
    "practica": {
     "enunciado": "Dibuja dos cubos semejantes de aristas $1$ y $3$ y compara sus volúmenes.",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (3,3);\\coordinate (Dd) at (0,3);\\coordinate (E) at (1.65,1.05);\\coordinate (Ff) at (4.65,1.05);\\coordinate (G) at (4.65,4.05);\\coordinate (H) at (1.65,4.05);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--(Dd)--cycle;\\draw[uc,line width=1.1pt,fill=uc!14] (B)--(Ff)--(G)--(C)--cycle;\\draw[uc,line width=1.1pt,fill=uc!4] (Dd)--(C)--(G)--(H)--cycle;\\draw[uc,dashed] (A)--(E)--(Ff) (E)--(H);\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $1^3=1$ y $3^3=27$: el volumen del grande es $27$ veces el del pequeño."
    }
   },
   {

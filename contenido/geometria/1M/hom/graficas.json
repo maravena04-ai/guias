@@ -67,7 +67,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo y su homotético de razón $2$. ¿Cuántas veces cabe el pequeño en el grande?",
     "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (6,6);\n\\draw[-latex] (-1,0)--(6+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,6+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (6,6);\n\\end{scope}\n\\draw[gris,dashed] (0,0)--(2,2);\\draw[gris,dashed] (0,0)--(4,2);\\draw[gris,dashed] (0,0)--(2,4);\\draw[uc,line width=1.1pt,fill=uc!10] (1,1)--(2,1)--(1,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (2,2)--(4,2)--(2,4)--cycle;\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (5,2pt)--(5,-2pt) node[below,inner sep=1pt,font=\\tiny]{$5$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,5)--(-2pt,5) node[left,inner sep=1pt,font=\\tiny]{$5$};\n\\fill[tinta] (0,0) circle (2.1pt);\n\\node[below left,inner sep=1.5pt] at (0,0) {$O$};\n\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} el área del homotético es $2^2=4$ veces la original: el pequeño cabe $4$ veces."
    }
   },
   {
