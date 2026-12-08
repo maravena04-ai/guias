@@ -71,6 +71,29 @@ def problemas(tex):
     return out
 
 
+_SVG_TAM = re.compile(r'<svg[^>]*\swidth="([\d.]+)(?:pt)?"[^>]*\sheight="([\d.]+)(?:pt)?"')
+
+
+def tamano(cod, tex):
+    """Problemas de tamaño de cualquier figura (también geometría y estadística), mirando su SVG: tan ancha que al
+    caber en la columna la letra queda ilegible, o tan alta que ocupa media página."""
+    out = []
+    try:
+        svg = open(rutas.figura(cod, ".svg", crear=False), encoding="utf-8", errors="ignore").read(800)
+    except (OSError, TypeError):
+        return out
+    m = _SVG_TAM.search(svg)
+    if not m:
+        return out
+    w, h = float(m.group(1)), float(m.group(2))
+    chica = re.search(r"\\tiny|\\scriptsize", tex)
+    if w > 440 or (w > 330 and chica):
+        out.append(f"muy ancha ({w:.0f} pt): al caber en la columna la letra queda ilegible")
+    if h > 330:
+        out.append(f"muy alta ({h:.0f} pt)")
+    return out
+
+
 def main():
     solo = [a for a in sys.argv[1:] if not a.startswith("-")]
     n = 0
@@ -78,7 +101,8 @@ def main():
         cod = os.path.basename(f)[:-4]
         if solo and not any(cod.startswith(s) for s in solo):
             continue
-        p = problemas(open(f, encoding="utf-8", errors="ignore").read())
+        t = open(f, encoding="utf-8", errors="ignore").read()
+        p = problemas(t) + tamano(cod, t)
         if p:
             n += 1
             print(cod, "|", "; ".join(sorted(set(p))))

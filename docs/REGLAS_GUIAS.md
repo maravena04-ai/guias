@@ -297,3 +297,20 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     contenidos de la guía con su OA. Un título de tema nunca queda solo al pie de una página. Dos instrucciones casi
     iguales de un mismo tema («Resuelve la ecuación…» y «Resuelve las ecuaciones…») se unen en una
     (`unificar_instrucciones`).
+
+## Seis mejoras del generador (08-12-2026)
+
+47. **Vista previa y PDF con las mismas preguntas.** La receta que se copia del generador trae `fijos` (las preguntas
+    exactas de la vista previa, con los cambios del docente) y `solo_fijos: true`; con eso `armar_guia.py` usa esas
+    mismas y avisa si alguna ya no está en el banco. Lo rechazado por el docente no sale en la vista previa.
+48. **Aviso de guía larga.** Sobre 20 páginas, la vista previa sugiere dividir la guía (una por contenido o menos
+    ejercicios por temática).
+49. **Orden académico con conceptos automáticos.** La regla 42 suma a su lista escrita a mano las palabras técnicas de
+    los nombres de todas las temáticas (`herramientas/conceptos.py` → `curriculo/conceptos_auto.json`). Lo de 1° a 6°
+    básico (dividir, fracciones, potencias…) no cuenta como materia nueva.
+50. **Revisión de figuras para todos los ejes.** `revisar_graficos.py` también revisa el tamaño de cualquier figura y
+    `fabricas/figuras/arreglar_rotulos.py` quita el número del eje que tapa el rótulo de un punto.
+51. **Revisión del docente ordenada.** `herramientas/revision.py --exportar 1M 2M` ordena lo pendiente por prioridad y
+    `herramientas/web/exportar_revision.py` arma la página de revisión (aprobar, rechazar, aprobar todas las de una
+    lista, descargar decisiones). `revision.py --aplicar decisiones.csv` lleva esas decisiones al banco. El validador
+    avisa cuando dos ejercicios de un contenido tienen el mismo enunciado y la misma instrucción.

@@ -394,6 +394,9 @@ def _muestra_base(cand, n, rng, vistos):
     return out
 
 
+SOLO_FIJOS = False  # True cuando la receta trae "solo_fijos": usa solo las preguntas de "fijos"
+
+
 def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
     """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra).
     Respeta la regla 30 (a lo más dos por grupo de casi clones) (vistos se comparte entre las llamadas de una misma guía)."""
@@ -401,6 +404,9 @@ def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
     pool = [r for r in pool if r["id"] not in excluir]
     elegidos = [r for r in pool if r["id"] in fijos]
     vistos.update(grupo(r) for r in elegidos)
+    if SOLO_FIJOS:  # receta copiada de la vista previa: las mismas preguntas, en su orden (mejora 2, 08-12-2026)
+        orden_f = {k: i for i, k in enumerate(fijos)}
+        return sorted(elegidos, key=lambda r: orden_f.get(r["id"], 0))
     resto = [r for r in pool if r["id"] not in fijos]
     if isinstance(dificultad, dict):
         for d, n in dificultad.items():
@@ -426,9 +432,9 @@ def elegir_par(pool, n, dificultad, rng, fijos, excl, vistos, subtema):
     if len(el) < n and dificultad:
         ids = {x["id"] for x in el}
         el += elegir([x for x in pool if x["id"] not in ids], n - len(el), None, rng, (), excl, vistos)
-    if len(el) < n:
+    if len(el) < n and not SOLO_FIJOS:
         print(f"  aviso: {subtema} tiene {len(el)} ejercicios disponibles de los {n} pedidos")
-    if len(el) % 2:
+    if len(el) % 2 and not SOLO_FIJOS:  # con las preguntas de la vista previa, todas (la fila impar va a lo ancho)
         el = el[:-1]
     return el
 
@@ -539,7 +545,15 @@ def armar(r):
     rng = random.Random(r.get("semilla", 1))
     cats, teo, ejs, its, orden = datos_receta(r)
     FIG_META = (0.4, 0.6) if r.get("figuras", True) and unidad_con_graficos(cats, ejs + its) else None
-    fijos, excl = set(r.get("fijos", [])), set(r.get("excluir", []))
+    global SOLO_FIJOS
+    fijos, excl = list(r.get("fijos", [])), set(r.get("excluir", []))
+    SOLO_FIJOS = bool(r.get("solo_fijos") and fijos)
+    if SOLO_FIJOS:
+        hay = {x["id"] for x in ejs + its}
+        faltan = [k for k in fijos if k not in hay]
+        if faltan:
+            print(f"  aviso: {len(faltan)} preguntas de la vista previa ya no están en el banco o no calzan con las "
+                  f"reglas: {', '.join(faltan[:8])}")
     tipo = r["tipo"]
     vistos = collections.Counter()  # cuántos de cada grupo de casi clones lleva la guía (regla 30)
     _FIRMAS.clear()

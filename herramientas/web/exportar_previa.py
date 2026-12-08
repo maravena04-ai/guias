@@ -141,7 +141,8 @@ def main():
         datos["temas"] = temas(cod)
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
-            datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod), g=grupo(cod, e)) for e in ej["ejercicios"]]
+            datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod), g=grupo(cod, e)) for e in ej["ejercicios"]
+                           if e.get("revision", {}).get("estado") != "rechazado"]  # lo rechazado no sale en la vista previa
             datos["ej"] = A.unificar_instrucciones(datos["ej"])  # sin dos instrucciones casi iguales seguidas
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
