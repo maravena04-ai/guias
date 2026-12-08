@@ -123,6 +123,8 @@ def main():
     # 5. habilidades por contenido
     r = random.Random(7)
     for cod, por in hab_por.items():
+        if all(x.get("habilidad_verificada") for v in por.values() for x in v):
+            continue  # el docente ya confirmó la habilidad de todo el contenido
         c = base_tarjeta(cod, nom, "HAB|" + cod, "Habilidades")
         tot = sum(len(v) for v in por.values())
         cambios = sum(1 for v in por.values() for x in v if "anterior" in (x.get("habilidad_revision") or {}))
