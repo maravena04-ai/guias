@@ -964,7 +964,7 @@ function pvTexto(s,svgs){
     if(c==="\\"){
       const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ;:!>])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
       const k=m[1];i+=m[0].length;
-      if(k==="\\"||k==="newline"||k==="par"){if(k==="\\"&&s[i]==="["){const j=s.indexOf("]",i);if(j>0)i=j+1}out+="<br>";continue}
+      if(k==="\\"||k==="newline"||k==="par"){if(k==="\\"&&s[i]==="["&&s[i+1]!=="["){const j=s.indexOf("]",i);if(j>0)i=j+1}out+="<br>";continue}
       if(["%","$","&","#","_","{","}"].includes(k)){out+=pvEsc(k);continue}
       if(k===","||k===" "||k===";"||k===":"||k===">"){out+=" ";continue}
       if(k==="!"){continue}

@@ -1,6 +1,6 @@
 """Actualiza los conteos del diseñador de guías (web/prototipo) a partir de los datos de contenido/.
 
-Por cada subtema recalcula B, M, A y pr (problemas: rutinarios, no rutinarios y desafíos) de ejercicios.json y
+Copia el número y el texto de cada OA desde curriculo/. Por cada subtema recalcula B, M, A y pr (problemas: rutinarios, no rutinarios y desafíos) de ejercicios.json y
 sm, vf, tp de items.json en catalogo.json. Luego arma generador.html desde generador_plantilla.html: reemplaza
 __CATALOGO__ por el catálogo y __PREVIAS__ por las imágenes de muestra que ya tenía generador.html.
 
@@ -51,7 +51,19 @@ def main():
     cat = json.load(open(ruta_cat, encoding="utf-8"))
     cnt = conteos()
     cambios = []
+    oficial = {}  # número y texto de cada OA desde curriculo/ (el catálogo del diseñador los copia)
+    for f in glob.glob(os.path.join(RAIZ, "curriculo", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        for cc in (d.get("contenidos", []) if isinstance(d, dict) else []):
+            if isinstance(cc, dict) and cc.get("oa_numero"):
+                oficial[cc["id"]] = (cc["oa_numero"], cc.get("oa_oficial", ""))
     for c in cat:
+        if c["id"] in oficial and (c.get("oa"), c.get("oat")) != oficial[c["id"]]:
+            cambios.append(f"{c['id']} OA: {c.get('oa')} -> {oficial[c['id']][0]}")
+            c["oa"], c["oat"] = oficial[c["id"]]
         for s in c["s"]:
             for k in ("B", "M", "A", "pr", "sm", "vf", "tp"):
                 nuevo = cnt[s["id"]][k]
