@@ -60,6 +60,12 @@ def reglas(cod, regs):
         k = sorted(S._usados(r))
         if k:
             r["k"] = k
+        fx = sorted(A.expresiones(r.get("enunciado", "")))
+        fh = sorted(A.figuras_propias(r.get("enunciado", "") + " " + " ".join(r.get("alternativas") or [])))
+        if fx:
+            r["fx"] = fx
+        if fh:
+            r["fh"] = fh
         fn, fw = A.firma(r.get("enunciado", ""))
         if fn:
             r["fn"] = list(fn)
@@ -71,7 +77,7 @@ def temas(cod):
     """Qué conceptos enseña cada temática del contenido (sin los que el estudiante ya trae de niveles anteriores)."""
     c = A.contenido(cod)[0]
     con = S.conocidas_antes(cod[:2], NOMBRES) - S.SIEMPRE
-    subs = sorted(s for s in NOMBRES if s.rsplit("-", 1)[0] == cod)
+    subs = [s for s in NOMBRES if s.rsplit("-", 1)[0] == cod]  # orden del catálogo (no el del código)
     ens = {}
     for s in subs:
         k = (S.raices(NOMBRES[s]) - con) | {x for x, (_, pn) in S._SENALES.items() if re.search(pn, S._sin_tilde(NOMBRES[s]))}
@@ -136,6 +142,7 @@ def main():
         if os.path.exists(os.path.join(d, "ejercicios.json")):
             ej = json.load(open(os.path.join(d, "ejercicios.json"), encoding="utf-8"))
             datos["ej"] = [dict(recorta(e, CAMPOS_EJ), _a=altos(e, ej, cod), g=grupo(cod, e)) for e in ej["ejercicios"]]
+            datos["ej"] = A.unificar_instrucciones(datos["ej"])  # sin dos instrucciones casi iguales seguidas
         if os.path.exists(os.path.join(d, "teoria.json")):
             te = json.load(open(os.path.join(d, "teoria.json"), encoding="utf-8"))
             datos["teo"] = [recorta(b, CAMPOS_TEO) for b in te["bloques"]]

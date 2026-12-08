@@ -1006,7 +1006,9 @@ function pvMismos(a,b){const na=a.fn||[],nb=b.fn||[],pa=a.fw||[],pb=b.fw||[];if(
   return na.length===1?!["0","1","2","3"].includes(na[0])&&r>=0.5:r>=0.34}
 function pvParecidos(a,b){const pa=a.fw||[],pb=b.fw||[];if(Math.min(pa.length,pb.length)<6)return false;const sb=new Set(pb),com=pa.filter(w=>sb.has(w)).length;
   return com/(pa.length+pb.length-com)>=0.7}
-function pvRepite(x){const fx=pvFigs(x);return(PV.elegidas||[]).some(y=>{const fy=pvFigs(y);if(fx&&fy&&fx!==fy)return false;return pvParecidos(x,y)||pvMismos(x,y)})}
+// Regla 44: la misma función o ecuación (fx) o el mismo gráfico específico (fh) van a lo más una vez en la guía
+const pvComparte=(a,b)=>(a||[]).some(v=>(b||[]).includes(v));
+function pvRepite(x){const fx=pvFigs(x);return(PV.elegidas||[]).some(y=>{if(pvComparte(x.fx,y.fx)||pvComparte(x.fh,y.fh))return true;const fy=pvFigs(y);if(fx&&fy&&fx!==fy)return false;return pvParecidos(x,y)||pvMismos(x,y)})}
 // Reglas 35 y 42: fuera lo que repite un ejemplo resuelto (x) y cada pregunta va en la temática donde ya se enseñó todo
 // lo que pide (k: conceptos del enunciado; temas.ens: lo que enseña cada temática). Si esa temática no está en la guía,
 // la pregunta no se usa.
@@ -1043,6 +1045,10 @@ function pvTP(it,svgs){const a=it.columna_a||[],b=it.columna_b||[],L="abcdefgh";
 const PV_ROM=["i","ii","iii","iv","v","vi","vii","viii"];
 function pvIncisos(t,svgs){
   if(!t||/tikzpicture|tabular/.test(t))return pvTexto(t,svgs);
+  // la figura que va después de los incisos se dibuja a todo el ancho, debajo de ellos (antes quedaba dentro de la
+  // celda del último inciso, a media columna, y se achicaba hasta no leerse: docente 08-12-2026)
+  const fin=/(?:\\\\)?\s*((?:\[\[fig:[^\]]+\]\]\s*)+)$/.exec(t);
+  if(fin&&/(^|[\s:;.,])[a-h]\)\s/.test(t.slice(0,fin.index))){const r0=pvIncisos(t.slice(0,fin.index),svgs);return r0+pvTexto(fin[1].trim(),svgs)}
   const re=/(^|[\s:;.,])(?:([a-h])\)|\((i|ii|iii|iv|v|vi|vii|viii)\))(?=\s)/g;let m;const ms=[];
   while((m=re.exec(t))){ms.push({i:m.index+m[1].length,f:m.index+m[0].length,l:m[2],r:m[3],txt:m[0].slice(m[1].length)});re.lastIndex=m.index+m[0].length}
   // fuera de fórmulas: un a) dentro de $...$ no es inciso
@@ -1167,7 +1173,14 @@ async function pvMide(bl,d){const m=document.createElement("div");m.className="p
   const reMide=b=>{b.h=b.el.getBoundingClientRect().height};return{m,reMide}}
 function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio">LOGO</div>`;
   return`<div class="pcab2">${logo}<div class="pder"><b>${pvEsc($("est").value||"Establecimiento")}</b><br><span>Prof. ${pvEsc($("doc").value||"")}</span></div></div>`}
-function pvCabecera(r,c){const oa=c&&c.oa?`<div class="pobj"><i>Objetivo de aprendizaje</i><div>Resolver ejercicios y problemas de ${pvEsc((c.t||"").charAt(0).toLowerCase()+(c.t||"").slice(1))}.<small><b>Bases Curriculares.</b> ${pvEsc(c.oa)} · ${pvEsc(c.nt)}</small></div></div>`:"";
+// Objetivo y OA de TODOS los contenidos de la guía, no solo del primero (revisión del docente, 08-12-2026: el
+// encabezado decía solo OA 4 en una guía que cubría del OA 3 al OA 6)
+function pvCabecera(r,c){const ids=[...new Set((r.subtemas||[]).map(s=>s.split("-").slice(0,3).join("-")))];
+  const cs=ids.map(id=>CAT.find(x=>x.id===id)).filter(Boolean);if(!cs.length&&c)cs.push(c);
+  const minus=t=>pvEsc((t||"").charAt(0).toLowerCase()+(t||"").slice(1));
+  const lista=cs.map(x=>minus(x.t)),txt=lista.length>1?lista.slice(0,-1).join(", ")+" y "+lista[lista.length-1]:lista[0]||"";
+  const oas=cs.filter(x=>x.oa).map(x=>`${pvEsc(x.oa)} (${minus(x.t)})`).join(" · ");
+  const oa=cs.length?`<div class="pobj"><i>Objetivo${cs.length>1?"s":""} de aprendizaje</i><div>Resolver ejercicios y problemas de ${txt}.<small><b>Bases Curriculares, ${pvEsc(cs[0].nt||"")}.</b> ${oas}</small></div></div>`:"";
   return`<h2 class="ptit">${pvEsc(r.titulo||"Guía")}</h2><div class="pdat"><b>Nombre:</b><span></span><b>RUT:</b><span class="r"></span><b>Curso:</b><span class="c"></span><b>Fecha:</b><span class="f"></span></div>${oa}`}
 async function pvPaginas(r){
   const d=pvDims(),{bl:bl0}=await pvBloques(r),m0=await pvMide(bl0,d),bl=pvFilas(bl0);let med=m0;if(bl!==bl0){m0.m.remove();med=await pvMide(bl,d)}
@@ -1177,16 +1190,16 @@ async function pvPaginas(r){
   const pags=[];let pag=null,y=0;
   const nueva=()=>{if(pag)pag.usado=y;pag={items:[],cab:!pags.length};pags.push(pag);y=pag.cab?hCab:0};nueva();
   const cola=bl.slice();
-  // achica la figura de un bloque hasta que quepa (mínimo 60 %); devuelve true si lo logró
+  // achica la figura de un bloque hasta que quepa (mínimo 85 %: más chica no se leen los números de los ejes, revisión del 08-12-2026); devuelve true si lo logró
   const achica=(b,cabe)=>{const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
-    const w0=imgs.map(i=>i.getBoundingClientRect().width),s0=imgs.map(i=>i.style.width);for(let f=0.92;f>=0.64;f-=0.07){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
+    const w0=imgs.map(i=>i.getBoundingClientRect().width),s0=imgs.map(i=>i.style.width);for(let f=0.95;f>=0.85;f-=0.05){imgs.forEach((i,k)=>i.style.width=w0[k]*f+"px");reMide(b);if(b.h<=cabe){b.html=b.el.innerHTML;return true}}
     imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};// si no cabe, vuelve exactamente al tamaño que tenía
   // achica la cuadrícula de un ejercicio (a lo más 2 cm y nunca bajo 1,5 cm) para que quepa al pie
   const encoge=(b,cabe)=>{const cs=b.el?[...b.el.querySelectorAll(".pcaja")]:[];if(!cs.length)return false;const alto=Math.max(...cs.map(c=>parseFloat(c.style.height)))*CM-(b.menos||0),quita=b.h-cabe;
     if(quita>0&&quita<=Math.min(2*CM,alto-1.5*CM)){b.menos=(b.menos||0)+quita;b.h-=quita;return true}return false};
-  // las dos cosas juntas: figura al 64 % y cuadrícula hasta 2 cm más corta
+  // las dos cosas juntas: figura al 85 % y cuadrícula hasta 2 cm más corta
   const ajusta=(b,cabe)=>{if(achica(b,cabe)||encoge(b,cabe))return true;const imgs=[...b.el.querySelectorAll("img.pfig")];if(!imgs.length)return false;
-    const s0=imgs.map(i=>i.style.width),w0=imgs.map(i=>i.getBoundingClientRect().width);imgs.forEach((i,k)=>i.style.width=w0[k]*0.64+"px");reMide(b);
+    const s0=imgs.map(i=>i.style.width),w0=imgs.map(i=>i.getBoundingClientRect().width);imgs.forEach((i,k)=>i.style.width=w0[k]*0.85+"px");reMide(b);
     if(encoge(b,cabe)){b.html=b.el.innerHTML;return true}imgs.forEach((i,k)=>i.style.width=s0[k]);reMide(b);return false};
   // adelanta otro grupo de ejercicios de la misma temática (su instrucción y sus ejercicios) que sí quepa al pie;
   // el orden de los grupos dentro de una temática no importa (se ordenan por instrucción)
@@ -1209,7 +1222,7 @@ async function pvPaginas(r){
   const llena=(alto,cols)=>{const puestos=[];let h=0,vueltas=0;
     while(cola.length&&cola[0].cols===cols&&vueltas++<200){const b=cola[0],resto=alto-h;
       if(b.titulo){// un título nunca queda solo: debe caber junto con los títulos que le siguen y el primer bloque de contenido
-        let k=0,nec=0;while(cola[k]&&cola[k].titulo){nec+=cola[k].h;k++}const c=cola[k],ec=c?(c.h>0.5*d.H?0.3*d.H:c.h):0;
+        let k=0,nec=0;while(cola[k]&&cola[k].titulo){nec+=cola[k].h;k++}const c=cola[k],ec=c?(c.h>0.85*d.H?0.3*d.H:c.h):0;// el título va con su primer bloque completo (p. 96 de la revisión: «Tema 35» quedaba solo al pie)
         if(nec+ec>resto){if(resto<=HUECO||!c)break;// sin hueco grande: pasa a la página siguiente
           const p=k-1;if(cola[p]&&cola[p].sub&&adelanta(p,resto-(nec-cola[p].h)))continue;
           if(ajusta(c,resto-nec))continue;break}}

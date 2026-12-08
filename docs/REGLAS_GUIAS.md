@@ -277,3 +277,23 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     El validador lo revisa como error (regla 18, `incompleto` en `herramientas/sentido.py`) y las fábricas de «Detecta
     el error» copian las opciones de la pregunta original (`con_opciones` en
     `herramientas/fabricas/habilidades/modelar_argumentar.py`).
+
+## Revisión de la guía de 2° medio de álgebra (08-12-2026)
+
+44. **Una misma función, un mismo gráfico: una sola vez** (vale para todas las guías, PDF y generador web). Una
+    función o ecuación (por ejemplo $x^2+6x+5$, se escriba como $f(x)=\ldots$ o como $\ldots=0$) va a lo más una vez en
+    la guía y nunca igual a un ejemplo resuelto. Un mismo gráfico, o uno idéntico con otro nombre, tampoco se repite;
+    las figuras genéricas que el banco usa en muchas preguntas (un triángulo rotulado, un cono) no cuentan.
+    (`expresiones` y `figuras_propias` en `herramientas/armar_guia.py`; `fx` y `fh` en la vista previa.)
+45. **Gráficos de funciones que se leen** (todas las fábricas que usan `alg_graficos.py`). Cada curva se ve en al menos
+    la mitad del lado menor del plano (nada de «un trocito en el borde»); dos paneles de una figura no son iguales;
+    dos curvas con nombre tienen trazos distintos (continuo, segmentado, punteado), nunca solo otro color o grosor, y
+    la muestra de la leyenda dibuja ese trazo. Una figura que va después de incisos a), b)… se dibuja a todo el ancho.
+    Revisión: `python3 herramientas/revisar_graficos.py`; reparación de figuras antiguas:
+    `herramientas/fabricas/figuras/arreglar_trazos.py`.
+46. **Orden de las temáticas y encabezado completo.** Las temáticas se muestran en el orden de `curriculo/` (no en el
+    del código): «Imagen y preimagen» va ahora justo después de «La función como máquina», antes de la inversa. La
+    forma canónica no se usa antes de su tema (regla 42). El recuadro de objetivos de la vista previa nombra todos los
+    contenidos de la guía con su OA. Un título de tema nunca queda solo al pie de una página. Dos instrucciones casi
+    iguales de un mismo tema («Resuelve la ecuación…» y «Resuelve las ecuaciones…») se unen en una
+    (`unificar_instrucciones`).

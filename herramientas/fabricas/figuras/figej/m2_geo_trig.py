@@ -59,7 +59,7 @@ def t03_rampa(r, F, dif):
     hh = {30: f"{c // 2}", 45: f"{c // 2}\\sqrt2", 60: f"{c // 2}\\sqrt3"}[ang]
     nom = r.choice(NOMBRES)
     return {"enunciado": enun(f"{nom} sube por una rampa de ${c}$ m de largo con una inclinación de ${ang}^\\circ$. ¿A qué altura $h$ llega? Da el valor exacto.", m),
-            "solucion": f"$h={c}\\operatorname{sen}{ang}^\\circ={c}\\cdot{ {30: '\\tfrac12', 45: '\\tfrac{\\sqrt2}{2}', 60: '\\tfrac{\\sqrt3}{2}'}[ang]}={ro(hh)}$ m", "dificultad": "M"}
+            "solucion": f"$h={c}\\operatorname{{sen}}{ang}^\\circ={c}\\cdot{ {30: '\\tfrac12', 45: '\\tfrac{\\sqrt2}{2}', 60: '\\tfrac{\\sqrt3}{2}'}[ang]}={ro(hh)}$ m", "dificultad": "M"}
 
 
 # ================================================================== 06 · Identidades básicas
@@ -71,7 +71,7 @@ def t06_pitag(r, F, dif):
     a, b, c = r.choice(TRI)
     m = F(rect_tri(a, b, (str(a), str(b), str(c))))
     return {"enunciado": enun("Observa el triángulo rectángulo.", m, ["Calcula $\\operatorname{sen}\\alpha$ y $\\cos\\alpha$.", "Comprueba que $\\operatorname{sen}^2\\alpha+\\cos^2\\alpha=1$."]),
-            "solucion": sol(f"$\\operatorname{sen}\\alpha={ro(fr(a, c))}$, $\\cos\\alpha={ro(fr(b, c))}$", f"$\\dfrac{{{a * a}}}{{{c * c}}}+\\dfrac{{{b * b}}}{{{c * c}}}=\\dfrac{{{c * c}}}{{{c * c}}}={ro(1)}$"),
+            "solucion": sol(f"$\\operatorname{{sen}}\\alpha={ro(fr(a, c))}$, $\\cos\\alpha={ro(fr(b, c))}$", f"$\\dfrac{{{a * a}}}{{{c * c}}}+\\dfrac{{{b * b}}}{{{c * c}}}=\\dfrac{{{c * c}}}{{{c * c}}}={ro(1)}$"),
             "dificultad": "M"}
 
 
@@ -80,7 +80,7 @@ def t06_tan(r, F, dif):
     a, b, c = r.choice(TRI)
     m = F(rect_tri(a, b, (str(a), str(b), str(c))))
     return {"enunciado": enun("Con el triángulo, calcula $\\tan\\alpha$ de dos maneras: con los catetos y como $\\dfrac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$.", m),
-            "solucion": f"$\\tan\\alpha=\\dfrac{{{a}}}{{{b}}}$ y $\\dfrac{{\\operatorname{sen}\\alpha}}{{\\cos\\alpha}}=\\dfrac{{{a}/{c}}}{{{b}/{c}}}=\\dfrac{{{a}}}{{{b}}}$: {ro('coinciden')}.", "dificultad": "M"}
+            "solucion": f"$\\tan\\alpha=\\dfrac{{{a}}}{{{b}}}$ y $\\dfrac{{\\operatorname{{sen}}\\alpha}}{{\\cos\\alpha}}=\\dfrac{{{a}/{c}}}{{{b}/{c}}}=\\dfrac{{{a}}}{{{b}}}$: {ro('coinciden')}.", "dificultad": "M"}
 
 
 @plantilla("Ángulos complementarios", "Usa los dos ángulos agudos del triángulo para relacionar seno y coseno.", habilidad="Argumentar")
