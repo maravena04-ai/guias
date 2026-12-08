@@ -4,7 +4,7 @@ Proyecto de **marcelo** (docente de matemática, Liceo Bicentenario de Temuco): 
 guías de matemática imprimibles (7° básico a 4° medio) desde un banco de contenidos en JSON, más juegos web de práctica.
 
 **Si es tu primera sesión aquí, lee primero [`TRASPASO.md`](TRASPASO.md)**: explica de dónde viene el proyecto, qué
-está a medio camino (PR abiertos) y qué sigue. El proyecto se trabajó antes desde otra cuenta de Claude cuyo historial
+está pendiente y qué sigue. El proyecto se trabajó antes desde otra cuenta de Claude cuyo historial
 ya no existe: todo lo que importa está en este repositorio.
 
 ## Idioma y trato
@@ -74,7 +74,7 @@ Mapa completo en [`docs/INDICE.md`](docs/INDICE.md), [`README.md`](README.md) y 
 - `plantillas/`: `modopaes.sty` y `editorial.sty` (el estilo LaTeX), logos en `plantillas/logos/`.
 - `recetas/`: ejemplos de cada tipo de guía; `recetas/plataforma/usuario/` son las que pidió marcelo.
 - `web/prototipo/generador.html`: el diseñador de guías (exporta una receta JSON).
-- `web/juegos/` (llega con el PR #6): Sala de juegos y Duelo en clase.
+- `web/juegos/`: Sala de juegos y Duelo en clase.
 - `docs/`: reglas y especificaciones; `docs/negocio/` tiene la propuesta de planes y precios.
   Lo ya usado (menús ya respondidos, migración, fábricas antiguas, `docs/historico/`) se retiró el 01-12-2026 y
   sigue en la historia de Git (ver «Limpieza del repositorio» en `docs/LEEME.md`).

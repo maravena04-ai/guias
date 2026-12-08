@@ -24,6 +24,10 @@ Cobertura (si falla, es AVISO para el docente):
  17. Regla 30 de docs/REGLAS_GUIAS.md: en una guía un mismo problema va a lo más 2 veces. Cada temática debe tener al
      menos 20 ejercicios y 10 preguntas de alternativas que quepan en una guía contando a lo más 2 por grupo de casi
      clones (herramientas/web/forma.py).
+Sentido (ERROR):
+ 18. Cada ejercicio e ítem se entiende por sí solo y sus datos son posibles (herramientas/sentido.py): no remite a
+     «el ejercicio anterior» ni a «la misma figura», no escribe coeficientes 1 de más («1x») y no trae pirámides o
+     conos con medidas imposibles.
 Gráficas obligatorias (ERROR):
  14. Un contenido con "graficos": true en el catálogo tiene, en graficas.json, construcción de gráficas (ejemplo con
      tabla y gráfica, y práctica) en cada uno de sus temas, y cada punto de las tablas cabe en su gráfico. Sin eso la
@@ -74,6 +78,7 @@ class Informe:
 
 # «de la figura» y «en el gráfico/la gráfica» solo cuentan si no siguen con «de una función», «de $f$», «obtenida»,
 # «y la imagen»...: hablar del gráfico de una función en general no es mencionar un dibujo que falta (etapa 5).
+COORD_AMBIGUA = re.compile(r"\((-?\d+\{,\}\d+\s*,\s*-?\d+(\{,\}\d+)?|-?\d+\s*,\s*-?\d+\{,\}\d+)\)")
 MENCION_FIG = re.compile(r"(en la figura|de la figura(?! (obtenida|y la imagen|original))(?=[ .,;:?]|$)(?<!orientación de la figura)|"
                          r"la figura (adjunta|siguiente|muestra)|según (la figura|el gráfico|la gráfica|el diagrama)|"
                          r"el gráfico (adjunto|siguiente|muestra)|en (el gráfico|la gráfica)(?! de (una|la|f|g|barras|\$))|en el diagrama|"
@@ -331,6 +336,16 @@ def main():
             if MENCION_FIG.search(t) and "[[fig:" not in t and "tikzpicture" not in t and not re.search(r"\buna figura\b", t) \
                     and (reg.get("revision") or {}).get("estado") != "rechazado":
                 inf.aviso(15, f"{cod}:{reg.get('id')}", "el enunciado menciona una figura que no trae")
+            # regla 29 de REGLAS_GUIAS: con coma decimal, las coordenadas se separan con punto y coma
+            todo = json.dumps({k: reg.get(k) for k in ("enunciado", "alternativas", "solucion", "pares")}, ensure_ascii=False)
+            if COORD_AMBIGUA.search(todo.replace("\\\\", "\\")):
+                inf.aviso(15, f"{cod}:{reg.get('id')}", "coordenadas con coma decimal separadas por coma: usa punto y coma")
+        # regla 18: cada ejercicio e ítem tiene sentido por sí solo (herramientas/sentido.py)
+        import sentido as SEN
+        for reg in ej["ejercicios"] + it["items"]:
+            if (reg.get("revision") or {}).get("estado") != "rechazado":
+                for p_ in SEN.problemas(reg):
+                    inf.error(18, f"{cod}:{reg.get('id')}", p_)
         sm = [i for i in it["items"] if i.get("tipo") == "seleccion_multiple"]
         if sm and (cod.split("-")[1] == "GEO" or cod in con_figuras or os.path.exists(f"{d}/graficas.json")):
             con = sum(1 for i in sm if "[[fig:" in (i.get("enunciado", "") + " ".join(i.get("alternativas", []))))
