@@ -5,14 +5,18 @@ Lee la exportación de la app (salida/app/<eje>.json, que escribe exportar_app.p
 
   web/juegos/datos/indice.json        niveles -> contenidos (eje, título, cantidad de ítems)
   web/juegos/datos/items_<NIVEL>.json  una lista de ítems por nivel, uno por línea
-  web/juegos/fig/<CÓDIGO>.svg          las figuras que usan esos ítems
+  web/juegos/fig/<CONTENIDO>.json      las figuras (SVG) que usan los ítems de ese contenido, comprimidas
+                                      (gzip en base64, como la vista previa del generador): la página carga
+                                      solo las del contenido que muestra (antes iban 2.700 archivos sueltos)
 
 No crea contenido: solo copia ítems que ya existen y están verificados.
 
 Uso:
     python3 herramientas/web/exportar_app.py
-    python3 herramientas/web/exportar_duelo.py
+    python3 herramientas/web/exportar_juegos.py
 """
+import base64
+import gzip
 import json
 import re
 import shutil
@@ -26,11 +30,17 @@ NIVELES = ["7B", "8B", "1M", "2M", "3M", "4M"]
 FIG = re.compile(r'<figure data-fig="([A-Za-z0-9_.-]+)"></figure>')
 
 
-def con_figura(html, usadas):
+def con_figura(html, usadas, cont):
+    """La figura queda como <img data-fig data-c>: la página pone la imagen desde fig/<contenido>.json."""
     def cambiar(m):
-        usadas.add(m.group(1))
-        return f'<figure><img src="fig/{m.group(1)}.svg" alt="Figura"></figure>'
+        usadas.setdefault(cont, set()).add(m.group(1))
+        return f'<figure><img data-fig="{m.group(1)}" data-c="{cont}" alt="Figura"></figure>'
     return FIG.sub(cambiar, html)
+
+
+def svg_limpio(t):
+    t = re.sub(r"<\?xml[^>]*>\s*", "", t)
+    return re.sub(r">\s+<", "><", t).strip()
 
 
 def main():
@@ -40,7 +50,7 @@ def main():
     datos.mkdir(parents=True, exist_ok=True)
     indice = {nivel: [] for nivel in NIVELES}
     items = {nivel: [] for nivel in NIVELES}
-    usadas = set()
+    usadas = {}
     for eje, nombre_eje in EJES:
         exportado = json.loads((APP / f"{eje}.json").read_text(encoding="utf-8"))
         for c in exportado["contenidos"]:
@@ -55,8 +65,8 @@ def main():
                     "c": c["id"],
                     "s": i["subtema"],
                     "d": i["dificultad"],
-                    "e": con_figura(i["enunciado"], usadas),
-                    "a": [con_figura(a, usadas) for a in i["alternativas"]],
+                    "e": con_figura(i["enunciado"], usadas, c["id"]),
+                    "a": [con_figura(a, usadas, c["id"]) for a in i["alternativas"]],
                     "k": "ABCD".index(i["clave"]),
                 })
     for nivel, lista in items.items():
@@ -67,10 +77,14 @@ def main():
     if figdir.exists():
         shutil.rmtree(figdir)
     figdir.mkdir()
-    for codigo in sorted(usadas):
-        shutil.copy(RAIZ / "figuras" / f"{codigo}.svg", figdir / f"{codigo}.svg")
+    nfig = 0
+    for cont, codigos in sorted(usadas.items()):
+        svgs = {k: svg_limpio((RAIZ / "figuras" / f"{k}.svg").read_text(encoding="utf-8")) for k in sorted(codigos)}
+        gz = gzip.compress(json.dumps(svgs, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        (figdir / f"{cont}.json").write_text(json.dumps({"c": cont, "gz": base64.b64encode(gz).decode()}) + "\n", encoding="utf-8")
+        nfig += len(codigos)
     total = sum(len(v) for v in items.values())
-    print(f"{total} ítems en {sum(len(v) for v in indice.values())} contenidos; {len(usadas)} figuras")
+    print(f"{total} ítems en {sum(len(v) for v in indice.values())} contenidos; {nfig} figuras en {len(usadas)} archivos")
 
 
 if __name__ == "__main__":

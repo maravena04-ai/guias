@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <title>Duelo en clase</title>
+<meta name="claude:search" content="Juego de preguntas en vivo para la sala de clases: el docente proyecta preguntas de alternativas de matemática y los estudiantes responden desde el celular con un PIN. Suma puntos por acertar y por rapidez, con ranking y podio. Estilo pizarra con cuatro botones de colores, parecido a un quiz en vivo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -275,7 +277,26 @@ const lsGet = k => { try { return localStorage.getItem(k); } catch { return null
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const azar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = n => Math.round(n).toLocaleString("es-CL");
+// Figuras: fig/<contenido>.json trae los SVG de ese contenido (gzip en base64); se cargan solo cuando se usan.
+const FIGS = {};
+function cargarFiguras(cont) {
+  if (!FIGS[cont]) FIGS[cont] = fetch(`fig/${cont}.json`).then(r => r.ok ? r.json() : {}).then(async j => {
+    if (!j.gz) return {};
+    const bin = atob(j.gz), b = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  }).catch(() => ({}));
+  return FIGS[cont];
+}
+function figuras(el) {
+  for (const img of el.querySelectorAll("img[data-fig]")) {
+    const cod = img.dataset.fig, cont = img.dataset.c;
+    img.removeAttribute("data-fig");
+    cargarFiguras(cont).then(m => { if (m[cod]) img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(m[cod]); });
+  }
+}
 function tex(el) {
+  figuras(el);
   if (window.__mjListo && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {});
   else (window.__mjPend = window.__mjPend || []).push(el);
 }
