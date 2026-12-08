@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\draw (0,0) circle (1.2);
+\coordinate (O) at (0,0); \coordinate (T) at (0.72,0.96); \coordinate (P) at (2,0);
+\draw (O) -- (T) -- (P) -- cycle;
+\recto{O}{T}{P};
+\fill (O) circle (1.3pt) (P) circle (1.5pt);
+\node[left] at (O) {$O$};
+\node[right] at (P) {$P$};
+\node[inner sep=1pt] at (0.9,1.2) {$T$};
+\node[left, font=\small] at ($(O)!0.5!(T)$) {$9$};
+\node[below, font=\small] at ($(O)!0.5!(P)$) {$15$};
+\end{tikzpicture}\end{center}

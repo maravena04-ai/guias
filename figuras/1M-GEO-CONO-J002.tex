@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\draw (-0.48,1.28) -- (0,0) -- (0.48,1.28);
+\draw (-0.48,1.28) arc (180:360:0.48 and 0.144);
+\draw[] (0.48,1.28) arc (0:180:0.48 and 0.144);
+\node[above] at (0,1.38) {$r=3$};
+\node[left] at (-0.48,0.64) {$h=8$};
+\draw (3,2.88) ellipse (1.28 and 0.384);
+\draw (1.72,0) -- (1.72,2.88) (4.28,0) -- (4.28,2.88);
+\draw (1.72,0) arc (180:360:1.28 and 0.384);
+\draw[oculta] (4.28,0) arc (0:180:1.28 and 0.384);
+\node[below] at (3.0,-0.35) {$r=8$};
+\node[right] at (4.28,1.44) {$h=18$};
+\end{tikzpicture}\end{center}
