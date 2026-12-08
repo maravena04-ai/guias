@@ -19,6 +19,12 @@ solo lo de origen regla30 y se conserva la revisión del docente de lo que vuelv
 
 Uso (desde la raíz):  python3 herramientas/fabricas/ampliar_r30.py [CONTENIDO ...]
 Después: python3 herramientas/figuras_svg.py y python3 herramientas/validar.py"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import importlib
 import json
@@ -212,7 +218,7 @@ def ampliar(c):
     b.guardar()
     # figuras -Z de plantillas que se probaron y no quedaron: se borran
     usadas = set(re.findall(r"\[\[fig:([A-Za-z0-9-]+)\]\]", json.dumps(b.nuevos_ej + b.nuevos_it, ensure_ascii=False)))
-    for f in glob.glob(os.path.join(RAIZ, "figuras", f"{c['id']}-Z*.tex")):
+    for f in rutas.figuras(".tex", c["id"], f"{c['id']}-Z*"):
         k = os.path.basename(f)[:-4]
         if k not in usadas:
             os.remove(f)

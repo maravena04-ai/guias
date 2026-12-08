@@ -11,6 +11,12 @@ Es idempotente: al volver a ejecutarlo reemplaza solo lo de este origen y conser
 
 Uso (desde la raíz):  python3 herramientas/fabricas/equilibrio_geo.py      Después: python3 herramientas/validar.py
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import collections
 import json
 import os
@@ -29,16 +35,16 @@ PRIMER_ID = 501
 
 
 def escribir_figuras():
-    d = f"{RAIZ}/figuras"
     patron = re.compile(r"^[0-9][BM]-[A-Z]+-[A-Z]+-EQ\d{3}\.(tex|svg)$")
-    for f in os.listdir(d):
+    for p in rutas.figuras(".tex") + rutas.figuras(".svg"):
+        f = os.path.basename(p)
         if patron.match(f) and f.rsplit(".", 1)[0] not in FIGS:
-            os.remove(f"{d}/{f}")
+            os.remove(p)
     cambiadas = []
     for k, tz in FIGS.items():
         texto = "\\begin{center}" + tz + "\\end{center}\n"
-        ruta = f"{d}/{k}.tex"
-        if not (os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto and os.path.exists(f"{d}/{k}.svg")):
+        ruta = rutas.figura(k, ".tex", crear=True)
+        if not (os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto and os.path.exists(rutas.figura(k, ".svg"))):
             with open(ruta, "w", encoding="utf-8") as fh:
                 fh.write(texto)
             cambiadas.append(k)

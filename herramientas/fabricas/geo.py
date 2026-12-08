@@ -9,6 +9,12 @@
   escribe figuras/<código>.tex. El .svg lo genera herramientas/figuras_svg.py.
 - Figuras paramétricas: rectas paralelas con transversal, ángulos alrededor de un punto, rectas que se cortan,
   zigzag entre paralelas, triángulo con ángulo exterior, polígono a partir de sus ángulos y transportador."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import math
 import os
 from fractions import Fraction as Q
@@ -139,7 +145,7 @@ class Figuras:
         return self.m("\\begin{center}" + "\\qquad\n".join(tikzs) + "\\end{center}")
 
     def escribir(self):
-        d = os.path.join(RAIZ, "figuras")
+        d = rutas.dir_figuras(self.cod, crear=True)
         for f in os.listdir(d):  # borra las figuras antiguas de este contenido
             if f.startswith(self.cod + "-F"):
                 os.remove(os.path.join(d, f))

@@ -9,6 +9,12 @@ verificación de información en ambientes digitales y redes sociales. La parte 
 Las respuestas y las figuras se calculan aquí (figuras/4M-GEO-FTRIG-Fnnn.tex); todo queda pendiente de revisión.
 Uso: python3 herramientas/fabricas/nuevo_4m_ftrig.py && python3 herramientas/figuras_svg.py 4M-GEO-FTRIG-F
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import math
 import os
@@ -28,7 +34,7 @@ SUB = ["Grados y radianes", "Circunferencia unitaria", "Valores notables y signo
        "Gráfica de la función coseno", "Amplitud", "Período", "Desplazamiento vertical", "Modelos de fenómenos periódicos"]
 
 # ------------------------------------------------------------------ figuras
-for f in glob.glob(os.path.join(RAIZ, "figuras", f"{COD}-F*")):
+for f in rutas.figuras(".tex", COD, f"{COD}-F*") + rutas.figuras(".svg", COD, f"{COD}-F*"):
     os.remove(f)
 NFIG = [0]
 
@@ -36,7 +42,7 @@ NFIG = [0]
 def guardar_fig(tikz):
     NFIG[0] += 1
     k = f"{COD}-F{NFIG[0]:03d}"
-    with open(os.path.join(RAIZ, "figuras", k + ".tex"), "w", encoding="utf-8") as fh:
+    with open(rutas.figura(k, ".tex", crear=True), "w", encoding="utf-8") as fh:
         fh.write("\\begin{center}" + tikz + "\\end{center}\n")
     return k
 

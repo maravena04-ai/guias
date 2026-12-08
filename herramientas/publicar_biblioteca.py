@@ -12,6 +12,12 @@ vigente/ se reconstruye completa cada vez (no conviven dos versiones). Antes hay
 (armar_guia.py) y exportar la app (web/exportar_app.py).
 
 Uso (desde la raíz):  python3 herramientas/publicar_biblioteca.py [--destino /mnt/project-files]"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import datetime
 import glob
 import json
@@ -76,7 +82,7 @@ def main():
             shutil.copy2(f, os.path.join(tmp, "app"))
     shutil.copy2(os.path.join(RAIZ, "docs", "FORMATO_APP.md"), os.path.join(tmp, "app"))
     os.makedirs(os.path.join(tmp, "app", "figuras"), exist_ok=True)
-    for f in glob.glob(os.path.join(RAIZ, "figuras", "*.svg")):  # <figure data-fig="ID"> de la app -> app/figuras/ID.svg
+    for f in rutas.figuras(".svg"):  # <figure data-fig="ID"> de la app -> app/figuras/ID.svg
         shutil.copy2(f, os.path.join(tmp, "app", "figuras"))
     shutil.copy2(os.path.join(RAIZ, "plantillas", "modopaes.sty"), os.path.join(tmp, "latex"))
     md += ["## Carpetas", "",

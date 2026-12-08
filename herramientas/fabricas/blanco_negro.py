@@ -11,6 +11,12 @@ Las guías se imprimen casi siempre en blanco y negro, así que una pregunta no 
 Se puede correr de nuevo sin problema (no repite etiquetas). Si una fábrica rehace estas figuras o textos, hay que
 volver a correrlo y después: figuras_svg.py y validar.py.
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import json
 import os
@@ -74,7 +80,7 @@ def num(x):
 
 
 def etiqueta_figura(cod):
-    ruta = os.path.join(RAIZ, "figuras", cod + ".tex")
+    ruta = rutas.figura(cod, ".tex")
     t = open(ruta, encoding="utf-8").read()
     if MARCA in t:  # se vuelven a ubicar las etiquetas (por si cambió la figura)
         ls = t.split("\n")

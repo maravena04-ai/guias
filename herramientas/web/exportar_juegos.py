@@ -15,6 +15,12 @@ Uso:
     python3 herramientas/web/exportar_app.py
     python3 herramientas/web/exportar_juegos.py
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import base64
 import gzip
 import json
@@ -79,7 +85,7 @@ def main():
     figdir.mkdir()
     nfig = 0
     for cont, codigos in sorted(usadas.items()):
-        svgs = {k: svg_limpio((RAIZ / "figuras" / f"{k}.svg").read_text(encoding="utf-8")) for k in sorted(codigos)}
+        svgs = {k: svg_limpio(open(rutas.figura(k, ".svg"), encoding="utf-8").read()) for k in sorted(codigos)}
         gz = gzip.compress(json.dumps(svgs, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
         (figdir / f"{cont}.json").write_text(json.dumps({"c": cont, "gz": base64.b64encode(gz).decode()}) + "\n", encoding="utf-8")
         nfig += len(codigos)

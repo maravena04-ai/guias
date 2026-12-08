@@ -8,6 +8,12 @@ Para cada contenido de funciones revisa:
    coincide con los datos, las etiquetas [subtema · dificultad] del PDF aparecen en el mismo orden que en los datos,
    los títulos de sección del banco salen en el orden de los datos y cada pregunta nueva aparece en el PDF.
 Uso (desde la raíz, después de armar los PDF):  python3 herramientas/fabricas/verificar_graficos.py"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import json
 import os
 import re
@@ -52,7 +58,7 @@ def revisar(cod):
     for r in nuevos_it + nuevos_ej:
         for c in re.findall(r"\[\[fig:([^\]]+)\]\]", json.dumps(r, ensure_ascii=False)):
             for ext in (".tex", ".svg"):
-                if not os.path.exists(os.path.join(RAIZ, "figuras", c + ext)):
+                if not os.path.exists(rutas.figura(c, ext)):
                     errores.append(f"{r['id']}: falta figuras/{c}{ext}")
     secs = ej["banco"]["secciones"]
     so = [orden[s["subtema"]] for s in secs]

@@ -2,6 +2,12 @@
 
 Reproducen exactamente el formato de las fábricas (doc.py, ficha.py, items.py y destacados.py), para que una guía
 armada desde los JSON sea idéntica a la que producía el generador. Lo usan armar_guia.py y validar.py."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import json
 import os
 import re
@@ -34,7 +40,7 @@ _cache_fig = {}
 
 def figura(cod):
     if cod not in _cache_fig:
-        fuente = open(os.path.join(RAIZ, "figuras", cod + ".tex"), encoding="utf-8").read().rstrip("\n")
+        fuente = open(rutas.figura(cod, ".tex"), encoding="utf-8").read().rstrip("\n")
         # sin líneas en blanco: la figura puede ir dentro de \textbf{...} (enunciado de un ítem) y una línea en blanco
         # es un fin de párrafo que LaTeX no acepta ahí
         _cache_fig[cod] = "\n".join(linea for linea in fuente.split("\n") if linea.strip())

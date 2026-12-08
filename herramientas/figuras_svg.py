@@ -5,6 +5,12 @@ muestran la web y la app. Solo recompila las figuras cuyo .svg falta o es más a
 Uso (desde la raíz):  python3 herramientas/figuras_svg.py [--todas] [prefijo ...]
   con prefijos (por ejemplo 2M-ALG-INV-P), solo las figuras cuyo código empieza así.
 Requiere pdflatex y pdf2svg (o, si no está, pdftocairo de poppler)."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import os
 import shutil
@@ -48,7 +54,7 @@ def main():
         sys.exit("falta pdf2svg (o pdftocairo)")
     todas = "--todas" in sys.argv
     prefijos = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pend = [t for t in sorted(glob.glob(os.path.join(RAIZ, "figuras", "*.tex")))
+    pend = [t for t in rutas.figuras(".tex")
             if (not prefijos or os.path.basename(t).startswith(tuple(prefijos)))
             and (todas or not os.path.exists(t[:-4] + ".svg") or os.path.getmtime(t[:-4] + ".svg") < os.path.getmtime(t))]
     def una(t):

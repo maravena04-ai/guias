@@ -14,6 +14,12 @@ respuesta quedan iguales). Después hay que correr: python3 herramientas/figuras
 
 Es idempotente: una figura ya corregida no cambia.
 Uso (desde la raíz): python3 herramientas/fabricas/corregir_figuras.py"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import collections
 import glob
 import json
@@ -97,7 +103,7 @@ def main():
     cambiadas = []
     for plantillas, fn, que in TAREAS:
         for cod in figuras_de(plantillas):
-            ruta = os.path.join(RAIZ, "figuras", cod + ".tex")
+            ruta = rutas.figura(cod, ".tex")
             tex = open(ruta, encoding="utf-8").read()
             nuevo = fn(tex)
             if nuevo:

@@ -14,6 +14,12 @@ pasa al banco.
 
 Uso (desde la raíz):  python3 herramientas/aprobacion/revision_todo.py
   -> salida/revision/plantillas.json y salida/revision/figuras/<contenido>.json"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import base64
 import collections
 import glob
@@ -54,7 +60,7 @@ def main():
 
     def figura(c):
         if c.get("fig") and c["fig"] not in figs:
-            ruta = os.path.join(RAIZ, "figuras", c["fig"] + ".svg")
+            ruta = rutas.figura(c["fig"], ".svg")
             if os.path.exists(ruta):
                 figs[c["fig"]] = base64.b64encode(open(ruta, "rb").read()).decode()
 

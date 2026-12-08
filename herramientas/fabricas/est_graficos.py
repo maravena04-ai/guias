@@ -8,6 +8,12 @@ Regla del docente (19-11-2026): ningún texto tapa o entorpece la información d
 - El eje vertical deja una línea libre sobre el valor más alto, para que la barra no toque la flecha ni el título.
 - En el gráfico circular el porcentaje va dentro del sector solo si el sector mide al menos 36° (10 %).
 Todos devuelven el código TikZ (estilo geo, como est.py)."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import math
 import os
 import sys
@@ -251,7 +257,7 @@ class Reg:
         return f"[[fig:{k}]]"
 
     def escribir(self):
-        d = os.path.join(RAIZ, "figuras")
+        d = rutas.dir_figuras(self.cod, crear=True)
         for f in os.listdir(d):
             if f.startswith(self.cod + "-H"):
                 os.remove(os.path.join(d, f))

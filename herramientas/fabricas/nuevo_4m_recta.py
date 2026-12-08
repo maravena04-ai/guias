@@ -8,6 +8,12 @@ Solo AGREGA: no cambia ningún ejercicio, ítem ni bloque existente de 4M-GEO-AN
 únicamente lo que ella misma agregó (origen "contenido_nuevo", subtema -06).
 Uso: python3 herramientas/fabricas/nuevo_4m_recta.py && python3 herramientas/figuras_svg.py
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import json
 import os
@@ -27,7 +33,7 @@ R = C.rnd
 TITULO = "Ecuación de la recta"
 SECCION = 13
 
-for f in glob.glob(os.path.join(RAIZ, "figuras", f"{COD}-R*")):
+for f in rutas.figuras(".tex", COD, f"{COD}-R*") + rutas.figuras(".svg", COD, f"{COD}-R*"):
     os.remove(f)
 NF = [0]
 
@@ -35,7 +41,7 @@ NF = [0]
 def fig(P):
     NF[0] += 1
     k = f"{COD}-R{NF[0]:03d}"
-    with open(os.path.join(RAIZ, "figuras", k + ".tex"), "w", encoding="utf-8") as fh:
+    with open(rutas.figura(k, ".tex", crear=True), "w", encoding="utf-8") as fh:
         fh.write("\\begin{center}" + P.figura() + "\\end{center}\n")
     return k
 

@@ -9,6 +9,12 @@ no cambia nada de lo que se agregó aquí.
 
 Uso:  python3 herramientas/fabricas/evaluaciones_docente.py      (idempotente: reemplaza solo lo de este origen)
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import collections
 import json
 import os
@@ -112,16 +118,16 @@ def escribir_figuras():
     """Escribe figuras/<contenido>-DOCnnn.tex (quita las de este origen que ya no se usan) y genera los .svg."""
     import re
     import subprocess
-    d = f"{RAIZ}/figuras"
     patron = re.compile(r"^[0-9][BM]-[A-Z]+-[A-Z]+-DOC\d{3}\.(tex|svg)$")
-    for f in os.listdir(d):
+    for p in rutas.figuras(".tex") + rutas.figuras(".svg"):
+        f = os.path.basename(p)
         if patron.match(f) and f.rsplit(".", 1)[0] not in FIGS:
-            os.remove(f"{d}/{f}")
+            os.remove(p)
     cambiadas = []
     for k, tz in FIGS.items():
         texto = "\\begin{center}" + tz + "\\end{center}\n"
-        ruta = f"{d}/{k}.tex"
-        if not (os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto and os.path.exists(f"{d}/{k}.svg")):
+        ruta = rutas.figura(k, ".tex", crear=True)
+        if not (os.path.exists(ruta) and open(ruta, encoding="utf-8").read() == texto and os.path.exists(rutas.figura(k, ".svg"))):
             with open(ruta, "w", encoding="utf-8") as fh:
                 fh.write(texto)
             cambiadas.append(k)

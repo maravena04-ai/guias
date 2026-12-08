@@ -9,6 +9,12 @@ Orden: primero las preguntas de las evaluaciones del docente, luego el resto por
 
 Uso (desde la raíz):  python3 herramientas/aprobacion/revision_preguntas.py
   -> salida/revision/plantillas.json y salida/revision/figuras/<contenido>.json (se publican junto a index.html del artifact)."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import base64
 import glob
 import json
@@ -88,7 +94,7 @@ def main():
             c = tarjeta(it, d["contenido"], nom)
             tarjetas.append(c)
             if c["fig"] and c["fig"] not in figs:
-                ruta = os.path.join(RAIZ, "figuras", c["fig"] + ".svg")
+                ruta = rutas.figura(c["fig"], ".svg")
                 if os.path.exists(ruta):
                     figs[c["fig"]] = base64.b64encode(open(ruta, "rb").read()).decode()
     tarjetas.sort(key=lambda c: (not c["doc"], ORDEN_NIV.index(c["cod"][:2]), c["cod"], c["k"]))

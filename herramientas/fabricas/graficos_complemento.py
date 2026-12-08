@@ -18,6 +18,12 @@ Uso (desde la raíz):
     python3 herramientas/fabricas/graficos_complemento.py 2M-ALG-INV   solo ese contenido
     python3 herramientas/fabricas/graficos_complemento.py --informe    solo muestra el % actual, sin escribir
 Después: python3 herramientas/figuras_svg.py y python3 herramientas/validar.py"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import glob
 import importlib
 import json
@@ -56,7 +62,7 @@ class RegP:
     def escribir(self, usados=None):
         """Reescribe las figuras de este registro. usados: códigos que quedaron en alguna pregunta (las figuras de
         los candidatos descartados no se escriben)."""
-        d = os.path.join(RAIZ, "figuras")
+        d = rutas.dir_figuras(self.cod, crear=True)
         pat = re.compile(re.escape(self.cod) + "-" + self.letra + r"\d{3}\.(tex|svg)$")
         for f in os.listdir(d):
             if pat.match(f):
@@ -107,7 +113,7 @@ def firma(texto, F):
         k = m.group(1)
         if F is not None and k in F.fuentes:
             return F.fuentes[k]
-        ruta = os.path.join(RAIZ, "figuras", k + ".tex")
+        ruta = rutas.figura(k, ".tex")
         return open(ruta, encoding="utf-8").read() if os.path.exists(ruta) else k
     return FIG.sub(lambda m: fuente(m).replace("\\begin{center}", "").replace("\\end{center}", "").strip(), texto)
 
