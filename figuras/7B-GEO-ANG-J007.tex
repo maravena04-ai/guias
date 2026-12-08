@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (B) at (3.286,0); \coordinate (C) at (1.795,3.6);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.245,-0.173) {$A$}; \node[inner sep=1pt] at (3.526,-0.181) {$B$}; \node[inner sep=1pt] at (1.808,3.9) {$C$};
+\pic[angx, "$63^\circ\,30'$"] {angle = B--A--C};
+\pic[angx, "$67^\circ\,30'$"] {angle = C--B--A};
+\pic[angx, "$\gamma$"] {angle = A--C--B};
+\end{tikzpicture}\end{center}

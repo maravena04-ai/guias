@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (C) at (1.6,3.431); \coordinate (D) at (1.6,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw[dashed] (C) -- (D);
+\node[inner sep=1pt] at (-0.244,-0.174) {$A$}; \node[inner sep=1pt] at (3.444,-0.174) {$B$}; \node[inner sep=1pt] at (1.6,3.731) {$C$};
+\node[inner sep=1pt] at (1.6,-0.3) {$D$};
+\draw[l1] (A) -- (C); \draw[l1] (B) -- (C);
+\pic[angx=7mm, "$50^\circ$"] {angle = A--C--B};
+\end{tikzpicture}\end{center}

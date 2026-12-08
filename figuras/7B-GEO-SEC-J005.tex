@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (O) at (0,0); \coordinate (A) at (3,0); \coordinate (B) at (1.928,2.298);
+\draw (A) -- (O) -- (B);
+\node[inner sep=1pt] at (-0.272,-0.127) {$O$}; \node[inner sep=1pt] at (3.261,-0.147) {$A$}; \node[inner sep=1pt] at (1.983,2.593) {$B$};
+\draw[gray] (1.2,0) arc[start angle=0, end angle=50, radius=1.2];
+\fill (1.2,0) circle (1.2pt) (0.771,0.919) circle (1.2pt);
+\draw[gray] (1.2,0) ++(38:1.2) arc[start angle=38, end angle=62, radius=1.2];
+\draw[gray] (0.771,0.919) ++(-12:1.2) arc[start angle=-12, end angle=12, radius=1.2];
+\draw[dashed] (O) -- (2.957,1.379);
+\end{tikzpicture}\end{center}
