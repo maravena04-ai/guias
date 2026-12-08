@@ -378,6 +378,15 @@ def datos_receta(r):
                 est = estimar(x, instr.get(x["seccion"], ""), f"{cod}-S{x['seccion']:02d}")
                 ejs.append(dict(x, _min=est["minutos"], _esp=est["espacio"]))
         its += [x for x in i["items"] if x["subtema"] in subtemas]
+    # orden académico (regla 42): nada de materia que la guía enseña después
+    noms = nombres_subtemas()
+    tits = {cod: c.get("titulo", "") for cod, c in zip(conts, cats)}
+    nivel = conts[0].split("-")[0] if conts else ""
+    ejs, m1, q1 = S.ordenar_guia(ejs, conts, set(subtemas), noms, tits, nivel)
+    its, m2, q2 = S.ordenar_guia(its, conts, set(subtemas), noms, tits, nivel)
+    if m1 + m2 + q1 + q2:
+        print(f"  orden académico (regla 42): {m1 + m2} preguntas pasan a la temática donde se enseña lo que piden "
+              f"y {q1 + q2} no se usan porque piden materia que esta guía no enseña antes")
     ejemplos, textos = firmas_ejemplos(teo), textos_ejemplos(teo)
     ejs, n1 = sin_ejemplos(ejs, ejemplos, textos, True)
     its, n2 = sin_ejemplos(its, ejemplos, textos, True)

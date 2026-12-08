@@ -42,7 +42,7 @@ def t03_equilatero(r, F, dif):
          angulo("H", "A", "C", P | {"H": Hh}, "60^\\circ", radio="7mm"), angulo("A", "C", "H", P | {"H": Hh}, "30^\\circ", radio="9mm"),
          f"\\node[left] at ($(A)!0.5!(C)$) {{${L}$}};"]
     m = F(tz(s))
-    return {"enunciado": enun(f"El triángulo $ABC$ es equilátero de lado ${L}$ y $CH$ es su altura.", m, ["¿Cuánto miden $AH$ y $CH$?", "Calcula $\\sin30^\\circ$, $\\cos30^\\circ$ y $\\tan60^\\circ$."]),
+    return {"enunciado": enun(f"El triángulo $ABC$ es equilátero de lado ${L}$ y $CH$ es su altura.", m, ["¿Cuánto miden $AH$ y $CH$?", "Calcula $\\operatorname{sen}30^\\circ$, $\\cos30^\\circ$ y $\\tan60^\\circ$."]),
             "solucion": sol(f"$AH={ro(L // 2)}$, $CH={ro(f'{L // 2}\\sqrt3' if L != 2 else '\\sqrt3')}$", f"${ro('\\tfrac12')}$, ${ro('\\tfrac{\\sqrt3}{2}')}$, ${ro('\\sqrt3')}$"),
             "dificultad": "M"}
 
@@ -59,7 +59,7 @@ def t03_rampa(r, F, dif):
     hh = {30: f"{c // 2}", 45: f"{c // 2}\\sqrt2", 60: f"{c // 2}\\sqrt3"}[ang]
     nom = r.choice(NOMBRES)
     return {"enunciado": enun(f"{nom} sube por una rampa de ${c}$ m de largo con una inclinación de ${ang}^\\circ$. ¿A qué altura $h$ llega? Da el valor exacto.", m),
-            "solucion": f"$h={c}\\sin{ang}^\\circ={c}\\cdot{ {30: '\\tfrac12', 45: '\\tfrac{\\sqrt2}{2}', 60: '\\tfrac{\\sqrt3}{2}'}[ang]}={ro(hh)}$ m", "dificultad": "M"}
+            "solucion": f"$h={c}\\operatorname{sen}{ang}^\\circ={c}\\cdot{ {30: '\\tfrac12', 45: '\\tfrac{\\sqrt2}{2}', 60: '\\tfrac{\\sqrt3}{2}'}[ang]}={ro(hh)}$ m", "dificultad": "M"}
 
 
 # ================================================================== 06 · Identidades básicas
@@ -70,17 +70,17 @@ TRI = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (6, 8, 10)]
 def t06_pitag(r, F, dif):
     a, b, c = r.choice(TRI)
     m = F(rect_tri(a, b, (str(a), str(b), str(c))))
-    return {"enunciado": enun("Observa el triángulo rectángulo.", m, ["Calcula $\\sin\\alpha$ y $\\cos\\alpha$.", "Comprueba que $\\sin^2\\alpha+\\cos^2\\alpha=1$."]),
-            "solucion": sol(f"$\\sin\\alpha={ro(fr(a, c))}$, $\\cos\\alpha={ro(fr(b, c))}$", f"$\\dfrac{{{a * a}}}{{{c * c}}}+\\dfrac{{{b * b}}}{{{c * c}}}=\\dfrac{{{c * c}}}{{{c * c}}}={ro(1)}$"),
+    return {"enunciado": enun("Observa el triángulo rectángulo.", m, ["Calcula $\\operatorname{sen}\\alpha$ y $\\cos\\alpha$.", "Comprueba que $\\operatorname{sen}^2\\alpha+\\cos^2\\alpha=1$."]),
+            "solucion": sol(f"$\\operatorname{sen}\\alpha={ro(fr(a, c))}$, $\\cos\\alpha={ro(fr(b, c))}$", f"$\\dfrac{{{a * a}}}{{{c * c}}}+\\dfrac{{{b * b}}}{{{c * c}}}=\\dfrac{{{c * c}}}{{{c * c}}}={ro(1)}$"),
             "dificultad": "M"}
 
 
-@plantilla("Tangente como cociente", "Comprueba que $\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}$ con el triángulo.", habilidad="Argumentar")
+@plantilla("Tangente como cociente", "Comprueba que $\\tan\\alpha=\\dfrac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$ con el triángulo.", habilidad="Argumentar")
 def t06_tan(r, F, dif):
     a, b, c = r.choice(TRI)
     m = F(rect_tri(a, b, (str(a), str(b), str(c))))
-    return {"enunciado": enun("Con el triángulo, calcula $\\tan\\alpha$ de dos maneras: con los catetos y como $\\dfrac{\\sin\\alpha}{\\cos\\alpha}$.", m),
-            "solucion": f"$\\tan\\alpha=\\dfrac{{{a}}}{{{b}}}$ y $\\dfrac{{\\sin\\alpha}}{{\\cos\\alpha}}=\\dfrac{{{a}/{c}}}{{{b}/{c}}}=\\dfrac{{{a}}}{{{b}}}$: {ro('coinciden')}.", "dificultad": "M"}
+    return {"enunciado": enun("Con el triángulo, calcula $\\tan\\alpha$ de dos maneras: con los catetos y como $\\dfrac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$.", m),
+            "solucion": f"$\\tan\\alpha=\\dfrac{{{a}}}{{{b}}}$ y $\\dfrac{{\\operatorname{sen}\\alpha}}{{\\cos\\alpha}}=\\dfrac{{{a}/{c}}}{{{b}/{c}}}=\\dfrac{{{a}}}{{{b}}}$: {ro('coinciden')}.", "dificultad": "M"}
 
 
 @plantilla("Ángulos complementarios", "Usa los dos ángulos agudos del triángulo para relacionar seno y coseno.", habilidad="Argumentar")
@@ -92,7 +92,7 @@ def t06_comp(r, F, dif):
          angulo("A", "B", "C", P, "\\beta", radio="7mm"), f"\\node[left] at (0,{n(k * a / 2)}) {{${a}$}};", f"\\node[below] at ({n(k * b / 2)},0) {{${b}$}};",
          f"\\node[above right] at ({n(k * b / 2)},{n(k * a / 2)}) {{${c}$}};"]
     m = F(tz(s))
-    return {"enunciado": enun("Observa el triángulo.", m, ["¿Cuánto suman $\\alpha$ y $\\beta$?", "Calcula $\\sin\\alpha$ y $\\cos\\beta$. ¿Qué observas?", "Completa: $\\sin\\alpha=\\cos(\\ldots)$."]),
+    return {"enunciado": enun("Observa el triángulo.", m, ["¿Cuánto suman $\\alpha$ y $\\beta$?", "Calcula $\\operatorname{sen}\\alpha$ y $\\cos\\beta$. ¿Qué observas?", "Completa: $\\operatorname{sen}\\alpha=\\cos(\\ldots)$."]),
             "solucion": sol(f"${ro('90^\\circ')}$", f"ambos valen ${ro(fr(a, c))}$", f"$\\cos({ro('90^\\circ-\\alpha')})$"), "dificultad": "M"}
 
 

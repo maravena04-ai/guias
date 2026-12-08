@@ -130,6 +130,7 @@ def detecta_error(base, r, cuantas):
         nombre = r.choice(NOMBRES)
         fig = re.search(r"\\\\\[\[fig:[^\]]+\]\]", i["enunciado"])
         en = i["enunciado"].replace(fig.group(0), "") if fig else i["enunciado"]
+        en = con_opciones(en, i["alternativas"])  # regla 43: si la pregunta dice «¿cuál de estas…?», se muestran
         texto = (f"{nombre} respondió esta pregunta: «{en.strip()}» y marcó {marcada}. ¿Qué error cometió?"
                  + (fig.group(0) if fig else ""))
         out.append({"sub": i["subtema"].split("-")[-1], "enun": texto, "c": correcta,
@@ -137,6 +138,18 @@ def detecta_error(base, r, cuantas):
                     "hab": "Argumentar", "_plantilla": f"detecta_error:{i['id']}",
                     "fuente_correcta": i["alternativas"]["ABCD".index(i["clave"])] if isinstance(i.get("clave"), str) else ""})
     return out
+
+
+_PIDE_OPCIONES = re.compile(r"cu[aá]l(es)? de (estas|estos|las siguientes|los siguientes)|(las|los) siguientes", re.I)
+
+
+def con_opciones(pregunta, alternativas):
+    """Una pregunta que se refiere a sus opciones no se cita sin ellas (regla 43 de docs/REGLAS_GUIAS.md)."""
+    pregunta = pregunta.strip()
+    if not _PIDE_OPCIONES.search(pregunta) or "A)" in pregunta:
+        return pregunta
+    ops = "; ".join(f"{l}) {a.rstrip('.')}" for l, a in zip("ABCD", alternativas))
+    return f"{pregunta} Opciones: {ops}."
 
 
 EJ_POR_CONTENIDO = 10  # ejercicios nuevos de cada habilidad por contenido (para bajar la parte de práctica mecánica)

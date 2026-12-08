@@ -25,6 +25,35 @@ def _limpio(t):
     return re.sub(r"\[\[fig:[^\]]*\]\]", "", t or "")
 
 
+# Regla 43: enunciados completos. Una pregunta citada que habla de «estas opciones» las trae; una que nombra «la
+# figura» o «la tabla» la muestra; en Chile el seno se escribe sen.
+_OPCIONES = re.compile(r"cu[aá]l(?:es)? de (?:estas|estos|las siguientes|los siguientes)\b", re.I)
+_FIGURA = re.compile(r"\b(?:con|en|según) (?:la|esta) (?:figura|imagen adjunta)\b"
+                     r"|\bobserva (?:la|el) (?:figura|gráfico|tabla|dibujo|diagrama)\b"
+                     r"|\b(?:en|según) la tabla\b(?! de Galton)(?!\s*[$:(])|\bla tabla de doble entrada\b"
+                     r"|\bno está en la tabla\b", re.I)
+_TIENE_FIG = re.compile(r"\[\[fig:|tikzpicture|\\begin\{(?:tabular|array)|\\plano|\\includegraphics|\\tabla")
+_SIN = re.compile(r"\\sin(?![a-zA-Z])")
+
+
+def incompleto(reg):
+    """Problemas de enunciado incompleto (regla 43)."""
+    t = reg.get("enunciado") or ""
+    out = []
+    m = re.search(r"«(.*)»", t, re.S)
+    citada = m.group(1) if m else ""
+    if citada and _OPCIONES.search(citada) and "A)" not in t and "Opciones:" not in t:
+        out.append("cita una pregunta que habla de sus opciones sin mostrarlas")
+    if not reg.get("alternativas") and _OPCIONES.search(t.replace(citada, "")) and not re.search(r":|\\newline|\bI\)|\ba\)", t):
+        out.append("pregunta «¿cuál de estas…?» sin mostrar las opciones")
+    if _FIGURA.search(t) and not _TIENE_FIG.search(t) and not reg.get("figura") and not reg.get("tabla"):
+        out.append(f"nombra una figura o tabla que no muestra («{_FIGURA.search(t).group(0)}»)")
+    textos = [t, reg.get("solucion") or "", reg.get("instruccion") or ""] + [str(a) for a in (reg.get("alternativas") or [])]
+    if any(_SIN.search(x) for x in textos):
+        out.append("escribe \\sin: en Chile el seno es sen (\\operatorname{sen})")
+    return out
+
+
 def problemas(reg):
     """Lista de problemas de sentido del registro (vacía si está bien)."""
     t = reg.get("enunciado") or ""
@@ -40,6 +69,7 @@ def problemas(reg):
         else:
             continue
         break
+    out += incompleto(reg)
     tl = _limpio(t)
     # pirámide regular de base cuadrada: apotema > lado / 2
     if re.search(r"pirámide", tl, re.I) and re.search(r"apotema", tl, re.I) and not re.search(r"hexagonal|triangular|basal \$", tl, re.I):

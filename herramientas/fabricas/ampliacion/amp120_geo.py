@@ -391,7 +391,7 @@ def tg_razon(r, F):
 def tg_notable(r, F):
     ang = r.choice([30, 45, 60])
     raz = r.choice([0, 1, 2])
-    nom = ["\\sin", "\\cos", "\\tan"][raz]
+    nom = ["\\operatorname{sen}", "\\cos", "\\tan"][raz]
     c = NOT[ang][raz]
     todos = sorted({v for t in NOT.values() for v in t} - {c})
     return SM("03", f"¿Cuál es el valor de ${nom}{ang}^\\circ$?", m(c), [(m(v), "confunde los valores de los ángulos notables") for v in r.sample(todos, 3)], "B", RP)
@@ -413,8 +413,8 @@ def tg_identidad(r, F):
     s = Q(a, c)
     cval = Q(b, c)
     fr_ = lambda q: m(f"\\dfrac{{{q.numerator}}}{{{q.denominator}}}")  # noqa: E731
-    return SM("06", f"Si $\\alpha$ es agudo y $\\sin\\alpha=\\dfrac{{{a}}}{{{c}}}$, ¿cuál es el valor de $\\cos\\alpha$?", fr_(cval),
-              opc(fr_(cval), (fr_(1 - s), "calcula $1-\\sin\\alpha$"), (fr_(Q(c, a)), "invierte el seno"), (fr_(Q(a, b)), "calcula la tangente"), (fr_(Q(c - a, c)), "resta los numeradores")), "M", RP)
+    return SM("06", f"Si $\\alpha$ es agudo y $\\operatorname{sen}\\alpha=\\dfrac{{{a}}}{{{c}}}$, ¿cuál es el valor de $\\cos\\alpha$?", fr_(cval),
+              opc(fr_(cval), (fr_(1 - s), "calcula $1-\\operatorname{sen}\\alpha$"), (fr_(Q(c, a)), "invierte el seno"), (fr_(Q(a, b)), "calcula la tangente"), (fr_(Q(c - a, c)), "resta los numeradores")), "M", RP)
 
 
 # ================================================================== 3M-GEO-CIRC · Ángulos en la circunferencia

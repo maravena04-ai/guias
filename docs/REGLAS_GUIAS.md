@@ -257,3 +257,21 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
 41. **Español en todo el texto.** Las palabras se cortan con las reglas del español (paquete `texlive-lang-spanish`);
     si ese paquete no está instalado, no se corta ninguna palabra, para no producir cortes del inglés como
     «lat-eral». Los nombres propios van en su forma española: «teorema de Tales».
+
+## Orden académico y enunciados completos (revisión de la guía de 2° medio, 08-12-2026)
+
+42. **No se pregunta materia que se enseña después** (vale para todas las guías). Cada temática enseña los conceptos
+    de su nombre: «Seno, coseno y tangente» enseña la tangente; «Vector, componentes y módulo», el módulo; «Producto
+    por un escalar», expresiones como $4\vec u+2\vec v$; «Volumen de la esfera», el volumen; «Cuerpos compuestos», fundir
+    o derretir un cuerpo para formar otro. Una pregunta que usa un concepto de una temática posterior (de su mismo
+    contenido o de un contenido que la guía trae después) pasa a esa temática si la guía la incluye; si no, no se usa.
+    Lo que el estudiante ya trae de niveles anteriores no cuenta como materia nueva. (`ordenar_guia` en
+    `herramientas/secuencia.py`, aplicado en `datos_receta` de `herramientas/armar_guia.py`.)
+43. **Ningún enunciado suelto** (vale para todo el banco). Un enunciado se entiende solo, sin otro ejercicio al lado:
+    - si cita una pregunta que dice «¿cuál de estas…?», muestra sus opciones;
+    - si nombra «la figura», «la tabla» o «el gráfico», los trae;
+    - si habla de un objeto («el tubo de las tres pelotas»), da sus medidas;
+    - el seno se escribe $\operatorname{sen}$, nunca $\sin$.
+    El validador lo revisa como error (regla 18, `incompleto` en `herramientas/sentido.py`) y las fábricas de «Detecta
+    el error» copian las opciones de la pregunta original (`con_opciones` en
+    `herramientas/fabricas/habilidades/modelar_argumentar.py`).

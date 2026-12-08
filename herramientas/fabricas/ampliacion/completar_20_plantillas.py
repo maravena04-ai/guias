@@ -85,7 +85,7 @@ def dos06_b(r):
     a = r.randint(4, tot // 2); b = tot - a
     mujeres = r.randint(3, tot - 3)
     return ("B", "problema_rutinario", "Modelar",
-            f"En un curso de ${tot}$ estudiantes, ${mujeres}$ son mujeres. ¿Cuántos son hombres? Completa la fila de totales de la tabla de doble entrada.",
+            f"En un curso de ${tot}$ estudiantes, ${mujeres}$ son mujeres. ¿Cuántos son hombres?",
             f"${tot}-{mujeres}={RO(tot - mujeres)}$ hombres.")
 
 
