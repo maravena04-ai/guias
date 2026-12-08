@@ -16,7 +16,8 @@
    "practica": {
     "enunciado": "Dibuja un rectángulo de $2\\times3$ y otro semejante de razón $2$.",
     "figura": "\\begin{tikzpicture}[scale=0.5,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt,fill=uc!10] (0,0)--(3,0)--(3,2)--(0,2)--cycle;\\draw[naranjo,line width=1.1pt,fill=naranjo!15] (4,0)--(10,0)--(10,4)--(4,4)--cycle;\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} un rectángulo de $4\\times6$."
    }
   },
   {
@@ -33,7 +34,8 @@
    "practica": {
     "enunciado": "Dibuja dos triángulos semejantes de razón $3$ y muestra cuántas veces cabe el pequeño en el grande.",
     "figura": "\\begin{tikzpicture}[scale=0.45,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\node at (-0.596,-0.298) {$A$};\\node at (3.619,-0.248) {$B$};\\node at (0.838,2.647) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (13.8,0);\\coordinate (F) at (7.8,6);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\node at (4.204,-0.298) {$D$};\\node at (14.419,-0.248) {$E$};\\node at (7.638,6.647) {$F$};\\end{scope}\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} el pequeño cabe $3^2=9$ veces en el grande."
    }
   },
   {
@@ -50,7 +52,8 @@
    "practica": {
     "enunciado": "Dibuja dos triángulos con lados $3$, $4$, $5$ y $6$, $8$, $10$. ¿Son semejantes? ¿Por qué criterio?",
     "figura": "\\begin{tikzpicture}[scale=0.45,font=\\small,line join=round,line cap=round]\\begin{scope}\\coordinate (A) at (0,0);\\coordinate (B) at (3,0);\\coordinate (C) at (1,2);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\node at (-0.596,-0.298) {$A$};\\node at (3.619,-0.248) {$B$};\\node at (0.838,2.647) {$C$};\\end{scope}\\begin{scope}\\coordinate (D) at (4.8,0);\\coordinate (E) at (10.8,0);\\coordinate (F) at (6.8,4);\\draw[uc,line width=1.1pt,fill=naranjo!12] (D)--(E)--(F)--cycle;\\node at (4.204,-0.298) {$D$};\\node at (11.419,-0.248) {$E$};\\node at (6.638,4.647) {$F$};\\end{scope}\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} sí, por el criterio LLL: $\\dfrac{6}{3}=\\dfrac{8}{4}=\\dfrac{10}{5}=2$."
    }
   },
   {
@@ -67,7 +70,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo rectángulo y la altura a la hipotenusa. Señala los tres triángulos semejantes.",
     "figura": "\\begin{tikzpicture}[scale=0.7,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.4cm] {right angle=A--C--B};\\coordinate (H) at (1.8,0);\\draw[naranjo,thick] (C)--(H);\\node at (-0.413,-0.115) {$A$};\\node at (5.419,-0.088) {$B$};\\node at (1.718,2.821) {$C$};\\node[below,inner sep=2pt] at (H) {$H$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} el triángulo grande y los dos que forma la altura: los tres son semejantes por el criterio AA."
    }
   },
   {
@@ -84,7 +88,8 @@
    "practica": {
     "enunciado": "Divide un segmento de $8$ cm en la razón $2:3$ usando el teorema de Tales.",
     "figura": "\\begin{tikzpicture}[scale=0.75,font=\\small,line join=round,line cap=round]\\draw[uc,line width=1.1pt] (0,0)--(6,0);\\draw[gris] (0,0)--(5,2.5);\\draw[naranjo,thick] (5,2.5)--(6,0) (2,1)--(2.4,0);\\end{tikzpicture}",
-    "alto": 4
+    "alto": 4,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\dfrac{2}{5}\\cdot8=3{,}2$ cm y $4{,}8$ cm."
    }
   },
   {
@@ -101,7 +106,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo rectángulo con proyecciones $p=4$ y $q=9$. Calcula la altura.",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (6.5,0);\\coordinate (C) at (2,3);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw=naranjo,angle radius=0.467cm] {right angle=A--C--B};\\node at (-0.471,-0.166) {$A$};\\node at (6.982,-0.132) {$B$};\\node at (1.808,3.462) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $h=\\sqrt{4\\cdot9}=6$."
    }
   },
   {
@@ -118,7 +124,8 @@
    "practica": {
     "enunciado": "Haz un esquema y resuelve: «Un árbol da una sombra de $10$ m y un palo de $2$ m da una de $2{,}5$ m».",
     "figura": "\\begin{tikzpicture}[scale=0.6,font=\\small,line join=round,line cap=round]\\draw[gris,thick] (-0.3,0)--(8,0);\\draw[verde,line width=2pt] (0,0)--(0,4);\\draw[naranjo,dashed] (0,4)--(5,0);\\draw[uc,line width=2pt] (6.5,0)--(6.5,1);\\draw[naranjo,dashed] (6.5,1)--(7.75,0);\\end{tikzpicture}",
-    "alto": 4.5
+    "alto": 4.5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $\\dfrac{x}{10}=\\dfrac{2}{2{,}5}$: el árbol mide $8$ m."
    }
   }
  ]

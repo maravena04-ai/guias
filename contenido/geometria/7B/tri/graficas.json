@@ -51,7 +51,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo con ángulos de $40^\\circ$ y $75^\\circ$; calcula el tercero y marca un ángulo exterior.",
     "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (2.85,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$40^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$75^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$65^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.354,-0.124) {$A$};\\node at (4.34,-0.158) {$B$};\\node at (2.975,2.753) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $180^\\circ-40^\\circ-75^\\circ=65^\\circ$."
    }
   },
   {
@@ -68,7 +69,8 @@
    "practica": {
     "enunciado": "Dibuja un triángulo isósceles con ángulos basales de $55^\\circ$. ¿Cuánto mide el ángulo del vértice?",
     "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (3.5,0);\\coordinate (C) at (1.75,2.5);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$55^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$55^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$70^\\circ$}\",angle eccentricity=1.545] {angle=A--C--B};\\node at (-0.339,-0.161) {$A$};\\node at (3.839,-0.161) {$B$};\\node at (1.75,2.875) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} $180^\\circ-2\\cdot55^\\circ=70^\\circ$."
    }
   },
   {
@@ -86,7 +88,8 @@
    "practica": {
     "enunciado": "Construye, si se puede, un triángulo de lados $3$, $4$ y $5$ cm. ¿Cuál es su ángulo mayor?",
     "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (5,0);\\coordinate (C) at (1.8,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\draw[uc,line width=1.1pt] (B)--(C);\\node[font=\\small] at (3.64,1.52) {$4$};\\draw[uc,line width=1.1pt] (C)--(A);\\node[font=\\small] at (0.58,1.44) {$3$};\\draw[uc,line width=1.1pt] (A)--(B);\\node[font=\\small] at (2.5,-0.4) {$5$};\\pic[draw=naranjo,angle radius=0.35cm] {right angle=A--C--B};\\node at (-0.354,-0.125) {$A$};\\node at (5.36,-0.105) {$B$};\\node at (1.695,2.76) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} sí se puede ($3+4>5$); como $3^2+4^2=5^2$, el ángulo mayor mide $90^\\circ$."
    }
   },
   {
@@ -120,7 +123,8 @@
    "practica": {
     "enunciado": "Haz un esquema y resuelve: «Un ángulo exterior de un triángulo mide $130^\\circ$ y uno de los interiores no adyacentes mide $50^\\circ$».",
     "figura": "\\begin{tikzpicture}[scale=0.8,font=\\small,line join=round,line cap=round]\\coordinate (A) at (0,0);\\coordinate (B) at (4,0);\\coordinate (C) at (1.3,2.4);\\draw[uc,line width=1.1pt,fill=uc!8] (A)--(B)--(C)--cycle;\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$50^\\circ$}\",angle eccentricity=1.545] {angle=B--A--C};\\pic[draw,naranjo,thick,angle radius=0.688cm,\"{\\scriptsize$80^\\circ$}\",angle eccentricity=1.545] {angle=C--B--A};\\node at (-0.342,-0.155) {$A$};\\node at (4.353,-0.126) {$B$};\\node at (1.195,2.76) {$C$};\\end{tikzpicture}",
-    "alto": 5
+    "alto": 5,
+    "comentario": "\\par\\smallskip\\textbf{Respuesta:} el otro interior no adyacente mide $130^\\circ-50^\\circ=80^\\circ$ y el adyacente $50^\\circ$."
    }
   }
  ]

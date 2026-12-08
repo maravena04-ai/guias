@@ -2,7 +2,11 @@
 \NeedsTeXFormat{LaTeX2e}\ProvidesPackage{guiatp}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
-\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-nodecimaldot]{babel}}{}
+\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-nodecimaldot]{babel}}{%
+  % Sin el idioma español (paquete texlive-lang-spanish) LaTeX cortaría las palabras con reglas del inglés
+  % («lat-eral», «gener-atriz»): mejor no cortar ninguna (pedido del docente, 08-12-2026).
+  \PackageWarningNoLine{modopaes}{Falta el idioma español de LaTeX (texlive-lang-spanish): no se cortan palabras}%
+  \AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=3em}}
 \RequirePackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{amsmath,amssymb,mathtools}
