@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (1.6,3); \coordinate (B) at (0,0); \coordinate (C) at (4.2,0); \coordinate (D) at (0.8,1.5); \coordinate (E) at (2.9,1.5);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw[paralela] (D) -- (E);
+\draw[paralela] (B) -- (C);
+\node[inner sep=1pt] at (1.551,3.296) {$A$}; \node[inner sep=1pt] at (-0.266,-0.138) {$B$}; \node[inner sep=1pt] at (4.474,-0.121) {$C$};
+\node[left] at (0.8,1.5) {$D$};
+\node[right] at (2.9,1.5) {$E$};
+\node[left, font=\small] at (1.1,2.25) {$3$};
+\node[left, font=\small] at (0.3,0.75) {$3$};
+\node[below, font=\small] at ($(D)!0.5!(E)$) {$3$};
+\node[below, font=\small] at ($(B)!0.5!(C)$) {$x$};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,18 @@
+\begin{center}\begin{tikzpicture}[geo]
+\begin{scope}[scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (1.08,1.871);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.279,-0.111) {$A$}; \node[inner sep=1pt] at (3.887,-0.088) {$B$}; \node[inner sep=1pt] at (0.972,2.151) {$C$};
+\node[inner sep=1pt] at (0.272,1.017) {$3$};
+\node[inner sep=1pt] at (1.901,-0.261) {$5$};
+\pic[angx, "$60^\circ$"] {angle = B--A--C};
+\end{scope}
+\begin{scope}[shift={(4.4,0)}]
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (1.08,1.871);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.279,-0.111) {$D$}; \node[inner sep=1pt] at (3.887,-0.088) {$E$}; \node[inner sep=1pt] at (0.972,2.151) {$F$};
+\node[inner sep=1pt] at (0.272,1.017) {$9$};
+\node[inner sep=1pt] at (1.901,-0.261) {$15$};
+\pic[angx, "$60^\circ$"] {angle = B--A--C};
+\end{scope}
+\end{tikzpicture}\end{center}
