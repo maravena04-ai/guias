@@ -153,10 +153,12 @@
   },
   {
    "subtema": "4M-GEO-ANAL-04",
-   "objetivo": "Escribir e interpretar la ecuación de la circunferencia.",
+   "objetivo": "Escribir e interpretar la ecuación de la circunferencia y determinar la posición de una recta respecto de ella.",
    "explicacion": [
     "Un punto $(x,y)$ está en la circunferencia de centro $(h,k)$ y radio $r$ si su distancia al centro es $r$. Al escribir esa distancia y elevar al cuadrado se obtiene la \\textbf{ecuación ordinaria}.",
-    "Al desarrollarla queda la \\textbf{forma general} $x^2+y^2+Dx+Ey+F=0$. Para volver a la ordinaria y leer centro y radio, se completan cuadrados en $x$ y en $y$."
+    "Al desarrollarla queda la \\textbf{forma general} $x^2+y^2+Dx+Ey+F=0$. Para volver a la ordinaria y leer centro y radio, se completan cuadrados en $x$ y en $y$.",
+    "Una recta y una circunferencia pueden cortarse en dos puntos (la recta es \\textbf{secante}), tocarse en un solo punto (es \\textbf{tangente}) o no tocarse (es \\textbf{exterior}). Para decidirlo se compara el radio $r$ con la distancia $d$ del centro a la recta: si $d<r$ es secante, si $d=r$ es tangente y si $d>r$ es exterior.",
+    "La recta tangente es \\textbf{perpendicular} al radio que llega al punto de tangencia. Por eso, si se conoce ese punto, la pendiente de la tangente es el opuesto del inverso de la pendiente del radio."
    ],
    "definiciones": [
     {
@@ -167,6 +169,16 @@
       "$r$ es el radio."
      ],
      "concepto": "La circunferencia es el conjunto de puntos que están a la misma distancia, el radio, de un centro."
+    },
+    {
+     "titulo": "Posición de una recta y una circunferencia",
+     "contenido": "d=\\dfrac{|ah+bk+c|}{\\sqrt{a^2+b^2}}\\qquad d<r:\\ \\text{secante}\\qquad d=r:\\ \\text{tangente}\\qquad d>r:\\ \\text{exterior}",
+     "concepto": "La posición de una recta respecto de una circunferencia depende de si la distancia del centro a la recta es menor, igual o mayor que el radio.",
+     "lectura": [
+      "$ax+by+c=0$ es la ecuación general de la recta.",
+      "$(h,k)$ es el centro y $r$ es el radio de la circunferencia.",
+      "$d$ es la distancia del centro a la recta."
+     ]
     }
    ],
    "pasos": [
@@ -196,6 +208,24 @@
       "$(5-2)^2+(4-1)^2=9+9=18\\neq16$."
      ],
      "resultado": "\\ro{no}: está fuera, porque $18>16$"
+    },
+    {
+     "enunciado": "¿Qué posición tiene la recta $3x+4y-25=0$ respecto de la circunferencia $x^2+y^2=25$?",
+     "pasos": [
+      "Centro $(0,0)$ y radio $r=5$.",
+      "$d=\\dfrac{|3\\cdot0+4\\cdot0-25|}{\\sqrt{3^2+4^2}}=\\dfrac{25}{5}=5$.",
+      "Como $d=r$, la toca en un solo punto."
+     ],
+     "resultado": "la recta es \\ro{tangente}"
+    },
+    {
+     "enunciado": "Escribe la ecuación de la recta tangente a $x^2+y^2=25$ en el punto $(3,4)$.",
+     "pasos": [
+      "Pendiente del radio, de $(0,0)$ a $(3,4)$: $\\dfrac{4}{3}$.",
+      "La tangente es perpendicular al radio: $m=-\\dfrac{3}{4}$.",
+      "$y-4=-\\dfrac{3}{4}(x-3)$; multiplicando por $4$: $4y-16=-3x+9$."
+     ],
+     "resultado": "$\\ro{3x+4y-25=0}$"
     }
    ],
    "error_frecuente": "Escribir el radio sin elevarlo al cuadrado, o con el signo del centro sin cambiar.",
