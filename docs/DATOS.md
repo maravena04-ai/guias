@@ -31,7 +31,7 @@ Fuentes: las 16 fichas del docente (en `/mnt/project-files/datos_azar/fuentes/`)
 - En normal, los valores de la tabla Z se dan en el enunciado.
 
 ## Estándar de tablas y gráficos
-1. **Las tablas** se escriben como `\begin{array}` en modo matemático (funcionan igual en el PDF y en KaTeX). Las construye `tabla()` de `herramientas/fabricas/est.py`.
+1. **Las tablas** se escriben como `\begin{array}` en modo matemático (funcionan igual en el PDF y en KaTeX). Las construye `tabla()` de `herramientas/fabricas/base/est.py`.
 2. **El gráfico es el dato.** A diferencia de Geometría, en Datos y Azar el ejercicio consiste en leer el gráfico: los valores se calculan con los mismos datos del enunciado, así que gráfico y solución coinciden.
 3. **Tipos** (todos en TikZ, en `est.py`): barras simples, horizontales y dobles; circular; histograma, polígono de frecuencias y ojiva; líneas; puntos; diagrama de cajón; nube de puntos (uno o dos colores, con recta); árbol de probabilidades; tabla de Galton; ruleta; bastones; escalera $F(x)$; curva normal con área sombreada.
 4. Ejes con rejilla gris, marcas «redondas» (1, 2, 5, 10…) y título en cada eje.

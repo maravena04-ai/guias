@@ -11,7 +11,7 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 - Cada ejercicio lleva `\dif{B|M|A}` (básico, medio, avanzado). No se imprime; la plataforma lo lee (también en `salida/meta/*.json`). Mezcla aproximada: 35 % B, 45 % M, 20 % A.
 - Contextos chilenos y pesos con punto de miles.
 - Solucionario en página nueva, mismas secciones; respuestas cortas en 4–6 columnas; problemas con desarrollo breve.
-- Respuestas calculadas por el motor (`herramientas/fabricas/mp.py`) siempre que sea posible; problemas verificados con `assert`. En los datos, `verificado: true` marca lo que salió del motor; lo agregado a mano queda en `false` hasta la revisión docente.
+- Respuestas calculadas por el motor (`herramientas/fabricas/base/mp.py`) siempre que sea posible; problemas verificados con `assert`. En los datos, `verificado: true` marca lo que salió del motor; lo agregado a mano queda en `false` hasta la revisión docente.
 
 ## Fichas teórico-prácticas (docente y estudiante)
 - Cabecera: logo, marca/establecimiento, docente, ciudad, fecha; "Ficha de trabajo N°X: Tema"; recuadro Nombre/Rut/Curso.

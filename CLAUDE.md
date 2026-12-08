@@ -35,7 +35,7 @@ ya no existe: todo lo que importa está en este repositorio.
 
 - **Ampliar bancos sin tocar lo existente:** las preguntas nuevas se agregan con una fábrica (plantillas con la
    respuesta calculada por código, origen propio y `revision.estado: pendiente`), nunca editando ítems aprobados.
-   Las últimas son `herramientas/fabricas/graficos_complemento.py`, `ampliacion_120.py`, `figuras_ejercicios.py`
+   Las últimas son `herramientas/fabricas/ampliacion/graficos_complemento.py`, `ampliacion_120.py`, `figuras_ejercicios.py`
    (ejercicios con figura en funciones) y, en geometría, `equilibrio_geo.py` (ver `docs/LEEME.md`). Las preguntas de Modelar y Argumentar vienen de
    `modelar_argumentar.py` (plantillas `mod_*.py`); después de ella corre `dificultad.py` para rehacer la mezcla B/M/A;
    después de correrlas: `figuras_svg.py <contenido>-P <contenido>-Q` y `validar.py`.

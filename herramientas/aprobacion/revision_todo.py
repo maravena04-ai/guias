@@ -105,7 +105,7 @@ def main():
                       "ej": reg["id"]})
             out.append(c)
     # 3. definiciones de las fórmulas
-    lect = json.load(open(os.path.join(RAIZ, "herramientas", "fabricas", "lecturas_formulas.json"), encoding="utf-8"))
+    lect = json.load(open(os.path.join(RAIZ, "herramientas", "fabricas", "habilidades", "lecturas_formulas.json"), encoding="utf-8"))
     vistos_def = set()
     for k, v in lect.items():
         if (v.get("revision") or {}).get("estado") in ("aprobado", "rechazado"):

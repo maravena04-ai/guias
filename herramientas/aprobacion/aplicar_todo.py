@@ -85,7 +85,7 @@ def main():
             print(f"  Habilidades de {cod} rechazadas: {(hab.get('comentario') or '').strip() or 'sin comentario'}")
         if cambio:
             guardar(p, d, simular)
-    pl = os.path.join(RAIZ, "herramientas", "fabricas", "lecturas_formulas.json")
+    pl = os.path.join(RAIZ, "herramientas", "fabricas", "habilidades", "lecturas_formulas.json")
     L = json.load(open(pl, encoding="utf-8"))
     firmas = {}
     for k, v in L.items():

@@ -8,7 +8,7 @@ se arma como guía teórico-práctica sin gráficas. Cada uno de sus temas lleva
   · un ejercicio «Construye la gráfica»: tabla por completar y plano cartesiano vacío (estudiante); en la versión
     docente, el solucionario trae la tabla completa y la gráfica.
 
-Los datos van en graficas.json de cada contenido (los arma herramientas/fabricas/graficas_funciones.py):
+Los datos van en graficas.json de cada contenido (los arma herramientas/fabricas/figuras/graficas_funciones.py):
 
   {"contenido": "8B-ALG-AFIN", "bloques": [{"subtema": "8B-ALG-AFIN-01",
       "ejemplo":  {"enunciado": "...", "curvas": [{"f": "f(x)=2x-1", "expr": "2*(\\x)-1", "xs": [-1,0,1,2],

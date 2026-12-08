@@ -85,4 +85,4 @@ Las estimaciones se ajustan por sección con `curriculo/app/estimaciones.json` (
 | `recuadro.lectura` | bloque de teoría | Lo mismo para el recuadro. |
 
 La app debería mostrar el concepto arriba de la fórmula y las líneas de lectura debajo, una por renglón y en letra algo menor, igual que las guías
-(regla 27 de `docs/REGLAS_GUIAS.md`). Fuente editable: `herramientas/fabricas/lecturas_formulas.json`.
+(regla 27 de `docs/REGLAS_GUIAS.md`). Fuente editable: `herramientas/fabricas/habilidades/lecturas_formulas.json`.
