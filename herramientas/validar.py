@@ -33,6 +33,12 @@ informa cuántos registros hay en cada estado de revisión y cuántos ejercicios
 
 Uso (desde la raíz):  python3 herramientas/validar.py [--detalle] [--json salida/validacion.json]
 Devuelve código 1 si hay errores (para usarlo antes de publicar o en integración continua)."""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import collections
 import glob
 import json
@@ -102,8 +108,8 @@ def textos(reg, campos_excluidos=("id", "subtema", "tipo", "dificultad", "activi
 def revisar_latex(inf, donde, reg, permitidos, entornos):
     for ruta, t in textos(reg):
         for c in re.findall(r"\[\[fig:([^\]]*)\]\]", t):
-            if not (os.path.exists(f"{RAIZ}/figuras/{c}.tex") and os.path.exists(f"{RAIZ}/figuras/{c}.svg")):
-                inf.error(6, donde + ruta, f"figura {c} no existe en figuras/ (falta .tex o .svg)")
+            if not (os.path.exists(rutas.figura(c, ".tex")) and os.path.exists(rutas.figura(c, ".svg"))):
+                inf.error(6, donde + ruta, f"figura {c} no existe en la carpeta figuras/ de su unidad (falta .tex o .svg)")
         s = MARCA_FIG.sub("", t)
         malos = sorted({c for c in re.findall(r"\\\\|\\([A-Za-z]+)", s) if c and c not in permitidos})
         if malos:
@@ -343,7 +349,7 @@ def main():
                         {d: dif_cont[d] for d in "BMA"}, {d: dif_items[d] for d in "BMA"}))
 
     # figuras (regla 1: códigos de figura únicos y con nombre de su contenido)
-    for f in glob.glob(f"{RAIZ}/figuras/*.tex"):
+    for f in rutas.figuras(".tex"):
         codigos[os.path.basename(f)[:-4]] += 1
     for k, n in codigos.items():
         if n > 1:

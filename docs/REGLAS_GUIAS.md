@@ -141,7 +141,7 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     - **La figura no regala la respuesta y se lee bien** (revisión de figuras, 03-12-2026): en una recta numérica
       donde se pregunta por un punto, solo los enteros llevan número (no decimales aproximados como 0,17 por 1/6);
       los ejes van ordenados y de paso constante; ningún rótulo se monta sobre otro ni se sale de su figura.
-      `herramientas/fabricas/corregir_figuras.py` dejó así las figuras que no cumplían.
+      `herramientas/fabricas/figuras/corregir_figuras.py` dejó así las figuras que no cumplían.
 
 ## Guías de alternativas
 
@@ -183,7 +183,7 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     explicas»), **después la fórmula** y **al final** una línea natural por cada símbolo. Es decir, cada recuadro
     lleva debajo de la fórmula una línea natural por cada símbolo («$a$ es cuánto se mueve el punto en horizontal»), sin
     párrafos ni «¿por qué?» (el docente lo pidió así: «quiero que sea natural»). Las lecturas
-    están en `herramientas/fabricas/lecturas_formulas.json` (se escriben con `lecturas_formulas.py`); una fórmula nueva
+    están en `herramientas/fabricas/habilidades/lecturas_formulas.json` (se escriben con `lecturas_formulas.py`); una fórmula nueva
     se agrega con su lectura. Un recuadro que repite la fórmula de una definición no se muestra dos veces. La vista
     previa web usa la misma teoría ampliada que el PDF. Vale en **todos los formatos**: teórico-práctica del generador
     (`editorial.py`), fichas y teoría por nivel (`latex.py`, macro `\recuadrol`), recetas `guia_tp` (`guia_tp.py`) y los
@@ -212,7 +212,7 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     $F'$: el nombre va escrito dentro de cada figura, la imagen se dibuja con línea punteada (estilo `img` de
     `modopaes.sty`) y el enunciado dice «transforma la figura $F$ en la figura $F'$», nunca «la azul en la roja». El
     sentido de la pregunta (de $F$ a $F'$) calza con la respuesta: vector de traslación, razón $k$, sentido de giro.
-    `herramientas/fabricas/blanco_negro.py` pone los nombres y la línea punteada; si una fábrica rehace esas figuras
+    `herramientas/fabricas/figuras/blanco_negro.py` pone los nombres y la línea punteada; si una fábrica rehace esas figuras
     o textos, se vuelve a correr.
 32. **Coordenadas enteras en el plano cartesiano.** Los vértices y puntos que se leen en una cuadrícula tienen
     coordenadas enteras (nada de $(2{,}6;\ 3{,}4)$): el estudiante debe poder leerlos sin estimar.

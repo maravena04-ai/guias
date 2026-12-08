@@ -9,13 +9,11 @@ La progresión manda, el contenido es datos y todo lo demás (PDF, web, app) se 
 | `curriculo/progresion.json` | La progresión 7° básico a 4° medio en datos: ejes, líneas, celdas (nivel, fase I/P/C/A, descripción). |
 | `curriculo/numeros.json` | Catálogo del eje Números: contenidos con código (`7B-NUM-FRAC`), OA, fase, prerrequisitos y subtemas con código (`7B-NUM-FRAC-03`). |
 | `curriculo/listas.json` | Listas cerradas: dificultad, actividades, tipos de ítem, fases y comandos LaTeX permitidos. |
-| `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución) e `items.json` (SM, V o F, pareados). |
+| `contenido/numeros/<nivel>/<tema>/` | `teoria.json` (un bloque por subtema), `ejercicios.json` (banco con solución), `items.json` (SM, V o F, pareados) y `figuras/` (cada figura: `<código>.tex`, fuente TikZ para el PDF, y `<código>.svg` para la web). |
 | `curriculo/{algebra,geometria,datos}.json` | Los otros ejes siguen el mismo modelo (`contenido/<eje>/...`). Ver `docs/GEOMETRIA.md` y `docs/DATOS.md` (Datos y Azar). |
-| `figuras/` | Una figura por archivo: `<código>.tex` (fuente TikZ, la usa el PDF) y `<código>.svg` (la usa la web). |
 | `plantillas/` | La única copia de `modopaes.sty` y las plantillas base. |
 | `recetas/` | Recetas de ejemplo de los cinco tipos de guía. |
 | `herramientas/` | `validar.py`, `armar_guia.py`, `figuras_svg.py`, `latex.py`; `fabricas/` (las fábricas que se siguen usando para ampliar bancos); `web/` (app, diseñador y juegos). |
-| `legado/bancos_a_mano/` | Banco de enteros de 1° medio escrito a mano (pendiente: no tiene contenido de destino). Los de 7° y 8° ya están en datos. |
 | `docs/` | Este archivo, `ESTANDAR.md`, `FORMATO_APP.md` (exportación para la página y reglas del generador) y la progresión en .tex. |
 | `salida/` | Todo lo generado (.tex, .pdf). No va a Git. |
 
@@ -37,7 +35,7 @@ python3 herramientas/figuras_svg.py                     # después de agregar o 
 
 Al compilar, `herramientas/ajuste_paginas.py` reduce el blanco al pie en todas las guías con espacio de respuesta: si una pregunta salta de página, achica su cuadrícula (hasta la mitad, mínimo 1 cm) para que quepa; si no alcanza, también ceden las cuadrículas de las demás preguntas de la página anterior; si lo que saltó es un bloque que no se achica (título de tema, apartado de construcción, ejercicio de dibujo), se achican las preguntas de la página anterior hasta que suba. Solo si nada de eso alcanza, la cuadrícula de la pregunta anterior se extiende hasta el pie (el espacio libre queda cuadriculado, no en blanco). `SIN_AJUSTE=1` lo desactiva.
 
-**Gráficas obligatorias.** Un contenido con `"graficos": true` en el catálogo (funciones, rectas, sistemas, cambio exponencial) lleva en cada tema de la guía teórico-práctica el apartado «Construcción de gráficas»: pasos, un ejemplo con tabla de valores y la gráfica dibujada, y un ejercicio con tabla por completar y plano vacío (en la versión docente, el solucionario trae la tabla y la gráfica). Los datos están en `graficas.json` de cada contenido, generados por `herramientas/fabricas/graficas_funciones.py` (los valores de las tablas se calculan desde la regla). Si falta la construcción de un tema, la guía no se arma y `validar.py` marca ERROR (regla 14). Para sumar otro contenido: marcarlo en el catálogo y agregar sus temas a la fábrica. En geometría (todos sus contenidos marcados) el apartado se llama «Construcción de figuras»: pasos de construcción con el dibujo terminado al lado y un ejercicio con cuadrícula para dibujar; los dibujos están en `herramientas/fabricas/graficas_geometria.py` (ayudas TikZ en `figuras_geo.py`).
+**Gráficas obligatorias.** Un contenido con `"graficos": true` en el catálogo (funciones, rectas, sistemas, cambio exponencial) lleva en cada tema de la guía teórico-práctica el apartado «Construcción de gráficas»: pasos, un ejemplo con tabla de valores y la gráfica dibujada, y un ejercicio con tabla por completar y plano vacío (en la versión docente, el solucionario trae la tabla y la gráfica). Los datos están en `graficas.json` de cada contenido, generados por `herramientas/fabricas/figuras/graficas_funciones.py` (los valores de las tablas se calculan desde la regla). Si falta la construcción de un tema, la guía no se arma y `validar.py` marca ERROR (regla 14). Para sumar otro contenido: marcarlo en el catálogo y agregar sus temas a la fábrica. En geometría (todos sus contenidos marcados) el apartado se llama «Construcción de figuras»: pasos de construcción con el dibujo terminado al lado y un ejercicio con cuadrícula para dibujar; los dibujos están en `herramientas/fabricas/figuras/graficas_geometria.py` (ayudas TikZ en `figuras_geo.py`).
 
 Para corregir una pregunta: se edita el JSON, se corre `validar.py` y se regenera. Nunca se edita un .tex.
 
@@ -67,7 +65,7 @@ Opcionales en todas: `fijos` (códigos que deben ir) y `excluir` (códigos que n
 ## Fábricas
 
 Desde que los cuatro ejes están en datos, la fuente es `contenido/`; las fábricas que crearon el banco original ya se
-retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` quedan solo las que se siguen usando:
+retiraron (ver «Limpieza del repositorio»). En `herramientas/fabricas/` (agrupadas por función desde el 07-12-2026, ver `herramientas/fabricas/LEEME.md`) quedan solo las que se siguen usando:
 `graficos_complemento.py` y `ampliacion_120.py` (amplían los bancos de alternativas, ver más abajo),
 `evaluaciones_docente.py` (preguntas de las evaluaciones del docente), `equilibrio_geo.py` (equilibra
 dificultad y habilidades en geometría), `graficas_funciones.py` y
@@ -119,13 +117,13 @@ ya no va la línea «nivel · OA · n ejercicios y n preguntas».
 
 ## Ejercicios de desarrollo con figura en funciones (07-12-2026)
 
-`herramientas/fabricas/figuras_ejercicios.py` (origen `figuras_ejercicios`, figuras `-Jnnn`) agrega a las 10 unidades
+`herramientas/fabricas/figuras/figuras_ejercicios.py` (origen `figuras_ejercicios`, figuras `-Jnnn`) agrega a las 10 unidades
 de funciones de Álgebra (8B-ALG-FUN, 8B-ALG-AFIN, 1M-ALG-RECTA, 1M-ALG-SIST, 2M-ALG-FCUAD, 2M-ALG-INV, 2M-ALG-EXP,
 3M-ALG-FEXP, 3M-ALG-LOG y 4M-ALG-POT; desde el 07-12-2026 también todas las unidades de Geometría y las 11 de Datos
 y azar de `contenidos_con_figuras`, en las temáticas que tenían menos de 3 problemas distintos con figura) ejercicios de desarrollo que se responden mirando una figura, para que las
 guías teórico-prácticas cumplan la regla 18 (antes entre 0 % y 3 % de sus ejercicios traían figura). Cada temática
 recibe 3 o 4 plantillas (cada una es un problema distinto para la regla 30), con 3 versiones de cada una en
-dificultades B, M y A. Plantillas en `herramientas/fabricas/figej/<contenido>.py` (por ejemplo `m2_alg_fcuad.py`) y
+dificultades B, M y A. Plantillas en `herramientas/fabricas/figuras/figej/<contenido>.py` (por ejemplo `m2_alg_fcuad.py`) y
 herramientas comunes en `figej/comun.py`. No modifica ningún ejercicio existente; lo agregado queda con
 `verificado: true` (respuesta calculada) y `revision.estado: pendiente`. Después de correrla:
 `python3 herramientas/figuras_svg.py <contenido>-J` y `python3 herramientas/validar.py`.
@@ -140,10 +138,10 @@ con 16 o 20 de una sola temática, muchas necesitarían 5 o más problemas disti
 Dos fábricas, que corren en este orden y **después** de todas las demás, agregan preguntas de selección múltiple
 sin modificar ninguna existente (cada una quita lo suyo y lo vuelve a generar igual, con semilla fija):
 
-1. `herramientas/fabricas/graficos_complemento.py` (origen `graficos_complemento`, figuras `-Pnnn`): preguntas de
+1. `herramientas/fabricas/ampliacion/graficos_complemento.py` (origen `graficos_complemento`, figuras `-Pnnn`): preguntas de
    «leer la figura» hasta que las unidades con gráficos tengan al menos 40 % de alternativas con figura. Plantillas
    en `graficos_complemento_datos.py` y `graficos_complemento_geo.py`; en funciones reutiliza `algebra_graficos.py`.
-2. `herramientas/fabricas/ampliacion_120.py` (origen `ampliacion_120`, figuras `-Qnnn`): completa cada banco hasta
+2. `herramientas/fabricas/ampliacion/ampliacion_120.py` (origen `ampliacion_120`, figuras `-Qnnn`): completa cada banco hasta
    **120 alternativas**. Plantillas por eje en `amp120_num.py`, `amp120_alg.py`, `amp120_geo.py` y `amp120_dat.py`
    (más las plantillas con figura de las fábricas anteriores).
 
@@ -157,13 +155,13 @@ una de esas unidades baja del 40 % (regla 16) y cuando un enunciado menciona una
 
 ## Preguntas de las evaluaciones del docente (30-11-2026)
 
-`herramientas/fabricas/evaluaciones_docente.py` agrega 846 preguntas de alternativas tomadas de las evaluaciones,
+`herramientas/fabricas/evaluaciones/evaluaciones_docente.py` agrega 846 preguntas de alternativas tomadas de las evaluaciones,
 fichas y guías de marcelo: 213 de Números (datos en `evaluaciones_docente_datos.py`), 420 de Álgebra y de la recta
 en el plano (`evaluaciones_docente_alg1.py` a `alg4.py`) y 213 de Geometría (`evaluaciones_docente_geo1.py` a `geo3.py`:
 163 de seis guías de geometría y 50 nuevas inspiradas en el material de referencia; figuras con `geo_dibujo.py`). Quedaron con 4 alternativas, sin repetidas, corregidas cuando
 la original tenía un error (anotado en `revision.obs`) y clasificadas por contenido, subtema, dificultad y habilidad.
 Llevan `origen: evaluaciones_docente`, `fuente` (la evaluación de donde salen) y códigos `SM201` en adelante. Las
-gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `figuras/<contenido>-DOCnnn`. La respuesta se
+gráficas se dibujan con `alg_graficos.py` o en TikZ y se guardan como `<contenido>-DOCnnn` en la carpeta `figuras/` de su unidad. La respuesta se
 comprueba con cálculo numérico al correr el script (`verificado: true`); las conceptuales se revisaron a mano
 (`verificado: false`). Las fábricas de ampliación no las cuentan (`NO_CUENTAN` en `graficos_complemento.py`), así que
 volver a correrlas no cambia nada.
@@ -182,11 +180,20 @@ real»). El PDF con LaTeX (`armar_guia.py receta`) sigue siendo la versión de r
 
 ## Equilibrio de los bancos de geometría (01-12-2026)
 
-`herramientas/fabricas/equilibrio_geo.py` (datos en `equilibrio_geo_datos.py`) agrega preguntas escritas para corregir
+`herramientas/fabricas/ampliacion/equilibrio_geo.py` (datos en `equilibrio_geo_datos.py`) agrega preguntas escritas para corregir
 desequilibrios de dificultad y habilidad: fáciles en Semejanza, Isometrías, Circunferencia de 3° medio (sin figura) y
 Cono; difíciles en Ángulos y Triángulos; más Representar y Argumentar (parte 1: 72 preguntas). Origen `equilibrio_geo`,
 códigos `SM501` en adelante, figuras `-EQnnn`, clave comprobada con código y `revision.estado: pendiente`. Corre después
 de `evaluaciones_docente.py`; las fábricas de ampliación no la cuentan y no cambia las claves de las preguntas del docente.
+
+## Reordenamiento: todo de una unidad en su carpeta (07-12-2026)
+
+- Las 6.674 figuras (`.tex` y `.svg`) dejaron la carpeta raíz `figuras/` y viven en `contenido/<eje>/<nivel>/<unidad>/figuras/`.
+  Todas las herramientas encuentran una figura con `herramientas/rutas.py` (`rutas.figura(código, ".svg")`).
+- Las fábricas se agruparon en `herramientas/fabricas/<grupo>/` (ver `herramientas/fabricas/LEEME.md`). Cada una
+  agrega las seis carpetas a la ruta de Python y calcula la raíz del repositorio sin contar carpetas.
+- `legado/` se retiró: su único archivo, el banco de enteros de 1° medio escrito a mano, pasó a `material_original/pendientes/`.
+- Nuevo `docs/INDICE.md` (lo escribe `herramientas/indice.py`): carpetas y cuánto contenido tiene cada unidad.
 
 ## Limpieza del repositorio (01-12-2026)
 

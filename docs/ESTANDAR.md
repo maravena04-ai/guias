@@ -11,7 +11,7 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 - Cada ejercicio lleva `\dif{B|M|A}` (básico, medio, avanzado). No se imprime; la plataforma lo lee (también en `salida/meta/*.json`). Mezcla aproximada: 35 % B, 45 % M, 20 % A.
 - Contextos chilenos y pesos con punto de miles.
 - Solucionario en página nueva, mismas secciones; respuestas cortas en 4–6 columnas; problemas con desarrollo breve.
-- Respuestas calculadas por el motor (`herramientas/fabricas/mp.py`) siempre que sea posible; problemas verificados con `assert`. En los datos, `verificado: true` marca lo que salió del motor; lo agregado a mano queda en `false` hasta la revisión docente.
+- Respuestas calculadas por el motor (`herramientas/fabricas/base/mp.py`) siempre que sea posible; problemas verificados con `assert`. En los datos, `verificado: true` marca lo que salió del motor; lo agregado a mano queda en `false` hasta la revisión docente.
 
 ## Fichas teórico-prácticas (docente y estudiante)
 - Cabecera: logo, marca/establecimiento, docente, ciudad, fecha; "Ficha de trabajo N°X: Tema"; recuadro Nombre/Rut/Curso.
@@ -25,7 +25,7 @@ Referencia: banco de enteros 7° básico del docente (formato, tipografía y ext
 - `plantillas/modopaes.sty`: la única copia del estilo común.
 - `curriculo/`: `progresion.json`, `numeros.json` (catálogo con subtemas codificados) y `listas.json` (listas cerradas).
 - `contenido/numeros/<nivel>/<tema>/`: `teoria.json`, `ejercicios.json`, `items.json`. Es la fuente de los niveles migrados (hoy, 7° básico).
-- `figuras/`: `<código>.tex` + `<código>.svg`.
+- `contenido/<eje>/<nivel>/<unidad>/figuras/`: `<código>.tex` + `<código>.svg` (cada unidad guarda sus figuras).
 - `herramientas/`: `validar.py`, `armar_guia.py`, `figuras_svg.py`; `herramientas/fabricas/`: motor (`mp.py`) y un script por contenido, que ya no son la fuente de los niveles migrados.
 - `salida/`: .tex y .pdf generados (no va a Git). La antigua `salida/meta/` desaparece: los metadatos están dentro de los JSON de contenido.
 

@@ -8,6 +8,12 @@ Es material generado: no va a Git (ver .gitignore) y se vuelve a crear con este 
 Uso (desde la raíz):  python3 herramientas/web/exportar_previa.py
 Requiere KaTeX en /opt/npm-tools/node_modules/katex (o la ruta de la variable KATEX).
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import base64
 import glob
 import gzip
@@ -112,7 +118,7 @@ def main():
                     del b["ilus"]
         texto = json.dumps(datos, ensure_ascii=False)
         for k in sorted(set(FIG.findall(texto))):
-            ruta = os.path.join(RAIZ, "figuras", k + ".svg")
+            ruta = rutas.figura(k, ".svg")
             if os.path.exists(ruta):
                 svg[k] = svg_limpio(open(ruta, encoding="utf-8").read())
         datos["svg"] = svg

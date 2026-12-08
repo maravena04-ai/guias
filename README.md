@@ -30,20 +30,18 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 
 ## Carpetas principales
 
-Cada carpeta tiene su propio `README.md` con el detalle.
+Cada carpeta tiene su propio `README.md` con el detalle. El índice completo, con cuánto contenido tiene cada unidad, está en [`docs/INDICE.md`](docs/INDICE.md) (`python3 herramientas/indice.py` lo actualiza).
 
 | Carpeta | Qué tiene |
 |---|---|
 | `curriculo/` | Catálogo de cada eje (contenidos, OA, subtemas con código como `7B-ALG-EXPR-03`) y listas cerradas. |
-| `contenido/<eje>/<nivel>/<contenido>/` | Los datos: `teoria.json`, `ejercicios.json`, `items.json`. |
+| `contenido/<eje>/<nivel>/<contenido>/` | Todo lo de una unidad: `teoria.json`, `ejercicios.json`, `items.json`, `graficas.json` y `figuras/` (cada figura en TikZ para el PDF y SVG para la web). |
 | `herramientas/` | El motor (`armar_guia.py`), el validador (`validar.py`) y utilidades; `web/` exporta para la app, el diseñador y los juegos. |
-| `herramientas/fabricas/` | Las fábricas que amplían los bancos (plantillas con la respuesta calculada por código). |
+| `herramientas/fabricas/` | Las fábricas de contenido, agrupadas por función (`base/`, `figuras/`, `ampliacion/`, `habilidades/`, `evaluaciones/`, `contenidos_nuevos/`; ver su `LEEME.md`). |
 | `plantillas/` | Estilos LaTeX: `modopaes.sty` (todas las guías), `editorial.sty` y `guiatp.sty` (teórico-práctica); logos. |
 | `recetas/` | Ejemplos de receta de cada tipo de guía. |
 | `web/prototipo/` | El generador web y su catálogo. |
-| `figuras/` | Una figura por archivo (TikZ para el PDF y SVG para la web). |
 | `salida/` | Lo generado. No va a Git. |
-| `legado/` | Banco de enteros de 1° medio escrito a mano, aún sin pasar a datos. |
 | `material_original/` | Fichas `.tex` y PDF que entregó el docente, referencias y pendientes por revisar (índice en su `LEEME.md`). |
 
 ## Uso rápido

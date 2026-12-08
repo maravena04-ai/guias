@@ -34,7 +34,7 @@ Las figuras se dibujan en TikZ con los estilos de `plantillas/modopaes.sty` (blo
 7. **Plano cartesiano.** Se dibuja con `\plano{xmin}{xmax}{ymin}{ymax}`. La unidad mínima es 0,5 cm (`scale=0.5`) y el 0 no se rotula.
 8. **Tamaño.** Una figura de ejercicio cabe en 6 × 4,5 cm. Si un ejercicio pide dibujar, se entrega la cuadrícula vacía.
 
-Cada ejercicio con figura la guarda como `figuras/<código>.tex` + `.svg`. Las figuras de los ejercicios generados se calculan con los mismos datos del enunciado, así que la figura y la solución siempre coinciden.
+Cada ejercicio con figura la guarda como `<código>.tex` + `.svg` en la carpeta `figuras/` de su unidad. Las figuras de los ejercicios generados se calculan con los mismos datos del enunciado, así que la figura y la solución siempre coinciden.
 
 ## Vacíos de material
 - 2M-GEO-TRIG (razones trigonométricas): sin material.

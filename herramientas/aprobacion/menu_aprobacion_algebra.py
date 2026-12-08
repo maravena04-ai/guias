@@ -5,6 +5,12 @@ En cada sección: instrucción editable, ejercicios con solución, Aprobar o Ped
 Las decisiones quedan en la base de datos del artifact (colección "decisiones") y se leen después desde Claude.
 
 Uso (desde la raíz):  python3 herramientas/aprobacion/menu_aprobacion_algebra.py  -> salida/menu_aprobacion_algebra.html"""
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import base64
 import gzip
 import html
@@ -30,7 +36,7 @@ EMPAQUE = None
 
 def figura_img(cod):
     """Figura del repositorio (figuras/<código>.svg) como imagen incrustada; si falta el SVG, se nombra."""
-    ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figuras", cod + ".svg")
+    ruta = rutas.figura(cod, ".svg")
     if not os.path.exists(ruta):
         return f"<em>(figura {html.escape(cod)})</em>"
     if EMPAQUE is not None:

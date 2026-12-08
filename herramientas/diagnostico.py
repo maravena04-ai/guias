@@ -8,6 +8,12 @@ calidad estructural de los ítems (distractores, claves, justificaciones), repet
 Uso (desde la raíz):
     python3 herramientas/diagnostico.py [--md docs/DIAGNOSTICO_BANCO.md] [--json salida/diagnostico.json]
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import argparse
 import collections as C
 import glob
@@ -100,7 +106,7 @@ def main():
                 c["_eje"] = eje
                 catalogo[c["id"]] = c
     huellas = cargar(os.path.join(RAIZ, "curriculo", "huellas.json"))
-    figs = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(RAIZ, "figuras", "*.svg"))}
+    figs = {os.path.splitext(os.path.basename(f))[0] for f in rutas.figuras(".svg")}
 
     E, I = [], []
     for f in sorted(glob.glob(os.path.join(RAIZ, "contenido", "*", "*", "*", "ejercicios.json"))):

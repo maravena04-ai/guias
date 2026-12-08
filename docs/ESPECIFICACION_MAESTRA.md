@@ -45,7 +45,7 @@ Cada ejercicio e ítem lleva `habilidad` (**principal**, obligatoria) y puede ll
 Reglas:
 - **No hay cuotas** de 25 % por habilidad. Señal de alerta (no error): un contenido con < 5 % en alguna habilidad que su OA menciona.
 - La asignación automática por palabras clave es solo una **propuesta**; queda `habilidad_verificada: false` hasta que el docente la confirma.
-- **Revisión por criterio (06-12-2026):** `herramientas/fabricas/habilidades.py` revisó los 30.205 registros con esta tabla
+- **Revisión por criterio (06-12-2026):** `herramientas/fabricas/habilidades/habilidades.py` revisó los 30.205 registros con esta tabla
   y corrigió 11.200 (por ejemplo, los V/F de un cálculo concreto pasan a «Resolver problemas» y los problemas con
   contexto que solo piden calcular dejan de ser «Modelar»). Cada registro lleva `habilidad_revision`
   (`estado: revisada`, `anterior`) y, si corresponde, `habilidad_secundaria` («Representar» cuando los datos vienen
@@ -55,7 +55,7 @@ Reglas:
 
 ### Dificultad: estimada y medida (06-12-2026)
 
-- La dificultad B/M/A de las fábricas es una **estimación**. `herramientas/fabricas/dificultad.py` ajustó la mezcla de
+- La dificultad B/M/A de las fábricas es una **estimación**. `herramientas/fabricas/habilidades/dificultad.py` ajustó la mezcla de
   los 40 contenidos que se alejaban de 35/45/20, moviendo un nivel solo las preguntas más extremas según un puntaje de
   complejidad (900 cambios, con `dificultad_revision.anterior`). Sigue siendo una estimación.
 - La dificultad **medida** sale de `herramientas/calibrar.py`: con las respuestas de los estudiantes (CSV, una fila

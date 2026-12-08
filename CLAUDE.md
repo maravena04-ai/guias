@@ -16,7 +16,8 @@ ya no existe: todo lo que importa está en este repositorio.
 
 ## Reglas que no se rompen
 
-1. **El contenido es datos.** Ejercicios, ítems y teoría viven en `contenido/<eje>/<nivel>/<contenido>/*.json`.
+1. **El contenido es datos.** Ejercicios, ítems y teoría viven en `contenido/<eje>/<nivel>/<contenido>/*.json`, y las
+   figuras de esa unidad en su subcarpeta `figuras/` (ruta con `herramientas/rutas.py`; nunca una carpeta aparte).
    Nunca se edita un PDF ni un `.tex` generado: se corrige el JSON y se regenera.
 2. **Validar siempre:** `python3 herramientas/validar.py` debe terminar en `ERRORES: 0` antes de hacer commit.
 3. **Huellas:** lo aprobado por el docente está protegido en `curriculo/huellas.json`. Si `validar.py` reclama una
@@ -35,9 +36,11 @@ ya no existe: todo lo que importa está en este repositorio.
 
 - **Ampliar bancos sin tocar lo existente:** las preguntas nuevas se agregan con una fábrica (plantillas con la
    respuesta calculada por código, origen propio y `revision.estado: pendiente`), nunca editando ítems aprobados.
-   Las últimas son `herramientas/fabricas/graficos_complemento.py`, `ampliacion_120.py`, `figuras_ejercicios.py`
-   (ejercicios con figura en funciones) y, en geometría, `equilibrio_geo.py` (ver `docs/LEEME.md`). Las preguntas de Modelar y Argumentar vienen de
-   `modelar_argumentar.py` (plantillas `mod_*.py`); después de ella corre `dificultad.py` para rehacer la mezcla B/M/A;
+   Las fábricas están agrupadas en `herramientas/fabricas/<grupo>/` (ver su `LEEME.md`). Las últimas son
+   `ampliacion/graficos_complemento.py`, `ampliacion/ampliacion_120.py`, `figuras/figuras_ejercicios.py` (ejercicios
+   de desarrollo con figura en funciones, geometría y datos) y `ampliacion/equilibrio_geo.py` (ver `docs/LEEME.md`).
+   Las preguntas de Modelar y Argumentar vienen de `habilidades/modelar_argumentar.py` (plantillas `mod_*.py`);
+   después corre `habilidades/dificultad.py` para rehacer la mezcla B/M/A;
    después de correrlas: `figuras_svg.py <contenido>-P <contenido>-Q` y `validar.py`.
 
 ## Comandos
@@ -52,6 +55,7 @@ python3 herramientas/web/exportar_previa.py                            # datos d
 python3 herramientas/web/exportar_app.py && python3 herramientas/web/exportar_juegos.py   # datos de la app y los juegos
 python3 herramientas/publicar_biblioteca.py --destino <carpeta>         # arma la carpeta «vigente» de entrega
 python3 herramientas/calibrar.py respuestas.csv [--aplicar]            # dificultad medida con las respuestas de los estudiantes
+python3 herramientas/indice.py                                          # actualiza docs/INDICE.md (qué hay en cada carpeta)
 ```
 
 Requisitos: Python 3 (las fábricas de contenido usan además `sympy`) y LaTeX con `pdflatex`, TikZ/pgfplots e idioma español. En un entorno nuevo de
@@ -60,11 +64,13 @@ texlive-lang-spanish texlive-fonts-extra`), idealmente en el script de configura
 
 ## Dónde está cada cosa
 
-Mapa completo en [`README.md`](README.md) y [`docs/LEEME.md`](docs/LEEME.md). Lo esencial:
+Mapa completo en [`docs/INDICE.md`](docs/INDICE.md), [`README.md`](README.md) y [`docs/LEEME.md`](docs/LEEME.md). Lo esencial:
 
 - `curriculo/`: catálogos por eje (contenidos, OA, subtemas con código `7B-ALG-EXPR-03`), listas cerradas, huellas.
-- `contenido/`: los datos (`teoria.json`, `ejercicios.json`, `items.json`, `graficas.json`).
-- `herramientas/`: motor (`armar_guia.py`, `latex.py`, `editorial.py`, `guia_tp.py`), validador, fábricas de contenido.
+- `contenido/<eje>/<nivel>/<unidad>/`: todo lo de una unidad (`teoria.json`, `ejercicios.json`, `items.json`,
+  `graficas.json` y `figuras/` con cada figura en `.tex` y `.svg`). Desde el 07-12-2026 no existe la carpeta raíz `figuras/`.
+- `herramientas/`: motor (`armar_guia.py`, `latex.py`, `editorial.py`, `guia_tp.py`), validador, `rutas.py` y
+  `fabricas/` agrupadas en `base/`, `figuras/`, `ampliacion/`, `habilidades/`, `evaluaciones/` y `contenidos_nuevos/`.
 - `plantillas/`: `modopaes.sty` y `editorial.sty` (el estilo LaTeX), logos en `plantillas/logos/`.
 - `recetas/`: ejemplos de cada tipo de guía; `recetas/plataforma/usuario/` son las que pidió marcelo.
 - `web/prototipo/generador.html`: el diseñador de guías (exporta una receta JSON).
@@ -72,7 +78,8 @@ Mapa completo en [`README.md`](README.md) y [`docs/LEEME.md`](docs/LEEME.md). Lo
 - `docs/`: reglas y especificaciones; `docs/negocio/` tiene la propuesta de planes y precios.
   Lo ya usado (menús ya respondidos, migración, fábricas antiguas, `docs/historico/`) se retiró el 01-12-2026 y
   sigue en la historia de Git (ver «Limpieza del repositorio» en `docs/LEEME.md`).
-- `material_original/`: fichas `.tex` y PDF que entregó marcelo, referencias y pendientes (índice en su `LEEME.md`).
+- `material_original/`: fichas `.tex` y PDF que entregó marcelo, referencias y pendientes, incluido el banco de enteros
+  de 1° medio escrito a mano que antes estaba en `legado/` (índice en su `LEEME.md`).
 
 ## Forma de trabajo con git
 

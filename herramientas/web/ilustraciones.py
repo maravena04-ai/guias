@@ -8,6 +8,12 @@ generado, fuera de Git) y solo se recompilan cuando cambia su fuente.
 
 Uso: ilustracion(código) → [{"c": código del SVG, "p": rótulo o ""}, …] y svg(código) → texto del SVG.
 """
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_H = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)).split(_os.sep + "herramientas")[0], "herramientas")
+if _H not in _sys.path:
+    _sys.path.append(_H)
+import rutas  # noqa: E402  (dónde vive cada figura: carpeta figuras/ de su unidad)
 import hashlib
 import os
 import re
@@ -40,7 +46,7 @@ def rotulos():
 
 def piezas(cod):
     """Los dibujos de la figura, cada uno con su rótulo (o ""); None si la figura es un solo dibujo sin rótulo."""
-    ruta = os.path.join(RAIZ, "figuras", cod + ".tex")
+    ruta = rutas.figura(cod, ".tex")
     if not os.path.exists(ruta):
         return None
     t = open(ruta, encoding="utf-8").read()
