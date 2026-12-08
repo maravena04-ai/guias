@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, draw, thick] (A) at (0,0) {A};
+  \node[circle, draw, thick] (B) at (2.6,1.2) {B};
+  \node[circle, draw, thick] (C) at (5.2,0) {C};
+  \draw (A) to[bend left=3] (B);
+  \draw (A) to[bend left=17] (B);
+  \draw (B) to[bend left=-4] (C);
+  \draw (B) to[bend left=10] (C);
+  \draw (B) to[bend left=24] (C);
+  \draw (A) to[bend right=18] (C);
+  \draw (A) to[bend right=34] (C);
+\end{tikzpicture}\end{center}

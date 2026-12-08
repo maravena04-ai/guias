@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (2.1,0.825) {Bus};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (2.1,-0.825) {Metro};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n1_0_0) at (4.2,1.375) {Ruta A};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (4.2,0.825) {Ruta B};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_0_2) at (4.2,0.275) {Ruta C};
+  \draw (n0_0_0) -- (n1_0_2);
+  \node[inner sep=2pt] (n1_1_0) at (4.2,-0.275) {Ruta A};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (4.2,-0.825) {Ruta B};
+  \draw (n0_0_1) -- (n1_1_1);
+  \node[inner sep=2pt] (n1_1_2) at (4.2,-1.375) {Ruta C};
+  \draw (n0_0_1) -- (n1_1_2);
+\end{tikzpicture}\end{center}
