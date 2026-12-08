@@ -9,8 +9,8 @@ Nunca se edita un PDF ni un `.tex`: se corrige el dato y se vuelve a generar.
 
 ## Qué hay hoy
 
-- **4 ejes** (Números, Álgebra, Geometría, Datos y Azar) y **6 niveles** (7° y 8° básico, 1° a 4° medio): 66 contenidos.
-- Unos 18.200 ejercicios con solución y unos 11.100 ítems (ver «Ampliación de los bancos» en docs/LEEME.md). Cada banco tiene 120 de alternativas,
+- **4 ejes** (Números, Álgebra, Geometría, Datos y Azar) y **6 niveles** (7° y 8° básico, 1° a 4° medio): 69 contenidos.
+- Unos 23.300 ejercicios con solución y unos 14.100 ítems (ver «Ampliación de los bancos» en docs/LEEME.md). Cada banco tiene 120 de alternativas,
   20 de verdadero o falso y 10 de términos pareados.
 - Un **generador web** (`web/prototipo/generador.html`) donde el docente elige nivel, contenidos, tipo de guía,
   dificultad y colores, y exporta una especificación (receta JSON).

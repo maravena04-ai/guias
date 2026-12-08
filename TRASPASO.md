@@ -1,4 +1,4 @@
-# Traspaso del proyecto ModoPAESMate (30-11-2026)
+# Traspaso del proyecto ModoPAESMate (30-11-2026, cifras y estado al 08-12-2026)
 
 Este documento deja el proyecto listo para seguir desde **otra cuenta de Claude**. La cuenta anterior se cierra junto
 con el correo institucional, y con ella se pierden los chats, la carpeta compartida del proyecto, la memoria y las
@@ -11,14 +11,14 @@ ModoPAESMate arma material de matemática para 7° básico a 4° medio, alineado
 
 - **Guías imprimibles** en dos PDF (estudiante y docente con respuestas): teórico-prácticas, guías de ejercicios,
   alternativas (formato PAES), evaluaciones, tickets de salida, talleres y planificaciones.
-- **Un banco de contenidos** de 4 ejes (Números, Álgebra, Geometría, Datos y Azar) y 6 niveles: 66 contenidos, unos
-  18.200 ejercicios con solución y unos 11.100 ítems (alternativas, verdadero o falso, términos pareados). Todos los
-  ítems quedaron aprobados por el docente el 02-12-2026 (página «Revisión de preguntas»); quedan 247 ejercicios
-  pendientes en 2M-ALG-EXP y 2M-ALG-INV.
+- **Un banco de contenidos** de 4 ejes (Números, Álgebra, Geometría, Datos y Azar) y 6 niveles: 69 contenidos, unos
+  23.300 ejercicios con solución y unos 14.100 ítems (alternativas, verdadero o falso, términos pareados). Al
+  08-12-2026: de los ítems, 11.313 aprobados y 2.731 pendientes de revisión; de los ejercicios, unos 17.900 revisados
+  y 5.269 pendientes (son las ampliaciones posteriores al 02-12-2026; `validar.py` muestra el detalle por unidad).
 - **Un diseñador web de guías** (`web/prototipo/generador.html`): el docente elige nivel, contenidos, tipo de guía,
   cantidad, dificultad, disposición y colores, y obtiene una «receta» JSON.
 - **Un motor** (`herramientas/armar_guia.py`) que convierte la receta en los PDF.
-- **Juegos de práctica** (`web/juegos/`, todavía en el PR #6): Sala de juegos (Escalera PAES, Batalla por equipos,
+- **Juegos de práctica** (`web/juegos/`): Sala de juegos (Escalera PAES, Batalla por equipos,
   Supervivencia, Memorice, Misión semanal) y Duelo en clase.
 
 Idea central: **el contenido es datos (JSON)**; PDF, web y juegos se generan desde ahí.
@@ -50,7 +50,7 @@ python3 herramientas/armar_guia.py nivel 7B --pdf                 # fichas y ban
 python3 herramientas/armar_guia.py cambiar 7B-NUM-FRAC-E120 recetas/ejemplo_prueba.json   # reemplazos de una pregunta
 python3 herramientas/web/actualizar_conteos_generador.py          # conteos del diseñador web
 python3 herramientas/web/exportar_app.py                          # exportación para la app/web
-python3 herramientas/web/exportar_juegos.py                       # datos y figuras de los juegos (tras PR #6)
+python3 herramientas/web/exportar_juegos.py                       # datos y figuras de los juegos
 python3 herramientas/publicar_biblioteca.py --destino <carpeta>   # carpeta «vigente» completa de entrega
 ```
 
@@ -74,21 +74,15 @@ raíz del repositorio).
 - Lo aprobado está protegido por huellas (`curriculo/huellas.json`); para cambiarlo:
   `python3 herramientas/huellas.py --liberar ID`.
 
-## 5. Estado actual (30-11-2026)
+## 5. Estado actual (08-12-2026)
 
 - `main` valida con **ERRORES: 0**.
-- Los cuatro ejes y seis niveles están migrados a datos y aprobados (ver `docs/DIAGNOSTICO_BANCO.md`).
-- **Actualización del 30-11-2026 (cuenta nueva, `maravena04-ai/guias`).** El repositorio se traspasó a la cuenta
-  `maravena04-ai`. Los PR #5 y #6 ya están fusionados. Quedan abiertos, en este orden de fusión:
-
-| PR | Qué trae | Estado |
-|---|---|---|
-| #9 | Bancos de alternativas a **120 preguntas** en los 66 contenidos y figuras en las alternativas (≥40 % en las unidades con gráficos); incluye el #8, que se cierra. | Listo. 4.437 ítems nuevos con revisión pendiente; ningún ítem anterior cambia. |
-| #10 | README por carpeta, `herramientas/aprobacion/`, conteos del diseñador web. | Listo; va sobre el #9. |
-| #3 | Nuevo formato de guías de alternativas. | Conflicto de `docs/REGLAS_GUIAS.md` resuelto (sus reglas pasan a ser 19 a 22). |
-| #7 | Este traspaso. | Listo. |
-| #11 | 633 preguntas de las evaluaciones del docente (Números, Álgebra y recta). | Listo; va sobre el #7. |
-| #12 | Limpieza y orden del repositorio: bancos ordenados, se retira lo ya usado, `material_original/` por carpetas. | Listo; va sobre el #11. |
+- Los cuatro ejes y seis niveles están migrados a datos (ver `docs/DIAGNOSTICO_BANCO.md`).
+- **No hay PR abiertos.** Los PR #3, #5 a #10 y #42 a #46 están fusionados; los #11 y #12 se cerraron sin fusionar
+  (su contenido llegó por otros PR). El PR #46 (Ficha N°1) se había fusionado por error en la rama
+  `claude/orden-repo` después de que esa rama ya estaba en `main`; el PR «Ajustes de orden» lo trajo a `main`.
+- Las ramas ya fusionadas se borraron de GitHub el 08-12-2026 (se pueden restaurar desde la página de cada PR).
+- **Revisión pendiente:** 2.731 ítems y 5.269 ejercicios nuevos esperan revisión del docente.
 
 - Hilo que quedó esperando a marcelo, «Permitir elegir cantidad de ejercicios por guía»: lo único pendiente era que
   marcelo aprobara y fusionara el PR #5, y revisara las 16 preguntas nuevas con figura de semejanza (1M-GEO-SEM).
@@ -102,8 +96,9 @@ raíz del repositorio).
 
 ## 6. Pendientes y próximos pasos
 
-1. Fusionar los PR #9, #10, #3, este traspaso (#7), #11 y #12, en ese orden (y cerrar el #8, incluido en el #9).
-2. Configurar el entorno nuevo de Claude Code con LaTeX y conectar GitHub a la cuenta nueva.
+1. ~~Fusionar los PR pendientes~~ Hecho (ver sección 5).
+2. ~~Configurar el entorno nuevo de Claude Code con LaTeX y conectar GitHub a la cuenta nueva~~ Hecho.
+   Además: revisar los 2.731 ítems y 5.269 ejercicios pendientes (sección 5).
 3. ~~Volver a publicar las páginas de claude.ai~~ Hecho el 07-12-2026 desde la cuenta nueva (los enlaces del
    repositorio ya apuntan aquí):
    - Diseñador de guías: https://claude.ai/artifact/4ZKQvuEYHZrrcP5a5UGr4T (declara `downloads`)
