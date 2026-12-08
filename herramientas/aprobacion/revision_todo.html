@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisión de preguntas</title>
+<meta name="claude:search" content="Mesa de revisión para un docente de matemática: tarjetas con preguntas y ejercicios pendientes, cada una con su figura y su respuesta, para aprobar, rechazar o comentar. Carpetas por tipo, filtros por nivel, eje y contenido, y aprobación en bloque. Las decisiones se guardan en línea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +95,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;
   <select id="fNiv" aria-label="Nivel"><option value="">Todos los niveles</option></select>
   <select id="fEje" aria-label="Eje"><option value="">Todos los ejes</option></select>
   <select id="fCon" aria-label="Contenido"><option value="">Todos los contenidos</option></select>
-  <select id="fOri" aria-label="Origen"><option value="">Todo</option><option value="nuevo">Solo lo nuevo de hoy</option><option value="doc">Tus evaluaciones</option></select>
+  <select id="fOri" aria-label="Origen"><option value="">Todo</option><option value="fig">Ejercicios con figura (nuevos)</option><option value="nuevo">Modelar y argumentar (nuevos)</option><option value="doc">Tus evaluaciones</option></select>
   <select id="fEst" aria-label="Estado">
     <option value="pend">Por revisar</option><option value="">Todas</option><option value="aprobada">Aprobadas</option>
     <option value="rechazada">Rechazadas</option><option value="com">Con comentario</option>
@@ -114,7 +115,7 @@ let P = [], D = {}, FIG = {}, db = null, mostrar = 20, enPantalla = [], ultimo =
 const SECS = ["Preguntas","Ejercicios","Definiciones","Dificultad","Habilidades"];
 const INTRO = {
   Preguntas: "Preguntas de alternativas, verdadero o falso y términos pareados que faltan por revisar. Las marcadas «Nuevo» son las de modelar y de «detecta el error» agregadas hoy. Toca «Ver respuesta» para ver la clave y el error de cada alternativa.",
-  Ejercicios: "Ejercicios de desarrollo pendientes. Los marcados «Nuevo» están en las secciones «Modelar situaciones» y «Detecta el error» de cada banco. Toca «Ver respuesta» para ver la solución.",
+  Ejercicios: "Ejercicios de desarrollo pendientes. Los marcados «Con figura · nuevo» son los que se responden mirando una gráfica o un dibujo (funciones, triángulos y tablas y gráficos); elige «Ejercicios con figura (nuevos)» en el filtro de origen para ver solo esos. Toca «Ver respuesta» para ver la solución.",
   Definiciones: "Cada recuadro de teoría como sale en las guías: primero la frase que define, después la fórmula y al final qué es cada letra. Si apruebas, queda como texto revisado por ti.",
   Dificultad: "Preguntas y ejercicios a los que cambié el nivel de dificultad para cumplir la mezcla 35 % básica, 45 % media y 20 % avanzada. Si rechazas, vuelve al nivel anterior.",
   Habilidades: "Un resumen por tema de la habilidad que quedó en cada pregunta (resolver problemas, representar, modelar, argumentar), con ejemplos. Si apruebas, la habilidad de todo el tema queda confirmada por ti."
@@ -186,6 +187,7 @@ function tarjeta(p){
   const meta = el("div","meta");
   if (p.doc) meta.append(el("span","tuya","Tu evaluación"));
   if (p.nuevo) meta.append(el("span","nuevo","Nuevo"));
+  if (p.fn) meta.append(el("span","nuevo","Con figura · nuevo"));
   meta.append(el("span","n", p.tipo || p.sec));
   [p.niv, p.tema, p.sub, DIF[p.dif], p.hab].forEach(t => t && meta.append(el("span",null,t)));
   c.append(meta);
@@ -210,7 +212,7 @@ function tarjeta(p){
 function filtrados(){
   const n = $("#fNiv").value, e = $("#fEje").value, s = $("#fEst").value, o = $("#fOri").value, co = $("#fCon").value;
   return P.filter(p => p.sec === SEC && (!n || p.niv === n) && (!e || p.eje === e) && (!co || p.cod === co) &&
-    (!o || (o === "doc" ? !!p.doc : !!p.nuevo)) &&
+    (!o || (o === "doc" ? !!p.doc : o === "fig" ? !!p.fn : !!p.nuevo)) &&
     (s === "" ? true : s === "pend" ? pendiente(p) : s === "com" ? !!D[p.k]?.comentario : D[p.k]?.estado === s));
 }
 function render(){
@@ -281,6 +283,7 @@ NIV.forEach(n => $("#fNiv").append(new Option(n,n))); EJE.forEach(e => $("#fEje"
   try { D = JSON.parse(localStorage.getItem("revtodo") || "{}") || {}; } catch(e) { D = {}; }
   try { P = await (await fetch("plantillas.json")).json(); } catch(e) { $("#lista").textContent = "No se pudo cargar la revisión."; return; }
   const claves = new Set(P.map(p => p.k));
+  if (location.hash === "#figuras-nuevas") { SEC = "Ejercicios"; $("#fOri").value = "fig"; }
   cifras(); contenidos(); render();
   const tiempo = setTimeout(() => aviso("Sin conexión al guardado en línea: tus decisiones quedan en este navegador."), 10000);
   try {

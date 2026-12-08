@@ -1,0 +1,22 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \draw[gray!30, very thin] (0,0.00) -- (5.60,0.00); \node[left, font=\small] at (0,0.00) {$0\%$};
+  \draw[gray!30, very thin] (0,0.80) -- (5.60,0.80); \node[left, font=\small] at (0,0.80) {$25\%$};
+  \draw[gray!30, very thin] (0,1.60) -- (5.60,1.60); \node[left, font=\small] at (0,1.60) {$50\%$};
+  \draw[gray!30, very thin] (0,2.40) -- (5.60,2.40); \node[left, font=\small] at (0,2.40) {$75\%$};
+  \draw[gray!30, very thin] (0,3.20) -- (5.60,3.20); \node[left, font=\small] at (0,3.20) {$100\%$};
+  \draw (0.00,0.07) -- (0.00,-0.07) node[below, font=\small] {$40$};
+  \draw (1.12,0.07) -- (1.12,-0.07) node[below, font=\small] {$45$};
+  \draw (2.24,0.07) -- (2.24,-0.07) node[below, font=\small] {$50$};
+  \draw (3.36,0.07) -- (3.36,-0.07) node[below, font=\small] {$55$};
+  \draw (4.48,0.07) -- (4.48,-0.07) node[below, font=\small] {$60$};
+  \draw (5.60,0.07) -- (5.60,-0.07) node[below, font=\small] {$65$};
+  \draw[azul, line width=1.1pt] (0.00,0.00) -- (1.12,0.64) -- (2.24,1.60) -- (3.36,2.40) -- (4.48,2.88) -- (5.60,3.20);
+  \fill[azul] (0.00,0.00) circle (1.8pt);
+  \fill[azul] (1.12,0.64) circle (1.8pt);
+  \fill[azul] (2.24,1.60) circle (1.8pt);
+  \fill[azul] (3.36,2.40) circle (1.8pt);
+  \fill[azul] (4.48,2.88) circle (1.8pt);
+  \fill[azul] (5.60,3.20) circle (1.8pt);
+  \draw[-latex] (0,0) -- (5.90,0) node[below left, yshift=-12pt, font=\small] {Masa (kg)};
+  \draw[-latex] (0,0) -- (0,3.50) node[above, font=\small] {Porcentaje acumulado};
+\end{tikzpicture}\end{center}

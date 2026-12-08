@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from revision_preguntas import DEST, EJE, FIG, NIV, ORDEN_NIV, RAIZ, catalogo, tarjeta, texto  # noqa: E402
 
 DIF = {"B": "Básica", "M": "Media", "A": "Avanzada"}
-ORIGEN_EJ = {"modelar_argumentar": "Modelar y argumentar (nuevo)", "ampliacion": "Ampliación", "variedad": "Variedad",
+ORIGEN_EJ = {"modelar_argumentar": "Modelar y argumentar (nuevo)", "figuras_ejercicios": "Con figura (nuevo, 07-12-2026)", "ampliacion": "Ampliación", "variedad": "Variedad",
              "completar": "Completar", "equilibrar": "Equilibrar"}
 SECS = ["Preguntas", "Ejercicios", "Definiciones", "Dificultad", "Habilidades"]
 
@@ -84,6 +84,7 @@ def main():
             c.update({"sub": nom.get(e.get("subtema"), e.get("subtema")), "dif": e.get("dificultad"), "hab": e.get("habilidad"),
                       "ins": texto(e.get("instruccion", "")), "en": FIG.sub(" ", en).strip(), "sol": texto(e.get("solucion", "")),
                       "fig": fs[0] if fs else None, "tipo": "Ejercicio", "nuevo": e.get("origen") == "modelar_argumentar",
+                      "fn": e.get("origen") == "figuras_ejercicios",
                       "ej": ORIGEN_EJ.get(e.get("origen") if isinstance(e.get("origen"), str) else "", "Banco") + " · " + e["id"]})
             out.append(c)
             figura(c)

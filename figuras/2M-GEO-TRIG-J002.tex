@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (C) at (1.6,2.771); \coordinate (H) at (1.6,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw[dashed] (C) -- (H);
+\recto{B}{H}{C};
+\node[inner sep=1pt] at (-0.26,-0.15) {$A$}; \node[inner sep=1pt] at (3.46,-0.15) {$B$}; \node[inner sep=1pt] at (1.6,3.071) {$C$};
+\node[below] at (H) {$H$};
+\pic[angx=7mm, "$60^\circ$"] {angle = H--A--C};
+\pic[angx=9mm, "$30^\circ$"] {angle = A--C--H};
+\node[left] at ($(A)!0.5!(C)$) {$4$};
+\end{tikzpicture}\end{center}

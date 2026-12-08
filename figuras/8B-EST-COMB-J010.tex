@@ -1,0 +1,21 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[circle, fill, inner sep=1.2pt] (r) at (0,0) {};
+  \node[inner sep=2pt] (n0_0_0) at (2.1,1.1) {Pollo};
+  \draw (r) -- (n0_0_0);
+  \node[inner sep=2pt] (n0_0_1) at (2.1,0) {Carne};
+  \draw (r) -- (n0_0_1);
+  \node[inner sep=2pt] (n0_0_2) at (2.1,-1.1) {Pescado};
+  \draw (r) -- (n0_0_2);
+  \node[inner sep=2pt] (n1_0_0) at (4.2,1.375) {Arroz};
+  \draw (n0_0_0) -- (n1_0_0);
+  \node[inner sep=2pt] (n1_0_1) at (4.2,0.825) {Puré};
+  \draw (n0_0_0) -- (n1_0_1);
+  \node[inner sep=2pt] (n1_1_0) at (4.2,0.275) {Arroz};
+  \draw (n0_0_1) -- (n1_1_0);
+  \node[inner sep=2pt] (n1_1_1) at (4.2,-0.275) {Puré};
+  \draw (n0_0_1) -- (n1_1_1);
+  \node[inner sep=2pt] (n1_2_0) at (4.2,-0.825) {Arroz};
+  \draw (n0_0_2) -- (n1_2_0);
+  \node[inner sep=2pt] (n1_2_1) at (4.2,-1.375) {Puré};
+  \draw (n0_0_2) -- (n1_2_1);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (A) at (0,0); \coordinate (B) at (3.537,0); \coordinate (C) at (2.643,2.339);
+\draw[line width=2.2pt, gray!50] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.281,-0.106) {$A$}; \node[inner sep=1pt] at (3.802,-0.14) {$B$}; \node[inner sep=1pt] at (2.749,2.62) {$C$};
+\node[font=\small, fill=white, inner sep=1pt] at ($(A)!0.5!(B)$) {calle 1};
+\node[font=\small, fill=white, inner sep=1pt, rotate=0] at ($(B)!0.5!(C)$) {calle 2};
+\node[font=\small, fill=white, inner sep=1pt] at ($(C)!0.5!(A)$) {calle 3};
+\end{tikzpicture}\end{center}

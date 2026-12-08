@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1, font=\footnotesize]
+  \node[font=\bfseries] at (0,2.3) {Urna 1};
+    \draw[thick] (-1.6,1.9) -- (-1.6,0) arc[start angle=180, end angle=360, x radius=1.6, y radius=0.5] -- (1.6,1.9);
+  \draw[fill=rojo!45] (-1.25,0.05) circle (0.21); \node[font=\scriptsize] at (-1.25,0.05) {R};
+  \draw[fill=rojo!45] (-0.75,0.05) circle (0.21); \node[font=\scriptsize] at (-0.75,0.05) {R};
+  \draw[fill=rojo!45] (-0.25,0.05) circle (0.21); \node[font=\scriptsize] at (-0.25,0.05) {R};
+  \draw[fill=rojo!45] (0.25,0.05) circle (0.21); \node[font=\scriptsize] at (0.25,0.05) {R};
+  \draw[fill=azul!45] (0.75,0.05) circle (0.21); \node[font=\scriptsize] at (0.75,0.05) {A};
+  \draw[fill=azul!45] (1.25,0.05) circle (0.21); \node[font=\scriptsize] at (1.25,0.05) {A};
+  \begin{scope}[shift={(4,0)}]
+  \node[font=\bfseries] at (0,2.3) {Urna 2};
+    \draw[thick] (-1.6,1.9) -- (-1.6,0) arc[start angle=180, end angle=360, x radius=1.6, y radius=0.5] -- (1.6,1.9);
+  \draw[fill=rojo!45] (-1.25,0.05) circle (0.21); \node[font=\scriptsize] at (-1.25,0.05) {R};
+  \draw[fill=rojo!45] (-0.75,0.05) circle (0.21); \node[font=\scriptsize] at (-0.75,0.05) {R};
+  \draw[fill=rojo!45] (-0.25,0.05) circle (0.21); \node[font=\scriptsize] at (-0.25,0.05) {R};
+  \draw[fill=azul!45] (0.25,0.05) circle (0.21); \node[font=\scriptsize] at (0.25,0.05) {A};
+  \draw[fill=azul!45] (0.75,0.05) circle (0.21); \node[font=\scriptsize] at (0.75,0.05) {A};
+  \end{scope}
+\end{tikzpicture}\end{center}

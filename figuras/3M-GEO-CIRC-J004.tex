@@ -1,0 +1,15 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\draw (0,0) circle (1.6);
+\coordinate (A) at (-1.386,0.8); \coordinate (B) at (1.504,-0.547); \coordinate (C) at (0.547,1.504); \coordinate (D) at (-1.028,-1.226); \coordinate (P) at (-0.183,0.239);
+\draw (A) -- (B) (C) -- (D);
+\fill (P) circle (1.3pt);
+\node[inner sep=1pt] at (-1.645,0.95) {$A$};
+\node[inner sep=1pt] at (1.785,-0.65) {$B$};
+\node[inner sep=1pt] at (0.65,1.785) {$C$};
+\node[inner sep=1pt] at (-1.221,-1.455) {$D$};
+\node[below right] at (P) {$P$};
+\node[above, font=\small] at ($(A)!0.5!(P)$) {$6$};
+\node[above, font=\small] at ($(P)!0.5!(B)$) {$4$};
+\node[right, font=\small] at ($(C)!0.5!(P)$) {$3$};
+\node[right, font=\small] at ($(P)!0.5!(D)$) {$x$};
+\end{tikzpicture}\end{center}

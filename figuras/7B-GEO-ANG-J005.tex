@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (O) at (0,0); \coordinate (A) at (2.4,0); \coordinate (B) at (1.719,1.675); \coordinate (C) at (0,2.4);
+\draw (O) -- (A);
+\node[inner sep=1pt] at (2.7,0) {$A$};
+\draw (O) -- (B);
+\node[inner sep=1pt] at (1.934,1.884) {$B$};
+\draw (O) -- (C);
+\node[inner sep=1pt] at (0,2.7) {$C$};
+\fill (O) circle (1.3pt);\node[inner sep=1pt] at (-0.226,-0.226) {$O$};
+\pic[angx=9mm, "$44^\circ\,15'$"] {angle = A--O--B};
+\pic[angx=12mm, "$x$"] {angle = B--O--C};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[geo, scale=1]
+\coordinate (O) at (0,0); \coordinate (A) at (2.6,0); \coordinate (B) at (-0.451,2.561); \coordinate (C) at (-2.6,0);
+\draw (A) -- (C); \draw (O) -- (B);
+\pic[angx=9mm, "$(2x+26)^\circ$"] {angle = A--O--B};
+\pic[angx=12mm, "$(x+43)^\circ$"] {angle = B--O--C};
+\node[inner sep=1pt] at (2.9,0) {$A$};
+\node[inner sep=1pt] at (-2.9,0) {$C$};
+\node[below] at (0,0) {$O$};
+\end{tikzpicture}\end{center}

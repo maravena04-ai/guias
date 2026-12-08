@@ -1,0 +1,16 @@
+\begin{center}\begin{tikzpicture}[geo]
+\begin{scope}[scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (2.588,2.171);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.283,-0.099) {$A$}; \node[inner sep=1pt] at (3.871,-0.128) {$B$}; \node[inner sep=1pt] at (2.69,2.453) {$C$};
+\pic[angx, "$40^\circ$"] {angle = B--A--C};
+\pic[angx, "$65^\circ$"] {angle = C--B--A};
+\end{scope}
+\begin{scope}[shift={(4.4,0)}]
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (2.588,2.171);
+\draw (A) -- (B) -- (C) -- cycle;
+\node[inner sep=1pt] at (-0.283,-0.099) {$D$}; \node[inner sep=1pt] at (3.871,-0.128) {$E$}; \node[inner sep=1pt] at (2.69,2.453) {$F$};
+\pic[angx, "$40^\circ$"] {angle = B--A--C};
+\pic[angx, "$75^\circ$"] {angle = A--C--B};
+\end{scope}
+\end{tikzpicture}\end{center}
