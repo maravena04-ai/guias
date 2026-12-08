@@ -67,7 +67,8 @@ __CSS__
 <select id="pri" aria-label="Prioridad"><option value="">Todas las prioridades</option><option value="1">Prioridad 1 (revisar primero)</option><option value="2">Prioridad 2</option><option value="3">Prioridad 3</option></select>
 <select id="ver" aria-label="Mostrar"><option value="">Sin decidir y decididas</option><option value="pend">Solo sin decidir</option></select>
 <button id="todas" style="padding:9px 14px;border-radius:8px;border:1px solid #2e7d32;background:#fff;color:#2e7d32;min-height:44px;cursor:pointer">✓ Aprobar todas las de esta lista</button>
-<button class="prin" id="bajar">Descargar decisiones</button></div>
+<button class="prin" id="bajar">Descargar decisiones</button>
+<button id="todo" style="padding:9px 14px;border-radius:8px;border:0;background:#2e7d32;color:#fff;min-height:44px;cursor:pointer">✓✓ Aprobar todo y descargar</button></div>
 <p class="cont" id="cuenta"></p></header>
 <main id="lista"><p class="aviso">Cargando…</p></main>
 <script>
@@ -105,6 +106,13 @@ $("todas").onclick=()=>{const qs=[...document.querySelectorAll("#lista .q")].fil
   if(!confirm(`¿Aprobar las ${qs.length} preguntas sin decidir de esta lista? Las rechazadas no cambian.`))return;
   qs.forEach(q=>{const id=q.dataset.id;(DEC[id]=DEC[id]||{}).d="aprobado";q.className="q aprobado";q.querySelector(".si").setAttribute("aria-pressed","true");q.querySelector(".no").setAttribute("aria-pressed","false")});
   guarda();cuenta()};
+// «Aprobar todo» (pedido del docente, 08-12-2026): en un clic aprueba todas las preguntas sin decidir de todos los
+// contenidos (las rechazadas no cambian) y descarga el archivo de decisiones.
+$("todo").onclick=async()=>{const total=INDICE.reduce((a,c)=>a+c.n,0);
+  if(!confirm(`¿Aprobar todas las preguntas sin decidir de todos los contenidos (hasta ${total})? Las que marcaste «Rechazar» no cambian. Después se descarga el archivo de decisiones.`))return;
+  $("cuenta").textContent="Aprobando…";let n=0;
+  for(const c of INDICE){const d=await datos(c.c);for(const x of d.q){const v=DEC[x.id]=DEC[x.id]||{};if(!v.d){v.d="aprobado";n++}}}
+  guarda();await pinta();cuenta();$("cuenta").textContent=`${n} preguntas aprobadas. `+$("cuenta").textContent;$("bajar").click()};
 $("bajar").onclick=async()=>{const filas=[["id","decision","observacion"]].concat(Object.entries(DEC).filter(([k,v])=>v.d||v.o).map(([k,v])=>[k,v.d||"",v.o||""]));
   const csv=filas.map(f=>f.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");const nombre="decisiones_revision.csv";
   try{const dl=window.claude&&await window.claude.use("downloads");if(dl){await dl.save({filename:nombre,data:csv});$("cuenta").textContent="Decisiones descargadas.";return}}catch(e){}
