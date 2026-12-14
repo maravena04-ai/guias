@@ -1940,8 +1940,8 @@
    "dificultad": "B",
    "instruccion": "Descompón el cuerpo en pirámides, conos, prismas y cilindros, y suma o resta sus volúmenes.",
    "instruccion_original": "Descompón el cuerpo en pirámides, conos, prismas y cilindros, y suma o resta sus volúmenes.",
-   "enunciado": "Un trompo está formado por un cono de radio $2$ cm y altura $3$ cm. ¿Cuál es su volumen?",
-   "solucion": "$\\ro{4\\pi\\approx12{,}56}$ cm$^3$",
+   "enunciado": "Un trompo está formado por un cono de radio $2$ cm y altura $3$ cm unido por la base a una semiesfera de radio $2$ cm. ¿Cuál es su volumen?",
+   "solucion": "$V=\\dfrac{\\pi\\cdot2^2\\cdot3}{3}+\\dfrac{2}{3}\\pi\\cdot2^3=4\\pi+\\dfrac{16}{3}\\pi=\\ro{\\dfrac{28}{3}\\pi\\approx29{,}31}$ cm$^3$",
    "verificado": true,
    "seccion": 6,
    "habilidad": "Resolver problemas",
@@ -1990,7 +1990,7 @@
    "dificultad": "B",
    "instruccion": "Descompón el cuerpo en pirámides, conos, prismas y cilindros, y suma o resta sus volúmenes.",
    "instruccion_original": "Descompón el cuerpo en pirámides, conos, prismas y cilindros, y suma o resta sus volúmenes.",
-   "enunciado": "Un lápiz es un cilindro de radio $0{,}4$ cm y $15$ cm con una punta cónica de $2$ cm. ¿Qué volumen tiene la punta?",
+   "enunciado": "Un lápiz es un cilindro de radio $0{,}4$ cm y $15$ cm de largo (sin contar la punta), con una punta cónica de $2$ cm de altura. ¿Qué volumen tiene la punta?",
    "solucion": "$\\dfrac{0{,}16\\pi\\cdot2}{3}\\approx\\ro{0{,}33}$ cm$^3$",
    "verificado": true,
    "seccion": 6,
@@ -6630,9 +6630,10 @@
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "revision": {
-    "estado": "aprobado",
+    "estado": "rechazado",
     "fecha": "2026-12-08",
-    "obs": "Aprobado por el docente en la página de revisión (08-12-2026)"
+    "obs": "Aprobado por el docente en la página de revisión (08-12-2026)",
+    "nota": "B: repite el ejemplo de T5 (3 conos = 1 cilindro). Revisión 1° medio geometría (14-12-2026)."
    },
    "habilidad_secundaria": "Argumentar",
    "habilidad_revision": {
@@ -6888,8 +6889,8 @@
    "actividad": "detecta_el_error",
    "dificultad": "M",
    "instruccion": "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
-   "enunciado": "Agustín respondió la pregunta «Un lápiz es un cilindro de radio $0{,}4$ cm y largo $15$ cm, con punta cónica de altura $1{,}5$ cm. ¿Cuál es su volumen?» y obtuvo $7{,}44\\pi$ cm$^3$.",
-   "solucion": "Multiplica todo por $3$. La respuesta correcta es \\ro{$2{,}48\\pi$ cm$^3$}.",
+   "enunciado": "Agustín respondió la pregunta «Un lápiz es un cilindro de radio $0{,}4$ cm y largo $15$ cm (sin contar la punta), con punta cónica de altura $1{,}5$ cm. ¿Cuál es su volumen?» y obtuvo $2{,}64\\pi$ cm$^3$.",
+   "solucion": "Olvidó dividir por $3$ el volumen de la punta: $0{,}16\\pi\\cdot1{,}5=0{,}24\\pi$ en vez de $0{,}08\\pi$. Cilindro $0{,}16\\pi\\cdot15=2{,}4\\pi$; total \\ro{$2{,}48\\pi$ cm$^3$}.",
    "verificado": true,
    "seccion": 14,
    "origen": "modelar_argumentar",
@@ -7184,6 +7185,34 @@
     "fecha": "2026-12-08",
     "obs": "Aprobado por el docente en la página de revisión (08-12-2026)"
    }
+  },
+  {
+   "id": "1M-GEO-CONO-E283",
+   "subtema": "1M-GEO-CONO-06",
+   "actividad": "desafio",
+   "dificultad": "A",
+   "instruccion": "Desafío: diseña el cuerpo, calcula y justifica tu respuesta.",
+   "instruccion_original": "Desafío: diseña el cuerpo, calcula y justifica tu respuesta.",
+   "enunciado": "A un cilindro macizo de radio $3$ cm y altura $8$ cm se le hace un hueco cónico de radio $3$ cm y altura $4$ cm en una de sus bases. ¿Cuánto volumen queda? ¿Cambia el área exterior respecto del cilindro? Explica.",
+   "solucion": "$V=\\pi\\cdot9\\cdot8-\\dfrac{\\pi\\cdot9\\cdot4}{3}=72\\pi-12\\pi=\\ro{60\\pi\\approx188{,}4}$ cm$^3$. El área sí cambia: se quita un círculo de la base ($9\\pi$) y se agrega el manto del cono ($\\pi\\cdot3\\cdot5=15\\pi$): aumenta en \\ro{$6\\pi$} cm$^2$.",
+   "verificado": true,
+   "seccion": 12,
+   "origen": "revision_14_12",
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": ""
+   },
+   "habilidad_secundaria": "Argumentar",
+   "habilidad_revision": {
+    "estado": "revisada",
+    "criterio": "ESPECIFICACION_MAESTRA §3",
+    "fecha": "2026-12-06",
+    "anterior": "Argumentar"
+   },
+   "prioridad": true
   }
  ]
 }
