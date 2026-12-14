@@ -1035,13 +1035,16 @@ function pvElige(pool,n,dif,r,geo){
 // Instrucción maestra (13-12-2026), sección 2: los ejercicios de una temática de la teórico-práctica van en puestos fijos.
 // 1 cálculo directo ●○○ · 2 cálculo con un paso más ●○○ · 3 análisis de error · 4 justificar · 5 modelación en contexto ·
 // 6 desafío. Con otra cantidad: más puestos 2 a 5 antes del desafío. Si el banco no tiene ese tipo, va el más cercano en dificultad.
+const PV_J=/justific|explica|verdadero o falso|¿es (siempre )?(cierto|posible|correcto)|¿tiene razón|decide si|¿por qué|argumenta|contraejemplo/i,
+  PV_CTX=/\b(compr|pag|cuesta|\$\d|tiene|kg|km|litros?|metros|cm|personas|estudiantes|curso|tienda|precio|días|horas)/i,pvT=x=>(x.instruccion||"")+" "+x.enunciado;
+// mismos criterios que herramientas/fabricas/habilidades/puestos.py
 const PV_PUESTOS=[
   [x=>x.actividad==="practica"&&x.dificultad==="B","B"],
-  [x=>["practica","numero_que_falta","representacion","calculo_mental"].includes(x.actividad)&&x.dificultad!=="A","B"],
+  [x=>["practica","numero_que_falta","representacion","calculo_mental"].includes(x.actividad)&&x.dificultad!=="A"&&!PV_J.test(pvT(x)),"B"],
   [x=>x.actividad==="detecta_el_error","M"],
-  [x=>x.habilidad==="Argumentar"&&x.actividad!=="detecta_el_error","M"],
-  [x=>x.actividad==="problema_rutinario","M"],
-  [x=>x.actividad==="desafio"||x.actividad==="problema_no_rutinario","A"]];
+  [x=>x.actividad!=="detecta_el_error"&&(x.habilidad==="Argumentar"||PV_J.test(pvT(x))),"M"],
+  [x=>x.actividad==="problema_rutinario"||x.habilidad==="Modelar"||(x.enunciado.length>90&&PV_CTX.test(x.enunciado)),"M"],
+  [x=>["desafio","problema_no_rutinario"].includes(x.actividad)||(x.dificultad==="A"&&["Argumentar","Modelar","Resolver problemas"].includes(x.habilidad)&&x.enunciado.length>70),"A"]];
 function pvPuestos(pool,n,r){const out=[],P=PV_PUESTOS,lista=[];
   for(let k=0;k<Math.min(5,n-1);k++)lista.push(P[[0,2,4,3,1][k]]);for(let k=5;k<n-1;k++)lista.push(P[1+(k-5)%4]);if(n>0)lista.push(P[5]);
   const pos=x=>lista.indexOf(x);// orden de salida: el de la tabla
