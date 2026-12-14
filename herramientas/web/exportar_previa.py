@@ -151,6 +151,10 @@ def main():
         if os.path.exists(os.path.join(d, "teoria_ampliada.json")):
             ta = json.load(open(os.path.join(d, "teoria_ampliada.json"), encoding="utf-8"))
             datos["teoA"] = [recorta(b, CAMPOS_TEOA) for b in ta["bloques"]]
+            for b in datos["teoA"]:  # «$=36$» suelto va en la línea del paso anterior, como en el PDF
+                for e in b.get("ejemplos", []):
+                    if e.get("pasos"):
+                        e["pasos"] = E.unir_pasos(e["pasos"])
             con_defs = {b["subtema"] for b in ta["bloques"] if b.get("definiciones")}
             # como en el PDF: el «En resumen» del bloque base no va si hay definiciones o si es redundante
             for b, b0 in zip(datos.get("teo", []), te["bloques"] if os.path.exists(os.path.join(d, "teoria.json")) else []):
