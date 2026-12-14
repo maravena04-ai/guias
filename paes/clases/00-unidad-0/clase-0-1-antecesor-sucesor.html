@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidad 0 · Clase 0.1: antecesor, sucesor y consecutivos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Unidad 0 · Clase 0.1</span>
+  <h1>Antecesor, sucesor<br>y consecutivos</h1>
+  <p>Avanza con las flechas, el teclado o deslizando. En varias diapositivas te toca a ti.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Definición</span>
+  <h2>Uno antes, uno después</h2>
+  <p>El <b>antecesor</b> de un número es el que viene justo antes: <b>n − 1</b>. El <b>sucesor</b> es el que viene justo después: <b>n + 1</b>. Mueve el control y míralos en la recta.</p>
+  <div class="recta" id="r1"></div>
+  <input type="range" id="s1" min="1" max="19" value="7" aria-label="Número">
+  <p class="big mono" id="m1" style="text-align:center"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tu turno</span>
+  <h2>Piensa antes de tocar</h2>
+  <p>Toca cada tarjeta para revisar tu respuesta.</p>
+  <div class="grid">
+    <button class="flip"><span>Antecesor de 1.000</span><span class="r cero">999</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sucesor de 9.999</span><span class="r cero">10.000</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Antecesor del antecesor de 50</span><span class="r cero">48</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sucesor de n + 3</span><span class="r cero">n + 4</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Consecutivos</span>
+  <h2>Números que van seguidos</h2>
+  <div class="dos">
+    <div class="forma"><h3>CONSECUTIVOS</h3><p class="big mono">n, n + 1, n + 2</p><p>Ej.: 14, 15, 16</p></div>
+    <div class="forma"><h3>PARES CONSECUTIVOS</h3><p class="big mono">2n, 2n + 2, 2n + 4</p><p>Ej.: 14, 16, 18</p></div>
+    <div class="forma"><h3>IMPARES CONSECUTIVOS</h3><p class="big mono">2n + 1, 2n + 3, 2n + 5</p><p>Ej.: 15, 17, 19</p></div>
+  </div>
+  <p style="margin-top:16px">Entre pares (o impares) consecutivos hay una distancia de <b>2</b>, no de 1.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Varias formas</span>
+  <h2>Tres consecutivos suman 48. ¿Cuáles son?</h2>
+  <div class="dos">
+    <div class="forma paso"><h3>FORMA 1 · REPARTIR</h3><p>Si fueran iguales, cada uno sería 48 : 3 = 16. Como van seguidos, quedan uno antes y uno después: <b>15, 16, 17</b>.</p></div>
+    <div class="forma paso"><h3>FORMA 2 · ECUACIÓN</h3><p class="mono">n + (n + 1) + (n + 2) = 48<br>3n + 3 = 48<br>3n = 45 → n = 15</p><p>Son <b>15, 16, 17</b>.</p></div>
+    <div class="forma paso"><h3>FORMA 3 · DESDE EL DEL MEDIO</h3><p class="mono">(m − 1) + m + (m + 1) = 3m = 48 → m = 16</p><p>La cuenta es más corta: <b>15, 16, 17</b>.</p></div>
+  </div>
+  <div><button class="btnP" data-pasos>Ver una forma</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Analiza</span>
+  <h2>¿Por qué la suma da siempre un múltiplo de 3?</h2>
+  <p>Elige el primero de tres consecutivos:</p>
+  <input type="range" id="s2" min="1" max="40" value="5" aria-label="Primer número">
+  <p class="big mono" id="m2" style="text-align:center"></p>
+  <p>Con la forma 3 se ve: la suma es <b>3 veces el del medio</b>. Por eso siempre es múltiplo de 3.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>No confundas los saltos</h2>
+  <div class="card mal"><p class="big mono">“Tres consecutivos: n, n + 2, n + 4” ✗</p><p>Esos son pares o impares consecutivos, que van de 2 en 2.</p></div>
+  <div class="card bien paso" style="margin-top:12px"><p class="big mono">n, n + 1, n + 2 ✓</p><p>Los consecutivos van de 1 en 1.</p></div>
+  <div class="card mal paso" style="margin-top:12px"><p class="big mono">“El antecesor de n es n + 1” ✗ → es n − 1 ✓</p><p>Antecesor: el de antes. Sucesor: el de después.</p></div>
+  <div><button class="btnP" data-pasos>Ver explicación</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si n es un número natural mayor que 1, ¿qué expresión representa la suma del antecesor y el sucesor de n?</p>
+  <div class="quiz" data-exp="(n − 1) + (n + 1) = 2n: el −1 y el +1 se cancelan. Pruébalo con n = 5: 4 + 6 = 10 = 2 · 5.">
+    <button class="alt" data-k="0"><b>A)</b>2n + 1</button>
+    <button class="alt" data-k="1"><b>B)</b>2n</button>
+    <button class="alt" data-k="0"><b>C)</b>n²</button>
+    <button class="alt" data-k="0"><b>D)</b>2n − 1</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Antecesor: <b>n − 1</b>. Sucesor: <b>n + 1</b>.</p></div>
+    <div class="card"><p class="big">2</p><p>Consecutivos van de 1 en 1; <b>pares o impares consecutivos, de 2 en 2</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Con tres consecutivos, <b>parte desde el del medio</b>: la cuenta se acorta.</p></div>
+  </div>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const w1=recta($("r1"),0,20,null,1);
+function v1(){const n=+$("s1").value;marca(w1,n-1,0,20,"a","var(--pos)");marca(w1,n,0,20,"b","var(--ac2)");marca(w1,n+1,0,20,"c","var(--ac)");
+  $("m1").innerHTML='<span class="pos">'+(n-1)+'</span> ← <span class="cero">'+n+'</span> → <span style="color:var(--ac)">'+(n+1)+'</span>';}
+$("s1").oninput=v1;v1();
+function v2(){const n=+$("s2").value,s=3*n+3;$("m2").innerHTML=n+" + "+(n+1)+" + "+(n+2)+" = "+s+" = 3 · <span class=\"cero\">"+(n+1)+"</span>"}
+$("s2").oninput=v2;v2();
+</script>
+</body>
+</html>

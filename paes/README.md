@@ -3,6 +3,8 @@
 Esta carpeta guarda todo lo de la pestaña **PAES** del diseñador, separado del generador de guías.
 Los problemas PAES son de otro tipo y no se mezclan con las guías de problemas tipo.
 
+- `clases/comun/`: estilo y motor compartidos de las presentaciones (navegación, recta numérica, preguntas).
+- `clases/00-unidad-0/`: presentaciones interactivas de la unidad 0 de conceptos básicos (clases 0.1 a 0.5).
 - `clases/`: una carpeta por clase de la secuencia de preparación PAES M1 (temario DEMRE).
   - `01-numeros-enteros/tema1-recta-orden-valor-absoluto.html`: presentación interactiva del tema 1
     (recta numérica, orden y valor absoluto). Se abre en cualquier navegador; se avanza con flechas o deslizando.
