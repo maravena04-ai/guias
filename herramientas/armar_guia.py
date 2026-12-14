@@ -384,6 +384,8 @@ def _muestra_base(cand, n, rng, vistos):
     queda más corta y se avisa."""
     cand = list(cand)
     rng.shuffle(cand)
+    # lo marcado como prioridad (casos que el docente pidió cubrir: R35, 13-12-2026) entra primero
+    cand.sort(key=lambda r: not r.get("prioridad"))
     out = []
     for tope in range(1, MAX_POR_GRUPO + 1):
         for r in cand:
