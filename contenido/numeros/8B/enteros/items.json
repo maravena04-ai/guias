@@ -5664,14 +5664,14 @@
    "alternativas": [
     "Da el precio de compra por polera.",
     "Reparte solo la ganancia.",
-    "Cuenta un minuto menos.",
+    "Multiplica en vez de dividir.",
     "Suma mal la ganancia."
    ],
    "clave": "D",
    "errores": {
     "A": "le atribuye un error que no cometió: «Da el precio de compra por polera»",
     "B": "le atribuye un error que no cometió: «Reparte solo la ganancia»",
-    "C": "le atribuye un error que no cometió: «Cuenta un minuto menos»"
+    "C": "le atribuye un error que no cometió: «Multiplica en vez de dividir»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5684,7 +5684,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): alternativa «Cuenta un minuto menos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:8B-NUM-ENT-SM220",
@@ -5700,7 +5700,7 @@
    "subtema": "8B-NUM-ENT-04",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Joaquín respondió esta pregunta: «Un número entero $m$ es negativo y otro número entero $n$ es positivo. Si se calcula $m\\cdot n\\cdot(-5)$, ¿qué signo tendrá necesariamente el resultado?» y marcó Negativo, porque hay un número negativo.. ¿Qué error cometió?",
+   "enunciado": "Joaquín respondió esta pregunta: «Un número entero $m$ es negativo y otro número entero $n$ es positivo. Si se calcula $m\\cdot n\\cdot(-5)$, ¿qué signo tendrá necesariamente el resultado?» y marcó Negativo, porque hay un número negativo. ¿Qué error cometió?",
    "alternativas": [
     "Cree que faltan datos.",
     "Confunde la regla de la adición con la de la multiplicación.",
@@ -5724,7 +5724,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): enunciado corregido."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:8B-NUM-ENT-SM203"
@@ -5773,13 +5773,13 @@
     "Se equivoca con el signo de la resta.",
     "Suma antes de multiplicar.",
     "Se equivoca en el signo del producto.",
-    "Resta antes de multiplicar dentro del corchete."
+    "Suma los valores absolutos."
    ],
    "clave": "A",
    "errores": {
     "B": "le atribuye un error que no cometió: «Suma antes de multiplicar»",
     "C": "le atribuye un error que no cometió: «Se equivoca en el signo del producto»",
-    "D": "le atribuye un error que no cometió: «Resta antes de multiplicar dentro del corchete»"
+    "D": "le atribuye un error que no cometió: «Suma los valores absolutos»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5792,7 +5792,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): alternativa «Resta antes de multiplicar dentro del corchete» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:8B-NUM-ENT-SM95"
@@ -5807,13 +5807,13 @@
     "Suma antes de multiplicar.",
     "Se equivoca en el signo del producto.",
     "Se equivoca con el signo de la resta.",
-    "Multiplica antes de dividir."
+    "Suma los valores absolutos."
    ],
    "clave": "C",
    "errores": {
     "A": "le atribuye un error que no cometió: «Suma antes de multiplicar»",
     "B": "le atribuye un error que no cometió: «Se equivoca en el signo del producto»",
-    "D": "le atribuye un error que no cometió: «Multiplica antes de dividir»"
+    "D": "le atribuye un error que no cometió: «Suma los valores absolutos»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5826,7 +5826,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): alternativa «Multiplica antes de dividir» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:8B-NUM-ENT-SM90"
@@ -6975,14 +6975,14 @@
     "B": "cree que da $-1$",
     "D": "resta 1"
    },
-   "resolucion_completa": "Multiplicar por $-1$ da el opuesto.",
+   "resolucion_completa": "Multiplicar por $-1$ da el opuesto: $(-1)\\cdot(-23)=23$.",
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): resolución completada."
    },
    "origen": "regla30"
   },
@@ -7903,14 +7903,14 @@
     "A": "suma mal",
     "D": "ignora signos"
    },
-   "resolucion_completa": "Suma dividida por $5$.",
+   "resolucion_completa": "La suma es $5$ y, dividida por $5$, da $1$.",
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): resolución completada."
    },
    "origen": "regla30"
   },
@@ -7961,14 +7961,14 @@
     "B": "da la suma total",
     "A": "cambia el signo"
    },
-   "resolucion_completa": "La suma debe ser $6$.",
+   "resolucion_completa": "La suma debe ser $3\\cdot2=6$, así que el tercer número es $6-(-16)=22$.",
    "habilidad": "Resolver problemas",
    "habilidad_verificada": false,
    "verificado": true,
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 8° (14-12-2026): resolución completada."
    },
    "origen": "regla30"
   },

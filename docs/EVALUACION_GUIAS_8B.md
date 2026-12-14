@@ -165,3 +165,33 @@ intermedia baja respecto de la primera revisión.
   `RAC-E265`, `E266`, `PORC-E403` a `E405`.
 - Editados: `8B-ALG-ECU-E240`, `E244`, `E247`, `AFIN-E830`, `8B-GEO-PIT-E317`, `E322`,
   `ISO-E373`, `8B-NUM-RAIZ-E391`, y las instrucciones de los ítems pendientes de 8°.
+
+## Ítems de 8° y guías de alternativas y ejercitación (14-12-2026)
+
+Se revisaron uno por uno los 722 ítems pendientes de 8° (selección múltiple, verdadero o falso y términos
+pareados), con revisión de clave, distractores y que haya una sola respuesta válida, además de comprobaciones
+automáticas en todo el banco (claves con `sympy`, alternativas repetidas o de igual valor, LaTeX, resoluciones).
+Después se compiló el nivel completo (`armar_guia.py nivel 8B --pdf`).
+
+Corregido (64 ítems pendientes, cada uno con nota en `revision.obs`):
+
+- **Dos respuestas válidas:** `8B-ALG-ECU-SM246` (dividir en partes iguales y dividir por $2$ eran lo mismo),
+  `8B-GEO-ISO-SM539` («gira en sentido contrario» y «rota en sentido antihorario»), `8B-GEO-PIT-SM234`
+  («mitad del lado» y «mitad de la base» en un triángulo equilátero), `8B-GEO-PIT-SM236`, `8B-NUM-RAC-SM233`,
+  `8B-NUM-RAC-SM229` (la persona marcaba $0$, que no era opción), y los ítems de conteo con tamaños
+  (`8B-EST-COMB-SM233`, `SM240` a `SM242`), donde «suma las opciones» y «suma las ramas» no se distinguían.
+  En potencias, «se equivoca al operar los exponentes» también podía describir «confunde la propiedad»: ambas
+  quedaron redactadas de forma excluyente.
+- **Dato que no calzaba:** `8B-NUM-RAIZ-SM224` (la respuesta marcada no correspondía al error clave).
+- **Distractores ajenos al problema** (cajas, Ester, operario, inscripción, semanas, comisión, etc.) cambiados por
+  errores propios de cada problema.
+- **Formato:** miles con `{.}` (`8B-ALG-ECU-SM250`, `8B-EST-COMB-SM249`, `8B-GEO-PRIS-E377` a `E379`) y
+  resoluciones que terminaban antes del resultado (13 ítems).
+
+Para marcelo (ítems aprobados o protegidos; no se tocaron):
+
+- `8B-EST-POS-SM11`, `SM15`, `SM16`, `SM28`, `SM49`: preguntan un porcentaje y tienen a la vez $90\%$ y $90$
+  (o equivalentes) como alternativas; un estudiante puede defender las dos.
+- `8B-NUM-RAIZ-SM45`: escribe `8.100` y `4.050` sin `{.}`.
+- 393 ítems pendientes de selección múltiple no tienen `resolucion_completa`; no es un error (la guía usa la clave),
+  pero conviene completarla si se quiere solucionario desarrollado.
