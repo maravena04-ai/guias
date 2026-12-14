@@ -132,8 +132,9 @@ def _objetivos(cats, grupos):
         t.append(r"\end{multicols}")
     largo = sum(len(o) for _, o, _ in oas)
     if largo:  # siempre el texto oficial completo de cada OA (REGLAS_GUIAS 34, pedido del docente 07-12-2026)
-        pie = "; ".join(re.sub(r"(OA \d+:)", r"\\textbf{\1}", o) if o.startswith("OA ") else f"\\textbf{{{n}:}} {o}"
-                        for n, o, _ in oas if o)
+        # sin «.;» entre un OA y el siguiente: cada texto pierde su punto final y la lista cierra con uno solo
+        pie = "; ".join(re.sub(r"(OA \d+:)", r"\\textbf{\1}", o.rstrip().rstrip(".")) if o.startswith("OA ")
+                        else f"\\textbf{{{n}:}} {o.rstrip().rstrip('.')}" for n, o, _ in oas if o) + "."
     else:
         pie = "; ".join(f"\\textbf{{{n}:}} {r or o[:90]}" for n, o, r in oas)
     t.append(r"\par\smallskip{\color{uc!50}\hrule}\par\smallskip{\footnotesize\textbf{\color{uc}Bases Curriculares.} "
@@ -228,7 +229,10 @@ def _teoria(b, cab=""):
         t.append(f"\\begin{{edejemplo}}{{Ejemplo resuelto {k}}}{L.tx(e['enunciado'])}\\par\\smallskip"
                  + (r"\textbf{Solución.}\begin{itemize}[leftmargin=1.3em,itemsep=0pt,topsep=2pt,"
                     r"label={\color{uc}\scriptsize$\blacktriangleright$}]" + pasos + r"\end{itemize}" if pasos else "")
-                 + (f"\\textbf{{Respuesta:}} {L.tx(e['resultado'])}" if e.get("resultado") else "") + r"\end{edejemplo}")
+                 + (f"\\textbf{{Respuesta:}} {L.tx(e['resultado'])}" if e.get("resultado") else "")
+                 # comprobación del resultado (dimensión «Ejemplos resueltos» de la pauta del docente, 14-12-2026)
+                 + (f"\\par\\smallskip{{\\color{{uc}}\\ding{{51}}}}~\\textbf{{Comprobación:}} {L.tx(e['comprobacion'])}"
+                    if e.get("comprobacion") else "") + r"\end{edejemplo}")
     if a.get("error_frecuente"):
         t.append(f"\\begin{{ederror}}{L.tx(a['error_frecuente'])}\\end{{ederror}}")
     if a.get("consejo"):

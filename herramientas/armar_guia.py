@@ -331,19 +331,20 @@ def unidad_con_graficos(cats, pool):
     return bool(pool) and sum(map(tiene_figura, pool)) >= 0.15 * len(pool)
 
 
-def _muestra(cand, n, rng, vistos):
+def _muestra(cand, n, rng, vistos, solo_estricto=False):
     """n registros de cand. En una unidad con gráficos (FIG_META), entre el 40 y el 60 % con figura (el porcentaje
     exacto varía con la semilla), si el banco las tiene."""
     if not FIG_META or n <= 0:
-        return _muestra_base(cand, n, rng, vistos)
+        return _muestra_base(cand, n, rng, vistos, solo_estricto)
     figs = [r for r in cand if tiene_figura(r)]
     otras = [r for r in cand if not tiene_figura(r)]
     lo, hi = -(-n * int(FIG_META[0] * 10) // 10), n * int(FIG_META[1] * 10) // 10
     nf = min(len(figs), rng.randint(lo, max(lo, hi)))
-    out = _muestra_base(figs, nf, rng, vistos)
-    out += _muestra_base(otras, n - len(out), rng, vistos)
+    # las figuras primero, pero sin repetir un molde (si no hay figuras de moldes distintos, se completa sin figura)
+    out = _muestra_base(figs, nf, rng, vistos, True)
+    out += _muestra_base(otras, n - len(out), rng, vistos, solo_estricto)
     if len(out) < n:  # no alcanzan las preguntas sin figura: se completa con más figuras
-        out += _muestra_base([r for r in figs if r not in out], n - len(out), rng, vistos)
+        out += _muestra_base([r for r in figs if r not in out], n - len(out), rng, vistos, solo_estricto)
     return out
 
 
@@ -378,7 +379,24 @@ def _repite(r, vistos):
     return bool(f[0]) and any(mismos_datos(f, g) and not (figs and gf and figs != gf) for g, gf, _ in ya)
 
 
-def _muestra_base(cand, n, rng, vistos):
+_MOLDES = {}  # plantilla y palabras de lo ya elegido en cada guía (pares repetidos, 14-12-2026)
+
+
+def _palabras_molde(t):
+    t = re.sub(r"\$[^$]*\$|\[\[fig:[^\]]*\]\]|\\[a-zA-Z]+", " ", str(t or "")).lower()
+    return frozenset(re.findall(r"[a-záéíóúñü]{4,}", t)) - _VACIAS
+
+
+def _mismo_molde(r, vistos):
+    """¿Cuántas versiones de r hay ya en la guía? Misma plantilla de fábrica, o casi las mismas palabras
+    (la mitad o más) aunque cambien los números o la figura. Pauta del docente (calidad de los ejercicios: «sin pares
+    repetidos»): primero se eligen preguntas de moldes distintos y solo si no alcanzan se repite un molde."""
+    pl, pa = r.get("plantilla"), _palabras_molde(r["enunciado"])
+    return sum(1 for pl2, pb in _MOLDES.get(id(vistos), [])
+               if (pl and pl == pl2) or (min(len(pa), len(pb)) >= 3 and len(pa & pb) / len(pa | pb) >= 0.5))
+
+
+def _muestra_base(cand, n, rng, vistos, solo_estricto=False):
     """n registros de cand respetando la regla 30: primero uno por grupo de casi clones y, si no alcanzan, un segundo
     del mismo grupo; nunca un tercero (vistos: cuántos de cada grupo ya hay en la guía). Si ni así alcanzan, la guía
     queda más corta y se avisa."""
@@ -387,16 +405,21 @@ def _muestra_base(cand, n, rng, vistos):
     # lo marcado como prioridad (casos que el docente pidió cubrir: R35, 13-12-2026) entra primero
     cand.sort(key=lambda r: not r.get("prioridad"))
     out = []
-    for tope in range(1, MAX_POR_GRUPO + 1):
+    pasadas = [(True, t) for t in range(1, MAX_POR_GRUPO + 1)]
+    if not solo_estricto:
+        pasadas += [(False, t) for t in range(1, MAX_POR_GRUPO + 1)]
+    for estricto, tope in pasadas:
         for r in cand:
             if len(out) == n:
                 break
-            if r not in out and vistos[grupo(r)] < tope and not _repite(r, vistos):
+            if (r not in out and vistos[grupo(r)] < tope and not _repite(r, vistos)
+                    and _mismo_molde(r, vistos) < (1 if estricto else 2)):  # nunca tres del mismo molde
                 out.append(r)
                 vistos[grupo(r)] += 1
+                _MOLDES.setdefault(id(vistos), []).append((r.get("plantilla"), _palabras_molde(r["enunciado"])))
                 _FIRMAS.setdefault(id(vistos), []).append((firma(r["enunciado"]), frozenset(_FIG_ID.findall(r["enunciado"])), r["enunciado"]))
                 _EXPR.setdefault(id(vistos), []).append((expresiones(r["enunciado"]), figuras_propias(r["enunciado"] + " " + " ".join(r.get("alternativas") or []))))
-    if len(out) < n:
+    if len(out) < n and not solo_estricto:
         print(f"  aviso: solo caben {len(out)} de los {n} pedidos sin repetir un mismo problema más de "
               f"{MAX_POR_GRUPO} veces (regla 30)")
     return out
@@ -405,7 +428,7 @@ def _muestra_base(cand, n, rng, vistos):
 SOLO_FIJOS = False  # True cuando la receta trae "solo_fijos": usa solo las preguntas de "fijos"
 
 
-def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
+def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None, solo_estricto=False):
     """Elige registros del pool. dificultad: None, lista de letras, o {"B": n, "M": n, "A": n} (cantidad por letra).
     Respeta la regla 30 (a lo más dos por grupo de casi clones) (vistos se comparte entre las llamadas de una misma guía)."""
     vistos = collections.Counter() if vistos is None else vistos
@@ -419,24 +442,40 @@ def elegir(pool, cantidad, dificultad, rng, fijos=(), excluir=(), vistos=None):
     if isinstance(dificultad, dict):
         for d, n in dificultad.items():
             cand = [r for r in resto if r["dificultad"] == d]
-            elegidos += _muestra(cand, min(n, len(cand)), rng, vistos)
+            elegidos += _muestra(cand, min(n, len(cand)), rng, vistos, solo_estricto)
             if len(cand) < n:
                 print(f"  aviso: se pidieron {n} de dificultad {d} y solo hay {len(cand)}")
     else:
         if dificultad:
             resto = [r for r in resto if r["dificultad"] in dificultad]
         falta = max(0, (cantidad or len(resto)) - len(elegidos))
-        elegidos += _muestra(resto, min(falta, len(resto)), rng, vistos)
-        if falta > len(resto):
+        elegidos += _muestra(resto, min(falta, len(resto)), rng, vistos, solo_estricto)
+        if falta > len(resto) and not solo_estricto:
             print(f"  aviso: se pidieron {cantidad} y solo hay {len(resto) + len(fijos)} disponibles")
     return elegidos
+
+
+RAZONAR = True
+_ACT_RAZONA = {"detecta_el_error", "problema_no_rutinario", "desafio"}
+
+
+def razona(r):
+    """¿La pregunta pide razonar más allá del cálculo? (habilidad Argumentar o Modelar, o actividad de análisis)"""
+    return r.get("habilidad") in ("Argumentar", "Modelar") or r.get("actividad") in _ACT_RAZONA
 
 
 def elegir_par(pool, n, dificultad, rng, fijos, excl, vistos, subtema):
     """n ejercicios de un subtema para después de su explicación (n par, regla 14). Si en la dificultad pedida no
     alcanzan, se completa con las otras dificultades del mismo subtema; si el banco entero no alcanza, se usa el
     mayor número par disponible (las filas de dos columnas quedan completas) y se avisa."""
-    el = elegir(pool, n, dificultad, rng, fijos, excl, vistos)
+    el = []
+    if RAZONAR and not SOLO_FIJOS and not fijos:
+        # pauta del docente (desarrollo del razonamiento): al menos un tercio de los ejercicios de cada temática
+        # pide argumentar, modelar, detectar un error o resolver un problema no rutinario, si el banco los tiene
+        el = elegir([x for x in pool if razona(x)], n // 3, None, rng, (), excl, vistos, True)
+        ids = {x["id"] for x in el}
+        pool = [x for x in pool if x["id"] not in ids]
+    el += elegir(pool, n - len(el), dificultad, rng, fijos, excl, vistos)
     if len(el) < n and dificultad:
         ids = {x["id"] for x in el}
         el += elegir([x for x in pool if x["id"] not in ids], n - len(el), None, rng, (), excl, vistos)
@@ -566,6 +605,7 @@ def armar(r):
     vistos = collections.Counter()  # cuántos de cada grupo de casi clones lleva la guía (regla 30)
     _FIRMAS.clear()
     _EXPR.clear()
+    _MOLDES.clear()
     global SIN_PARECIDOS
     SIN_PARECIDOS = True  # REGLAS_GUIAS 38: en todas las guías (pedido del docente, 08-12-2026)
     sel = {"sm": [], "vf": [], "tp": [], "ej": []}

@@ -318,6 +318,16 @@
     "subtema": null,
     "actividad": "detecta_el_error",
     "origen": "modelar_argumentar"
+   },
+   {
+    "n": 30,
+    "titulo": "Razonamiento",
+    "instruccion": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+    "columnas": 1,
+    "columnas_solucion": 1,
+    "nota": "",
+    "subtema": "8B-EST-POS-03",
+    "actividad": "problema_no_rutinario"
    }
   ]
  },
@@ -8099,6 +8109,86 @@
     "obs": ""
    },
    "origen": "regla30"
+  },
+  {
+   "id": "8B-EST-POS-E316",
+   "subtema": "8B-EST-POS-03",
+   "actividad": "detecta_el_error",
+   "dificultad": "M",
+   "instruccion": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "instruccion_original": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "enunciado": "La tabla muestra el número de mascotas de $20$ estudiantes. Sofía dice que la mediana es $6$, porque es el valor del medio de la columna $f_i$. Explica su error y calcula la mediana correcta.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 0 & 4 & 4\\\\1 & 7 & 11\\\\2 & 6 & 17\\\\3 & 3 & 20\\\\\\hline \\text{Total} & 20 & \\\\\\hline \\end{array}$",
+   "solucion": "La mediana es un valor de $x_i$, no una frecuencia. Posición $\\dfrac{20+1}{2}=10{,}5$; el primer $F_i\\geq10{,}5$ es $11$, en la fila $x_i=1$: $Me=\\ro{1}$ mascota.",
+   "verificado": false,
+   "seccion": 30,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "mejora_guias_8B",
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "Agregado para variar la temática (pauta de 9 dimensiones, 14-12-2026)"
+   }
+  },
+  {
+   "id": "8B-EST-POS-E317",
+   "subtema": "8B-EST-POS-03",
+   "actividad": "problema_no_rutinario",
+   "dificultad": "A",
+   "instruccion": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "instruccion_original": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "enunciado": "En una tabla de $30$ datos, la frecuencia acumulada del valor $5$ es $12$ y la del valor $6$ es $25$. ¿Cuál es la mediana? Justifica sin escribir todos los datos.",
+   "solucion": "Posición $2\\cdot\\dfrac{31}{4}=15{,}5$. Los datos del lugar $13$ al $25$ valen $6$, así que los lugares $15$ y $16$ valen $6$: $Me=\\ro{6}$.",
+   "verificado": false,
+   "seccion": 30,
+   "habilidad": "Argumentar",
+   "habilidad_verificada": false,
+   "origen": "mejora_guias_8B",
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "Agregado para variar la temática (pauta de 9 dimensiones, 14-12-2026)"
+   }
+  },
+  {
+   "id": "8B-EST-POS-E318",
+   "subtema": "8B-EST-POS-03",
+   "actividad": "practica",
+   "dificultad": "M",
+   "instruccion": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "instruccion_original": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "enunciado": "La tabla muestra las notas de $25$ estudiantes en un control. Calcula $Q_1$ y $Q_3$.\\\\ $\\begin{array}{|c|c|c|}\\hline x_i & f_i & F_i\\\\\\hline 4 & 3 & 3\\\\5 & 8 & 11\\\\6 & 10 & 21\\\\7 & 4 & 25\\\\\\hline \\text{Total} & 25 & \\\\\\hline \\end{array}$",
+   "solucion": "$Q_1$: posición $\\dfrac{26}{4}=6{,}5$, primer $F_i\\geq6{,}5$ es $11$: $Q_1=\\ro{5}$. $Q_3$: posición $3\\cdot\\dfrac{26}{4}=19{,}5$, primer $F_i\\geq19{,}5$ es $21$: $Q_3=\\ro{6}$.",
+   "verificado": false,
+   "seccion": 30,
+   "habilidad": "Resolver problemas",
+   "habilidad_verificada": false,
+   "origen": "mejora_guias_8B",
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "Agregado para variar la temática (pauta de 9 dimensiones, 14-12-2026)"
+   }
+  },
+  {
+   "id": "8B-EST-POS-E319",
+   "subtema": "8B-EST-POS-03",
+   "actividad": "problema_no_rutinario",
+   "dificultad": "A",
+   "instruccion": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "instruccion_original": "Usa la frecuencia acumulada $F_i$ y explica tu razonamiento.",
+   "enunciado": "Inventa las frecuencias de una tabla con los valores $1$, $2$ y $3$ y un total de $11$ datos, de modo que la mediana sea $3$. Explica por qué funciona.",
+   "solucion": "Por ejemplo $f_i$: $2$, $3$ y $6$ ($F_i$: $2$, $5$, $11$). La mediana está en el lugar $6$ y el primer $F_i\\geq6$ es $11$: $Me=\\ro{3}$. Sirve cualquier tabla en que la frecuencia acumulada hasta $2$ sea menor que $6$.",
+   "verificado": false,
+   "seccion": 30,
+   "habilidad": "Modelar",
+   "habilidad_verificada": false,
+   "origen": "mejora_guias_8B",
+   "revision": {
+    "estado": "pendiente",
+    "fecha": "",
+    "obs": "Agregado para variar la temática (pauta de 9 dimensiones, 14-12-2026)"
+   }
   }
  ]
 }

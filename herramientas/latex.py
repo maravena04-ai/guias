@@ -28,8 +28,8 @@ def cantidad_ejercicios(n, donde="ejercicios_por_subtema"):
 LETRAS = "ABCD"
 
 # Texto de nivel en las plantillas (tarea 2.5: en los datos solo se guarda el código).
-NIVEL_TEXTO = {"7B": r"7.\textsuperscript{o} básico", "8B": r"8.\textsuperscript{o} básico", "1M": r"1.\textsuperscript{o} medio",
-               "2M": r"2.\textsuperscript{o} medio", "3M": r"3.\textsuperscript{o} medio", "4M": r"4.\textsuperscript{o} medio"}
+NIVEL_TEXTO = {"7B": r"7.\textordmasculine{} básico", "8B": r"8.\textordmasculine{} básico", "1M": r"1.\textordmasculine{} medio",
+               "2M": r"2.\textordmasculine{} medio", "3M": r"3.\textordmasculine{} medio", "4M": r"4.\textordmasculine{} medio"}
 NIVEL_FICHA = {"7B": (r"$7^\circ$ Básico", r"$7^\circ$ básico"), "8B": (r"$8^\circ$ Básico", r"$8^\circ$ básico"),
                "1M": (r"$1^\circ$ Medio", r"$1^\circ$ medio"), "2M": (r"$2^\circ$ Medio", r"$2^\circ$ medio"),
                "3M": (r"$3^\circ$ Medio", r"$3^\circ$ medio"), "4M": (r"$4^\circ$ Medio", r"$4^\circ$ medio")}
@@ -513,7 +513,8 @@ def bloque_ampliado(b, a):
             t.append(f"  \\item \\bloque{{\\textbf{{{tx(e['enunciado'])}}}"
                      + (f"\\begin{{itemize}}[label=\\textcolor{{azul}}{{\\scriptsize$\\blacktriangleright$}},leftmargin=1.3em,"
                         f"itemsep=0pt,topsep=2pt]{pasos}\\end{{itemize}}" if pasos else "\\par")
-                     + f"\\textbf{{Respuesta:}} {tx(e['resultado'])}}}")
+                     + f"\\textbf{{Respuesta:}} {tx(e['resultado'])}"
+                     + (f"\\par\\textbf{{Comprobación:}} {tx(e['comprobacion'])}" if e.get("comprobacion") else "") + "}")
         t.append(r"\end{enumerate}")
     return t
 
