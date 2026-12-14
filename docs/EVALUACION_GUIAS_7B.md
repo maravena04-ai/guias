@@ -1,6 +1,6 @@
 # Revisión de las guías teórico-prácticas de 7° básico
 
-Fecha: 2026-12-14 · Rama: `mejoras-guias-7B`
+Fecha: 2026-12-14 · Ramas: `mejoras-guias-7B` (PR #63, unido) y `revision-7B-lectura` (segunda lectura)
 
 ## Alcance y advertencia
 
@@ -42,7 +42,47 @@ Las dimensiones más bajas fueron calidad de los ejercicios (8,2 a 8,6) y correc
 - Recetas `recetas/guia_tp_7B_*.json` con `excluir` (en Números, además, `7B-NUM-ENT-E168` y
   `E271`).
 
+## Segunda lectura: versión actual de main (con los PR #58, #59 y #63)
+
+Se volvieron a leer completas las cuatro guías armadas desde main con las recetas
+`recetas/guia_tp_7B_*.json`, incluidos todos los ejercicios que entraron con los PR #58 y #59
+(Números 159 páginas, Álgebra 58, Geometría 194, Datos y azar 90, versión docente). Se revisó
+cada cálculo y se revisó el PDF con búsqueda de símbolos sueltos y del registro de LaTeX.
+
+| | Números | Álgebra | Geometría | Datos y azar |
+|---|---|---|---|---|
+| Versión actual antes de esta rama | 8,8 | 8,8 | 8,6 | 9,0 |
+| Después de esta rama | 9,2 | 9,2 | 9,2 | 9,3 |
+
+No se encontraron respuestas matemáticamente erradas. Lo que bajaba la nota:
+
+- **Razonamiento del estudiante mal redactado (16 ejercicios):** en «Explica por qué el
+  razonamiento del estudiante es incorrecto…», la cita «Su razonamiento fue: «…»» traía la
+  descripción del error en tercera persona («resta sin signo», «no divide») y la solución la
+  repetía. Ahora la cita es lo que el estudiante pensó, en primera persona, y la solución explica
+  el error con el cálculo: `7B-GEO-CIRC-E391`, `E392`, `E394`, `7B-GEO-AREA-E471`,
+  `7B-GEO-ANG-E563`, `E571`, `7B-GEO-CART-E320`, `7B-GEO-SEC-E410`, `E415`, `E416`, `E417`,
+  `E418`, `7B-GEO-TRI-E368`, `7B-EST-TABL-E913`, `7B-EST-PROB-E352`, `7B-NUM-POT-E389`,
+  `7B-NUM-PORC-E455`, `7B-ALG-PROP-E293`, `E294`.
+- **«Desafíos» que eran un cálculo directo (7):** se reescribieron como desafíos reales
+  (problema abierto, en contexto o con canje): `7B-NUM-ENT-E343`, `E344`, `7B-NUM-FRAC-E413`,
+  `E414`, `7B-NUM-DIV-E396`, `7B-NUM-PORC-E448`, `7B-GEO-ANG-E570`.
+- **Soluciones con texto repetido o confuso:** `7B-NUM-DIV-E301` («Hay $1$ impares»),
+  `7B-ALG-ECU-E001`, `E135`, `7B-ALG-PROP-E254` (la explicación del error no correspondía),
+  `7B-EST-PROB-E324`, `7B-ALG-EXPR-E274` (ahora muestra el cálculo).
+- **Separador de miles:** `7B-ALG-ECU-E118`, `E121`, `7B-GEO-CIRC-E376`.
+- **Error de LaTeX:** un salto de línea `\\` justo después de una figura centrada daba «There's no
+  line here to end» (7 veces en Geometría, 1 en Números). `herramientas/latex.py` ahora lo quita.
+  Las cuatro guías compilan sin errores.
+
+Todos los ejercicios editados estaban `pendiente` y siguen así; cada uno lleva en
+`revision.obs` la nota «Revisión de 7° (14-12-2026): …».
+
+Queda como nota de calidad, sin cambio: los ejercicios «Explica qué error cometió el estudiante»
+tienen soluciones cortas («Suma los valores absolutos», «Calcula la media»), correctas pero
+breves para la versión docente. Fuera de las guías hay más ejercicios de 7° con la cita en
+tercera persona; no se tocaron porque las recetas no los eligen.
+
 ## Pendiente
 
-- Leer los ejercicios que entraron con los PR #58 y #59 y dar notas sobre la versión actual.
 - Revisión de marcelo de los ítems pendientes y de los originales aprobados listados arriba.

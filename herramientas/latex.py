@@ -114,7 +114,9 @@ def tx(s):
     """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
     if s is None:
         return None
-    return MARCA_FIG.sub(lambda m: figura(m.group(1)), limpiar_texto(s))
+    s = MARCA_FIG.sub(lambda m: figura(m.group(1)), limpiar_texto(s))
+    # un \\\\ justo después de una figura centrada no tiene línea que terminar: LaTeX da error (revisión de 7°, 14-12-2026)
+    return re.sub(r"\\end\{center\}\s*\\\\(?:\[[^\]]*\])?", r"\\end{center}", s)
 
 
 _TILDE = re.compile(r"(?<![\\A-Za-z])([A-Za-zÁÉÍÓÚÑáéíóúñü]*[ÁÉÍÓÚÑáéíóúñü][A-Za-zÁÉÍÓÚÑáéíóúñü]*)")
