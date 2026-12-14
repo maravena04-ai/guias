@@ -90,7 +90,7 @@ def temas(cod):
 CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas", "clave", "valor", "justificacion",
                "columna_a", "columna_b", "pares", "habilidad", "errores")
 CAMPOS_EJ = ("id", "subtema", "actividad", "dificultad", "instruccion", "instruccion_original", "enunciado", "solucion",
-             "figura", "ayuda", "seccion", "prioridad", "requiere")
+             "figura", "ayuda", "seccion", "prioridad", "requiere", "habilidad")
 CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "definicion_lectura", "definicion_concepto", "recordemos",
               "recordemos_lectura", "recordemos_concepto",
               "recuadro", "importante", "observacion", "ejemplos", "ilustracion", "repaso", "ampliacion")
