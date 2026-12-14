@@ -4765,14 +4765,14 @@
    "enunciado": "Un jugador acierta un tiro libre con probabilidad $\\dfrac{1}{2}$, de forma independiente. ¿Qué expresión da la probabilidad de que acierte exactamente $3$ de $10$ tiros?",
    "alternativas": [
     "$\\left(\\dfrac{1}{2}\\right)^{3}\\left(\\dfrac{1}{2}\\right)^{7}$",
-    "$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{7}\\left(\\dfrac{1}{2}\\right)^{3}$",
+    "$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{3}$",
     "$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{3}\\left(\\dfrac{1}{2}\\right)^{7}$",
     "$3\\cdot\\dfrac{1}{2}$"
    ],
    "clave": "C",
    "errores": {
     "A": "olvida el coeficiente binomial",
-    "B": "intercambia los exponentes",
+    "B": "olvida la probabilidad de fracaso",
     "D": "multiplica los aciertos por la probabilidad"
    },
    "habilidad": "Modelar",
@@ -4786,7 +4786,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa «$\\binom{10}{3}\\left(\\dfrac{1}{2}\\right)^{7}\\left(\\dfrac{1}{2}\\right)^{3}$» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "bin_tiros"
@@ -4875,13 +4875,13 @@
     "$1-\\left(1-\\dfrac{1}{2}\\right)^{3}$",
     "$3\\cdot\\dfrac{1}{2}$",
     "$\\left(\\dfrac{1}{2}\\right)^{3}$",
-    "$\\left(1-\\dfrac{1}{2}\\right)^{3}$"
+    "$\\dfrac{1}{2}$"
    ],
    "clave": "A",
    "errores": {
     "B": "suma las probabilidades de cada intento",
     "C": "calcula ganar todas las veces",
-    "D": "calcula no ganar nunca"
+    "D": "considera un solo intento"
    },
    "habilidad": "Modelar",
    "habilidad_verificada": false,
@@ -4894,7 +4894,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa «$\\left(1-\\dfrac{1}{2}\\right)^{3}$» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "prob_almenos"
@@ -5023,13 +5023,13 @@
     "$6\\cdot\\dfrac{1}{2}$",
     "$1-\\left(1-\\dfrac{1}{2}\\right)^{6}$",
     "$\\left(\\dfrac{1}{2}\\right)^{6}$",
-    "$\\left(1-\\dfrac{1}{2}\\right)^{6}$"
+    "$\\dfrac{1}{2}$"
    ],
    "clave": "B",
    "errores": {
     "A": "suma las probabilidades de cada intento",
     "C": "calcula ganar todas las veces",
-    "D": "calcula no ganar nunca"
+    "D": "considera un solo intento"
    },
    "habilidad": "Modelar",
    "habilidad_verificada": false,
@@ -5042,7 +5042,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa «$\\left(1-\\dfrac{1}{2}\\right)^{6}$» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "prob_almenos"
@@ -5164,14 +5164,14 @@
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos.",
+    "Suma las probabilidades en vez de multiplicarlas.",
     "Intercambia los exponentes."
    ],
    "clave": "D",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "C": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "C": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5184,7 +5184,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM85",
@@ -5205,13 +5205,13 @@
     "Divide por $n$.",
     "Acumula las probabilidades.",
     "Supone que todos los valores son igualmente probables.",
-    "Confunde con equiprobable."
+    "Calcula $P(X\\le 2)$."
    ],
    "clave": "C",
    "errores": {
     "A": "le atribuye un error que no cometió: «Divide por $n$»",
     "B": "le atribuye un error que no cometió: «Acumula las probabilidades»",
-    "D": "le atribuye un error que no cometió: «Confunde con equiprobable»"
+    "D": "le atribuye un error que no cometió: «Calcula $P(X\\le 2)$»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5224,7 +5224,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa «Confunde con equiprobable» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM117"
@@ -5238,14 +5238,14 @@
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
-    "Olvida los fracasos.",
+    "Suma las probabilidades en vez de multiplicarlas.",
     "Olvida la probabilidad de fracaso."
    ],
    "clave": "D",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Intercambia los exponentes»",
-    "C": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "C": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5258,7 +5258,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM87"
@@ -5268,18 +5268,18 @@
    "subtema": "4M-EST-BIN-03",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Emilia respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\left(\\dfrac{1}{3}\\right)^{0}\\left(\\dfrac{2}{3}\\right)^{5}$. ¿Qué error cometió?",
+   "enunciado": "Emilia respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $1$ éxito?» y marcó $\\left(\\dfrac{1}{3}\\right)^{1}\\left(\\dfrac{2}{3}\\right)^{4}$. ¿Qué error cometió?",
    "alternativas": [
     "Intercambia los exponentes.",
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "B",
    "errores": {
     "A": "le atribuye un error que no cometió: «Intercambia los exponentes»",
     "C": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5292,7 +5292,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada; enunciado corregido."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM88"
@@ -5307,13 +5307,13 @@
     "Intercambia los exponentes.",
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "A",
    "errores": {
     "B": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "C": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5326,7 +5326,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM93",
@@ -5342,18 +5342,18 @@
    "subtema": "4M-EST-BIN-03",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Diego respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $5$ éxitos?» y marcó $\\left(\\dfrac{1}{3}\\right)^{5}\\left(\\dfrac{2}{3}\\right)^{0}$. ¿Qué error cometió?",
+   "enunciado": "Diego respondió esta pregunta: «Se lanza $5$ veces un experimento con probabilidad de éxito $\\dfrac{1}{3}$. ¿Cuál es la probabilidad de obtener exactamente $3$ éxitos?» y marcó $\\left(\\dfrac{1}{3}\\right)^{3}\\left(\\dfrac{2}{3}\\right)^{2}$. ¿Qué error cometió?",
    "alternativas": [
     "Intercambia los exponentes.",
     "Olvida la probabilidad de fracaso.",
     "Olvida el coeficiente binomial.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "C",
    "errores": {
     "A": "le atribuye un error que no cometió: «Intercambia los exponentes»",
     "B": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5366,7 +5366,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada; enunciado corregido."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM92"
@@ -5376,18 +5376,18 @@
    "subtema": "4M-EST-BIN-03",
    "tipo": "seleccion_multiple",
    "dificultad": "M",
-   "enunciado": "Agustín respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{5}$. ¿Cuál es la probabilidad de obtener exactamente $4$ éxitos?» y marcó $\\left(\\dfrac{1}{5}\\right)^{4}\\left(\\dfrac{4}{5}\\right)^{0}$. ¿Qué error cometió?",
+   "enunciado": "Agustín respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{5}$. ¿Cuál es la probabilidad de obtener exactamente $2$ éxitos?» y marcó $\\left(\\dfrac{1}{5}\\right)^{2}\\left(\\dfrac{4}{5}\\right)^{2}$. ¿Qué error cometió?",
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "A",
    "errores": {
     "B": "le atribuye un error que no cometió: «Intercambia los exponentes»",
     "C": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5400,7 +5400,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada; enunciado corregido."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM89"
@@ -5410,18 +5410,18 @@
    "subtema": "4M-EST-BIN-03",
    "tipo": "seleccion_multiple",
    "dificultad": "A",
-   "enunciado": "Antonia respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{2}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\binom{4}{0}\\left(\\dfrac{1}{2}\\right)^{4}\\left(\\dfrac{1}{2}\\right)^{0}$. ¿Qué error cometió?",
+   "enunciado": "Antonia respondió esta pregunta: «Se lanza $4$ veces un experimento con probabilidad de éxito $\\dfrac{1}{4}$. ¿Cuál es la probabilidad de obtener exactamente $0$ éxitos?» y marcó $\\binom{4}{0}\\left(\\dfrac{1}{4}\\right)^{4}\\left(\\dfrac{3}{4}\\right)^{0}$. ¿Qué error cometió?",
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "B",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "C": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5434,7 +5434,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada; enunciado corregido."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM82",
@@ -5454,14 +5454,14 @@
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
-    "Olvida los fracasos.",
+    "Suma las probabilidades en vez de multiplicarlas.",
     "Intercambia los exponentes."
    ],
    "clave": "D",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "C": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "C": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5474,7 +5474,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM81",
@@ -5495,13 +5495,13 @@
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
     "Intercambia los exponentes.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "B",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "C": "le atribuye un error que no cometió: «Intercambia los exponentes»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5514,7 +5514,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM77"
@@ -5528,14 +5528,14 @@
    "alternativas": [
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
-    "Olvida los fracasos.",
+    "Suma las probabilidades en vez de multiplicarlas.",
     "Olvida la probabilidad de fracaso."
    ],
    "clave": "D",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Intercambia los exponentes»",
-    "C": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "C": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5548,7 +5548,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM79"
@@ -5563,13 +5563,13 @@
     "Olvida la probabilidad de fracaso.",
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "A",
    "errores": {
     "B": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "C": "le atribuye un error que no cometió: «Intercambia los exponentes»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5582,7 +5582,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM71"
@@ -5597,13 +5597,13 @@
     "Olvida el coeficiente binomial.",
     "Olvida la probabilidad de fracaso.",
     "Intercambia los exponentes.",
-    "Olvida los fracasos."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "C",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Olvida la probabilidad de fracaso»",
-    "D": "le atribuye un error que no cometió: «Olvida los fracasos»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5616,7 +5616,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa repetida «Olvida los fracasos» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM90",
@@ -5637,13 +5637,13 @@
     "Olvida el coeficiente binomial.",
     "Intercambia los exponentes.",
     "Olvida la probabilidad de fracaso.",
-    "Considera una."
+    "Suma las probabilidades en vez de multiplicarlas."
    ],
    "clave": "C",
    "errores": {
     "A": "le atribuye un error que no cometió: «Olvida el coeficiente binomial»",
     "B": "le atribuye un error que no cometió: «Intercambia los exponentes»",
-    "D": "le atribuye un error que no cometió: «Considera una»"
+    "D": "le atribuye un error que no cometió: «Suma las probabilidades en vez de multiplicarlas»"
    },
    "habilidad": "Argumentar",
    "habilidad_verificada": false,
@@ -5656,7 +5656,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): alternativa «Considera una» cambiada."
    },
    "origen": "modelar_argumentar",
    "plantilla": "detecta_error:4M-EST-BIN-SM75"
@@ -6929,7 +6929,7 @@
    "subtema": "4M-EST-BIN-06",
    "tipo": "seleccion_multiple",
    "dificultad": "A",
-   "enunciado": "Una moneda que se supone equilibrada se lanza $10$ veces y salen $10$ o más caras. La probabilidad de eso es $0{,}001$. ¿Qué se puede pensar?",
+   "enunciado": "Una moneda que se supone equilibrada se lanza $10$ veces y salen $10$ caras. La probabilidad de eso es $0{,}001$. ¿Qué se puede pensar?",
    "alternativas": [
     "Es un resultado común",
     "Es muy poco probable: hay motivos para sospechar que la moneda no es equilibrada",
@@ -6949,7 +6949,7 @@
    "revision": {
     "estado": "pendiente",
     "fecha": "",
-    "obs": ""
+    "obs": "Revisión de ítems de 4° medio (14-12-2026): enunciado corregido."
    },
    "origen": "regla30"
   }
