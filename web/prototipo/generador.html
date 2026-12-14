@@ -978,7 +978,7 @@ const PQ_TEO={0:[["Antecesor, sucesor y consecutivos","paes/clases/00-unidad-0/c
 let pqAv=lee("mpm_paes_avance2",{}),pqAbierta=null;
 const PQ_U0=PQ.filter(c=>c[0]==="u0").length,pqLab=i=>i<PQ_U0?"0."+(i+1):String(i-PQ_U0+1);
 function pqHecha(i){const a=pqAv[i]||{};return !!(a.t&&a.e)}
-function pqPinta(){const n=PQ.length,ok=PQ.filter((_,i)=>pqHecha(i)).length;
+function pqPinta(){try{sessionStorage.setItem("mpm_pq_abierta",pqAbierta===null?"":pqAbierta)}catch(e){}const n=PQ.length,ok=PQ.filter((_,i)=>pqHecha(i)).length;
   $("pqTot").textContent=n;$("pqTxt").textContent=ok+" de "+n+" clases completadas";$("pqBar").style.width=(100*ok/n)+"%";
   let h="",eje="";PQ.forEach((c,i)=>{const[e,t,sub]=c,col=PQ_EJES[e][1],lock=i>0&&!pqHecha(i-1),ok=pqHecha(i),a=pqAv[i]||{};
     if(e!==eje){eje=e;h+='<h3 class="pq-eje" style="color:'+col+'">'+PQ_EJES[e][0]+'</h3>'}
@@ -994,7 +994,7 @@ $("pqLista").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const
   else if(i>0&&!pqHecha(i-1))return;else pqAbierta=pqAbierta===i?null:i;
   pqPinta()};
 $("pqReset").onclick=()=>{pqAv={};pqAbierta=0;guarda("mpm_paes_avance2",pqAv);pqPinta()};
-pqAbierta=PQ.findIndex((_,i)=>!pqHecha(i));if(pqAbierta<0)pqAbierta=null;pqPinta();
+pqAbierta=PQ.findIndex((_,i)=>!pqHecha(i));if(pqAbierta<0)pqAbierta=null;try{const s=sessionStorage.getItem("mpm_pq_abierta");if(s!==null&&s!=="")pqAbierta=+s}catch(e){}pqPinta();
 // estado inicial: ejemplo cargado
 cargar();
 pintaPaleta();
