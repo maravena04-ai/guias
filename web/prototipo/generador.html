@@ -1056,6 +1056,16 @@ function pvPuestos(pool,n,r){const out=[],P=PV_PUESTOS,lista=[];
     const cerca=l=>pvBaraja(l,r).sort((a,b)=>Math.abs("BMA".indexOf(a.dificultad)-"BMA".indexOf(d))-Math.abs("BMA".indexOf(b.dificultad)-"BMA".indexOf(d))||!!b.prioridad-!!a.prioridad);
     pvTomar(cerca(pool.filter(ok)),antes+1,out);if(out.length===antes)pvTomar(cerca(pool.slice()),antes+1,out)});
   return out}
+// Teórico-práctica (14-12-2026): la instrucción del banco es de un grupo de ejercicios y con los 6 puestos cada
+// ejercicio viene de un grupo distinto. Se imprime solo si la pregunta no se entiende sin ella (no pregunta ni pide
+// nada), y solo su primera frase, sin el recordatorio o la fórmula del grupo.
+const PV_PIDE=/^(Calcula|Encuentra|Determina|Resuelve|Explica|Decide|Escribe|Aplica|Dibuja|Construye|Grafica|Completa|Indica|Identifica|Justifica|Demuestra|Comprueba|Simplifica|Reduce|Factoriza|Expresa|Ordena|Compara|Representa|Clasifica|Halla|Estima|Diseña|Verifica|Analiza|Interpreta|Describe|Traza|Ubica|Usa|Obtén|Transforma|Convierte|Redondea|Aproxima|Deduce|Muestra|Elige|Responde|Plantea|Traduce|Evalúa|Busca|Crea|Inventa|Propón|Mide|Lee|Marca|Une|Relaciona|Multiplica|Divide|Suma|Resta|Desarrolla|Reemplaza|Sustituye|Comprueba|Argumenta)\b/i;
+function pvPrimeraFrase(t){let m=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==="$")m^=1;else if(!m&&(c===":"||c===";"||(c==="."&&/\s/.test(t[i+1]||""))))return t.slice(0,i).trim()+"."}return t}
+function pvInsTP(e){const t=e.instruccion||e.instruccion_original||"",en=String(e.enunciado||"").replace(/\[\[fig:[^\]]*\]\]/g,"").replace(/\\\\/g," ").trim();
+  if(!t)return "";// análisis de error, verdadero o falso y desafío siempre llevan su instrucción: dicen qué hacer
+  if(e.actividad==="detecta_el_error"||e.actividad==="desafio"||/error|verdader|falso|justifica|Desafío/i.test(t))return pvPrimeraFrase(t);
+  const fuera=en.replace(/«[^»]*»/g,"");// una pregunta citada entre «» no es la pregunta del ejercicio
+  if(/[?¿]/.test(fuera)||PV_PIDE.test(fuera.replace(/^[«"\s]+/,"")))return "";return pvPrimeraFrase(t)}
 function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista.sort((a,b)=>(o[a.subtema]??99)-(o[b.subtema]??99)||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad)||(a.id<b.id?-1:1))}
 // --- bloques de la guía ---
 function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
@@ -1159,7 +1169,7 @@ async function pvBloques(r){
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
   const alternativas=(lista,cols,grupo)=>{lista.forEach(it=>bl.push(B(pvAlt(it,"@N@",svgs),{cols:1,grupo,sec:grupo,clave:it.clave})))};// preguntas de alternativas: siempre a todo el ancho, nunca en columnas
-  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,tit=null;lista.forEach(e=>{const t=e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;tit=null;if(t){tit=B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols,sub:grupo});bl.push(tit)}}
+  const ejercicios=(lista,grupo,esp,cols)=>{let ins=null,tit=null;lista.forEach(e=>{const t=r.tipo==="teoria"?pvInsTP(e):e.instruccion||e.instruccion_original||"";if(t!==ins){ins=t;tit=null;if(t){tit=B(`<p class="pins">${pvTexto(t,svgs)}</p>`,{titulo:true,cols,sub:grupo});bl.push(tit)}}
     bl.push(B(pvEj(e,"@N@",svgs,esp,cols),{cols,grupo:grupo+"|"+t,sec:grupo,tit}))})};
   const hojaResp=(n,sec)=>{if(!n)return;bl.push(B(`<h3 class="psec">Hoja de respuestas</h3>`,{titulo:true}));
     const filas=[];for(let i=0;i<n;i+=15)filas.push(`<tr>${Array.from({length:Math.min(15,n-i)}).map((_,k)=>`<td><b>${i+k+1}</b><br>@C${i+k}@</td>`).join("")}</tr>`);
