@@ -110,11 +110,30 @@ def _tabla_unir(izq, der):
             r"c@{\hspace{2.6cm}}c>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}" + "".join(filas) + r"\end{tabularx}}")
 
 
+def _ro_en_math(s):
+    """\\ro{$x$} escrito dentro de una fórmula abre y cierra otra fórmula: LaTeX da error.
+    Ahí se deja como \\ro{x} (revisión de 7°, 14-12-2026)."""
+    if "\\ro{$" not in s:
+        return s
+    out, i, en = [], 0, False
+    while i < len(s):
+        if s.startswith("\\$", i):
+            out.append("\\$"); i += 2; continue
+        if en and s.startswith("\\ro{$", i):
+            j = s.find("$}", i + 5)
+            if j > 0:
+                out.append("\\ro{" + s[i + 5:j] + "}"); i = j + 2; continue
+        if s[i] == "$":
+            en = not en
+        out.append(s[i]); i += 1
+    return "".join(out)
+
+
 def tx(s):
     """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
     if s is None:
         return None
-    s = MARCA_FIG.sub(lambda m: figura(m.group(1)), limpiar_texto(s))
+    s = MARCA_FIG.sub(lambda m: figura(m.group(1)), _ro_en_math(limpiar_texto(s)))
     # un \\\\ justo después de una figura centrada no tiene línea que terminar: LaTeX da error (revisión de 7°, 14-12-2026)
     return re.sub(r"\\end\{center\}\s*\\\\(?:\[[^\]]*\])?", r"\\end{center}", s)
 
@@ -406,6 +425,7 @@ def _lista(items, start, cols, sol=False):
 def banco(nivel, cab, secciones, linea_extra=None, titulo_libre=False, hoja=None):
     """cab: titulo, tema_corto, subtitulo, oa. secciones: [{titulo, instruccion, columnas, columnas_solucion, nota, ejercicios}].
     hoja: papel y datos del establecimiento (guías de la plataforma; ver clase)."""
+    secciones = [s for s in secciones if s["ejercicios"]]  # una sección sin ejercicios rompe LaTeX
     total = sum(len(s["ejercicios"]) for s in secciones)
     t = [preambulo_banco(hoja),
          f"\\estilobanco{{{NIVEL_TEXTO[nivel]}}}{{{cab['tema_corto']}}}",
