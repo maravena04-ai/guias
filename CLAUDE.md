@@ -42,6 +42,8 @@ ya no existe: todo lo que importa está en este repositorio.
    Las preguntas de Modelar y Argumentar vienen de `habilidades/modelar_argumentar.py` (plantillas `mod_*.py`);
    después corre `habilidades/dificultad.py` para rehacer la mezcla B/M/A;
    después de correrlas: `figuras_svg.py <contenido>-P <contenido>-Q` y `validar.py`.
+   Si a una temática le falta un tipo de ejercicio de los 6 puestos (instrucción maestra del 13-12-2026), corre
+   `habilidades/puestos.py <nivel>`: lo arma desde un ítem verificado de la misma temática.
 
 ## Comandos
 

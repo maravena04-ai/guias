@@ -8,7 +8,7 @@ agrupadas por función:
 | `base/` | Bibliotecas de dibujo y cálculo que usan todas las demás (no se corren solas) | `est.py`, `est_graficos.py`, `geo.py`, `geo_dibujo.py`, `alg_graficos.py`, `algebra_graficos.py`, `nuevos_base.py` |
 | `figuras/` | Figuras y gráficas: construcción de gráficas, corrección de figuras y ejercicios de desarrollo con figura | `figuras_ejercicios.py` (+ `figej/`), `graficas_funciones.py`, `graficas_geometria.py`, `corregir_figuras.py`, `blanco_negro.py`, `verificar_graficos.py` |
 | `ampliacion/` | Amplían los bancos sin tocar lo aprobado | `graficos_complemento.py`, `ampliacion_120.py` (+ `amp120_*`), `ampliar_r30.py` (+ `r30/`), `completar_20.py`, `variedad.py` (+ `variedad_*`), `equilibrio_geo.py` |
-| `habilidades/` | Habilidades, dificultad y lecturas de fórmulas | `modelar_argumentar.py` (+ `mod_*`), `habilidades.py`, `dificultad.py`, `lecturas_formulas.py` (+ `.json`) |
+| `habilidades/` | Habilidades, dificultad y lecturas de fórmulas | `modelar_argumentar.py` (+ `mod_*`), `habilidades.py`, `dificultad.py`, `lecturas_formulas.py` (+ `.json`), `puestos.py` (completa los 6 puestos de cada tema desde ítems verificados) |
 | `evaluaciones/` | Evaluaciones de los docentes pasadas a datos | `evaluaciones_docente.py` (+ `evaluaciones_docente_*`) |
 | `contenidos_nuevos/` | Contenidos creados desde cero | `nuevo_7b_ecu.py`, `nuevo_8b_oper.py`, `nuevo_4m_recta.py`, `nuevo_4m_ftrig.py`, `algebra_2m.py` |
 
