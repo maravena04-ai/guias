@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidad 0 · Clase 0.3: múltiplos y divisores</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Unidad 0 · Clase 0.3</span>
+  <h1>Múltiplos y divisores</h1>
+  <p>Con los criterios de divisibilidad. Avanza con las flechas, el teclado o deslizando.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Definición</span>
+  <h2>Dos caras de la misma multiplicación</h2>
+  <p class="big mono">12 = 3 · 4</p>
+  <p>Se dice que <b>12 es múltiplo de 3</b> (y de 4), y que <b>3 es divisor de 12</b>: 12 : 3 da exacto, sin resto. En general, a es múltiplo de b si <b>a = b · k</b> con k natural.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Con figuras</span>
+  <h2>Los divisores arman rectángulos</h2>
+  <p>Cada forma de ordenar los cuadrados en un rectángulo da un par de divisores. Elige un número:</p>
+  <div class="sel2" id="b3"><button>12</button><button>18</button><button>24</button><button>36</button><button>17</button></div>
+  <svg id="g3" viewBox="0 0 760 210" style="width:100%"></svg>
+  <p class="big" id="m3"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Múltiplos</span>
+  <h2>Saltos iguales en la tabla</h2>
+  <p>Los múltiplos de k son k, 2k, 3k, … Elige k y mira el patrón:</p>
+  <div class="sel2" id="b4"><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>9</button></div>
+  <div id="g4" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:560px;margin-top:8px"></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Criterios de divisibilidad</span>
+  <h2>Saber sin dividir</h2>
+  <div class="grid">
+    <button class="flip"><span><b>Por 2</b>: termina en cifra par</span><span class="r cero">4.518 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 3</b>: la suma de sus cifras es múltiplo de 3</span><span class="r cero">4+5+1+8 = 18 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 4</b>: sus dos últimas cifras forman un múltiplo de 4</span><span class="r cero">316: 16 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 5</b>: termina en 0 o 5</span><span class="r cero">735 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 6</b>: es divisible por 2 y por 3</span><span class="r cero">132 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 9</b>: la suma de sus cifras es múltiplo de 9</span><span class="r cero">4+5+1+8 = 18 ✓</span><small class="h">Ver ejemplo</small></button>
+    <button class="flip"><span><b>Por 10</b>: termina en 0</span><span class="r cero">2.390 ✓</span><small class="h">Ver ejemplo</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Tu turno</span>
+  <h2>¿4.518 es divisible por…?</h2>
+  <div class="sino" data-r="Sí" data-por="Termina en 8."><span class="q">2</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="4 + 5 + 1 + 8 = 18."><span class="q">3</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="18 no es múltiplo de 4."><span class="q">4</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Termina en 8."><span class="q">5</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="Es divisible por 2 y por 3."><span class="q">6</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="18 es múltiplo de 9: 4.518 = 9 · 502."><span class="q">9</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Varias formas</span>
+  <h2>¿126 es divisible por 6?</h2>
+  <div class="dos">
+    <div class="forma paso"><h3>FORMA 1 · DIVIDIR</h3><p class="mono">126 : 6 = 21, resto 0</p><p><b>Sí</b>.</p></div>
+    <div class="forma paso"><h3>FORMA 2 · CRITERIOS</h3><p>Termina en 6 → divisible por 2.<br>1 + 2 + 6 = 9 → divisible por 3.</p><p>Por 2 y por 3 → <b>sí</b>, por 6.</p></div>
+    <div class="forma paso"><h3>FORMA 3 · FACTORES</h3><p class="mono">126 = 2 · 3² · 7</p><p>Contiene 2 · 3 = 6 → <b>sí</b>.</p></div>
+  </div>
+  <div><button class="btnP" data-pasos>Ver una forma</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Criterios que no existen</h2>
+  <div class="card mal"><p class="big mono">“16 es divisible por 6 porque termina en 6” ✗</p><p>Por 6 se mira si es divisible por 2 y por 3: 1 + 6 = 7 no es múltiplo de 3.</p></div>
+  <div class="card mal paso" style="margin-top:12px"><p class="big mono">“Divisible por 2 y por 4 → divisible por 8” ✗</p><p>12 es divisible por 2 y por 4, pero no por 8. Combinar criterios funciona con números sin factores comunes, como 2 y 3.</p></div>
+  <div><button class="btnP" data-pasos>Ver otro error</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En el número de tres cifras 3d4, la letra d es un dígito. ¿Cuál es el menor valor de d para que el número sea divisible por 3?</p>
+  <div class="quiz" data-exp="La suma de cifras es 3 + d + 4 = 7 + d. El menor múltiplo de 3 desde 7 es 9, entonces d = 2: 324 = 3 · 108. Con d = 5 también sirve, pero no es el menor.">
+    <button class="alt" data-k="0"><b>A)</b>0</button>
+    <button class="alt" data-k="0"><b>B)</b>1</button>
+    <button class="alt" data-k="1"><b>C)</b>2</button>
+    <button class="alt" data-k="0"><b>D)</b>5</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>a es múltiplo de b si <b>a = b · k</b>; entonces b es divisor de a.</p></div>
+    <div class="card"><p class="big">2</p><p>Los criterios evitan dividir: <b>2, 5 y 10 miran la última cifra; 3 y 9, la suma</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Por 6: <b>por 2 y por 3 a la vez</b>.</p></div>
+  </div>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+function g3(n){const d=divisores(n),pares=d.filter(x=>x*x<=n);let h="",x=10;const u=Math.min(14,180/Math.max(...pares.map(a=>n/a)));
+  pares.forEach(a=>{const b=n/a,s=Math.max(5,Math.min(u*2,150/b,120/a));for(let i=0;i<a;i++)for(let j=0;j<b;j++)h+='<rect x="'+(x+j*s)+'" y="'+(30+i*s)+'" width="'+(s-1.5)+'" height="'+(s-1.5)+'" rx="1.5" fill="#2DD4BF"/>';
+    h+='<text x="'+(x+b*s/2)+'" y="20" text-anchor="middle" font-size="15">'+a+' × '+b+'</text>';x+=b*s+28});
+  $("g3").innerHTML=h;$("m3").innerHTML="Divisores de "+n+": <b class=\"cero\">"+d.join(", ")+"</b>"+(d.length===2?" · solo un rectángulo: es un número primo":"")}
+$("b3").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("b3").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));g3(+b.textContent)};
+$("b3").firstElementChild.click();
+function g4(k){let h="";for(let n=1;n<=60;n++){const m=n%k===0;h+='<div style="text-align:center;padding:6px 0;border-radius:8px;font-weight:600;'+(m?"background:#2DD4BF;color:#04231F":"background:rgba(255,255,255,.06);color:var(--mu)")+'">'+n+'</div>'}$("g4").innerHTML=h}
+$("b4").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("b4").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));g4(+b.textContent)};
+$("b4").firstElementChild.click();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unidad 0 · Clase 0.4: primos y compuestos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Unidad 0 · Clase 0.4</span>
+  <h1>Primos y compuestos</h1>
+  <p>Con la descomposición en factores primos. Avanza con las flechas, el teclado o deslizando.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Definición</span>
+  <h2>¿Cuántos divisores tiene?</h2>
+  <div class="dos">
+    <div class="forma"><h3>PRIMO</h3><p>Tiene <b>exactamente dos</b> divisores: 1 y él mismo.</p><p class="mono">7 → 1, 7</p></div>
+    <div class="forma"><h3>COMPUESTO</h3><p>Tiene <b>más de dos</b> divisores.</p><p class="mono">8 → 1, 2, 4, 8</p></div>
+    <div class="forma"><h3>EL 1</h3><p>Tiene un solo divisor: <b>no es primo ni compuesto</b>.</p><p class="mono">1 → 1</p></div>
+  </div>
+  <p style="margin-top:14px">El <b>2</b> es el único primo par: todos los demás pares son divisibles por 2.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Criba de Eratóstenes</span>
+  <h2>Encuentra los primos hasta 100</h2>
+  <p>Toca los botones en orden: se tachan los múltiplos de cada primo (sin tachar el primo).</p>
+  <div class="sel2" id="b3"><button>Tachar el 1</button><button>Múltiplos de 2</button><button>de 3</button><button>de 5</button><button>de 7</button><button>Reiniciar</button></div>
+  <div id="g3" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px"></div>
+  <p class="msg" id="m3"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tu turno</span>
+  <h2>¿Primo o compuesto?</h2>
+  <div class="sino" data-r="Compuesto" data-por="5 + 1 = 6: es divisible por 3. 51 = 3 · 17."><span class="q mono">51</span><button>Primo</button><button>Compuesto</button><span class="por"></span></div>
+  <div class="sino" data-r="Primo" data-por="No es divisible por 2, 3, 5 ni 7."><span class="q mono">53</span><button>Primo</button><button>Compuesto</button><span class="por"></span></div>
+  <div class="sino" data-r="Compuesto" data-por="91 = 7 · 13. Parece primo, pero no lo es."><span class="q mono">91</span><button>Primo</button><button>Compuesto</button><span class="por"></span></div>
+  <div class="sino" data-r="Primo" data-por="No es divisible por 2, 3, 5 ni 7."><span class="q mono">97</span><button>Primo</button><button>Compuesto</button><span class="por"></span></div>
+  <div class="sino" data-r="Compuesto" data-por="5 + 7 = 12: es divisible por 3. 57 = 3 · 19."><span class="q mono">57</span><button>Primo</button><button>Compuesto</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Descomposición en factores primos</span>
+  <h2>Dos formas de llegar al mismo resultado</h2>
+  <div class="sel2" id="b5"><button>60</button><button>84</button><button>180</button><button>360</button><button>1.001</button></div>
+  <div class="dos">
+    <div class="forma"><h3>ÁRBOL DE FACTORES</h3><svg id="arbol" viewBox="0 0 300 260" style="width:100%;max-width:320px"></svg></div>
+    <div class="forma"><h3>DIVISIONES SUCESIVAS</h3><table class="t mono" id="esc"></table></div>
+  </div>
+  <p class="big mono" id="m5" style="margin-top:12px"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Analiza</span>
+  <h2>¿143 es primo?</h2>
+  <p>No hay que probar todos los números: basta con los <b>primos hasta la raíz cuadrada</b>. Como 12² = 144, para 143 se prueba hasta 11.</p>
+  <div class="card paso"><p class="mono">143 : 2 → no (es impar)</p></div>
+  <div class="card paso" style="margin-top:8px"><p class="mono">143 : 3 → no (1 + 4 + 3 = 8)</p></div>
+  <div class="card paso" style="margin-top:8px"><p class="mono">143 : 5 → no (no termina en 0 ni 5)</p></div>
+  <div class="card paso" style="margin-top:8px"><p class="mono">143 : 7 → no (7 · 20 = 140, sobran 3)</p></div>
+  <div class="card paso" style="margin-top:8px"><p class="mono">143 : 11 = 13 ✓ → <b class="cero">143 = 11 · 13, es compuesto</b></p></div>
+  <div><button class="btnP" data-pasos>Probar el siguiente</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Impar no es lo mismo que primo</h2>
+  <div class="card mal"><p class="big mono">“9, 15 y 21 son primos porque son impares” ✗</p><p>9 = 3 · 3, 15 = 3 · 5, 21 = 3 · 7: son compuestos.</p></div>
+  <div class="card mal paso" style="margin-top:12px"><p class="big mono">“1 es primo” ✗</p><p>Tiene un solo divisor. Un primo necesita exactamente dos.</p></div>
+  <div><button class="btnP" data-pasos>Ver otro error</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es la descomposición en factores primos de 180?</p>
+  <div class="quiz" data-exp="180 = 2 · 90 = 2 · 2 · 45 = 2 · 2 · 3 · 15 = 2 · 2 · 3 · 3 · 5 = 2² · 3² · 5. En B y D aparecen 10, 4 y 9, que no son primos, y C da 120.">
+    <button class="alt" data-k="1"><b>A)</b>2² · 3² · 5</button>
+    <button class="alt" data-k="0"><b>B)</b>2 · 3² · 10</button>
+    <button class="alt" data-k="0"><b>C)</b>2³ · 3 · 5</button>
+    <button class="alt" data-k="0"><b>D)</b>4 · 5 · 9</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Primo: <b>exactamente dos divisores</b>. El 1 no es primo.</p></div>
+    <div class="card"><p class="big">2</p><p>Para saber si es primo, <b>prueba primos hasta su raíz</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Todo compuesto se escribe <b>como producto de primos</b>, de una sola forma.</p></div>
+  </div>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+let tach=new Set(),paso3=0;
+function pinta3(){let h="";for(let n=1;n<=100;n++){const t=tach.has(n),p=!t&&paso3>=5&&n>1;
+  h+='<div style="text-align:center;padding:5px 0;border-radius:7px;font-weight:600;font-size:.95rem;'+(t?"background:rgba(255,255,255,.03);color:rgba(169,184,214,.4);text-decoration:line-through":p?"background:#FBBF24;color:#2A1A00":"background:rgba(255,255,255,.08);color:var(--ink)")+'">'+n+'</div>'}$("g3").innerHTML=h}
+$("b3").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=[...$("b3").children].indexOf(b),m=$("m3");
+  if(i===5){tach=new Set();paso3=0;m.textContent="";pinta3();return}
+  if(i!==paso3){aviso(m,false,"Sigue el orden de los botones.");return}
+  if(i===0)tach.add(1);else{const p=[2,3,5,7][i-1];for(let n=2*p;n<=100;n+=p)tach.add(n)}
+  paso3++;pinta3();aviso(m,true,paso3<5?"Tachados: "+tach.size+". Sigue con el próximo.":"Los que quedan en amarillo son los 25 primos menores que 100. Bastó llegar al 7, porque 7 · 7 = 49 y 11 · 11 = 121 ya pasa de 100.")};
+pinta3();
+function g5(n){const f=factores(n);let h="",y=26,x=150,m=n;const dx=60,dy=Math.min(48,220/Math.max(f.length,1));
+  h+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" font-weight="700">'+mil(n)+'</text>';
+  const circ=(cx,cy,v)=>'<circle cx="'+cx+'" cy="'+(cy-5)+'" r="14" fill="#FBBF24"/><text x="'+cx+'" y="'+cy+'" text-anchor="middle" font-size="14" font-weight="700" style="fill:#2A1A00">'+v+'</text>';
+  f.slice(0,-1).forEach((p,i)=>{const r=m/p,ny=y+dy,last=i===f.length-2;
+    h+='<line x1="'+x+'" y1="'+(y+5)+'" x2="'+(x-dx/2)+'" y2="'+(ny-19)+'" stroke="rgba(255,255,255,.4)"/>'+circ(x-dx/2,ny,p);
+    h+='<line x1="'+x+'" y1="'+(y+5)+'" x2="'+(x+dx/2)+'" y2="'+(ny-19)+'" stroke="rgba(255,255,255,.4)"/>'+(last?circ(x+dx/2,ny,r):'<text x="'+(x+dx/2)+'" y="'+ny+'" text-anchor="middle" font-size="15">'+mil(r)+'</text>');
+    m=r;x=x+dx/2;y=ny});
+  const W=Math.max(300,x+30);$("arbol").setAttribute("viewBox","0 0 "+W+" "+(y+20));$("arbol").innerHTML=h;
+  let t="";m=n;f.forEach(p=>{t+="<tr><td>"+mil(m)+"</td><td style=\"color:var(--ac2)\">"+p+"</td></tr>";m/=p});t+="<tr><td>1</td><td></td></tr>";$("esc").innerHTML=t;
+  $("m5").innerHTML=mil(n)+" = "+potencias(f)}
+$("b5").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("b5").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));g5(+b.textContent.replace(".",""))};
+$("b5").firstElementChild.click();
+</script>
+</body>
+</html>
