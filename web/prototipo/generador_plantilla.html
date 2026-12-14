@@ -1032,6 +1032,27 @@ function pvElige(pool,n,dif,r,geo){
     pvTomar(f,nf,out);pvTomar(o,n,out);if(out.length<n)pvTomar(f,n,out)}
   else pvTomar(orden(pref.concat(otras)),n,out);
   return out}
+// Instrucción maestra (13-12-2026), sección 2: los ejercicios de una temática de la teórico-práctica van en puestos fijos.
+// 1 cálculo directo ●○○ · 2 cálculo con un paso más ●○○ · 3 análisis de error · 4 justificar · 5 modelación en contexto ·
+// 6 desafío. Con otra cantidad: más puestos 2 a 5 antes del desafío. Si el banco no tiene ese tipo, va el más cercano en dificultad.
+const PV_J=/justific|explica|verdadero o falso|¿es (siempre )?(cierto|posible|correcto)|¿tiene razón|decide si|¿por qué|argumenta|contraejemplo/i,
+  PV_CTX=/\b(compr|pag|cuesta|\$\d|tiene|kg|km|litros?|metros|cm|personas|estudiantes|curso|tienda|precio|días|horas)/i,pvT=x=>(x.instruccion||"")+" "+x.enunciado;
+// mismos criterios que herramientas/fabricas/habilidades/puestos.py
+const PV_PUESTOS=[
+  [x=>x.actividad==="practica"&&x.dificultad==="B","B"],
+  [x=>["practica","numero_que_falta","representacion","calculo_mental"].includes(x.actividad)&&x.dificultad!=="A"&&!PV_J.test(pvT(x)),"B"],
+  [x=>x.actividad==="detecta_el_error","M"],
+  [x=>x.actividad!=="detecta_el_error"&&(x.habilidad==="Argumentar"||PV_J.test(pvT(x))),"M"],
+  [x=>x.actividad==="problema_rutinario"||x.habilidad==="Modelar"||(x.enunciado.length>90&&PV_CTX.test(x.enunciado)),"M"],
+  [x=>["desafio","problema_no_rutinario"].includes(x.actividad)||(x.dificultad==="A"&&["Argumentar","Modelar","Resolver problemas"].includes(x.habilidad)&&x.enunciado.length>70),"A"]];
+function pvPuestos(pool,n,r){const out=[],P=PV_PUESTOS,lista=[];
+  for(let k=0;k<Math.min(5,n-1);k++)lista.push(P[[0,2,4,3,1][k]]);for(let k=5;k<n-1;k++)lista.push(P[1+(k-5)%4]);if(n>0)lista.push(P[5]);
+  const pos=x=>lista.indexOf(x);// orden de salida: el de la tabla
+  const sal=[];
+  lista.sort((a,b)=>P.indexOf(a)-P.indexOf(b)).forEach(([ok,d])=>{const antes=out.length;
+    const cerca=l=>pvBaraja(l,r).sort((a,b)=>Math.abs("BMA".indexOf(a.dificultad)-"BMA".indexOf(d))-Math.abs("BMA".indexOf(b.dificultad)-"BMA".indexOf(d))||!!b.prioridad-!!a.prioridad);
+    pvTomar(cerca(pool.filter(ok)),antes+1,out);if(out.length===antes)pvTomar(cerca(pool.slice()),antes+1,out)});
+  return out}
 function pvOrden(lista,subs){const o={};subs.forEach((s,k)=>o[s]=k);return lista.sort((a,b)=>(o[a.subtema]??99)-(o[b.subtema]??99)||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad)||(a.id<b.id?-1:1))}
 // --- bloques de la guía ---
 function pvAlt(it,n,svgs){const L="ABCD",alts=it.alternativas||[];const cortas=alts.every(a=>a.replace(/\$[^$]*\$/g,"xxxx").length<26&&!/\[\[fig/.test(a));
@@ -1159,8 +1180,9 @@ async function pvBloques(r){
       if(r.tipo==="teoria"&&(t||teoA[s]))pvTeoria(t||{},teoA[s],bl,B,svgs);
       if(r.tipo==="teoria"&&(t||teoA[s]))bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}));
       let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
-      let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
-      el.sort((a,b)=>(a.actividad==="desafio")-(b.actividad==="desafio")||(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
+      let el;if(r.tipo==="teoria")el=pvSust(pvPuestos(pool,n,rnd));else{el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
+      const ins=e=>e.instruccion||e.instruccion_original||"",rk=e=>"BMA".indexOf(e.dificultad),gm={};el.forEach(e=>{if(e.actividad!=="desafio")gm[ins(e)]=Math.min(gm[ins(e)]??9,rk(e))});
+      el.sort((a,b)=>(a.actividad==="desafio")-(b.actividad==="desafio")||(gm[ins(a)]??9)-(gm[ins(b)]??9)||(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad))}
       ejercicios(el,s,esp,cols)});
     const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvSust(pvElige(sm,npp,dif,rnd,geo)),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
   return{bl,svgs}}
