@@ -86,3 +86,21 @@ tercera persona; no se tocaron porque las recetas no los eligen.
 ## Pendiente
 
 - Revisión de marcelo de los ítems pendientes y de los originales aprobados listados arriba.
+
+## Revisión del banco completo de 7° (14-12-2026)
+
+Se revisaron los ejercicios e ítems de 7° que no salen en las guías actuales, para que las guías nuevas que arme el
+generador no traigan errores. Solo se cambiaron ítems en estado `pendiente` y fuera de `curriculo/huellas.json`; cada
+cambio dejó una nota en `revision.obs`.
+
+- **Razonamientos de estudiantes:** reescritos en primera persona y con una explicación real del error (CIRC, AREA,
+  ANG, TRI, PORC, ECU, EXPR, PROP).
+- **Falsos desafíos:** ejercicios marcados como desafío o dificultad A que eran un cálculo directo pasan a dificultad M
+  (EXPR, PROP, ENT, FRAC, POT, PORC, ECU, CART).
+- **Notación:** separador de miles `{.}` en números de 5 o más cifras, resultados repetidos («$=18$ $=18$») unidos en
+  una sola expresión, fracciones escritas dos veces en la solución, espacios sobrantes al inicio.
+- **Redacción:** concordancia y artículos («estudiantes del club», «a 1 unidad»), orden de las operaciones en
+  «pienso un número…», referencia a un diagrama que no se muestra.
+
+Quedan con errores menores ítems aprobados o protegidos por huella (por ejemplo, el formato de números en algunos
+ítems de TABL y POT). No se tocaron: marcelo puede revisarlos y liberarlos si quiere corregirlos.
