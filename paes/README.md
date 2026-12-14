@@ -15,3 +15,11 @@ Temas pendientes de la clase 1: adición y sustracción; multiplicación y divis
   del generador. Es una sola guía para el estudiante, con las soluciones al final. Se arman con
   `python3 paes/guias/armar_guias_paes.py`, que deja el PDF y una página HTML imprimible en `salida/paes/`
   (nada de eso va a Git; en el diseñador se publica la página HTML, porque el visor no abre PDF).
+
+## Ejercitación de la unidad 0
+
+`ejercitacion/` tiene 20 preguntas tipo PAES (alternativas, dificultad media y alta) para cada clase de la unidad 0,
+con retroalimentación que explica cada error. Las preguntas están en `ejercitacion/preguntas/c01.py` a `c05.py`; cada
+clave y cada distractor se comprueban por código al correr `python3 paes/ejercitacion/armar_ejercitacion.py`, que
+rehace las páginas `clase-0-X.html`. El motor está en `ejercitacion/comun/`. Al terminar con 12 o más correctas, la
+clase queda marcada como hecha en la pestaña PAES.
