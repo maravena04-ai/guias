@@ -104,3 +104,23 @@ cambio dejó una nota en `revision.obs`.
 
 Quedan con errores menores ítems aprobados o protegidos por huella (por ejemplo, el formato de números en algunos
 ítems de TABL y POT). No se tocaron: marcelo puede revisarlos y liberarlos si quiere corregirlos.
+
+## Ítems de 7° y guías de alternativas y ejercitación (14-12-2026)
+
+Las guías de alternativas usan `items.json` y las de ejercitación usan `ejercicios.json`. Se revisaron los 3.458 ítems
+de 7° (2.936 de selección múltiple, 358 de verdadero o falso y 164 de términos pareados):
+
+- **Revisión automática:** que la clave exista, que no haya dos alternativas iguales ni con el mismo valor, que cada
+  distractor tenga su error descrito, que los pareados no repitan letras y que el LaTeX esté completo. Las preguntas de
+  cálculo y de ecuaciones se resolvieron con código y se comparó el resultado con la clave: no hubo claves erradas.
+- **Lectura de los 498 ítems pendientes que no salen en las guías:** 19 corregidos. Dos preguntas de números primos
+  admitían dos respuestas («entre 71 y 80» ahora dice «ambos incluidos»). Dos ítems tenían dos alternativas que decían lo
+  mismo. Dos respuestas de estudiante no calzaban con el error descrito, y un distractor era de otro problema. También
+  se completaron resoluciones que terminaban antes del resultado.
+- **Compilación:** se armaron y compilaron las 68 fichas, bancos e ítems de 7° (`armar_guia.py nivel 7B --pdf`), sin
+  errores. Se arreglaron dos fallas del motor: una sección sin ejercicios dejaba la lista vacía, y una solución con
+  `\ro{$…$}` dentro de una fórmula rompía la compilación.
+
+Para marcelo (ítems protegidos, no se tocaron): `7B-GEO-ANG-SM07` tiene dos alternativas con el mismo valor
+($45{,}3^\circ$ y $45{,}30^\circ$); `7B-NUM-ENT-SM39` tiene $15$ y $+15$; `7B-NUM-POT-E265` dice «El radio… Escríbela»;
+`7B-NUM-POT-E094` usa `\ro{$…$}` dentro de una fórmula (el motor ya lo corrige al compilar).
