@@ -402,7 +402,7 @@ body.dis .nav .pildora{display:none}
 .pins{margin:3px 0 2px;font-size:10.5pt;font-style:italic;color:#374151}.pins b{font-weight:400}
 .psub{font:700 13pt "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;margin:8px 0 3px;color:var(--pc);display:flex;align-items:center;gap:8px}.psub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc)}
 .ptema{font:700 15pt/1.2 "TeX Gyre Pagella","Palatino Linotype",Palatino,serif;color:var(--pc);margin:12px 0 4px;display:flex;gap:12px;align-items:center;border-bottom:1.2pt solid var(--pc);padding-bottom:5px}
-.ptema span{background:var(--pc);color:#fff;font-size:11pt;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.ptt{font-weight:inherit}.pet{font-weight:400;font-size:10pt;color:#444}.ptema>span:first-child{background:var(--pc);color:#fff;font-size:11pt;padding:4px 10px;border-radius:4px;white-space:nowrap}
 .pq{display:flex;gap:5px}.pn{font-weight:700;min-width:1.5em}.pc{flex:1;min-width:0}
 .pq.pe{position:relative;border:.6pt solid color-mix(in srgb,var(--pc) 35%,#fff);border-radius:3px;padding:8px 10px 8px 34px;margin-top:5px;display:block}
 .pq.pe>.pn{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#fff;font:700 9.5pt/20px Lato,"Helvetica Neue",Arial,sans-serif;text-align:center;min-width:0}
@@ -790,7 +790,7 @@ $("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
 function seleccion(){return st.conts.flatMap(c=>c.s.filter(s=>st.subs.has(s.id)).map(s=>subIdx[s.id]))}// orden: contenidos del nivel y luego los agregados
 // contenido principal (título y OA): el primero con temáticas marcadas
 function principal(){const sel=seleccion();return sel.length?sel[0].c:null}
-function titulo(sel){const cs=[...new Set(sel.map(s=>s.c))];return cs.length===1?cs[0].t:cs.length===2?cs.map(x=>x.t.split(":")[0]).join(" y "):`${cs[0].eje}, ${cs.length} contenidos`}
+function titulo(sel){const cs=[...new Set(sel.map(s=>s.c))];return cs.length===1?cs[0].t:cs.length===2?((a,b)=>a+(/\sy\s/.test(b)?", ":" y ")+b)(...cs.map(x=>x.t.split(":")[0])):`${cs[0].eje}, ${cs.length} contenidos`}
 function nombreTipo(k){return TIPOS.find(t=>t.k===k).n}
 function resumen(){
   const c=principal(),sel=seleccion();
@@ -946,7 +946,8 @@ const PV_MACROS={"\\ro":"\\textcolor{##B3261E}{#1}","\\az":"\\textcolor{##1F5FA8
 function pvLlave(s,i){let n=0;for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s[j]==="{")n++;else if(s[j]==="}"){n--;if(!n)return j}}return s.length}
 // una fórmula corta nunca se parte al final del renglón (pedido del docente, 03-12-2026: «y =» arriba y «−1» abajo);
 // solo una muy larga, que no cabría en la columna, puede cortarse después de un signo
-function pvMath(m,disp){try{const h=window.katex.renderToString(m,{throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)});return!disp&&m.length>48?h.replace('<span class="katex"','<span class="katex kl"'):h}catch(e){return pvEsc(m)}}
+function pvMath(m,disp){try{m=m.replace(/\\neq?(?![A-Za-z])/g,'\\mathrel{\\char"2260}').replace(/\\notin(?![A-Za-z])/g,'\\mathrel{\\char"2209}').replace(/[áéíóúÁÉÍÓÚñÑü]/g,c=>'{\\char"'+c.charCodeAt(0).toString(16).toUpperCase()+"}");
+  const h=window.katex.renderToString(m,{strict:false,throwOnError:false,displayMode:!!disp,macros:Object.assign({},PV_MACROS)});return!disp&&m.length>48?h.replace(/\u200b/g,"").replace('<span class="katex"','<span class="katex kl"'):h.replace(/\u200b/g,"")}catch(e){return pvEsc(m)}}
 // Tamaño de la figura: su medida real (pt) agrandada para que rótulos y ángulos se lean: al menos 1,3 veces, unos 5 cm
 // de ancho (sin pasar de 1,8 veces), pero nunca más de 4,8 cm de alto ni 7,5 cm de ancho (la media columna la limita con max-width)
 function pvEscala(w,h){if(!w||!h)return 1;const s=Math.max(1.3,Math.min(142/w,1.8)),tope=Math.min(136/h,213/w);return Math.max(1,Math.min(s,tope))}
@@ -955,7 +956,7 @@ function pvFig(cod,svgs,cls){const s=svgs[cod];if(!s)return"";const m=/<svg[^>]*
 // cierre de una fórmula: el siguiente $ que no sea \$ (signo peso dentro de la fórmula)
 function pvCierre(s,d,i){for(let j=i;j<s.length;j++){if(s[j]==="\\"){j++;continue}if(s.startsWith(d,j))return j}return -1}
 function pvTexto(s,svgs){
-  if(!s)return"";s=String(s);let out="",i=0;
+  if(!s)return"";s=String(s).replace(/``([^`']*?)''/g,"«$1»");let out="",i=0;
   const cmd=(nombre,abre,cierra)=>{const re=new RegExp("^\\\\"+nombre+"\\{");return re};
   while(i<s.length){
     const c=s[i];
@@ -981,7 +982,7 @@ function pvTexto(s,svgs){
       if(k==="item"){out+="</li><li>";continue}
       if(k==="begin"||k==="end"){const j=pvLlave(s,i),env=s.slice(i+1,j);i=j+1;
         if(env==="itemize"||env==="enumerate")out+=k==="begin"?`<${env==="itemize"?"ul":"ol"} class="plist"><li>`:`</li></${env==="itemize"?"ul":"ol"}>`;continue}
-      const env={textbf:["<b>","</b>"],textit:["<i>","</i>"],emph:["<i>","</i>"],underline:["<u>","</u>"],textsuperscript:["<sup>","</sup>"],mbox:["",""],fbox:['<span class="pfbox">',"</span>"],text:["",""],textrm:["",""]}[k];
+      const env={textbf:["<b>","</b>"],textit:["<em>","</em>"],emph:["<em>","</em>"],underline:["<u>","</u>"],textsuperscript:["<sup>","</sup>"],mbox:["",""],fbox:['<span class="pfbox">',"</span>"],text:["",""],textrm:["",""]}[k];
       if(env&&s[i]==="{"){const j=pvLlave(s,i);out+=env[0]+pvTexto(s.slice(i+1,j),svgs)+env[1];i=j+1;continue}
       if((k==="ro"||k==="az"||k==="ci")&&s[i]==="{"){const j=pvLlave(s,i);out+=`<span class="p${k}">`+pvTexto(s.slice(i+1,j),svgs)+"</span>";i=j+1;continue}
       if(k==="cuadrorespuesta"){if(s[i]==="[")i=s.indexOf("]",i)+1;out+='<span class="presp"></span>';continue}
@@ -1017,14 +1018,14 @@ function pvReglas(lista,ds,subs){const orden=[],intro={};
   let k0=0;ds.forEach(d=>{const t=d.temas||{orden:[],tit:[]};(t.tit||[]).forEach(c=>{if(!(c in intro))intro[c]=k0});k0+=t.orden.length});
   const pos={};orden.forEach((s,k)=>pos[s]=k);const out=[];
   for(const x of lista){if(x.x)continue;const p=pos[x.subtema];if(p===undefined){out.push(x);continue}
-    const q=Math.max(p,...(x.k||[]).map(c=>c in intro?intro[c]:p));
+    const q=Math.max(p,x.requiere in pos?pos[x.requiere]:p,...(x.k||[]).map(c=>c in intro?intro[c]:p));
     if(q===p)out.push(x);else if(subs.includes(orden[q]))out.push(Object.assign({},x,{subtema:orden[q]}))}
   return out.filter(x=>subs.includes(x.subtema))}
 function pvCabe(y,x){return (PV.gc[pvG(y)]||0)-(x&&pvG(x)===pvG(y)?1:0)<PV_MAXG}
 function pvElige(pool,n,dif,r,geo){
   const pref=dif&&dif.length?pool.filter(x=>dif.includes(x.dificultad)):pool.slice();
   const otras=pool.filter(x=>!pref.includes(x));
-  const orden=l=>pvBaraja(l.filter(x=>pref.includes(x)),r).concat(pvBaraja(l.filter(x=>!pref.includes(x)),r));
+  const orden=l=>pvBaraja(l.filter(x=>pref.includes(x)),r).concat(pvBaraja(l.filter(x=>!pref.includes(x)),r)).sort((a,b)=>!!b.prioridad-!!a.prioridad);
   const out=[];
   if(geo&&n>0){const f=orden(pref.concat(otras).filter(pvTieneFig)),o=orden(pref.concat(otras).filter(x=>!pvTieneFig(x)));
     const nf=Math.min(f.length,Math.ceil(n*0.4)+Math.floor(r()*(Math.floor(n*0.6)-Math.ceil(n*0.4)+1)));
@@ -1153,12 +1154,13 @@ async function pvBloques(r){
     const n=r.ejercicios_por_subtema||6,cols=r.tipo==="teoria"&&r.disposicion!=="una_columna"?2:1,esp=r.espacio||"suficiente";// solo la teórico-práctica va en dos columnas
     const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
     subs.forEach((s,k)=>{const t=teo[s],nom=(subIdx[s]&&subIdx[s].n)||(t&&t.titulo)||s;
-      bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span>${pvTexto(nom,svgs)}</h3>`,{titulo:true}));
+      const et=t&&t.ampliacion?' <small class="pet">(Ampliación)</small>':t&&t.repaso?` <small class="pet">(Repaso ${pvEsc(t.repaso)})</small>`:"";
+      bl.push(B(`<h3 class="ptema"><span>Tema ${k+1}</span><b class="ptt">${pvTexto(String(nom).replace(/\$(\d+(?:\{,\}\d+)?)\\%\$/g,"$1\\%"),svgs)}${et}</b></h3>`,{titulo:true}));
       if(r.tipo==="teoria"&&(t||teoA[s]))pvTeoria(t||{},teoA[s],bl,B,svgs);
       if(r.tipo==="teoria"&&(t||teoA[s]))bl.push(B(`<h4 class="psub">Ejercicios</h4>`,{titulo:true}));
       let pool=ejs.filter(e=>e.subtema===s);if(r.tipo==="ejercicios"&&DT){const p2=pool.filter(e=>DT.includes(e.actividad));if(p2.length>=n)pool=p2}
       let el=pvOrden(pvElige(pool,n,dif,rnd,geo),subs);if(el.length%2)el=el.slice(0,-1);el=pvSust(el);
-      el.sort((a,b)=>(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
+      el.sort((a,b)=>(a.actividad==="desafio")-(b.actividad==="desafio")||(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad));
       ejercicios(el,s,esp,cols)});
     const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvSust(pvElige(sm,npp,dif,rnd,geo)),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
   return{bl,svgs}}
