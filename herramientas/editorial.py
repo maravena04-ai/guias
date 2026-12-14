@@ -40,6 +40,11 @@ def _caja(entorno, titulo, formula, lectura=None, concepto=None):
     # una línea natural por símbolo, sin viñetas: «$a$ es …»
     pie = ("\\edlectura{" + "\\par ".join(L.tx(x) for x in lectura) + "}") if lectura else ""
     cab = f"\\edconcepto{{{L.tx(concepto)}}}" if concepto else ""
+    # R36 (13-12-2026): un recuadro que solo tiene frases (\\text{…}) va como texto normal, no como fórmula
+    if formula and not re.sub(r"\\text\{[^{}]*\}|\\\\|\\q?quad|[\s.,;:]", "", formula):
+        lineas = [" ".join(re.findall(r"\\text\{([^{}]*)\}", x)).strip() for x in re.split(r"\\\\", formula)]
+        return (f"\\begin{{{entorno}}}{{{titulo}}}{cab}\\par\\smallskip " + "\\par ".join(L.tx(x) for x in lineas if x)
+                + f"{pie}\\end{{{entorno}}}")
     return (f"\\begin{{{entorno}}}{{{titulo}}}{cab}\\[\\begin{{gathered}}{L.tx(formula)}\\end{{gathered}}\\]{pie}"
             f"\\end{{{entorno}}}")
 
@@ -158,6 +163,8 @@ def _titulo(t):
 def _titulo_tema(b):
     """Título del tema; si es materia de cursos anteriores, lleva la etiqueta de repaso (R15)."""
     t = _titulo(b["titulo"])
+    if b.get("ampliacion"):  # materia sobre el nivel (K03)
+        t += " {\\normalfont\\small(Ampliación)}"
     return t + (f" {{\\normalfont\\small(Repaso {b['repaso']})}}" if b.get("repaso") else "")
 
 
@@ -193,6 +200,8 @@ def _teoria(b, cab=""):
     rec = b.get("recuadro")
     # un recuadro que repite (o casi repite) una definición de la teoría ampliada, por título o por contenido, no se
     # muestra dos veces (R17, revisión de la guía de números de 7°, 13-12-2026)
+    if rec and "paso" in rec["titulo"].lower() and a.get("pasos"):  # R02: los pasos van una sola vez (lista)
+        rec = None
     if rec and not any(_misma_caja(rec["titulo"], rec["contenido"], ti, c) for ti, c, _, _ in defs):
         t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura"), rec.get("concepto")))
     # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
