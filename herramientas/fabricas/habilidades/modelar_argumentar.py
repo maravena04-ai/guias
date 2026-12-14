@@ -187,6 +187,8 @@ def ejercicios_nuevos(cod, d, gens, subs, base_items, vistos):
             break
         en = g["enun"].replace(" ¿Qué error cometió?", "").replace("respondió esta pregunta:", "respondió la pregunta")
         en = en.replace("» y marcó ", "» y obtuvo ")
+        # si la respuesta marcada es una frase y no un número, «y obtuvo depende del radio» no se lee bien (14-12-2026)
+        en = re.sub(r"» y obtuvo ([a-záéíóúñ][^.]*)\.$", r"» y respondió: «\1».", en)
         if en in vistos:
             continue
         vistos.add(en)
