@@ -10,3 +10,7 @@ Los problemas PAES son de otro tipo y no se mezclan con las guías de problemas 
     (recta numérica, orden y valor absoluto). Se abre en cualquier navegador; se avanza con flechas o deslizando.
 
 Temas pendientes de la clase 1: adición y sustracción; multiplicación y división; operatoria combinada; problemas en contexto.
+
+- `guias/`: recetas de las guías de teoría y ejercicios de cada clase, armadas con el banco revisado del generador
+  (versión estudiante y docente con solucionario). Los PDF no van a Git: se generan con
+  `python3 herramientas/armar_guia.py receta paes/guias/guia-clase-0-1.json --pdf` y quedan en `salida/guias/`.
