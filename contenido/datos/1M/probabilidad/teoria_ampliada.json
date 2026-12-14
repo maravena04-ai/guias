@@ -31,7 +31,8 @@
       "$A=\\{2,4,6\\}$ y $B=\\{4,5,6\\}$.",
       "Unión: todos sin repetir. Intersección: los comunes."
      ],
-     "resultado": "$A\\cup B=\\ro{\\{2,4,5,6\\}}$ y $A\\cap B=\\ro{\\{4,6\\}}$"
+     "resultado": "$A\\cup B=\\ro{\\{2,4,5,6\\}}$ y $A\\cap B=\\ro{\\{4,6\\}}$",
+     "comprobacion": "Cada elemento de $A\\cap B$ está en $A$ y en $B$; cada elemento de $A\\cup B$ está en al menos uno."
     },
     {
      "enunciado": "Con el mismo dado, escribe $A^c$ y calcula su probabilidad.",
@@ -82,7 +83,8 @@
       "Corazones: $13$; figuras: $12$; figuras de corazón: $3$.",
       "$\\dfrac{13}{52}+\\dfrac{12}{52}-\\dfrac{3}{52}=\\dfrac{22}{52}$."
      ],
-     "resultado": "$P=\\ro{\\dfrac{11}{26}}$"
+     "resultado": "$P=\\ro{\\dfrac{11}{26}}$",
+     "comprobacion": "$13+12-3=22$ cartas favorables de $52$: $\\dfrac{22}{52}=\\dfrac{11}{26}$."
     },
     {
      "enunciado": "Una urna tiene $3$ bolitas rojas, $4$ azules y $5$ verdes. ¿Cuál es la probabilidad de sacar roja o azul?",
@@ -133,7 +135,8 @@
       "Son independientes.",
       "$\\dfrac12\\cdot\\dfrac16$."
      ],
-     "resultado": "$P=\\ro{\\dfrac{1}{12}}$"
+     "resultado": "$P=\\ro{\\dfrac{1}{12}}$",
+     "comprobacion": "Hay $2\\cdot6=12$ resultados igual de probables y solo uno es (cara, $5$)."
     },
     {
      "enunciado": "Un arquero acierta un penal con probabilidad $0{,}8$. Si patea dos, ¿cuál es la probabilidad de fallar ambos?",
@@ -185,7 +188,8 @@
       "Quedan $3$ rojas de $9$: $\\dfrac39$.",
       "$\\dfrac{4}{10}\\cdot\\dfrac39=\\dfrac{12}{90}$."
      ],
-     "resultado": "$P=\\ro{\\dfrac{2}{15}}$"
+     "resultado": "$P=\\ro{\\dfrac{2}{15}}$",
+     "comprobacion": "Pares ordenados: $4\\cdot3=12$ favorables de $10\\cdot9=90$."
     },
     {
      "enunciado": "Con la misma urna, ¿cuál es la probabilidad de sacar primero roja y luego azul?",
@@ -232,7 +236,8 @@
       "Caminos favorables: RA y AR.",
       "$\\dfrac35\\cdot\\dfrac25+\\dfrac25\\cdot\\dfrac35=2\\cdot\\dfrac{6}{25}$."
      ],
-     "resultado": "$P=\\ro{\\dfrac{12}{25}}$"
+     "resultado": "$P=\\ro{\\dfrac{12}{25}}$",
+     "comprobacion": "Mismo color: $\\dfrac{9}{25}+\\dfrac{4}{25}=\\dfrac{13}{25}$, y $\\dfrac{12}{25}+\\dfrac{13}{25}=1$."
     },
     {
      "enunciado": "Con la misma urna, pero sin reposición.",
@@ -285,7 +290,8 @@
       "Fila $4$ de Pascal: $1,4,6,4,1$; al casillero $2$ llegan $6$ caminos.",
       "Total: $2^4=16$."
      ],
-     "resultado": "$P=\\dfrac{6}{16}=\\ro{\\dfrac38}$"
+     "resultado": "$P=\\dfrac{6}{16}=\\ro{\\dfrac38}$",
+     "comprobacion": "$1+4+6+4+1=16=2^4$: los caminos suman el total."
     },
     {
      "enunciado": "En un paseo aleatorio de $2$ pasos que parte en $0$, ¿cuál es la probabilidad de terminar en $0$?",
@@ -335,7 +341,8 @@
       "Ninguna correcta: $\\left(\\dfrac12\\right)^3=\\dfrac18$.",
       "$1-\\dfrac18$."
      ],
-     "resultado": "$P=\\ro{\\dfrac78}$"
+     "resultado": "$P=\\ro{\\dfrac78}$",
+     "comprobacion": "Contando: de los $8$ resultados posibles, solo «FFF» no tiene aciertos: $\\dfrac78$."
     },
     {
      "enunciado": "Dos alarmas independientes funcionan con probabilidades $0{,}9$ y $0{,}8$. ¿Cuál es la probabilidad de que suene al menos una?",
