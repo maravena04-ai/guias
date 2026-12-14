@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Números enteros · Tema 1: recta numérica, orden y valor absoluto</title>
+<style>
+:root{--bg1:#0B1630;--bg2:#13306B;--ink:#F3F6FC;--mu:#A9B8D6;--ac:#2DD4BF;--ac2:#FBBF24;--neg:#F87171;--pos:#60A5FA;--ok:#34D399;--bad:#F87171;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 85% -10%,#1E4FA8 0%,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
+.deck{position:fixed;inset:0}
+.sl{position:absolute;inset:0;padding:clamp(22px,5vw,64px) clamp(20px,7vw,96px) 90px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(40px);transition:opacity .45s,transform .45s;pointer-events:none;overflow-y:auto}
+.sl.on{opacity:1;transform:none;pointer-events:auto}.sl.prev{transform:translateX(-40px)}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.05;margin:0 0 16px}
+h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:0 0 14px}
+p,li{font-size:clamp(1rem,2.1vw,1.25rem);line-height:1.5;color:var(--mu)}p b,li b{color:var(--ink)}
+.big{font-size:clamp(1.4rem,3.4vw,2.2rem);color:var(--ink);font-weight:600}
+.mono{font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)}.pos{color:var(--pos)}.cero{color:var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+button{font:inherit;cursor:pointer}
+.flip{text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;min-height:110px;transition:background .2s,transform .2s}
+.flip:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}
+.flip small{display:block;color:var(--mu);font-size:.85rem;margin-top:8px}.flip .r{display:none;font-size:2rem;font-weight:800;margin-top:6px}
+.flip.on .r{display:block}.flip.on small.h{display:none}
+.recta{position:relative;height:110px;margin:26px 0 8px;user-select:none;touch-action:manipulation}
+.recta .eje{position:absolute;left:0;right:0;top:50px;height:3px;background:var(--ink);border-radius:2px}
+.recta .eje:before,.recta .eje:after{content:"";position:absolute;top:-6px;border:7px solid transparent}
+.recta .eje:before{left:-8px;border-right-color:var(--ink)}.recta .eje:after{right:-8px;border-left-color:var(--ink)}
+.tick{position:absolute;top:42px;width:2px;height:19px;background:var(--ink);transform:translateX(-1px)}
+.lab{position:absolute;top:66px;transform:translateX(-50%);font-size:clamp(.72rem,1.6vw,.95rem);color:var(--mu)}
+.hit{position:absolute;top:20px;width:28px;height:62px;transform:translateX(-50%);border-radius:10px}
+.hit:hover{background:rgba(255,255,255,.08)}
+.pin{position:absolute;top:8px;transform:translateX(-50%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--ac2);transition:left .35s}
+.arc{position:absolute;top:44px;height:14px;border-radius:8px;background:rgba(45,212,191,.35);border:2px solid var(--ac);transition:all .35s}
+.msg{min-height:1.6em;font-size:1.1rem;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:1.2rem;font-weight:700;min-width:64px}
+.chip.used{opacity:.25;pointer-events:none}.chip.sel{outline:2px solid var(--ac2)}
+.par{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.par .n{font-size:1.8rem;font-weight:800;min-width:64px;text-align:center}
+.par .sig button{width:52px;height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font-size:1.4rem;font-weight:700;margin:0 3px}
+.par .sig button.ok{background:var(--ok);color:#06281F}.par .sig button.bad{background:var(--bad);color:#3B0A0A}
+.btnP{background:var(--ac);color:#04231F;border:0;border-radius:999px;padding:11px 22px;font-weight:700;margin-top:12px}
+.btnG{background:transparent;color:var(--ink);border:1px solid var(--ln);border-radius:999px;padding:10px 20px;margin-top:12px;margin-left:6px}
+.paso{display:none;margin:6px 0}.paso.on{display:block;animation:ap .4s}
+@keyframes ap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mal{border-left:5px solid var(--bad)}.bien{border-left:5px solid var(--ok)}
+.alt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font-size:clamp(.95rem,2vw,1.1rem)}
+.alt b{color:var(--ac2);margin-right:10px}.alt.ok{background:rgba(52,211,153,.22);border-color:var(--ok)}.alt.bad{background:rgba(248,113,113,.18);border-color:var(--bad)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,5vw,48px);background:linear-gradient(transparent,rgba(5,10,25,.6))}
+nav.bar button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--ink);font-size:1.3rem}
+.prog{flex:1;height:6px;border-radius:9px;background:var(--ln);overflow:hidden}.prog i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.num{font-size:.9rem;color:var(--mu);min-width:52px;text-align:right}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 1 · Números enteros</span>
+  <h1>Tema 1<br>Recta numérica, orden y valor absoluto</h1>
+  <p>Avanza con las flechas, el teclado o deslizando. En varias diapositivas te toca a ti.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Definición</span>
+  <h2>Los números enteros (ℤ)</h2>
+  <p class="big mono">ℤ = { …, <span class="neg">−3, −2, −1</span>, <span class="cero">0</span>, <span class="pos">1, 2, 3</span>, … }</p>
+  <p>Son los <b class="pos">positivos</b>, el <b class="cero">cero</b> y los <b class="neg">negativos</b>. Toca cada tarjeta para ver qué entero representa.</p>
+  <div class="grid">
+    <button class="flip"><span>5 °C bajo cero</span><span class="r neg">−5</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Piso 3 del edificio</span><span class="r pos">+3</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Deuda de $2.000</span><span class="r neg">−2.000</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Nivel del mar</span><span class="r cero">0</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">La recta numérica</span>
+  <h2>Cada entero tiene su lugar</h2>
+  <p>El 0 está al centro. Los positivos van a la derecha y los negativos a la izquierda. Toca un punto: verás el número y su <b>opuesto</b>, que está a la misma distancia del 0 al otro lado.</p>
+  <div class="recta" id="r1"></div>
+  <p class="msg" id="m1">Toca un punto de la recta.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tu turno</span>
+  <h2>Ubica el número en la recta</h2>
+  <p class="big">Toca dónde está: <span id="obj2" class="mono"></span></p>
+  <div class="recta" id="r2"></div>
+  <p class="msg" id="m2"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Orden</span>
+  <h2>Más a la derecha, mayor</h2>
+  <p>En la recta, un número es <b>mayor</b> que todos los que están a su izquierda. Por eso <b class="mono">−2 &gt; −7</b>: el −2 está más cerca del 0, a la derecha del −7. Elige el signo correcto.</p>
+  <div id="pares"></div>
+  <p class="msg" id="m3"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tu turno</span>
+  <h2>Ordena de menor a mayor</h2>
+  <p>Toca los números en orden, partiendo por el menor.</p>
+  <div class="chips" id="ch"></div>
+  <p class="big mono" id="seq" style="min-height:1.6em;margin-top:18px"></p>
+  <p class="msg" id="m4"></p>
+  <div><button class="btnG" id="re4">Reintentar</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Valor absoluto</span>
+  <h2>Distancia al cero</h2>
+  <p>El <b>valor absoluto</b> de un número, |a|, es su distancia al 0. Una distancia nunca es negativa. Mueve el control.</p>
+  <div class="recta" id="r5"></div>
+  <input type="range" id="sl5" min="-10" max="10" value="-4" aria-label="Número">
+  <p class="big mono" id="m5" style="text-align:center"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplos resueltos</span>
+  <h2>Paso a paso</h2>
+  <div class="card"><p class="big mono">1) |−7| − |3| = ?</p>
+    <p class="paso">|−7| = 7 y |3| = 3, entonces 7 − 3 = <b class="cero">4</b>.</p></div>
+  <div class="card" style="margin-top:12px"><p class="big mono">2) −|−5| = ?</p>
+    <p class="paso">Primero |−5| = 5. El signo de afuera queda: −5. Resultado: <b class="cero">−5</b>.</p></div>
+  <div class="card" style="margin-top:12px"><p class="big mono">3) ¿Qué es mayor: −6 o |−4|?</p>
+    <p class="paso">|−4| = 4 y 4 &gt; −6. Es mayor <b class="cero">|−4|</b>.</p></div>
+  <div><button class="btnP" id="ver6">Ver siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>¡Cuidado con los negativos!</h2>
+  <div class="card mal"><p class="big mono">“−9 &gt; −2, porque 9 &gt; 2” ✗</p>
+    <p>Se compara sin mirar el signo.</p></div>
+  <div class="card bien paso" style="margin-top:12px"><p class="big mono">−9 &lt; −2 ✓</p>
+    <p>En la recta, −9 está a la izquierda de −2. Entre dos negativos, es <b>mayor el que está más cerca del 0</b>.</p></div>
+  <div class="card mal paso" style="margin-top:12px"><p class="big mono">“|−3| = −3” ✗ → |−3| = 3 ✓</p>
+    <p>El valor absoluto es una distancia: nunca da negativo.</p></div>
+  <div><button class="btnP" id="ver7">Ver explicación</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big" style="font-size:clamp(1.05rem,2.3vw,1.35rem)">Las temperaturas mínimas de un día en cuatro ciudades fueron: <span class="mono">P: −4 °C, Q: −7 °C, R: 2 °C y S: −1 °C</span>. ¿Cuál de las siguientes afirmaciones es verdadera?</p>
+  <div id="alts">
+    <button class="alt" data-k="0"><b>A)</b>La ciudad Q registró la temperatura más alta.</button>
+    <button class="alt" data-k="0"><b>B)</b>La diferencia entre la mayor y la menor temperatura es 5 °C.</button>
+    <button class="alt" data-k="1"><b>C)</b>La ciudad S registró una temperatura mayor que la ciudad P.</button>
+    <button class="alt" data-k="0"><b>D)</b>|−7| &lt; |−4|</button>
+  </div>
+  <p class="msg" id="m8"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>En la recta, <b>a la derecha está el mayor</b>.</p></div>
+    <div class="card"><p class="big">2</p><p>Entre negativos, <b>es mayor el más cercano al 0</b>.</p></div>
+    <div class="card"><p class="big">3</p><p><b>|a|</b> es la distancia de a al 0: <b>nunca es negativa</b>.</p></div>
+  </div>
+  <p style="margin-top:22px">Siguiente tema: adición y sustracción de enteros.</p>
+</section>
+
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script>
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll(".sl")];let k=0;
+const fmt=n=>n<0?"−"+(-n):String(n);
+function ir(i){k=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>{s.classList.toggle("on",j===k);s.classList.toggle("prev",j<k)});
+  $("pb").style.width=(100*(k+1)/S.length)+"%";$("pn").textContent=(k+1)+" / "+S.length}
+$("ant").onclick=()=>ir(k-1);$("sig").onclick=()=>ir(k+1);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight"||e.key==="PageDown")ir(k+1);if(e.key==="ArrowLeft"||e.key==="PageUp")ir(k-1)});
+let tx=null;document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70&&!e.target.closest(".recta,input"))ir(k+(d<0?1:-1));tx=null});
+document.querySelectorAll(".flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+// recta
+const pos=(n,a,b)=>(100*(n-a)/(b-a))+"%";
+function recta(el,a,b,cb){let h='<div class="eje"></div>';for(let n=a;n<=b;n++){h+='<div class="tick" style="left:'+pos(n,a,b)+'"></div><div class="lab'+(n<0?" neg":n>0?" pos":" cero")+'" style="left:'+pos(n,a,b)+'">'+fmt(n)+'</div>'+(cb?'<button class="hit" aria-label="'+fmt(n)+'" data-n="'+n+'" style="left:'+pos(n,a,b)+'"></button>':"")}
+  el.innerHTML='<div style="position:absolute;inset:0 14px">'+h+'</div>';const w=el.firstChild;if(cb)w.onclick=e=>{const t=e.target.closest(".hit");if(t)cb(+t.dataset.n,w)};return w}
+function marca(w,n,a,b,cls){let p=w.querySelector("."+cls);if(!p){p=document.createElement("div");p.className="pin "+cls;w.appendChild(p)}p.style.left=pos(n,a,b);return p}
+recta($("r1"),-8,8,(n,w)=>{marca(w,n,-8,8,"p1");const o=marca(w,-n,-8,8,"p2");o.style.background="var(--ac)";
+  $("m1").innerHTML=n===0?"El <b>0</b> es su propio opuesto: no es positivo ni negativo.":"Tocaste <b>"+fmt(n)+"</b>. Su opuesto es <b>"+fmt(-n)+"</b>: ambos están a "+Math.abs(n)+" unidades del 0."});
+const OB=[-3,5,-7,0,-1],R2=-8;let o2=0;$("obj2").textContent=fmt(OB[0]);
+recta($("r2"),-8,8,(n,w)=>{marca(w,n,-8,8,"p1");const m=$("m2");
+  if(n===OB[o2]){o2++;if(o2<OB.length){m.className="msg ok";m.textContent="¡Bien! Ahora el siguiente.";setTimeout(()=>{$("obj2").textContent=fmt(OB[o2])},700)}else{m.className="msg ok";m.textContent="¡Excelente! Ubicaste los 5 números.";$("obj2").textContent="✓"}}
+  else{m.className="msg bad";m.textContent=fmt(n)+" no es "+fmt(OB[o2])+(OB[o2]<0?". Los negativos están a la izquierda del 0.":". Los positivos están a la derecha del 0.")}});
+// orden
+const PR=[[-2,-7],[-5,3],[0,-4],[-1,-1],[-12,-10]];let ok3=0;
+$("pares").innerHTML=PR.map((p,i)=>'<div class="par"><span class="n mono">'+fmt(p[0])+'</span><span class="sig" data-i="'+i+'"><button>&lt;</button><button>=</button><button>&gt;</button></span><span class="n mono">'+fmt(p[1])+'</span></div>').join("");
+$("pares").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=b.parentNode,[x,y]=PR[g.dataset.i],c=x<y?"<":x>y?">":"=";
+  if(g.dataset.done)return;g.querySelectorAll("button").forEach(q=>q.className="");
+  if(b.textContent===c){b.className="ok";g.dataset.done=1;ok3++;$("m3").className="msg ok";$("m3").textContent=ok3===PR.length?"¡Todos correctos!":"¡Correcto! "+ok3+" de "+PR.length+"."}
+  else{b.className="bad";$("m3").className="msg bad";$("m3").textContent="Revisa: ¿cuál está más a la derecha en la recta?"}};
+// ordenar
+const N4=[-8,3,-1,0,-5,6,-3],SOL=[...N4].sort((a,b)=>a-b);let el4=[];
+function ini4(){el4=[];$("seq").textContent="";$("m4").textContent="";$("ch").innerHTML=N4.map(n=>'<button class="chip mono" data-n="'+n+'">'+fmt(n)+'</button>').join("")}
+$("ch").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const n=+b.dataset.n;
+  if(n!==SOL[el4.length]){$("m4").className="msg bad";$("m4").textContent=fmt(n)+" no es el menor de los que quedan. Busca el que está más a la izquierda.";return}
+  el4.push(n);b.classList.add("used");$("seq").textContent=el4.map(fmt).join("  <  ");
+  $("m4").className="msg ok";$("m4").textContent=el4.length===SOL.length?"¡Perfecto! Quedaron ordenados.":""};
+$("re4").onclick=ini4;ini4();
+// valor absoluto
+const w5=recta($("r5"),-10,10);const arc=document.createElement("div");arc.className="arc";w5.appendChild(arc);
+function va(){const n=+$("sl5").value;marca(w5,n,-10,10,"p1");const a=Math.min(0,n),b=Math.max(0,n);arc.style.left=pos(a,-10,10);arc.style.width="calc("+pos(b,-10,10)+" - "+pos(a,-10,10)+")";
+  $("m5").innerHTML="|"+fmt(n)+"| = <span class=\"cero\">"+Math.abs(n)+"</span>"+(n?"  ·  está a "+Math.abs(n)+" unidades del 0":"")}
+$("sl5").oninput=va;va();
+// pasos
+function pasos(btn,lbl){$(btn).onclick=()=>{const p=[...$(btn).closest(".sl").querySelectorAll(".paso:not(.on)")];if(p.length)p[0].classList.add("on");if(p.length<=1)$(btn).hidden=true}}
+pasos("ver6");pasos("ver7");
+// PAES
+$("alts").onclick=e=>{const b=e.target.closest(".alt");if(!b)return;const m=$("m8");
+  document.querySelectorAll(".alt").forEach(q=>q.classList.remove("ok","bad"));
+  if(b.dataset.k==="1"){b.classList.add("ok");m.className="msg ok";m.innerHTML="¡Correcta! −1 está a la derecha de −4, entonces −1 &gt; −4. (A) es falsa: la más alta es 2 °C. (B) es falsa: 2 − (−7) = 9 °C. (D) es falsa: 7 &gt; 4."}
+  else{b.classList.add("bad");m.className="msg bad";m.textContent="No es esa. Ubica las cuatro temperaturas en la recta y vuelve a intentarlo."}};
+ir(0);
+</script>
+</body>
+</html>
