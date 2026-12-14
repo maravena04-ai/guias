@@ -29,6 +29,8 @@ def forma(t):
 
 def grupo(cont, e):
     """Grupo de casi clones: <contenido>-S<sección>-<forma>. Los ítems no tienen sección: se usa su subtema."""
+    if e.get("molde"):  # mismo problema con otra redacción o en otra sección: el campo molde los junta (revisión de 8°, 14-12-2026)
+        return f"{cont}-M-{e['molde']}"
     if "seccion" in e:  # ejercicio: la instrucción es parte del problema («$12$ y $18$» con «calcula el MCD» o «el m.c.m.»)
         ins = e.get("instruccion") or e.get("instruccion_original") or ""
         return f"{cont}-S{e['seccion']:02d}-{forma(ins + '|' + e['enunciado'])}"

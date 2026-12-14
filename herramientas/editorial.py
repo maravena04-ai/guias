@@ -203,7 +203,9 @@ def _teoria(b, cab=""):
     # muestra dos veces (R17, revisión de la guía de números de 7°, 13-12-2026)
     if rec and "paso" in rec["titulo"].lower() and a.get("pasos"):  # R02: los pasos van una sola vez (lista)
         rec = None
-    if rec and not any(_misma_caja(rec["titulo"], rec["contenido"], ti, c) for ti, c, _, _ in defs):
+    # misma frase de concepto también es la misma caja («Coeficientes fraccionarios» y «Eliminar denominadores», revisión de 8°, 14-12-2026)
+    if rec and not any(_misma_caja(rec["titulo"], rec["contenido"], ti, c) or (con and con == rec.get("concepto"))
+                       for ti, c, _, con in defs):
         t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura"), rec.get("concepto")))
     # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
     # sus propias definiciones o si solo repite lo que la explicación dijo sin expresar una relación
@@ -407,7 +409,10 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             cont = c
             oa_txt = c.get('oa_oficial') or c.get('oa_resumen') or ''
             pre = "" if oa_txt.startswith("OA ") else f"{c['oa_numero']} "  # «OA 9: … OA 10: …» ya trae sus números
-            banda = f"\\edbanda{{{c['titulo']}}}{{{pre}({L.NIVEL_TEXTO[c['nivel']]}): {oa_txt}}}"
+            if len(re.findall(r"\bOA \d+:", oa_txt)) == 1 and oa_txt.startswith("OA "):  # un solo OA: «OA 6 (8.º básico): …», no «(8.º básico): OA 6: …» (revisión de 8°, 14-12-2026)
+                pre, oa_txt = oa_txt.split(":", 1)[0] + " ", oa_txt.split(":", 1)[1].lstrip()
+            nv = "" if re.search(r"básico|medio", c["oa_numero"]) else f"({L.NIVEL_TEXTO[c['nivel']]})"  # «OA 1 (6° básico)» ya dice su nivel
+            banda = f"\\edbanda{{{c['titulo']}}}{{{(pre + nv).strip()}: {oa_txt}}}"
         else:
             banda = ""
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría
