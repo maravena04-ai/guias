@@ -314,3 +314,13 @@ docente pida un cambio de formato, se agrega aquí como regla nueva y se aplica 
     `herramientas/web/exportar_revision.py` arma la página de revisión (aprobar, rechazar, aprobar todas las de una
     lista, descargar decisiones). `revision.py --aplicar decisiones.csv` lleva esas decisiones al banco. El validador
     avisa cuando dos ejercicios de un contenido tienen el mismo enunciado y la misma instrucción.
+
+
+## Reglas de la revisión de geometría de 1° medio (14-12-2026)
+
+- Todo ejercicio de «encuentra el error» tiene de verdad un error: la respuesta del estudiante es distinta de la correcta.
+- La figura de un ejercicio no muestra la respuesta (por ejemplo, la imagen de una homotecia que se pide calcular).
+- La instrucción corresponde al contenido del ejercicio (centro en el origen o en $C(a,b)$; AA solo si hay triángulos).
+- Ningún ejercicio usa un contenido de un tema posterior: si lo usa, lleva `requiere` con el subtema donde se enseña.
+- Nada de ejercicios casi iguales a los ejemplos o a otros del mismo tema; los resultados de Euclides y similares son exactos.
+- Sin logo, el espacio del logo queda en blanco (sin recuadro).
