@@ -197,6 +197,10 @@ de `evaluaciones_docente.py`; las fábricas de ampliación no la cuentan y no ca
 
 ## Limpieza del repositorio (01-12-2026)
 
+El 14-12-2026 se retiraron además tres programas de una sola vez que ya no usaba nadie: `aprobacion/auditoria_fina2.py`,
+`aprobacion/errores_distractores.py` (revisiones del 02 y del 06-12-2026, ya aplicadas) y `web/extraer_tex.py`.
+Siguen en la historia de Git.
+
 Se revisó que cada contenido esté en su carpeta (los 66 coinciden con el catálogo, en su eje y nivel, y todos los
 códigos y subtemas tienen el prefijo de su contenido) y se ordenaron los bancos: cada `items.json` va por tipo
 (alternativas, V o F, pareados), subtema y dificultad, y cada `ejercicios.json` por sección. Se retiró lo que ya se

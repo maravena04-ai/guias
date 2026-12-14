@@ -74,16 +74,22 @@ raíz del repositorio).
 - Lo aprobado está protegido por huellas (`curriculo/huellas.json`); para cambiarlo:
   `python3 herramientas/huellas.py --liberar ID`.
 
-## 5. Estado actual (08-12-2026)
+## 5. Estado actual (14-12-2026)
 
 - `main` valida con **ERRORES: 0**.
 - Los cuatro ejes y seis niveles están migrados a datos (ver `docs/DIAGNOSTICO_BANCO.md`).
-- **No hay PR abiertos.** Los PR #3, #5 a #10 y #42 a #46 están fusionados; los #11 y #12 se cerraron sin fusionar
-  (su contenido llegó por otros PR). El PR #46 (Ficha N°1) se había fusionado por error en la rama
-  `claude/orden-repo` después de que esa rama ya estaba en `main`, y la rama `claude/defectos` tenía dos commits
-  (distractores precisos y regla 29) posteriores a su PR #33; el PR «Ajustes de orden» (08-12-2026) trajo ambos a `main`.
-- Desde ese PR, todas las ramas de GitHub están fusionadas en `main` y se pueden borrar. Para que no vuelvan a
-  acumularse, conviene activar en GitHub *Settings → General → Automatically delete head branches*.
+- **PR abiertos:** #48 y #49 (08-12-2026) siguen sin fusionar; son anteriores a la revisión del 13-12-2026, así que
+  antes de fusionarlos hay que comprobar que no deshagan sus cambios. Para que las ramas no se acumulen, conviene
+  activar en GitHub *Settings → General → Automatically delete head branches*.
+- **Revisión de las guías impresas de 7° (13 y 14-12-2026, PR #54 a #59):** marcelo imprime las teórico-prácticas
+  y envía correcciones (reglas R1–R42, la «instrucción maestra» y la «instrucción general v2»). Quedó aplicado:
+  - Vista previa web (con ella se imprime): tildes y caracteres invisibles limpios, títulos de una pieza, rótulos
+    (Ampliación) y (Repaso), sin recuadros repetidos, y los 6 ejercicios de cada tema en puestos fijos (cálculo,
+    cálculo con un paso más, análisis de error, justificar, modelación, desafío).
+  - Datos de 7°: correcciones de números, álgebra, geometría y estadística; OA según las Bases (tabla de la
+    instrucción general v2); 117 ejercicios nuevos desde ítems verificados (`fabricas/habilidades/puestos.py`).
+  - Pendiente: teoría con 3 ejemplos graduados y «Comprobación», error frecuente con contraejemplo, desafíos
+    abiertos escritos a mano, ejercicios cortados por el título del tema siguiente en la vista previa (P06).
 - **Revisión pendiente:** 2.731 ítems y 5.269 ejercicios nuevos esperan revisión del docente.
 
 - Hilo que quedó esperando a marcelo, «Permitir elegir cantidad de ejercicios por guía»: lo único pendiente era que
@@ -103,7 +109,7 @@ raíz del repositorio).
    Además: revisar los 2.731 ítems y 5.269 ejercicios pendientes (sección 5).
 3. ~~Volver a publicar las páginas de claude.ai~~ Hecho el 07-12-2026 desde la cuenta nueva (los enlaces del
    repositorio ya apuntan aquí):
-   - Diseñador de guías: https://claude.ai/artifact/4ZKQvuEYHZrrcP5a5UGr4T (declara `downloads`)
+   - Diseñador de guías: https://claude.ai/artifact/KhxiExj7vhSZRtiyx7errj (declara `downloads`; vuelto a publicar el 13-12-2026)
    - Sala de juegos: https://claude.ai/artifact/PTfR3pXxH2cNHndJo5KFVV
    - Duelo en clase: https://claude.ai/artifact/CBZzrV2gHovBBRQFF3KBM5 (declara `room`, la sala en vivo)
    Para que estudiantes u otros docentes las abran, marcelo debe compartirlas desde el menú Compartir de cada página.
