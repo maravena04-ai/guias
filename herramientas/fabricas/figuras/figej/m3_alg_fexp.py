@@ -201,7 +201,7 @@ def x04_inec(r, F, dif):
 
 
 # ================================================================== 05 · Reconstrucción de modelos
-@plantilla("Modelo f(x)=a·bˣ con dos puntos", "Usa los puntos marcados para encontrar $a$ y $b$ en $f(x)=a\\cdot b^x$.", habilidad="Modelar")
+@plantilla("Modelo exponencial con dos puntos", "Usa los puntos marcados para encontrar $a$ y $b$ en $f(x)=a\\cdot b^x$.", habilidad="Modelar")
 def x05_ab(r, F, dif):
     a = r.choice([1, 2, 3, 4])
     b = r.choice([Q(2), Q(1, 2), Q(3)])
