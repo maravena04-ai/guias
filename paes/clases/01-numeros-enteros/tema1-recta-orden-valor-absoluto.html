@@ -30,9 +30,11 @@ button{font:inherit;cursor:pointer}
 .recta .eje:before,.recta .eje:after{content:"";position:absolute;top:-6px;border:7px solid transparent}
 .recta .eje:before{left:-8px;border-right-color:var(--ink)}.recta .eje:after{right:-8px;border-left-color:var(--ink)}
 .tick{position:absolute;top:42px;width:2px;height:19px;background:var(--ink);transform:translateX(-1px)}
-.lab{position:absolute;top:66px;transform:translateX(-50%);font-size:clamp(.72rem,1.6vw,.95rem);color:var(--mu)}
-.hit{position:absolute;top:20px;width:28px;height:62px;transform:translateX(-50%);border-radius:10px}
-.hit:hover{background:rgba(255,255,255,.08)}
+.lab{position:absolute;top:70px;font-weight:600;transform:translateX(-50%);font-size:clamp(.72rem,1.6vw,.95rem);color:var(--mu)}
+.hit{position:absolute;top:20px;width:30px;height:62px;transform:translateX(-50%);border-radius:10px;background:transparent;border:0;padding:0;margin:0;z-index:2;-webkit-appearance:none;appearance:none}
+.hit:after{content:"";position:absolute;left:50%;top:24px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--bg1);border:2px solid var(--ac)}
+.hit:hover,.hit:focus-visible{background:rgba(45,212,191,.16);outline:none}.hit:hover:after{background:var(--ac)}
+.pin{z-index:3;pointer-events:none}
 .pin{position:absolute;top:8px;transform:translateX(-50%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--ac2);transition:left .35s}
 .arc{position:absolute;top:44px;height:14px;border-radius:8px;background:rgba(45,212,191,.35);border:2px solid var(--ac);transition:all .35s}
 .msg{min-height:1.6em;font-size:1.1rem;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
