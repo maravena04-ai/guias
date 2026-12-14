@@ -236,7 +236,9 @@ def adelantados(reg, pos, intro, orden):
 
 def posicion_requerida(reg, pos, intro, orden):
     """Posición de la temática más avanzada que el enunciado necesita (pos si no adelanta nada)."""
-    return max([pos] + [intro[r] for r in _usados(reg) if r in intro])
+    # «requiere»: el docente indicó la temática donde se enseña lo que pide (revisión de geometría de 7°, 13-12-2026)
+    pedida = [k for k, (s, _, _) in enumerate(orden) if s == reg.get("requiere")]
+    return max([pos] + pedida + [intro[r] for r in _usados(reg) if r in intro])
 
 
 def ordenar_guia(registros, conts, subtemas_guia, nombres, titulos, nivel):
