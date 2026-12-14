@@ -71,7 +71,7 @@ def completar(carpeta):
         ej = [x for x in E if x["subtema"] == sub and _vigente(x)]
         base = {c: v for c, v in ej[0].items() if c in ("seccion",)}
         it = [i for i in its if i["subtema"] == sub and f"Desde el ítem {i['id']}." not in usados]
-        sm = [i for i in it if i["tipo"] == "seleccion_multiple" and not SIN_OPC.search(i["enunciado"])]
+        sm = [i for i in it if i["tipo"] == "seleccion_multiple" and not SIN_OPC.search(i["enunciado"]) and not i["enunciado"].rstrip().endswith(":")]
         hechos = []
         for p, ok in PUESTOS.items():
             if any(ok(x) for x in ej):
@@ -103,7 +103,7 @@ def completar(carpeta):
                     next((i for i in sm if i["dificultad"] == "M" and i["id"] not in hechos), None)
                 if c:
                     x = _nuevo(base, sub, "desafio", "A", "Resolver problemas",
-                               "Desafío: resuelve sin alternativas y explica cómo lo pensaste.", c["enunciado"], _respuesta(c), c["id"])
+                               "Desafío: resuelve, explica tu estrategia y comprueba tu respuesta.", c["enunciado"], _respuesta(c), c["id"])
             if x:
                 n += 1
                 x["id"] = f"{pref}-E{n:03d}"
