@@ -40,10 +40,19 @@
       "$4\\cdot3-1=11$, $4\\cdot4-1=15$, $4\\cdot5-1=19$."
      ],
      "resultado": "$\\ro{x=4}$"
+    },
+    {
+     "enunciado": "¿Es $x=3$ solución de $5x-2=2x+7$?",
+     "pasos": [
+      "Lado izquierdo: $5\\cdot3-2=15-2=13$.",
+      "Lado derecho: $2\\cdot3+7=6+7=13$.",
+      "Los dos lados valen lo mismo: la igualdad es verdadera."
+     ],
+     "resultado": "\\ro{sí es solución}"
     }
    ],
-   "error_frecuente": "Aceptar un número porque da un resultado «parecido».",
-   "consejo": "Comprueba siempre reemplazando: es la forma más segura de saber si acertaste."
+   "error_frecuente": "Reemplazar solo en un lado, o aceptar un número porque da un resultado «parecido»: en $2x+3=11$, $x=3$ da $9$, y $9\\neq11$, así que $3$ no es solución.",
+   "consejo": "Reemplaza el número en los dos lados por separado y compara: solo si valen exactamente lo mismo es solución."
   },
   {
    "subtema": "7B-ALG-ECU-02",
@@ -72,20 +81,31 @@
     {
      "enunciado": "Resuelve $7x=56$.",
      "pasos": [
-      "Se divide por $7$: $x=56:7$."
+      "Se divide por $7$: $x=56:7$.",
+      "Comprobación: $7\\cdot8=56$ \\checkmark"
      ],
      "resultado": "$\\ro{x=8}$"
     },
     {
      "enunciado": "Resuelve $6x=15$.",
      "pasos": [
-      "$x=\\dfrac{15}{6}$ y se simplifica por $3$."
+      "$x=\\dfrac{15}{6}$ y se simplifica por $3$.",
+      "Comprobación: $6\\cdot\\dfrac{5}{2}=15$ \\checkmark"
      ],
      "resultado": "$\\ro{x=\\dfrac{5}{2}}$"
+    },
+    {
+     "enunciado": "Un paquete de $12$ lápices cuesta $\\$4{.}200$. Plantea y resuelve una ecuación para saber cuánto cuesta cada lápiz.",
+     "pasos": [
+      "Si $x$ es el precio de un lápiz: $12x=4{.}200$.",
+      "Se divide por $12$: $x=4{.}200:12=350$.",
+      "Comprobación: $12\\cdot350=4{.}200$ \\checkmark"
+     ],
+     "resultado": "\\ro{$\\$350$ cada lápiz}"
     }
    ],
-   "error_frecuente": "Restar el coeficiente en vez de dividir: en $5x=35$ escribir $x=30$.",
-   "consejo": "«Por» se deshace con «dividido»."
+   "error_frecuente": "Restar el coeficiente en vez de dividir: en $5x=35$ escribir $x=35-5=30$. Al comprobar, $5\\cdot30=150\\neq35$.",
+   "consejo": "«Por» se deshace con «dividido»: si $x$ está multiplicado por un número, divide los dos lados por ese número y comprueba multiplicando."
   },
   {
    "subtema": "7B-ALG-ECU-03",
@@ -114,7 +134,8 @@
     {
      "enunciado": "Resuelve $\\dfrac{x}{6}=9$.",
      "pasos": [
-      "Se multiplica por $6$: $x=9\\cdot6$."
+      "Se multiplica por $6$: $x=9\\cdot6$.",
+      "Comprobación: $54:6=9$ \\checkmark"
      ],
      "resultado": "$\\ro{x=54}$"
     },
@@ -122,13 +143,23 @@
      "enunciado": "Una cinta se cortó en $5$ trozos de $18$ cm. ¿Cuánto medía?",
      "pasos": [
       "$\\dfrac{x}{5}=18$.",
-      "$x=18\\cdot5=90$."
+      "$x=18\\cdot5=90$.",
+      "Comprobación: $90:5=18$ \\checkmark"
      ],
      "resultado": "\\ro{$90$ cm}"
+    },
+    {
+     "enunciado": "Resuelve $\\dfrac{x}{3}=1{,}5$.",
+     "pasos": [
+      "Se multiplican ambos lados por $3$: $x=1{,}5\\cdot3$.",
+      "$x=4{,}5$.",
+      "Comprobación: $4{,}5:3=1{,}5$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x=4{,}5}$"
     }
    ],
-   "error_frecuente": "Dividir $b$ por $a$ en vez de multiplicar.",
-   "consejo": "«Dividido» se deshace con «por»."
+   "error_frecuente": "Dividir en vez de multiplicar: en $\\dfrac{x}{6}=9$ escribir $x=9:6=1{,}5$. Al comprobar, $1{,}5:6$ no es $9$.",
+   "consejo": "«Dividido» se deshace con «por»: si $x$ está dividido por un número, multiplica los dos lados por ese número."
   },
   {
    "subtema": "7B-ALG-ECU-04",
@@ -159,7 +190,8 @@
      "enunciado": "Resuelve $5x+3=38$.",
      "pasos": [
       "$5x=38-3=35$.",
-      "$x=35:5$."
+      "$x=35:5$.",
+      "Comprobación: $5\\cdot7+3=38$ \\checkmark"
      ],
      "resultado": "$\\ro{x=7}$"
     },
@@ -167,13 +199,23 @@
      "enunciado": "Resuelve $3x-4=20$.",
      "pasos": [
       "Se suma $4$: $3x=24$.",
-      "$x=24:3$."
+      "$x=24:3$.",
+      "Comprobación: $3\\cdot8-4=20$ \\checkmark"
      ],
      "resultado": "$\\ro{x=8}$"
+    },
+    {
+     "enunciado": "Resuelve $\\dfrac{x}{2}+5=12$.",
+     "pasos": [
+      "Primero se resta $5$: $\\dfrac{x}{2}=7$.",
+      "Luego se multiplica por $2$: $x=14$.",
+      "Comprobación: $14:2+5=7+5=12$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x=14}$"
     }
    ],
-   "error_frecuente": "Dividir solo uno de los términos: en $2x+6=20$ escribir $x+6=10$.",
-   "consejo": "Primero lo que se suma o se resta; al final, lo que multiplica."
+   "error_frecuente": "Dividir solo uno de los términos: en $2x+6=20$ escribir $x+6=10$. Si divides, debes dividir todos los términos: $x+3=10$; o mejor, resta $6$ primero.",
+   "consejo": "Deshaz las operaciones en orden inverso: primero lo que se suma o se resta y al final lo que multiplica o divide."
   },
   {
    "subtema": "7B-ALG-ECU-05",
@@ -212,10 +254,19 @@
       "«Al menos» incluye el $16$ y los mayores."
      ],
      "resultado": "$\\ro{e\\geq16}$"
+    },
+    {
+     "enunciado": "¿Cuáles de los números $2$, $5$ y $8$ cumplen $2x+1<12$?",
+     "pasos": [
+      "$x=2$: $2\\cdot2+1=5<12$ \\checkmark",
+      "$x=5$: $2\\cdot5+1=11<12$ \\checkmark",
+      "$x=8$: $2\\cdot8+1=17$, que no es menor que $12$."
+     ],
+     "resultado": "\\ro{$2$ y $5$}"
     }
    ],
-   "error_frecuente": "Creer que $12>12$ es verdadero.",
-   "consejo": "Lee el signo en voz alta: «mayor que» o «mayor o igual que»."
+   "error_frecuente": "Creer que $12>12$ es verdadero, o confundir «a lo más» con «menos que»: «a lo más $12$» se escribe $x\\leq12$ e incluye el $12$.",
+   "consejo": "Lee el signo en voz alta («mayor que», «mayor o igual que») y pregúntate si el número del borde está incluido."
   },
   {
    "subtema": "7B-ALG-ECU-06",
@@ -244,7 +295,8 @@
     {
      "enunciado": "Resuelve $5x<45$.",
      "pasos": [
-      "$x<45:5$."
+      "$x<45:5$.",
+      "Comprobación: $x=8$ cumple ($40<45$) y $x=9$ no ($45<45$ es falso)."
      ],
      "resultado": "$\\ro{x<9}$"
     },
@@ -255,10 +307,20 @@
       "El siguiente natural es $7$."
      ],
      "resultado": "\\ro{$7$}"
+    },
+    {
+     "enunciado": "Una mochila resiste a lo más $15$ kg. ¿Cuántos libros de $2$ kg se pueden poner como máximo?",
+     "pasos": [
+      "Si $x$ es el número de libros: $2x\\leq15$.",
+      "$x\\leq7{,}5$.",
+      "Como $x$ es natural, el mayor valor es $7$.",
+      "Comprobación: $2\\cdot7=14\\leq15$ y $2\\cdot8=16>15$."
+     ],
+     "resultado": "\\ro{$7$ libros}"
     }
    ],
-   "error_frecuente": "Restar el coeficiente en vez de dividir.",
-   "consejo": "Comprueba con un número que cumpla y otro que no."
+   "error_frecuente": "Restar el coeficiente en vez de dividir: en $5x<45$ escribir $x<40$. Comprueba: $x=10$ cumpliría $x<40$, pero $5\\cdot10=50$ no es menor que $45$.",
+   "consejo": "Comprueba con un número que cumpla y otro que no; en problemas, decide si la respuesta debe ser un número natural."
   },
   {
    "subtema": "7B-ALG-ECU-07",
@@ -288,13 +350,31 @@
      "enunciado": "Resuelve $\\dfrac{x}{4}>3$ y represéntala.",
      "pasos": [
       "$x>12$.",
-      "Círculo abierto en $12$, flecha a la derecha."
+      "Círculo abierto en $12$, flecha a la derecha.",
+      "Comprobación: $x=16$: $16:4=4>3$ \\checkmark; $x=12$: $3>3$ es falso."
      ],
      "resultado": "$\\ro{x>12}$"
+    },
+    {
+     "enunciado": "Resuelve $3x\\leq12$ y represéntala en la recta numérica.",
+     "pasos": [
+      "Se divide por $3$: $x\\leq4$.",
+      "Círculo cerrado en $4$ (el $4$ está incluido) y flecha hacia la izquierda.",
+      "Comprobación: $x=4$: $12\\leq12$ \\checkmark; $x=5$: $15\\leq12$ es falso."
+     ],
+     "resultado": "$\\ro{x\\leq4}$"
+    },
+    {
+     "enunciado": "Escribe la inecuación que representa: círculo abierto en $-2$ y flecha hacia la derecha.",
+     "pasos": [
+      "Círculo abierto: el $-2$ no está incluido.",
+      "Flecha a la derecha: son los números mayores que $-2$."
+     ],
+     "resultado": "$\\ro{x>-2}$"
     }
    ],
-   "error_frecuente": "Dibujar un círculo cerrado con $<$ o $>$.",
-   "consejo": "Abierto: el borde queda afuera. Cerrado: el borde está incluido."
+   "error_frecuente": "Dibujar un círculo cerrado con $<$ o $>$, o dibujar la flecha hacia el lado equivocado: $x>12$ va hacia la derecha, donde están los números mayores.",
+   "consejo": "Abierto: el borde queda afuera ($<$, $>$). Cerrado: el borde está incluido ($\\leq$, $\\geq$). Prueba un número de la flecha para confirmar el sentido."
   },
   {
    "subtema": "7B-ALG-ECU-08",
@@ -324,13 +404,33 @@
      "enunciado": "Escribe y resuelve: «la mitad de un número disminuida en $3$ es $5$».",
      "pasos": [
       "$\\dfrac{x}{2}-3=5$.",
-      "$\\dfrac{x}{2}=8$, $x=16$."
+      "$\\dfrac{x}{2}=8$, $x=16$.",
+      "Comprobación: $16:2-3=8-3=5$ \\checkmark"
      ],
      "resultado": "$\\ro{x=16}$"
+    },
+    {
+     "enunciado": "Escribe y resuelve: «el doble de la suma de un número y $3$ es $20$».",
+     "pasos": [
+      "«La suma de un número y $3$» es $x+3$; su doble es $2(x+3)$.",
+      "$2(x+3)=20$, así que $x+3=10$.",
+      "$x=7$.",
+      "Comprobación: $2\\cdot(7+3)=2\\cdot10=20$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x=7}$"
+    },
+    {
+     "enunciado": "Escribe la ecuación: «un número disminuido en $8$ es igual a $15$».",
+     "pasos": [
+      "«Disminuido en $8$» significa restar $8$: $x-8$.",
+      "$x-8=15$, así que $x=23$.",
+      "Comprobación: $23-8=15$ \\checkmark"
+     ],
+     "resultado": "$\\ro{x-8=15}$, con $\\ro{x=23}$"
     }
    ],
-   "error_frecuente": "Confundir «el doble de un número aumentado en $3$» ($2x+3$) con «el doble de la suma» ($2(x+3)$).",
-   "consejo": "Lee la frase por partes."
+   "error_frecuente": "Confundir «el doble de un número aumentado en $3$» ($2x+3$) con «el doble de la suma de un número y $3$» ($2(x+3)$). Las palabras «la suma de» indican que primero se suma.",
+   "consejo": "Lee la frase por partes y escribe cada parte con símbolos; si hay «la suma de» o «la diferencia de», esa operación va entre paréntesis."
   },
   {
    "subtema": "7B-ALG-ECU-09",
@@ -352,13 +452,32 @@
      "pasos": [
       "$1\\,500x+2\\,000=14\\,000$.",
       "$1\\,500x=12\\,000$.",
-      "$x=8$."
+      "$x=8$.",
+      "Comprobación: $1\\,500\\cdot8+2\\,000=14\\,000$ \\checkmark"
      ],
      "resultado": "\\ro{$8$ semanas}"
+    },
+    {
+     "enunciado": "El perímetro de un rectángulo es $30$ cm y su largo mide $9$ cm. ¿Cuánto mide su ancho?",
+     "pasos": [
+      "Si $x$ es el ancho: $2\\cdot9+2x=30$.",
+      "$18+2x=30$, así que $2x=12$ y $x=6$.",
+      "Comprobación: $2\\cdot9+2\\cdot6=18+12=30$ \\checkmark"
+     ],
+     "resultado": "\\ro{$6$ cm}"
+    },
+    {
+     "enunciado": "Tres hermanos tienen edades consecutivas que suman $36$ años. ¿Qué edad tiene cada uno?",
+     "pasos": [
+      "Edades: $x$, $x+1$ y $x+2$.",
+      "$3x+3=36$, así que $3x=33$ y $x=11$.",
+      "Comprobación: $11+12+13=36$ \\checkmark"
+     ],
+     "resultado": "\\ro{$11$, $12$ y $13$ años}"
     }
    ],
-   "error_frecuente": "Responder solo con el número, sin la unidad ni el contexto.",
-   "consejo": "Antes de responder, relee la pregunta."
+   "error_frecuente": "Responder solo con el número, sin la unidad ni el contexto, o no comprobar que la respuesta tenga sentido (una edad o un largo no pueden ser negativos).",
+   "consejo": "Define la incógnita con palabras («$x$: ancho en cm»), plantea, resuelve, comprueba en el enunciado y responde con una oración."
   }
  ],
  "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."

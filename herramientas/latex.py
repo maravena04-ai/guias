@@ -137,7 +137,11 @@ def limpiar_texto(s):
     una figura (LaTeX lo leía como \\\\[medida] y se comía la figura, dejando un «]» suelto)."""
     if not isinstance(s, str):
         return s
-    s = s.replace("\\\\[[fig:", "\\\\{}[[fig:").replace("``", "«").replace("''", "»")
+    s = s.replace("\\\\[[fig:", "\\\\{}[[fig:").replace("``", "«")
+    # '' tras un número es el símbolo de segundos (40°30'15''), no una comilla de cierre (revisión de 7°, 14-12-2026)
+    s = re.sub(r"(?<![0-9'$}])''", "»", s)
+    # «de \\ro{el eje X}» se lee «de el»: la contracción va fuera del rojo (revisión de 7°, 14-12-2026)
+    s = re.sub(r"\bde \\ro\{el ", r"del \\ro{", s)
     if "$" in s and re.search(r"[áéíóúñÁÉÍÓÚÑü]", s):
         s = re.sub(r"(?<!\\)\$([^$]+)\$", _tildes_math, s)
     return s

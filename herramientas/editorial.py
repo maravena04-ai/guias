@@ -116,7 +116,11 @@ def objetivo_texto(grupos):
 def _objetivos(cats, grupos):
     """Recuadro de objetivos compacto: con 5 o más logros van en dos columnas, y los OA del currículum en una línea
     (texto oficial solo si es breve; si no, número y nombre corto del OA)."""
-    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", ""), c.get("oa_resumen", "")) for c in cats))
+    # un OA compartido por varios contenidos se nombra una vez (con el texto oficial, que es el mismo)
+    vistos = {}
+    for c in cats:
+        vistos.setdefault((c["oa_numero"], c.get("oa_oficial", "")), (c["oa_numero"], c.get("oa_oficial", ""), c.get("oa_resumen", "")))
+    oas = list(vistos.values())
     total = sum(len(acc) for _, acc in grupos)
     lista = r"\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt,parsep=0pt,label={\color{uc}\ding{51}}]"
     t = [r"\begin{edobjetivos}{Objetivo de aprendizaje de esta guía}",
