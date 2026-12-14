@@ -11,6 +11,7 @@ Los problemas PAES son de otro tipo y no se mezclan con las guías de problemas 
 
 Temas pendientes de la clase 1: adición y sustracción; multiplicación y división; operatoria combinada; problemas en contexto.
 
-- `guias/`: recetas de las guías de teoría y ejercicios de cada clase, armadas con el banco revisado del generador
-  (versión estudiante y docente con solucionario). Los PDF no van a Git: se generan con
-  `python3 herramientas/armar_guia.py receta paes/guias/guia-clase-0-1.json --pdf` y quedan en `salida/guias/`. En el diseñador se publican como páginas HTML con las hojas en imagen y un botón para imprimir, porque el visor no abre PDF.
+- `guias/`: recetas de las guías de teoría y ejercicios de cada clase de la unidad 0, armadas con el banco revisado
+  del generador. Es una sola guía para el estudiante, con las soluciones al final. Se arman con
+  `python3 paes/guias/armar_guias_paes.py`, que deja el PDF y una página HTML imprimible en `salida/paes/`
+  (nada de eso va a Git; en el diseñador se publica la página HTML, porque el visor no abre PDF).
