@@ -1124,7 +1124,7 @@ function pvTeoria(t,a,bl,B,svgs){a=a||{};const P=x=>bl.push(B(x)),ex=a.explicaci
   if(ej.length)bl.push(B(`<h4 class="psub">Ejemplos resueltos</h4>`,{titulo:true}));
   ej.forEach((x,j)=>P(`<div class="pcj pejm"><i>Ejemplo resuelto ${j+1}</i>${pvTexto(x.enunciado,svgs)}`
     +((x.pasos||[]).length?`<div class="pres"><b>Solución.</b><ul class="pplis">${x.pasos.map(y=>`<li>${pvTexto(y,svgs)}</li>`).join("")}</ul></div>`:"")
-    +(x.resultado?`<div><b>Respuesta:</b> ${pvTexto(x.resultado,svgs)}</div>`:"")+`</div>`));
+    +(x.resultado?`<div><b>Respuesta:</b> ${pvTexto(x.resultado,svgs)}</div>`:"")+(x.comprobacion?`<div><b>✓ Comprobación:</b> ${pvTexto(x.comprobacion,svgs)}</div>`:"")+`</div>`));
   if(a.error_frecuente)P(`<div class="pcj perrf"><i>✗ Error frecuente</i>${pvTexto(a.error_frecuente,svgs)}</div>`);
   if(a.consejo)P(`<div class="pcj pcons"><i>★ Estrategia del experto</i>${pvTexto(a.consejo,svgs)}</div>`)}
 function pvIlus(t,svgs){const q=t.ilus&&t.ilus.length?t.ilus:[{c:(/\[\[fig:([^\]]+)\]\]/.exec(t.ilustracion)||[])[1],p:t.titulo||""}];

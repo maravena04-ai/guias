@@ -31,7 +31,8 @@
       "Termina en $6$: puede serlo.",
       "$14^2=196$."
      ],
-     "resultado": "\\ro{sí}: $196=14^2$"
+     "resultado": "\\ro{sí}: $196=14^2$",
+     "comprobacion": "$14\\cdot14=196$."
     },
     {
      "enunciado": "¿Es $50$ un cuadrado perfecto?",
@@ -83,7 +84,8 @@
       "$\\sqrt{81}$: se busca un número que al cuadrado dé $81$.",
       "$9^2=81$."
      ],
-     "resultado": "\\ro{$9$ cm}"
+     "resultado": "\\ro{$9$ cm}",
+     "comprobacion": "$9\\cdot9=81$ cm$^2$."
     },
     {
      "enunciado": "Con $25$ baldosas cuadradas iguales se quiere armar un cuadrado. ¿Cuántas baldosas van por lado?",
@@ -147,7 +149,8 @@
       "Hay dos números cuyo cuadrado es $81$: $9$ y $-9$.",
       "El símbolo $\\sqrt{\\ }$ indica, por convención, el no negativo."
      ],
-     "resultado": "$\\sqrt{81}=\\ro{9}$ (la raíz es \\ro{no negativa})"
+     "resultado": "$\\sqrt{81}=\\ro{9}$ (la raíz es \\ro{no negativa})",
+     "comprobacion": "$9^2=81$ y $9\\geq0$; $-9$ es negativo, por eso no es la raíz."
     }
    ],
    "error_frecuente": "Calcular $\\sqrt{-16}=-4$. Pero $(-4)^2=16$, no $-16$: la raíz cuadrada de un negativo no existe en los números reales.",
@@ -190,10 +193,10 @@
      "enunciado": "Calcula $\\sqrt{1{.}764}$.",
      "pasos": [
       "$1{.}764=2^2\\cdot3^2\\cdot7^2$.",
-      "Un factor de cada par: $2\\cdot3\\cdot7=42$.",
-      "Comprobación: $42^2=1{.}764$ \\checkmark"
+      "Un factor de cada par: $2\\cdot3\\cdot7=42$."
      ],
-     "resultado": "\\ro{$42$}"
+     "resultado": "\\ro{$42$}",
+     "comprobacion": "$42^2=1{.}764$"
     },
     {
      "enunciado": "Calcula $\\sqrt{576}$.",
@@ -237,7 +240,8 @@
       "$25<30<36$, es decir, $5^2<30<6^2$.",
       "$30$ está a $5$ de $25$ y a $6$ de $36$: algo más cerca de $5$."
      ],
-     "resultado": "\\ro{$5<\\sqrt{30}<6$}, más cerca de $5$"
+     "resultado": "\\ro{$5<\\sqrt{30}<6$}, más cerca de $5$",
+     "comprobacion": "$5^2=25<30<36=6^2$, y $30$ está más cerca de $25$ que de $36$."
     },
     {
      "enunciado": "Estima $\\sqrt{99}$.",
@@ -279,7 +283,8 @@
       "$4{,}4^2=19{,}36$ y $4{,}5^2=20{,}25$: está entre $4{,}4$ y $4{,}5$.",
       "$20{,}25$ está a $0{,}25$ de $20$ y $19{,}36$ está a $0{,}64$: más cerca de $4{,}5$."
      ],
-     "resultado": "$\\sqrt{20}\\approx\\ro{4{,}5}$"
+     "resultado": "$\\sqrt{20}\\approx\\ro{4{,}5}$",
+     "comprobacion": "$4{,}5^2=20{,}25$, muy cerca de $20$; $4{,}4^2=19{,}36$ queda más lejos."
     },
     {
      "enunciado": "Aproxima $\\sqrt{2}$ a la décima.",
@@ -349,7 +354,8 @@
       "$3=\\sqrt{9}$.",
       "Radicandos: $5<8<9<10$."
      ],
-     "resultado": "\\ro{$\\sqrt{5}<\\sqrt{8}<3<\\sqrt{10}$}"
+     "resultado": "\\ro{$\\sqrt{5}<\\sqrt{8}<3<\\sqrt{10}$}",
+     "comprobacion": "Al cuadrado: $5<8<9<10$, el mismo orden."
     }
    ],
    "error_frecuente": "Ubicar $\\sqrt{7}$ cerca del $7$ en la recta. La raíz de $7$ es un número mucho menor: entre $2$ y $3$.",
@@ -390,10 +396,10 @@
      "enunciado": "Calcula $\\sqrt{0{,}49}$.",
      "pasos": [
       "$0{,}49=\\dfrac{49}{100}$.",
-      "$\\dfrac{\\sqrt{49}}{\\sqrt{100}}=\\dfrac{7}{10}=0{,}7$.",
-      "Comprobación: $0{,}7^2=0{,}49$ \\checkmark"
+      "$\\dfrac{\\sqrt{49}}{\\sqrt{100}}=\\dfrac{7}{10}=0{,}7$."
      ],
-     "resultado": "\\ro{$0{,}7$}"
+     "resultado": "\\ro{$0{,}7$}",
+     "comprobacion": "$0{,}7^2=0{,}49$"
     },
     {
      "enunciado": "Calcula $\\sqrt{1{,}44}$.",
@@ -444,7 +450,8 @@
       "Por separado no son exactas; se juntan: $\\sqrt{2\\cdot8}=\\sqrt{16}$.",
       "$=4$."
      ],
-     "resultado": "\\ro{$4$}"
+     "resultado": "\\ro{$4$}",
+     "comprobacion": "$\\sqrt{2}\\cdot\\sqrt{8}=\\sqrt{16}=4$, y $4\\cdot4=16=2\\cdot8$."
     },
     {
      "enunciado": "¿Es $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}$?",
@@ -485,7 +492,8 @@
       "Dentro de la raíz: $25-16=9$.",
       "$\\sqrt{9}=3$."
      ],
-     "resultado": "\\ro{$3$}"
+     "resultado": "\\ro{$3$}",
+     "comprobacion": "$3^2+4^2=5^2$, por eso $5^2-4^2=9=3^2$."
     },
     {
      "enunciado": "Calcula $\\dfrac{\\sqrt{81}+\\sqrt{9}}{\\sqrt{16}}$.",
@@ -529,7 +537,8 @@
       "Lado: $\\sqrt{64}=8$ m.",
       "$P=4\\cdot8=32$ m."
      ],
-     "resultado": "\\ro{$32$ m}"
+     "resultado": "\\ro{$32$ m}",
+     "comprobacion": "Lado $\\sqrt{64}=8$ m y $8\\cdot8=64$; perímetro $4\\cdot8=32$ m."
     },
     {
      "enunciado": "Un cuadrado tiene $50$ cm$^2$ de área. Aproxima su lado a la décima.",
@@ -569,19 +578,19 @@
      "enunciado": "Un terreno cuadrado tiene $196$ m$^2$ de área. ¿Cuántos metros de malla se necesitan para cercarlo?",
      "pasos": [
       "Se pide el perímetro.",
-      "Lado: $\\sqrt{196}=14$ m. Perímetro: $4\\cdot14=56$ m.",
-      "Comprobación: $14^2=196$ \\checkmark"
+      "Lado: $\\sqrt{196}=14$ m. Perímetro: $4\\cdot14=56$ m."
      ],
-     "resultado": "se necesitan \\ro{$56$ m} de malla"
+     "resultado": "se necesitan \\ro{$56$ m} de malla",
+     "comprobacion": "$14^2=196$"
     },
     {
      "enunciado": "Un patio cuadrado de $64$ m$^2$ se cubre con baldosas cuadradas de $50$ cm de lado. ¿Cuántas baldosas van por lado y cuántas en total?",
      "pasos": [
       "Lado del patio: $\\sqrt{64}=8$ m. Baldosa: $0{,}5$ m.",
-      "Por lado: $8:0{,}5=16$. Total: $16^2=256$.",
-      "Comprobación: cada baldosa cubre $0{,}25$ m$^2$ y $256\\cdot0{,}25=64$ \\checkmark"
+      "Por lado: $8:0{,}5=16$. Total: $16^2=256$."
      ],
-     "resultado": "\\ro{$16$ por lado} y \\ro{$256$ baldosas}"
+     "resultado": "\\ro{$16$ por lado} y \\ro{$256$ baldosas}",
+     "comprobacion": "cada baldosa cubre $0{,}25$ m$^2$ y $256\\cdot0{,}25=64$"
     },
     {
      "enunciado": "Un curso de $36$ estudiantes se ordena en un cuadrado para una foto. ¿Cuántos estudiantes van por fila?",

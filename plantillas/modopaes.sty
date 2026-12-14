@@ -150,7 +150,7 @@
   \renewcommand{\estilobanco}[2]{%
     \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
     \lhead{\logohoja{#3}}
-    \rhead{\begin{tabular}[b]{@{}r@{}}\textsf{\textbf{#1}}\\\small Prof.\ #2\end{tabular}}
+    \rhead{\if\relax\detokenize{#2}\relax\textsf{\textbf{#1}}\else\begin{tabular}[b]{@{}r@{}}\textsf{\textbf{#1}}\\\small Prof.\ #2\end{tabular}\fi}% sin docente no se escribe «Prof.»
     \cfoot{\small\thepage}}%
   \renewcommand{\lineaestudiante}{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\rule[-1ex]{0pt}{3.4ex}%
     \textbf{Nombre:}\hfill\textbf{RUT:}\hspace{2.8cm}\textbf{Curso:}\hspace{1.5cm}\textbf{Fecha:}\hspace{1.9cm}}}\par\vspace{8pt}}}

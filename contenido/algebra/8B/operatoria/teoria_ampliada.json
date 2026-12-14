@@ -25,16 +25,33 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "$5x^3\\cdot2x$",
+     "enunciado": "Multiplica $5x^3\\cdot2x$.",
      "pasos": [
-      "$5\\cdot2=10$.",
-      "$3+1=4$."
+      "Coeficientes: $5\\cdot2=10$.",
+      "Exponentes de $x$: $3+1=4$ (recuerda que $x=x^1$)."
      ],
-     "resultado": "$\\ro{10x^4}$"
+     "resultado": "$\\ro{10x^4}$",
+     "comprobacion": "Con $x=2$: $5\\cdot8\\cdot2\\cdot2=160$ y $10\\cdot2^4=160$."
+    },
+    {
+     "enunciado": "Multiplica $(-3a^2b)\\cdot(4ab^3)$.",
+     "pasos": [
+      "Coeficientes: $(-3)\\cdot4=-12$.",
+      "Letra $a$: $2+1=3$. Letra $b$: $1+3=4$."
+     ],
+     "resultado": "$\\ro{-12a^3b^4}$"
+    },
+    {
+     "enunciado": "Un rectángulo mide $3x$ cm de ancho y $4x^2$ cm de largo. Escribe su área.",
+     "pasos": [
+      "Área $=$ ancho $\\cdot$ largo $=3x\\cdot4x^2$.",
+      "$3\\cdot4=12$ y $1+2=3$."
+     ],
+     "resultado": "el área es $\\ro{12x^3}$ cm$^2$"
     }
    ],
-   "error_frecuente": "Multiplicar los exponentes.",
-   "consejo": "Escribe la potencia como multiplicación repetida si dudas."
+   "error_frecuente": "Multiplicar los exponentes: $x^2\\cdot x^3$ no es $x^6$. Como $x^2\\cdot x^3=(x\\cdot x)(x\\cdot x\\cdot x)$, hay cinco factores: $x^5$.",
+   "consejo": "Si dudas, comprueba con $x=2$: el producto original y tu resultado deben dar el mismo número."
   },
   {
    "subtema": "8B-ALG-OPER-02",
@@ -61,16 +78,34 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "$2x(3x-4)$",
+     "enunciado": "Multiplica $2x(3x-4)$.",
      "pasos": [
       "$2x\\cdot3x=6x^2$.",
       "$2x\\cdot(-4)=-8x$."
      ],
-     "resultado": "$\\ro{6x^2-8x}$"
+     "resultado": "$\\ro{6x^2-8x}$",
+     "comprobacion": "Con $x=2$: $4\\cdot(6-4)=8$ y $24-16=8$."
+    },
+    {
+     "enunciado": "Multiplica $-3a(2a^2-a+5)$.",
+     "pasos": [
+      "$-3a\\cdot2a^2=-6a^3$.",
+      "$-3a\\cdot(-a)=3a^2$.",
+      "$-3a\\cdot5=-15a$."
+     ],
+     "resultado": "$\\ro{-6a^3+3a^2-15a}$"
+    },
+    {
+     "enunciado": "Un terreno mide $x$ m de ancho y $(2x+7)$ m de largo. Escribe su área como una suma.",
+     "pasos": [
+      "Área $=x(2x+7)$.",
+      "$x\\cdot2x=2x^2$ y $x\\cdot7=7x$."
+     ],
+     "resultado": "el área es $\\ro{2x^2+7x}$ m$^2$"
     }
    ],
-   "error_frecuente": "Multiplicar solo el primer término.",
-   "consejo": "Dibuja flechas desde el monomio a cada término."
+   "error_frecuente": "Multiplicar solo el primer término: $2x(3x-4)$ no es $6x^2-4$. El monomio multiplica a todos los términos del paréntesis.",
+   "consejo": "Dibuja una flecha desde el monomio a cada término: debe haber tantos productos como términos tiene el paréntesis."
   },
   {
    "subtema": "8B-ALG-OPER-03",
@@ -95,16 +130,33 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "$(x+4)(x-1)$",
+     "enunciado": "Multiplica $(x+4)(x-1)$.",
      "pasos": [
-      "$x^2-x+4x-4$.",
-      "$-x+4x=3x$."
+      "Cuatro productos: $x\\cdot x-x\\cdot1+4\\cdot x-4\\cdot1=x^2-x+4x-4$.",
+      "Términos semejantes: $-x+4x=3x$."
      ],
-     "resultado": "$\\ro{x^2+3x-4}$"
+     "resultado": "$\\ro{x^2+3x-4}$",
+     "comprobacion": "Con $x=2$: $(2+4)(2-1)=6$ y $4+6-4=6$."
+    },
+    {
+     "enunciado": "Multiplica $(2x-3)(x+5)$.",
+     "pasos": [
+      "$2x^2+10x-3x-15$.",
+      "$10x-3x=7x$."
+     ],
+     "resultado": "$\\ro{2x^2+7x-15}$"
+    },
+    {
+     "enunciado": "Multiplica $(a-2)(a-6)$.",
+     "pasos": [
+      "$a^2-6a-2a+12$ (menos por menos es más).",
+      "$-6a-2a=-8a$."
+     ],
+     "resultado": "$\\ro{a^2-8a+12}$"
     }
    ],
-   "error_frecuente": "Olvidar los productos cruzados.",
-   "consejo": "Cuenta: deben ser cuatro productos antes de reducir."
+   "error_frecuente": "Olvidar los productos cruzados: $(x+4)(x-1)$ no es $x^2-4$. Son cuatro productos: $x\\cdot x$, $x\\cdot(-1)$, $4\\cdot x$ y $4\\cdot(-1)$.",
+   "consejo": "Cuenta los productos: con dos binomios deben ser cuatro antes de reducir. Después comprueba reemplazando la letra por un número."
   },
   {
    "subtema": "8B-ALG-OPER-04",
@@ -132,15 +184,33 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "Lados $x+5$ y $x+1$.",
+     "enunciado": "Un rectángulo tiene lados $x+5$ y $x+1$. Usa el modelo de área para escribir su área.",
      "pasos": [
-      "Partes: $x^2$, $5x$, $x$, $5$."
+      "Se divide en cuatro partes: $x\\cdot x=x^2$, $x\\cdot1=x$, $5\\cdot x=5x$ y $5\\cdot1=5$.",
+      "Se suman: $x^2+x+5x+5$."
      ],
-     "resultado": "$\\ro{x^2+6x+5}$"
+     "resultado": "$\\ro{x^2+6x+5}$",
+     "comprobacion": "Con $x=1$: $(1+5)(1+1)=12$ y $1+6+5=12$."
+    },
+    {
+     "enunciado": "Un rectángulo tiene lados $2x+3$ y $x+4$. Escribe su área como suma de las áreas de sus partes.",
+     "pasos": [
+      "Partes: $2x\\cdot x=2x^2$, $2x\\cdot4=8x$, $3\\cdot x=3x$ y $3\\cdot4=12$.",
+      "$8x+3x=11x$."
+     ],
+     "resultado": "$\\ro{2x^2+11x+12}$"
+    },
+    {
+     "enunciado": "El largo y el ancho de un cuadrado de lado $x$ aumentan $3$ unidades cada uno. ¿Cuál es su nueva área?",
+     "pasos": [
+      "El nuevo cuadrado tiene lado $x+3$.",
+      "Partes: $x^2$, $3x$, $3x$ y $9$."
+     ],
+     "resultado": "$\\ro{x^2+6x+9}$"
     }
    ],
-   "error_frecuente": "Olvidar alguna de las cuatro partes.",
-   "consejo": "Haz el dibujo: se ven las cuatro partes."
+   "error_frecuente": "Olvidar alguna de las cuatro partes del rectángulo, casi siempre el rectángulo pequeño que forman los dos números.",
+   "consejo": "Haz el dibujo y escribe el área dentro de cada parte antes de sumar: así no se pierde ninguna."
   },
   {
    "subtema": "8B-ALG-OPER-05",
@@ -165,16 +235,34 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "Aristas $3$, $x$, $x+4$.",
+     "enunciado": "Una caja tiene aristas $3$, $x$ y $x+4$. Escribe su volumen.",
      "pasos": [
-      "$3\\cdot x=3x$.",
-      "$3x(x+4)=3x^2+12x$."
+      "$V=3\\cdot x\\cdot(x+4)$.",
+      "$3\\cdot x=3x$ y $3x(x+4)=3x^2+12x$."
      ],
-     "resultado": "$\\ro{3x^2+12x}$"
+     "resultado": "$V=\\ro{3x^2+12x}$",
+     "comprobacion": "Con $x=2$: $3\\cdot2\\cdot6=36$ y $12+24=36$."
+    },
+    {
+     "enunciado": "Una caja tiene aristas $x$, $x$ y $2x+1$. Escribe su volumen.",
+     "pasos": [
+      "$x\\cdot x=x^2$.",
+      "$x^2(2x+1)=2x^3+x^2$."
+     ],
+     "resultado": "$V=\\ro{2x^3+x^2}$"
+    },
+    {
+     "enunciado": "Un cubo de arista $x$ se transforma en una caja: el largo aumenta $2$, el alto disminuye $1$ y el ancho sigue siendo $x$. Escribe su volumen.",
+     "pasos": [
+      "$V=x(x+2)(x-1)$.",
+      "$(x+2)(x-1)=x^2+x-2$.",
+      "$x(x^2+x-2)=x^3+x^2-2x$."
+     ],
+     "resultado": "$V=\\ro{x^3+x^2-2x}$"
     }
    ],
-   "error_frecuente": "Sumar las aristas.",
-   "consejo": "El volumen se mide en unidades cúbicas."
+   "error_frecuente": "Sumar las aristas en vez de multiplicarlas: $3+x+(x+4)$ no es un volumen, es solo la suma de tres longitudes.",
+   "consejo": "Multiplica primero las dos aristas más simples y después el resultado por la tercera. El volumen se mide en unidades cúbicas."
   },
   {
    "subtema": "8B-ALG-OPER-06",
@@ -201,16 +289,33 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "$15x^2+10x$",
+     "enunciado": "Factoriza $15x^2+10x$.",
      "pasos": [
-      "Factor común: $5x$.",
-      "$15x^2:5x=3x$; $10x:5x=2$."
+      "Mayor divisor común de $15$ y $10$: $5$. Letra común con su menor exponente: $x$.",
+      "$15x^2:5x=3x$ y $10x:5x=2$."
      ],
-     "resultado": "$\\ro{5x(3x+2)}$"
+     "resultado": "$\\ro{5x(3x+2)}$",
+     "comprobacion": "Multiplicando: $5x\\cdot3x+5x\\cdot2=15x^2+10x$."
+    },
+    {
+     "enunciado": "Factoriza $12a^3-18a^2$.",
+     "pasos": [
+      "Factor común: $6a^2$.",
+      "$12a^3:6a^2=2a$ y $18a^2:6a^2=3$."
+     ],
+     "resultado": "$\\ro{6a^2(2a-3)}$"
+    },
+    {
+     "enunciado": "Factoriza $8xy+12x^2y-4x$.",
+     "pasos": [
+      "Factor común: $4x$ ($y$ no está en el último término).",
+      "$8xy:4x=2y$, $12x^2y:4x=3xy$ y $-4x:4x=-1$."
+     ],
+     "resultado": "$\\ro{4x(2y+3xy-1)}$"
     }
    ],
-   "error_frecuente": "Dejar la factorización incompleta.",
-   "consejo": "Revisa si dentro del paréntesis aún hay algo común."
+   "error_frecuente": "Dejar la factorización incompleta: en $15x^2+10x=5(3x^2+2x)$ todavía queda $x$ común dentro del paréntesis.",
+   "consejo": "Revisa si dentro del paréntesis queda algo común y, al final, multiplica para volver a la expresión original."
   },
   {
    "subtema": "8B-ALG-OPER-07",
@@ -237,16 +342,33 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "$x^2+9x+18$",
+     "enunciado": "Factoriza $x^2+7x+10$.",
      "pasos": [
-      "Pares de producto $18$: $1\\cdot18$, $2\\cdot9$, $3\\cdot6$.",
-      "$3+6=9$."
+      "Pares de números con producto $10$: $1\\cdot10$ y $2\\cdot5$.",
+      "El par con suma $7$ es $2$ y $5$."
+     ],
+     "resultado": "$\\ro{(x+2)(x+5)}$",
+     "comprobacion": "$(x+2)(x+5)=x^2+5x+2x+10=x^2+7x+10$."
+    },
+    {
+     "enunciado": "Factoriza $x^2+9x+18$.",
+     "pasos": [
+      "Pares con producto $18$: $1\\cdot18$, $2\\cdot9$ y $3\\cdot6$.",
+      "El par con suma $9$ es $3$ y $6$."
      ],
      "resultado": "$\\ro{(x+3)(x+6)}$"
+    },
+    {
+     "enunciado": "Un rectángulo tiene área $x^2+8x+12$ y uno de sus lados mide $x+2$. ¿Cuánto mide el otro lado?",
+     "pasos": [
+      "Se busca un par con producto $12$ y suma $8$: $2$ y $6$.",
+      "$x^2+8x+12=(x+2)(x+6)$."
+     ],
+     "resultado": "el otro lado mide $\\ro{x+6}$"
     }
    ],
-   "error_frecuente": "Elegir un par con el producto correcto pero la suma equivocada.",
-   "consejo": "Revisa siempre las dos condiciones."
+   "error_frecuente": "Elegir un par con el producto correcto pero la suma equivocada: en $x^2+9x+18$, el par $2$ y $9$ tiene producto $18$, pero suma $11$.",
+   "consejo": "Revisa siempre las dos condiciones (producto y suma) y comprueba multiplicando los dos binomios."
   },
   {
    "subtema": "8B-ALG-OPER-08",
@@ -264,16 +386,35 @@
    ],
    "ejemplos": [
     {
-     "enunciado": "Un cuadrado de lado $x$ aumenta su lado en $2$. ¿Cuánto aumenta su área?",
+     "enunciado": "El largo de un rectángulo es el doble de su ancho más $3$ cm. Si el ancho mide $x$ cm, escribe su perímetro y su área.",
      "pasos": [
-      "$(x+2)^2=x^2+4x+4$.",
-      "Se resta $x^2$."
+      "Largo: $2x+3$.",
+      "Perímetro: $2x+2(2x+3)=6x+6$.",
+      "Área: $x(2x+3)=2x^2+3x$."
      ],
-     "resultado": "$\\ro{4x+4}$"
+     "resultado": "$P=\\ro{6x+6}$ cm y $A=\\ro{2x^2+3x}$ cm$^2$",
+     "comprobacion": "Con $x=2$: el rectángulo mide $2\\times7$, $P=18=6\\cdot2+6$ y $A=14=8+6$."
+    },
+    {
+     "enunciado": "El lado de un cuadrado de lado $x$ aumenta en $2$. ¿Cuánto aumenta su área?",
+     "pasos": [
+      "Área nueva: $(x+2)^2=x^2+4x+4$.",
+      "Aumento: $x^2+4x+4-x^2=4x+4$."
+     ],
+     "resultado": "aumenta $\\ro{4x+4}$"
+    },
+    {
+     "enunciado": "Un terreno rectangular mide $(x+10)$ m por $(x+4)$ m. Dentro se construye una casa cuadrada de lado $x$ m. Escribe el área libre y calcúlala para $x=8$.",
+     "pasos": [
+      "Terreno: $(x+10)(x+4)=x^2+14x+40$.",
+      "Área libre: $x^2+14x+40-x^2=14x+40$.",
+      "Con $x=8$: $14\\cdot8+40=152$."
+     ],
+     "resultado": "$\\ro{14x+40}$ m$^2$; con $x=8$, $\\ro{152}$ m$^2$"
     }
    ],
-   "error_frecuente": "Dar el área nueva cuando se pide el aumento.",
-   "consejo": "Relee la pregunta antes de responder."
+   "error_frecuente": "Dar el área nueva cuando se pide cuánto aumenta: en el segundo ejemplo, $x^2+4x+4$ es el área nueva, no el aumento.",
+   "consejo": "Relee la pregunta antes de responder: ¿piden el área, el perímetro o cuánto cambia? Después comprueba con un valor de $x$."
   }
  ],
  "nota": "Teoría ampliada para la guía teórico-práctica: explicación desarrollada, pasos, ejemplos resueltos con el razonamiento escrito, error frecuente y consejo. Se suma a teoria.json, no lo reemplaza."

@@ -7,7 +7,7 @@
    "explicacion": [
     "Las \\textbf{medidas de posición} indican qué lugar ocupa un valor respecto del resto de los datos. Los \\textbf{cuartiles} dividen los datos \\textbf{ordenados} en cuatro partes con la misma cantidad de datos.",
     "$Q_1$ deja bajo él el $25\\%$ de los datos, $Q_2$ (que es la mediana) el $50\\%$ y $Q_3$ el $75\\%$. Para ubicarlos se calcula su posición con $i\\cdot\\dfrac{n+1}{4}$, donde $n$ es la cantidad de datos.",
-    "Si la posición es un número entero, el cuartil es el dato que está en ese lugar. Si es decimal (por ejemplo $2{,}5$), el cuartil está entre dos datos consecutivos y se toma el promedio de ellos."
+    "Si la posición es un número entero, el cuartil es el dato que está en ese lugar. Si es decimal (por ejemplo $2{,}5$), el cuartil está entre dos datos consecutivos y se toma el promedio de ellos (a esto se le llama \\textbf{interpolar})."
    ],
    "definiciones": [
     {
@@ -30,7 +30,7 @@
      "enunciado": "Calcula $Q_1$ para los datos $12$; $15$; $18$; $20$; $21$; $25$; $28$; $30$; $33$.",
      "pasos": [
       "$n=9$. Posición: $1\\cdot\\dfrac{10}{4}=2{,}5$.",
-      "Está entre el $2.^\\circ$ dato ($15$) y el $3.^\\circ$ ($18$).",
+      "Está entre el 2.\\textordmasculine{} dato ($15$) y el 3.\\textordmasculine{} ($18$).",
       "$Q_1=\\dfrac{15+18}{2}=16{,}5$."
      ],
      "resultado": "$Q_1=\\ro{16{,}5}$: el $25\\%$ de los datos es menor o igual que $16{,}5$"
@@ -41,7 +41,8 @@
       "$Q_2$: posición $5$, el quinto dato es $21$.",
       "$Q_3$: posición $7{,}5$, entre $28$ y $30$: $29$."
      ],
-     "resultado": "$Q_2=\\ro{21}$ y $Q_3=\\ro{29}$"
+     "resultado": "$Q_2=\\ro{21}$ y $Q_3=\\ro{29}$",
+     "comprobacion": "$Q_2=21$ es la mediana de los $9$ datos (el quinto), como debe ser."
     },
     {
      "enunciado": "Las notas de un curso tienen $Q_3=6{,}1$. Interpreta este valor.",
@@ -92,7 +93,8 @@
      "pasos": [
       "Posición: $3\\cdot\\dfrac{19+1}{10}=3\\cdot2=6$."
      ],
-     "resultado": "el \\ro{sexto dato}"
+     "resultado": "el \\ro{sexto dato}",
+     "comprobacion": "$D_3=P_{30}$ y el $30\\%$ de $20$ es $6$: el mismo lugar."
     },
     {
      "enunciado": "Una familia está en el primer quintil de ingresos. ¿Qué significa?",
@@ -143,7 +145,8 @@
       "Posición: $2\\cdot\\dfrac{24}{4}=12$.",
       "El primer $F_i\\ge12$ es $17$, en la fila de $2$ hijos."
      ],
-     "resultado": "$Me=\\ro{2}$ hijos"
+     "resultado": "$Me=\\ro{2}$ hijos",
+     "comprobacion": "La mediana ($2$) queda entre $Q_1=1$ y $Q_3=3$, como debe ser."
     },
     {
      "enunciado": "Con la misma tabla, calcula $Q_3$.",
@@ -188,7 +191,8 @@
       "$RIC=29-16{,}5=12{,}5$.",
       "Rango $=33-10=23$."
      ],
-     "resultado": "$RIC=\\ro{12{,}5}$ y rango \\ro{$23$}"
+     "resultado": "$RIC=\\ro{12{,}5}$ y rango \\ro{$23$}",
+     "comprobacion": "$29-16{,}5=12{,}5$ y $33-10=23$; el $RIC$ no supera al rango, como debe ser."
     },
     {
      "enunciado": "En el mismo diagrama, ¿qué porcentaje de los datos está entre $Q_1$ y el máximo?",
@@ -247,7 +251,8 @@
      "pasos": [
       "El $50\\%$ central de B se reparte en un intervalo más largo."
      ],
-     "resultado": "el \\ro{curso B} es más disperso; A es más homogéneo"
+     "resultado": "el \\ro{curso B} es más disperso; A es más homogéneo",
+     "comprobacion": "$25>10$: el $50\\%$ central de B ocupa un tramo más ancho."
     },
     {
      "enunciado": "En el grupo X, $Q_1=60$. En el grupo Y, $Q_3=58$. Compara.",
@@ -281,7 +286,8 @@
       "Visualmente, A mide $10$ y B mide $20$: B parece el doble.",
       "En realidad $\\dfrac{100}{90}\\approx1{,}11$."
      ],
-     "resultado": "parece el \\ro{doble}, pero B vende solo \\ro{$\\approx11\\%$ más}"
+     "resultado": "parece el \\ro{doble}, pero B vende solo \\ro{$\\approx11\\%$ más}",
+     "comprobacion": "Desde $80$ las barras miden $10$ y $20$ (el doble), pero $100:90\\approx1{,}11$."
     },
     {
      "enunciado": "Para representar que una producción se duplicó, se dibuja un saco con el doble de alto y el doble de ancho. ¿Cuántas veces mayor se ve?",
