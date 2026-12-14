@@ -1,0 +1,18 @@
+:root{--bg:#0B1630;--bg2:#13306B;--ink:#F3F6FC;--mu:#A9B8D6;--ac:#2DD4BF;--ok:#34D399;--bad:#F87171;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed}
+.ej{max-width:760px;margin:0 auto;padding:64px 18px 40px}
+.ej h1{font-size:clamp(1.3rem,3.5vw,1.8rem);margin:0 0 4px}.ej .sub{color:var(--mu);margin:0 0 18px}
+.barra{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin:6px 0 4px}.barra i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem}
+.tarj{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-top:14px}
+.enun{font-size:1.08rem;line-height:1.5;margin:0 0 14px}.enun svg{display:block;margin:10px auto;max-width:100%}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer}
+.op b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ln);font-size:.9rem}
+.op:hover:not([disabled]){border-color:var(--ac)}.op.sel{border-color:var(--ac);background:rgba(45,212,191,.12)}
+.op.ok{border-color:var(--ok);background:rgba(52,211,153,.16)}.op.mal{border-color:var(--bad);background:rgba(248,113,113,.16)}.op[disabled]{cursor:default}
+.ret{margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.5;font-size:.98rem}.ret.ok{background:rgba(52,211,153,.14);border-left:4px solid var(--ok)}.ret.mal{background:rgba(248,113,113,.12);border-left:4px solid var(--bad)}
+.acc{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.btn{padding:11px 20px;border-radius:999px;border:0;background:var(--ac);color:#06232A;font:600 1rem system-ui,sans-serif;cursor:pointer}.btn[disabled]{opacity:.4;cursor:default}.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.res h2{margin:0 0 6px;font-size:2.2rem}.lista{margin:12px 0 0;padding:0;list-style:none}.lista li{padding:10px 0;border-top:1px solid var(--ln);line-height:1.45}
+.volver{position:fixed;top:12px;left:12px;z-index:9;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);border:1px solid var(--ln)}
