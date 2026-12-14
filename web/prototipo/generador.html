@@ -494,7 +494,22 @@ body.dis .nav .pildora{display:none}
   .pq-eje-b{display:none}.pq-sigue{flex-wrap:wrap}.pq-sigue button{width:100%}.pq-e{display:none}}
 @media (prefers-reduced-motion:reduce){.pq-cl,.pq-sigue button{transition:none}.pq-cl:not(.lock):hover{transform:none}}
 .pq-pie{margin-top:30px;color:var(--muted);font-size:.88rem}.pq-pie button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
-@media (max-width:600px){.pq-det{padding-left:18px}}
+.pq-det{padding:4px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pq-paso{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 18%,var(--line))}
+.pq-paso-cab{display:flex;gap:12px;align-items:flex-start}
+.pq-paso-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--panel);box-shadow:0 2px 8px -3px color-mix(in srgb,var(--c) 45%,transparent)}
+.pq-paso-cab small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.pq-paso-cab b{display:block;font-size:1rem}.pq-paso-cab span{display:block;font-size:.82rem;color:var(--muted)}
+.pq-paso-l{display:grid;gap:6px}
+.pq-tema{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--panel);font-size:.88rem;color:inherit;text-decoration:none;transition:background .15s}
+.pq-tema b{color:var(--c);white-space:nowrap}.pq-tema:hover{background:color-mix(in srgb,var(--c) 12%,var(--panel))}.pq-tema.off{color:var(--muted)}
+.pq-cta{margin-top:auto;display:block;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:var(--c);border-radius:99px;padding:9px 16px;transition:filter .15s,transform .15s}
+.pq-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.pq-pronto{margin-top:auto;align-self:flex-start;font-size:.78rem;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:4px 12px}
+.pq-marca{font:inherit;font-size:.85rem;font-weight:600;border:1.5px solid var(--c);color:var(--c);background:transparent;border-radius:99px;padding:8px 14px;cursor:pointer}
+.pq-marca.hecho{background:color-mix(in srgb,var(--c) 14%,var(--panel));border-color:transparent}
+@media (prefers-reduced-motion:reduce){.pq-cta,.pq-tema{transition:none}.pq-cta:hover{transform:none}}
+@media (max-width:600px){.pq-det{padding:4px 12px 14px}}
 .pvhojas .phoja{box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -16px rgba(17,28,51,.45);flex:none}
 </style>
 
@@ -1025,7 +1040,15 @@ function pqPinta(){try{sessionStorage.setItem("mpm_pq_abierta",pqAbierta===null?
       h+='<h3 class="pq-eje" style="--c:'+col+'"><span class="pq-eje-ic">'+({u0:"0",num:"123",alg:"x²",geo:"△",dat:"%"}[e]||"·")+'</span><span class="pq-eje-n">'+PQ_EJES[e][0]+'<small>'+hechas+' de '+del.length+' clases</small></span><span class="pq-eje-b"><i style="width:'+(100*hechas/del.length)+'%"></i></span></h3>'}
     const est=ok?"Completa":lock?"Bloqueada":"Disponible";
     h+='<div class="pq-cl'+(ok?" ok":"")+(lock?" lock":"")+(i===sig?" sig":"")+'" style="--c:'+col+'"><button type="button" data-i="'+i+'"'+(lock?' aria-disabled="true"':' aria-expanded="'+(pqAbierta===i)+'"')+'><span class="pq-n">'+(ok?"✓":pqLab(i))+'</span><span class="pq-t"><small>Clase '+pqLab(i)+'</small><span>'+t+'</span><small>'+sub+'</small></span><span class="pq-e '+(ok?"e-ok":lock?"e-lock":"e-disp")+'">'+(lock?"🔒 Bloqueada":ok?"✓ Completa":i===sig?"Siguiente":est)+'</span></button>';
-    if(!lock&&pqAbierta===i)h+='<div class="pq-det">'+(PQ_TEO[i]?'<div class="pq-r" style="display:block"><span>Teoría · presentaciones por tema</span>'+PQ_TEO[i].map((t,j)=>'<div style="display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.92rem"><span>'+(j+1)+'. '+t[0]+'</span>'+(t[1]?'<a href="'+t[1]+'" style="color:var(--c);font-weight:600">Ver presentación →</a>':'<em>Próximamente</em>')+'</div>').join("")+'</div>':'')+(PQ_GUIA[i]?'<div class="pq-r"><span>Guía de teoría y ejercicios</span><a href="paes/guias/'+PQ_GUIA[i]+'.html" style="color:var(--c);font-weight:600;font-size:.9rem">Abrir guía →</a></div>':'')+'<div class="pq-r"><span>'+(i<5?'Ejercitación · 20 preguntas tipo PAES <a href="paes/ejercitacion/clase-0-'+(i+1)+'.html" style="color:var(--c);font-weight:600;white-space:nowrap">Practicar →</a>':'Ejercitación · 30 preguntas tipo PAES<em>Próximamente</em>')+'</span><button type="button" data-m="e" data-i="'+i+'" class="'+(a.e?"hecho":"")+'">'+(a.e?"Hecha ✓":"Marcar como hecha")+'</button></div></div>';
+    if(!lock&&pqAbierta===i){// recursos de la clase como pasos: 1 teoría, 2 guía, 3 ejercitación
+      const paso=(n,ic,tit,sub,cuerpo)=>'<div class="pq-paso"><div class="pq-paso-cab"><span class="pq-paso-ic" aria-hidden="true">'+ic+'</span><div><small>Paso '+n+'</small><b>'+tit+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></div>'+cuerpo+'</div>';
+      const pronto='<span class="pq-pronto">Próximamente</span>';let k=0,pz="";
+      if(PQ_TEO[i]&&PQ_TEO[i].length===1)pz+=paso(++k,"📽️","Mira la teoría",PQ_TEO[i][0][0],PQ_TEO[i][0][1]?'<a class="pq-cta" href="'+PQ_TEO[i][0][1]+'">Ver presentación →</a>':pronto);
+      else if(PQ_TEO[i])pz+=paso(++k,"📽️","Mira la teoría",PQ_TEO[i].length+" presentaciones",'<div class="pq-paso-l">'+PQ_TEO[i].map((t,j)=>t[1]?'<a class="pq-tema" href="'+t[1]+'"><span>'+(PQ_TEO[i].length>1?(j+1)+". ":"")+t[0]+'</span><b>Ver →</b></a>':'<div class="pq-tema off"><span>'+(j+1)+'. '+t[0]+'</span>'+pronto+'</div>').join("")+'</div>');
+      if(PQ_GUIA[i])pz+=paso(++k,"📘","Estudia la guía","Teoría resumida y ejercicios resueltos",'<a class="pq-cta" href="paes/guias/'+PQ_GUIA[i]+'.html">Abrir guía →</a>');
+      pz+=paso(++k,"✏️","Practica",(i<5?20:30)+" preguntas tipo PAES",(i<5?'<a class="pq-cta" href="paes/ejercitacion/clase-0-'+(i+1)+'.html">Practicar →</a>':pronto)
+        +'<button type="button" data-m="e" data-i="'+i+'" class="pq-marca'+(a.e?" hecho":"")+'">'+(a.e?"✓ Clase completada":"Marcar clase como completada")+'</button>');
+      h+='<div class="pq-det">'+pz+'</div>'}
     h+='</div>'});
   $("pqLista").innerHTML=h}
 $("pqSigue").onclick=ev=>{const b=ev.target.closest("button[data-ir]");if(!b)return;pqAbierta=+b.dataset.i;pqPinta();
