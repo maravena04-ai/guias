@@ -967,6 +967,9 @@ function pvTexto(s,svgs){
       out+=`<span class="pfigb">${pvFig(cod,svgs)}</span>`;continue}
     if(c==="$"){const dd=s[i+1]==="$";const fin=pvCierre(s,dd?"$$":"$",i+(dd?2:1));if(fin<0){out+="$";i++;continue}
       out+=pvMath(s.slice(i+(dd?2:1),fin),dd);i=fin+(dd?2:1);continue}
+    // \[ … \] y \( … \): fórmula aparte o en la línea, como en el PDF (la vista web mostraba el código; revisión de 8°, 14-12-2026)
+    if(c==="\\"&&(s[i+1]==="["||s[i+1]==="(")&&s[i+2]!=="["){const fin=s.indexOf(s[i+1]==="["?"\\]":"\\)",i+2);
+      if(fin>0){out+=pvMath(s.slice(i+2,fin),s[i+1]==="[");i=fin+2;continue}}
     if(c==="\\"){
       const m=/^\\([A-Za-z]+|\\|[%$&#_{}, ;:!>])/.exec(s.slice(i));if(!m){out+="\\";i++;continue}
       const k=m[1];i+=m[0].length;

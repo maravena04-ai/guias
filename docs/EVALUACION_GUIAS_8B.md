@@ -72,3 +72,96 @@ solucionario no se penalizan.
 - Revisar y aprobar los 8 ejercicios nuevos de Datos.
 - El banco tiene pocas preguntas con figura en Álgebra (16 %) y Geometría (34 %); la regla 18
   pide entre 40 y 60 %.
+
+## Segunda revisión: lectura completa página por página (14-12-2026)
+
+Rama: `revision-completa-8B`. Esta vez se leyeron las cuatro guías completas, en versión docente,
+página por página, incluido el solucionario, y después se regeneraron con los arreglos.
+
+### Notas (escala 1 a 10, primera revisión → lectura completa → después de los arreglos)
+
+La lectura completa encontró errores que las revisiones automáticas no veían, por eso la nota
+intermedia baja respecto de la primera revisión.
+
+| Dimensión | Números | Álgebra | Geometría | Datos y azar |
+|---|---|---|---|---|
+| 1. Corrección matemática | 9,5 → 8,8 → 9,5 | 9,5 → 8,0 → 9,4 | 9,5 → 8,6 → 9,2 | 9,5 → 9,3 → 9,4 |
+| 2. Calidad de las explicaciones | 9,3 → 9,1 → 9,3 | 9,3 → 8,9 → 9,2 | 9,3 → 9,2 → 9,3 | 9,3 → 9,2 → 9,3 |
+| 3. Ejemplos resueltos | 9,2 → 8,9 → 9,3 | 9,2 → 8,8 → 9,2 | 9,2 → 9,1 → 9,2 | 9,2 → 9,1 → 9,2 |
+| 4. Progresión de aprendizajes | 9,4 → 9,0 → 9,2 | 9,3 → 9,1 → 9,3 | 9,4 → 9,2 → 9,3 | 9,4 → 9,2 → 9,3 |
+| 5. Calidad de los ejercicios | 9,2 → 8,5 → 9,2 | 9,1 → 8,2 → 9,2 | 9,2 → 8,5 → 9,1 | 9,3 → 8,4 → 9,2 |
+| 6. Desarrollo del razonamiento | 9,1 → 8,6 → 9,3 | 9,1 → 8,9 → 9,2 | 9,2 → 9,0 → 9,2 | 9,4 → 9,1 → 9,3 |
+| 7. Adecuación al nivel 8° básico | 9,4 → 8,9 → 9,1 | 9,4 → 8,7 → 9,3 | 9,3 → 9,2 → 9,3 | 9,3 → 8,8 → 9,2 |
+| 8. Diseño y presentación | 9,4 → 8,8 → 9,4 | 9,4 → 8,7 → 9,2 | 9,4 → 8,9 → 9,1 | 9,4 → 9,0 → 9,3 |
+| 9. Organización | 9,4 → 9,1 → 9,3 | 9,4 → 8,8 → 9,1 | 9,4 → 9,2 → 9,3 | 9,4 → 9,2 → 9,3 |
+| **Promedio** | **9,3 → 8,9 → 9,3** | **9,3 → 8,7 → 9,2** | **9,3 → 8,9 → 9,2** | **9,4 → 9,0 → 9,3** |
+
+### Problemas encontrados y cómo se resolvieron
+
+**Números**
+- Los ejercicios del mismo patrón de signos («(−a)·(−b)», «(−a)·b»…) salían varios seguidos:
+  se marcaron con `molde: patron-signos` (17 ítems de enteros) y el motor elige uno por grupo.
+- Instrucciones genéricas («Resuelve») en 50 ítems: se reemplazaron por instrucciones que dicen
+  qué hacer (también en 83 ítems de otros ejes de 8°). Solo se tocaron ítems pendientes.
+- Faltaban desafíos: 16 desafíos nuevos (enteros, potencias, raíces, racionales y variación
+  porcentual), pendientes de revisión.
+- `POT-E169` (aprobado) usa raíz cuadrada antes de verla: se le agregó `requiere: 8B-NUM-RAIZ-02`.
+- Cuatro comprobaciones de la teoría ampliada (enteros 1, potencias 3) terminaban con un
+  paréntesis suelto: corregido.
+- `RAIZ-E391`: «40000» sin separador de miles: ahora «40.000».
+- `PORC-E405`: el desafío no era de variación porcentual; ahora compara interés compuesto y simple.
+- `POT-E003` (aprobado) es un cuadrado y salía en el tema de cubos: excluido en la receta.
+
+**Álgebra**
+- La banda del contenido decía «(8.º básico): OA 6: …»; ahora dice «OA 6 (8.º básico): …»
+  (`editorial.py`).
+- El tema de ecuaciones con fracciones mostraba dos recuadros con la misma idea («Coeficientes
+  fraccionarios» y «Eliminar denominadores»): `editorial.py` ya no repite un recuadro con el
+  mismo concepto.
+- `ECU-E240`: el resultado no era entero con 79; ahora 78. `ECU-E244` y `ECU-E247`: la
+  solución tenía texto de plantilla; ahora explica el error y da la respuesta.
+- `AFIN-E830`: la pregunta no traía las rectas a comparar; ahora las incluye.
+- Gráfica de función afín: «$2 000» con espacio; ahora «$2.000».
+- Excluidos en la receta (aprobados, para que marcelo decida): `ECU-E109` repite el ejemplo
+  resuelto; `ECU-E140`, `INEC-E123` e `INEC-E124` dicen «en la ficha» y no hay ficha;
+  `ECU-E142` tiene el enunciado roto; `FUN-E167` pide una ecuación cuadrática.
+
+**Geometría**
+- `PIT-E322`: desafío reescrito; `PIT-E317` e `ISO-E373`: soluciones corregidas; molde
+  `suma-lados-pitagoras` en `PIT-E013`, `E316` y `E317` para que no salgan juntos.
+- Excluidos (aprobados): `PRIS-E115`, `E118`, `E122`.
+
+**Datos y azar**
+- `POS-E310` y `POS-E312`: la instrucción no hablaba del diagrama de cajón; corregida.
+- Excluidos (aprobados): `POS-E030`, `E078`, `E081`, `COMB-E205`, `E209`.
+
+**Herramientas**
+- `herramientas/web/forma.py`: los ítems con el mismo `molde` cuentan como un solo grupo.
+- `web/prototipo/generador_plantilla.html`: la vista previa muestra fórmulas en `\[…\]` y `\(…\)`.
+
+### Para marcelo (ítems aprobados que no se editaron)
+
+- Excluidos de las guías y por revisar: `8B-ALG-ECU-E109`, `E140`, `E142`, `8B-ALG-INEC-E123`,
+  `E124`, `8B-ALG-FUN-E167`, `8B-NUM-POT-E003`, `8B-GEO-PRIS-E115`, `E118`, `E122`,
+  `8B-EST-POS-E030`, `E078`, `E081`, `COMB-E205`, `E209`.
+- Geometría usa «≈» en resultados exactos en `ISO-E098`, `E316`, `E318`, `E319` y `E321`, y el
+  tema 23 da «≈ 1000 m» en la solución 6.
+- Varias preguntas SM de `items.json` de álgebra traen la solución de plantilla con «k»; no
+  salen en estas guías.
+- Solo se agregaron datos que no cambian el ítem: `molde` (enteros y Pitágoras) y `requiere`
+  en `POT-E169`.
+
+### Detalles menores que quedan
+
+- Números: tema 22 usa exponentes mayores que 3 (el OA dice «hasta 3»); tema 4 usa división
+  antes del tema de división; tema 36 tiene «2200» sin separador.
+- Álgebra: los temas 21 y 28 se llaman igual («Imagen y preimagen»); en la figura del ejercicio
+  5 del tema 25 la etiqueta B(−1, 0) queda encima de los números del eje.
+- Separadores de miles disparejos en algunos ítems aprobados de geometría.
+
+### Ítems nuevos o editados, pendientes de revisión
+
+- Nuevos: `8B-NUM-ENT-E353` a `E357`, `POT-E361` a `E363`, `RAIZ-E392` a `E394`,
+  `RAC-E265`, `E266`, `PORC-E403` a `E405`.
+- Editados: `8B-ALG-ECU-E240`, `E244`, `E247`, `AFIN-E830`, `8B-GEO-PIT-E317`, `E322`,
+  `ISO-E373`, `8B-NUM-RAIZ-E391`, y las instrucciones de los ítems pendientes de 8°.
