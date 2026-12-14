@@ -26,16 +26,19 @@ button{font:inherit;cursor:pointer}
 .flip small{display:block;color:var(--mu);font-size:.85rem;margin-top:8px}.flip .r{display:none;font-size:2rem;font-weight:800;margin-top:6px}
 .flip.on .r{display:block}.flip.on small.h{display:none}
 .recta{position:relative;height:110px;margin:26px 0 8px;user-select:none;touch-action:manipulation}
+.recta.int .tick{display:none}
 .recta .eje{position:absolute;left:0;right:0;top:50px;height:3px;background:var(--ink);border-radius:2px}
 .recta .eje:before,.recta .eje:after{content:"";position:absolute;top:-6px;border:7px solid transparent}
 .recta .eje:before{left:-8px;border-right-color:var(--ink)}.recta .eje:after{right:-8px;border-left-color:var(--ink)}
 .tick{position:absolute;top:42px;width:2px;height:19px;background:var(--ink);transform:translateX(-1px)}
 .lab{position:absolute;top:70px;font-weight:600;transform:translateX(-50%);font-size:clamp(.72rem,1.6vw,.95rem);color:var(--mu)}
 .hit{position:absolute;top:20px;width:30px;height:62px;transform:translateX(-50%);border-radius:10px;background:transparent;border:0;padding:0;margin:0;z-index:2;-webkit-appearance:none;appearance:none}
-.hit:after{content:"";position:absolute;left:50%;top:24px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--bg1);border:2px solid var(--ac)}
+.hit:after{content:"";position:absolute;left:50%;top:24.5px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--bg1);border:2px solid var(--ac)}
 .hit:hover,.hit:focus-visible{background:rgba(45,212,191,.16);outline:none}.hit:hover:after{background:var(--ac)}
 .pin{z-index:3;pointer-events:none}
-.pin{position:absolute;top:8px;transform:translateX(-50%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--ac2);transition:left .35s}
+.pin{position:absolute;top:6px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--ac2);transition:left .35s;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin:after{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);border:8px solid transparent;border-top:11px solid;border-top-color:inherit;color:inherit}
+.pin{border-color:var(--ac2)}.pin.p2{border-color:var(--ac)}
 .arc{position:absolute;top:44px;height:14px;border-radius:8px;background:rgba(45,212,191,.35);border:2px solid var(--ac);transition:all .35s}
 .msg{min-height:1.6em;font-size:1.1rem;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -186,9 +189,9 @@ document.querySelectorAll(".flip").forEach(b=>b.onclick=()=>b.classList.toggle("
 // recta
 const pos=(n,a,b)=>(100*(n-a)/(b-a))+"%";
 function recta(el,a,b,cb){let h='<div class="eje"></div>';for(let n=a;n<=b;n++){h+='<div class="tick" style="left:'+pos(n,a,b)+'"></div><div class="lab'+(n<0?" neg":n>0?" pos":" cero")+'" style="left:'+pos(n,a,b)+'">'+fmt(n)+'</div>'+(cb?'<button class="hit" aria-label="'+fmt(n)+'" data-n="'+n+'" style="left:'+pos(n,a,b)+'"></button>':"")}
-  el.innerHTML='<div style="position:absolute;inset:0 14px">'+h+'</div>';const w=el.firstChild;if(cb)w.onclick=e=>{const t=e.target.closest(".hit");if(t)cb(+t.dataset.n,w)};return w}
+  el.innerHTML='<div style="position:absolute;inset:0 14px">'+h+'</div>';if(cb)el.classList.add("int");const w=el.firstChild;if(cb)w.onclick=e=>{const t=e.target.closest(".hit");if(t)cb(+t.dataset.n,w)};return w}
 function marca(w,n,a,b,cls){let p=w.querySelector("."+cls);if(!p){p=document.createElement("div");p.className="pin "+cls;w.appendChild(p)}p.style.left=pos(n,a,b);return p}
-recta($("r1"),-8,8,(n,w)=>{marca(w,n,-8,8,"p1");const o=marca(w,-n,-8,8,"p2");o.style.background="var(--ac)";
+recta($("r1"),-8,8,(n,w)=>{marca(w,n,-8,8,"p1");const o=marca(w,-n,-8,8,"p2");o.style.background="var(--ac)";o.style.borderColor="var(--ac)";
   $("m1").innerHTML=n===0?"El <b>0</b> es su propio opuesto: no es positivo ni negativo.":"Tocaste <b>"+fmt(n)+"</b>. Su opuesto es <b>"+fmt(-n)+"</b>: ambos están a "+Math.abs(n)+" unidades del 0."});
 const OB=[-3,5,-7,0,-1],R2=-8;let o2=0;$("obj2").textContent=fmt(OB[0]);
 recta($("r2"),-8,8,(n,w)=>{marca(w,n,-8,8,"p1");const m=$("m2");
