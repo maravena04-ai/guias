@@ -67,9 +67,14 @@ def p01_exponente(r, F, dif):
     n = r.choice([2, 3, 4, -1, -2])
     pts = [q for q in pts_pot(1, n) if q[0] in (-2, -1, 1, 2) and abs(q[1]) <= 8]
     m = F(g_pot(1, n, puntos=pts).figura())
-    q = next(t for t in pts if t[0] == 2) if any(t[0] == 2 for t in pts) else pts[-1]
-    return {"enunciado": enun("La curva es $f(x)=x^n$ y pasa por los puntos marcados. ¿Cuánto vale $n$?", m),
-            "solucion": f"Con el punto ${P(*q)}$: ${q[0]}^n={T(q[1])}$, así que $n={ro(n)}$.", "dificultad": "M" if n > 0 else "A"}
+    if any(t[0] == 2 for t in pts):
+        q = next(t for t in pts if t[0] == 2)
+        return {"enunciado": enun("La curva es $f(x)=x^n$ y pasa por los puntos marcados. ¿Cuánto vale $n$?", m),
+                "solucion": f"Con el punto ${P(*q)}$: ${q[0]}^n={T(q[1])}$, así que $n={ro(n)}$.", "dificultad": "M" if n > 0 else "A"}
+    # Los puntos de abscisa ±1 no bastan para hallar n (1^n=1 para todo n): se da f(2).
+    v = T(Q(2) ** n)
+    return {"enunciado": enun(f"La curva es $f(x)=x^n$, pasa por los puntos marcados y cumple $f(2)={v}$. ¿Cuánto vale $n$?", m),
+            "solucion": f"Con $f(2)={v}$: $2^n={v}$, así que $n={ro(n)}$.", "dificultad": "M" if n > 0 else "A"}
 
 
 @plantilla("Imagen y preimagen en la curva", "Lee en la gráfica la imagen y las preimágenes pedidas.")
