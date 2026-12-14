@@ -17,7 +17,7 @@
 <section class="sl">
   <span class="tag">Definición</span>
   <h2>Uno antes, uno después</h2>
-  <p>El <b>antecesor</b> de un número es el que viene justo antes: <b>n − 1</b>. El <b>sucesor</b> es el que viene justo después: <b>n + 1</b>. Mueve el control y míralos en la recta.</p>
+  <p>El <b style="color:#F87171">antecesor</b> de un número es el que viene justo antes: <b>n − 1</b>. El <b style="color:#60A5FA">sucesor</b> es el que viene justo después: <b>n + 1</b>. Mueve el control y míralos en la recta.</p>
   <div class="recta" id="r1"></div>
   <input type="range" id="s1" min="1" max="19" value="7" aria-label="Número">
   <p class="big mono" id="m1" style="text-align:center"></p>
@@ -101,8 +101,10 @@
 <script src="../comun/presentacion.js"></script>
 <script>
 const w1=recta($("r1"),0,20,null,1);
-function v1(){const n=+$("s1").value;marca(w1,n-1,0,20,"a","var(--pos)");marca(w1,n,0,20,"b","var(--ac2)");marca(w1,n+1,0,20,"c","var(--ac)");
-  $("m1").innerHTML='<span class="pos">'+(n-1)+'</span> ← <span class="cero">'+n+'</span> → <span style="color:var(--ac)">'+(n+1)+'</span>';}
+const NEG="#F87171",AZ="#60A5FA",AM="#FBBF24";alinea($("s1"),0,20);
+function v1(){const n=+$("s1").value;w1.querySelectorAll(".lab").forEach(l=>{l.style.color="";l.style.fontWeight=""});
+  marca(w1,n-1,0,20,"a",NEG);marca(w1,n,0,20,"b",AM);marca(w1,n+1,0,20,"c",AZ);colorLab(w1,n-1,NEG);colorLab(w1,n,AM);colorLab(w1,n+1,AZ);
+  $("m1").innerHTML='<span style="color:'+NEG+'">antecesor '+(n-1)+'</span> ← <span class="cero">'+n+'</span> → <span style="color:'+AZ+'">sucesor '+(n+1)+'</span>';}
 $("s1").oninput=v1;v1();
 function v2(){const n=+$("s2").value,s=3*n+3;$("m2").innerHTML=n+" + "+(n+1)+" + "+(n+2)+" = "+s+" = 3 · <span class=\"cero\">"+(n+1)+"</span>"}
 $("s2").oninput=v2;v2();

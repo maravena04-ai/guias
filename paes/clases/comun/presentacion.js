@@ -24,6 +24,10 @@ const pos=(n,a,b)=>(100*(n-a)/(b-a))+"%";
 function recta(el,a,b,cb,paso){paso=paso||1;let h='<div class="eje"></div>';for(let n=a;n<=b;n+=paso){h+='<div class="tick" style="left:'+pos(n,a,b)+'"></div><div class="lab" style="left:'+pos(n,a,b)+'">'+fmt(n)+'</div>'+(cb?'<button class="hit" aria-label="'+fmt(n)+'" data-n="'+n+'" style="left:'+pos(n,a,b)+'"></button>':"")}
   el.innerHTML='<div style="position:absolute;inset:0 14px">'+h+'</div>';if(cb)el.classList.add("int");const w=el.firstChild;if(cb)w.onclick=e=>{const t=e.target.closest(".hit");if(t)cb(+t.dataset.n,w)};return w}
 function marca(w,n,a,b,cls,col){let p=w.querySelector("."+cls);if(!p){p=document.createElement("div");p.className="pin "+cls;w.appendChild(p)}p.style.left=pos(n,a,b);if(col){p.style.background=col;p.style.borderColor=col}return p}
+// deslizador alineado con una recta [a,b]: el centro del tirador cae sobre cada marca (tirador de 28 px, recta con margen de 14 px)
+function alinea(inp,a,b){const ra=+inp.min,rb=+inp.max,L="(100% - 28px) * "+((ra-a)/(b-a)),R="(100% - 28px) * "+((b-rb)/(b-a));
+  inp.style.marginLeft="calc("+L+")";inp.style.marginRight="calc("+R+")";inp.style.width="calc(100% - "+L+" - "+R+")"}
+function colorLab(w,n,col){[...w.querySelectorAll(".lab")].forEach(l=>{if(l.textContent===fmt(n))l.style.color=col})}
 // aritmética
 const divisores=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d};
 const factores=n=>{const f=[];let m=n;for(let p=2;p*p<=m;p++)while(m%p===0){f.push(p);m/=p}if(m>1)f.push(m);return f};
