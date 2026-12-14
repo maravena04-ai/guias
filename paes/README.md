@@ -13,4 +13,4 @@ Temas pendientes de la clase 1: adición y sustracción; multiplicación y divis
 
 - `guias/`: recetas de las guías de teoría y ejercicios de cada clase, armadas con el banco revisado del generador
   (versión estudiante y docente con solucionario). Los PDF no van a Git: se generan con
-  `python3 herramientas/armar_guia.py receta paes/guias/guia-clase-0-1.json --pdf` y quedan en `salida/guias/`.
+  `python3 herramientas/armar_guia.py receta paes/guias/guia-clase-0-1.json --pdf` y quedan en `salida/guias/`. En el diseñador se publican como páginas HTML con las hojas en imagen y un botón para imprimir, porque el visor no abre PDF.
