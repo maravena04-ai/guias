@@ -114,7 +114,33 @@ def tx(s):
     """Texto de un registro -> LaTeX: cambia cada marca [[fig:CÓDIGO]] por la fuente de la figura."""
     if s is None:
         return None
-    return MARCA_FIG.sub(lambda m: figura(m.group(1)), s)
+    return MARCA_FIG.sub(lambda m: figura(m.group(1)), limpiar_texto(s))
+
+
+_TILDE = re.compile(r"(?<![\\A-Za-z])([A-Za-zÁÉÍÓÚÑáéíóúñü]*[ÁÉÍÓÚÑáéíóúñü][A-Za-zÁÉÍÓÚÑáéíóúñü]*)")
+
+
+def _tildes_math(m):
+    """Dentro de una fórmula, una palabra con tilde va como texto (\\text{}): en modo matemático la tilde queda como un
+    acento suelto en la capa de texto del PDF («depoˊsito») y se rompe al copiar o buscar (R20, 13-12-2026)."""
+    f, out, k = m.group(1), [], 0
+    for t in re.finditer(r"\\(?:text|textbf|mathrm|operatorname)\{[^{}]*\}", f):
+        out.append(_TILDE.sub(r"\\text{\1}", f[k:t.start()]) + t.group(0))
+        k = t.end()
+    out.append(_TILDE.sub(r"\\text{\1}", f[k:]))
+    return "$" + "".join(out) + "$"
+
+
+def limpiar_texto(s):
+    """Arreglos de escritura que valen para todo lo que se imprime (revisión de la guía de números de 7°, 13-12-2026):
+    comillas de LaTeX `` '' → «», palabras con tilde fuera del modo matemático y un salto de línea \\\\ justo antes de
+    una figura (LaTeX lo leía como \\\\[medida] y se comía la figura, dejando un «]» suelto)."""
+    if not isinstance(s, str):
+        return s
+    s = s.replace("\\\\[[fig:", "\\\\{}[[fig:").replace("``", "«").replace("''", "»")
+    if "$" in s and re.search(r"[áéíóúñÁÉÍÓÚÑü]", s):
+        s = re.sub(r"(?<!\\)\$([^$]+)\$", _tildes_math, s)
+    return s
 
 
 # =============================================================================== banco de ejercicios (doc.py)

@@ -276,8 +276,14 @@ def unificar_instrucciones(registros):
 def mismos_datos(a, b):
     """Dos textos con los mismos números (dos o más, o uno distintivo) y buena parte de las palabras en común."""
     (na, pa), (nb, pb) = a, b
-    if not na or na != nb or not pa or not pb:
+    if not na or na != nb:
         return False
+    # R1 (revisión de la guía de números de 7°, 13-12-2026): tres o más números iguales, o dos con alguna palabra en
+    # común (o sin palabras, como «15 − [8 − (−3)]»), ya son el mismo ejercicio
+    if len(na) >= 3 or (len(na) == 2 and (not pa or not pb or pa & pb)):
+        return True
+    if not pa or not pb:
+        return len(na) == 1 and len(na[0].replace(",", "").replace(".", "")) >= 3
     if len(pa & pb) < min(2, len(pa), len(pb)):  # una palabra suelta no basta, salvo en textos de una o dos palabras
         return False
     comunes = len(pa & pb) / min(len(pa), len(pb))

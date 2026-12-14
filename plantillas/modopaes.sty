@@ -115,7 +115,7 @@
   \begin{flushleft}\framebox{\parbox[c][0.5cm][c]{0.98\linewidth}{\textbf{Nombre:}\hspace{0.38\linewidth}\textbf{Rut:}\hspace{0.18\linewidth}\textbf{Curso:} #1}}\end{flushleft}}
 \newcommand{\estiloficha}{%
   \pagestyle{fancy}\fancyhf{}\rfoot{\thepage}
-  \lhead{\IfFileExists{\logo}{\includegraphics[height=1.1cm]{\logo}}{\IfFileExists{\logo.png}{\includegraphics[height=1.1cm]{\logo}}{\fbox{\small\textsf{LOGO}}}}}
+  \lhead{\IfFileExists{\logo}{\includegraphics[height=1.1cm]{\logo}}{\IfFileExists{\logo.png}{\includegraphics[height=1.1cm]{\logo}}{}}}
   \renewcommand{\headrulewidth}{0pt}}
 
 % ---------- Ambientes del banco de ejercicios ----------

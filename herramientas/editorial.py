@@ -137,6 +137,30 @@ def _objetivos(cats, grupos):
     return t
 
 
+def _fichas(t):
+    return set(re.findall(r"[a-záéíóúñ]{3,}|\d+", re.sub(r"\\[a-zA-Z]+", " ", str(t or "")).lower()))
+
+
+def _misma_caja(t1, c1, t2, c2):
+    """Dos recuadros con el mismo título o con un 70 % o más de contenido en común."""
+    n = lambda x: re.sub(r"[\s:.]", "", str(x or "")).lower()
+    if n(t1) and n(t1) == n(t2) or n(c1) == n(c2):
+        return True
+    a, b = _fichas(c1), _fichas(c2)
+    return bool(a and b) and len(a & b) / min(len(a), len(b)) >= 0.7
+
+
+def _titulo(t):
+    """Título de tema: un porcentaje escrito como fórmula ($100\\%$) va como texto (R23)."""
+    return re.sub(r"\$(\d+(?:\{,\}\d+)?)\\%\$", r"\1\\%", t)
+
+
+def _titulo_tema(b):
+    """Título del tema; si es materia de cursos anteriores, lleva la etiqueta de repaso (R15)."""
+    t = _titulo(b["titulo"])
+    return t + (f" {{\\normalfont\\small(Repaso {b['repaso']})}}" if b.get("repaso") else "")
+
+
 def _teoria(b, cab=""):
     """Teoría de un subtema en cajas editoriales. b: bloque de teoria.json, con _amp si tiene teoría ampliada."""
     a = b.get("_amp") or {}
@@ -167,8 +191,9 @@ def _teoria(b, cab=""):
     t += [r"\begin{center}" + L.tx(f) + r"\end{center}" for f in figs]
     defs = [(d["titulo"], d["contenido"], d.get("lectura"), d.get("concepto")) for d in a.get("definiciones", [])]
     rec = b.get("recuadro")
-    # un recuadro que repite la fórmula de una definición de la teoría ampliada no se muestra dos veces
-    if rec and not any(re.sub(r"\s", "", rec["contenido"]) == re.sub(r"\s", "", c) for _, c, _, _ in defs):
+    # un recuadro que repite (o casi repite) una definición de la teoría ampliada, por título o por contenido, no se
+    # muestra dos veces (R17, revisión de la guía de números de 7°, 13-12-2026)
+    if rec and not any(_misma_caja(rec["titulo"], rec["contenido"], ti, c) for ti, c, _, _ in defs):
         t.append(_caja("edpropiedad", _sin_dos_puntos(L.tx(rec["titulo"])), rec["contenido"], rec.get("lectura"), rec.get("concepto")))
     # la fórmula del bloque base cierra la explicación como resumen; no se muestra si la teoría ampliada ya trae
     # sus propias definiciones o si solo repite lo que la explicación dijo sin expresar una relación
@@ -375,14 +400,16 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría
         grf = b.get("_graf")
         if solo_ej:
-            t.append(r"\edneed{7cm}" + banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
+            t.append(r"\edneed{7cm}" + banda + f"\\edtema{{{k}}}{{{_titulo_tema(b)}}}")
             grf = None
         else:
-            t += _teoria(b, banda + f"\\edtema{{{k}}}{{{b['titulo']}}}")
+            t += _teoria(b, banda + f"\\edtema{{{k}}}{{{_titulo_tema(b)}}}")
         if grf:  # gráficas obligatorias: construcción con tabla y gráfica (graficas.py)
             t += GR.construccion(grf, r"\edneed{3cm}\edsub{Construcción de gráficas}")
         gs = [x for x in secs if x["subtema"] == s]
-        lineas, orden = _ejercicios([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]],
+        # de menor a mayor dificultad y el desafío siempre al final (R5, 13-12-2026)
+        _rango = lambda q: (q[2].get("actividad") == "desafio", "BMA".index(q[2].get("dificultad", "M")))
+        lineas, orden = _ejercicios(sorted([(g["instruccion"], g["nota"], e) for g in gs for e in g["ejercicios"]], key=_rango),
                                     docente or cuaderno, dos_col)
         if not solo_ej:  # el título «Ejercicios» va con su instrucción y la primera fila: nunca solo al pie
             m = re.match(r"\\edneed\{([\d.]+)cm\}", lineas[0]) if lineas else None
