@@ -627,14 +627,14 @@ body.dis .nav .pildora{display:none}
   <span class="eyebrow">PAES · Competencia Matemática 1</span>
   <h2 class="big">Preparación PAES M1</h2>
   <p class="intro">Un recorrido de <span id="pqTot"></span> clases: una unidad 0 de conceptos básicos y luego todo el temario oficial de la PAES de Competencia Matemática 1. Cada clase trae su teoría, una guía y ejercicios tipo PAES, y se abre cuando terminas la anterior.</p>
-  <div class="pq-chips"><span><b id="pqTot2"></b> clases</span><span><b>5</b> ejes</span><span><b>30</b> ejercicios por clase</span><span><b>DEMRE</b> Admisión 2026</span></div>
+  <div class="pq-chips"><span><b id="pqTot2"></b> clases</span><span><b>5</b> ejes</span><span><b>30</b> ejercicios por clase</span><span><b>DEMRE</b> Admisión 2027</span></div>
   </div>
   <div class="pq-anillo" id="pqAnillo" role="img"><div><b id="pqPct">0%</b><small id="pqDe">de avance</small></div></div>
   </div>
   <div class="pq-prog"><b id="pqTxt"></b><div class="pq-bar"><i id="pqBar"></i></div></div>
   <div id="pqSigue"></div>
   <div id="pqLista"></div>
-  <p class="pq-pie">Temario según DEMRE (PAES regular, Admisión 2026). Los materiales están en preparación. Por ahora el avance se guarda en este navegador; el seguimiento por estudiante llegará con las cuentas. <button type="button" id="pqReset">Reiniciar avance</button></p>
+  <p class="pq-pie">Temario según DEMRE (PAES regular, Admisión 2027). Los materiales están en preparación. Por ahora el avance se guarda en este navegador; el seguimiento por estudiante llegará con las cuentas. <button type="button" id="pqReset">Reiniciar avance</button></p>
 </section>
 </div>
 <div id="vDisenar" hidden>
@@ -1024,7 +1024,7 @@ const PQ=[["u0","Antecesor, sucesor y consecutivos","Números naturales y su ord
 ["alg","Expresiones algebraicas","Productos notables"],["alg","Factorización y operatoria algebraica","Factorizar, desarrollar y operar"],["alg","Proporcionalidad","Proporción directa e inversa"],["alg","Ecuaciones lineales","Resolución y problemas"],["alg","Inecuaciones lineales","Resolución y problemas"],["alg","Sistemas de ecuaciones 2×2","Resolución y problemas"],["alg","Función lineal y afín","Concepto, tablas y gráficos"],["alg","Ecuación de segundo grado","Resolución y problemas"],["alg","Función cuadrática","Gráfico, parámetros, vértice y ceros"],
 ["geo","Teorema de Pitágoras","Problemas en diversos contextos"],["geo","Perímetro y área","Triángulos, paralelogramos, trapecios y círculos"],["geo","Cuerpos geométricos","Área y volumen de paralelepípedos y cubos"],["geo","Puntos y vectores en el plano","Plano cartesiano"],["geo","Transformaciones isométricas","Traslación, rotación y reflexión"],
 ["dat","Tablas y gráficos","Frecuencias, gráficos y promedio"],["dat","Medidas de posición","Cuartiles, percentiles y diagrama de cajón"],["dat","Probabilidad de un evento","Problemas en diversos contextos"],["dat","Reglas de las probabilidades","Regla aditiva y multiplicativa"]];
-const PQ_GUIA={0:"guia-clase-0-1",1:"guia-clase-0-2",2:"guia-clase-0-3",3:"guia-clase-0-4",4:"guia-clase-0-5"};
+const PQ_GUIA={0:"guia-clase-0-1",1:"guia-clase-0-2",2:"guia-clase-0-3",3:"guia-clase-0-4",4:"guia-clase-0-5",5:"guia-clase-01",6:"guia-clase-02",7:"guia-clase-03",8:"guia-clase-04",9:"guia-clase-05",10:"guia-clase-06",11:"guia-clase-07",12:"guia-clase-08",13:"guia-clase-09",14:"guia-clase-10",15:"guia-clase-11",16:"guia-clase-12",17:"guia-clase-13",18:"guia-clase-14",19:"guia-clase-15",20:"guia-clase-16",21:"guia-clase-17",22:"guia-clase-18",23:"guia-clase-19",24:"guia-clase-20",25:"guia-clase-21",26:"guia-clase-22",27:"guia-clase-23"};
 const PQ_TEO={0:[["Antecesor, sucesor y consecutivos","paes/clases/00-unidad-0/clase-0-1-antecesor-sucesor.html"]],1:[["Pares e impares","paes/clases/00-unidad-0/clase-0-2-pares-impares.html"]],2:[["Múltiplos, divisores y criterios de divisibilidad","paes/clases/00-unidad-0/clase-0-3-multiplos-divisores.html"]],3:[["Primos, compuestos y factores primos","paes/clases/00-unidad-0/clase-0-4-primos-compuestos.html"]],4:[["m.c.m. y M.C.D.","paes/clases/00-unidad-0/clase-0-5-mcm-mcd.html"]],5:[["Recta numérica, orden y valor absoluto","paes/clases/01-numeros-enteros/tema1-recta-orden-valor-absoluto.html"],["Adición y sustracción",""],["Multiplicación y división",""],["Operatoria combinada",""],["Problemas en contexto",""]]};
 let pqAv=lee("mpm_paes_avance2",{}),pqAbierta=null;
 const PQ_U0=PQ.filter(c=>c[0]==="u0").length,pqLab=i=>i<PQ_U0?"0."+(i+1):String(i-PQ_U0+1);
