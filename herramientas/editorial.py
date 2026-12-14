@@ -24,6 +24,24 @@ ESPACIO_CM = {"linea": 1.5, "corto": 2.5, "medio": 3.5, "largo": 4.5}  # cuadrí
 DIF_TXT = {"B": "básico", "M": "medio", "A": "avanzado"}
 
 
+
+def unir_pasos(pasos):
+    """Un paso que solo dice «$=36$» continúa el cálculo del paso anterior: se escribe en la misma línea
+    («$\\square=(-12)\\cdot(-3)=36$»), porque suelto parece que le falta el lado izquierdo (evaluación de la guía
+    de Números de 8°, 14-12-2026). Lo usan el PDF y la vista previa web."""
+    out = []
+    for x in pasos or []:
+        if out and isinstance(x, str) and x.lstrip().startswith("$="):
+            p = out[-1].rstrip()
+            punto = p.endswith(".")
+            p = p[:-1] if punto else p
+            if p.endswith("$"):
+                y = p[:-1] + x.strip()[1:]
+                out[-1] = y + "." if punto and not y.endswith(".") else y
+                continue
+        out.append(x)
+    return out
+
 def color(cat):
     for k, v in COLOR_EJE.items():
         if k in cat.get("carpeta", ""):
@@ -231,7 +249,7 @@ def _teoria(b, cab=""):
     if ejemplos:
         t.append(r"\edsub{Ejemplos resueltos}")
     for k, e in enumerate(ejemplos, 1):
-        pasos = "".join(f"\\item {L.tx(x)}" for x in e.get("pasos", []))
+        pasos = "".join(f"\\item {L.tx(x)}" for x in unir_pasos(e.get("pasos", [])))
         t.append(f"\\begin{{edejemplo}}{{Ejemplo resuelto {k}}}{L.tx(e['enunciado'])}\\par\\smallskip"
                  + (r"\textbf{Solución.}\begin{itemize}[leftmargin=1.3em,itemsep=0pt,topsep=2pt,"
                     r"label={\color{uc}\scriptsize$\blacktriangleright$}]" + pasos + r"\end{itemize}" if pasos else "")
