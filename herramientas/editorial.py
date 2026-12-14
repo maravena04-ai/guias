@@ -116,7 +116,11 @@ def objetivo_texto(grupos):
 def _objetivos(cats, grupos):
     """Recuadro de objetivos compacto: con 5 o más logros van en dos columnas, y los OA del currículum en una línea
     (texto oficial solo si es breve; si no, número y nombre corto del OA)."""
-    oas = list(dict.fromkeys((c["oa_numero"], c.get("oa_oficial", ""), c.get("oa_resumen", "")) for c in cats))
+    # un OA compartido por varios contenidos se nombra una vez (con el texto oficial, que es el mismo)
+    vistos = {}
+    for c in cats:
+        vistos.setdefault((c["oa_numero"], c.get("oa_oficial", "")), (c["oa_numero"], c.get("oa_oficial", ""), c.get("oa_resumen", "")))
+    oas = list(vistos.values())
     total = sum(len(acc) for _, acc in grupos)
     lista = r"\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt,parsep=0pt,label={\color{uc}\ding{51}}]"
     t = [r"\begin{edobjetivos}{Objetivo de aprendizaje de esta guía}",
@@ -407,7 +411,10 @@ def guia(r, cats, teo, sel, its, nom, secs, docente, nivel, cab, dur):
             cont = c
             oa_txt = c.get('oa_oficial') or c.get('oa_resumen') or ''
             pre = "" if oa_txt.startswith("OA ") else f"{c['oa_numero']} "  # «OA 9: … OA 10: …» ya trae sus números
-            banda = f"\\edbanda{{{c['titulo']}}}{{{pre}({L.NIVEL_TEXTO[c['nivel']]}): {oa_txt}}}"
+            if len(re.findall(r"\bOA \d+:", oa_txt)) == 1 and oa_txt.startswith("OA "):  # un solo OA: «OA 6 (8.º básico): …», no «(8.º básico): OA 6: …» (revisión de 8°, 14-12-2026)
+                pre, oa_txt = oa_txt.split(":", 1)[0] + " ", oa_txt.split(":", 1)[1].lstrip()
+            nv = "" if re.search(r"básico|medio", c["oa_numero"]) else f"({L.NIVEL_TEXTO[c['nivel']]})"  # «OA 1 (6° básico)» ya dice su nivel
+            banda = f"\\edbanda{{{c['titulo']}}}{{{(pre + nv).strip()}: {oa_txt}}}"
         else:
             banda = ""
         # la banda del contenido y el título del tema van juntos con el comienzo de la teoría

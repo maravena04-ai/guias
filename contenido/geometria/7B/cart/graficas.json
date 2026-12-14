@@ -91,13 +91,13 @@
   {
    "subtema": "7B-GEO-CART-06",
    "ejemplo": {
-    "enunciado": "Haz un esquema: «Un robot parte de $(0,0)$, avanza $3$ a la derecha y $4$ hacia arriba. ¿A qué distancia en línea recta queda?»",
+    "enunciado": "Haz un esquema: «Un robot parte de $(0,0)$, avanza $3$ a la derecha y $4$ hacia arriba. ¿Dónde queda y qué vector describe su recorrido?»",
     "pasos": [
      "Dibuja el recorrido en el plano con dos flechas.",
-     "Une el inicio con el final: se forma un triángulo rectángulo de catetos $3$ y $4$.",
-     "La distancia es la hipotenusa: $5$."
+     "El recorrido total es la suma de los movimientos: $(3,0)+(0,4)=(3,4)$.",
+     "El robot queda en $(3,4)$, y el vector $(3,4)$ va del inicio al final."
     ],
-    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,0) node[midway,below,font=\\small] {$3$};\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (3,0)--(3,4) node[midway,right,font=\\small] {$4$};\\draw[naranjo,thick,dashed] (0,0)--(3,4) node[midway,above left] {$5$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
+    "figura": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\\scriptsize]\n\\draw[gray!22,very thin,xstep=1,ystep=1] (-1,-1) grid (5,5);\n\\draw[-latex] (-1,0)--(5+0.58,0) node[right]{$x$}; \\draw[-latex] (0,-1)--(0,5+0.58) node[above]{$y$};\n\\begin{scope}\\clip (-1,-1) rectangle (5,5);\n\\end{scope}\n\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (0,0)--(3,0) node[midway,below,font=\\small] {$3$};\\draw[uc,line width=1.2pt,-{Latex[length=2.2mm]}] (3,0)--(3,4) node[midway,right,font=\\small] {$4$};\\draw[naranjo,thick,dashed,-{Latex[length=2.2mm]}] (0,0)--(3,4) node[midway,above left] {$(3,4)$};\n\\draw (1,2pt)--(1,-2pt) node[below,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2,2pt)--(2,-2pt) node[below,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (3,2pt)--(3,-2pt) node[below,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (4,2pt)--(4,-2pt) node[below,inner sep=1pt,font=\\tiny]{$4$};\n\\draw (2pt,1)--(-2pt,1) node[left,inner sep=1pt,font=\\tiny]{$1$};\n\\draw (2pt,2)--(-2pt,2) node[left,inner sep=1pt,font=\\tiny]{$2$};\n\\draw (2pt,3)--(-2pt,3) node[left,inner sep=1pt,font=\\tiny]{$3$};\n\\draw (2pt,4)--(-2pt,4) node[left,inner sep=1pt,font=\\tiny]{$4$};\n\\end{tikzpicture}"
    },
    "practica": {
     "enunciado": "Un barco parte de $(1,-2)$ y se desplaza según el vector $(-3,5)$. Dibuja el recorrido y el punto de llegada.",
