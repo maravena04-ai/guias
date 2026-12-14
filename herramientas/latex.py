@@ -134,6 +134,9 @@ def tx(s):
     if s is None:
         return None
     s = MARCA_FIG.sub(lambda m: figura(m.group(1)), _ro_en_math(limpiar_texto(s)))
+    # el español de babel ya pone un espacio fino antes de \%: «\,\%» en modo matemático da
+    # «Incompatible glue units» (revisión de 2° medio, 14-12-2026)
+    s = s.replace("\\,\\%", "\\%")
     # un \\\\ justo después de una figura centrada no tiene línea que terminar: LaTeX da error (revisión de 7°, 14-12-2026)
     return re.sub(r"\\end\{center\}\s*\\\\(?:\[[^\]]*\])?", r"\\end{center}", s)
 
