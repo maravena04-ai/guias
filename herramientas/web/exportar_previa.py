@@ -32,6 +32,7 @@ import ilustraciones  # noqa: E402
 from forma import grupo  # noqa: E402
 
 import armar_guia as A  # noqa: E402  (las mismas reglas de repetición que el PDF: 35 y 38)
+import editorial as E  # noqa: E402  (recuadros repetidos: R17)
 import secuencia as S  # noqa: E402  (orden académico: regla 42)
 
 FIG = re.compile(r"\[\[fig:([A-Za-z0-9-]+)\]\]")
@@ -89,10 +90,10 @@ def temas(cod):
 CAMPOS_ITEM = ("id", "subtema", "tipo", "dificultad", "enunciado", "alternativas", "clave", "valor", "justificacion",
                "columna_a", "columna_b", "pares", "habilidad", "errores")
 CAMPOS_EJ = ("id", "subtema", "actividad", "dificultad", "instruccion", "instruccion_original", "enunciado", "solucion",
-             "figura", "ayuda", "seccion")
+             "figura", "ayuda", "seccion", "prioridad", "requiere")
 CAMPOS_TEO = ("subtema", "titulo", "explicacion", "definicion", "definicion_lectura", "definicion_concepto", "recordemos",
               "recordemos_lectura", "recordemos_concepto",
-              "recuadro", "importante", "observacion", "ejemplos", "ilustracion")
+              "recuadro", "importante", "observacion", "ejemplos", "ilustracion", "repaso", "ampliacion")
 # teoría ampliada: la misma que usa el PDF de la teórico-práctica (editorial.py), para que la vista previa web muestre
 # la misma explicación, las fórmulas con su lectura, los pasos y los ejemplos resueltos paso a paso
 CAMPOS_TEOA = ("subtema", "explicacion", "lista", "definiciones", "recordemos", "importante", "pasos", "pasos_titulo",
@@ -157,6 +158,14 @@ def main():
                     b.pop("definicion", None)
                     b.pop("definicion_lectura", None)
                     b.pop("definicion_concepto", None)
+            # como en el PDF (editorial.py, R17 y R02): sin el recuadro que repite una definición o los pasos
+            amp = {a["subtema"]: a for a in ta["bloques"]}
+            for b in datos.get("teo", []):
+                rec, a = b.get("recuadro"), amp.get(b["subtema"], {})
+                defs = a.get("definiciones", [])
+                if rec and (("paso" in rec.get("titulo", "").lower() and a.get("pasos"))
+                            or any(E._misma_caja(rec.get("titulo"), rec.get("contenido"), x["titulo"], x["contenido"]) for x in defs)):
+                    b.pop("recuadro")
         reglas(cod, datos["items"] + datos.get("ej", []))
         # ilustraciones con varios dibujos: un cuadro por dibujo, con su rótulo (ver ilustraciones.py)
         svg = {}
