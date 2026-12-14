@@ -83,9 +83,9 @@ def completar(carpeta):
                 if c:
                     L = sorted(c["errores"])[0]
                     x = _nuevo(base, sub, "detecta_el_error", "M", "Argumentar",
-                               "Explica qué error cometió el estudiante y escribe la respuesta correcta.",
-                               f"{c['enunciado']}\\\\{nombre} respondió {c['alternativas']['ABCD'.index(L)]}.",
-                               f"Error: {c['errores'][L]}. " + _respuesta(c), c["id"])
+                               "Explica por qué el razonamiento del estudiante es incorrecto y escribe la respuesta correcta.",
+                               f"{c['enunciado']}\\\\{nombre} respondió {c['alternativas']['ABCD'.index(L)]}. Su razonamiento fue: «{c['errores'][L]}».",
+                               f"El razonamiento es incorrecto: {c['errores'][L]}. " + _respuesta(c), c["id"])
             elif p == "justificar":
                 c = next((i for i in it if i["tipo"] == "verdadero_falso" and i["id"] not in hechos), None)
                 if c:
