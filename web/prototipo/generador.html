@@ -464,6 +464,35 @@ body.dis .nav .pildora{display:none}
 .pq-r em{font-style:normal;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-left:8px}
 .pq-r button{font:inherit;font-size:.85rem;border:1px solid var(--c);color:var(--c);background:transparent;border-radius:99px;padding:5px 14px;cursor:pointer}
 .pq-r button.hecho{background:var(--c);color:#fff}
+.pq-prog{display:none}.pq-hero{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:30px 32px;border-radius:24px;color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#7C3AED 0%,#4338CA 38%,#1F5FA8 70%,#0F766E 100%);box-shadow:0 18px 40px -18px rgba(67,56,202,.55)}
+.pq-hero .eyebrow{color:#E0E7FF}.pq-hero .big{color:#fff;margin:.2em 0 .3em}.pq-hero .intro{color:#EEF2FF;max-width:560px}
+.pq-hero-tx{flex:1 1 380px;min-width:0}
+.pq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pq-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 14px;font-size:.85rem;backdrop-filter:blur(4px)}
+.pq-anillo{--p:0;flex:none;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#FDE68A calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.pq-anillo>div{width:116px;height:116px;border-radius:50%;background:rgba(17,24,39,.35);display:grid;place-content:center;text-align:center}
+.pq-anillo b{font-size:2rem;line-height:1}.pq-anillo small{font-size:.75rem;opacity:.85}
+.pq-sigue{margin-top:18px;display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:16px;background:color-mix(in srgb,var(--c) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.pq-sigue>div{flex:1;min-width:0}.pq-sigue small{display:block;color:var(--muted);font-size:.8rem}.pq-sigue b{font-size:1.05rem}
+.pq-sig-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:1.1rem}
+.pq-sigue button{flex:none;font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 20px;background:var(--c);color:#fff;cursor:pointer;transition:transform .15s}
+.pq-sigue button:hover{transform:translateX(3px)}
+.pq-eje{display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:0;font-size:1.05rem;color:var(--ink)}
+.pq-eje-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:.95rem;font-weight:800}
+.pq-eje-n{flex:1;min-width:0}.pq-eje-n small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.pq-eje-b{flex:0 1 160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pq-eje-b i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .4s}
+.pq-cl{transition:box-shadow .2s,transform .2s}
+.pq-cl:not(.lock):hover{box-shadow:0 8px 22px -12px color-mix(in srgb,var(--c) 60%,transparent);transform:translateY(-1px)}
+.pq-cl.sig{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.pq-e{border-radius:99px;padding:4px 12px;font-weight:600}
+.pq-e.e-ok{background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--c)}
+.pq-e.e-disp{background:var(--c);color:#fff}
+.pq-e.e-lock{background:var(--line)}
+@media (max-width:640px){.pq-hero{padding:24px 20px}.pq-anillo{width:110px;height:110px}.pq-anillo>div{width:84px;height:84px}.pq-anillo b{font-size:1.5rem}
+  .pq-eje-b{display:none}.pq-sigue{flex-wrap:wrap}.pq-sigue button{width:100%}.pq-e{display:none}}
+@media (prefers-reduced-motion:reduce){.pq-cl,.pq-sigue button{transition:none}.pq-cl:not(.lock):hover{transform:none}}
 .pq-pie{margin-top:30px;color:var(--muted);font-size:.88rem}.pq-pie button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
 @media (max-width:600px){.pq-det{padding-left:18px}}
 .pvhojas .phoja{box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -16px rgba(17,28,51,.45);flex:none}
@@ -578,10 +607,17 @@ body.dis .nav .pildora{display:none}
 </div>
 <div id="vPaes" hidden>
 <section class="paesV">
-  <span class="eyebrow">PAES</span>
+  <div class="pq-hero">
+  <div class="pq-hero-tx">
+  <span class="eyebrow">PAES · Competencia Matemática 1</span>
   <h2 class="big">Preparación PAES M1</h2>
   <p class="intro">Un recorrido de <span id="pqTot"></span> clases: una unidad 0 de conceptos básicos y luego todo el temario oficial de la PAES de Competencia Matemática 1. Cada clase trae su teoría, un video y 30 ejercicios tipo PAES, y se abre cuando terminas la anterior.</p>
+  <div class="pq-chips"><span><b id="pqTot2"></b> clases</span><span><b>5</b> ejes</span><span><b>30</b> ejercicios por clase</span><span><b>DEMRE</b> Admisión 2026</span></div>
+  </div>
+  <div class="pq-anillo" id="pqAnillo" role="img"><div><b id="pqPct">0%</b><small id="pqDe">de avance</small></div></div>
+  </div>
   <div class="pq-prog"><b id="pqTxt"></b><div class="pq-bar"><i id="pqBar"></i></div></div>
+  <div id="pqSigue"></div>
   <div id="pqLista"></div>
   <p class="pq-pie">Temario según DEMRE (PAES regular, Admisión 2026). Los materiales están en preparación. Por ahora el avance se guarda en este navegador; el seguimiento por estudiante llegará con las cuentas. <button type="button" id="pqReset">Reiniciar avance</button></p>
 </section>
@@ -979,14 +1015,21 @@ let pqAv=lee("mpm_paes_avance2",{}),pqAbierta=null;
 const PQ_U0=PQ.filter(c=>c[0]==="u0").length,pqLab=i=>i<PQ_U0?"0."+(i+1):String(i-PQ_U0+1);
 function pqHecha(i){const a=pqAv[i]||{};return !!a.e}
 function pqPinta(){try{sessionStorage.setItem("mpm_pq_abierta",pqAbierta===null?"":pqAbierta)}catch(e){}const n=PQ.length,ok=PQ.filter((_,i)=>pqHecha(i)).length;
-  $("pqTot").textContent=n;$("pqTxt").textContent=ok+" de "+n+" clases completadas";$("pqBar").style.width=(100*ok/n)+"%";
+  $("pqTot").textContent=n;$("pqTot2").textContent=n;$("pqTxt").textContent=ok+" de "+n+" clases completadas";$("pqBar").style.width=(100*ok/n)+"%";
+  const pct=Math.round(100*ok/n);$("pqPct").textContent=pct+"%";$("pqDe").textContent=ok+" de "+n+" clases";$("pqAnillo").style.setProperty("--p",pct);$("pqAnillo").setAttribute("aria-label","Avance: "+pct+"%");
+  const sig=PQ.findIndex((_,i)=>!pqHecha(i));
+  $("pqSigue").innerHTML=sig<0?'<div class="pq-sigue fin" style="--c:#0F766E"><span class="pq-sig-ic">🏆</span><div><small>¡Lo lograste!</small><b>Completaste todo el temario de la PAES M1</b></div></div>'
+    :'<div class="pq-sigue" style="--c:'+PQ_EJES[PQ[sig][0]][1]+'"><span class="pq-sig-ic">'+(sig?"▶":"🚀")+'</span><div><small>'+(sig?"Continúa donde quedaste":"Empieza aquí")+' · '+PQ_EJES[PQ[sig][0]][0]+'</small><b>Clase '+pqLab(sig)+': '+PQ[sig][1]+'</b></div><button type="button" data-i="'+sig+'" data-ir="1">'+(sig?"Continuar":"Comenzar")+' →</button></div>';
   let h="",eje="";PQ.forEach((c,i)=>{const[e,t,sub]=c,col=PQ_EJES[e][1],lock=i>0&&!pqHecha(i-1),ok=pqHecha(i),a=pqAv[i]||{};
-    if(e!==eje){eje=e;h+='<h3 class="pq-eje" style="color:'+col+'">'+PQ_EJES[e][0]+'</h3>'}
+    if(e!==eje){eje=e;const del=PQ.map((x,j)=>x[0]===e?j:-1).filter(j=>j>=0),hechas=del.filter(pqHecha).length;
+      h+='<h3 class="pq-eje" style="--c:'+col+'"><span class="pq-eje-ic">'+({u0:"0",num:"123",alg:"x²",geo:"△",dat:"%"}[e]||"·")+'</span><span class="pq-eje-n">'+PQ_EJES[e][0]+'<small>'+hechas+' de '+del.length+' clases</small></span><span class="pq-eje-b"><i style="width:'+(100*hechas/del.length)+'%"></i></span></h3>'}
     const est=ok?"Completa":lock?"Bloqueada":"Disponible";
-    h+='<div class="pq-cl'+(ok?" ok":"")+(lock?" lock":"")+'" style="--c:'+col+'"><button type="button" data-i="'+i+'"'+(lock?' aria-disabled="true"':' aria-expanded="'+(pqAbierta===i)+'"')+'><span class="pq-n">'+(ok?"✓":pqLab(i))+'</span><span class="pq-t"><small>Clase '+pqLab(i)+'</small><span>'+t+'</span><small>'+sub+'</small></span><span class="pq-e">'+(lock?"🔒 Completa la clase "+pqLab(i-1):est)+'</span></button>';
+    h+='<div class="pq-cl'+(ok?" ok":"")+(lock?" lock":"")+(i===sig?" sig":"")+'" style="--c:'+col+'"><button type="button" data-i="'+i+'"'+(lock?' aria-disabled="true"':' aria-expanded="'+(pqAbierta===i)+'"')+'><span class="pq-n">'+(ok?"✓":pqLab(i))+'</span><span class="pq-t"><small>Clase '+pqLab(i)+'</small><span>'+t+'</span><small>'+sub+'</small></span><span class="pq-e '+(ok?"e-ok":lock?"e-lock":"e-disp")+'">'+(lock?"🔒 Bloqueada":ok?"✓ Completa":i===sig?"Siguiente":est)+'</span></button>';
     if(!lock&&pqAbierta===i)h+='<div class="pq-det">'+(PQ_TEO[i]?'<div class="pq-r" style="display:block"><span>Teoría · presentaciones por tema</span>'+PQ_TEO[i].map((t,j)=>'<div style="display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.92rem"><span>'+(j+1)+'. '+t[0]+'</span>'+(t[1]?'<a href="'+t[1]+'" style="color:var(--c);font-weight:600">Ver presentación →</a>':'<em>Próximamente</em>')+'</div>').join("")+'</div>':'')+(PQ_GUIA[i]?'<div class="pq-r"><span>Guía de teoría y ejercicios</span><a href="paes/guias/'+PQ_GUIA[i]+'.html" style="color:var(--c);font-weight:600;font-size:.9rem">Abrir guía →</a></div>':'')+'<div class="pq-r"><span>Video<em>Por definir</em></span><span style="font-size:.8rem;color:var(--muted)">Opcional</span></div><div class="pq-r"><span>'+(i<5?'Ejercitación · 20 preguntas tipo PAES <a href="paes/ejercitacion/clase-0-'+(i+1)+'.html" style="color:var(--c);font-weight:600;white-space:nowrap">Practicar →</a>':'Ejercitación · 30 preguntas tipo PAES<em>Próximamente</em>')+'</span><button type="button" data-m="e" data-i="'+i+'" class="'+(a.e?"hecho":"")+'">'+(a.e?"Hecha ✓":"Marcar como hecha")+'</button></div></div>';
     h+='</div>'});
   $("pqLista").innerHTML=h}
+$("pqSigue").onclick=ev=>{const b=ev.target.closest("button[data-ir]");if(!b)return;pqAbierta=+b.dataset.i;pqPinta();
+  const el=document.querySelector('#pqLista button[data-i="'+b.dataset.i+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"center"})};
 $("pqLista").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const i=+b.dataset.i;
   if(b.dataset.m){pqAv[i]=Object.assign({},pqAv[i]);pqAv[i][b.dataset.m]=!pqAv[i][b.dataset.m];
     if(!pqHecha(i))PQ.forEach((_,j)=>{if(j>i)delete pqAv[j]});
