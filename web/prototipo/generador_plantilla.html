@@ -803,7 +803,7 @@ function resumen(){
   $("pObj").innerHTML=`<div class="h">Objetivo de aprendizaje de esta guía</div><ul>${sel.slice(0,3).map(x=>`<li>${x.n}</li>`).join("")}${sel.length>3?`<li>y ${sel.length-3} temática${sel.length>4?"s":""} más</li>`:""}</ul>`+
     (c?`<div class="oa"><b>${[...new Set(sel.map(x=>x.c.oa))].join(", ")} (Bases Curriculares):</b> ${c.oat.length>140?c.oat.slice(0,140)+"…":c.oat}</div>`:"");
   $("pTema").textContent=sel.length?sel[0].n:"";
-  $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"LOGO";
+  $("pLogo").innerHTML=st.logo?`<img alt="Logo" src="${st.logo}">`:"";
   $("papel").className="papel "+st.papel;$("tam").textContent=st.papel==="carta"?"Carta · 21,6 × 27,9 cm":"Oficio · 21,6 × 33 cm";
   guarda("mpm_hoja",{est:$("est").value,doc:$("doc").value,papel:st.papel,color:st.color,inst:st.inst});aplicaColor();
   let msg="";if(!sel.length)msg="Marca al menos un contenido o temática.";
@@ -1171,7 +1171,7 @@ async function pvMide(bl,d){const m=document.createElement("div");m.className="p
   try{await Promise.all(["15px KaTeX_Main","bold 15px KaTeX_Main","italic 15px KaTeX_Main","15px KaTeX_Math"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
   els.forEach((e,k)=>{bl[k].h=e.getBoundingClientRect().height;bl[k].el=e});
   const reMide=b=>{b.h=b.el.getBoundingClientRect().height};return{m,reMide}}
-function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio">LOGO</div>`;
+function pvEncabezado(){const logo=st.logo?`<img class="plogo" src="${st.logo}" alt="">`:`<div class="plogo vacio"></div>`;
   return`<div class="pcab2">${logo}<div class="pder"><b>${pvEsc($("est").value||"Establecimiento")}</b><br><span>Prof. ${pvEsc($("doc").value||"")}</span></div></div>`}
 // Objetivo y OA de TODOS los contenidos de la guía, no solo del primero (revisión del docente, 08-12-2026: el
 // encabezado decía solo OA 4 en una guía que cubría del OA 3 al OA 6)
