@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 4 · Tema 2 · Propiedades de las potencias</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 4 · Potencias</span>
+  <h1>Tema 2<br>Propiedades de las potencias</h1>
+  <p>Cinco propiedades que no hay que memorizar a ciegas: todas salen de contar factores. Y una «propiedad» que no existe y que causa muchos errores.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Contar factores</span>
+  <h2>Multiplicar suma exponentes; dividir los resta</h2>
+  <div class="sel2" id="modo"><button>Producto</button><button>Cociente</button></div>
+  <div class="ctl"><label>m <input type="range" id="pm" min="1" max="6" value="4"><output id="opm"></output></label><label>n <input type="range" id="pn" min="1" max="6" value="2"><output id="opn"></output></label></div>
+  <svg id="fact" class="fig" viewBox="0 0 600 140"></svg>
+  <p class="big" id="pres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las cinco propiedades</span>
+  <h2>Toca cada una para ver un ejemplo</h2>
+  <div class="grid">
+    <button class="flip"><span>aᵐ · aⁿ = a<sup>m+n</sup></span><span class="r">2⁵ · 2<sup>−3</sup> = 2² = 4</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>aᵐ : aⁿ = a<sup>m−n</sup></span><span class="r">3⁴ : 3⁶ = 3<sup>−2</sup> = <span class='fr'><i>1</i><i>9</i></span></span><small class="h">Tocar</small></button>
+    <button class="flip"><span>(aᵐ)ⁿ = a<sup>m·n</sup></span><span class="r">(x³)⁴ = x¹²: cuatro grupos de tres factores.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>aⁿ · bⁿ = (a · b)ⁿ</span><span class="r">2³ · 5³ = 10³ = 1.000</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>aⁿ : bⁿ = (a : b)ⁿ</span><span class="r">15² : 5² = 3² = 9</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Misma base</span>
+  <h2>Antes de usar propiedades, iguala las bases</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>2⁵ · 4⁻¹</i><i>8²</i></span></p>
+    <p class="paso">4 = 2² y 8 = 2³. Entonces 4<sup>−1</sup> = 2<sup>−2</sup> y 8² = 2⁶.</p>
+    <p class="paso big mono">= <span class='fr'><i>2⁵ · 2⁻²</i><i>2⁶</i></span> = 2<sup>5 − 2 − 6</sup> = 2<sup>−3</sup> = <span class="cero"><span class='fr'><i>1</i><i>8</i></span></span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">La que no existe</span>
+  <h2>aᵐ + aⁿ no tiene propiedad</h2>
+  <p>2³ + 2⁴ = 8 + 16 = 24, y 24 no es una potencia de 2. Pero cuando los sumandos son <b>iguales</b>, sí se puede factorizar:</p>
+  <div class="pasos2">
+    <p class="big mono">2³ + 2³ = 2 · 2³ = <span class="cero">2⁴</span></p>
+    <p class="paso big mono">3²⁰ + 3²⁰ + 3²⁰ = 3 · 3²⁰ = <span class="cero">3²¹</span></p>
+    <p class="paso">Sumar n veces la misma potencia es multiplicarla por n. Si n coincide con la base, el exponente sube en 1.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Practica</span>
+  <h2>¿Es verdadera?</h2>
+  <div class="sino" data-r="Verdadera" data-por="5⁷ : 5⁷ = 5⁰ = 1."><span class="q">5⁷ : 5⁷ = 1</span><button>Verdadera</button><button>Falsa</button><span class="por"></span></div>
+  <div class="sino" data-r="Falsa" data-por="(2³)² = 2⁶ = 64, pero 2^(3²) = 2⁹ = 512. No es lo mismo."><span class="q">(2³)² = 2⁹</span><button>Verdadera</button><button>Falsa</button><span class="por"></span></div>
+  <div class="sino" data-r="Verdadera" data-por="0,25⁴ · 4⁴ = (0,25 · 4)⁴ = 1⁴ = 1."><span class="q">0,25⁴ · 4⁴ = 1</span><button>Verdadera</button><button>Falsa</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres confusiones</h2>
+  <div class="grid">
+    <button class="flip"><span>“2³ · 2⁴ = 4⁷”</span><span class="r">✗ La base se conserva: 2⁷ = 128. (4⁷ = 16.384)</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“(2³)² = 2⁵”</span><span class="r">✗ Potencia de potencia multiplica: 2⁶.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“2³ + 2⁴ = 2⁷”</span><span class="r">✗ 8 + 16 = 24, y 2⁷ = 128. La suma no tiene propiedad.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de <span class='fr'><i>2⁵ · 4⁻¹</i><i>8²</i></span>?</p>
+  <div class="quiz" data-exp="Todo en base 2: 2⁵ · 2⁻² : 2⁶ = 2^(5 − 2 − 6) = 2⁻³ = 1/8." data-pista="Escribe 4 y 8 como potencias de 2 y suma o resta exponentes.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>1</i><i>2</i></span></button>
+    <button class="alt" data-k="0"><b>B)</b>4</button>
+    <button class="alt" data-k="1"><b>C)</b><span class='fr'><i>1</i><i>8</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b>8</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿A qué es igual 3²⁰ + 3²⁰ + 3²⁰?</p>
+  <div class="quiz" data-exp="Son tres sumandos iguales: 3 · 3²⁰ = 3¹ · 3²⁰ = 3²¹." data-pista="Sumar tres veces lo mismo es multiplicar por 3. Después usa la propiedad del producto.">
+    <button class="alt" data-k="1"><b>A)</b>3²¹</button>
+    <button class="alt" data-k="0"><b>B)</b>3⁶⁰</button>
+    <button class="alt" data-k="0"><b>C)</b>9²⁰</button>
+    <button class="alt" data-k="0"><b>D)</b>9⁶⁰</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Misma base: el producto suma exponentes y el cociente los resta.</p></div>
+    <div class="card"><p class="big">2</p><p>Potencia de potencia multiplica exponentes. Mismo exponente: se juntan las bases.</p></div>
+    <div class="card"><p class="big">3</p><p>La suma de potencias no tiene propiedad, salvo factorizar sumandos iguales.</p></div>
+  </div>
+  <p>Siguiente tema: potencias de exponente racional.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+
+let pmodo="Producto";
+function fact(){const m=+$("pm").value,n=+$("pn").value;$("opm").textContent=m;$("opn").textContent=n;$("modo").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===pmodo));
+  let h="";const chip=(x,y,c,cut)=>'<g><circle cx="'+x+'" cy="'+y+'" r="17" fill="'+c+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="18" font-weight="700" style="fill:#0B1630">a</text>'+(cut?'<line x1="'+(x-15)+'" y1="'+(y+15)+'" x2="'+(x+15)+'" y2="'+(y-15)+'" stroke="#FBBF24" stroke-width="3"/>':'')+'</g>';
+  if(pmodo==="Producto"){for(let i=0;i<m;i++)h+=chip(40+i*44,40,"#60A5FA");for(let i=0;i<n;i++)h+=chip(40+(m+i)*44,40,"#2DD4BF");
+    h+='<text x="20" y="100" font-size="16" style="fill:#A9B8D6">'+m+' factores + '+n+' factores = '+(m+n)+' factores</text>';
+    $("pres").innerHTML="a<sup>"+m+"</sup> · a<sup>"+n+"</sup> = <span class=\"cero\">a<sup>"+(m+n)+"</sup></span>"}
+  else{const c=Math.min(m,n);for(let i=0;i<m;i++)h+=chip(40+i*44,30,"#60A5FA",i<c);h+='<line x1="20" y1="58" x2="'+(40+Math.max(m,n)*44)+'" y2="58" stroke="#fff" stroke-width="2"/>';for(let i=0;i<n;i++)h+=chip(40+i*44,86,"#2DD4BF",i<c);
+    h+='<text x="20" y="130" font-size="16" style="fill:#A9B8D6">Se cancelan '+c+' pares: '+(m>n?"quedan "+(m-n)+" arriba":m<n?"quedan "+(n-m)+" abajo":"queda 1")+'</text>';
+    const r=m-n;$("pres").innerHTML="a<sup>"+m+"</sup> : a<sup>"+n+"</sup> = a<sup>"+m+" − "+n+"</sup> = <span class=\"cero\">a<sup>"+sg(r)+"</sup></span>"+(r<0?" = "+Fr(1,"a<sup>"+(-r)+"</sup>"):r===0?" = 1":"")}
+  $("fact").innerHTML=h}
+["pm","pn"].forEach(i=>$(i).oninput=fact);$("modo").onclick=e=>{const b=e.target.closest("button");if(b){pmodo=b.textContent;fact()}};fact();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 4 · Tema 3 · Exponente racional</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 4 · Potencias</span>
+  <h1>Tema 3<br>Exponente racional</h1>
+  <p>¿Qué puede significar 8 elevado a <span class='fr'><i>2</i><i>3</i></span>? Si queremos que las propiedades sigan funcionando, solo hay una respuesta posible: una raíz.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Descubrir el significado</span>
+  <h2>¿Qué número es 9<sup>1/2</sup>?</h2>
+  <div class="pasos2">
+    <p class="big mono">(9<sup>1/2</sup>)² = 9<sup>1/2 · 2</sup> = 9¹ = 9</p>
+    <p class="paso">Entonces 9<sup>1/2</sup> es un número que al cuadrado da 9: es <b>√9 = 3</b>.</p>
+    <p class="paso big mono">a<sup>1/n</sup> = <sup>n</sup>√a &nbsp;&nbsp; y &nbsp;&nbsp; a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup> = <sup>n</sup>√(a<sup>m</sup>)</p>
+    <p class="paso">El denominador es el índice de la raíz y el numerador es la potencia. Conviene sacar primero la raíz: los números quedan más chicos.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Llenar los huecos</span>
+  <h2>La curva de 2<sup>x</sup> no tiene saltos</h2>
+  <p>Con exponentes enteros solo había puntos sueltos. Los exponentes racionales llenan los espacios entre ellos.</p>
+  <div class="ctl"><label>x <input type="range" id="gx" min="-8" max="12" value="2"><output id="ogx"></output></label></div>
+  <svg id="curva" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="big" id="gres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Calcula paso a paso</span>
+  <h2>Raíz primero, potencia después</h2>
+  <div class="sel2" id="exps"><button>8^(2/3)</button><button>16^(3/4)</button><button>27^(−2/3)</button><button>32^0,4</button><button>(9/4)^(3/2)</button></div>
+  <div class="forma pasos2" id="xpasos"></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Raíces como potencias</span>
+  <h2>Las propiedades unen raíces distintas</h2>
+  <div class="pasos2">
+    <p class="big mono">√2 · <sup>3</sup>√2 = 2<sup>1/2</sup> · 2<sup>1/3</sup></p>
+    <p class="paso big mono">= 2<sup>1/2 + 1/3</sup> = 2<sup>5/6</sup> = <span class="cero"><sup>6</sup>√32</span></p>
+    <p class="paso">Sin exponentes fraccionarios no habría cómo multiplicar una raíz cuadrada por una cúbica.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“8<sup>1/3</sup> = <span class='fr'><i>8</i><i>3</i></span>”</span><span class="r">✗ Exponente <span class='fr'><i>1</i><i>3</i></span> es raíz cúbica: 8<sup>1/3</sup> = 2.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“16<sup>−1/2</sup> = −4”</span><span class="r">✗ El signo menos invierte: 16<sup>−1/2</sup> = <span class='fr'><i>1</i><i>4</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“4<sup>3/2</sup> = 6”</span><span class="r">✗ No es 4 · <span class='fr'><i>3</i><i>2</i></span>: (√4)³ = 2³ = 8.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de 27<sup>2/3</sup> + 16<sup>−1/4</sup>?</p>
+  <div class="quiz" data-exp="27^(2/3) = (∛27)² = 3² = 9 y 16^(−1/4) = 1/⁴√16 = 1/2. La suma es 9 + 1/2 = 19/2." data-pista="Saca primero la raíz (el denominador del exponente). El signo menos solo invierte.">
+    <button class="alt" data-k="0"><b>A)</b>8</button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>19</i><i>2</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b>13</button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>9</i><i>2</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿A qué es igual √2 · <sup>3</sup>√2?</p>
+  <div class="quiz" data-exp="√2 · ∛2 = 2^(1/2) · 2^(1/3) = 2^(1/2 + 1/3) = 2^(5/6)." data-pista="Escribe cada raíz como potencia de 2 y suma los exponentes.">
+    <button class="alt" data-k="0"><b>A)</b>2<sup>1/6</sup></button>
+    <button class="alt" data-k="0"><b>B)</b><sup>5</sup>√2</button>
+    <button class="alt" data-k="1"><b>C)</b>2<sup>5/6</sup></button>
+    <button class="alt" data-k="0"><b>D)</b><sup>6</sup>√2</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>: el denominador es el índice.</p></div>
+    <div class="card"><p class="big">2</p><p>Exponente negativo: primero invierte, después calcula.</p></div>
+    <div class="card"><p class="big">3</p><p>Pasar raíces a potencias permite usar todas las propiedades.</p></div>
+  </div>
+  <p>Siguiente tema: notación científica.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+
+function curva(){const q=+$("gx").value,x=q/4,y=Math.pow(2,x);const g=mcdA(q,4)||4;$("ogx").innerHTML=q?Fh(q,4):"0";
+  const X=v=>40+(v+2)*104,Y=v=>200-v*21;let h='<line x1="30" y1="200" x2="580" y2="200" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="10" x2="'+X(0)+'" y2="205" stroke="#A9B8D6"/>';
+  for(let k=-2;k<=3;k++)h+='<text x="'+X(k)+'" y="216" text-anchor="middle" font-size="12" style="fill:#A9B8D6">'+sg(k)+'</text>';
+  let d="";for(let i=0;i<=200;i++){const v=-2+5*i/200;d+=(i?"L":"M")+X(v)+" "+Y(Math.pow(2,v))}h+='<path d="'+d+'" fill="none" stroke="rgba(96,165,250,.45)" stroke-width="2"/>';
+  for(let k=-2;k<=3;k++)h+='<circle cx="'+X(k)+'" cy="'+Y(Math.pow(2,k))+'" r="5" fill="#60A5FA"/>';
+  h+='<line x1="'+X(x)+'" y1="200" x2="'+X(x)+'" y2="'+Y(y)+'" stroke="#FBBF24" stroke-dasharray="4 3"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="8" fill="#FBBF24"/>';
+  $("curva").innerHTML=h;const n=4/g,m=q/g;
+  $("gres").innerHTML="2<sup>"+(n===1?sg(m):sg(m)+"/"+n)+"</sup>"+(n===1?"":" = "+(m<0?"1 / ":"")+(n===2?"√":"<sup>"+n+"</sup>√")+"("+"2"+(Math.abs(m)>1?"<sup>"+Math.abs(m)+"</sup>":"")+")")+" ≈ <span class=\"cero\">"+nf(y,3)+"</span>"}
+$("gx").oninput=curva;curva();
+const XP={"8^(2/3)":["8<sup>2/3</sup> = (<sup>3</sup>√8)²","= 2²","= <span class=\"cero\">4</span>"],
+ "16^(3/4)":["16<sup>3/4</sup> = (<sup>4</sup>√16)³","= 2³","= <span class=\"cero\">8</span>"],
+ "27^(−2/3)":["27<sup>−2/3</sup> = "+Fr(1,"27<sup>2/3</sup>"),"= "+Fr(1,"(<sup>3</sup>√27)²")+" = "+Fr(1,"3²"),"= <span class=\"cero\">"+Fr(1,9)+"</span>"],
+ "32^0,4":["0,4 = "+Fr(4,10)+" = "+Fr(2,5)+", entonces 32<sup>0,4</sup> = 32<sup>2/5</sup>","= (<sup>5</sup>√32)² = 2²","= <span class=\"cero\">4</span>"],
+ "(9/4)^(3/2)":["("+Fr(9,4)+")<sup>3/2</sup> = ("+"√"+Fr(9,4)+")³","= ("+Fr(3,2)+")³","= <span class=\"cero\">"+Fr(27,8)+"</span>"]};
+function xp(t){$("exps").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===t));$("xpasos").innerHTML=XP[t].map(s=>'<p class="big mono">'+s+'</p>').join("")}
+$("exps").onclick=e=>{const b=e.target.closest("button");if(b)xp(b.textContent)};xp("8^(2/3)");
+</script>
+</body>
+</html>
