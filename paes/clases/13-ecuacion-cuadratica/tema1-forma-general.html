@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 13 · Tema 1 · Forma general</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 13 · Ecuación cuadrática</span>
+  <h1>Tema 1<br>Forma general</h1>
+  <p>Una ecuación de segundo grado tiene la incógnita elevada al cuadrado como mayor exponente. Antes de resolverla, se ordena siempre de la misma manera: todo a un lado e igualado a cero.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La forma</span>
+  <h2>ax² + bx + c = 0, con a ≠ 0</h2>
+  <div class="grid">
+    <div class="card"><p class="big">a</p><p>Coeficiente de x². Si fuera 0, la ecuación sería lineal.</p></div>
+    <div class="card"><p class="big">b</p><p>Coeficiente de x (puede ser 0).</p></div>
+    <div class="card"><p class="big">c</p><p>Término libre (puede ser 0).</p></div>
+  </div>
+  <div class="pasos2">
+    <p class="big mono">3x − 2x² = 5</p>
+    <p class="paso">Paso todo a la izquierda: −2x² + 3x − 5 = 0.</p>
+    <p class="paso">a = −2, b = 3, c = −5. El signo va con el número.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>¿Qué valores cumplen x² − x − 6 = 0?</h2>
+  <div class="ctl"><label>Pruebo x = <b id="tv">0</b> <input type="range" id="tx" min="-6" max="6" value="0"></label></div>
+  <p class="big mono" id="tout"></p>
+  <p class="msg" id="tmsg"></p>
+  <p>Una ecuación de segundo grado puede tener hasta <b>dos</b> soluciones. Buscarlas probando es lento: en los temas siguientes veremos métodos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ecuaciones incompletas</span>
+  <h2>Cuando falta b o falta c</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Sin b: ax² + c = 0</p><p class="mono">2x² = 50 ⇒ x² = 25 ⇒ x = ±5</p><p>No olvides el negativo: (−5)² también es 25.</p></div>
+    <div class="card"><p class="big">Sin c: ax² + bx = 0</p><p class="mono">x² − 5x = 0 ⇒ x(x − 5) = 0</p><p>x = 0 o x = 5. Una solución siempre es 0.</p></div>
+  </div>
+  <button class="flip"><span>¿Y x² + 9 = 0?</span><span class="r">x² = −9: ningún número real al cuadrado da negativo. No tiene solución en ℝ.</span><small class="h">Tocar</small></button>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>x² = 16 ⇒ “x = 4”</span><span class="r">✗ Faltó x = −4. Son dos soluciones.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>x² = 5x ⇒ “divido por x: x = 5”</span><span class="r">✗ Se pierde x = 0. Mejor: x² − 5x = 0 ⇒ x(x − 5) = 0.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>En 4 − x² = 0 decir “a = 4”</span><span class="r">✗ a acompaña a x²: a = −1, b = 0, c = 4.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Al escribir 3x − 2x² = 5 en la forma ax² + bx + c = 0, ¿cuáles son a, b y c?</p>
+  <div class="quiz" data-exp="Pasando el 5: −2x² + 3x − 5 = 0. Entonces a = −2, b = 3 y c = −5." data-pista="Primero iguala a cero; luego ordena por grado y lee cada coeficiente con su signo.">
+    <button class="alt" data-k="0"><b>A)</b>a = 3, b = −2, c = 5</button>
+    <button class="alt" data-k="1"><b>B)</b>a = −2, b = 3, c = −5</button>
+    <button class="alt" data-k="0"><b>C)</b>a = −2, b = 3, c = 5</button>
+    <button class="alt" data-k="0"><b>D)</b>a = 2, b = 3, c = −5</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuáles son las soluciones de 2x² − 50 = 0?</p>
+  <div class="quiz" data-exp="2x² = 50 ⇒ x² = 25 ⇒ x = 5 o x = −5." data-pista="Despeja x² y recuerda que hay dos raíces cuadradas.">
+    <button class="alt" data-k="0"><b>A)</b>Solo 5</button>
+    <button class="alt" data-k="0"><b>B)</b>25 y −25</button>
+    <button class="alt" data-k="1"><b>C)</b>5 y −5</button>
+    <button class="alt" data-k="0"><b>D)</b>No tiene solución real</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Ordena: ax² + bx + c = 0, coeficientes con su signo.</p></div>
+    <div class="card"><p class="big">2</p><p>Hasta dos soluciones: revisa el ±.</p></div>
+    <div class="card"><p class="big">3</p><p>Nunca dividas por x: factoriza.</p></div>
+  </div>
+  <p>Siguiente tema: resolución por factorización.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function prueba(){const x=+$("tx").value,v=x*x-x-6,px=x<0?"("+sg(x)+")":x;$("tv").textContent=sg(x);
+ $("tout").innerHTML=px+"² − "+px+" − 6 = "+sg(v);$("tmsg").innerHTML=v===0?"¡Es solución! Comprobaste que x = "+sg(x)+" anula la expresión.":"No es solución: el resultado no es 0."}
+$("tx").oninput=prueba;prueba();
+</script>
+</body>
+</html>
