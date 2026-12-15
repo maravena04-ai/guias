@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 16 · Tema 4 · Figuras compuestas</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 16 · Perímetro y área</span>
+  <h1>Tema 4<br>Figuras compuestas</h1>
+  <p>Una figura compuesta se desarma en piezas conocidas. Para el área, las piezas se suman o se restan. Para el perímetro, se recorre solo el borde exterior.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Rectángulo con un semicírculo</h2>
+  <svg class="fig" viewBox="0 0 600 200"><rect x="140" y="40" width="250" height="150" fill="#60A5FA" fill-opacity=".45" stroke="#fff" stroke-width="2"/><path d="M390 40 A75 75 0 0 1 390 190" fill="#34D399" fill-opacity=".45" stroke="#fff" stroke-width="2"/><line x1="390" y1="40" x2="390" y2="190" stroke="#fff" stroke-dasharray="5 4"/><text x="265" y="30" fill="#E5E7EB" font-size="15" text-anchor="middle">10</text><text x="128" y="120" fill="#E5E7EB" font-size="15" text-anchor="end">6</text></svg>
+  <div class="pasos2">
+    <p class="paso">Área: rectángulo 10 · 6 = 60, más medio círculo de radio 3: <span class='fr'><i>9π</i><i>2</i></span> = 4,5π. Total 60 + 4,5π.</p>
+    <p class="paso">Perímetro: 10 + 6 + 10 por el borde recto, más media circunferencia π · 3. Total 26 + 3π.</p>
+    <p class="paso">El lado punteado no se cuenta: queda dentro de la figura.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Cuadrado de lado 8 con un agujero</h2>
+  <div class="ctl"><label>Radio del agujero r = <b id="hv">2</b> <input type="range" id="hr" min="0" max="4" step="0.5" value="2"></label></div>
+  <svg id="hgra" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="mono big" id="hout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Restar áreas</span>
+  <h2>La corona circular</h2>
+  <div class="pasos2">
+    <p class="big">Anillo entre circunferencias de radios 5 y 3.</p>
+    <p class="paso">Área = círculo grande − círculo chico = 25π − 9π = 16π.</p>
+    <p class="paso">Cuidado: no es π(5 − 3)² = 4π. Se restan las áreas, no los radios.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Sumar al perímetro un lado interior</span><span class="r">✗ El perímetro recorre solo el borde exterior.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Si quito un cuadradito de la esquina, el perímetro baja”</span><span class="r">✗ Salen dos tramos y entran dos iguales: el perímetro no cambia.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Corona: π(R − r)²</span><span class="r">✗ Es πR² − πr² = π(R² − r²).</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un círculo está inscrito en un cuadrado de lado 6 cm. ¿Cuál es el área de la región del cuadrado que queda fuera del círculo?</p>
+  <div class="quiz" data-exp="Radio = 3 cm. Área = 36 − 9π cm²." data-pista="Si el círculo toca los cuatro lados, su diámetro es el lado del cuadrado.">
+    <button class="alt" data-k="1"><b>A)</b>36 − 9π cm²</button>
+    <button class="alt" data-k="0"><b>B)</b>36 − 36π cm²</button>
+    <button class="alt" data-k="0"><b>C)</b>36 − 6π cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>24 − 9π cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">A un rectángulo de 8 cm por 6 cm se le recorta un cuadrado de 3 cm de lado en una esquina. ¿Cuál es el perímetro de la figura que queda?</p>
+  <div class="quiz" data-exp="Los dos lados de 3 cm que se pierden se reemplazan por dos nuevos de 3 cm: el perímetro sigue siendo 2(8 + 6) = 28 cm. (39 cm² es el área.)" data-pista="Dibuja la figura y recorre el borde exterior.">
+    <button class="alt" data-k="0"><b>A)</b>39 cm</button>
+    <button class="alt" data-k="0"><b>B)</b>25 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>31 cm</button>
+    <button class="alt" data-k="1"><b>D)</b>28 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Desarma en figuras conocidas.</p></div>
+    <div class="card"><p class="big">2</p><p>Área: suma o resta piezas.</p></div>
+    <div class="card"><p class="big">3</p><p>Perímetro: solo el borde exterior.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ho(){const r=+$("hr").value;$("hv").textContent=nf(r,1);const k=24;
+ let s='<rect x="'+(300-4*k)+'" y="'+(110-4*k)+'" width="'+(8*k)+'" height="'+(8*k)+'" fill="#60A5FA" fill-opacity=".55" stroke="#fff" stroke-width="2"/>';
+ if(r>0)s+='<circle cx="300" cy="110" r="'+(r*k)+'" style="fill:var(--bg1)" stroke="#fff" stroke-width="2"/>';$("hgra").innerHTML=s;
+ $("hout").innerHTML="Área sombreada = 64 − π · "+nf(r*r,2)+" = 64 − "+nf(r*r,2)+"π ≈ "+nf(64-Math.PI*r*r,2)}
+$("hr").oninput=ho;ho();
+</script>
+</body>
+</html>

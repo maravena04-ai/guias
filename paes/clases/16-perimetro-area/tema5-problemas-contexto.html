@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 16 · Tema 5 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 16 · Perímetro y área</span>
+  <h1>Tema 5<br>Problemas en contexto</h1>
+  <p>Cercar es perímetro; pintar, alfombrar o sembrar es área. Esa primera decisión, antes de cualquier cuenta, resuelve la mitad del problema.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Pintar un muro</h2>
+  <p>Un muro de 4 m por 2,5 m tiene una ventana de 1 m por 1,2 m. Un litro de pintura cubre 10 m².</p>
+  <div class="pasos2">
+    <p class="paso">Superficie a pintar: 4 · 2,5 − 1 · 1,2 = 10 − 1,2 = 8,8 m².</p>
+    <p class="paso">Pintura: 8,8 : 10 = 0,88 L por mano.</p>
+    <p class="paso">Con dos manos: 1,76 L. Si se vende por litro, hay que comprar 2 L.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>¿Una pizza grande o varias chicas?</h2>
+  <p>La grande mide 30 cm de diámetro.</p>
+  <div class="ctl"><label>Diámetro de las chicas <b id="zv">20</b> cm <input type="range" id="zd" min="10" max="24" step="2" value="20"></label><label>Cantidad <b id="zn2">2</b> <input type="range" id="zn" min="1" max="6" value="2"></label></div>
+  <p class="mono big" id="zout"></p>
+  <p class="msg" id="zmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Calcular área para saber cuánta malla comprar</span><span class="r">✗ La malla va por el borde: perímetro.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Mezclar cm con m</span><span class="r">✗ Pasa todo a la misma unidad antes de operar. 1 m² = 10.000 cm².</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Dos pizzas de 15 cm equivalen a una de 30 cm”</span><span class="r">✗ Cada una tiene un cuarto del área: se necesitan cuatro.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una rueda de 35 cm de radio avanza sin resbalar. Considerando π ≈ <span class='fr'><i>22</i><i>7</i></span>, ¿cuántas vueltas da para recorrer 11 m?</p>
+  <div class="quiz" data-exp="Una vuelta: 2 · <span class='fr'><i>22</i><i>7</i></span> · 35 = 220 cm = 2,2 m. Vueltas: 11 : 2,2 = 5." data-pista="Cada vuelta avanza un perímetro. Cuida las unidades: 11 m = 1.100 cm.">
+    <button class="alt" data-k="0"><b>A)</b>10</button>
+    <button class="alt" data-k="0"><b>B)</b>15</button>
+    <button class="alt" data-k="1"><b>C)</b>5</button>
+    <button class="alt" data-k="0"><b>D)</b>50</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un terreno de 20 m por 15 m se construye una casa de 8 m por 10 m. El resto se cubre con pasto a $2.000 el m². ¿Cuánto cuesta el pasto?</p>
+  <div class="quiz" data-exp="Pasto: 300 − 80 = 220 m². Costo: 220 · 2.000 = $440.000." data-pista="Resta el área de la casa al área del terreno.">
+    <button class="alt" data-k="1"><b>A)</b>$440.000</button>
+    <button class="alt" data-k="0"><b>B)</b>$600.000</button>
+    <button class="alt" data-k="0"><b>C)</b>$160.000</button>
+    <button class="alt" data-k="0"><b>D)</b>$280.000</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Borde: perímetro. Superficie: área.</p></div>
+    <div class="card"><p class="big">2</p><p>Unidades iguales antes de operar.</p></div>
+    <div class="card"><p class="big">3</p><p>El área crece con el cuadrado de las medidas.</p></div>
+  </div>
+  <p>Siguiente clase: cuerpos geométricos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function pz(){const d=+$("zd").value,n=+$("zn").value;$("zv").textContent=d;$("zn2").textContent=n;const G=225,C=n*(d/2)*(d/2);
+ $("zout").innerHTML="Grande: π · 15² = 225π &nbsp;·&nbsp; "+n+" chicas: "+n+" · π · "+(d/2)+"² = "+nf(C,2)+"π";
+ $("zmsg").innerHTML=C>G?"Las chicas tienen más pizza.":C<G?"La grande tiene más pizza.":"¡Exactamente la misma cantidad!"}
+$("zd").oninput=$("zn").oninput=pz;pz();
+</script>
+</body>
+</html>

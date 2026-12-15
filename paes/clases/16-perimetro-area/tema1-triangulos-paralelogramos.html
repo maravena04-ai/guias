@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 16 · Tema 1 · Triángulos y paralelogramos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 16 · Perímetro y área</span>
+  <h1>Tema 1<br>Triángulos y paralelogramos</h1>
+  <p>El perímetro mide el borde (unidades de largo: cm). El área mide la superficie (unidades cuadradas: cm²). Casi todas las fórmulas de área salen de una sola: la del rectángulo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Inclina el paralelogramo</h2>
+  <p>Base 6 y altura 4 fijas. Mueve la inclinación: el triángulo que sobra a la derecha calza en el hueco de la izquierda.</p>
+  <div class="ctl"><label>Inclinación <input type="range" id="sh" min="-4" max="4" step="0.5" value="2"><output id="osh"></output></label></div>
+  <svg id="pgra" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="mono big" id="pout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las fórmulas</span>
+  <h2>Todo viene del rectángulo</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Rectángulo y paralelogramo</p><p class="mono">A = b · h</p><p>h es perpendicular a la base, no el lado inclinado.</p></div>
+    <div class="card"><p class="big">Triángulo</p><p class="mono">A = <span class='fr'><i>b · h</i><i>2</i></span></p><p>Es la mitad de un paralelogramo.</p></div>
+    <div class="card"><p class="big">Rombo</p><p class="mono">A = <span class='fr'><i>d · D</i><i>2</i></span></p><p>Mitad del rectángulo que forman sus diagonales.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Un rombo de diagonales 8 y 6</h2>
+  <div class="pasos2">
+    <p class="paso">Área: <span class='fr'><i>8 · 6</i><i>2</i></span> = 24 cm².</p>
+    <p class="paso">Las diagonales se cortan perpendicularmente en sus puntos medios: forman 4 triángulos rectángulos de catetos 4 y 3.</p>
+    <p class="paso">Cada lado es la hipotenusa: √<span class='rad'>16 + 9</span> = 5. Perímetro 4 · 5 = 20 cm.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Paralelogramo de lados 6 y 5, altura 4: “A = 6 · 5”</span><span class="r">✗ Se usa la altura, no el lado inclinado: A = 6 · 4 = 24.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Triángulo: olvidar dividir por 2</span><span class="r">✗ b · h da el paralelogramo completo; el triángulo es la mitad.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Responder un área en cm</span><span class="r">✗ El área va en unidades cuadradas: cm², m².</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un triángulo tiene base 10 cm y altura 6 cm. ¿Cuál es su área?</p>
+  <div class="quiz" data-exp="A = 10 · 6 : 2 = 30 cm²." data-pista="Base por altura, dividido por 2.">
+    <button class="alt" data-k="0"><b>A)</b>60 cm²</button>
+    <button class="alt" data-k="1"><b>B)</b>30 cm²</button>
+    <button class="alt" data-k="0"><b>C)</b>16 cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>32 cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Las diagonales de un rombo miden 8 cm y 6 cm. ¿Cuál es su perímetro?</p>
+  <div class="quiz" data-exp="Las semidiagonales 4 y 3 son catetos; el lado es √(16 + 9) = 5. Perímetro 4 · 5 = 20 cm. (24 cm² es el área.)" data-pista="Las semidiagonales y un lado forman un triángulo rectángulo.">
+    <button class="alt" data-k="0"><b>A)</b>24 cm</button>
+    <button class="alt" data-k="0"><b>B)</b>14 cm</button>
+    <button class="alt" data-k="1"><b>C)</b>20 cm</button>
+    <button class="alt" data-k="0"><b>D)</b>48 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Perímetro en cm; área en cm².</p></div>
+    <div class="card"><p class="big">2</p><p>La altura es perpendicular a la base.</p></div>
+    <div class="card"><p class="big">3</p><p>Triángulo y rombo: la mitad de un rectángulo.</p></div>
+  </div>
+  <p>Siguiente tema: trapecios.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function pg(){const d=+$("sh").value;$("osh").textContent=nf(d,1);const k=40,X0=300-(6*k)/2-d*k/2,Y0=190;
+ const P=(x,y)=>(X0+x*k).toFixed(1)+','+(Y0-y*k).toFixed(1);
+ let s='<polygon points="'+[P(0,0),P(6,0),P(6+d,4),P(d,4)].join(' ')+'" fill="#60A5FA" fill-opacity=".45" stroke="#fff" stroke-width="2"/>';
+ s+='<line x1="'+P(d,4).split(',')[0]+'" y1="'+P(d,4).split(',')[1]+'" x2="'+P(d,0).split(',')[0]+'" y2="'+P(d,0).split(',')[1]+'" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4"/>';
+ s+='<text x="'+(X0+3*k)+'" y="'+(Y0+20)+'" fill="#E5E7EB" font-size="15" text-anchor="middle">base 6</text>';
+ s+='<text x="'+(X0+d*k+6)+'" y="'+(Y0-2*k)+'" fill="#FBBF24" font-size="15">h = 4</text>';
+ $("pgra").innerHTML=s;const l=Math.sqrt(16+d*d);
+ $("pout").innerHTML="Área = 6 · 4 = 24 (siempre) · lado inclinado ≈ "+nf(l,2)+" · perímetro ≈ "+nf(12+2*l,2)}
+$("sh").oninput=pg;pg();
+</script>
+</body>
+</html>

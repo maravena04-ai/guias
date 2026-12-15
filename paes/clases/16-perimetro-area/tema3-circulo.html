@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 16 · Tema 3 · El círculo</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 16 · Perímetro y área</span>
+  <h1>Tema 3<br>El círculo</h1>
+  <p>En toda circunferencia, el contorno dividido por el diámetro da siempre el mismo número: π ≈ 3,14. De esa constancia salen las dos fórmulas del tema.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Perímetro</span>
+  <h2>P = 2πr = πd</h2>
+  <div class="pasos2">
+    <p class="paso">π = <span class='fr'><i>P</i><i>d</i></span>, entonces P = π · d. Como d = 2r, P = 2πr.</p>
+    <p class="paso">Una rueda de radio 10 cm avanza 2π · 10 = 20π ≈ 62,8 cm en cada vuelta.</p>
+    <p class="paso">Si la PAES no da un valor de π, deja la respuesta con π: 20π cm.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Área</span>
+  <h2>Corta en gajos y reordena</h2>
+  <svg id="gajos" class="fig" viewBox="0 0 600 170"></svg>
+  <p>Los gajos alternados forman casi un rectángulo: base media circunferencia (πr) y altura r. Por eso <b class="mono">A = πr · r = πr²</b>. Con más gajos, el parecido es mayor.</p>
+  <div class="ctl"><label>Gajos <input type="range" id="ng" min="4" max="24" step="2" value="8"><output id="ong"></output></label></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Cambia el radio</h2>
+  <div class="ctl"><label>r = <b id="rv">3</b> <input type="range" id="rr" min="1" max="8" value="3"></label></div>
+  <p class="mono big" id="rout"></p>
+  <p>Fíjate: si r se duplica, el perímetro se duplica, pero el área se multiplica por 4.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Diámetro 10: “A = π · 10² = 100π”</span><span class="r">✗ La fórmula usa el radio: r = 5 y A = 25π.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>πr² = (πr)²</span><span class="r">✗ Solo r va al cuadrado: π · r².</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Perímetro de un semicírculo: “πr”</span><span class="r">✗ Falta el diámetro: πr + 2r.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el área de un círculo de diámetro 10 cm?</p>
+  <div class="quiz" data-exp="r = 5 cm, A = π · 25 = 25π cm²." data-pista="Primero obtén el radio.">
+    <button class="alt" data-k="0"><b>A)</b>100π cm²</button>
+    <button class="alt" data-k="0"><b>B)</b>10π cm²</button>
+    <button class="alt" data-k="1"><b>C)</b>25π cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>20π cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si el radio de un círculo se duplica, ¿qué ocurre con su área?</p>
+  <div class="quiz" data-exp="π(2r)² = 4πr²: el área se cuadruplica." data-pista="Reemplaza r por 2r en πr².">
+    <button class="alt" data-k="0"><b>A)</b>Se duplica</button>
+    <button class="alt" data-k="1"><b>B)</b>Se cuadruplica</button>
+    <button class="alt" data-k="0"><b>C)</b>Se triplica</button>
+    <button class="alt" data-k="0"><b>D)</b>No cambia</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>P = 2πr; A = πr².</p></div>
+    <div class="card"><p class="big">2</p><p>Si te dan el diámetro, divídelo por 2.</p></div>
+    <div class="card"><p class="big">3</p><p>Radio por k: perímetro por k, área por k².</p></div>
+  </div>
+  <p>Siguiente tema: figuras compuestas.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function gaj(){const n=+$("ng").value;$("ong").textContent=n;const r=70,w=Math.PI*r/(n/2),Y0=155,X0=300-(n/2)*w/2-w/4;let s='';
+ for(let i=0;i<n;i++){const up=i%2===0,cx=X0+i*w/2+w/2,cy=up?Y0:Y0-r,a=Math.PI/n;
+  const t1=up?-Math.PI/2-a:Math.PI/2-a,t2=up?-Math.PI/2+a:Math.PI/2+a;
+  const p1=[cx+r*Math.cos(t1),cy+r*Math.sin(t1)],p2=[cx+r*Math.cos(t2),cy+r*Math.sin(t2)];
+  s+='<path d="M'+cx.toFixed(1)+' '+cy.toFixed(1)+' L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+r+' '+r+' 0 0 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+' Z" fill="'+(up?'#60A5FA':'#F87171')+'" fill-opacity=".6" stroke="#fff" stroke-width="1"/>'}
+ s+='<text x="300" y="'+(Y0+14)+'" fill="#E5E7EB" font-size="13" text-anchor="middle">≈ πr</text>';$("gajos").innerHTML=s}
+$("ng").oninput=gaj;gaj();
+function ra(){const r=+$("rr").value;$("rv").textContent=r;$("rout").innerHTML="P = 2π · "+r+" = "+(2*r)+"π ≈ "+nf(2*Math.PI*r,2)+" &nbsp;·&nbsp; A = π · "+r+"² = "+(r*r)+"π ≈ "+nf(Math.PI*r*r,2)}
+$("rr").oninput=ra;ra();
+</script>
+</body>
+</html>
