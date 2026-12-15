@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 6 · Tema 2 · Reducción de términos semejantes</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 6 · Álgebra</span>
+  <h1>Tema 2<br>Reducción de términos semejantes</h1>
+  <p>Reducir es ordenar: juntar lo que es de la misma especie. 3 manzanas más 2 manzanas son 5 manzanas, pero 3 manzanas más 2 peras no son 5 de nada. Con las letras pasa lo mismo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La regla</span>
+  <h2>Semejantes: mismas letras con los mismos exponentes</h2>
+  <div class="grid">
+    <div class="card"><p class="big mono">3x²y y −5x²y</p><p>Semejantes: suman −2x²y.</p></div>
+    <div class="card"><p class="big mono">3x²y y 3xy²</p><p>No semejantes: los exponentes están cambiados.</p></div>
+    <div class="card"><p class="big mono">4ab y −ba</p><p>Semejantes: ab = ba. Suman 3ab.</p></div>
+  </div>
+  <p>Solo se suman los coeficientes. La parte literal no cambia.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Toca un término y aparecen sus semejantes</h2>
+  <div id="terms" style="display:flex;flex-wrap:wrap;gap:.5em;justify-content:center"></div>
+  <p class="big mono" id="tsum"></p>
+  <p class="big mono" id="ttot" style="color:#A9B8D6"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Paréntesis</span>
+  <h2>Primero eliminar paréntesis, después reducir</h2>
+  <div class="pasos2">
+    <p class="big mono">3x − (2x − 5) + 2(x − 1)</p>
+    <p class="paso">Un signo menos delante del paréntesis cambia el signo de <b>todo</b> lo de adentro: −(2x − 5) = −2x + 5.</p>
+    <p class="paso big mono">= 3x − 2x + 5 + 2x − 2</p>
+    <p class="paso big mono">= (3 − 2 + 2)x + (5 − 2) = <span class="cero">3x + 3</span></p>
+    <p class="paso">Verifica con x = 1: arriba 3 − (−3) + 0 = 6; abajo 3 + 3 = 6. ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Paréntesis dentro de paréntesis</span>
+  <h2>De adentro hacia afuera</h2>
+  <div class="pasos2">
+    <p class="big mono">5a − [2a − (3 − a)] + 4</p>
+    <p class="paso big mono">= 5a − [2a − 3 + a] + 4</p>
+    <p class="paso big mono">= 5a − [3a − 3] + 4</p>
+    <p class="paso big mono">= 5a − 3a + 3 + 4 = <span class="cero">2a + 7</span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“3x + 2y = 5xy”</span><span class="r">✗ No son semejantes: queda 3x + 2y.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“x² + x² = x⁴”</span><span class="r">✗ Se suman coeficientes: 1 + 1 = 2. Es 2x².</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−(a − b) = −a − b”</span><span class="r">✗ El menos cambia ambos signos: −a + b.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Al reducir 4m − [3m − (2 − m)] + 1 se obtiene:</p>
+  <div class="quiz" data-exp="−(2 − m) = −2 + m, así que el corchete es 3m − 2 + m = 4m − 2. Luego 4m − (4m − 2) + 1 = 4m − 4m + 2 + 1 = 3." data-pista="Resuelve primero el paréntesis interior y cambia los signos con cuidado al quitar el corchete.">
+    <button class="alt" data-k="0"><b>A)</b>2m − 1</button>
+    <button class="alt" data-k="0"><b>B)</b>−1</button>
+    <button class="alt" data-k="0"><b>C)</b>2m + 3</button>
+    <button class="alt" data-k="1"><b>D)</b>3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un rectángulo mide (2x + 3) cm de largo y (x − 1) cm de ancho. ¿Cuál es su perímetro?</p>
+  <div class="quiz" data-exp="Perímetro = 2(2x + 3) + 2(x − 1) = 4x + 6 + 2x − 2 = 6x + 4 cm." data-pista="El perímetro suma los cuatro lados: dos largos y dos anchos. No multipliques largo por ancho.">
+    <button class="alt" data-k="0"><b>A)</b>(3x + 2) cm</button>
+    <button class="alt" data-k="1"><b>B)</b>(6x + 4) cm</button>
+    <button class="alt" data-k="0"><b>C)</b>(6x + 8) cm</button>
+    <button class="alt" data-k="0"><b>D)</b>(2x² + x − 3) cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Semejantes: misma parte literal, con los mismos exponentes.</p></div>
+    <div class="card"><p class="big">2</p><p>Se suman los coeficientes, la parte literal se copia.</p></div>
+    <div class="card"><p class="big">3</p><p>Un menos delante del paréntesis cambia todos los signos de adentro.</p></div>
+  </div>
+  <p>Siguiente tema: multiplicación de expresiones algebraicas.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const T=[[3,"x²"],[-5,"x"],[7,"x²y"],[-1,"x²"],[2,"xy²"],[4,"x"],[-2,"x²y"],[6,""],[-4,"x²"],[1,"xy²"],[-3,""],[1,"x"]];
+const cols={"x²":"#F87171","x":"#60A5FA","x²y":"#FBBF24","xy²":"#2DD4BF","":"#A78BFA"};
+const mon=(c,l)=>l===""?sg(c):(c===1?"":c===-1?"−":sg(c))+l;
+function sumH(c,l){return c===0?"0":mon(c,l)}
+$("terms").innerHTML=T.map(([c,l],i)=>'<button class="btnG" data-i="'+i+'" style="min-width:3.5em">'+mon(c,l)+'</button>').join("");
+const bs=[...$("terms").querySelectorAll("button")];
+bs.forEach(b=>b.onclick=()=>{const l=T[+b.dataset.i][1];let s=0,ps=[];
+  bs.forEach((o,j)=>{const on=T[j][1]===l;o.style.background=on?cols[l]:"";o.style.color=on?"#0B1630":"";if(on){s+=T[j][0];ps.push(T[j][0])}});
+  $("tsum").innerHTML='('+ps.map(sg).join(') + (')+')'+(l?' '+l:'')+' = <span class="cero">'+sumH(s,l)+'</span>'});
+const G={};T.forEach(([c,l])=>G[l]=(G[l]||0)+c);
+let tot=["x²y","xy²","x²","x",""].filter(l=>G[l]).map(l=>mon(G[l],l)).join(" + ").replace(/\+ −/g,"− ");
+$("ttot").innerHTML='Todo reducido: '+tot;
+</script>
+</body>
+</html>

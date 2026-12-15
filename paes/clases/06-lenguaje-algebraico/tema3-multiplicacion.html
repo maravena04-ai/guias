@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 6 · Tema 3 · Multiplicación de expresiones algebraicas</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 6 · Álgebra</span>
+  <h1>Tema 3<br>Multiplicación de expresiones algebraicas</h1>
+  <p>Multiplicar en álgebra es repartir: cada término de un factor se multiplica con cada término del otro. Un rectángulo dibujado lo hace visible, y un número reemplazado lo comprueba.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Monomio por monomio</span>
+  <h2>Coeficientes se multiplican, exponentes se suman</h2>
+  <div class="pasos2">
+    <p class="big mono">(3x²y) · (−4xy³)</p>
+    <p class="paso big mono">= (3 · −4) · (x² · x) · (y · y³)</p>
+    <p class="paso big mono">= <span class="cero">−12x³y⁴</span></p>
+    <p class="paso">Es la propiedad de potencias de igual base: x² · x¹ = x²⁺¹ = x³.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Modelo de área</span>
+  <h2>Cada casilla es un producto</h2>
+  <p>Elige la multiplicación. Las filas y columnas son los términos; el resultado es la suma de las casillas, reduciendo semejantes.</p>
+  <div class="ctl" id="selm"></div>
+  <div id="tablam" class="fig"></div>
+  <p class="big mono" id="resm"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Comprobar</span>
+  <h2>¿Lo hice bien? Reemplaza un número</h2>
+  <p>Si dos expresiones son iguales, valen lo mismo para <b>cualquier</b> x. Prueba con varios valores.</p>
+  <div class="ctl"><label>x <input type="range" id="cx" min="-4" max="4" value="2"><output id="ocx"></output></label></div>
+  <div class="dos">
+    <div class="card"><p class="mono">(x + 3)(2x − 1)</p><p class="big mono" id="c1"></p></div>
+    <div class="card"><p class="mono">2x² + 5x − 3</p><p class="big mono" id="c2"></p></div>
+  </div>
+  <div class="card"><p class="mono">Respuesta errónea típica: 2x² − 3</p><p class="big mono" id="c3"></p></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“3x · 4x = 12x”</span><span class="r">✗ x · x = x². Es 12x².</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“2(xy) = 2x · 2y”</span><span class="r">✗ El 2 multiplica una sola vez: 2xy. Repartir es para sumas.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“(x + 3)(x + 2) = x² + 6”</span><span class="r">✗ Faltan los productos cruzados: x² + 5x + 6.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el resultado de (2x − 3)(x + 4)?</p>
+  <div class="quiz" data-exp="2x·x = 2x²; 2x·4 = 8x; −3·x = −3x; −3·4 = −12. Reduciendo: 2x² + 5x − 12." data-pista="Multiplica cada término del primer paréntesis por cada término del segundo: son 4 productos.">
+    <button class="alt" data-k="0"><b>A)</b>2x² − 12</button>
+    <button class="alt" data-k="1"><b>B)</b>2x² + 5x − 12</button>
+    <button class="alt" data-k="0"><b>C)</b>2x² + 11x − 12</button>
+    <button class="alt" data-k="0"><b>D)</b>2x² − 5x − 12</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un terreno rectangular mide (3a + 2) m de largo y (a − 1) m de ancho. ¿Cuál es su área?</p>
+  <div class="quiz" data-exp="Área = (3a + 2)(a − 1) = 3a² − 3a + 2a − 2 = 3a² − a − 2 m²." data-pista="Área = largo · ancho. Multiplica los binomios y reduce los términos en a.">
+    <button class="alt" data-k="0"><b>A)</b>(3a² − 2) m²</button>
+    <button class="alt" data-k="0"><b>B)</b>(3a² + a − 2) m²</button>
+    <button class="alt" data-k="1"><b>C)</b>(3a² − a − 2) m²</button>
+    <button class="alt" data-k="0"><b>D)</b>(8a + 2) m²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Monomios: coeficientes por coeficientes, exponentes de igual letra se suman.</p></div>
+    <div class="card"><p class="big">2</p><p>Polinomios: todos con todos. Cuenta los productos: 2 × 2 = 4, 2 × 3 = 6.</p></div>
+    <div class="card"><p class="big">3</p><p>Comprueba reemplazando un número en ambos lados.</p></div>
+  </div>
+  <p>Siguiente tema: productos notables.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const M=[
+ {t:'2x(3x − 5)',f:['2x'],c:['3x','−5'],cel:[['6x²','−10x']],res:'6x² − 10x'},
+ {t:'(x + 3)(2x − 1)',f:['x','+3'],c:['2x','−1'],cel:[['2x²','−x'],['+6x','−3']],res:'2x² + 5x − 3'},
+ {t:'(2a − b)(a + 3b)',f:['2a','−b'],c:['a','+3b'],cel:[['2a²','+6ab'],['−ab','−3b²']],res:'2a² + 5ab − 3b²'},
+ {t:'(x + 2)(x² − x + 1)',f:['x','+2'],c:['x²','−x','+1'],cel:[['x³','−x²','+x'],['+2x²','−2x','+2']],res:'x³ + x² − x + 2'}];
+function tab(i){const B=M[i];let h='<table style="margin:auto;border-collapse:collapse;font-size:1.2em"><tr><td style="padding:.4em .8em;color:#FBBF24">×</td>'+B.c.map(x=>'<td style="padding:.4em .8em;color:#60A5FA;border-bottom:2px solid #60A5FA">'+x+'</td>').join('')+'</tr>';
+  B.f.forEach((x,a)=>{h+='<tr><td style="padding:.4em .8em;color:#F87171;border-right:2px solid #F87171">'+x+'</td>'+B.cel[a].map(y=>'<td style="padding:.5em .9em;border:1px solid rgba(255,255,255,.2);background:rgba(45,212,191,.12)">'+y+'</td>').join('')+'</tr>'});
+  $("tablam").innerHTML=h+'</table>';$("resm").innerHTML=B.t+' = <span class="cero">'+B.res+'</span>'}
+$("selm").innerHTML=M.map((B,i)=>'<button class="btnG" data-i="'+i+'">'+B.t+'</button>').join(' ');
+$("selm").querySelectorAll("button").forEach(b=>b.onclick=()=>tab(+b.dataset.i));tab(1);
+const P=x=>x<0?'('+sg(x)+')':String(x);
+function comp(){const x=+$("cx").value;$("ocx").textContent=sg(x);
+  $("c1").innerHTML=P(x+3)+' · '+P(2*x-1)+' = <span class="cero">'+sg((x+3)*(2*x-1))+'</span>';
+  $("c2").innerHTML='<span class="cero">'+sg(2*x*x+5*x-3)+'</span>';
+  const e=2*x*x-3,ok=e===(x+3)*(2*x-1);$("c3").innerHTML=sg(e)+(ok?' (¡coincide por casualidad en x = 0!)':' ✗ no coincide');}
+$("cx").oninput=comp;comp();
+</script>
+</body>
+</html>

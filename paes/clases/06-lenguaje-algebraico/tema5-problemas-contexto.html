@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 6 · Tema 5 · Álgebra en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 6 · Álgebra</span>
+  <h1>Tema 5<br>Álgebra en contexto</h1>
+  <p>Una expresión algebraica es una fórmula que sirve para cualquier caso: cuántos fósforos para 50 cuadrados, cuánto cuesta un viaje de x kilómetros, o por qué un truco numérico funciona siempre.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Patrones</span>
+  <h2>¿Cuántos fósforos para n cuadrados?</h2>
+  <p>Mueve n. El primer cuadrado usa 4 fósforos y cada cuadrado nuevo agrega 3.</p>
+  <div class="ctl"><label>n <input type="range" id="fn" min="1" max="8" value="4"><output id="ofn"></output></label></div>
+  <svg id="fos" class="fig" viewBox="0 0 600 120"></svg>
+  <p class="big mono" id="fres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Patrones</span>
+  <h2>La fórmula responde en las dos direcciones</h2>
+  <div class="pasos2">
+    <p class="big">Con la fórmula F = 3n + 1:</p>
+    <p class="paso">¿Cuántos fósforos para 50 cuadrados? F = 3 · 50 + 1 = <b>151</b>.</p>
+    <p class="paso">Con 120 fósforos, ¿cuántos cuadrados completos? 3n + 1 ≤ 120, entonces n ≤ 39,6… Se arman <b>39</b> cuadrados, usando 118, y sobran 2 fósforos.</p>
+    <p class="paso">Otra forma de contar lo mismo: n techos, n pisos y n + 1 palitos verticales: n + n + (n + 1) = 3n + 1. Dos razonamientos, misma fórmula.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Geometría</span>
+  <h2>El pasillo alrededor del jardín</h2>
+  <p>Un jardín cuadrado de lado x tiene un pasillo de 2 m de ancho alrededor. El área del pasillo es lo grande menos lo chico.</p>
+  <div class="ctl"><label>x (m) <input type="range" id="jx" min="2" max="12" value="6"><output id="ojx"></output></label></div>
+  <svg id="jar" class="fig" viewBox="0 0 600 230"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Demostrar</span>
+  <h2>Trucos que funcionan siempre</h2>
+  <div class="pasos2">
+    <p class="big">Multiplica dos impares consecutivos y súmale 1. Prueba: 7 · 9 + 1 = 64. ¿Siempre da un cuadrado?</p>
+    <p class="paso">Dos impares consecutivos: 2n − 1 y 2n + 1.</p>
+    <p class="paso big mono">(2n − 1)(2n + 1) + 1 = 4n² − 1 + 1 = 4n² = (2n)²</p>
+    <p class="paso">Sí: siempre es el cuadrado del par que está entre ellos. 7 · 9 + 1 = 8². Un ejemplo convence; el álgebra demuestra.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Verdadero o falso</span>
+  <h2>¿Se cumple para todo entero n?</h2>
+  <div class="sino" data-r="Sí" data-por="n + (n+1) + (n+2) = 3n + 3 = 3(n + 1)."><span class="q">La suma de tres enteros consecutivos es múltiplo de 3.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="n + (n+1) = 2n + 1, que es impar."><span class="q">La suma de dos enteros consecutivos es par.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="(n+1)² − n² = 2n + 1."><span class="q">La diferencia entre los cuadrados de dos consecutivos es impar.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un taxi cobra $400 de bajada de bandera y $150 por cada 200 m recorridos. ¿Qué expresión da el cobro, en pesos, por un viaje de x kilómetros?</p>
+  <div class="quiz" data-exp="Un kilómetro son 5 tramos de 200 m, o sea 5 · 150 = $750 por km. Cobro: 400 + 750x." data-pista="Ojo con las unidades: x está en kilómetros y la tarifa está por cada 200 metros.">
+    <button class="alt" data-k="0"><b>A)</b>400 + 150x</button>
+    <button class="alt" data-k="1"><b>B)</b>400 + 750x</button>
+    <button class="alt" data-k="0"><b>C)</b>550x</button>
+    <button class="alt" data-k="0"><b>D)</b>400 + 30x</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un jardín rectangular mide x m por (x + 3) m y lo rodea un pasillo de 1 m de ancho. ¿Cuál es el área del pasillo, en m²?</p>
+  <div class="quiz" data-exp="Con el pasillo, el rectángulo mide (x + 2) por (x + 5). Área del pasillo: (x + 2)(x + 5) − x(x + 3) = x² + 7x + 10 − x² − 3x = 4x + 10." data-pista="El pasillo suma 1 m por cada lado: cada dimensión crece en 2. Resta el área del jardín al área total.">
+    <button class="alt" data-k="1"><b>A)</b>4x + 10</button>
+    <button class="alt" data-k="0"><b>B)</b>2x + 3</button>
+    <button class="alt" data-k="0"><b>C)</b>4x + 4</button>
+    <button class="alt" data-k="0"><b>D)</b>x² + 7x + 10</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Un patrón se vuelve fórmula: lo que se repite multiplica a n.</p></div>
+    <div class="card"><p class="big">2</p><p>Revisa las unidades antes de armar la expresión.</p></div>
+    <div class="card"><p class="big">3</p><p>Para demostrar “siempre”, usa letras: un ejemplo no basta.</p></div>
+  </div>
+  <p>Siguiente clase: factorización.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function fos(){const n=+$("fn").value;$("ofn").textContent=n;const L=Math.min(60,520/n),x0=(600-n*L)/2,y0=25;let s='';
+  const pal=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';
+  s+=pal(x0,y0,x0,y0+L,'#F87171');
+  for(let i=0;i<n;i++){const x=x0+i*L,c=i===0?'#F87171':'#2DD4BF';s+=pal(x+3,y0,x+L-3,y0,c)+pal(x+3,y0+L,x+L-3,y0+L,c)+pal(x+L,y0,x+L,y0+L,c)}
+  $("fos").innerHTML=s;$("fres").innerHTML='F = 4 + 3·('+n+' − 1) = 3·'+n+' + 1 = <span class="cero">'+(3*n+1)+'</span> fósforos'}
+$("fn").oninput=fos;fos();
+function jar(){const x=+$("jx").value;$("ojx").textContent=x;const k=200/16,G=(x+4)*k,C=x*k,x0=20,y0=15;
+  let s='<rect x="'+x0+'" y="'+y0+'" width="'+G+'" height="'+G+'" fill="rgba(251,191,36,.45)" stroke="#fff"/><rect x="'+(x0+2*k)+'" y="'+(y0+2*k)+'" width="'+C+'" height="'+C+'" fill="rgba(45,212,191,.6)" stroke="#fff"/>';
+  s+='<text x="'+(x0+G/2)+'" y="'+(y0+G/2+5)+'" text-anchor="middle" font-size="13" style="fill:#fff">'+x+' m</text>';
+  s+='<text x="270" y="60" font-size="16" style="fill:#fff">Total: (x + 4)² = '+(x+4)*(x+4)+' m²</text><text x="270" y="95" font-size="16" style="fill:#2DD4BF">Jardín: x² = '+x*x+' m²</text>';
+  s+='<text x="270" y="130" font-size="16" style="fill:#FBBF24">Pasillo: (x + 4)² − x² = 8x + 16</text><text x="270" y="165" font-size="18" style="fill:#FBBF24">= 8·'+x+' + 16 = '+(8*x+16)+' m²</text>';
+  $("jar").innerHTML=s}
+$("jx").oninput=jar;jar();
+</script>
+</body>
+</html>
