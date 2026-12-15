@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 10 · Tema 1 · Desigualdades y sus propiedades</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 10 · Inecuaciones</span>
+  <h1>Tema 1<br>Desigualdades y sus propiedades</h1>
+  <p>Una desigualdad compara dos números en la recta: el menor está a la izquierda. Algunas operaciones respetan ese orden y otras lo dan vuelta. Saber cuáles es todo el tema.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>¿Se mantiene el orden?</h2>
+  <p>Parte de a &lt; b. Elige una operación y aplícala a ambos números.</p>
+  <div class="ctl"><label>a <input type="range" id="ia" min="-5" max="5" value="-2"><output id="oia"></output></label><label>b <input type="range" id="ib" min="-5" max="5" value="3"><output id="oib"></output></label></div>
+  <div class="ctl" id="ops"></div>
+  <svg id="rec" class="fig" viewBox="0 0 600 150"></svg>
+  <p class="big mono" id="ires"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las reglas</span>
+  <h2>Lo que mantiene y lo que invierte</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Se mantiene</p><p>Sumar o restar cualquier número. Multiplicar o dividir por un positivo.</p></div>
+    <div class="card"><p class="big">Se invierte</p><p>Multiplicar o dividir por un negativo. Ejemplo: 2 &lt; 5 pero −2 &gt; −5.</p></div>
+    <div class="card"><p class="big">Depende</p><p>Elevar al cuadrado: −3 &lt; 2 pero 9 &gt; 4. Invertir (<span class='fr'><i>1</i><i>x</i></span>): solo si ambos tienen el mismo signo, y entonces se invierte.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Por qué se invierte</span>
+  <h2>Multiplicar por −1 es reflejar la recta</h2>
+  <div class="pasos2">
+    <p class="big mono">2 &lt; 5</p>
+    <p class="paso">Multiplicar por −1 refleja cada número respecto del 0: el 2 va a −2 y el 5 a −5.</p>
+    <p class="paso">El que estaba más a la derecha (5) queda ahora más a la izquierda (−5).</p>
+    <p class="paso big mono">−2 &gt; −5</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Verdadero o falso</span>
+  <h2>Si a &lt; b, ¿siempre se cumple?</h2>
+  <div class="sino" data-r="Sí" data-por="Restar el mismo número mantiene el orden."><span class="q">a − 5 &lt; b − 5</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Multiplicar por −2 invierte: −2a &gt; −2b."><span class="q">−2a &lt; −2b</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Con a = −3 y b = 1: 9 &gt; 1."><span class="q">a² &lt; b²</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="Dividir por 4, que es positivo, mantiene el orden."><span class="q"><span class='fr'><i>a</i><i>4</i></span> &lt; <span class='fr'><i>b</i><i>4</i></span></span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a &lt; b &lt; 0, ¿cuál de las siguientes afirmaciones es verdadera?</p>
+  <div class="quiz" data-exp="Ejemplo: a = −3, b = −1. a² = 9 y b² = 1, así que a² &gt; b². El número más alejado del 0 tiene el cuadrado mayor. −a = 3 &gt; −b = 1, y ab = 3 &gt; 0." data-pista="Prueba con dos negativos concretos, por ejemplo −3 y −1.">
+    <button class="alt" data-k="0"><b>A)</b>a² &lt; b²</button>
+    <button class="alt" data-k="0"><b>B)</b>−a &lt; −b</button>
+    <button class="alt" data-k="0"><b>C)</b>ab &lt; 0</button>
+    <button class="alt" data-k="1"><b>D)</b>a² &gt; b²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si x &gt; 3, ¿cuál de las siguientes desigualdades es siempre verdadera?</p>
+  <div class="quiz" data-exp="2x &gt; 6, y restando 1: 2x − 1 &gt; 5. Las otras fallan: −x &lt; −3; x² &gt; 9; 1/x &lt; 1/3." data-pista="Aplica a x &gt; 3 las operaciones de cada alternativa y fíjate cuándo se invierte el signo.">
+    <button class="alt" data-k="0"><b>A)</b>−x &gt; −3</button>
+    <button class="alt" data-k="1"><b>B)</b>2x − 1 &gt; 5</button>
+    <button class="alt" data-k="0"><b>C)</b>x² &lt; 9</button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>1</i><i>x</i></span> &gt; <span class='fr'><i>1</i><i>3</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Sumar y restar nunca cambian el sentido.</p></div>
+    <div class="card"><p class="big">2</p><p>Multiplicar o dividir por un negativo lo invierte.</p></div>
+    <div class="card"><p class="big">3</p><p>Ante la duda, prueba con números concretos, incluidos negativos.</p></div>
+  </div>
+  <p>Siguiente tema: inecuaciones lineales.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const OPS=[['+ 3',x=>x+3],['− 4',x=>x-4],['· 2',x=>2*x],['· (−1)',x=>-x],['· (−2)',x=>-2*x],['al cuadrado',x=>x*x]];let op=0;
+function des(){let a=+$("ia").value,b=+$("ib").value;if(a>=b){b=a+1;if(b>5){b=5;a=4}$("ia").value=a;$("ib").value=b}$("oia").textContent=sg(a);$("oib").textContent=sg(b);
+  const f=OPS[op][1],A=f(a),B=f(b),X=v=>300+v*11;let s='<line x1="20" y1="45" x2="580" y2="45" stroke="#A9B8D6"/><line x1="20" y1="115" x2="580" y2="115" stroke="#A9B8D6"/>';
+  for(let v=-25;v<=25;v+=5)s+='<line x1="'+X(v)+'" y1="40" x2="'+X(v)+'" y2="50" stroke="#A9B8D6"/><line x1="'+X(v)+'" y1="110" x2="'+X(v)+'" y2="120" stroke="#A9B8D6"/><text x="'+X(v)+'" y="138" text-anchor="middle" font-size="10" style="fill:#A9B8D6">'+sg(v)+'</text>';
+  s+='<circle cx="'+X(a)+'" cy="45" r="7" fill="#F87171"/><circle cx="'+X(b)+'" cy="45" r="7" fill="#60A5FA"/><circle cx="'+X(A)+'" cy="115" r="7" fill="#F87171"/><circle cx="'+X(B)+'" cy="115" r="7" fill="#60A5FA"/>';
+  s+='<line x1="'+X(a)+'" y1="52" x2="'+X(A)+'" y2="108" stroke="#F87171" stroke-dasharray="4 3"/><line x1="'+X(b)+'" y1="52" x2="'+X(B)+'" y2="108" stroke="#60A5FA" stroke-dasharray="4 3"/>';
+  s+='<text x="25" y="25" font-size="12" style="fill:#A9B8D6">antes</text><text x="25" y="100" font-size="12" style="fill:#A9B8D6">después</text>';
+  $("rec").innerHTML=s;const rel=A<B?'&lt;':A>B?'&gt;':'=';
+  $("ires").innerHTML=sg(a)+' &lt; '+sg(b)+' &nbsp;→&nbsp; '+sg(A)+' '+rel+' '+sg(B)+' &nbsp;<span class="'+(A<B?'cero':'')+'" style="'+(A<B?'':'color:#F87171')+'">'+(A<B?'se mantiene':A>B?'se invierte':'quedan iguales')+'</span>'}
+$("ops").innerHTML=OPS.map((o,i)=>'<button class="btnG" data-i="'+i+'">'+o[0]+'</button>').join(' ');
+$("ops").querySelectorAll("button").forEach(b=>b.onclick=()=>{op=+b.dataset.i;des()});
+$("ia").oninput=$("ib").oninput=des;des();
+</script>
+</body>
+</html>
