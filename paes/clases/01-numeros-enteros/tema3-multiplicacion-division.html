@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enteros · Tema 3 · Multiplicación y división</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 1 · Números enteros</span>
+  <h1>Tema 3<br>Multiplicación y división</h1>
+  <p>De dónde salen las reglas de los signos, por qué no se divide por cero y la trampa de las potencias negativas.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>Multiplicar es repetir un salto</h2>
+  <p><b>n · s</b> son <b>n</b> saltos de largo <b>s</b> desde el 0. Mueve los controles.</p>
+  <div class="ctl"><label>n saltos <input type="range" id="mn" min="1" max="5" value="3"><output id="on"></output></label><label>largo s <input type="range" id="ms" min="-4" max="4" value="-4"><output id="os"></output></label></div>
+  <svg id="saltos" class="fig" viewBox="0 0 600 130"></svg>
+  <p class="big" id="mres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">¿Por qué?</span>
+  <h2>Negativo por negativo da positivo</h2>
+  <p>Mira el patrón: cada vez que el segundo factor baja 1, el producto <b>sube 3</b>. Si el patrón sigue, ¿qué pasa al cruzar el 0?</p>
+  <div class="forma pasos2">
+    <p class="big mono">−3 · 2 = −6</p>
+    <p class="big mono">−3 · 1 = −3</p>
+    <p class="big mono">−3 · 0 = 0</p>
+    <p class="paso big mono">−3 · (−1) = <span class="cero">3</span></p>
+    <p class="paso big mono">−3 · (−2) = <span class="cero">6</span></p>
+    <p class="paso">El patrón obliga: <b>(−) · (−) = (+)</b>. No es un capricho; es la única forma de que las reglas de siempre (como la distributiva) sigan funcionando.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Seguir el patrón</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">El mapa de signos</span>
+  <h2>La tabla de multiplicar con negativos</h2>
+  <p>Toca una casilla. Los colores muestran el signo del producto: azul positivo, rojo negativo.</p>
+  <div id="tabla" class="noswipe" style="overflow-x:auto"></div>
+  <p class="big" id="tsel">Toca una casilla.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Dividir</span>
+  <h2>La división deshace la multiplicación</h2>
+  <p>a : b = c significa que <b>b · c = a</b>. Por eso los signos siguen la misma regla.</p>
+  <div class="grid">
+    <button class="flip"><span class="mono">(−24) : (−6)</span><span class="r cero">4, porque (−6) · 4 = −24</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">35 : (−7)</span><span class="r cero">−5, porque (−7) · (−5) = 35</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">0 : (−9)</span><span class="r cero">0, porque (−9) · 0 = 0</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">5 : 0</span><span class="r neg">No existe: ningún número por 0 da 5</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Potencias</span>
+  <h2>La trampa más famosa de la PAES</h2>
+  <p>Mueve el exponente y compara las dos columnas.</p>
+  <div class="ctl"><label>exponente n <input type="range" id="pn2" min="1" max="8" value="2"><output id="opn"></output></label></div>
+  <div class="dos">
+    <div class="forma"><h3>(−2)ⁿ · EL − ESTÁ DENTRO</h3><p class="big mono" id="pa"></p><p id="pa2"></p></div>
+    <div class="forma"><h3>−2ⁿ · EL − ESTÁ FUERA</h3><p class="big mono" id="pb2"></p><p id="pb3"></p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Atajo</span>
+  <h2>Cuenta los negativos</h2>
+  <p>En una multiplicación (o división) larga, el signo lo decide la <b>cantidad de factores negativos</b>: par → positivo, impar → negativo.</p>
+  <div class="sino" data-r="Negativo" data-por="Cinco factores negativos (impar). El producto es −120."><span class="q mono">(−1)(−2)(−3)(−4)(−5)</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+  <div class="sino" data-r="Positivo" data-por="Cuatro factores negativos (par). El producto es 72."><span class="q mono">(−2) · 3 · (−4) · (−1) · (−3)</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+  <div class="sino" data-r="Negativo" data-por="2027 es impar: (−1)²⁰²⁷ = −1."><span class="q mono">(−1)²⁰²⁷</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+  <div class="sino" data-r="Positivo" data-por="(−8) · (−3) = 24 y 24 : 6 = 4. Hay dos negativos."><span class="q mono">(−8) · (−3) : 6</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos que la PAES aprovecha</h2>
+  <div class="grid">
+    <button class="flip"><span>“−3² = 9”</span><span class="r">✗ −3² = −(3 · 3) = −9. Solo (−3)² = 9.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“(−12) : (−3) · 2 = 2”</span><span class="r">✗ Se opera de izquierda a derecha: 4 · 2 = 8.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−4 + (−2) = 6, porque menos por menos da más”</span><span class="r">✗ Esa regla es solo para multiplicar y dividir. En la suma, −4 + (−2) = −6.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si p = −2 y q = 3, ¿cuál es el valor de p³ − q · p²?</p>
+  <div class="quiz" data-exp="p³ = (−2)³ = −8 y p² = (−2)² = 4. Entonces −8 − 3 · 4 = −8 − 12 = −20." data-pista="Calcula primero las potencias con el signo dentro del paréntesis: (−2)³ y (−2)².">
+    <button class="alt" data-k="0"><b>A)</b>4</button>
+    <button class="alt" data-k="1"><b>B)</b>−20</button>
+    <button class="alt" data-k="0"><b>C)</b>−44</button>
+    <button class="alt" data-k="0"><b>D)</b>20</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">El producto de cinco números enteros distintos de cero es negativo. ¿Cuál afirmación es siempre verdadera?</p>
+  <div class="quiz" data-exp="El signo depende solo de cuántos factores son negativos: si el producto es negativo, esa cantidad es impar (1, 3 o 5)." data-pista="Prueba con ejemplos: ¿puede haber 3 negativos? ¿y 5?">
+    <button class="alt" data-k="0"><b>A)</b>Los cinco números son negativos.</button>
+    <button class="alt" data-k="0"><b>B)</b>Exactamente uno de ellos es negativo.</button>
+    <button class="alt" data-k="1"><b>C)</b>La cantidad de números negativos es impar.</button>
+    <button class="alt" data-k="0"><b>D)</b>La suma de los cinco números es negativa.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Signos iguales → <b>positivo</b>. Signos distintos → <b>negativo</b>. Vale para multiplicar y dividir.</p></div>
+    <div class="card"><p class="big">2</p><p>Se divide por cualquier entero <b>menos por 0</b>.</p></div>
+    <div class="card"><p class="big">3</p><p><b>(−a)ⁿ</b> y <b>−aⁿ</b> son distintos: el paréntesis decide qué se eleva.</p></div>
+  </div>
+  <p>Siguiente tema: operatoria combinada.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n),par=n=>n<0?"("+sg(n)+")":sg(n),SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
+function saltos(){const n=+$("mn").value,s=+$("ms").value,X=v=>300+v*13.5;$("on").textContent=n;$("os").textContent=sg(s);
+  let h='<line x1="20" y1="90" x2="580" y2="90" stroke="#A9B8D6" stroke-width="2"/>';
+  for(let v=-20;v<=20;v++)h+='<line x1="'+X(v)+'" y1="'+(v%5?86:82)+'" x2="'+X(v)+'" y2="'+(v%5?94:98)+'" stroke="#A9B8D6"/>'+(v%5===0?'<text x="'+X(v)+'" y="118" text-anchor="middle" font-size="13" style="fill:#A9B8D6">'+sg(v)+'</text>':'');
+  const col=s<0?'#F87171':'#60A5FA';for(let i=0;i<n&&s;i++){const a=X(i*s),b=X((i+1)*s);h+='<path d="M'+a+' 88 Q '+(a+b)/2+' '+(40+i*3)+' '+b+' 86" fill="none" stroke="'+col+'" stroke-width="3"/><polygon points="'+b+',88 '+(b-5)+',77 '+(b+5)+',77" fill="'+col+'"/>'}
+  h+='<circle cx="'+X(n*s)+'" cy="90" r="7" fill="#FBBF24"/>';$("saltos").innerHTML=h;
+  $("mres").innerHTML=n+" · "+par(s)+" = "+(s?Array(n).fill(par(s)).join(" + "):"0")+" = <span class=\"cero\">"+sg(n*s)+"</span>"}
+["mn","ms"].forEach(i=>$(i).oninput=saltos);saltos();
+(function(){let h='<table class="t" style="font-family:ui-monospace,monospace;text-align:center"><tr><th>·</th>';for(let c=-4;c<=4;c++)h+='<th>'+sg(c)+'</th>';h+='</tr>';
+  for(let r=4;r>=-4;r--){h+='<tr><th>'+sg(r)+'</th>';for(let c=-4;c<=4;c++){const p=r*c;h+='<td data-r="'+r+'" data-c="'+c+'" style="cursor:pointer;background:'+(p>0?'rgba(96,165,250,.25)':p<0?'rgba(248,113,113,.25)':'transparent')+'">'+sg(p)+'</td>'}h+='</tr>'}
+  $("tabla").innerHTML=h+'</table>';$("tabla").onclick=e=>{const t=e.target.closest("td");if(!t)return;const r=+t.dataset.r,c=+t.dataset.c,p=r*c;
+  $("tsel").innerHTML=par(r)+" · "+par(c)+" = <span class=\"cero\">"+sg(p)+"</span> · "+(p===0?"un factor es 0":(r<0)===(c<0)?"signos iguales → positivo":"signos distintos → negativo")}})();
+const sup=n=>String(n).split("").map(d=>SUP[+d]).join("");
+function pot(){const n=+$("pn2").value,a=(-2)**n,b=-(2**n);$("opn").textContent=n;
+  $("pa").innerHTML="(−2)"+sup(n)+" = <span class=\"cero\">"+sg(a)+"</span>";$("pa2").textContent="Se multiplica (−2) por sí mismo "+n+(n===1?" vez":" veces")+". Exponente "+(n%2?"impar → negativo.":"par → positivo.");
+  $("pb2").innerHTML="−2"+sup(n)+" = <span class=\"cero\">"+sg(b)+"</span>";$("pb3").textContent="Primero 2"+sup(n)+" = "+(2**n)+" y después el signo −. Siempre negativo."}
+$("pn2").oninput=pot;pot();
+</script>
+</body>
+</html>
