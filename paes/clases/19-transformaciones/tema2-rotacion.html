@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 19 · Tema 2 · Rotación</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 19 · Transformaciones</span>
+  <h1>Tema 2<br>Rotación</h1>
+  <p>Rotar es girar la figura alrededor de un punto fijo, el centro, en un ángulo dado. Por convención, el giro positivo es antihorario, contrario a los punteros del reloj.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Gira ABC en torno al origen</h2>
+  <div class="ctl"><label>Ángulo <b id="rv">90</b>° <input type="range" id="ra" min="0" max="360" step="15" value="90"></label></div>
+  <svg id="rgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono" id="rout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Reglas en el origen</span>
+  <h2>Tres giros que conviene saber</h2>
+  <div class="grid">
+    <div class="card"><p class="big">90° antihorario</p><p class="mono big">(x, y) → (−y, x)</p></div>
+    <div class="card"><p class="big">180°</p><p class="mono big">(x, y) → (−x, −y)</p></div>
+    <div class="card"><p class="big">270° (o −90°)</p><p class="mono big">(x, y) → (y, −x)</p></div>
+  </div>
+  <p>Comprueba con (4, 1): a 90° queda (−1, 4), en el cuadrante II, un cuarto de vuelta más allá.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>Truco del papel</h2>
+  <div class="pasos2">
+    <p class="paso">Une el punto con el centro: ese segmento gira con la figura y no cambia de largo.</p>
+    <p class="paso">Tras 90°, el segmento queda perpendicular al original.</p>
+    <p class="paso">La rotación conserva forma, tamaño y orientación (no da vuelta la figura).</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>90°: (x, y) → (y, −x)</span><span class="r">✗ Esa es la de 270° (horario). Antihorario: (−y, x).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Girar 90° horario o antihorario da lo mismo”</span><span class="r">✗ Dan puntos distintos. Solo con 180° no importa el sentido.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Olvidar cambiar el signo al intercambiar</span><span class="r">✗ Un giro de 90° intercambia y cambia un signo; si no cambia, es una reflexión en y = x.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Al rotar el punto (3, −2) en 90° en sentido antihorario con centro en el origen, ¿qué punto se obtiene?</p>
+  <div class="quiz" data-exp="(x, y) → (−y, x): (−(−2), 3) = (2, 3). Pasa del cuadrante IV al I." data-pista="Usa (x, y) → (−y, x).">
+    <button class="alt" data-k="0"><b>A)</b>(−3, 2)</button>
+    <button class="alt" data-k="0"><b>B)</b>(3, 2)</button>
+    <button class="alt" data-k="1"><b>C)</b>(2, 3)</button>
+    <button class="alt" data-k="0"><b>D)</b>(−2, −3)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Qué punto se obtiene al rotar (−4, 1) en 180° con centro en el origen?</p>
+  <div class="quiz" data-exp="180°: (x, y) → (−x, −y) = (4, −1)." data-pista="Media vuelta cambia los dos signos.">
+    <button class="alt" data-k="0"><b>A)</b>(1, −4)</button>
+    <button class="alt" data-k="0"><b>B)</b>(−1, 4)</button>
+    <button class="alt" data-k="0"><b>C)</b>(4, 1)</button>
+    <button class="alt" data-k="1"><b>D)</b>(4, −1)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Centro, ángulo y sentido definen la rotación.</p></div>
+    <div class="card"><p class="big">2</p><p>90°: (−y, x). 180°: (−x, −y). 270°: (y, −x).</p></div>
+    <div class="card"><p class="big">3</p><p>Conserva la distancia al centro.</p></div>
+  </div>
+  <p>Siguiente tema: reflexión.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+
+function ro(){const g=+$("ra").value;$("rv").textContent=g;const t=g*Math.PI/180,c=Math.cos(t),s1=Math.sin(t);const {X,Y,s:s0}=plano(20,14,6);let s=s0;
+ const Q=TRI.map(p=>[p[0]*c-p[1]*s1,p[0]*s1+p[1]*c]);s+=tri(X,Y,TRI,'#60A5FA','')+tri(X,Y,Q,'#F87171','′');
+ s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(4)+'" y2="'+Y(1)+'" stroke="#FBBF24" stroke-dasharray="4 3"/><line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(Q[1][0])+'" y2="'+Y(Q[1][1])+'" stroke="#FBBF24" stroke-dasharray="4 3"/><circle cx="'+X(0)+'" cy="'+Y(0)+'" r="5" fill="#FBBF24"/>';
+ $("rgra").innerHTML=s;$("rout").innerHTML=(g%90===0?"":"≈ ")+"A′"+cor(Q[0])+" · B′"+cor(Q[1])+" · C′"+cor(Q[2])}
+$("ra").oninput=ro;ro();
+</script>
+</body>
+</html>

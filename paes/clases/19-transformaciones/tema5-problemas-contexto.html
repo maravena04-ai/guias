@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 19 · Tema 5 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 19 · Transformaciones</span>
+  <h1>Tema 5<br>Problemas en contexto</h1>
+  <p>Mosaicos, logos, hélices y videojuegos usan las mismas tres ideas: deslizar, girar y reflejar. Reconocerlas es leer el diseño con ojos matemáticos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Simetría de rotación de una hélice</h2>
+  <div class="ctl"><label>Aspas <b id="nv">5</b> <input type="range" id="na" min="2" max="8" value="5"></label><label>Giro <b id="gv">0</b>° <input type="range" id="ga" min="0" max="180" value="0"></label></div>
+  <svg id="hgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="msg" id="hmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplos</span>
+  <h2>¿Qué transformación es?</h2>
+  <div class="grid">
+    <button class="flip"><span>Un piso de baldosas que se repite en filas</span><span class="r">Traslación: el mismo diseño deslizado.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>La letra A vista en un espejo vertical</span><span class="r">Reflexión: la A tiene un eje de simetría vertical y queda igual.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Las agujas del reloj de 12:00 a 3:00</span><span class="r">Rotación de 90° en sentido horario.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Un personaje de videojuego</h2>
+  <div class="pasos2">
+    <p class="big">Está en (−2, 3), se traslada según (5, −1) y luego se refleja respecto del eje x.</p>
+    <p class="paso">Traslación: (−2 + 5, 3 − 1) = (3, 2).</p>
+    <p class="paso">Reflejo en el eje x: (3, −2).</p>
+    <p class="paso">Si el orden fuera al revés: (−2, −3) → (3, −4). Otro lugar.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Hélice de 5 aspas: “gira 90° y queda igual”</span><span class="r">✗ Queda igual cada 360° : 5 = 72°.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Confundir reflejo con giro de 180°</span><span class="r">✗ El reflejo invierte la orientación; el giro no.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Hacer la composición en otro orden</span><span class="r">✗ El orden del enunciado manda.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una hélice tiene 5 aspas iguales y equiespaciadas. ¿Cuál es el menor ángulo que debe girar para verse igual que al inicio?</p>
+  <div class="quiz" data-exp="Las aspas se reparten en 360°: 360° : 5 = 72°." data-pista="Reparte la vuelta completa entre las aspas.">
+    <button class="alt" data-k="0"><b>A)</b>90°</button>
+    <button class="alt" data-k="1"><b>B)</b>72°</button>
+    <button class="alt" data-k="0"><b>C)</b>60°</button>
+    <button class="alt" data-k="0"><b>D)</b>45°</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un videojuego, un personaje en (−2, 3) se traslada según el vector (5, −1) y luego se refleja respecto del eje x. ¿Dónde queda?</p>
+  <div class="quiz" data-exp="Traslación: (3, 2). Reflejo en el eje x: (3, −2)." data-pista="Primero la traslación; al resultado, el reflejo.">
+    <button class="alt" data-k="1"><b>A)</b>(3, −2)</button>
+    <button class="alt" data-k="0"><b>B)</b>(−3, 2)</button>
+    <button class="alt" data-k="0"><b>C)</b>(3, 2)</button>
+    <button class="alt" data-k="0"><b>D)</b>(3, −4)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Patrón repetido en línea: traslación.</p></div>
+    <div class="card"><p class="big">2</p><p>n partes iguales alrededor de un centro: giro de 360° : n.</p></div>
+    <div class="card"><p class="big">3</p><p>Imagen de espejo: reflexión.</p></div>
+  </div>
+  <p>Siguiente clase: estadística, tablas y gráficos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function he(){const n=+$("na").value,g=+$("ga").value;$("nv").textContent=n;$("gv").textContent=g;const cx=300,cy=130,R=105;let s='';
+ const asp=(ang,col,op)=>{let t='';for(let i=0;i<n;i++){const a=(ang+i*360/n-90)*Math.PI/180,b1=a-0.22,b2=a+0.22;
+  t+='<path d="M'+cx+' '+cy+' Q'+(cx+R*0.6*Math.cos(b1)).toFixed(1)+' '+(cy+R*0.6*Math.sin(b1)).toFixed(1)+' '+(cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1)+' Q'+(cx+R*0.6*Math.cos(b2)).toFixed(1)+' '+(cy+R*0.6*Math.sin(b2)).toFixed(1)+' '+cx+' '+cy+'" fill="'+col+'" fill-opacity="'+op+'" stroke="'+col+'"/>'}return t};
+ s+=asp(0,'#A9B8D6',.25)+asp(-g,'#60A5FA',.7);const a0=(-g-90)*Math.PI/180;s+='<circle cx="'+(cx+R*0.75*Math.cos(a0)).toFixed(1)+'" cy="'+(cy+R*0.75*Math.sin(a0)).toFixed(1)+'" r="6" fill="#F87171"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#FBBF24"/>';
+ $("hgra").innerHTML=s;const p=360/n,ok=g>0&&Math.abs(g-Math.round(g/p)*p)<0.6;
+ $("hmsg").innerHTML=ok?"¡Coincide con la original! "+g+"° es múltiplo de 360° : "+n+" = "+nf(p,2)+"°.":"Busca el menor giro que la deja igual (la marca roja te dice cuánto giró)."}
+$("na").oninput=$("ga").oninput=he;he();
+</script>
+</body>
+</html>
