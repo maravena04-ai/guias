@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 22 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 22 · Probabilidad</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Ruletas, sorteos, códigos y encuestas: en todos se repite el mismo camino. Definir bien Ω, contar los casos favorables y revisar si conviene el complemento.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Diseña una ruleta de sectores iguales y gírala</h2>
+  <div class="ctl" id="rctl"></div>
+  <div class="dos"><svg id="rsv" class="fig" viewBox="0 0 300 260"></svg><div><p class="mono" id="rp"></p><button class="btnP" id="rg">Girar 100 veces</button><p class="mono" id="rres"></p></div></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Problema 1</span>
+  <h2>Un código al azar</h2>
+  <div class="pasos2">
+    <p class="big">Se forma al azar un código de 3 dígitos distintos usando 1, 2, 3 y 4. ¿Cuál es la probabilidad de que empiece con 4?</p>
+    <p class="paso">Casos posibles: 4 · 3 · 2 = 24 códigos.</p>
+    <p class="paso">Favorables: el primero es 4; quedan 3 · 2 = 6 formas de completar.</p>
+    <p class="paso">P = <span class='fr'><i>6</i><i>24</i></span> = <span class='fr'><i>1</i><i>4</i></span>. Con sentido: cada dígito tiene la misma opción de ir primero.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Problema 2</span>
+  <h2>Contar con un diagrama de Venn</h2>
+  <div class="pasos2">
+    <p class="big">En un curso de 40, 25 juegan fútbol, 15 básquetbol y 8 ambos. Si se elige uno al azar, ¿cuál es la probabilidad de que no juegue ninguno?</p>
+    <p class="paso">Juegan al menos uno: 25 + 15 − 8 = 32. Los 8 de ambos se habían contado dos veces.</p>
+    <p class="paso">No juegan ninguno: 40 − 32 = 8.</p>
+    <p class="paso">P = <span class='fr'><i>8</i><i>40</i></span> = <span class='fr'><i>1</i><i>5</i></span>.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+  <svg id="vsv" class="fig" viewBox="0 0 600 170"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una bolsa tiene 4 bolitas rojas y algunas azules. Si la probabilidad de sacar una roja es <span class='fr'><i>1</i><i>3</i></span>, ¿cuántas bolitas azules hay?</p>
+  <div class="quiz" data-exp="4 ÷ total = 1/3 → total = 12. Azules: 12 − 4 = 8." data-pista="Si 4 es un tercio del total, ¿cuál es el total?">
+    <button class="alt" data-k="0"><b>A)</b>12</button>
+    <button class="alt" data-k="1"><b>B)</b>8</button>
+    <button class="alt" data-k="0"><b>C)</b>3</button>
+    <button class="alt" data-k="0"><b>D)</b>9</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Se lanzan dos monedas. ¿Cuál es la probabilidad de obtener al menos una cara?</p>
+  <div class="quiz" data-exp="Ω = {CC, CS, SC, SS}. Solo SS no tiene cara: P = 1 − 1/4 = 3/4." data-pista="¿Qué resultado no tiene ninguna cara?">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>1</i><i>2</i></span></button>
+    <button class="alt" data-k="0"><b>B)</b><span class='fr'><i>2</i><i>3</i></span></button>
+    <button class="alt" data-k="1"><b>C)</b><span class='fr'><i>3</i><i>4</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>1</i><i>4</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una ruleta tiene 8 sectores iguales numerados del 1 al 8. ¿Cuál es la probabilidad de que la flecha se detenga en un número primo?</p>
+  <div class="quiz" data-exp="Primos entre 1 y 8: 2, 3, 5 y 7. El 1 no es primo. P = 4/8 = 1/2." data-pista="Recuerda: el 1 no es primo y el 2 sí.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>5</i><i>8</i></span></button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>1</i><i>2</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>3</i><i>8</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>1</i><i>4</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Cierre de la clase</span>
+  <h2>Lo que te llevas</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Ω</p><p>Lista completa; etapas sucesivas se multiplican.</p></div>
+    <div class="card"><p class="big">Laplace</p><p>Favorables ÷ posibles, si son equiprobables.</p></div>
+    <div class="card"><p class="big">Experimental</p><p>Muchas repeticiones: fr ≈ P.</p></div>
+    <div class="card"><p class="big">Atajos</p><p>Complemento para “al menos”; restar lo contado dos veces.</p></div>
+  </div>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+function pct(d,k){const o=[...d].sort((a,b)=>a-b),n=o.length,p=k*n/100;if(p>=n)return o[n-1];if(Math.abs(p-Math.round(p))<1e-9&&p>0)return (o[p-1]+o[p])/2;return o[Math.max(0,Math.ceil(p)-1)]}
+const cinco=d=>{const o=[...d].sort((a,b)=>a-b);return [o[0],pct(d,25),pct(d,50),pct(d,75),o[o.length-1]]};
+function escala(X,a,b,paso,y,dd){let s='<line x1="'+X(a)+'" y1="'+y+'" x2="'+X(b)+'" y2="'+y+'" stroke="#A9B8D6"/>';for(let t=a;t<=b+1e-9;t+=paso)s+='<line x1="'+X(t).toFixed(1)+'" y1="'+(y-4)+'" x2="'+X(t).toFixed(1)+'" y2="'+(y+4)+'" stroke="#A9B8D6"/><text x="'+X(t).toFixed(1)+'" y="'+(y+18)+'" fill="#A9B8D6" font-size="11" text-anchor="middle">'+nf(t,dd||0)+'</text>';return s}
+function caja(X,y,f,col,lab,h){h=h||40;const [a,q1,me,q3,b]=f.map(X);let s='<line x1="'+a+'" y1="'+y+'" x2="'+q1+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><line x1="'+q3+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<line x1="'+a+'" y1="'+(y-h/4)+'" x2="'+a+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/><line x1="'+b+'" y1="'+(y-h/4)+'" x2="'+b+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<rect x="'+q1+'" y="'+(y-h/2)+'" width="'+Math.max(0,q3-q1)+'" height="'+h+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><line x1="'+me+'" y1="'+(y-h/2)+'" x2="'+me+'" y2="'+(y+h/2)+'" stroke="#fff" stroke-width="3"/>';
+ if(lab)s+='<text x="'+(a-8)+'" y="'+(y+5)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+lab+'</text>';return s}
+
+const RN=["Rojo","Azul","Verde"],RC=['#F87171','#60A5FA','#34D399'],R0=[3,2,1];
+$("rctl").innerHTML=RN.map((n,i)=>'<label>'+n+' <input type="range" id="r'+i+'" min="0" max="6" value="'+R0[i]+'"><output id="or'+i+'"></output></label>').join("");
+function rV(){return RN.map((_,i)=>+$("r"+i).value)}
+function rD(){const v=rV(),n=v.reduce((a,b)=>a+b,0);v.forEach((x,i)=>$("or"+i).textContent=x);let s='',k=0;
+ if(!n){$("rsv").innerHTML='<text x="150" y="130" fill="#A9B8D6" text-anchor="middle">Agrega al menos un sector</text>';$("rp").innerHTML="";$("rres").innerHTML="";return}
+ v.forEach((x,i)=>{for(let j=0;j<x;j++){const a0=-Math.PI/2+2*Math.PI*k/n,a1=a0+2*Math.PI/n;k++;
+  s+=n===1?'<circle cx="150" cy="130" r="110" fill="'+RC[i]+'"/>':'<path d="M150,130 L'+(150+110*Math.cos(a0)).toFixed(1)+','+(130+110*Math.sin(a0)).toFixed(1)+' A110,110 0 '+(a1-a0>Math.PI?1:0)+' 1 '+(150+110*Math.cos(a1)).toFixed(1)+','+(130+110*Math.sin(a1)).toFixed(1)+' Z" fill="'+RC[i]+'" style="stroke:var(--bg1)" stroke-width="2"/>'}});
+ s+='<polygon points="150,12 142,0 158,0" fill="#fff"/>';$("rsv").innerHTML=s;
+ $("rp").innerHTML=RN.map((m,i)=>"P("+m.toLowerCase()+") = "+Fh(v[i],n)).join("<br>");$("rres").innerHTML=""}
+$("rg").onclick=()=>{const v=rV(),n=v.reduce((a,b)=>a+b,0);if(!n)return;const c=[0,0,0];for(let t=0;t<100;t++){let r=Math.floor(Math.random()*n);for(let i=0;i<3;i++){if(r<v[i]){c[i]++;break}r-=v[i]}}
+ $("rres").innerHTML="En 100 giros: "+RN.map((m,i)=>m.toLowerCase()+" "+c[i]).join(", ")+". Compara con 100 · P."};
+RN.forEach((_,i)=>$("r"+i).oninput=rD);rD();
+(function(){let s='<circle cx="240" cy="85" r="70" fill="#60A5FA" fill-opacity=".35" stroke="#60A5FA" stroke-width="2"/><circle cx="340" cy="85" r="70" fill="#F87171" fill-opacity=".35" stroke="#F87171" stroke-width="2"/>';
+ s+='<text x="210" y="90" fill="#fff" font-size="20" text-anchor="middle">17</text><text x="290" y="90" fill="#fff" font-size="20" text-anchor="middle">8</text><text x="370" y="90" fill="#fff" font-size="20" text-anchor="middle">7</text>';
+ s+='<text x="200" y="12" fill="#60A5FA" font-size="13" text-anchor="middle">Fútbol 25</text><text x="380" y="12" fill="#F87171" font-size="13" text-anchor="middle">Básquetbol 15</text><text x="520" y="150" fill="#FBBF24" font-size="15" text-anchor="middle">Ninguno: 8</text>';$("vsv").innerHTML=s})();
+</script>
+</body>
+</html>
