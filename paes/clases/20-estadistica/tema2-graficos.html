@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 20 · Tema 2 · Gráficos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 20 · Tablas y gráficos</span>
+  <h1>Tema 2<br>Gráficos: barras, circulares, histogramas y líneas</h1>
+  <p>Un gráfico es una tabla que se lee con los ojos. Cada tipo responde mejor una pregunta distinta: cuál es mayor, qué parte del total, cómo se reparten los datos o cómo cambian en el tiempo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Deporte favorito de 40 estudiantes: los mismos datos, dos miradas</h2>
+  <div class="ctl"><button class="btnP" id="gb">Barras</button><button class="btnG" id="gc">Circular</button></div>
+  <svg id="gsv" class="fig" viewBox="0 0 600 260"></svg>
+  <p id="gtx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Del porcentaje al ángulo del sector</h2>
+  <div class="ctl"><label>Porcentaje <input type="range" id="pp" min="0" max="100" step="5" value="25"><output id="opp"></output></label></div>
+  <svg id="psv" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono" id="ptx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Histograma</span>
+  <h2>Estatura de 30 estudiantes (cm), por intervalos</h2>
+  <svg id="hsv" class="fig" viewBox="0 0 600 260"></svg>
+  <p>Las barras van juntas porque los intervalos son continuos: [150, 155) incluye 150 y no incluye 155. El ancho es el intervalo y la altura, su frecuencia.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Gráfico de líneas</span>
+  <h2>Visitas diarias a un sitio web</h2>
+  <svg id="lsv" class="fig" viewBox="0 0 600 260"></svg>
+  <p>La línea muestra cómo cambia algo en el tiempo. Lo que se mira es la inclinación: el mayor aumento fue de miércoles a jueves (+50) y la mayor baja, de jueves a viernes (−20).</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cuál usar</span>
+  <h2>Cada gráfico, una pregunta</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Barras</p><p>Comparar categorías: ¿cuál es mayor?</p></div>
+    <div class="card"><p class="big">Circular</p><p>Partes de un todo: ángulo = fr · 360°.</p></div>
+    <div class="card"><p class="big">Histograma</p><p>Datos numéricos agrupados en intervalos.</p></div>
+    <div class="card"><p class="big">Líneas</p><p>Evolución en el tiempo: subidas y bajadas.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Ida y vuelta entre ángulo y frecuencia</h2>
+  <div class="pasos2">
+    <p class="big">En un gráfico circular de 60 estudiantes, un sector mide 90°.</p>
+    <p class="paso">90° es <span class='fr'><i>90</i><i>360</i></span> = <span class='fr'><i>1</i><i>4</i></span> del círculo.</p>
+    <p class="paso">Un cuarto de 60 es 15 estudiantes.</p>
+    <p class="paso">Al revés: 12 estudiantes son <span class='fr'><i>12</i><i>60</i></span> = 0,2 del total, y 0,2 · 360° = 72°.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Un sector de 30 % mide 30°</span><span class="r">✗ Mide 0,3 · 360° = 108°.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Separar las barras de un histograma</span><span class="r">✗ Van juntas: los intervalos se tocan.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Líneas para el deporte favorito</span><span class="r">✗ Las categorías no tienen orden en el tiempo: se usan barras.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Según el histograma de estaturas, ¿cuántos estudiantes miden menos de 160 cm?</p>
+  <div class="quiz" data-exp="Los intervalos bajo 160 son [150, 155) y [155, 160): 4 + 9 = 13." data-pista="Suma las barras que terminan en 160 o antes.">
+    <button class="alt" data-k="0"><b>A)</b>9</button>
+    <button class="alt" data-k="1"><b>B)</b>13</button>
+    <button class="alt" data-k="0"><b>C)</b>25</button>
+    <button class="alt" data-k="0"><b>D)</b>12</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un gráfico circular, un sector mide 72°. ¿Qué porcentaje del total representa?</p>
+  <div class="quiz" data-exp="<span class='fr'><i>72</i><i>360</i></span> = <span class='fr'><i>1</i><i>5</i></span> = 0,2, es decir, 20 %." data-pista="Divide el ángulo por 360°.">
+    <button class="alt" data-k="0"><b>A)</b>72 %</button>
+    <button class="alt" data-k="0"><b>B)</b>36 %</button>
+    <button class="alt" data-k="1"><b>C)</b>20 %</button>
+    <button class="alt" data-k="0"><b>D)</b>25 %</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Barras comparan; el circular muestra partes del todo.</p></div>
+    <div class="card"><p class="big">2</p><p>Ángulo = fr · 360°, y fr = ángulo ÷ 360°.</p></div>
+    <div class="card"><p class="big">3</p><p>Histograma: barras juntas. Líneas: cambio en el tiempo.</p></div>
+  </div>
+  <p>Siguiente tema: media, moda y mediana.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+
+const DV=[14,8,6,4,8],DN=["Fútbol","Básquet","Vóleibol","Tenis","Otro"];
+function leyenda(){let s='';DN.forEach((n,i)=>s+='<rect x="470" y="'+(40+i*34)+'" width="16" height="16" fill="'+COL[i]+'"/><text x="494" y="'+(53+i*34)+'" fill="#fff" font-size="14">'+n+' ('+DV[i]+')</text>');return s}
+function gB(){$("gsv").innerHTML=barras(DV,DN,{max:16,paso:4});$("gtx").innerHTML="Las barras responden de un vistazo: fútbol es el favorito y tenis el menos elegido. Básquet y Otro empatan.";$("gb").className="btnP";$("gc").className="btnG"}
+function gC(){$("gsv").innerHTML=pie(220,130,115,DV,x=>nf(100*x/40,1)+"%")+leyenda();$("gtx").innerHTML="El circular muestra el peso de cada uno en el total: fútbol es 35 %, un sector de 0,35 · 360° = 126°.";$("gc").className="btnP";$("gb").className="btnG"}
+$("gb").onclick=gB;$("gc").onclick=gC;gB();
+function pP(){const p=+$("pp").value;$("opp").textContent=p+" %";$("psv").innerHTML=pie(300,130,110,[p,100-p],null)+(p&&p<100?'':'');$("ptx").innerHTML="fr = "+nf(p/100,2)+"  →  ángulo = "+nf(p/100,2)+" · 360° = "+nf(3.6*p,1)+"°"}
+$("pp").oninput=pP;pP();
+$("hsv").innerHTML=barras([4,9,12,5],[],{max:14,paso:2,junto:true,col:'#60A5FA',bordes:[150,155,160,165,170].map(String)});
+$("lsv").innerHTML=lineas([120,150,140,190,170],["Lun","Mar","Mié","Jue","Vie"],{max:200,paso:50});
+</script>
+</body>
+</html>

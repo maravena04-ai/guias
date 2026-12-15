@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 20 · Tema 3 · Media, moda y mediana</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 20 · Tablas y gráficos</span>
+  <h1>Tema 3<br>Media, moda y mediana</h1>
+  <p>Son tres maneras de resumir un grupo de datos con un solo número. Cada una mira algo distinto, y saber cuál elegir es tan importante como saber calcularla.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Mueve los 5 datos y observa las tres medidas</h2>
+  <div class="ctl" id="mctl"></div>
+  <svg id="msv" class="fig" viewBox="0 0 600 200"></svg>
+  <p class="mono" id="mtx"></p>
+  <p>Prueba: lleva el último dato a 20. La media se arrastra hacia él; la mediana casi no se entera.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las definiciones</span>
+  <h2>Tres resúmenes, tres preguntas</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Media</p><p>Suma de datos ÷ n. Es el punto de equilibrio de la balanza.</p></div>
+    <div class="card"><p class="big">Mediana</p><p>El dato central una vez ordenados. Con n par, el promedio de los dos centrales.</p></div>
+    <div class="card"><p class="big">Moda</p><p>El dato que más se repite. Puede haber más de una, o ninguna.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Las tres medidas desde una tabla</h2>
+  <table class="t"><tr><th>Mascotas x</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>f</th><td>3</td><td>5</td><td>8</td><td>4</td></tr><tr><th>F</th><td>3</td><td>8</td><td>16</td><td>20</td></tr></table>
+  <div class="pasos2">
+    <p class="paso">Media: (1·3 + 2·5 + 3·8 + 4·4) ÷ 20 = <span class='fr'><i>53</i><i>20</i></span> = 2,65.</p>
+    <p class="paso">Mediana: n = 20 es par, así que se miran los datos 10.° y 11.°. F pasa de 8 a 16 en x = 3: ambos valen 3, la mediana es 3.</p>
+    <p class="paso">Moda: la mayor f es 8, en x = 3. La moda es 3.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">¿Verdadero?</span>
+  <h2>¿Qué pasa con la media si cambio los datos?</h2>
+  <div class="sino" data-r="Sí" data-por="Cada dato sube 5, la suma sube 5n y la media sube 5."><span class="q">Sumar 5 a cada dato aumenta la media en 5.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="El orden no cambia y el dato central se duplica."><span class="q">Duplicar cada dato duplica la mediana.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="La media de 1, 2 y 6 es 3, y 3 no está en la lista."><span class="q">La media siempre es uno de los datos.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="En 2, 4, 6, 100 la mediana es 5 y la media es 28."><span class="q">Un dato muy grande mueve igual la media y la mediana.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Mediana de 7, 2, 9, 4, 5 = 9</span><span class="r">✗ Primero se ordena: 2, 4, 5, 7, 9. La mediana es 5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Moda de la tabla = 8</span><span class="r">✗ 8 es la frecuencia. La moda es el dato: 3 mascotas.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Media de la tabla = (1 + 2 + 3 + 4) ÷ 4</span><span class="r">✗ Cada dato pesa según su f: se divide por 20, no por 4.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Para los datos 3, 8, 5, 8, 2, 6, ¿cuál afirmación es verdadera?</p>
+  <div class="quiz" data-exp="Ordenados: 2, 3, 5, 6, 8, 8. Mediana = (5 + 6) ÷ 2 = 5,5. Moda = 8. Media = 32 ÷ 6 ≈ 5,33, que es menor que la mediana." data-pista="Ordena primero; son 6 datos, así que la mediana usa los dos centrales.">
+    <button class="alt" data-k="0"><b>A)</b>La mediana es 5.</button>
+    <button class="alt" data-k="0"><b>B)</b>La media es mayor que la mediana.</button>
+    <button class="alt" data-k="1"><b>C)</b>La moda es mayor que la mediana.</button>
+    <button class="alt" data-k="0"><b>D)</b>La media es 6.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Las cuatro primeras notas de Sofía promedian 5,5. ¿Qué nota necesita en la quinta para que su promedio final sea 5,8?</p>
+  <div class="quiz" data-exp="Suma necesaria: 5 · 5,8 = 29. Ya tiene 4 · 5,5 = 22. Le falta 29 − 22 = 7,0." data-pista="Trabaja con sumas: media · n = suma.">
+    <button class="alt" data-k="0"><b>A)</b>6,1</button>
+    <button class="alt" data-k="1"><b>B)</b>7,0</button>
+    <button class="alt" data-k="0"><b>C)</b>5,8</button>
+    <button class="alt" data-k="0"><b>D)</b>6,5</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Media = suma ÷ n. Media · n = suma: así se resuelven los “¿qué nota necesito?”.</p></div>
+    <div class="card"><p class="big">2</p><p>Mediana: ordenar primero. Resiste los datos extremos.</p></div>
+    <div class="card"><p class="big">3</p><p>Moda: el dato, no su frecuencia.</p></div>
+  </div>
+  <p>Siguiente tema: interpretación crítica de gráficos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+
+const MI=[4,6,7,7,9];$("mctl").innerHTML=MI.map((v,i)=>'<label>d'+(i+1)+' <input type="range" id="m'+i+'" min="0" max="20" value="'+v+'"><output id="om'+i+'"></output></label>').join("");
+function mD(){const d=MI.map((_,i)=>+$("m"+i).value);d.forEach((v,i)=>$("om"+i).textContent=v);const o=[...d].sort((a,b)=>a-b),me=d.reduce((a,b)=>a+b,0)/5,md=o[2];
+ const c={};d.forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(...Object.values(c)),mo=mx>1?Object.keys(c).filter(k=>c[k]===mx).map(Number).sort((a,b)=>a-b):[];
+ const X=x=>40+x*26;let s='<line x1="30" y1="140" x2="570" y2="140" stroke="#A9B8D6" stroke-width="2"/>';for(let i=0;i<=20;i+=2)s+='<line x1="'+X(i)+'" y1="135" x2="'+X(i)+'" y2="145" stroke="#A9B8D6"/><text x="'+X(i)+'" y="160" fill="#A9B8D6" font-size="11" text-anchor="middle">'+i+'</text>';
+ const k={};d.forEach(v=>{k[v]=(k[v]||0)+1;s+='<circle cx="'+X(v)+'" cy="'+(140-14-(k[v]-1)*22)+'" r="9" fill="'+(mo.includes(v)?'#34D399':'#60A5FA')+'"/>'});
+ s+='<polygon points="'+X(me)+',142 '+(X(me)-10)+',162 '+(X(me)+10)+',162" fill="#FBBF24"/><text x="'+X(me)+'" y="180" fill="#FBBF24" font-size="12" text-anchor="middle">media</text>';
+ s+='<line x1="'+X(md)+'" y1="40" x2="'+X(md)+'" y2="140" stroke="#F87171" stroke-width="2" stroke-dasharray="5 4"/><text x="'+X(md)+'" y="34" fill="#F87171" font-size="12" text-anchor="middle">mediana</text>';
+ $("msv").innerHTML=s;$("mtx").innerHTML="Ordenados: "+o.join(", ")+" · media = "+nf(me,2)+" · mediana = "+md+" · moda = "+(mo.length?mo.join(" y "):"no hay")}
+MI.forEach((_,i)=>$("m"+i).oninput=mD);mD();
+</script>
+</body>
+</html>
