@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 8 · Tema 4 · Proporcionalidad en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 8 · Proporcionalidad</span>
+  <h1>Tema 4<br>Proporcionalidad en contexto</h1>
+  <p>Mapas, recetas, máquinas y obreros: en cada problema la pregunta clave es la misma. ¿Cuando una cantidad aumenta, la otra aumenta o disminuye en la misma proporción?</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Escalas</span>
+  <h2>Leer un mapa</h2>
+  <p>En escala 1 : 50.000, 1 cm del mapa son 50.000 cm reales, es decir, 500 m. Elige la escala y la medida en el mapa.</p>
+  <div class="ctl"><label>Escala 1 : <select id="esc"><option>10000</option><option>25000</option><option selected>50000</option><option>200000</option></select></label><label>Mapa (cm) <input type="range" id="ecm" min="1" max="12" value="3"><output id="oecm"></output></label></div>
+  <svg id="mapa" class="fig" viewBox="0 0 600 90"></svg>
+  <p class="big mono" id="eres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Recetas</span>
+  <h2>Agrandar o achicar una receta</h2>
+  <p>Un queque para 8 personas lleva 300 g de harina, 3 huevos y 200 g de azúcar. Elige para cuántas personas.</p>
+  <div class="ctl"><label>Personas <input type="range" id="rp" min="2" max="24" step="2" value="12"><output id="orp"></output></label></div>
+  <p class="big mono" id="rec"></p>
+  <p>El factor es personas : 8. Con huevos, el resultado puede no ser entero: en la vida real se redondea, en la PAES se responde lo que piden.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Proporcionalidad compuesta</span>
+  <h2>Más de dos variables a la vez</h2>
+  <div class="pasos2">
+    <p class="big">5 máquinas fabrican 400 piezas en 4 horas. ¿Cuántas piezas fabrican 8 máquinas en 6 horas?</p>
+    <p class="paso">Más máquinas, más piezas: directa. Más horas, más piezas: directa.</p>
+    <p class="paso">Una máquina en una hora: 400 : (5 · 4) = 20 piezas.</p>
+    <p class="paso big mono">8 · 6 · 20 = <span class="cero">960 piezas</span></p>
+    <p class="paso">Otra forma: 400 · <span class='fr'><i>8</i><i>5</i></span> · <span class='fr'><i>6</i><i>4</i></span> = 960. Cada razón corrige una variable.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Velocidad</span>
+  <h2>Mismo camino, distinta velocidad</h2>
+  <div class="pasos2">
+    <p class="big">A 60 km/h un viaje dura 3 horas. ¿Cuánto dura a 90 km/h?</p>
+    <p class="paso">Más velocidad, menos tiempo: inversa. 60 · 3 = 90 · t.</p>
+    <p class="paso big mono">t = 180 : 90 = <span class="cero">2 horas</span></p>
+    <p class="paso">El producto 180 es la distancia en kilómetros: la constante tiene un significado.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un mapa de escala 1 : 25.000, la distancia entre dos pueblos es 8 cm. ¿Cuál es la distancia real?</p>
+  <div class="quiz" data-exp="8 · 25.000 = 200.000 cm. Como 1 m = 100 cm, son 2.000 m = 2 km." data-pista="Multiplica por la escala y después convierte de centímetros a kilómetros (1 km = 100.000 cm).">
+    <button class="alt" data-k="0"><b>A)</b>200 m</button>
+    <button class="alt" data-k="1"><b>B)</b>2 km</button>
+    <button class="alt" data-k="0"><b>C)</b>20 km</button>
+    <button class="alt" data-k="0"><b>D)</b>3.125 m</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">4 obreros, trabajando 6 horas diarias, terminan una obra en 9 días. ¿En cuántos días la terminan 6 obreros trabajando 4 horas diarias?</p>
+  <div class="quiz" data-exp="La obra requiere 4 · 6 · 9 = 216 horas de trabajo. Ahora se hacen 6 · 4 = 24 horas por día: 216 : 24 = 9 días. Más obreros compensan exactamente las menos horas." data-pista="Calcula el total de horas de trabajo de la obra: obreros · horas por día · días.">
+    <button class="alt" data-k="0"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>13,5</button>
+    <button class="alt" data-k="1"><b>C)</b>9</button>
+    <button class="alt" data-k="0"><b>D)</b>4</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Escala 1 : n: lo real es n veces el mapa. Convierte unidades al final.</p></div>
+    <div class="card"><p class="big">2</p><p>En la compuesta, analiza cada variable por separado: directa o inversa.</p></div>
+    <div class="card"><p class="big">3</p><p>La constante suele tener significado: distancia, total de trabajo, precio unitario.</p></div>
+  </div>
+  <p>Siguiente clase: ecuaciones lineales.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function mapa(){const n=+$("esc").value,c=+$("ecm").value;$("oecm").textContent=c;const cm=n*c,m=cm/100;
+  let s='<line x1="30" y1="45" x2="'+(30+c*45)+'" y2="45" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>';
+  for(let i=0;i<=c;i++)s+='<line x1="'+(30+i*45)+'" y1="35" x2="'+(30+i*45)+'" y2="55" stroke="#fff"/>';
+  s+='<text x="30" y="80" font-size="12" style="fill:#A9B8D6">cada tramo = 1 cm = '+(n/100>=1000?nf(n/100000,2)+' km':nf(n/100,0)+' m')+'</text>';
+  $("mapa").innerHTML=s;$("eres").innerHTML=c+' cm · '+nf(n,0)+' = '+nf(cm,0)+' cm = <span class="cero">'+(m>=1000?nf(m/1000,2)+' km':nf(m,0)+' m')+'</span>'}
+$("esc").onchange=$("ecm").oninput=mapa;mapa();
+function rec(){const p=+$("rp").value;$("orp").textContent=p;const f=p/8;
+  $("rec").innerHTML='Factor '+Fh(p,8)+': <span class="cero">'+nf(300*f,1)+' g harina, '+nf(3*f,2)+' huevos, '+nf(200*f,1)+' g azúcar</span>'}
+$("rp").oninput=rec;rec();
+</script>
+</body>
+</html>

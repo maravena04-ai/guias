@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 8 · Tema 1 · Razones y proporciones</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 8 · Proporcionalidad</span>
+  <h1>Tema 1<br>Razones y proporciones</h1>
+  <p>Una razón compara dos cantidades por cociente. Una proporción dice que dos razones son iguales. Con estas dos ideas se reparte dinero, se agranda una receta y se lee un mapa.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>La razón entre dos grupos</h2>
+  <p>Mueve las cantidades. La razón se simplifica como una fracción, pero cuidado: no es la fracción del total.</p>
+  <div class="ctl"><label>Mujeres <input type="range" id="rm" min="1" max="24" value="18"><output id="orm"></output></label><label>Hombres <input type="range" id="rh" min="1" max="24" value="12"><output id="orh"></output></label></div>
+  <svg id="pun" class="fig" viewBox="0 0 600 110"></svg>
+  <p class="big mono" id="rres"></p>
+  <p id="rres2"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Proporción</span>
+  <h2>Dos razones iguales: el producto cruzado</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>3</i><i>5</i></span> = <span class='fr'><i>x</i><i>40</i></span></p>
+    <p class="paso">En una proporción, el producto de los extremos es igual al de los medios: 3 · 40 = 5 · x.</p>
+    <p class="paso big mono">5x = 120 &nbsp;⇒&nbsp; <span class="cero">x = 24</span></p>
+    <p class="paso">Otra forma: de 5 a 40 se multiplica por 8; entonces x = 3 · 8 = 24. Dos caminos, mismo resultado.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Repartir</span>
+  <h2>Repartir en una razón dada</h2>
+  <p>Elige un reparto. La razón dice en cuántas partes iguales se divide el total.</p>
+  <div class="ctl" id="selrep"></div>
+  <svg id="barra" class="fig" viewBox="0 0 600 120"></svg>
+  <p class="big mono" id="repres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“Si x : y = 2 : 3, entonces x = 2”</span><span class="r">✗ Solo dice que x es a y como 2 es a 3. Pueden ser 10 y 15, 4 y 6…</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Mujeres : hombres = 3 : 2, entonces <span class='fr'><i>3</i><i>2</i></span> del curso son mujeres”</span><span class="r">✗ Son 3 de cada 5: <span class='fr'><i>3</i><i>5</i></span> del curso.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“La razón entre 50 cm y 2 m es 25”</span><span class="r">✗ Iguala unidades: 50 : 200 = 1 : 4.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Dos hermanos se reparten $45.000 en la razón 2 : 7. ¿Cuánto recibe el que obtiene más?</p>
+  <div class="quiz" data-exp="Son 2 + 7 = 9 partes. Cada parte vale 45.000 : 9 = $5.000. El mayor recibe 7 · 5.000 = $35.000." data-pista="Suma los términos de la razón para saber en cuántas partes iguales se divide el dinero.">
+    <button class="alt" data-k="0"><b>A)</b>$10.000</button>
+    <button class="alt" data-k="0"><b>B)</b>$31.500</button>
+    <button class="alt" data-k="1"><b>C)</b>$35.000</button>
+    <button class="alt" data-k="0"><b>D)</b>$22.500</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a : b = 3 : 4 y b : c = 2 : 5, ¿cuál es la razón a : c?</p>
+  <div class="quiz" data-exp="Iguala el término común b: a : b = 3 : 4 y b : c = 4 : 10. Entonces a : b : c = 3 : 4 : 10 y a : c = 3 : 10. También: (a/b)·(b/c) = (3/4)·(2/5) = 6/20 = 3/10." data-pista="b aparece en las dos razones: amplifica para que b tenga el mismo número en ambas.">
+    <button class="alt" data-k="0"><b>A)</b>3 : 5</button>
+    <button class="alt" data-k="1"><b>B)</b>3 : 10</button>
+    <button class="alt" data-k="0"><b>C)</b>15 : 8</button>
+    <button class="alt" data-k="0"><b>D)</b>6 : 5</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>a : b compara dos partes; a : (a + b) compara una parte con el total.</p></div>
+    <div class="card"><p class="big">2</p><p>En una proporción, extremos por extremos igual a medios por medios.</p></div>
+    <div class="card"><p class="big">3</p><p>Para repartir, suma las partes de la razón y divide el total.</p></div>
+  </div>
+  <p>Siguiente tema: proporcionalidad directa.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function rz(){const m=+$("rm").value,h=+$("rh").value;$("orm").textContent=m;$("orh").textContent=h;const g=mcdA(m,h);
+  let s='';const g0=mcdA(m,h),n=m+h,w=Math.min(22,560/n);for(let i=0;i<n;i++)s+='<circle cx="'+(20+w/2+i*w)+'" cy="40" r="'+(w/2-2)+'" fill="'+((i%(n/g0))<m/g0?'#F87171':'#60A5FA')+'"/>';
+  if(g>1){const p=n/g;for(let j=1;j<g;j++){const x=20+j*p*w;s+='<line x1="'+x+'" y1="15" x2="'+x+'" y2="65" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3"/>'}}
+  s+='<text x="20" y="95" font-size="13" style="fill:#A9B8D6">'+(g>1?g+' grupos iguales de '+m/g+' mujeres y '+h/g+' hombres':'No hay grupos iguales más chicos')+'</text>';
+  $("pun").innerHTML=s;$("rres").innerHTML=m+' : '+h+' = <span class="cero">'+m/g+' : '+h/g+'</span>';
+  $("rres2").innerHTML='Fracción de mujeres en el curso: '+Fh(m,n)+' (no '+Fh(m,h)+').'}
+$("rm").oninput=$("rh").oninput=rz;rz();
+const REP=[[60,[3,2]],[45000,[2,7]],[200,[2,3,5]],[840,[1,2,4]]];const cR=["#F87171","#60A5FA","#FBBF24","#2DD4BF"];
+function rep(i){const [T,r]=REP[i],S=r.reduce((a,b)=>a+b),u=T/S,w=540/S;let s='',x=30;
+  r.forEach((k,j)=>{for(let t=0;t<k;t++){s+='<rect x="'+x+'" y="20" width="'+(w-2)+'" height="40" fill="'+cR[j]+'" opacity=".75"/>';x+=w}});
+  s+='<text x="300" y="90" text-anchor="middle" font-size="14" style="fill:#A9B8D6">'+S+' partes iguales de '+nf(u,0)+' cada una</text>';
+  $("barra").innerHTML=s;$("repres").innerHTML='Repartir '+nf(T,0)+' en '+r.join(' : ')+' → <span class="cero">'+r.map(k=>nf(k*u,0)).join(', ')+'</span>'}
+$("selrep").innerHTML=REP.map(([T,r],i)=>'<button class="btnG" data-i="'+i+'">'+nf(T,0)+' en '+r.join(' : ')+'</button>').join(' ');
+$("selrep").querySelectorAll("button").forEach(b=>b.onclick=()=>rep(+b.dataset.i));rep(0);
+</script>
+</body>
+</html>
