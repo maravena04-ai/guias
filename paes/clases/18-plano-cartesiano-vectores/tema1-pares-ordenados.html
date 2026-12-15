@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 18 · Tema 1 · Puntos y pares ordenados</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 18 · Plano cartesiano</span>
+  <h1>Tema 1<br>Puntos y pares ordenados</h1>
+  <p>Dos rectas numéricas perpendiculares bastan para ubicar cualquier punto con dos números. El orden importa: primero se avanza en horizontal, después en vertical.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Mueve el punto P(x, y)</h2>
+  <div class="ctl"><label>x <input type="range" id="px" min="-12" max="12" value="3"><output id="opx"></output></label><label>y <input type="range" id="py" min="-5" max="5" value="2"><output id="opy"></output></label></div>
+  <svg id="pgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono big" id="pout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cuadrantes</span>
+  <h2>Los signos dicen dónde está</h2>
+  <div class="grid">
+    <div class="card"><p class="big">I (+, +)</p><p>Arriba a la derecha.</p></div>
+    <div class="card"><p class="big">II (−, +)</p><p>Arriba a la izquierda.</p></div>
+    <div class="card"><p class="big">III (−, −)</p><p>Abajo a la izquierda.</p></div>
+    <div class="card"><p class="big">IV (+, −)</p><p>Abajo a la derecha.</p></div>
+  </div>
+  <p>Un punto con una coordenada 0 está sobre un eje y no pertenece a ningún cuadrante.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Simetrías rápidas</span>
+  <h2>El reflejo de P(4, −2)</h2>
+  <div class="grid">
+    <button class="flip"><span>Respecto del eje x</span><span class="r">Cambia el signo de y: (4, 2).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Respecto del eje y</span><span class="r">Cambia el signo de x: (−4, −2).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Respecto del origen</span><span class="r">Cambian los dos: (−4, 2).</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Ubicar (2, 5) subiendo 2 y avanzando 5</span><span class="r">✗ Primero x (horizontal), después y (vertical).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“(0, 3) está en el cuadrante I”</span><span class="r">✗ Está sobre el eje y: no pertenece a ningún cuadrante.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Reflejo en el eje x: cambiar el signo de x</span><span class="r">✗ Reflejar en el eje x cambia la altura: el signo de y.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿En qué cuadrante está el punto (−3, 5)?</p>
+  <div class="quiz" data-exp="x negativa (izquierda) e y positiva (arriba): cuadrante II." data-pista="Mira el signo de cada coordenada.">
+    <button class="alt" data-k="0"><b>A)</b>I</button>
+    <button class="alt" data-k="1"><b>B)</b>II</button>
+    <button class="alt" data-k="0"><b>C)</b>III</button>
+    <button class="alt" data-k="0"><b>D)</b>IV</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el simétrico de (4, −2) respecto del eje y?</p>
+  <div class="quiz" data-exp="Respecto del eje y cambia solo el signo de x: (−4, −2)." data-pista="El espejo es el eje vertical: la altura no cambia.">
+    <button class="alt" data-k="0"><b>A)</b>(4, 2)</button>
+    <button class="alt" data-k="0"><b>B)</b>(−4, 2)</button>
+    <button class="alt" data-k="0"><b>C)</b>(2, −4)</button>
+    <button class="alt" data-k="1"><b>D)</b>(−4, −2)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>(x, y): primero horizontal, luego vertical.</p></div>
+    <div class="card"><p class="big">2</p><p>Los signos indican el cuadrante.</p></div>
+    <div class="card"><p class="big">3</p><p>Espejo en el eje x cambia y; en el eje y cambia x.</p></div>
+  </div>
+  <p>Siguiente tema: distancia y punto medio.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+
+function pu(){const x=+$("px").value,y=+$("py").value;$("opx").textContent=sg(x);$("opy").textContent=sg(y);const {X,Y,s:s0}=plano(20,14,6);let s=s0;
+ s+='<line x1="'+X(x)+'" y1="'+Y(0)+'" x2="'+X(x)+'" y2="'+Y(y)+'" stroke="#FBBF24" stroke-dasharray="4 3"/><line x1="'+X(0)+'" y1="'+Y(y)+'" x2="'+X(x)+'" y2="'+Y(y)+'" stroke="#FBBF24" stroke-dasharray="4 3"/>';
+ s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="7" fill="#F87171" stroke="#fff" stroke-width="2"/>';$("pgra").innerHTML=s;
+ const q=x>0&&y>0?"cuadrante I":x<0&&y>0?"cuadrante II":x<0&&y<0?"cuadrante III":x>0&&y<0?"cuadrante IV":(x===0&&y===0?"el origen":"sobre un eje");
+ $("pout").innerHTML="P("+sg(x)+", "+sg(y)+"): "+q}
+$("px").oninput=$("py").oninput=pu;pu();
+</script>
+</body>
+</html>
