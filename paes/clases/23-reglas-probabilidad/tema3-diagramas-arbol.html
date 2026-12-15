@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 23 · Tema 3 · Diagramas de árbol</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 23 · Reglas de probabilidad</span>
+  <h1>Tema 3<br>Diagramas de árbol</h1>
+  <p>El árbol junta las dos reglas en un dibujo. A lo largo de una rama se multiplica: “esto y luego esto”. Entre ramas distintas se suma: “este camino o este otro”.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Dos extracciones sin reposición. Elige el evento</h2>
+  <div class="ctl"><label>Rojas <input type="range" id="tr" min="1" max="6" value="4"><output id="otr"></output></label><label>Azules <input type="range" id="ta" min="1" max="6" value="2"><output id="ota"></output></label></div>
+  <div class="ctl" id="tev"></div>
+  <svg id="asv" class="fig" viewBox="0 0 600 250"></svg>
+  <p class="mono" id="atx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las dos reglas del árbol</span>
+  <h2>Multiplicar a lo largo, sumar a lo ancho</h2>
+  <div class="grid">
+    <div class="card"><p class="big">En cada nudo</p><p>Las ramas que salen suman 1.</p></div>
+    <div class="card"><p class="big">Un camino</p><p>Su probabilidad es el producto de sus ramas.</p></div>
+    <div class="card"><p class="big">Un evento</p><p>Se suman los caminos que lo cumplen.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Tres monedas: exactamente dos caras</h2>
+  <div class="pasos2">
+    <p class="paso">Cada camino tiene probabilidad <span class='fr'><i>1</i><i>2</i></span> · <span class='fr'><i>1</i><i>2</i></span> · <span class='fr'><i>1</i><i>2</i></span> = <span class='fr'><i>1</i><i>8</i></span>.</p>
+    <p class="paso">Caminos con exactamente dos caras: CCS, CSC y SCC.</p>
+    <p class="paso">P = <span class='fr'><i>1</i><i>8</i></span> + <span class='fr'><i>1</i><i>8</i></span> + <span class='fr'><i>1</i><i>8</i></span> = <span class='fr'><i>3</i><i>8</i></span>.</p>
+    <p class="paso">El error típico es contar solo CCS y responder <span class='fr'><i>1</i><i>8</i></span>: el orden genera caminos distintos.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Contar un solo camino para “una de cada”</span><span class="r">✗ Roja-azul y azul-roja son dos caminos: se suman.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sumar las ramas de un mismo camino</span><span class="r">✗ A lo largo se multiplica; se suma solo entre caminos.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Ramas de un nudo que suman 0,9</span><span class="r">✗ Falta una rama: desde cada nudo las probabilidades suman 1.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una urna tiene 4 bolitas rojas y 2 azules. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de obtener una de cada color?</p>
+  <div class="quiz" data-exp="Roja y luego azul: <span class='fr'><i>4</i><i>6</i></span> · <span class='fr'><i>2</i><i>5</i></span> = <span class='fr'><i>8</i><i>30</i></span>. Azul y luego roja: <span class='fr'><i>2</i><i>6</i></span> · <span class='fr'><i>4</i><i>5</i></span> = <span class='fr'><i>8</i><i>30</i></span>. Total: <span class='fr'><i>16</i><i>30</i></span> = <span class='fr'><i>8</i><i>15</i></span>." data-pista="Hay dos caminos: roja-azul y azul-roja.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>4</i><i>15</i></span></button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>8</i><i>15</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>4</i><i>9</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>2</i><i>5</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una jugadora convierte cada penal con probabilidad 0,7, de forma independiente. Si patea dos penales, ¿cuál es la probabilidad de que convierta al menos uno?</p>
+  <div class="quiz" data-exp="El único camino sin goles es fallar y fallar: 0,3 · 0,3 = 0,09. P(al menos uno) = 1 − 0,09 = 0,91." data-pista="El complemento de “al menos uno” es “ninguno”.">
+    <button class="alt" data-k="0"><b>A)</b>0,49</button>
+    <button class="alt" data-k="0"><b>B)</b>0,7</button>
+    <button class="alt" data-k="1"><b>C)</b>0,91</button>
+    <button class="alt" data-k="0"><b>D)</b>0,42</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>A lo largo de un camino: multiplicar.</p></div>
+    <div class="card"><p class="big">2</p><p>Entre caminos: sumar.</p></div>
+    <div class="card"><p class="big">3</p><p>“Al menos uno”: 1 − P(ninguno).</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+function pct(d,k){const o=[...d].sort((a,b)=>a-b),n=o.length,p=k*n/100;if(p>=n)return o[n-1];if(Math.abs(p-Math.round(p))<1e-9&&p>0)return (o[p-1]+o[p])/2;return o[Math.max(0,Math.ceil(p)-1)]}
+const cinco=d=>{const o=[...d].sort((a,b)=>a-b);return [o[0],pct(d,25),pct(d,50),pct(d,75),o[o.length-1]]};
+function escala(X,a,b,paso,y,dd){let s='<line x1="'+X(a)+'" y1="'+y+'" x2="'+X(b)+'" y2="'+y+'" stroke="#A9B8D6"/>';for(let t=a;t<=b+1e-9;t+=paso)s+='<line x1="'+X(t).toFixed(1)+'" y1="'+(y-4)+'" x2="'+X(t).toFixed(1)+'" y2="'+(y+4)+'" stroke="#A9B8D6"/><text x="'+X(t).toFixed(1)+'" y="'+(y+18)+'" fill="#A9B8D6" font-size="11" text-anchor="middle">'+nf(t,dd||0)+'</text>';return s}
+function caja(X,y,f,col,lab,h){h=h||40;const [a,q1,me,q3,b]=f.map(X);let s='<line x1="'+a+'" y1="'+y+'" x2="'+q1+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><line x1="'+q3+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<line x1="'+a+'" y1="'+(y-h/4)+'" x2="'+a+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/><line x1="'+b+'" y1="'+(y-h/4)+'" x2="'+b+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<rect x="'+q1+'" y="'+(y-h/2)+'" width="'+Math.max(0,q3-q1)+'" height="'+h+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><line x1="'+me+'" y1="'+(y-h/2)+'" x2="'+me+'" y2="'+(y+h/2)+'" stroke="#fff" stroke-width="3"/>';
+ if(lab)s+='<text x="'+(a-8)+'" y="'+(y+5)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+lab+'</text>';return s}
+
+const TE=[["Dos rojas",c=>c==="RR"],["Una de cada color",c=>c[0]!==c[1]],["Al menos una roja",c=>c.includes("R")],["Dos del mismo color",c=>c[0]===c[1]]];let te=1;
+$("tev").innerHTML=TE.map((e,i)=>'<button class="btnG" data-t="'+i+'">'+e[0]+'</button>').join("");
+function aD(){const r=+$("tr").value,a=+$("ta").value,n=r+a;$("otr").textContent=r;$("ota").textContent=a;let s='',num=0,den=n*(n-1),usa=[];
+ const col={R:'#F87171',A:'#60A5FA'},cnt={R:r,A:a},Y1={R:65,A:185};s+='<circle cx="30" cy="125" r="6" fill="#fff"/>';
+ ["R","A"].forEach(c1=>{const y1=Y1[c1];s+='<line x1="36" y1="125" x2="200" y2="'+y1+'" stroke="#A9B8D6"/><text x="110" y="'+((125+y1)/2-6)+'" fill="#fff" font-size="13" text-anchor="middle">'+cnt[c1]+'/'+n+'</text><circle cx="210" cy="'+y1+'" r="11" fill="'+col[c1]+'"/>';
+  ["R","A"].forEach((c2,j)=>{const y2=y1+(j?28:-28),k2=cnt[c2]-(c1===c2?1:0),c=c1+c2,ok=TE[te][1](c);
+   s+='<line x1="221" y1="'+y1+'" x2="388" y2="'+y2+'" stroke="'+(ok?'#FBBF24':'#A9B8D6')+'" stroke-width="'+(ok?3:1)+'"/><text x="300" y="'+((y1+y2)/2+(j?14:-6))+'" fill="#fff" font-size="12" text-anchor="middle">'+k2+'/'+(n-1)+'</text><circle cx="398" cy="'+y2+'" r="10" fill="'+col[c2]+'"/>';
+   const pr=cnt[c1]*k2;s+='<text x="418" y="'+(y2+5)+'" fill="'+(ok?'#FBBF24':'#A9B8D6')+'" font-size="14">'+c+' → '+pr+'/'+den+'</text>';if(ok){num+=pr;usa.push(pr+"/"+den)}})});
+ $("asv").innerHTML=s;$("atx").innerHTML="P("+TE[te][0].toLowerCase()+") = "+(usa.length?usa.join(" + ")+" = "+Fh(num,den):"0");document.querySelectorAll("[data-t]").forEach(b=>b.className=+b.dataset.t===te?"btnP":"btnG")}
+$("tr").oninput=$("ta").oninput=aD;document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{te=+b.dataset.t;aD()});aD();
+</script>
+</body>
+</html>
