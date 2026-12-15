@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 9 · Tema 3 · Planteamiento de ecuaciones</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 9 · Ecuaciones</span>
+  <h1>Tema 3<br>Planteamiento de ecuaciones</h1>
+  <p>Lo difícil de un problema no es resolver la ecuación: es escribirla. Un buen planteamiento tiene tres partes: elegir qué es x, traducir la frase y responder lo que se preguntó.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">El método</span>
+  <h2>Tres pasos que no fallan</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1. Nombrar</p><p>Escribe “x = …” con palabras. Expresa todo lo demás en función de x.</p></div>
+    <div class="card"><p class="big">2. Traducir</p><p>Busca la frase que dice “es igual a”: esa es la ecuación.</p></div>
+    <div class="card"><p class="big">3. Responder</p><p>Resuelve, comprueba en el enunciado y responde justo lo que se pregunta.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Consecutivos</span>
+  <h2>Tres números consecutivos suman 75</h2>
+  <div class="pasos2">
+    <p class="paso">Nombrar: x = el menor. Los otros: x + 1 y x + 2.</p>
+    <p class="paso big mono">x + (x + 1) + (x + 2) = 75 &nbsp;⇒&nbsp; 3x + 3 = 75 &nbsp;⇒&nbsp; x = 24</p>
+    <p class="paso">Responder: son <b>24, 25 y 26</b>.</p>
+    <p class="paso">Atajo: si x es el del medio, (x − 1) + x + (x + 1) = 3x = 75, así que x = 25. Elegir bien la incógnita simplifica la ecuación.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Edades</span>
+  <h2>Una tabla ordena el problema</h2>
+  <p>Un padre tiene el triple de la edad de su hijo. En 12 años más, tendrá el doble. ¿Qué edades tienen hoy?</p>
+  <table style="margin:auto;border-collapse:collapse;font-size:1.15em"><tr><th style="padding:.3em 1em"></th><th style="padding:.3em 1em;color:#60A5FA">Hoy</th><th style="padding:.3em 1em;color:#60A5FA">En 12 años</th></tr><tr><td style="padding:.3em 1em">Hijo</td><td style="padding:.3em 1em;text-align:center">x</td><td style="padding:.3em 1em;text-align:center">x + 12</td></tr><tr><td style="padding:.3em 1em">Padre</td><td style="padding:.3em 1em;text-align:center">3x</td><td style="padding:.3em 1em;text-align:center">3x + 12</td></tr></table>
+  <div class="pasos2">
+    <p class="paso big mono">3x + 12 = 2(x + 12) &nbsp;⇒&nbsp; 3x + 12 = 2x + 24 &nbsp;⇒&nbsp; x = 12</p>
+    <p class="paso">El hijo tiene <b>12</b> y el padre <b>36</b>. Comprueba: en 12 años, 24 y 48. ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Pienso un número…</h2>
+  <p>Piensa un número, súmale 5, multiplica por 2, resta 4 y divide por 2. Réstale el número que pensaste. Mueve el número y mira por qué siempre da 3.</p>
+  <div class="ctl"><label>Tu número <input type="range" id="pn" min="1" max="50" value="17"><output id="opn"></output></label></div>
+  <div id="ptab"></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos al traducir</h2>
+  <div class="grid">
+    <button class="flip"><span>“El doble de x, menos 3, es 7”: 2(x − 3) = 7</span><span class="r">✗ Primero el doble, después se resta: 2x − 3 = 7.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“A tiene 5 más que B”: A + 5 = B</span><span class="r">✗ A es el mayor: A = B + 5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Pregunta por el padre y se responde x = 12</span><span class="r">✗ x era el hijo. Responde lo que se preguntó: 36.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La suma de tres números pares consecutivos es 78. ¿Cuál es el mayor de ellos?</p>
+  <div class="quiz" data-exp="Pares consecutivos: x, x + 2, x + 4. Entonces 3x + 6 = 78 ⇒ x = 24. Los números son 24, 26 y 28, y el mayor es 28." data-pista="Los pares consecutivos se diferencian en 2, no en 1. Al final responde por el mayor.">
+    <button class="alt" data-k="0"><b>A)</b>24</button>
+    <button class="alt" data-k="0"><b>B)</b>26</button>
+    <button class="alt" data-k="0"><b>C)</b>30</button>
+    <button class="alt" data-k="1"><b>D)</b>28</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">“Si al triple de un número se le resta 8, se obtiene el doble de la suma entre el número y 5.” ¿Qué ecuación lo representa?</p>
+  <div class="quiz" data-exp="El triple de x menos 8: 3x − 8. El doble de la suma entre x y 5: 2(x + 5). Ecuación: 3x − 8 = 2(x + 5)." data-pista="“El doble de la suma” obliga a usar paréntesis.">
+    <button class="alt" data-k="0"><b>A)</b>3x − 8 = 2x + 5</button>
+    <button class="alt" data-k="0"><b>B)</b>3(x − 8) = 2(x + 5)</button>
+    <button class="alt" data-k="1"><b>C)</b>3x − 8 = 2(x + 5)</button>
+    <button class="alt" data-k="0"><b>D)</b>8 − 3x = 2(x + 5)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Escribe con palabras qué representa x.</p></div>
+    <div class="card"><p class="big">2</p><p>Una tabla ordena datos de “hoy” y “después”.</p></div>
+    <div class="card"><p class="big">3</p><p>Comprueba en el enunciado y responde lo que se pregunta.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function pn(){const n=+$("pn").value;$("opn").textContent=n;
+  const f=[['Piensa un número',n,'x'],['Súmale 5',n+5,'x + 5'],['Multiplica por 2',2*(n+5),'2x + 10'],['Resta 4',2*(n+5)-4,'2x + 6'],['Divide por 2',(2*(n+5)-4)/2,'x + 3'],['Resta tu número',3,'3']];
+  let t='<table style="margin:auto;border-collapse:collapse;font-size:1.05em"><tr><th style="padding:.25em .9em"></th><th style="padding:.25em .9em;color:#FBBF24">Con '+n+'</th><th style="padding:.25em .9em;color:#2DD4BF">Con x</th></tr>';
+  f.forEach(([a,b,c])=>t+='<tr><td style="padding:.2em .9em">'+a+'</td><td style="padding:.2em .9em;text-align:center">'+b+'</td><td style="padding:.2em .9em;text-align:center" class="mono">'+c+'</td></tr>');
+  $("ptab").innerHTML=t+'</table>'}
+$("pn").oninput=pn;pn();
+</script>
+</body>
+</html>
