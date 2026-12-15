@@ -35,11 +35,13 @@ for receta in sorted(glob.glob(os.path.join(RAIZ, "paes", "guias", os.environ.ge
     imgs = "".join(f'<img src="data:image/jpeg;base64,{base64.b64encode(open(f, "rb").read()).decode()}" alt="Página {i + 1}">'
                    for i, f in enumerate(sorted(glob.glob(tmp + "/p*.jpg"))))
     titulo = "Guía · Clase " + nombre.split("-clase-")[1].replace("-", ".")
+    num = nombre.split("-clase-")[1]
+    idx = int(num[2:]) - 1 if num.startswith("0-") else int(num) + 4  # posición de la clase en la pestaña PAES
     html = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{titulo}</title>
 <style>body{{margin:0;background:#E9EDF4;font-family:system-ui,sans-serif}}.bar{{position:sticky;top:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:#13306B;color:#fff}}
 .bar button{{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 18px;background:#2DD4BF;color:#04231F;cursor:pointer}}
 img{{display:block;width:100%;max-width:850px;margin:18px auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}}
 @media print{{.bar,.volver{{display:none}}body{{background:#fff}}img{{margin:0 auto;box-shadow:none;max-width:100%;page-break-after:always}}@page{{margin:0}}}}</style></head>
-<body><div class="bar"><a href="../../index.html#paes" style="color:#fff;font-weight:600;text-decoration:none;white-space:nowrap">← Volver</a><span>{titulo}</span><button onclick="window.print()">Imprimir o guardar PDF</button></div>{imgs}</body></html>'''
+<body><div class="bar"><a href="../../index.html#paes-{idx}" style="color:#fff;font-weight:600;text-decoration:none;white-space:nowrap">← Volver</a><span>{titulo}</span><button onclick="window.print()">Imprimir o guardar PDF</button></div>{imgs}</body></html>'''
     open(os.path.join(SAL, nombre + ".html"), "w", encoding="utf-8").write(html)
     print(nombre, paginas(pdf), "páginas (soluciones desde la página", str(paginas(est) + 1) + ")")
