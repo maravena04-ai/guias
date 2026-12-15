@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 15 · Tema 3 · Cálculo de lados</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 15 · Pitágoras</span>
+  <h1>Tema 3<br>Cálculo de lados</h1>
+  <p>Con dos lados de un triángulo rectángulo se obtiene el tercero. Lo único que cambia es si buscas la hipotenusa (se suma) o un cateto (se resta).</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos fórmulas, una idea</span>
+  <h2>Sumar o restar</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Hipotenusa</p><p class="mono big">c = √<span class='rad'>a² + b²</span></p></div>
+    <div class="card"><p class="big">Cateto</p><p class="mono big">a = √<span class='rad'>c² − b²</span></p></div>
+  </div>
+  <p>Comprobación rápida: la hipotenusa debe salir más larga que cada cateto.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Paso a paso</span>
+  <h2>Elige un caso</h2>
+  <div class="ctl" id="sels"></div>
+  <div id="spas" style="display:flex;flex-direction:column;gap:.45em;align-items:center"></div>
+  <button class="btnP" id="ssig">Siguiente paso</button>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos figuras clave</span>
+  <h2>Diagonal del cuadrado y altura del equilátero</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Cuadrado de lado ℓ</p><p class="mono">d² = ℓ² + ℓ² = 2ℓ² ⇒ d = ℓ√2</p><p>Lado 5: diagonal 5√2 ≈ 7,07.</p></div>
+    <div class="card"><p class="big">Equilátero de lado ℓ</p><p class="mono">h² = ℓ² − (<span class='fr'><i>ℓ</i><i>2</i></span>)² = <span class='fr'><i>3ℓ²</i><i>4</i></span> ⇒ h = <span class='fr'><i>ℓ√3</i><i>2</i></span></p><p>Lado 6: altura 3√3 ≈ 5,2.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Hipotenusa 13, cateto 5: “√(169 + 25)”</span><span class="r">✗ Para un cateto se resta: √(169 − 25) = 12.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>√(9 + 16) = “3 + 4 = 7”</span><span class="r">✗ La raíz no se reparte en una suma: √25 = 5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Altura del equilátero de lado 6 con cateto 6</span><span class="r">✗ La altura divide la base en mitades: el cateto es 3.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuánto mide la diagonal de un cuadrado de lado 5 cm?</p>
+  <div class="quiz" data-exp="d² = 25 + 25 = 50 ⇒ d = √50 = √(25 · 2) = 5√2 cm." data-pista="La diagonal es la hipotenusa de un triángulo con dos catetos de 5.">
+    <button class="alt" data-k="0"><b>A)</b>10 cm</button>
+    <button class="alt" data-k="0"><b>B)</b>25 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>√10 cm</button>
+    <button class="alt" data-k="1"><b>D)</b>5√2 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es la altura de un triángulo equilátero de lado 8 cm?</p>
+  <div class="quiz" data-exp="h² = 64 − 16 = 48 ⇒ h = √48 = √(16 · 3) = 4√3 cm." data-pista="La altura forma un triángulo rectángulo con hipotenusa 8 y cateto 4.">
+    <button class="alt" data-k="0"><b>A)</b>8√3 cm</button>
+    <button class="alt" data-k="1"><b>B)</b>4√3 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>4 cm</button>
+    <button class="alt" data-k="0"><b>D)</b>6 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Hipotenusa: suma de cuadrados. Cateto: resta.</p></div>
+    <div class="card"><p class="big">2</p><p>Simplifica la raíz: √50 = 5√2.</p></div>
+    <div class="card"><p class="big">3</p><p>Diagonal del cuadrado ℓ√2; altura del equilátero ℓ√3 : 2.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const SS=[
+ {t:'Hipotenusa con catetos 9 y 12',p:['c² = 9² + 12² = 81 + 144','c² = 225','c = √225 = <b>15</b>','Es el trío 3, 4, 5 multiplicado por 3.']},
+ {t:'Cateto con hipotenusa 13 y cateto 5',p:['a² = 13² − 5² = 169 − 25','a² = 144','a = √144 = <b>12</b>','Comprobación: 25 + 144 = 169 ✓']},
+ {t:'Hipotenusa con catetos 1 y 2',p:['c² = 1 + 4 = 5','c = <b>√5</b> ≈ 2,24','No siempre sale entero: se deja como raíz.']},
+ {t:'Cateto con hipotenusa 10 y cateto 6',p:['a² = 100 − 36 = 64','a = <b>8</b>','Es 3, 4, 5 multiplicado por 2: 6, 8, 10.']}];
+let si=0,sp=0;
+function sset(i){si=i;sp=0;$("spas").innerHTML='<p class="big">'+SS[i].t+'</p>';$("ssig").hidden=false}
+$("ssig").onclick=()=>{const E=SS[si];if(sp<E.p.length){$("spas").innerHTML+='<p class="mono" style="font-size:1.12em">'+E.p[sp]+'</p>';sp++}if(sp>=E.p.length)$("ssig").hidden=true};
+$("sels").innerHTML=SS.map((e,i)=>'<button class="btnG" data-i="'+i+'">'+e.t+'</button>').join(' ');
+$("sels").querySelectorAll("button").forEach(b=>b.onclick=()=>sset(+b.dataset.i));sset(0);
+</script>
+</body>
+</html>

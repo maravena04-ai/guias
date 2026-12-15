@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 15 · Tema 1 · El teorema de Pitágoras</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 15 · Pitágoras</span>
+  <h1>Tema 1<br>El teorema de Pitágoras</h1>
+  <p>En todo triángulo rectángulo, el cuadrado construido sobre la hipotenusa tiene exactamente la misma área que los dos cuadrados construidos sobre los catetos juntos. Es una de las ideas más antiguas y más usadas de la matemática.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las piezas</span>
+  <h2>Catetos e hipotenusa</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Catetos a y b</p><p>Los dos lados que forman el ángulo recto.</p></div>
+    <div class="card"><p class="big">Hipotenusa c</p><p>El lado opuesto al ángulo recto. Siempre es el más largo.</p></div>
+    <div class="card"><p class="big mono">a² + b² = c²</p><p>Solo vale en triángulos rectángulos.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Mira las áreas de los cuadrados</h2>
+  <div class="ctl"><label>a <input type="range" id="la" min="1" max="8" value="3"><output id="ola"></output></label><label>b <input type="range" id="lb" min="1" max="8" value="4"><output id="olb"></output></label></div>
+  <svg id="pgra" class="fig" viewBox="0 0 600 300"></svg>
+  <p class="mono big" id="pout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">El recíproco</span>
+  <h2>¿Es rectángulo? Compara c² con a² + b²</h2>
+  <div class="grid">
+    <div class="card"><p class="big">c² = a² + b²</p><p>Rectángulo. 6, 8, 10: 36 + 64 = 100.</p></div>
+    <div class="card"><p class="big">c² &lt; a² + b²</p><p>Acutángulo. 4, 5, 6: 36 &lt; 16 + 25.</p></div>
+    <div class="card"><p class="big">c² &gt; a² + b²</p><p>Obtusángulo. 2, 3, 4: 16 &gt; 4 + 9.</p></div>
+  </div>
+  <p>c es siempre el lado mayor.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Catetos 3 y 4: “c = 3 + 4 = 7”</span><span class="r">✗ Se suman los cuadrados: 9 + 16 = 25, y c = 5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>c² = 25 ⇒ “c = 25”</span><span class="r">✗ Falta sacar la raíz: c = 5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Usar a² + b² = c² con c un cateto</span><span class="r">✗ c es la hipotenusa: el lado frente al ángulo recto.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Los catetos de un triángulo rectángulo miden 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?</p>
+  <div class="quiz" data-exp="c² = 36 + 64 = 100 ⇒ c = 10 cm." data-pista="Suma los cuadrados de los catetos y luego saca la raíz.">
+    <button class="alt" data-k="0"><b>A)</b>14 cm</button>
+    <button class="alt" data-k="1"><b>B)</b>10 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>48 cm</button>
+    <button class="alt" data-k="0"><b>D)</b>100 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de estas ternas corresponde a los lados de un triángulo rectángulo?</p>
+  <div class="quiz" data-exp="25 + 144 = 169 = 13². En las otras: 16 + 25 ≠ 36, 4 + 9 ≠ 16 y 36 + 49 = 85 ≠ 81." data-pista="Compara el cuadrado del lado mayor con la suma de los cuadrados de los otros dos.">
+    <button class="alt" data-k="0"><b>A)</b>4, 5 y 6</button>
+    <button class="alt" data-k="0"><b>B)</b>2, 3 y 4</button>
+    <button class="alt" data-k="0"><b>C)</b>6, 7 y 9</button>
+    <button class="alt" data-k="1"><b>D)</b>5, 12 y 13</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>a² + b² = c², con c la hipotenusa.</p></div>
+    <div class="card"><p class="big">2</p><p>Se suman cuadrados, no lados.</p></div>
+    <div class="card"><p class="big">3</p><p>Al revés, sirve para saber si un triángulo es rectángulo.</p></div>
+  </div>
+  <p>Siguiente tema: tríos pitagóricos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function cuad(){const a=+$("la").value,b=+$("lb").value;$("ola").textContent=a;$("olb").textContent=b;
+ const k=Math.min(560/(a+2*b),280/(2*a+b)),X0=300-a*k/2,Y0=10+(a+b)*k;
+ const P=(x,y)=>(X0+x*k).toFixed(1)+','+(Y0-y*k).toFixed(1),poly=(pts,c)=>'<polygon points="'+pts.map(p=>P(p[0],p[1])).join(' ')+'" fill="'+c+'" fill-opacity=".45" stroke="#fff" stroke-width="1.5"/>';
+ let s=poly([[0,0],[a,0],[a,-a],[0,-a]],'#F87171')+poly([[0,0],[0,b],[-b,b],[-b,0]],'#60A5FA')+poly([[a,0],[0,b],[b,a+b],[a+b,a]],'#34D399')+poly([[0,0],[a,0],[0,b]],'#FBBF24');
+ const T=(x,y,t)=>{const p=P(x,y).split(',');return '<text x="'+p[0]+'" y="'+p[1]+'" fill="#fff" font-size="15" text-anchor="middle" dominant-baseline="middle">'+t+'</text>'};
+ s+=T(a/2,-a/2,a*a)+T(-b/2,b/2,b*b)+T((a+b)/2,(a+b)/2,a*a+b*b);$("pgra").innerHTML=s;
+ const c=Math.sqrt(a*a+b*b);$("pout").innerHTML=a*a+" + "+b*b+" = "+(a*a+b*b)+" ⇒ c = √"+(a*a+b*b)+(Number.isInteger(c)?" = "+c:" ≈ "+nf(c,2))}
+$("la").oninput=$("lb").oninput=cuad;cuad();
+</script>
+</body>
+</html>
