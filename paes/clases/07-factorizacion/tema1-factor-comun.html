@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 7 · Tema 1 · Factor común</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 7 · Factorización</span>
+  <h1>Tema 1<br>Factor común</h1>
+  <p>Factorizar es multiplicar al revés: transformar una suma en un producto. El primer paso, siempre, es buscar lo que todos los términos comparten.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>Un rectángulo, dos miradas</h2>
+  <p>El área 6x² + 10x es la suma de dos rectángulos de alto 2x. Juntos forman uno solo de base 3x + 5.</p>
+  <svg class="fig" viewBox="0 0 600 170">
+    <rect x="60" y="30" width="270" height="90" fill="rgba(96,165,250,.45)" stroke="#fff" stroke-width="2"/>
+    <rect x="330" y="30" width="150" height="90" fill="rgba(251,191,36,.45)" stroke="#fff" stroke-width="2"/>
+    <text x="195" y="82" text-anchor="middle" font-size="18" style="fill:#fff">6x²</text>
+    <text x="405" y="82" text-anchor="middle" font-size="18" style="fill:#fff">10x</text>
+    <text x="40" y="82" text-anchor="middle" font-size="16" style="fill:#F87171">2x</text>
+    <text x="195" y="145" text-anchor="middle" font-size="16" style="fill:#60A5FA">3x</text>
+    <text x="405" y="145" text-anchor="middle" font-size="16" style="fill:#FBBF24">5</text>
+    <text x="270" y="20" text-anchor="middle" font-size="15" style="fill:#2DD4BF">6x² + 10x = 2x(3x + 5)</text>
+  </svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Paso a paso</span>
+  <h2>Elige una expresión y factoriza</h2>
+  <div class="ctl" id="self"></div>
+  <div id="fpas" style="display:flex;flex-direction:column;gap:.5em;align-items:center"></div>
+  <button class="btnP" id="fsig">Siguiente paso</button>
+</section>
+
+<section class="sl">
+  <span class="tag">Factor común binomio</span>
+  <h2>Lo común puede ser un paréntesis entero</h2>
+  <div class="pasos2">
+    <p class="big mono">3x(a − b) + 5(a − b)</p>
+    <p class="paso">El factor común es (a − b), aunque tenga dos términos.</p>
+    <p class="paso big mono">= <span class="cero">(a − b)(3x + 5)</span></p>
+    <p class="paso">Truco: si ves (b − a) en vez de (a − b), saca un menos: (b − a) = −(a − b).</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Por agrupación</span>
+  <h2>Cuando no hay nada común a todos</h2>
+  <div class="pasos2">
+    <p class="big mono">x³ + 2x² − 3x − 6</p>
+    <p class="paso">Agrupa de a dos: (x³ + 2x²) + (−3x − 6).</p>
+    <p class="paso big mono">= x²(x + 2) − 3(x + 2)</p>
+    <p class="paso big mono">= <span class="cero">(x + 2)(x² − 3)</span></p>
+    <p class="paso">Si después de agrupar no aparece el mismo paréntesis, prueba otra agrupación.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“6x² + 3x = 3x(2x)”</span><span class="r">✗ Al sacar 3x del segundo término queda 1: 3x(2x + 1).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“4x + 8 = 4(x + 8)”</span><span class="r">✗ El 8 también se divide por 4: 4(x + 2).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“2x² + 4x = 2(x² + 2x)” y listo</span><span class="r">✗ Queda x común adentro. Lo completo es 2x(x + 2).</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es la factorización de 15x³y − 10x²y²?</p>
+  <div class="quiz" data-exp="MCD de 15 y 10 es 5; x con menor exponente: x²; y con menor exponente: y. Factor común 5x²y y queda 15x³y : 5x²y = 3x y 10x²y² : 5x²y = 2y. Resultado: 5x²y(3x − 2y)." data-pista="Busca el MCD de los coeficientes y cada letra con su menor exponente. Comprueba multiplicando.">
+    <button class="alt" data-k="1"><b>A)</b>5x²y(3x − 2y)</button>
+    <button class="alt" data-k="0"><b>B)</b>5x²y(3x − 10y)</button>
+    <button class="alt" data-k="0"><b>C)</b>5xy(3x − 2y)</button>
+    <button class="alt" data-k="0"><b>D)</b>15x²y(x − 10y)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si x − y = 4 y xy = 3, ¿cuál es el valor de x²y − xy²?</p>
+  <div class="quiz" data-exp="x²y − xy² = xy(x − y) = 3 · 4 = 12. No hace falta conocer x ni y." data-pista="Factoriza la expresión: aparecen justo los datos que te dan.">
+    <button class="alt" data-k="0"><b>A)</b>7</button>
+    <button class="alt" data-k="1"><b>B)</b>12</button>
+    <button class="alt" data-k="0"><b>C)</b>1</button>
+    <button class="alt" data-k="0"><b>D)</b>48</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Factor común: MCD de coeficientes y letras con su menor exponente.</p></div>
+    <div class="card"><p class="big">2</p><p>Lo que queda dentro sale de dividir cada término por el factor.</p></div>
+    <div class="card"><p class="big">3</p><p>Comprueba siempre multiplicando de vuelta.</p></div>
+  </div>
+  <p>Siguiente tema: diferencia de cuadrados y trinomio cuadrado perfecto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const FE=[
+ {t:'12a³b² − 18a²b³ + 6a²b',p:['MCD de 12, 18 y 6: <b>6</b>.','Letras con su menor exponente: <b>a²</b> y <b>b</b>.','Divide cada término por 6a²b: 2ab, −3b² y <b>1</b> (¡no lo olvides!).','= <span class="cero">6a²b(2ab − 3b² + 1)</span>']},
+ {t:'8x⁴ + 20x³ − 4x²',p:['MCD de 8, 20 y 4: <b>4</b>.','Letra con su menor exponente: <b>x²</b>.','Divide cada término por 4x²: 2x², 5x y −1.','= <span class="cero">4x²(2x² + 5x − 1)</span>']},
+ {t:'−9m²n + 3mn',p:['MCD de 9 y 3: <b>3</b>. Conviene sacar el signo menos: <b>−3</b>.','Letras con su menor exponente: <b>m</b> y <b>n</b>.','Divide por −3mn: 3m y −1.','= <span class="cero">−3mn(3m − 1)</span>, o también 3mn(1 − 3m).']}];
+let fi=0,fp=0;
+function fset(i){fi=i;fp=0;$("fpas").innerHTML='<p class="big mono">'+FE[i].t+'</p>';$("fsig").hidden=false}
+$("fsig").onclick=()=>{const E=FE[fi];if(fp<E.p.length){$("fpas").innerHTML+='<p class="mono" style="font-size:1.15em">'+E.p[fp]+'</p>';fp++}if(fp>=E.p.length)$("fsig").hidden=true};
+$("self").innerHTML=FE.map((x,i)=>'<button class="btnG" data-i="'+i+'">'+x.t+'</button>').join(' ');
+$("self").querySelectorAll("button").forEach(b=>b.onclick=()=>fset(+b.dataset.i));fset(0);
+</script>
+</body>
+</html>

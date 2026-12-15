@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 7 · Tema 5 · Factorización en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 7 · Factorización</span>
+  <h1>Tema 5<br>Factorización en contexto</h1>
+  <p>Factorizar sirve para calcular rápido, para encontrar medidas a partir de un área y para demostrar propiedades de los números que ningún ejemplo puede asegurar.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cálculo mental</span>
+  <h2>Factorizar números</h2>
+  <p>Intenta calcularlos sin calculadora. Toca para ver el atajo.</p>
+  <div class="grid">
+    <button class="flip"><span>37 · 63 + 37 · 37</span><span class="r">37 · (63 + 37) = 37 · 100 = 3.700</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>98 · 102 + 4</span><span class="r">(100 − 2)(100 + 2) + 4 = 10.000 − 4 + 4 = 10.000</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>57² − 43²</span><span class="r">(57 + 43)(57 − 43) = 100 · 14 = 1.400</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>13 · 7 − 13 · 5 + 13 · 8</span><span class="r">13 · (7 − 5 + 8) = 13 · 10 = 130</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Geometría</span>
+  <h2>Del área a las medidas</h2>
+  <p>Un rectángulo tiene área x² + 7x + 12. Factorizando se obtienen sus lados: (x + 3) y (x + 4). Mueve x.</p>
+  <div class="ctl"><label>x <input type="range" id="gx" min="1" max="8" value="4"><output id="ogx"></output></label></div>
+  <svg id="rect" class="fig" viewBox="0 0 600 230"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Demostrar</span>
+  <h2>n³ − n siempre es múltiplo de 6</h2>
+  <div class="pasos2">
+    <p class="big">Prueba: 2³ − 2 = 6, 3³ − 3 = 24, 5³ − 5 = 120. ¿Por qué?</p>
+    <p class="paso big mono">n³ − n = n(n² − 1) = (n − 1) · n · (n + 1)</p>
+    <p class="paso">Son tres enteros consecutivos. Entre ellos hay siempre un par y un múltiplo de 3.</p>
+    <p class="paso">Por eso el producto es múltiplo de 2 · 3 = 6, para todo entero n. La factorización convirtió una sospecha en certeza.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Compruébalo con cualquier n</h2>
+  <div class="ctl"><label>n <input type="range" id="nn" min="-10" max="20" value="7"><output id="onn"></output></label></div>
+  <p class="big mono" id="nres"></p>
+  <p class="big mono" id="nres2"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un rectángulo tiene área (x² + 5x − 14) cm² y uno de sus lados mide (x + 7) cm. ¿Cuánto mide el otro lado?</p>
+  <div class="quiz" data-exp="x² + 5x − 14 = (x + 7)(x − 2): producto −14 y suma 5 dan 7 y −2. El otro lado mide (x − 2) cm." data-pista="Factoriza el área: uno de los factores tiene que ser x + 7.">
+    <button class="alt" data-k="0"><b>A)</b>(x + 2) cm</button>
+    <button class="alt" data-k="1"><b>B)</b>(x − 2) cm</button>
+    <button class="alt" data-k="0"><b>C)</b>(x − 7) cm</button>
+    <button class="alt" data-k="0"><b>D)</b>(x + 5) cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a + b = 10 y a − b = 3, ¿cuál es el valor de a² − b² + 2a + 2b?</p>
+  <div class="quiz" data-exp="a² − b² + 2a + 2b = (a + b)(a − b) + 2(a + b) = (a + b)(a − b + 2) = 10 · 5 = 50." data-pista="Agrupa: diferencia de cuadrados por un lado y factor común 2 por el otro. Aparece a + b dos veces.">
+    <button class="alt" data-k="0"><b>A)</b>30</button>
+    <button class="alt" data-k="0"><b>B)</b>36</button>
+    <button class="alt" data-k="1"><b>C)</b>50</button>
+    <button class="alt" data-k="0"><b>D)</b>130</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Antes de calcular, mira si se puede factorizar.</p></div>
+    <div class="card"><p class="big">2</p><p>Si conoces el área y un lado, el otro lado es el otro factor.</p></div>
+    <div class="card"><p class="big">3</p><p>Factorizar revela por qué una propiedad se cumple siempre.</p></div>
+  </div>
+  <p>Siguiente clase: razones y proporciones.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function rect(){const x=+$("gx").value;$("ogx").textContent=x;const k=15,x0=20,y0=15,W=(x+4)*k,H=(x+3)*k;
+  const r=(a,b,w,h,c,t)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>'+(w>24&&h>16?'<text x="'+(a+w/2)+'" y="'+(b+h/2+5)+'" text-anchor="middle" font-size="12" style="fill:#fff">'+t+'</text>':'');
+  let s=r(x0,y0,x*k,x*k,'rgba(248,113,113,.55)','x²')+r(x0+x*k,y0,4*k,x*k,'rgba(251,191,36,.5)','4x')+r(x0,y0+x*k,x*k,3*k,'rgba(96,165,250,.5)','3x')+r(x0+x*k,y0+x*k,4*k,3*k,'rgba(45,212,191,.55)','12');
+  s+='<text x="'+(x0+W/2)+'" y="'+(y0+H+16)+'" text-anchor="middle" font-size="13" style="fill:#A9B8D6">x + 4 = '+(x+4)+'</text><text x="'+(x0+W+6)+'" y="'+(y0+H/2)+'" font-size="13" style="fill:#A9B8D6">x + 3 = '+(x+3)+'</text>';
+  s+='<text x="330" y="80" font-size="16" style="fill:#fff">Área: '+x+'² + 7·'+x+' + 12 = '+(x*x+7*x+12)+'</text><text x="330" y="115" font-size="16" style="fill:#FBBF24">Lados: '+(x+4)+' · '+(x+3)+' = '+(x+4)*(x+3)+'</text>';
+  $("rect").innerHTML=s}
+$("gx").oninput=rect;rect();
+const P=n=>n<0?'('+sg(n)+')':String(n);
+function nn(){const n=+$("nn").value;$("onn").textContent=sg(n);const v=n**3-n;
+  $("nres").innerHTML=P(n)+'³ − '+P(n)+' = '+P(n-1)+' · '+P(n)+' · '+P(n+1)+' = <span class="cero">'+nf(v,0)+'</span>';
+  $("nres2").innerHTML=nf(v,0)+' : 6 = '+nf(v/6,0)+' ✓'}
+$("nn").oninput=nn;nn();
+</script>
+</body>
+</html>
