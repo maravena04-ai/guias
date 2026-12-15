@@ -1378,7 +1378,7 @@ async function pvBloques(r){
   const ds=await Promise.all(conts.map(pvCont));const svgs=Object.assign({},...ds.map(d=>d.svg));PV.svgs=svgs;
   const geo=conts.some(c=>c.includes("-GEO-")),its=pvReglas(ds.flatMap(d=>d.items),ds,subs);PV.elegidas=[];
   const ejs=pvReglas(ds.flatMap(d=>d.ej||[]),ds,subs),teo={},teoA={};ds.forEach(d=>{(d.teo||[]).forEach(b=>teo[b.subtema]=b);(d.teoA||[]).forEach(b=>teoA[b.subtema]=b)});
-  const rnd=pvRng(PV.semilla*7919+subs.length),dif=r.dificultad||null,bl=[],claves=[];
+  const rnd=pvRng(PV.semilla*7919+subs.length+[...String(r.tipo||"")].reduce((a,ch)=>a*31+ch.charCodeAt(0),0)%100003),dif=r.dificultad||null,bl=[],claves=[];
   PV.idx={};ejs.concat(its).forEach(x=>PV.idx[x.id]=x);PV.enGuia=new Set();PV.gc={};
   const sm=its.filter(x=>x.tipo==="seleccion_multiple"),vf=its.filter(x=>x.tipo==="verdadero_falso"),tp=its.filter(x=>x.tipo==="terminos_pareados");
   const titulo=(t,sub)=>bl.push(B(`<h3 class="psec">${pvEsc(t)}</h3>${sub?`<p class="pins">${sub}</p>`:""}`,{titulo:true}));
@@ -1392,11 +1392,14 @@ async function pvBloques(r){
   else if(r.tipo==="ticket"){const pool=sm.concat(vf),el=pvOrden(pvSust(pvElige(pool,r.cantidad||3,dif,rnd,false)),subs);titulo("Ticket de salida","Responde antes de salir de la clase.");
     el.forEach(it=>bl.push(B(it.tipo==="verdadero_falso"?pvVF(it,"@N@",svgs):pvAlt(it,"@N@",svgs),{grupo:"ti",sec:"ti"})))}
   else if(r.tipo==="prueba"){const q=r.cantidad_por_tipo||{};let sec=0;const R=["I","II","III","IV"];
-    if(q.seleccion_multiple){const el=pvOrden(pvSust(pvElige(sm,q.seleccion_multiple,dif,rnd,geo)),subs);titulo(`${R[sec++]}. Selección múltiple (${el.length} preguntas · ${el.length*PV_PTS.sm} puntos)`,"Lee cada pregunta y marca con una X la letra de la <b>única</b> alternativa correcta. Si te equivocas, tacha la marca y elige otra. Cada respuesta correcta vale "+PV_PTS.sm+" punto"+(PV_PTS.sm>1?"s":"")+"; no se descuenta por respuestas incorrectas.");alternativas(el,2,"sm")}
-    if(q.verdadero_falso){const el=pvOrden(pvSust(pvElige(vf,q.verdadero_falso,dif,rnd,false)),subs);titulo(`${R[sec++]}. Verdadero o falso (${el.length} afirmaciones · ${el.length*PV_PTS.vf} puntos)`,"Escribe <b>V</b> en la línea si la afirmación es verdadera o <b>F</b> si es falsa. Si es falsa, justifica bajo ella: corrígela o muestra un contraejemplo. Cada afirmación vale "+PV_PTS.vf+" punto"+(PV_PTS.vf>1?"s":"")+" (V o F bien marcada y, si es falsa, justificada).");el.forEach(it=>bl.push(B(pvVF(it,"@N@",svgs),{grupo:"vf",sec:"vf"})))}
+    // 15-12-2026: la evaluación no repite preguntas que ya salieron en guías armadas en este navegador, mientras alcancen
+    const usados=new Set(lee("mpm_usados_guias",[])),nuevas=(l,n)=>{const f=l.filter(x=>!usados.has(x.id));return f.length>=n?f:f.concat(l.filter(x=>usados.has(x.id)))};
+    const smE=nuevas(sm,q.seleccion_multiple||0),vfE=nuevas(vf,q.verdadero_falso||0);
+    if(q.seleccion_multiple){const el=pvOrden(pvSust(pvElige(smE,q.seleccion_multiple,dif,rnd,geo)),subs);titulo(`${R[sec++]}. Selección múltiple (${el.length} preguntas · ${el.length*PV_PTS.sm} puntos)`,"Lee cada pregunta y marca con una X la letra de la <b>única</b> alternativa correcta. Si te equivocas, tacha la marca y elige otra. Cada respuesta correcta vale "+PV_PTS.sm+" punto"+(PV_PTS.sm>1?"s":"")+"; no se descuenta por respuestas incorrectas.");alternativas(el,2,"sm")}
+    if(q.verdadero_falso){const el=pvOrden(pvSust(pvElige(vfE,q.verdadero_falso,dif,rnd,false)),subs);titulo(`${R[sec++]}. Verdadero o falso (${el.length} afirmaciones · ${el.length*PV_PTS.vf} puntos)`,"Escribe <b>V</b> en la línea si la afirmación es verdadera o <b>F</b> si es falsa. Si es falsa, justifica bajo ella: corrígela o muestra un contraejemplo. Cada afirmación vale "+PV_PTS.vf+" punto"+(PV_PTS.vf>1?"s":"")+" (V o F bien marcada y, si es falsa, justificada).");el.forEach(it=>bl.push(B(pvVF(it,"@N@",svgs),{grupo:"vf",sec:"vf"})))}
     if(q.terminos_pareados){const el=pvElige(tp,q.terminos_pareados,null,rnd,false);titulo(`${R[sec++]}. Términos pareados`,"Une cada elemento de la columna A con el que le corresponde de la columna B: escribe en la línea la letra correcta. Cada letra se usa una sola vez.");el.forEach(it=>bl.push(B(pvTP(it,svgs))))}
     if(q.desarrollo){const DT={problemas:["problema_rutinario","problema_no_rutinario","desafio"],ejercicios:["practica","representacion","calculo_mental","numero_que_falta","detecta_el_error"]}[r.desarrollo_tipo];
-      let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;
+      let pool=DT?ejs.filter(e=>DT.includes(e.actividad)):ejs;if(pool.length<q.desarrollo)pool=ejs;pool=nuevas(pool,q.desarrollo);
       const el=pvOrden(pvSust(pvElige(pool,q.desarrollo,dif,rnd,false)),subs);titulo(`${R[sec++]}. Desarrollo (${el.length} preguntas · ${el.length*PV_PTS.de} puntos)`,"Resuelve cada pregunta en el espacio dado. Muestra todo tu procedimiento (cálculos, dibujos o explicación) y escribe la respuesta final en una oración, con su unidad si corresponde. Cada pregunta vale "+PV_PTS.de+" puntos: se evalúan el procedimiento y el resultado.");el.forEach(e=>bl.push(B(pvEj(e,"@N@",svgs,"suficiente",1),{grupo:"de",sec:"de"})))}
     if(r.desahogo)bl.push(B(`<div class="pdesa"><i>Espacio libre: este recuadro es tuyo</i><div><p>No tiene puntaje y es optativo. Puedes contar un chiste, hacer un dibujo, contar cómo te sentiste en la evaluación o algo que quieras compartir. Solo te pedimos que sea con respeto.</p><div class="plibre"></div></div></div>`,{grupo:"desa",sec:"desa"}))}
   else{// teórico-práctica y guía de ejercicios
@@ -1413,6 +1416,7 @@ async function pvBloques(r){
       el.sort((a,b)=>(a.actividad==="desafio")-(b.actividad==="desafio")||(gm[ins(a)]??9)-(gm[ins(b)]??9)||(a.instruccion||a.instruccion_original||"").localeCompare(b.instruccion||b.instruccion_original||"")||"BMA".indexOf(a.dificultad)-"BMA".indexOf(b.dificultad))}
       ejercicios(el,s,esp,cols)});
     const npp=r.ponte_a_prueba||0;if(npp){const el=pvOrden(pvSust(pvElige(sm,npp,dif,rnd,geo)),subs);titulo("Ponte a prueba","Marca la alternativa correcta.");alternativas(el,2,"pp");hojaResp(el.length,"pp")}}
+  if(r.tipo!=="prueba"&&PV.enGuia.size){const u=lee("mpm_usados_guias",[]).filter(id=>!PV.enGuia.has(id)).concat([...PV.enGuia]);guarda("mpm_usados_guias",u.slice(-8000))}
   return{bl,svgs}}
 // --- medición y armado de páginas ---
 function pvDims(){const alto=(st.papel==="oficio"?33:27.9)*CM,ancho=21.6*CM,mx=1.5*CM,arriba=2.25*CM,abajo=1.4*CM,pie=0.6*CM,gap=0.45*CM;
