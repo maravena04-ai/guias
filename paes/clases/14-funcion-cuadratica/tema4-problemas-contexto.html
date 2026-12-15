@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 14 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 14 · Función cuadrática</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Cuando un problema pregunta por la altura máxima, el área más grande o la ganancia mayor, casi siempre la respuesta está en el vértice de una parábola.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Un balón lanzado hacia arriba</h2>
+  <p>Su altura es h(t) = −5t² + 20t metros, con t en segundos.</p>
+  <div class="pasos2">
+    <p class="paso">a = −5 &lt; 0: la parábola abre hacia abajo, el vértice es el punto más alto.</p>
+    <p class="paso">t = <span class='fr'><i>−20</i><i>2·(−5)</i></span> = 2 s. Altura máxima h(2) = −20 + 40 = <b>20 m</b>.</p>
+    <p class="paso">Cae al suelo cuando h(t) = 0: 5t(4 − t) = 0 ⇒ t = 4 s. Sube 2 s y baja 2 s: simetría.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Corral con 20 m de malla</h2>
+  <p>Con 20 m de malla se cerca un corral rectangular. ¿Qué medidas dan el área mayor?</p>
+  <div class="ctl"><label>Ancho x = <b id="av">2</b> m <input type="range" id="ax" min="0" max="10" step="0.5" value="2"></label></div>
+  <div class="dos">
+    <svg id="arect" class="fig" viewBox="0 0 280 200"></svg>
+    <svg id="agra" class="fig" viewBox="0 0 300 200"></svg>
+  </div>
+  <p class="mono big" id="aout"></p>
+  <button class="flip"><span>¿Y con álgebra?</span><span class="r">Largo = 10 − x. A(x) = x(10 − x) = −x² + 10x. Vértice en x = 5: un cuadrado de 5 m, área 25 m².</span><small class="h">Tocar</small></button>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>La ganancia de un emprendimiento</h2>
+  <p>Vendiendo a p miles de pesos, la ganancia diaria es G(p) = −p² + 40p − 300 (miles de pesos).</p>
+  <div class="pasos2">
+    <p class="paso">Precio de ganancia máxima: p = <span class='fr'><i>−40</i><i>−2</i></span> = 20. G(20) = −400 + 800 − 300 = 100.</p>
+    <p class="paso">Ceros: p² − 40p + 300 = 0 ⇒ (p − 10)(p − 30) = 0 ⇒ p = 10 o p = 30.</p>
+    <p class="paso">Hay ganancia solo con precios entre $10 mil y $30 mil; fuera de ese rango hay pérdida.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“Altura máxima: 2”</span><span class="r">✗ 2 es el tiempo (s). La altura es h(2) = 20 m.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Corral: largo = 20 − x</span><span class="r">✗ El perímetro tiene dos anchos y dos largos: 2x + 2L = 20 ⇒ L = 10 − x.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Buscar el máximo en los ceros</span><span class="r">✗ En los ceros la altura o ganancia es 0. El máximo está en el vértice, al medio.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La altura de un proyectil es h(t) = −5t² + 30t metros. ¿Cuál es su altura máxima?</p>
+  <div class="quiz" data-exp="t = −30 : (−10) = 3 s y h(3) = −45 + 90 = 45 m." data-pista="Primero el tiempo del vértice, t = −b : 2a; luego evalúa h en ese tiempo.">
+    <button class="alt" data-k="0"><b>A)</b>30 m</button>
+    <button class="alt" data-k="0"><b>B)</b>3 m</button>
+    <button class="alt" data-k="1"><b>C)</b>45 m</button>
+    <button class="alt" data-k="0"><b>D)</b>90 m</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Con 40 m de cerca se forma un rectángulo. ¿Cuál es la mayor área que puede encerrar?</p>
+  <div class="quiz" data-exp="Largo = 20 − x, A(x) = x(20 − x). Vértice en x = 10: cuadrado de 10 m y área 100 m²." data-pista="Ancho más largo es la mitad del perímetro: 20 m.">
+    <button class="alt" data-k="1"><b>A)</b>100 m²</button>
+    <button class="alt" data-k="0"><b>B)</b>400 m²</button>
+    <button class="alt" data-k="0"><b>C)</b>200 m²</button>
+    <button class="alt" data-k="0"><b>D)</b>160 m²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>“Máximo” o “mínimo” en el enunciado: busca el vértice.</p></div>
+    <div class="card"><p class="big">2</p><p>La primera coordenada dice cuándo o cuánto; la segunda, el valor óptimo.</p></div>
+    <div class="card"><p class="big">3</p><p>Los ceros marcan dónde la cantidad vale cero.</p></div>
+  </div>
+  <p>Siguiente clase: teorema de Pitágoras.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function par(f,X,Y,x0,x1,col){let d='';const n=200;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-400,Math.min(700,Y(f(x)))).toFixed(1)}return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3"/>'}
+
+function co(){const x=+$("ax").value,L=10-x,A=x*L;$("av").textContent=nf(x,1);const k=18;
+ let r='<rect x="'+(140-L*k/2)+'" y="'+(100-x*k/2)+'" width="'+(L*k)+'" height="'+(x*k)+'" fill="'+(A===25?'#34D399':'#60A5FA')+'" fill-opacity=".55" stroke="#fff"/>';
+ r+='<text x="140" y="'+(92-x*k/2)+'" fill="#E5E7EB" text-anchor="middle" font-size="14">'+nf(L,1)+' m</text>';$("arect").innerHTML=r;
+ const X=t=>20+t*27,Y=a=>185-a*6.6;let g='<line x1="20" y1="185" x2="295" y2="185" stroke="#A9B8D6"/><line x1="20" y1="0" x2="20" y2="185" stroke="#A9B8D6"/>'+par(t=>t*(10-t),X,Y,0,10,'#60A5FA');
+ g+='<circle cx="'+X(x)+'" cy="'+Y(A)+'" r="6" fill="#FBBF24"/>';$("agra").innerHTML=g;
+ $("aout").innerHTML="Área = "+nf(x,1)+" · "+nf(L,1)+" = "+nf(A,2)+" m²"+(A===25?" ✓ ¡Máxima!":"")}
+$("ax").oninput=co;co();
+</script>
+</body>
+</html>
