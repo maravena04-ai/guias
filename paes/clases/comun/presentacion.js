@@ -1,4 +1,8 @@
 // Motor común de las presentaciones PAES: navegación, recta numérica, pasos, tarjetas y preguntas.
+// columna central: el contenido de cada diapositiva va en un contenedor de ancho máximo
+document.querySelectorAll(".sl").forEach(s=>{if(s.querySelector(":scope>.in"))return;const d=document.createElement("div");d.className="in";while(s.firstChild)d.appendChild(s.firstChild);s.appendChild(d)});
+// tarjetas que se voltean: texto largo en letra normal y marca ✗/✓ en color
+document.querySelectorAll(".flip .r").forEach(r=>{if(r.textContent.trim().length>16)r.classList.add("lg");const t=r.firstChild;if(t&&t.nodeType===3){const m=t.data.match(/^\s*([✗✓])\s*/);if(m){t.data=t.data.slice(m[0].length);const sp=document.createElement("span");sp.className="mk "+(m[1]==="✗"?"x":"v");sp.textContent=m[1];r.insertBefore(sp,t)}}});
 const $=id=>document.getElementById(id),S=[...document.querySelectorAll(".sl")];let k=0;
 const fmt=n=>n<0?"−"+(-n):String(n);
 const mil=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");

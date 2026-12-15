@@ -98,3 +98,46 @@ table.t th{color:var(--ac2);font-weight:700}
 @keyframes sacude{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 /* clase 5 raíces: radicando con barra */
 .rad{border-top:2px solid currentColor;padding:0 .12em;margin-left:-.05em}
+
+/* ===== Rediseño 15-12-2026: letra más contenida, columna central y tarjetas más limpias ===== */
+html,body{background:radial-gradient(900px 600px at 90% -10%,rgba(45,212,191,.16) 0%,transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(96,165,250,.14) 0%,transparent 60%),linear-gradient(165deg,#0B1630 0%,#0F2350 100%);-webkit-font-smoothing:antialiased}
+.sl{padding:64px clamp(18px,5vw,56px) 96px;justify-content:flex-start}
+.sl>.in{width:100%;max-width:1000px;margin:auto}
+.tag{font-size:.7rem;letter-spacing:.14em;padding:5px 12px;border-radius:999px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);margin-bottom:14px}
+h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.01em;background:linear-gradient(90deg,#FFFFFF 0%,#A7F3E8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.2rem,2.3vw,1.7rem);line-height:1.25;letter-spacing:-.005em;margin:0 0 16px}
+h2:after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+p,li{font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.6;max-width:72ch}
+.big{font-size:clamp(1.05rem,1.9vw,1.35rem);line-height:1.45}
+.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card,.flip,.forma{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.card{padding:14px 16px}.card p{margin:6px 0;font-size:.98rem}
+.card .big{font-size:1.15rem;color:var(--ac2);margin:0 0 4px}
+.flip{padding:14px 16px;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.flip>span:first-child{font-size:1rem;font-weight:600;line-height:1.45}
+.flip .r{font-size:1.35rem;font-weight:800;margin-top:2px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.18)}
+.flip .r.lg{font-size:.98rem;font-weight:500;line-height:1.5;color:var(--ink)}
+.flip .r .mk{font-weight:800;margin-right:4px}.flip .r .mk.x{color:var(--bad)}.flip .r .mk.v{color:var(--ok)}
+.flip small.h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-top:auto}
+.flip small.h:before{content:"↻ "}
+.flip.on{border-color:rgba(45,212,191,.45)}
+.alt{padding:11px 14px;font-size:clamp(.92rem,1.5vw,1.02rem);transition:background .15s,border-color .15s}
+.alt:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.alt b{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(251,191,36,.15);font-size:.85em}
+.msg{font-size:.98rem;line-height:1.5}
+.sino{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;gap:10px}
+.sino .q{font-size:1rem;flex:1 1 220px}.sino button{padding:6px 14px;font-size:.95rem}.sino .por{font-size:.9rem;flex-basis:100%}
+.sl,.pasos2{counter-reset:pp}
+.paso{counter-increment:pp;position:relative;padding:8px 12px 8px 44px;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid var(--ac)}
+.paso:before{content:counter(pp);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:var(--ac);color:#04231F}
+.btnP{padding:9px 20px;font-size:.95rem;box-shadow:0 4px 14px rgba(45,212,191,.25)}
+.btnG{padding:8px 18px;font-size:.95rem}
+.fig{max-width:720px;background:var(--bg1);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:4px}
+table.t{font-size:clamp(.9rem,1.5vw,1rem);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.03)}
+table.t th{background:rgba(251,191,36,.08)}
+.ctl label{font-size:.95rem}.ctl output{font-size:1rem}
+.chip{font-size:1.05rem;padding:8px 16px}.par .n{font-size:1.5rem}
+.sl>.in>h1+p{font-size:clamp(1rem,1.7vw,1.15rem)}
+nav.bar{background:linear-gradient(transparent,rgba(5,10,25,.75))}
+nav.bar button{width:42px;height:42px;font-size:1.15rem}
+@media (max-width:560px){.sl{padding:60px 16px 92px}.grid{grid-template-columns:1fr}}
