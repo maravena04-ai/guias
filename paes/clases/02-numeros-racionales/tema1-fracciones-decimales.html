@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 2 · Tema 1 · Fracciones y decimales</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 2 · Números racionales</span>
+  <h1>Tema 1<br>Fracciones y decimales</h1>
+  <p>Una misma cantidad tiene muchos nombres. Aprenderás a reconocerlos, a pasar de uno a otro y a saber de antemano cómo será su decimal.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>Una fracción es una división</h2>
+  <p><span class='fr'><i>a</i><i>b</i></span> significa «el entero partido en <b>b</b> partes iguales, y tomo <b>a</b>». También es <b>a : b</b>. Mueve los controles.</p>
+  <div class="ctl"><label>a <input type="range" id="fn" min="0" max="24" value="3"><output id="ofn"></output></label><label>b <input type="range" id="fd" min="1" max="12" value="4"><output id="ofd"></output></label></div>
+  <svg id="barra" class="fig" viewBox="0 0 600 120"></svg>
+  <p class="big" id="bres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Equivalencia</span>
+  <h2>Misma cantidad, otro nombre</h2>
+  <p>Si multiplicas numerador y denominador por el mismo número (<b>amplificar</b>), cortas cada parte en trozos más chicos, pero lo pintado no cambia.</p>
+  <div class="ctl"><label>Multiplicar por <input type="range" id="ek" min="1" max="6" value="2"><output id="oek"></output></label></div>
+  <svg id="equi" class="fig" viewBox="0 0 600 130"></svg>
+  <p class="big" id="eres"></p>
+  <p>Prueba rápida: <span class='fr'><i>a</i><i>b</i></span> = <span class='fr'><i>c</i><i>d</i></span> exactamente cuando <b class="mono">a · d = b · c</b>.</p>
+  <div class="sino" data-r="Sí" data-por="6 · 12 = 72 y 8 · 9 = 72. Ambas son 3/4."><span class="q">¿6/8 = 9/12?</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="4 · 10 = 40 y 6 · 6 = 36. Una es 2/3 y la otra 3/5."><span class="q">¿4/6 = 6/10?</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Simplificar</span>
+  <h2>Al nombre más corto, de un salto</h2>
+  <p>Simplificar es dividir arriba y abajo por un divisor común. Si usas el <b>M.C.D.</b>, llegas a la fracción <b>irreducible</b> en un solo paso.</p>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>84</i><i>126</i></span></p>
+    <p class="paso">84 = 2² · 3 · 7 &nbsp; y &nbsp; 126 = 2 · 3² · 7, entonces M.C.D. = 2 · 3 · 7 = 42</p>
+    <p class="paso big mono"><span class='fr'><i>84</i><i>126</i></span> = <span class='fr'><i>84 : 42</i><i>126 : 42</i></span> = <span class="cero"><span class='fr'><i>2</i><i>3</i></span></span></p>
+    <p class="paso">Por pasos también se llega: <span class='fr'><i>84</i><i>126</i></span> → <span class='fr'><i>42</i><i>63</i></span> → <span class='fr'><i>14</i><i>21</i></span> → <span class='fr'><i>2</i><i>3</i></span>. Es el mismo destino, solo que más largo.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">De fracción a decimal</span>
+  <h2>El denominador lo predice todo</h2>
+  <p>Divide 1 por b y mira qué pasa. El trazo sobre las cifras marca el <b>período</b>, lo que se repite para siempre.</p>
+  <div class="ctl"><label>b <input type="range" id="pd" min="2" max="30" value="12"><output id="opd"></output></label></div>
+  <p class="big mono" id="pres"></p>
+  <div class="card"><p id="ptipo"></p></div>
+  <p>Con la fracción <b>irreducible</b>: si el denominador solo tiene factores 2 y 5, el decimal es <b>finito</b>. Si no tiene ni 2 ni 5, es <b>periódico</b>. Si tiene de ambos tipos, es <b>semiperiódico</b>.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">De decimal a fracción</span>
+  <h2>¿Por qué funcionan las reglas?</h2>
+  <div class="pasos2">
+    <p class="big mono">x = 0,<span class="per">36</span> = 0,363636…</p>
+    <p class="paso big mono">100x = 36,363636…</p>
+    <p class="paso big mono">100x − x = 36 &nbsp;→&nbsp; 99x = 36 &nbsp;→&nbsp; x = <span class='fr'><i>36</i><i>99</i></span> = <span class="cero"><span class='fr'><i>4</i><i>11</i></span></span></p>
+    <p class="paso">Al restar, la cola infinita se cancela completa. Por eso el período va sobre <b>9</b> (uno por cada cifra del período).</p>
+    <p class="paso big mono">0,41<span class="per">6</span> = <span class='fr'><i>416 − 41</i><i>900</i></span> = <span class='fr'><i>375</i><i>900</i></span> = <span class="cero"><span class='fr'><i>5</i><i>12</i></span></span></p>
+    <p class="paso">Semiperiódico: todo menos lo que no se repite, sobre un <b>9</b> por cifra periódica y un <b>0</b> por cifra no periódica.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>¿0,999… es menor que 1?</h2>
+  <div class="grid">
+    <button class="flip"><span>Con la regla</span><span class="r">0,<span class="per">9</span> = <span class='fr'><i>9</i><i>9</i></span> = 1</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Con tercios</span><span class="r"><span class='fr'><i>1</i><i>3</i></span> = 0,<span class="per">3</span>, y 3 · 0,<span class="per">3</span> = 0,<span class="per">9</span>. Pero 3 · <span class='fr'><i>1</i><i>3</i></span> = 1.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Con la recta</span><span class="r">Si fueran distintos, habría un número entre ellos. No existe ninguno: son el mismo punto.</span><small class="h">Tocar</small></button>
+  </div>
+  <p>Conclusión: <b>0,<span class="per">9</span> = 1</b>. Un mismo número puede tener dos escrituras decimales.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tropiezos que cuestan puntos</h2>
+  <div class="grid">
+    <button class="flip"><span>“0,<span class="per">3</span> = <span class='fr'><i>3</i><i>10</i></span>”</span><span class="r">✗ <span class='fr'><i>3</i><i>10</i></span> = 0,3 exacto. El período va sobre 9: 0,<span class="per">3</span> = <span class='fr'><i>3</i><i>9</i></span> = <span class='fr'><i>1</i><i>3</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>2</i><i>3</i></span> = 0,6”</span><span class="r">✗ <span class='fr'><i>2</i><i>3</i></span> = 0,<span class="per">6</span>. Redondear no es igual.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>16</i><i>64</i></span>: tacho los 6 y queda <span class='fr'><i>1</i><i>4</i></span>”</span><span class="r">El resultado es correcto, pero por casualidad. En <span class='fr'><i>12</i><i>24</i></span>, tachar los 2 da <span class='fr'><i>1</i><i>4</i></span>, y la respuesta es <span class='fr'><i>1</i><i>2</i></span>. Solo se dividen factores.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de las siguientes fracciones tiene un desarrollo decimal finito?</p>
+  <div class="quiz" data-exp="<span class='fr'><i>9</i><i>24</i></span> se simplifica por 3 y queda <span class='fr'><i>3</i><i>8</i></span>: el denominador 8 = 2³ solo tiene el factor 2, entonces es finito (0,375). Las otras, ya irreducibles, tienen un 3 en el denominador." data-pista="Primero deja cada fracción irreducible. Después mira si el denominador tiene solo factores 2 y 5.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>7</i><i>12</i></span></button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>9</i><i>24</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>5</i><i>6</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>4</i><i>15</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de 0,1<span class="per">2</span> + 0,<span class="per">1</span>?</p>
+  <div class="quiz" data-exp="0,1&lt;span class=&quot;per&quot;&gt;2&lt;/span&gt; = (12 − 1)/90 = 11/90 y 0,&lt;span class=&quot;per&quot;&gt;1&lt;/span&gt; = 1/9 = 10/90. La suma es 21/90 = 7/30. Comprobación: 0,1222… + 0,1111… = 0,2333… = 7/30." data-pista="Pasa cada decimal a fracción con la regla del período y suma con denominador 90.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>13</i><i>90</i></span></button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>7</i><i>30</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>23</i><i>99</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>1</i><i>3</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p><span class='fr'><i>a</i><i>b</i></span> = a : b. Amplificar o simplificar cambia el nombre, no la cantidad.</p></div>
+    <div class="card"><p class="big">2</p><p>Irreducible primero: denominador con solo 2 y 5 da decimal <b>finito</b>; con otros primos, <b>periódico</b> o <b>semiperiódico</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Período sobre <b>9</b>, parte no periódica con <b>0</b>: 0,<span class="per">36</span> = <span class='fr'><i>36</i><i>99</i></span>.</p></div>
+  </div>
+  <p>Siguiente tema: orden y comparación en la recta numérica.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+
+function barra(){const d=+$("fd").value;let n=+$("fn").value;if(n>2*d){n=2*d;$("fn").value=n}$("ofn").textContent=n;$("ofd").textContent=d;
+  let h="";for(let u=0;u<2;u++){const x0=20+u*290,w=270/d;for(let i=0;i<d;i++){const on=u*d+i<n;h+='<rect x="'+(x0+i*w)+'" y="20" width="'+w+'" height="46" fill="'+(on?'#2DD4BF':'rgba(255,255,255,.06)')+'" stroke="#A9B8D6" stroke-width="1.5"/>'}
+  h+='<text x="'+(x0+135)+'" y="92" text-anchor="middle" font-size="14" style="fill:var(--mu)">entero '+(u+1)+'</text>'}
+  $("barra").innerHTML=h;$("bres").innerHTML=Fr(n,d)+" = "+n+" : "+d+" = <span class=\"cero\">"+dec(n,d)+"</span>"+(mcdA(n,d)>1&&n?" = "+Fh(n,d):"")}
+["fn","fd"].forEach(i=>$(i).oninput=barra);barra();
+function equi(){const k=+$("ek").value;$("oek").textContent=k;let h="";
+  const fila=(y,p,t)=>{const w=540/p;for(let i=0;i<p;i++)h+='<rect x="'+(30+i*w)+'" y="'+y+'" width="'+w+'" height="38" fill="'+(i<t?'#60A5FA':'rgba(255,255,255,.06)')+'" stroke="#A9B8D6" stroke-width="1.5"/>'};
+  fila(10,3,2);fila(70,3*k,2*k);$("equi").innerHTML=h;$("eres").innerHTML=Fr(2,3)+" = "+Fr("2 · "+k,"3 · "+k)+" = <span class=\"cero\">"+Fr(2*k,3*k)+"</span>"}
+$("ek").oninput=equi;equi();
+function fact(n){const f=[];for(let p=2;n>1;p++)while(n%p===0){f.push(p);n/=p}return f}
+function per(){const d=+$("pd").value;$("opd").textContent=d;$("pres").innerHTML=Fr(1,d)+" = "+dec(1,d);
+  const f=fact(d),otros=f.filter(p=>p!==2&&p!==5),c25=f.length-otros.length;
+  const t=!otros.length?"finito: solo tiene factores 2 y 5":!c25?"periódico: no tiene factores 2 ni 5":"semiperiódico: tiene factores 2 o 5 y también otros primos";
+  $("ptipo").innerHTML=d+" = "+f.join(" · ")+" → decimal <b>"+t+"</b>."}
+$("pd").oninput=per;per();
+</script>
+</body>
+</html>
