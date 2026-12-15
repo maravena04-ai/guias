@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 17 · Tema 2 · Área de cubos y paralelepípedos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 17 · Cuerpos geométricos</span>
+  <h1>Tema 2<br>Área de cubos y paralelepípedos</h1>
+  <p>El área de un cuerpo es lo que mide su envoltorio: cuánto papel se necesita para forrar una caja. Si la desarmamos y la aplanamos (su red), son solo rectángulos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>La red de una caja de a × b × c</h2>
+  <div class="ctl"><label>a (largo) <input type="range" id="na" min="1" max="6" value="5"><output id="ona"></output></label><label>b (ancho) <input type="range" id="nb" min="1" max="5" value="3"><output id="onb"></output></label><label>c (alto) <input type="range" id="nc" min="1" max="4" value="2"><output id="onc"></output></label></div>
+  <svg id="ngra" class="fig" viewBox="0 0 600 270"></svg>
+  <p class="mono" id="nout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las fórmulas</span>
+  <h2>Tres pares de caras iguales</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Paralelepípedo</p><p class="mono big">A = 2(ab + bc + ac)</p></div>
+    <div class="card"><p class="big">Cubo de arista a</p><p class="mono big">A = 6a²</p><p>6 caras cuadradas iguales.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Forrar una caja de 5 × 3 × 2 cm</h2>
+  <div class="pasos2">
+    <p class="paso">Base y tapa: 2 · 5 · 3 = 30 cm².</p>
+    <p class="paso">Frente y fondo: 2 · 5 · 2 = 20 cm².</p>
+    <p class="paso">Costados: 2 · 3 · 2 = 12 cm².</p>
+    <p class="paso">Total: 30 + 20 + 12 = 62 cm².</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Cubo de arista 4: “A = 4³ = 64”</span><span class="r">✗ 64 es el volumen. Área: 6 · 16 = 96 cm².</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sumar ab + bc + ac sin multiplicar por 2</span><span class="r">✗ Eso es media caja: cada cara tiene su gemela opuesta.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Caja sin tapa con la fórmula completa</span><span class="r">✗ Resta la tapa: 2(ab + bc + ac) − ab.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el área total de un cubo de arista 4 cm?</p>
+  <div class="quiz" data-exp="A = 6 · 4² = 6 · 16 = 96 cm²." data-pista="Seis caras cuadradas de lado 4.">
+    <button class="alt" data-k="1"><b>A)</b>96 cm²</button>
+    <button class="alt" data-k="0"><b>B)</b>64 cm²</button>
+    <button class="alt" data-k="0"><b>C)</b>48 cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>16 cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuánto papel se necesita para forrar completamente una caja de 5 cm × 3 cm × 2 cm?</p>
+  <div class="quiz" data-exp="2(15 + 6 + 10) = 2 · 31 = 62 cm². (30 cm³ es su volumen.)" data-pista="Suma las áreas de las tres caras distintas y multiplica por 2.">
+    <button class="alt" data-k="0"><b>A)</b>30 cm²</button>
+    <button class="alt" data-k="0"><b>B)</b>31 cm²</button>
+    <button class="alt" data-k="1"><b>C)</b>62 cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>60 cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>El área es la suma de las caras: piensa en la red.</p></div>
+    <div class="card"><p class="big">2</p><p>Paralelepípedo: 2(ab + bc + ac). Cubo: 6a².</p></div>
+    <div class="card"><p class="big">3</p><p>Se mide en unidades cuadradas.</p></div>
+  </div>
+  <p>Siguiente tema: volumen.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function red(){const a=+$("na").value,b=+$("nb").value,c=+$("nc").value;$("ona").textContent=a;$("onb").textContent=b;$("onc").textContent=c;
+ const W=a+2*b,H=2*c+2*b,k=Math.min(560/W,250/H),X0=300-W*k/2,Y0=135-H*k/2;
+ const R=(x,y,w,h,col,t)=>'<rect x="'+(X0+x*k)+'" y="'+(Y0+y*k)+'" width="'+(w*k)+'" height="'+(h*k)+'" fill="'+col+'" fill-opacity=".5" stroke="#fff"/><text x="'+(X0+(x+w/2)*k)+'" y="'+(Y0+(y+h/2)*k+5)+'" fill="#fff" font-size="13" text-anchor="middle">'+t+'</text>';
+ let s=R(b,0,a,b,'#60A5FA',a*b)+R(b,b,a,c,'#F87171',a*c)+R(b,b+c,a,b,'#60A5FA',a*b)+R(b,2*b+c,a,c,'#F87171',a*c)+R(0,b,b,c,'#34D399',b*c)+R(a+b,b,b,c,'#34D399',b*c);
+ $("ngra").innerHTML=s;$("nout").innerHTML="A = 2("+a+"·"+b+" + "+b+"·"+c+" + "+a+"·"+c+") = 2("+(a*b+b*c+a*c)+") = <b>"+2*(a*b+b*c+a*c)+"</b>"}
+$("na").oninput=$("nb").oninput=$("nc").oninput=red;red();
+</script>
+</body>
+</html>
