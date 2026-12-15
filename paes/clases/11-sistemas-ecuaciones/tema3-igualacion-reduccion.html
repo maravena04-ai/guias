@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 11 · Tema 3 · Igualación y reducción</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 11 · Sistemas</span>
+  <h1>Tema 3<br>Igualación y reducción</h1>
+  <p>Dos caminos más para llegar al mismo punto de corte. Igualación: despejar la misma incógnita en ambas ecuaciones e igualar. Reducción: sumar las ecuaciones para que una incógnita se anule.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Igualación</span>
+  <h2>Si ambas dicen “y = …”, se igualan</h2>
+  <div class="pasos2">
+    <p class="big mono">y = 2x + 1 &nbsp;;&nbsp; y = −x + 7</p>
+    <p class="paso">Las dos expresiones valen lo mismo (ambas son y): 2x + 1 = −x + 7.</p>
+    <p class="paso big mono">3x = 6 &nbsp;⇒&nbsp; x = 2</p>
+    <p class="paso">Reemplazo en cualquiera: y = 2·2 + 1 = 5. Solución <span class="cero">(2, 5)</span>. En la otra: −2 + 7 = 5 ✓</p>
+    <p class="paso">Gráficamente: igualar es buscar el x donde las dos rectas tienen la misma altura.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Reducción</span>
+  <h2>Sumar para eliminar</h2>
+  <div class="pasos2">
+    <p class="big mono">3x + 2y = 13 &nbsp;;&nbsp; 5x − 2y = 11</p>
+    <p class="paso">Los términos 2y y −2y son opuestos. Sumo las ecuaciones miembro a miembro:</p>
+    <p class="paso big mono">8x = 24 &nbsp;⇒&nbsp; x = 3</p>
+    <p class="paso">En la primera: 9 + 2y = 13 ⇒ y = 2. Solución <span class="cero">(3, 2)</span>. En la segunda: 15 − 4 = 11 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Busca los multiplicadores que eliminan</h2>
+  <p class="mono big">(1) 2x + 3y = 12 &nbsp;&nbsp; (2) 3x − 2y = 5</p>
+  <div class="ctl">
+    <label>Multiplico (1) por <b id="k1v">1</b> <input type="range" id="k1" min="-4" max="4" value="1"></label>
+    <label>Multiplico (2) por <b id="k2v">1</b> <input type="range" id="k2" min="-4" max="4" value="1"></label>
+  </div>
+  <div id="lab" style="display:flex;flex-direction:column;gap:.4em;align-items:center"></div>
+  <p class="msg" id="labm"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Estrategia</span>
+  <h2>¿Qué método conviene?</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Sustitución</p><p>Una incógnita con coeficiente 1 o ya despejada: y = 3x − 2.</p></div>
+    <div class="card"><p class="big">Igualación</p><p>Las dos ecuaciones traen despejada la misma incógnita.</p></div>
+    <div class="card"><p class="big">Reducción</p><p>Coeficientes opuestos o fáciles de igualar, sin unos: 4x + 3y; 2x − 5y.</p></div>
+  </div>
+  <p>Los tres métodos dan la misma solución. Elegir bien solo ahorra cuentas.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Multiplicar solo el lado izquierdo por 3</span><span class="r">✗ Se multiplican los dos lados: 3(3x − 2y) = 3·5 ⇒ 9x − 6y = 15.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sumar 4x + 3y y 4x − y para eliminar x</span><span class="r">✗ 4x + 4x = 8x. Con el mismo signo se <b>restan</b> las ecuaciones.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Restar ecuaciones y olvidar cambiar el signo del resto</span><span class="r">✗ Restar es sumar el opuesto de <b>todos</b> los términos, también el número del lado derecho.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si x + y = 10 y x − y = 4, ¿cuál es el valor de x · y?</p>
+  <div class="quiz" data-exp="Sumando: 2x = 14 ⇒ x = 7. Entonces y = 10 − 7 = 3 y x · y = 21." data-pista="Suma las dos ecuaciones: la y se anula.">
+    <button class="alt" data-k="0"><b>A)</b>24</button>
+    <button class="alt" data-k="0"><b>B)</b>40</button>
+    <button class="alt" data-k="1"><b>C)</b>21</button>
+    <button class="alt" data-k="0"><b>D)</b>7</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En el sistema 3x + 4y = 10; 2x − 4y = 0, ¿cuál es el valor de y?</p>
+  <div class="quiz" data-exp="Sumando: 5x = 10 ⇒ x = 2. En la segunda: 4 − 4y = 0 ⇒ y = 1." data-pista="4y y −4y son opuestos: suma y luego reemplaza x. Responde por y.">
+    <button class="alt" data-k="0"><b>A)</b>2</button>
+    <button class="alt" data-k="0"><b>B)</b>0,5</button>
+    <button class="alt" data-k="0"><b>C)</b>4</button>
+    <button class="alt" data-k="1"><b>D)</b>1</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Igualación: misma incógnita despejada en ambas, se igualan.</p></div>
+    <div class="card"><p class="big">2</p><p>Reducción: coeficientes opuestos y se suman las ecuaciones.</p></div>
+    <div class="card"><p class="big">3</p><p>Al multiplicar una ecuación, se multiplican sus dos lados completos.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const A1=[2,3,12],A2=[3,-2,5];
+function term(c,v,first){if(c===0)return first?"":"";const s=c<0?"−":"+";const a=Math.abs(c);const t=(a===1?"":a)+v;return first?(c<0?"−":"")+t:" "+s+" "+t}
+function eq(a,b,c){let s=term(a,"x",true);if(!s)s=term(b,"y",true);else s+=term(b,"y",false);if(!s)s="0";return s+" = "+sg(c)}
+function lab(){const k1=+$("k1").value,k2=+$("k2").value;$("k1v").textContent=sg(k1);$("k2v").textContent=sg(k2);
+ const a=k1*A1[0]+k2*A2[0],b=k1*A1[1]+k2*A2[1],c=k1*A1[2]+k2*A2[2];
+ let h='<p class="mono">'+sg(k1)+'·(1): '+eq(k1*A1[0],k1*A1[1],k1*A1[2])+'</p>';
+ h+='<p class="mono">'+sg(k2)+'·(2): '+eq(k2*A2[0],k2*A2[1],k2*A2[2])+'</p>';
+ h+='<p class="mono big">Suma: '+eq(a,b,c)+'</p>';$("lab").innerHTML=h;
+ let m="";if(k1===0||k2===0)m="Con un multiplicador 0 se pierde una ecuación entera: no sirve.";
+ else if(b===0)m="¡Eliminaste y! "+a+"x = "+sg(c)+" ⇒ x = "+Fh(c,a)+". Luego y = 2.";
+ else if(a===0)m="¡Eliminaste x! "+sg(b)+"y = "+sg(c)+" ⇒ y = "+Fh(c,b)+". Luego x = 3.";
+ else m="Ninguna incógnita se anuló. Busca coeficientes opuestos (pista: 2 y 3, o 3 y 2).";
+ $("labm").innerHTML=m}
+$("k1").oninput=lab;$("k2").oninput=lab;lab();
+</script>
+</body>
+</html>

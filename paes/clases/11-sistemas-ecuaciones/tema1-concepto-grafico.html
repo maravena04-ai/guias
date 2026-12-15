@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 11 · Tema 1 · Sistemas 2 × 2: concepto y gráfico</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 11 · Sistemas</span>
+  <h1>Tema 1<br>Sistemas de ecuaciones 2 × 2</h1>
+  <p>Una ecuación con dos incógnitas tiene infinitas soluciones: todos los puntos de una recta. Un sistema pide los pares que cumplen dos ecuaciones a la vez: el punto donde las rectas se cortan.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tanteo</span>
+  <h2>Buscar el par que cumple ambas</h2>
+  <div class="dos">
+    <div class="card"><p class="mono big">x + y = 7</p><p class="mono">(0, 7) (1, 6) (2, 5) (3, 4) <b style="color:#2DD4BF">(4, 3)</b> (5, 2)…</p></div>
+    <div class="card"><p class="mono big">x − y = 1</p><p class="mono">(1, 0) (2, 1) (3, 2) <b style="color:#2DD4BF">(4, 3)</b> (5, 4)…</p></div>
+  </div>
+  <p>Cada ecuación tiene muchas soluciones; el sistema tiene solo una: <b>x = 4, y = 3</b>. Tantear funciona con números chicos, pero los métodos algebraicos funcionan siempre.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Dos rectas: ¿dónde se cortan?</h2>
+  <p>La recta roja es x + y = 7. Cambia la pendiente m y el coeficiente n de la recta azul, y = mx + n.</p>
+  <div class="ctl"><label>m <input type="range" id="sm" min="-3" max="3" step="0.5" value="1"><output id="osm"></output></label><label>n <input type="range" id="sn" min="-4" max="9" value="-1"><output id="osn"></output></label></div>
+  <svg id="sgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="big mono" id="sres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tres casos</span>
+  <h2>Una, ninguna o infinitas soluciones</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Secantes</p><p>Se cortan en un punto: una solución.</p><p class="mono">x + y = 7; x − y = 1</p></div>
+    <div class="card"><p class="big">Paralelas</p><p>Nunca se cortan: ninguna solución.</p><p class="mono">x + y = 7; x + y = 3</p></div>
+    <div class="card"><p class="big">Coincidentes</p><p>Son la misma recta: infinitas soluciones.</p><p class="mono">x + y = 7; 2x + 2y = 14</p></div>
+  </div>
+  <p>Truco: en ax + by = c y dx + ey = f, si <span class='fr'><i>a</i><i>d</i></span> = <span class='fr'><i>b</i><i>e</i></span> las rectas son paralelas o coincidentes; si además es igual a <span class='fr'><i>c</i><i>f</i></span>, coinciden.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de los siguientes pares es solución del sistema 2x + y = 8; x − y = 1?</p>
+  <div class="quiz" data-exp="Con (3, 2): 2·3 + 2 = 8 ✓ y 3 − 2 = 1 ✓. (2, 4) cumple la primera, pero 2 − 4 = −2. (4, 0) cumple la primera, pero 4 − 0 = 4. (5, 4) cumple la segunda, pero 10 + 4 = 14." data-pista="Reemplaza cada par en las dos ecuaciones. Tiene que cumplir ambas.">
+    <button class="alt" data-k="0"><b>A)</b>(2, 4)</button>
+    <button class="alt" data-k="1"><b>B)</b>(3, 2)</button>
+    <button class="alt" data-k="0"><b>C)</b>(4, 0)</button>
+    <button class="alt" data-k="0"><b>D)</b>(5, 4)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Para qué valor de k el sistema 2x + 3y = 5; 4x + ky = 7 <b>no</b> tiene solución?</p>
+  <div class="quiz" data-exp="No hay solución si las rectas son paralelas: 2/4 = 3/k ⇒ k = 6. Además 5/7 ≠ 1/2, así que no coinciden. Con k = 6, la segunda es 2x + 3y = 3,5, que contradice 2x + 3y = 5." data-pista="Para que sean paralelas, los coeficientes de x e y deben ser proporcionales.">
+    <button class="alt" data-k="0"><b>A)</b>3</button>
+    <button class="alt" data-k="0"><b>B)</b>−6</button>
+    <button class="alt" data-k="1"><b>C)</b>6</button>
+    <button class="alt" data-k="0"><b>D)</b>12</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>La solución de un sistema es un par (x, y) que cumple ambas ecuaciones.</p></div>
+    <div class="card"><p class="big">2</p><p>Gráficamente, es el punto de corte de dos rectas.</p></div>
+    <div class="card"><p class="big">3</p><p>Rectas paralelas: sin solución. Coincidentes: infinitas.</p></div>
+  </div>
+  <p>Siguiente tema: método de sustitución.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function sis(){const m=+$("sm").value,n=+$("sn").value;$("osm").textContent=nf(m,1);$("osn").textContent=sg(n);
+  const X=x=>300+x*24,Y=y=>130-y*12;let s='';
+  for(let i=-11;i<=11;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="260" stroke="rgba(255,255,255,.06)"/>';
+  for(let j=-10;j<=10;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="600" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+  s+='<line x1="0" y1="'+Y(0)+'" x2="600" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="260" stroke="#A9B8D6"/>';
+  const ln=(f,c)=>'<line x1="'+X(-12)+'" y1="'+Y(f(-12))+'" x2="'+X(12)+'" y2="'+Y(f(12))+'" stroke="'+c+'" stroke-width="3"/>';
+  s+=ln(x=>7-x,'#F87171')+ln(x=>m*x+n,'#60A5FA');let t;
+  if(m===-1){t=n===7?'<span class="cero">Coincidentes: infinitas soluciones</span>':'<span style="color:#F87171">Paralelas: no hay solución</span>'}
+  else{const x=(7-n)/(m+1),y=7-x;s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="7" fill="#FBBF24" stroke="#fff" stroke-width="2"/>';t='Se cortan en <span class="cero">('+nf(x,2)+'; '+nf(y,2)+')</span>'}
+  $("sgra").innerHTML=s;$("sres").innerHTML=t}
+$("sm").oninput=$("sn").oninput=sis;sis();
+</script>
+</body>
+</html>
