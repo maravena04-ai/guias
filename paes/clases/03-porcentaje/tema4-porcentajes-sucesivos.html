@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 3 · Tema 4 · Porcentajes sucesivos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 3 · Porcentaje</span>
+  <h1>Tema 4<br>Porcentajes sucesivos</h1>
+  <p>Subir 20 % y después bajar 20 % no deja el precio igual. Aquí verás por qué, y cómo un solo factor resume cualquier cadena de cambios.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Experimento</span>
+  <h2>Dos cambios seguidos sobre $100</h2>
+  <p>Cada cambio se aplica sobre el resultado del anterior, no sobre los $100 iniciales. Prueba subir y bajar el mismo porcentaje.</p>
+  <div class="ctl"><label>1.er cambio <input type="range" id="s1" min="-50" max="50" step="5" value="20"><output id="os1"></output></label><label>2.º cambio <input type="range" id="s2" min="-50" max="50" step="5" value="-20"><output id="os2"></output></label></div>
+  <svg id="suc" class="fig" viewBox="0 0 600 140"></svg>
+  <p class="big" id="sres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">La regla</span>
+  <h2>Los factores se multiplican, no se suman</h2>
+  <div class="pasos2">
+    <p class="big mono">+20 % y luego −20 %: 1,2 · 0,8 = 0,96</p>
+    <p class="paso">0,96 significa quedar en el 96 %: en total <b class="cero">bajó 4 %</b>.</p>
+    <p class="paso">¿De dónde sale ese 4 %? (1 + 0,2)(1 − 0,2) = 1 − 0,2² = 1 − 0,04. Siempre que subes y bajas p %, pierdes (<span class='fr'><i>p</i><i>10</i></span>)² %.</p>
+    <p class="paso">El orden da igual: 0,8 · 1,2 también es 0,96. Bajar primero y subir después termina en el mismo lugar.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">En la tienda</span>
+  <h2>«30 % de descuento + 20 % adicional»</h2>
+  <div class="dos">
+    <div class="forma"><h3>LO QUE PARECE</h3><p class="big mono">30 % + 20 % = 50 %</p></div>
+    <div class="forma"><h3>LO QUE ES</h3><p class="big mono">0,7 · 0,8 = 0,56</p><p>Pagas 56 %: el descuento total es <b class="cero">44 %</b>.</p></div>
+  </div>
+  <p style="margin-top:12px">El 20 % adicional se calcula sobre un precio que ya bajó, por eso descuenta menos plata que el primero.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interés compuesto</span>
+  <h2>El mismo porcentaje, muchas veces</h2>
+  <p>Un ahorro crece 10 % cada año. Mira cómo el factor se vuelve una potencia: después de n años, <b>· 1,1<sup>n</sup></b>.</p>
+  <div class="ctl"><label>Años <input type="range" id="na" min="0" max="10" value="3"><output id="ona"></output></label></div>
+  <svg id="comp" class="fig" viewBox="0 0 600 170"></svg>
+  <p class="big" id="cres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Practica</span>
+  <h2>¿Cuál es el cambio total?</h2>
+  <div class="sino" data-r="Baja 1 %" data-por="1,1 · 0,9 = 0,99: queda en 99 %."><span class="q">Sube 10 % y luego baja 10 %</span><button>Queda igual</button><button>Baja 1 %</button><span class="por"></span></div>
+  <div class="sino" data-r="Sube 21 %" data-por="1,1 · 1,1 = 1,21."><span class="q">Sube 10 % dos veces</span><button>Sube 20 %</button><button>Sube 21 %</button><span class="por"></span></div>
+  <div class="sino" data-r="Baja 6,25 %" data-por="1,25 · 0,75 = 0,9375: queda en 93,75 %."><span class="q">Sube 25 % y luego baja 25 %</span><button>Queda igual</button><button>Baja 6,25 %</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres intuiciones que fallan</h2>
+  <div class="grid">
+    <button class="flip"><span>“Subir 25 % y bajar 25 % deja todo igual”</span><span class="r">✗ 1,25 · 0,75 = 0,9375: baja 6,25 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“30 % + 20 % de descuento = 50 %”</span><span class="r">✗ 0,7 · 0,8 = 0,56: el descuento es 44 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Conviene más descontar primero y subir después”</span><span class="r">✗ Da lo mismo: la multiplicación no depende del orden.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">El precio de un producto sube 10 % y luego baja 10 %. Respecto del precio original, el precio final es:</p>
+  <div class="quiz" data-exp="1,1 · 0,9 = 0,99. El precio final es el 99 % del original: 1 % menor." data-pista="Multiplica los dos factores: 1,1 por subir 10 % y 0,9 por bajar 10 %.">
+    <button class="alt" data-k="0"><b>A)</b>igual</button>
+    <button class="alt" data-k="1"><b>B)</b>1 % menor</button>
+    <button class="alt" data-k="0"><b>C)</b>1 % mayor</button>
+    <button class="alt" data-k="0"><b>D)</b>0,1 % menor</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Se depositan $500.000 con un interés compuesto de 2 % mensual. ¿Qué expresión representa el dinero acumulado después de 6 meses?</p>
+  <div class="quiz" data-exp="Cada mes se multiplica por 1,02. Después de 6 meses: 500.000 · 1,02 · 1,02 · … (6 veces) = 500.000 · (1,02)⁶." data-pista="Interés compuesto: cada mes se aplica el mismo factor sobre lo que ya hay.">
+    <button class="alt" data-k="0"><b>A)</b>500.000 · 1,12</button>
+    <button class="alt" data-k="0"><b>B)</b>500.000 · (1,2)⁶</button>
+    <button class="alt" data-k="1"><b>C)</b>500.000 · (1,02)⁶</button>
+    <button class="alt" data-k="0"><b>D)</b>500.000 · 6 · 1,02</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Cambios sucesivos: se <b>multiplican</b> los factores.</p></div>
+    <div class="card"><p class="big">2</p><p>Subir y bajar el mismo p % siempre termina por debajo del inicio.</p></div>
+    <div class="card"><p class="big">3</p><p>El mismo p % repetido n veces: · (1 + <span class='fr'><i>p</i><i>100</i></span>)<sup>n</sup>.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto con porcentajes.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+
+function suc(){const a=+$("s1").value,b=+$("s2").value,f1=1+a/100,f2=1+b/100,v1=100*f1,v2=v1*f2,net=v2-100;
+  $("os1").textContent=(a>0?"+":"")+sg(a)+" %";$("os2").textContent=(b>0?"+":"")+sg(b)+" %";
+  const W=v=>v/230*520;let h="";[[100,"inicio","#60A5FA"],[v1,"tras el 1.º","#A78BFA"],[v2,"final","#2DD4BF"]].forEach(([v,t,c],i)=>{const y=12+i*42;h+='<rect x="80" y="'+y+'" width="'+W(v)+'" height="30" fill="'+c+'"/><text x="75" y="'+(y+20)+'" text-anchor="end" font-size="13" style="fill:var(--mu)">'+t+'</text><text x="'+(86+W(v))+'" y="'+(y+20)+'" font-size="14" style="fill:#fff">$'+nf(v,2)+'</text>'});
+  h+='<line x1="'+(80+W(100))+'" y1="6" x2="'+(80+W(100))+'" y2="136" stroke="#FBBF24" stroke-dasharray="4 3"/>';$("suc").innerHTML=h;
+  $("sres").innerHTML=nf(f1,2)+" · "+nf(f2,2)+" = "+nf(f1*f2,4)+" → "+(Math.abs(net)<1e-9?"<span class=\"cero\">queda igual</span>":"<span class=\"cero\">"+(net>0?"sube ":"baja ")+nf(Math.abs(net),2)+" %</span>")+(a+b===0&&a?" (no queda igual)":"")}
+["s1","s2"].forEach(i=>$(i).oninput=suc);suc();
+function comp(){const n=+$("na").value;$("ona").textContent=n;let h="";const W=42,H=v=>(v-100)/160*120;
+  for(let k=0;k<=10;k++){const c=100*Math.pow(1.1,k),s=100+10*k,x=40+k*50;h+='<rect x="'+x+'" y="'+(150-H(c)-4)+'" width="18" height="'+(H(c)+4)+'" fill="'+(k<=n?'#2DD4BF':'rgba(255,255,255,.08)')+'"/><rect x="'+(x+20)+'" y="'+(150-H(s)-4)+'" width="18" height="'+(H(s)+4)+'" fill="'+(k<=n?'#60A5FA':'rgba(255,255,255,.08)')+'"/><text x="'+(x+19)+'" y="166" text-anchor="middle" font-size="12" style="fill:#A9B8D6">'+k+'</text>'}
+  $("comp").innerHTML=h;const c=100*Math.pow(1.1,n);
+  $("cres").innerHTML="$100 · 1,1<sup>"+n+"</sup> = <span class=\"cero\">$"+nf(c,2)+"</span> · <span style=\"color:#60A5FA\">sumando 10 % del inicio cada año serían $"+(100+10*n)+"</span>"}
+$("na").oninput=comp;comp();
+</script>
+</body>
+</html>
