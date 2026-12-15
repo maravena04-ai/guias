@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 21 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 21 · Medidas de posición</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Los percentiles y los cajones aparecen en informes de puntajes, sueldos y tiempos. La pregunta suele ser una de dos: dónde está alguien respecto del grupo, o cuántos quedan en un tramo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Puntajes de 40 estudiantes en un ensayo. ¿En qué percentil quedas?</h2>
+  <div class="ctl"><label>Tu puntaje <input type="range" id="rp" min="400" max="850" step="10" value="650"><output id="orp"></output></label></div>
+  <svg id="rsv" class="fig" viewBox="0 0 600 170"></svg>
+  <p id="rtx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Problema 1</span>
+  <h2>Contar con percentiles</h2>
+  <div class="pasos2">
+    <p class="big">En un ensayo rendido por 200 estudiantes, el percentil 90 es 780 puntos. ¿Cuántos obtuvieron más de 780?</p>
+    <p class="paso">P₉₀ = 780: el 90 % obtuvo 780 o menos.</p>
+    <p class="paso">Por sobre 780 queda a lo más el 10 %: 10 % de 200 = 20 estudiantes.</p>
+    <p class="paso">“A lo más”, porque si varios empatan justo en 780, quedan dentro del 90 %.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Problema 2</span>
+  <h2>¿Qué le pasa a cada medida si cambio todos los datos?</h2>
+  <div class="grid">
+    <button class="flip"><span>Sumar 50 a todos</span><span class="r">Cuartiles y mediana suben 50. Rango y RIC no cambian: la caja se corre sin estirarse.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Multiplicar todos por 2</span><span class="r">Cuartiles, mediana, rango y RIC se duplican: la caja se estira.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Cambiar solo el máximo por uno mayor</span><span class="r">Cambian el máximo y el rango. Los cuartiles y el RIC no se mueven.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p>El diagrama resume los sueldos, en miles de pesos, de los 60 trabajadores de una empresa.</p>
+  <svg id="ssv" class="fig" viewBox="0 0 600 110"></svg>
+  <p class="big">¿Cuántos trabajadores ganan entre 650 mil y 900 mil pesos?</p>
+  <div class="quiz" data-exp="Los cinco números son 500, 650, 750, 900 y 1.500. De Q₁ = 650 a Q₃ = 900 está la caja: 50 % de 60 = 30 trabajadores." data-pista="Identifica qué marcas del diagrama son 650 y 900.">
+    <button class="alt" data-k="0"><b>A)</b>15</button>
+    <button class="alt" data-k="1"><b>B)</b>30</button>
+    <button class="alt" data-k="0"><b>C)</b>45</button>
+    <button class="alt" data-k="0"><b>D)</b>25</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">A todos los puntajes de un curso se les suma un bono de 30 puntos. ¿Qué ocurre con el rango intercuartil?</p>
+  <div class="quiz" data-exp="Q₁ y Q₃ suben ambos 30, así que su diferencia Q₃ − Q₁ queda igual." data-pista="Escribe (Q₃ + 30) − (Q₁ + 30).">
+    <button class="alt" data-k="0"><b>A)</b>Aumenta en 30.</button>
+    <button class="alt" data-k="0"><b>B)</b>Aumenta en 60.</button>
+    <button class="alt" data-k="1"><b>C)</b>No cambia.</button>
+    <button class="alt" data-k="0"><b>D)</b>Disminuye en 30.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Los datos 3, 5, 8, 9 y un quinto dato x tienen mediana 7. ¿Cuál es el valor de x?</p>
+  <div class="quiz" data-exp="Con 5 datos, la mediana es el 3.° dato ordenado. Si x estuviera bajo 5, la mediana sería 5; si estuviera sobre 8, sería 8. Para que sea 7, x queda en el centro: x = 7." data-pista="Ordena los datos poniendo x en cada lugar posible.">
+    <button class="alt" data-k="0"><b>A)</b>6</button>
+    <button class="alt" data-k="1"><b>B)</b>7</button>
+    <button class="alt" data-k="0"><b>C)</b>10</button>
+    <button class="alt" data-k="0"><b>D)</b>No existe tal x.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Cierre de la clase</span>
+  <h2>Lo que te llevas</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Posición</p><p><span class='fr'><i>k·n</i><i>100</i></span>: no entera, hacia arriba; entera, promedio con el siguiente.</p></div>
+    <div class="card"><p class="big">Cajón</p><p>Cinco números y cuatro tramos de 25 %.</p></div>
+    <div class="card"><p class="big">Comparar</p><p>Centro, dispersión y lo que pide la pregunta.</p></div>
+    <div class="card"><p class="big">Transformar</p><p>Sumar corre la caja; multiplicar la estira.</p></div>
+  </div>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+function pct(d,k){const o=[...d].sort((a,b)=>a-b),n=o.length,p=k*n/100;if(p>=n)return o[n-1];if(Math.abs(p-Math.round(p))<1e-9&&p>0)return (o[p-1]+o[p])/2;return o[Math.max(0,Math.ceil(p)-1)]}
+const cinco=d=>{const o=[...d].sort((a,b)=>a-b);return [o[0],pct(d,25),pct(d,50),pct(d,75),o[o.length-1]]};
+function escala(X,a,b,paso,y,dd){let s='<line x1="'+X(a)+'" y1="'+y+'" x2="'+X(b)+'" y2="'+y+'" stroke="#A9B8D6"/>';for(let t=a;t<=b+1e-9;t+=paso)s+='<line x1="'+X(t).toFixed(1)+'" y1="'+(y-4)+'" x2="'+X(t).toFixed(1)+'" y2="'+(y+4)+'" stroke="#A9B8D6"/><text x="'+X(t).toFixed(1)+'" y="'+(y+18)+'" fill="#A9B8D6" font-size="11" text-anchor="middle">'+nf(t,dd||0)+'</text>';return s}
+function caja(X,y,f,col,lab,h){h=h||40;const [a,q1,me,q3,b]=f.map(X);let s='<line x1="'+a+'" y1="'+y+'" x2="'+q1+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><line x1="'+q3+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<line x1="'+a+'" y1="'+(y-h/4)+'" x2="'+a+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/><line x1="'+b+'" y1="'+(y-h/4)+'" x2="'+b+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<rect x="'+q1+'" y="'+(y-h/2)+'" width="'+Math.max(0,q3-q1)+'" height="'+h+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><line x1="'+me+'" y1="'+(y-h/2)+'" x2="'+me+'" y2="'+(y+h/2)+'" stroke="#fff" stroke-width="3"/>';
+ if(lab)s+='<text x="'+(a-8)+'" y="'+(y+5)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+lab+'</text>';return s}
+
+const RD=[430,430,440,510,520,520,540,550,550,550,560,570,570,580,590,590,600,600,610,610,640,650,650,650,650,660,660,670,670,680,680,680,680,690,710,730,740,750,750,810];
+function rD(){const x=+$("rp").value;$("orp").textContent=x;const c=RD.filter(v=>v<=x).length,X=v=>40+(v-400)*1.2;let s=escala(X,400,850,50,150);const k={};
+ RD.forEach(v=>{k[v]=(k[v]||0)+1;s+='<circle cx="'+X(v)+'" cy="'+(130-k[v]*14)+'" r="6" fill="'+(v<=x?'#60A5FA':'rgba(255,255,255,.2)')+'"/>'});
+ s+='<line x1="'+X(x)+'" y1="20" x2="'+X(x)+'" y2="140" stroke="#FBBF24" stroke-width="2"/>';$("rsv").innerHTML=s;
+ $("rtx").innerHTML=c+" de 40 estudiantes obtuvieron "+x+" puntos o menos: "+nf(100*c/40,1)+" %. Estás cerca del percentil "+Math.round(100*c/40)+"."}
+$("rp").oninput=rD;rD();
+(function(){const X=x=>50+(x-400)*0.45;$("ssv").innerHTML=escala(X,400,1500,100,90)+caja(X,40,[500,650,750,900,1500],'#34D399','',40)})();
+</script>
+</body>
+</html>

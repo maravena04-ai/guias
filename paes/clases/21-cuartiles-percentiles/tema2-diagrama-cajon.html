@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 21 · Tema 2 · Diagrama de cajón</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 21 · Medidas de posición</span>
+  <h1>Tema 2<br>Diagrama de cajón</h1>
+  <p>Con solo cinco números se dibuja el retrato de un grupo de datos completo: dónde empieza, dónde termina, dónde está su centro y qué tan apretado está el medio.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Los cinco números</span>
+  <h2>Mínimo, Q₁, mediana, Q₃ y máximo</h2>
+  <svg id="dsv" class="fig" viewBox="0 0 600 170"></svg>
+  <p>Cada uno de los cuatro tramos tiene el 25 % de los datos. La caja, de Q₁ a Q₃, guarda el 50 % central.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Arma tu propio cajón</h2>
+  <div class="ctl" id="cctl"></div>
+  <svg id="csv" class="fig" viewBox="0 0 600 150"></svg>
+  <p class="mono" id="ctx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos medidas de dispersión</span>
+  <h2>Cuánto se separan los datos</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Rango</p><p>máximo − mínimo. Mide todo el recorrido, pero un solo dato extremo lo agranda.</p></div>
+    <div class="card"><p class="big">RIC</p><p>Rango intercuartil: Q₃ − Q₁. Es el ancho de la caja: cuánto se dispersa la mitad central.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Del listado al cajón: las 12 notas del tema anterior</h2>
+  <div class="pasos2">
+    <p class="paso">Mínimo 3,2 · Q₁ = 4,25 · Me = 5,1 · Q₃ = 6,0 · Máximo 6,8.</p>
+    <p class="paso">Rango = 6,8 − 3,2 = 3,6. RIC = 6,0 − 4,25 = 1,75.</p>
+    <p class="paso">El bigote izquierdo (3,2 a 4,25) es más largo que el derecho (6,0 a 6,8): las notas bajas están más dispersas que las altas.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+  <svg id="esv" class="fig" viewBox="0 0 600 110"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“El bigote más largo tiene más datos”</span><span class="r">✗ Cada bigote tiene el 25 %. Más largo significa más disperso.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“La línea de la caja es la media”</span><span class="r">✗ Es la mediana. El cajón no muestra la media.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“La caja tiene el 25 % de los datos”</span><span class="r">✗ Tiene el 50 %: dos tramos de 25 %.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p>El diagrama muestra el tiempo, en minutos, que 80 personas esperaron en un banco.</p>
+  <svg id="qsv" class="fig" viewBox="0 0 600 110"></svg>
+  <p class="big">¿Cuál afirmación es verdadera?</p>
+  <div class="quiz" data-exp="Los cinco números son 10, 20, 25, 40 y 50. Q₃ = 40, así que el 75 % esperó 40 minutos o menos. El RIC es 20, el rango es 40, y los tramos de 20 a 25 y de 25 a 40 tienen la misma cantidad de datos." data-pista="Recuerda que cada tramo tiene el 25 % de los datos, sin importar su largo.">
+    <button class="alt" data-k="0"><b>A)</b>El rango intercuartil es 40 minutos.</button>
+    <button class="alt" data-k="1"><b>B)</b>El 75 % esperó 40 minutos o menos.</button>
+    <button class="alt" data-k="0"><b>C)</b>Hay más personas entre 25 y 40 minutos que entre 20 y 25.</button>
+    <button class="alt" data-k="0"><b>D)</b>El rango es 30 minutos.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Con el mismo diagrama de las 80 personas, ¿cuántas esperaron entre 20 y 50 minutos?</p>
+  <div class="quiz" data-exp="De Q₁ = 20 al máximo 50 hay tres tramos: 75 % de 80 = 60 personas." data-pista="¿Cuántos tramos de 25 % hay entre Q₁ y el máximo?">
+    <button class="alt" data-k="0"><b>A)</b>40</button>
+    <button class="alt" data-k="1"><b>B)</b>60</button>
+    <button class="alt" data-k="0"><b>C)</b>30</button>
+    <button class="alt" data-k="0"><b>D)</b>75</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Cinco números: mín, Q₁, Me, Q₃, máx.</p></div>
+    <div class="card"><p class="big">2</p><p>Cada tramo tiene el 25 %; la caja, el 50 %.</p></div>
+    <div class="card"><p class="big">3</p><p>Largo = dispersión, no cantidad. RIC = Q₃ − Q₁.</p></div>
+  </div>
+  <p>Siguiente tema: comparación de grupos de datos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+function pct(d,k){const o=[...d].sort((a,b)=>a-b),n=o.length,p=k*n/100;if(p>=n)return o[n-1];if(Math.abs(p-Math.round(p))<1e-9&&p>0)return (o[p-1]+o[p])/2;return o[Math.max(0,Math.ceil(p)-1)]}
+const cinco=d=>{const o=[...d].sort((a,b)=>a-b);return [o[0],pct(d,25),pct(d,50),pct(d,75),o[o.length-1]]};
+function escala(X,a,b,paso,y,dd){let s='<line x1="'+X(a)+'" y1="'+y+'" x2="'+X(b)+'" y2="'+y+'" stroke="#A9B8D6"/>';for(let t=a;t<=b+1e-9;t+=paso)s+='<line x1="'+X(t).toFixed(1)+'" y1="'+(y-4)+'" x2="'+X(t).toFixed(1)+'" y2="'+(y+4)+'" stroke="#A9B8D6"/><text x="'+X(t).toFixed(1)+'" y="'+(y+18)+'" fill="#A9B8D6" font-size="11" text-anchor="middle">'+nf(t,dd||0)+'</text>';return s}
+function caja(X,y,f,col,lab,h){h=h||40;const [a,q1,me,q3,b]=f.map(X);let s='<line x1="'+a+'" y1="'+y+'" x2="'+q1+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><line x1="'+q3+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<line x1="'+a+'" y1="'+(y-h/4)+'" x2="'+a+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/><line x1="'+b+'" y1="'+(y-h/4)+'" x2="'+b+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<rect x="'+q1+'" y="'+(y-h/2)+'" width="'+Math.max(0,q3-q1)+'" height="'+h+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><line x1="'+me+'" y1="'+(y-h/2)+'" x2="'+me+'" y2="'+(y+h/2)+'" stroke="#fff" stroke-width="3"/>';
+ if(lab)s+='<text x="'+(a-8)+'" y="'+(y+5)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+lab+'</text>';return s}
+
+(function(){const X=x=>60+x*48;let s=escala(X,0,10,1,140)+caja(X,80,[1,3,5,6.5,9.5],'#60A5FA','',56);
+ [[1,"Mín"],[3,"Q₁"],[5,"Me"],[6.5,"Q₃"],[9.5,"Máx"]].forEach(([v,t])=>s+='<text x="'+X(v)+'" y="40" fill="#FBBF24" font-size="13" text-anchor="middle">'+t+'</text>');
+ [[2,"25 %"],[4,"25 %"],[5.75,"25 %"],[8,"25 %"]].forEach(([v,t])=>s+='<text x="'+X(v)+'" y="122" fill="#A9B8D6" font-size="12" text-anchor="middle">'+t+'</text>');$("dsv").innerHTML=s})();
+const CN=["Mín","Q₁","Me","Q₃","Máx"],CV=[2,4,5,7,9];$("cctl").innerHTML=CN.map((n,i)=>'<label>'+n+' <input type="range" id="c'+i+'" min="0" max="10" step="0.5" value="'+CV[i]+'"><output id="oc'+i+'"></output></label>').join("");
+function cD(e){let v=CN.map((_,i)=>+$("c"+i).value);const j=e?+e.target.id.slice(1):-1;
+ for(let i=1;i<5;i++)if(v[i]<v[i-1]){if(i<=j)v[i-1]=v[i];else v[i]=v[i-1]}for(let i=3;i>=0;i--)if(v[i]>v[i+1])v[i]=v[i+1];
+ v.forEach((x,i)=>{$("c"+i).value=x;$("oc"+i).textContent=nf(x,1)});const X=x=>60+x*48;$("csv").innerHTML=escala(X,0,10,1,125)+caja(X,65,v,'#34D399','',50);
+ const L=[v[1]-v[0],v[2]-v[1],v[3]-v[2],v[4]-v[3]],m=L.indexOf(Math.max(...L)),nom=["primer","segundo","tercer","cuarto"];
+ $("ctx").innerHTML="Rango = "+nf(v[4]-v[0],1)+" · RIC = "+nf(v[3]-v[1],1)+" · El tramo más largo es el "+nom[m]+": ahí el 25 % de los datos está más disperso, no hay más datos."}
+CN.forEach((_,i)=>$("c"+i).oninput=cD);cD();
+(function(){const X=x=>60+(x-3)*120;$("esv").innerHTML=escala(X,3,7,0.5,90,1)+caja(X,40,[3.2,4.25,5.1,6.0,6.8],'#FBBF24','',40)})();
+(function(){const X=x=>60+x*10;$("qsv").innerHTML=escala(X,0,50,5,90)+caja(X,40,[10,20,25,40,50],'#F87171','',40)})();
+</script>
+</body>
+</html>
