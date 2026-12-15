@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enteros · Tema 2 · Adición y sustracción</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 1 · Números enteros</span>
+  <h1>Tema 2<br>Adición y sustracción</h1>
+  <p>Dos modelos para entender, una regla para calcular y un truco para restar sin equivocarse.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Modelo 1 · Fichas</span>
+  <h2>Un + y un − se anulan</h2>
+  <p>Cada ficha <b class="pos">+</b> vale 1 y cada ficha <b class="neg">−</b> vale −1. Juntas forman un <b class="cero">par cero</b>. Mueve los controles.</p>
+  <div class="ctl"><label>a <input type="range" id="fa" min="-8" max="8" value="5"><output id="oa"></output></label><label>b <input type="range" id="fb" min="-8" max="8" value="-3"><output id="ob"></output></label></div>
+  <svg id="fichas" class="fig" viewBox="0 0 600 170"></svg>
+  <p class="big" id="fres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Modelo 2 · Recta</span>
+  <h2>Sumar es moverse</h2>
+  <p>Partes en <b>a</b>. Si b es positivo avanzas a la derecha; si es negativo, retrocedes a la izquierda.</p>
+  <div class="ctl"><label>a <input type="range" id="ra" min="-6" max="6" value="-4"><output id="ora"></output></label><label>b <input type="range" id="rb" min="-6" max="6" value="6"><output id="orb"></output></label></div>
+  <svg id="rsum" class="fig" viewBox="0 0 600 130"></svg>
+  <p class="big" id="rres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">La regla</span>
+  <h2>Sin dibujos: dos casos</h2>
+  <div class="dos">
+    <div class="forma"><h3>MISMO SIGNO</h3><p>Se <b>suman</b> los valores absolutos y se <b>conserva</b> el signo.</p><p class="big mono">−6 + (−9) = −15</p></div>
+    <div class="forma"><h3>DISTINTO SIGNO</h3><p>Se <b>restan</b> los valores absolutos y se pone el signo del que tiene <b>mayor valor absoluto</b>.</p><p class="big mono">−11 + 4 = −7</p></div>
+  </div>
+  <p style="margin-top:12px">¿Por qué funciona? En −11 + 4 hay 4 pares cero; sobran 7 fichas negativas.</p>
+  <div class="sino" data-r="Negativo" data-por="|−13| > |8|: gana el signo del −13. Resultado: −5."><span class="q">−13 + 8 es…</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+  <div class="sino" data-r="Positivo" data-por="|15| > |−9|: gana el signo del 15. Resultado: 6."><span class="q">−9 + 15 es…</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Restar</span>
+  <h2>Restar es sumar el opuesto</h2>
+  <p class="big mono">a − b = a + (−b)</p>
+  <p>Elige una resta y mira cómo se transforma en una suma:</p>
+  <div class="sel2" id="rest"><button>3 − 7</button><button>−4 − (−9)</button><button>−5 − 6</button><button>8 − (−2)</button></div>
+  <div class="forma pasos2"><p class="big mono" id="r1"></p><p class="big mono" id="r2"></p><p id="r3"></p></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Otra mirada</span>
+  <h2>a − b es «cuánto hay que subir de b para llegar a a»</h2>
+  <p>Una ciudad registró su mínima y su máxima del día. Mueve los controles: la <b>variación</b> es máxima − mínima.</p>
+  <div class="ctl"><label>Mínima <input type="range" id="tmin" min="-15" max="5" value="-6"><output id="omin"></output></label><label>Máxima <input type="range" id="tmax" min="-5" max="20" value="9"><output id="omax"></output></label></div>
+  <svg id="termo" class="fig" viewBox="0 0 600 190"></svg>
+  <p class="big" id="tres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Desafío</span>
+  <h2>Pirámide de sumas</h2>
+  <p>Cada casilla es la <b>suma de las dos de abajo</b>. Calcula y toca para comprobar.</p>
+  <div class="pir"><div><button>−10</button></div><div><button>−1</button><button>−9</button></div><div><button>2</button><button>−3</button><button>−6</button></div><div><span>−3</span><span>5</span><span>−8</span><span>2</span></div></div>
+  <div class="paso card"><p>¿Y al revés? Si arriba hay <b class="mono">4</b> y abajo <b class="mono">−7</b> y <b class="mono">x</b>, entonces x = 4 − (−7) = <b class="cero">11</b>. Restar deshace la suma.</p></div>
+  <div><button class="btnP" data-pasos>Ver la pirámide al revés</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Paréntesis</span>
+  <h2>Un signo − delante cambia todo lo de adentro</h2>
+  <div class="pasos2">
+    <p class="big mono">7 − (3 − 10)</p>
+    <p class="paso big mono">= 7 − 3 + 10 <span style="font-size:.9rem;color:var(--mu)">cada signo de adentro cambia</span></p>
+    <p class="paso big mono">= 4 + 10 = <span class="cero">14</span></p>
+    <p class="paso">Comprobación por dentro primero: 3 − 10 = −7 y 7 − (−7) = 7 + 7 = 14 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Los tres tropiezos clásicos</h2>
+  <div class="grid">
+    <button class="flip"><span>“−3 − 5 = 2”</span><span class="r">✗ Es −8: partes en −3 y bajas 5 más.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−(−4) = −4”</span><span class="r">✗ El opuesto de −4 es 4.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“6 − (2 − 9) = 6 − 2 − 9”</span><span class="r">✗ El − cambia los dos signos: 6 − 2 + 9 = 13.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">A las 6:00 la temperatura era −7 °C. Hasta las 14:00 subió 12 °C y luego, hasta las 22:00, bajó 9 °C. ¿Qué temperatura había a las 22:00?</p>
+  <div class="quiz" data-exp="−7 + 12 − 9 = 5 − 9 = −4 °C." data-pista="Escribe cada cambio con su signo: subir es +, bajar es −. Parte en −7.">
+    <button class="alt" data-k="1"><b>A)</b>−4 °C</button>
+    <button class="alt" data-k="0"><b>B)</b>4 °C</button>
+    <button class="alt" data-k="0"><b>C)</b>−10 °C</button>
+    <button class="alt" data-k="0"><b>D)</b>14 °C</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a = −3 y b = −5, ¿cuál es el valor de (a − b) − (b − a)?</p>
+  <div class="quiz" data-exp="a − b = −3 − (−5) = 2 y b − a = −5 − (−3) = −2. Entonces 2 − (−2) = 4. Atajo: (a − b) − (b − a) = 2(a − b)." data-pista="Calcula cada paréntesis por separado y recuerda: restar un negativo es sumar.">
+    <button class="alt" data-k="0"><b>A)</b>0</button>
+    <button class="alt" data-k="1"><b>B)</b>4</button>
+    <button class="alt" data-k="0"><b>C)</b>−4</button>
+    <button class="alt" data-k="0"><b>D)</b>−16</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Mismo signo: <b>sumo</b> y conservo. Distinto signo: <b>resto</b> y gana el de mayor valor absoluto.</p></div>
+    <div class="card"><p class="big">2</p><p><b>a − b = a + (−b)</b>: toda resta es una suma.</p></div>
+    <div class="card"><p class="big">3</p><p>Un <b>−</b> delante de un paréntesis cambia el signo de <b>cada</b> término de adentro.</p></div>
+  </div>
+  <p>Siguiente tema: multiplicación y división de enteros.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n),par=n=>n<0?"("+sg(n)+")":sg(n);
+function fichas(){const a=+$("fa").value,b=+$("fb").value;$("oa").textContent=sg(a);$("ob").textContent=sg(b);
+  const fila=(n,y,txt,fade)=>{let h='<text x="8" y="'+(y+6)+'" font-size="15" style="fill:var(--mu)">'+txt+'</text>';const s=n<0?-1:1;
+    for(let i=0;i<Math.abs(n);i++){const x=80+i*34,f=i<fade;h+='<g opacity="'+(f?.35:1)+'"><circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(s>0?'#60A5FA':'#F87171')+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="18" font-weight="700" style="fill:#0B1630">'+(s>0?"+":"−")+'</text>'+(f?'<line x1="'+(x-12)+'" y1="'+(y-12)+'" x2="'+(x+12)+'" y2="'+(y+12)+'" stroke="#FBBF24" stroke-width="3"/>':'')+'</g>'}return h};
+  const k=a*b<0?Math.min(Math.abs(a),Math.abs(b)):0;
+  $("fichas").innerHTML=fila(a,28,"a",k)+fila(b,78,"b",k)+fila(a+b,140,"a + b",0)+'<line x1="60" y1="108" x2="590" y2="108" stroke="rgba(255,255,255,.2)"/>';
+  $("fres").innerHTML=sg(a)+" + "+par(b)+" = <span class=\"cero\">"+sg(a+b)+"</span>"+(k?" · se anulan "+k+" pares cero":" · no hay pares cero: mismo signo")}
+["fa","fb"].forEach(i=>$(i).oninput=fichas);fichas();
+function rsum(){const a=+$("ra").value,b=+$("rb").value,c=a+b;$("ora").textContent=sg(a);$("orb").textContent=sg(b);
+  const X=n=>30+(n+12)*22.5;let h='<line x1="20" y1="90" x2="580" y2="90" stroke="#A9B8D6" stroke-width="2"/>';
+  for(let n=-12;n<=12;n++)h+='<line x1="'+X(n)+'" y1="84" x2="'+X(n)+'" y2="96" stroke="#A9B8D6"/>'+(n%2===0?'<text x="'+X(n)+'" y="116" text-anchor="middle" font-size="13" style="fill:'+(n===a?'#FBBF24':n===c?'#2DD4BF':'#A9B8D6')+'">'+sg(n)+'</text>':'');
+  if(b){const y=55,dir=b>0?1:-1;h+='<path d="M'+X(a)+' 90 C '+X(a)+' '+y+', '+X(c)+' '+y+', '+X(c)+' 84" fill="none" stroke="'+(b>0?'#60A5FA':'#F87171')+'" stroke-width="3"/><polygon points="'+X(c)+',88 '+(X(c)-6)+',76 '+(X(c)+6)+',76" fill="'+(b>0?'#60A5FA':'#F87171')+'"/><text x="'+(X(a)+X(c))/2+'" y="'+(y-8)+'" text-anchor="middle" font-size="15" font-weight="700" style="fill:'+(b>0?'#60A5FA':'#F87171')+'">'+(b>0?"+"+b:sg(b))+'</text>'}
+  h+='<circle cx="'+X(a)+'" cy="90" r="7" fill="#FBBF24"/><circle cx="'+X(c)+'" cy="90" r="7" fill="#2DD4BF"/>';
+  $("rsum").innerHTML=h;$("rres").innerHTML=sg(a)+" + "+par(b)+" = <span class=\"cero\">"+sg(c)+"</span>"+(b?" · "+(b>0?"avanzas ":"retrocedes ")+Math.abs(b):"")}
+["ra","rb"].forEach(i=>$(i).oninput=rsum);rsum();
+const RE={"3 − 7":[3,7],"−4 − (−9)":[-4,-9],"−5 − 6":[-5,6],"8 − (−2)":[8,-2]};
+function resta(t){const [a,b]=RE[t];$("rest").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===t));
+  $("r1").innerHTML=t;$("r2").innerHTML="= "+sg(a)+" + "+par(-b)+" = <span class=\"cero\">"+sg(a-b)+"</span>";
+  $("r3").innerHTML="El opuesto de "+sg(b)+" es "+sg(-b)+". "+(b<0?"Restar un negativo es lo mismo que sumar un positivo.":"Restar un positivo es sumar un negativo.")}
+$("rest").onclick=e=>{const b=e.target.closest("button");if(b)resta(b.textContent)};resta("3 − 7");
+function termo(){let lo=+$("tmin").value,hi=+$("tmax").value;if(hi<lo){hi=lo;$("tmax").value=hi}$("omin").textContent=sg(lo)+"°";$("omax").textContent=sg(hi)+"°";
+  const X=n=>40+(n+15)*14.6;let h='<rect x="30" y="80" width="540" height="22" rx="11" fill="rgba(255,255,255,.08)" stroke="#A9B8D6"/>';
+  h+='<rect x="'+X(lo)+'" y="80" width="'+(X(hi)-X(lo))+'" height="22" fill="url(#gt)"/><defs><linearGradient id="gt"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#F87171"/></linearGradient></defs>';
+  for(let n=-15;n<=20;n+=5)h+='<line x1="'+X(n)+'" y1="104" x2="'+X(n)+'" y2="112" stroke="#A9B8D6"/><text x="'+X(n)+'" y="130" text-anchor="middle" font-size="13" style="fill:'+(n===0?'#FBBF24':'#A9B8D6')+'">'+sg(n)+'°</text>';
+  h+='<line x1="'+X(lo)+'" y1="60" x2="'+X(hi)+'" y2="60" stroke="#2DD4BF" stroke-width="2"/><text x="'+(X(lo)+X(hi))/2+'" y="50" text-anchor="middle" font-size="16" font-weight="700" style="fill:#2DD4BF">'+(hi-lo)+'°</text>';
+  h+='<text x="'+X(lo)+'" y="160" text-anchor="middle" font-size="14" style="fill:#60A5FA">mín.</text><text x="'+X(hi)+'" y="160" text-anchor="middle" font-size="14" style="fill:#F87171">máx.</text>';
+  $("termo").innerHTML=h;$("tres").innerHTML="Variación = "+sg(hi)+" − "+par(lo)+" = <span class=\"cero\">"+(hi-lo)+" °C</span>"}
+["tmin","tmax"].forEach(i=>$(i).oninput=termo);termo();
+document.querySelectorAll(".pir button").forEach(b=>b.onclick=()=>b.classList.add("on"));
+</script>
+</body>
+</html>

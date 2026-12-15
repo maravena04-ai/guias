@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 8 · Tema 2 · Proporcionalidad directa</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 8 · Proporcionalidad</span>
+  <h1>Tema 2<br>Proporcionalidad directa</h1>
+  <p>Dos variables son directamente proporcionales cuando su cociente es constante: si una se duplica, la otra también. Se reconoce en la tabla, en la fórmula y en el gráfico.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Tabla, gráfico y constante</h2>
+  <p>El precio del pan depende de los kilos. Cambia el precio por kilo, que es la constante k.</p>
+  <div class="ctl"><label>k ($ por kg) <input type="range" id="dk" min="500" max="2500" step="100" value="1500"><output id="odk"></output></label></div>
+  <div class="dos"><div id="dtab"></div><svg id="dgra" class="fig" viewBox="0 0 300 220"></svg></div>
+  <p class="big mono" id="dres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las tres miradas</span>
+  <h2>Cómo reconocerla</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Tabla</p><p><span class='fr'><i>y</i><i>x</i></span> da siempre el mismo número k.</p></div>
+    <div class="card"><p class="big">Fórmula</p><p class="mono">y = k · x</p></div>
+    <div class="card"><p class="big">Gráfico</p><p>Puntos sobre una recta que pasa por el origen.</p></div>
+  </div>
+  <p>El taxi de $400 + $750 por km crece en línea recta, pero <b>no</b> es proporcional: no pasa por el origen y 2 km no cuestan el doble que 1 km.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Verdadero o falso</span>
+  <h2>¿Son directamente proporcionales?</h2>
+  <div class="sino" data-r="Sí" data-por="P = 4 · lado: cociente constante 4."><span class="q">El lado de un cuadrado y su perímetro.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="A = lado²: si el lado se duplica, el área se cuadruplica."><span class="q">El lado de un cuadrado y su área.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="d = v · t con v fija."><span class="q">El tiempo y la distancia recorrida a velocidad constante.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Ambas crecen, pero no hay una constante: a los 4 años no se mide el doble que a los 2."><span class="q">La edad de un niño y su estatura.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Regla de tres</span>
+  <h2>Tres caminos para el mismo problema</h2>
+  <div class="pasos2">
+    <p class="big">3 kg de manzanas cuestan $4.500. ¿Cuánto cuestan 7 kg?</p>
+    <p class="paso">Proporción: <span class='fr'><i>3</i><i>4.500</i></span> = <span class='fr'><i>7</i><i>x</i></span> ⇒ 3x = 31.500 ⇒ x = $10.500.</p>
+    <p class="paso">Valor unitario: 1 kg cuesta 4.500 : 3 = $1.500, y 7 kg cuestan 7 · 1.500 = $10.500.</p>
+    <p class="paso">Por partes: 6 kg es el doble de 3, o sea $9.000; más 1 kg, $1.500. Total $10.500.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En la tabla, x e y son directamente proporcionales. ¿Cuál es el valor de p?</p>
+  <table style="margin:auto;font-size:1.3em;border-collapse:collapse"><tr><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">x</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">2</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">5</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">8</td></tr><tr><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">y</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">6</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">15</td><td style="padding:.3em 1em;border:1px solid rgba(255,255,255,.3)">p</td></tr></table>
+  <div class="quiz" data-exp="La constante es y : x = 6 : 2 = 3. Entonces p = 3 · 8 = 24." data-pista="Calcula el cociente y : x con una pareja completa.">
+    <button class="alt" data-k="0"><b>A)</b>18</button>
+    <button class="alt" data-k="0"><b>B)</b>21</button>
+    <button class="alt" data-k="1"><b>C)</b>24</button>
+    <button class="alt" data-k="0"><b>D)</b>27</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">y es directamente proporcional a x, y cuando x = 4 se tiene y = 12. ¿Cuánto vale y cuando x = 10?</p>
+  <div class="quiz" data-exp="k = 12 : 4 = 3, así que y = 3x. Con x = 10, y = 30." data-pista="Encuentra la constante k = y : x y úsala en y = k · x.">
+    <button class="alt" data-k="0"><b>A)</b>4,8</button>
+    <button class="alt" data-k="0"><b>B)</b>18</button>
+    <button class="alt" data-k="0"><b>C)</b>120</button>
+    <button class="alt" data-k="1"><b>D)</b>30</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Directa: y : x es constante, y = kx.</p></div>
+    <div class="card"><p class="big">2</p><p>Su gráfico es una recta que pasa por el origen.</p></div>
+    <div class="card"><p class="big">3</p><p>“Ambas crecen” no basta: debe mantenerse el cociente.</p></div>
+  </div>
+  <p>Siguiente tema: proporcionalidad inversa.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function dir(){const k=+$("dk").value;$("odk").textContent='$'+nf(k,0);
+  let t='<table style="margin:auto;border-collapse:collapse;font-size:1.05em"><tr><th style="padding:.25em .8em">kg</th><th style="padding:.25em .8em">$</th><th style="padding:.25em .8em;color:#FBBF24">$ : kg</th></tr>';
+  for(let x=1;x<=5;x++)t+='<tr><td style="padding:.2em .8em;text-align:center">'+x+'</td><td style="padding:.2em .8em;text-align:center">'+nf(k*x,0)+'</td><td style="padding:.2em .8em;text-align:center;color:#FBBF24">'+nf(k,0)+'</td></tr>';
+  $("dtab").innerHTML=t+'</table>';
+  const X=x=>30+x*50,Y=y=>200-y/12500*185;let s='<line x1="30" y1="200" x2="290" y2="200" stroke="#A9B8D6"/><line x1="30" y1="200" x2="30" y2="10" stroke="#A9B8D6"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(5)+'" y2="'+Y(5*k)+'" stroke="#2DD4BF" stroke-width="2"/>';
+  for(let x=1;x<=5;x++)s+='<circle cx="'+X(x)+'" cy="'+Y(k*x)+'" r="5" fill="#FBBF24"/><text x="'+X(x)+'" y="215" text-anchor="middle" font-size="11" style="fill:#A9B8D6">'+x+'</text>';
+  $("dgra").innerHTML=s;$("dres").innerHTML='y = '+nf(k,0)+' · x'}
+$("dk").oninput=dir;dir();
+</script>
+</body>
+</html>

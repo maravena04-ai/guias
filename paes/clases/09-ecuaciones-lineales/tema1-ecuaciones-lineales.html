@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 9 · Tema 1 · Ecuaciones lineales con una incógnita</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 9 · Ecuaciones</span>
+  <h1>Tema 1<br>Ecuaciones lineales con una incógnita</h1>
+  <p>Una ecuación es una balanza en equilibrio. Resolverla es dejar la incógnita sola, haciendo siempre lo mismo a ambos lados para no romper el equilibrio.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>La balanza: 3x + 2 = 11</h2>
+  <p>Cada caja pesa x y cada bloque pesa 1. Avanza paso a paso.</p>
+  <svg id="bal" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="big mono" id="bres"></p>
+  <div><button class="btnP" id="bsig">Siguiente paso</button> <button class="btnG" id="bre">Reiniciar</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Con x en ambos lados</span>
+  <h2>Juntar las x en un lado</h2>
+  <div class="pasos2">
+    <p class="big mono">7x − 4 = 3x + 12</p>
+    <p class="paso big mono">7x − 3x = 12 + 4 &nbsp;(resto 3x y sumo 4 a ambos lados)</p>
+    <p class="paso big mono">4x = 16 &nbsp;⇒&nbsp; <span class="cero">x = 4</span></p>
+    <p class="paso">Comprueba: 7 · 4 − 4 = 24 y 3 · 4 + 12 = 24. ✓ Comprobar toma diez segundos y evita perder una pregunta.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>¿Una, ninguna o infinitas soluciones?</h2>
+  <div class="grid">
+    <div class="card"><p class="big mono">2x + 1 = x + 4</p><p>x = 3. <b>Una</b> solución.</p></div>
+    <div class="card"><p class="big mono">2x + 3 = 2x + 5</p><p>Queda 3 = 5, falso. <b>Ninguna</b> solución.</p></div>
+    <div class="card"><p class="big mono">3(x + 1) = 3x + 3</p><p>Queda 0 = 0, siempre cierto. <b>Infinitas</b> soluciones.</p></div>
+  </div>
+  <p>Cuando las x desaparecen, mira lo que queda: una mentira (ninguna) o una verdad (todas).</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“3x = 12, entonces x = 12 − 3”</span><span class="r">✗ El 3 multiplica: se divide. x = 12 : 3 = 4.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−x = 5, entonces x = 5”</span><span class="r">✗ Multiplica por −1: x = −5.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“5 − 2x = 1, entonces 3x = 1”</span><span class="r">✗ 5 y −2x no se juntan. −2x = −4, x = 2.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es la solución de 5x + 9 = 2x − 3?</p>
+  <div class="quiz" data-exp="5x − 2x = −3 − 9 ⇒ 3x = −12 ⇒ x = −4. Comprobación: 5(−4) + 9 = −11 y 2(−4) − 3 = −11." data-pista="Lleva las x a un lado y los números al otro, cambiando el signo de lo que se traslada.">
+    <button class="alt" data-k="0"><b>A)</b>4</button>
+    <button class="alt" data-k="1"><b>B)</b>−4</button>
+    <button class="alt" data-k="0"><b>C)</b>−2</button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>12</i><i>7</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de las siguientes ecuaciones <b>no</b> tiene solución?</p>
+  <div class="quiz" data-exp="2(x + 1) = 2x + 3 se reduce a 2x + 2 = 2x + 3, es decir, 2 = 3: falso para todo x. A tiene x = 0; B es 3x − 3 = 3x − 3, cierta para todo x; D tiene x = 0." data-pista="Reduce cada una. Busca la que termina en una igualdad falsa entre números.">
+    <button class="alt" data-k="0"><b>A)</b>2x + 1 = x + 1</button>
+    <button class="alt" data-k="0"><b>B)</b>3x − 3 = 3(x − 1)</button>
+    <button class="alt" data-k="1"><b>C)</b>2(x + 1) = 2x + 3</button>
+    <button class="alt" data-k="0"><b>D)</b>5x = 0</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Lo que hagas a un lado, hazlo al otro.</p></div>
+    <div class="card"><p class="big">2</p><p>Suma ↔ resta, multiplicación ↔ división.</p></div>
+    <div class="card"><p class="big">3</p><p>Comprueba reemplazando la solución en la ecuación original.</p></div>
+  </div>
+  <p>Siguiente tema: ecuaciones con paréntesis y fracciones.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const ETAPAS=[[3,2,11,'3x + 2 = 11'],[3,0,9,'3x = 9 &nbsp;(saco 2 bloques de cada lado)'],[1,0,3,'x = 3 &nbsp;(divido cada lado en 3 partes iguales)']];let et=0;
+function bal(){const [c,u,d,t]=ETAPAS[et];let s='<polygon points="300,200 280,215 320,215" fill="#A9B8D6"/><line x1="300" y1="200" x2="300" y2="110" stroke="#A9B8D6" stroke-width="4"/><line x1="60" y1="110" x2="540" y2="110" stroke="#fff" stroke-width="5"/>';
+  let x=70;for(let i=0;i<c;i++){s+='<rect x="'+x+'" y="62" width="44" height="44" rx="5" fill="#F87171"/><text x="'+(x+22)+'" y="90" text-anchor="middle" font-size="16" style="fill:#fff">x</text>';x+=50}
+  for(let i=0;i<u;i++){s+='<rect x="'+x+'" y="84" width="22" height="22" fill="#FBBF24"/>';x+=26}
+  let y=84,xx=320;for(let i=0;i<d;i++){s+='<rect x="'+xx+'" y="'+y+'" width="22" height="22" fill="#FBBF24"/>';xx+=26;if((i+1)%8===0){xx=320;y-=26}}
+  $("bal").innerHTML=s;$("bres").innerHTML=t;$("bsig").hidden=et===ETAPAS.length-1}
+$("bsig").onclick=()=>{if(et<ETAPAS.length-1)et++;bal()};$("bre").onclick=()=>{et=0;bal()};bal();
+</script>
+</body>
+</html>

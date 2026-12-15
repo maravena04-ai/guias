@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 17 · Tema 1 · Elementos de los cuerpos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 17 · Cuerpos geométricos</span>
+  <h1>Tema 1<br>Elementos de los cuerpos</h1>
+  <p>Una caja, un dado, una carpa: los cuerpos geométricos tienen largo, ancho y alto. Para describirlos contamos tres cosas: caras, aristas y vértices.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Vocabulario</span>
+  <h2>Caras, aristas y vértices</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Caras</p><p>Los polígonos planos que forman la superficie.</p></div>
+    <div class="card"><p class="big">Aristas</p><p>Los segmentos donde se juntan dos caras.</p></div>
+    <div class="card"><p class="big">Vértices</p><p>Los puntos donde se juntan tres o más aristas.</p></div>
+  </div>
+  <p>Si todas sus caras son planas es un <b>poliedro</b> (prismas, pirámides). Si tiene superficies curvas es un <b>cuerpo redondo</b> (cilindro, cono, esfera).</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Gira el cuerpo y cuenta</h2>
+  <div class="ctl" id="csel"></div>
+  <div class="ctl"><label>Girar <input type="range" id="cang" min="0" max="360" value="30"></label></div>
+  <svg id="cgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono big" id="cout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Patrón</span>
+  <h2>Prismas y pirámides de base con n lados</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Prisma</p><p>Caras n + 2 · Vértices 2n · Aristas 3n</p></div>
+    <div class="card"><p class="big">Pirámide</p><p>Caras n + 1 · Vértices n + 1 · Aristas 2n</p></div>
+  </div>
+  <p>Fórmula de Euler para estos poliedros: <b class="mono">C + V − A = 2</b>. Sirve para hallar un dato que falta.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Cubo: “tiene 6 aristas”</span><span class="r">✗ Tiene 6 caras y 12 aristas (4 arriba, 4 abajo y 4 verticales).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Contar dos veces la misma arista</span><span class="r">✗ Cada arista es compartida por dos caras. Cuenta por niveles: arriba, abajo, laterales.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“El cilindro es un prisma”</span><span class="r">✗ Su superficie lateral es curva: es un cuerpo redondo.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuántas aristas tiene un prisma de base hexagonal?</p>
+  <div class="quiz" data-exp="6 aristas en la base, 6 en la tapa y 6 laterales: 18 = 3 · 6." data-pista="Prisma de base con n lados: 3n aristas.">
+    <button class="alt" data-k="0"><b>A)</b>12</button>
+    <button class="alt" data-k="1"><b>B)</b>18</button>
+    <button class="alt" data-k="0"><b>C)</b>8</button>
+    <button class="alt" data-k="0"><b>D)</b>24</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un poliedro tiene 6 vértices y 12 aristas. Según la fórmula de Euler, ¿cuántas caras tiene?</p>
+  <div class="quiz" data-exp="C + 6 − 12 = 2 ⇒ C = 8. Es el octaedro." data-pista="Reemplaza en C + V − A = 2.">
+    <button class="alt" data-k="0"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>4</button>
+    <button class="alt" data-k="0"><b>C)</b>10</button>
+    <button class="alt" data-k="1"><b>D)</b>8</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Caras, aristas y vértices describen un poliedro.</p></div>
+    <div class="card"><p class="big">2</p><p>Prisma: 3n aristas; pirámide: 2n.</p></div>
+    <div class="card"><p class="big">3</p><p>C + V − A = 2.</p></div>
+  </div>
+  <p>Siguiente tema: área de cubos y paralelepípedos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const ring=(n,r,y,f)=>Array.from({length:n},(_,i)=>{const a=f+2*Math.PI*i/n;return [r*Math.cos(a),y,r*Math.sin(a)]});
+function prisma(b){const n=b.length,V=b.map(p=>[p[0],-1,p[1]]).concat(b.map(p=>[p[0],1,p[1]])),E=[];for(let i=0;i<n;i++){E.push([i,(i+1)%n],[n+i,n+(i+1)%n],[i,n+i])}return {V,E,c:n+2,v:2*n,a:3*n}}
+function piram(b){const n=b.length,V=b.map(p=>[p[0],-1,p[1]]).concat([[0,1.3,0]]),E=[];for(let i=0;i<n;i++){E.push([i,(i+1)%n],[i,n])}return {V,E,c:n+1,v:n+1,a:2*n}}
+const pol=(n,r,f)=>ring(n,r,0,f).map(p=>[p[0],p[2]]);
+const CU=[["Cubo",prisma([[1,1],[1,-1],[-1,-1],[-1,1]])],["Paralelepípedo",prisma([[1.6,1],[1.6,-1],[-1.6,-1],[-1.6,1]])],["Prisma triangular",prisma(pol(3,1.3,Math.PI/2))],["Prisma hexagonal",prisma(pol(6,1.3,0))],["Pirámide cuadrada",piram([[1,1],[1,-1],[-1,-1],[-1,1]])],["Pirámide triangular",piram(pol(3,1.3,Math.PI/2))]];
+let ci=0;
+function dib(){const [nm,B]=CU[ci],t=+$("cang").value*Math.PI/180,tl=0.45,k=62;
+ const P=p=>{let x=p[0]*Math.cos(t)+p[2]*Math.sin(t),z=-p[0]*Math.sin(t)+p[2]*Math.cos(t),y=p[1];const y2=y*Math.cos(tl)-z*Math.sin(tl);return [300+x*k,130-y2*k]};
+ const Q=B.V.map(P);let s='';B.E.forEach(e=>s+='<line x1="'+Q[e[0]][0].toFixed(1)+'" y1="'+Q[e[0]][1].toFixed(1)+'" x2="'+Q[e[1]][0].toFixed(1)+'" y2="'+Q[e[1]][1].toFixed(1)+'" stroke="#60A5FA" stroke-width="3"/>');
+ Q.forEach(q=>s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#FBBF24"/>');$("cgra").innerHTML=s;
+ $("cout").innerHTML=nm+": C = "+B.c+" · V = "+B.v+" · A = "+B.a+" · Euler: "+B.c+" + "+B.v+" − "+B.a+" = "+(B.c+B.v-B.a)}
+$("csel").innerHTML=CU.map((c,i)=>'<button class="btnG" data-i="'+i+'">'+c[0]+'</button>').join(' ');
+$("csel").querySelectorAll("button").forEach(b=>b.onclick=()=>{ci=+b.dataset.i;dib()});$("cang").oninput=dib;dib();
+</script>
+</body>
+</html>

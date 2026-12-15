@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 2 · Tema 2 · Orden y comparación</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 2 · Números racionales</span>
+  <h1>Tema 2<br>Orden y comparación</h1>
+  <p>Cinco maneras de decidir cuál es mayor, cómo ubicar cualquier fracción en la recta y un hecho sorprendente: entre dos racionales siempre cabe otro.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La recta</span>
+  <h2>Ubicar <span class='fr'><i>a</i><i>b</i></span>: partir cada unidad en b</h2>
+  <p>Cada unidad se divide en <b>b</b> partes iguales y se cuentan <b>a</b> saltos desde el 0: a la derecha si es positiva, a la izquierda si es negativa.</p>
+  <div class="ctl"><label>a <input type="range" id="ua" min="-16" max="16" value="-5"><output id="oua"></output></label><label>b <input type="range" id="ub" min="1" max="8" value="4"><output id="oub"></output></label></div>
+  <svg id="urec" class="fig" viewBox="0 0 600 120"></svg>
+  <p class="big" id="ures"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Comparar</span>
+  <h2>Elige la herramienta según el caso</h2>
+  <div class="grid">
+    <button class="flip"><span>Mismo denominador</span><span class="r">Gana el numerador mayor: <span class='fr'><i>5</i><i>9</i></span> &gt; <span class='fr'><i>4</i><i>9</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Mismo numerador</span><span class="r">Gana el denominador <b>menor</b> (partes más grandes): <span class='fr'><i>3</i><i>5</i></span> &gt; <span class='fr'><i>3</i><i>7</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Producto cruzado</span><span class="r">Con denominadores positivos: <span class='fr'><i>a</i><i>b</i></span> &lt; <span class='fr'><i>c</i><i>d</i></span> si a · d &lt; b · c.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>A decimal</span><span class="r"><span class='fr'><i>5</i><i>8</i></span> = 0,625 y <span class='fr'><i>7</i><i>11</i></span> = 0,<span class="per">63</span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Un punto de referencia</span><span class="r"><span class='fr'><i>4</i><i>9</i></span> &lt; <span class='fr'><i>1</i><i>2</i></span> &lt; <span class='fr'><i>5</i><i>9</i></span>: compara cada una con <span class='fr'><i>1</i><i>2</i></span> o con 1.</span><small class="h">Tocar</small></button>
+  </div>
+  <div class="sino" data-r="7/11" data-por="Cruzado: 5 · 11 = 55 y 8 · 7 = 56. Como 55 &lt; 56, 5/8 &lt; 7/11."><span class="q">¿Cuál es mayor, 5/8 o 7/11?</span><button>5/8</button><button>7/11</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Negativos</span>
+  <h2>En los negativos el orden se da vuelta</h2>
+  <p>Si <span class='fr'><i>2</i><i>3</i></span> &lt; <span class='fr'><i>3</i><i>4</i></span>, sus opuestos quedan al revés en la recta: −<span class='fr'><i>3</i><i>4</i></span> &lt; −<span class='fr'><i>2</i><i>3</i></span>. El más cercano al 0 es el mayor.</p>
+  <svg id="espejo" class="fig" viewBox="0 0 600 110"></svg>
+  <div class="sino" data-r="−3/5" data-por="3/5 = 0,6 y 5/8 = 0,625. Entre los positivos 5/8 es mayor, entonces entre los negativos −3/5 es mayor."><span class="q">¿Cuál es mayor, −3/5 o −5/8?</span><button>−3/5</button><button>−5/8</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Densidad</span>
+  <h2>No existe «el siguiente» racional</h2>
+  <p>Entre <span class='fr'><i>1</i><i>3</i></span> y <span class='fr'><i>1</i><i>2</i></span> está su promedio. Y entre <span class='fr'><i>1</i><i>3</i></span> y ese promedio, otro más. Presiona varias veces.</p>
+  <div><button class="btnP" id="dbtn">Buscar uno entre</button> <button class="btnG" id="dre">Empezar de nuevo</button></div>
+  <p class="big" id="dres"></p>
+  <div class="paso card"><p>Otro atajo, la <b>mediante</b>: entre <span class='fr'><i>a</i><i>b</i></span> y <span class='fr'><i>c</i><i>d</i></span> siempre está <span class='fr'><i>a + c</i><i>b + d</i></span>. Por ejemplo, <span class='fr'><i>1</i><i>3</i></span> &lt; <span class='fr'><i>2</i><i>5</i></span> &lt; <span class='fr'><i>1</i><i>2</i></span>.</p></div>
+  <div><button class="btnP" data-pasos>Otro método</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Juego</span>
+  <h2>Toca de menor a mayor</h2>
+  <p>Ordena los cuatro números. Si te equivocas, el botón se sacude.</p>
+  <div class="ord" id="ord"><button data-v="0.6"><span class='fr'><i>3</i><i>5</i></span></button><button data-v="0.58">0,58</button><button data-v="0.5714285714"><span class='fr'><i>4</i><i>7</i></span></button><button data-v="0.5555555556">0,<span class="per">5</span></button></div>
+  <p id="ordres"></p>
+  <div class="paso card"><p>Por qué: 0,<span class="per">5</span> = 0,555… &lt; <span class='fr'><i>4</i><i>7</i></span> = 0,571… &lt; 0,58 &lt; <span class='fr'><i>3</i><i>5</i></span> = 0,6. Con tres decimales ya se distinguen.</p></div>
+  <div><button class="btnP" data-pasos>Ver la explicación</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Comparaciones engañosas</h2>
+  <div class="grid">
+    <button class="flip"><span>“<span class='fr'><i>1</i><i>5</i></span> &gt; <span class='fr'><i>1</i><i>3</i></span> porque 5 &gt; 3”</span><span class="r">✗ Más partes, más pequeñas: <span class='fr'><i>1</i><i>5</i></span> &lt; <span class='fr'><i>1</i><i>3</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−<span class='fr'><i>3</i><i>4</i></span> &gt; −<span class='fr'><i>2</i><i>3</i></span> porque 3 &gt; 2”</span><span class="r">✗ −0,75 está más a la izquierda que −0,<span class="per">6</span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“0,45 &gt; 0,5 porque 45 &gt; 5”</span><span class="r">✗ Compara posición por posición: 0,50 &gt; 0,45.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Sean a = <span class='fr'><i>2</i><i>3</i></span>, b = <span class='fr'><i>3</i><i>5</i></span> y c = <span class='fr'><i>5</i><i>8</i></span>. ¿Cuál es el orden correcto?</p>
+  <div class="quiz" data-exp="a = 0,666…, b = 0,6 y c = 0,625. Entonces b &lt; c &lt; a. También por cruzado: 3 · 8 = 24 &lt; 25 = 5 · 5 da b &lt; c, y 5 · 3 = 15 &lt; 16 = 8 · 2 da c &lt; a." data-pista="Pasa las tres a decimal con tres cifras, o compáralas de a pares con el producto cruzado.">
+    <button class="alt" data-k="0"><b>A)</b>a &lt; b &lt; c</button>
+    <button class="alt" data-k="0"><b>B)</b>c &lt; b &lt; a</button>
+    <button class="alt" data-k="1"><b>C)</b>b &lt; c &lt; a</button>
+    <button class="alt" data-k="0"><b>D)</b>b &lt; a &lt; c</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si x está entre −<span class='fr'><i>1</i><i>2</i></span> y −<span class='fr'><i>1</i><i>3</i></span>, ¿cuál de los siguientes puede ser x?</p>
+  <div class="quiz" data-exp="−1/2 = −0,5 y −1/3 = −0,333… El único valor en ese tramo es −2/5 = −0,4. (−3/5 = −0,6 y −5/9 = −0,555… quedan a la izquierda; −1/4 = −0,25 queda a la derecha.)" data-pista="Escribe todo en decimal y ubícalo en la recta: el intervalo va de −0,5 a −0,333…">
+    <button class="alt" data-k="0"><b>A)</b>−<span class='fr'><i>3</i><i>5</i></span></button>
+    <button class="alt" data-k="0"><b>B)</b>−<span class='fr'><i>1</i><i>4</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b>−<span class='fr'><i>5</i><i>9</i></span></button>
+    <button class="alt" data-k="1"><b>D)</b>−<span class='fr'><i>2</i><i>5</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p><span class='fr'><i>a</i><i>b</i></span> &lt; <span class='fr'><i>c</i><i>d</i></span> si a · d &lt; b · c (con b y d positivos).</p></div>
+    <div class="card"><p class="big">2</p><p>Entre negativos, el mayor es el más cercano al 0.</p></div>
+    <div class="card"><p class="big">3</p><p>Entre dos racionales siempre hay infinitos más: el promedio es uno de ellos.</p></div>
+  </div>
+  <p>Siguiente tema: adición y sustracción de racionales.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+
+const XR=v=>40+(v+2)*130;
+function ejeR(lo,hi,d){let h='<line x1="20" y1="60" x2="580" y2="60" stroke="#A9B8D6" stroke-width="2"/>';
+  for(let i=lo*d;i<=hi*d;i++){const v=i/d,ent=i%d===0;h+='<line x1="'+XR(v)+'" y1="'+(ent?50:54)+'" x2="'+XR(v)+'" y2="'+(ent?70:66)+'" stroke="#A9B8D6" stroke-width="'+(ent?2:1)+'"/>'+(ent?'<text x="'+XR(v)+'" y="92" text-anchor="middle" font-size="15" style="fill:#A9B8D6">'+sg(v)+'</text>':'')}return h}
+function urec(){const b=+$("ub").value;let a=+$("ua").value;if(Math.abs(a)>2*b){a=Math.sign(a)*2*b;$("ua").value=a}$("oua").textContent=sg(a);$("oub").textContent=b;
+  let h=ejeR(-2,2,b);const x=XR(a/b);h+='<path d="M'+XR(0)+' 60 Q '+(XR(0)+x)/2+' 18 '+x+' 56" fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 4"/><circle cx="'+x+'" cy="60" r="8" fill="#FBBF24"/>';
+  $("urec").innerHTML=h;$("ures").innerHTML=Fr(a,b)+" = "+dec(a,b)+(mcdA(a,b)>1&&a?" = "+Fh(a,b):"")+" · "+Math.abs(a)+" salto"+(Math.abs(a)===1?"":"s")+" de "+Fr(1,b)+(a<0?" a la izquierda":a>0?" a la derecha":"")}
+["ua","ub"].forEach(i=>$(i).oninput=urec);urec();
+(function(){let h=ejeR(-1,1,12).replace(/XR/g,"");const X=v=>40+(v+1)*260,pt=(v,c,t,y)=>'<circle cx="'+X(v)+'" cy="60" r="7" fill="'+c+'"/><text x="'+X(v)+'" y="'+y+'" text-anchor="middle" font-size="14" font-weight="700" style="fill:'+c+'">'+t+'</text>';
+  h='<line x1="20" y1="60" x2="580" y2="60" stroke="#A9B8D6" stroke-width="2"/>';[-1,0,1].forEach(v=>h+='<line x1="'+X(v)+'" y1="50" x2="'+X(v)+'" y2="70" stroke="#A9B8D6" stroke-width="2"/><text x="'+X(v)+'" y="92" text-anchor="middle" font-size="15" style="fill:#A9B8D6">'+sg(v)+'</text>');
+  h+=pt(-3/4,"#F87171","−3/4",36)+pt(-2/3,"#FBBF24","−2/3",22)+pt(2/3,"#FBBF24","2/3",22)+pt(3/4,"#F87171","3/4",36);$("espejo").innerHTML=h})();
+let dlo=[1,3],dhi=[1,2],dlist=[];
+function dpaint(){$("dres").innerHTML=Fr(1,3)+" &lt; "+dlist.map(f=>Fh(f[0],f[1])).reverse().join(" &lt; ")+(dlist.length?" &lt; ":"")+Fr(1,2)+(dlist.length>=4?"<br><small>…y podrías seguir para siempre.</small>":"")}
+$("dbtn").onclick=()=>{const n=dlo[0]*dhi[1]+dhi[0]*dlo[1],d=2*dlo[1]*dhi[1],g=mcdA(n,d);dhi=[n/g,d/g];dlist.push(dhi);if(dlist.length>=6)$("dbtn").hidden=true;dpaint()};
+$("dre").onclick=()=>{dhi=[1,2];dlist=[];$("dbtn").hidden=false;dpaint()};dpaint();
+(function(){const bs=[...$("ord").querySelectorAll("button")],orden=bs.map(b=>+b.dataset.v).sort((a,b)=>a-b);let i=0;
+  bs.forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;if(+b.dataset.v===orden[i]){b.classList.add("ok");i++;if(i===4)$("ordres").innerHTML="<b class=\"cero\">¡Perfecto!</b> 0,<span class=\"per\">5</span> &lt; 4/7 &lt; 0,58 &lt; 3/5"}else{b.classList.remove("mal");void b.offsetWidth;b.classList.add("mal")}})})();
+</script>
+</body>
+</html>

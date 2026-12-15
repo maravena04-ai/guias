@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 9 · Tema 4 · Ecuaciones en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 9 · Ecuaciones</span>
+  <h1>Tema 4<br>Ecuaciones en contexto</h1>
+  <p>Dinero que se reparte, autos que se encuentran, terrenos con perímetro fijo. Cada situación tiene su forma típica de plantearse, y conocerla ahorra tiempo en la prueba.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Encuentro</span>
+  <h2>Dos autos que se acercan</h2>
+  <p>Dos ciudades están a 300 km. Un auto sale de cada una al mismo tiempo, a 70 y 80 km/h, uno hacia el otro. Mueve el tiempo.</p>
+  <div class="ctl"><label>t (h) <input type="range" id="at" min="0" max="2.5" step="0.25" value="1"><output id="oat"></output></label></div>
+  <svg id="ruta" class="fig" viewBox="0 0 600 120"></svg>
+  <p class="big mono" id="ares"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Encuentro</span>
+  <h2>La ecuación del encuentro</h2>
+  <div class="pasos2">
+    <p class="big">Se encuentran cuando, entre los dos, recorrieron los 300 km.</p>
+    <p class="paso big mono">70t + 80t = 300 &nbsp;⇒&nbsp; 150t = 300 &nbsp;⇒&nbsp; <span class="cero">t = 2 h</span></p>
+    <p class="paso">Idea profunda: la distancia entre ellos disminuye a 70 + 80 = 150 km/h, la suma de las velocidades. Si fueran en el mismo sentido, se usaría la diferencia.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Dinero</span>
+  <h2>Cuando alguien le pasa dinero a otro</h2>
+  <div class="pasos2">
+    <p class="big">Ana tiene el doble de dinero que Beto. Si Ana le da $5.000 a Beto, quedan con lo mismo. ¿Cuánto tenía cada uno?</p>
+    <p class="paso">x = dinero de Beto; Ana tiene 2x. Después: Ana 2x − 5.000, Beto x + 5.000.</p>
+    <p class="paso big mono">2x − 5.000 = x + 5.000 &nbsp;⇒&nbsp; x = 10.000</p>
+    <p class="paso">Beto tenía <b>$10.000</b> y Ana <b>$20.000</b>. Ojo: el que da pierde y el que recibe gana; la diferencia cambia en el doble de lo que se pasa.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Perímetro fijo, largo y ancho</h2>
+  <p>Un rectángulo tiene perímetro 46 cm y su largo mide d cm más que el ancho. Cambia d.</p>
+  <div class="ctl"><label>d (cm) <input type="range" id="rd" min="1" max="19" step="2" value="5"><output id="ord"></output></label></div>
+  <svg id="rfig" class="fig" viewBox="0 0 600 190"></svg>
+  <p class="big mono" id="rres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">El perímetro de un rectángulo es 46 cm y su largo mide 5 cm más que su ancho. ¿Cuánto mide el largo?</p>
+  <div class="quiz" data-exp="Ancho x, largo x + 5. 2x + 2(x + 5) = 46 ⇒ 4x + 10 = 46 ⇒ x = 9. El largo mide 9 + 5 = 14 cm." data-pista="El perímetro suma dos anchos y dos largos. Al final responde por el largo, no por x.">
+    <button class="alt" data-k="0"><b>A)</b>9 cm</button>
+    <button class="alt" data-k="1"><b>B)</b>14 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>18,5 cm</button>
+    <button class="alt" data-k="0"><b>D)</b>23 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Dos trenes están a 360 km de distancia y viajan uno hacia el otro a 50 km/h y 70 km/h. ¿En cuántas horas se encuentran?</p>
+  <div class="quiz" data-exp="Se acercan a 50 + 70 = 120 km/h. 120t = 360 ⇒ t = 3 horas." data-pista="Mientras se acercan, la distancia entre ellos baja a la suma de sus velocidades.">
+    <button class="alt" data-k="1"><b>A)</b>3</button>
+    <button class="alt" data-k="0"><b>B)</b>7,2</button>
+    <button class="alt" data-k="0"><b>C)</b>2</button>
+    <button class="alt" data-k="0"><b>D)</b>18</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Encuentro: las distancias recorridas suman la distancia inicial.</p></div>
+    <div class="card"><p class="big">2</p><p>Traspasos: quien da resta y quien recibe suma.</p></div>
+    <div class="card"><p class="big">3</p><p>Un dibujo o una tabla antes de la ecuación evita errores.</p></div>
+  </div>
+  <p>Siguiente clase: desigualdades e inecuaciones.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ruta(){const t=+$("at").value;$("oat").textContent=nf(t,2);const k=500/300,a=70*t,b=80*t;
+  let s='<line x1="50" y1="60" x2="550" y2="60" stroke="#A9B8D6" stroke-width="3"/><circle cx="50" cy="60" r="6" fill="#fff"/><circle cx="550" cy="60" r="6" fill="#fff"/>';
+  const xa=50+Math.min(a,300)*k,xb=550-Math.min(b,300)*k;
+  s+='<line x1="50" y1="60" x2="'+xa+'" y2="60" stroke="#F87171" stroke-width="5"/><line x1="550" y1="60" x2="'+xb+'" y2="60" stroke="#60A5FA" stroke-width="5"/>';
+  s+='<rect x="'+(xa-14)+'" y="38" width="28" height="14" rx="4" fill="#F87171"/><rect x="'+(xb-14)+'" y="68" width="28" height="14" rx="4" fill="#60A5FA"/>';
+  s+='<text x="50" y="105" font-size="13" style="fill:#F87171">70t = '+nf(a,1)+' km</text><text x="550" y="105" text-anchor="end" font-size="13" style="fill:#60A5FA">80t = '+nf(b,1)+' km</text>';
+  $("ruta").innerHTML=s;const r=300-a-b;
+  $("ares").innerHTML=r>0?'Faltan '+nf(r,1)+' km para encontrarse':r===0?'<span class="cero">¡Se encuentran! 70t + 80t = 300</span>':'Ya se cruzaron hace '+nf(-r/150,2)+' h'}
+$("at").oninput=ruta;ruta();
+function rf(){const d=+$("rd").value;$("ord").textContent=d;const x=(46-2*d)/4,l=x+d,k=9;
+  $("rfig").innerHTML='<rect x="40" y="20" width="'+l*k+'" height="'+x*k+'" fill="rgba(96,165,250,.35)" stroke="#fff" stroke-width="2"/><text x="'+(40+l*k/2)+'" y="'+(20+x*k+18)+'" text-anchor="middle" font-size="13" style="fill:#A9B8D6">x + '+d+' = '+nf(l,2)+'</text><text x="'+(40+l*k+8)+'" y="'+(20+x*k/2)+'" font-size="13" style="fill:#A9B8D6">x = '+nf(x,2)+'</text>';
+  $("rres").innerHTML='2x + 2(x + '+d+') = 46 ⇒ 4x = '+(46-2*d)+' ⇒ x = '+nf(x,2)+' · Área = <span class="cero">'+nf(x*l,2)+' cm²</span>'}
+$("rd").oninput=rf;rf();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 6 · Tema 1 · Lenguaje algebraico y valorización</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 6 · Álgebra</span>
+  <h1>Tema 1<br>Lenguaje algebraico y valorización</h1>
+  <p>El álgebra es un idioma: traduce frases a expresiones y permite calcular sin saber todavía el número. Aprenderás a traducir sin ambigüedades y a reemplazar valores sin perder un signo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Traducir</span>
+  <h2>Del castellano al álgebra</h2>
+  <p>Piensa la expresión y toca la tarjeta para comprobar.</p>
+  <div class="grid">
+    <button class="flip"><span>La mitad de un número, disminuida en 5</span><span class="r"><span class='fr'><i>x</i><i>2</i></span> − 5</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>El cuadrado de la suma de a y b</span><span class="r">(a + b)²</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>La suma de los cuadrados de a y b</span><span class="r">a² + b²</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Tres números enteros consecutivos</span><span class="r">n, n + 1, n + 2</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Un número par y el impar que le sigue</span><span class="r">2n y 2n + 1</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>El exceso de x sobre y</span><span class="r">x − y</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>Una coma cambia todo</h2>
+  <div class="dos">
+    <div class="card"><p>“El doble de un número, aumentado en 3”</p><p class="big mono">2x + 3</p><p>Primero se duplica, después se suma.</p></div>
+    <div class="card"><p>“El doble de un número aumentado en 3”</p><p class="big mono">2(x + 3)</p><p>Lo que se duplica es “el número aumentado en 3”.</p></div>
+  </div>
+  <p>Con x = 4 la primera vale 11 y la segunda 14. Cuando una frase es ambigua, la PAES suele marcar el orden con comas o con la palabra “de”: “el doble <b>de la suma</b>”.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Valorizar</span>
+  <h2>Reemplazar siempre con paréntesis</h2>
+  <p>Mueve x y mira cómo se reemplaza en 2x² − 3x + 1. Cada punto de la tabla es un valor de la expresión.</p>
+  <div class="ctl"><label>x <input type="range" id="vx" min="-3" max="3" value="-2"><output id="ovx"></output></label></div>
+  <p class="big mono" id="vres"></p>
+  <svg id="vfig" class="fig" viewBox="0 0 600 220"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos al valorizar</h2>
+  <div class="grid">
+    <button class="flip"><span>Con x = −3: “x² = −9”</span><span class="r">✗ x² = (−3)² = 9. Sin paréntesis se calcula −3² = −9.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Con x = −3: “−x² = 9”</span><span class="r">✗ −x² = −(−3)² = −9. Primero la potencia, después el signo.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Con a = 2: “3a² = 36”</span><span class="r">✗ 3a² = 3 · 4 = 12. El exponente afecta solo a la a, no al 3.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos caminos</span>
+  <h2>Simplificar antes de reemplazar</h2>
+  <div class="pasos2">
+    <p class="big">Calcula 3(x − 2) + 2(4 − x) − x con x = 137.</p>
+    <p class="paso">Camino 1: reemplazar directo. 3 · 135 + 2 · (−133) − 137 = 405 − 266 − 137 = 2.</p>
+    <p class="paso">Camino 2: reducir primero. 3x − 6 + 8 − 2x − x = 2. ¡La x desaparece!</p>
+    <p class="paso">La expresión vale 2 para <b>cualquier</b> x. Simplificar antes ahorra cálculos y errores.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a = −2 y b = 3, ¿cuál es el valor de a² − 2ab − b?</p>
+  <div class="quiz" data-exp="a² = (−2)² = 4; −2ab = −2·(−2)·3 = 12; −b = −3. Total: 4 + 12 − 3 = 13." data-pista="Reemplaza con paréntesis y cuida el signo de −2ab: menos por menos.">
+    <button class="alt" data-k="0"><b>A)</b>−11</button>
+    <button class="alt" data-k="0"><b>B)</b>5</button>
+    <button class="alt" data-k="1"><b>C)</b>13</button>
+    <button class="alt" data-k="0"><b>D)</b>19</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Qué expresión representa “el cuadrado de la diferencia entre x y 3, disminuido en el doble de x”?</p>
+  <div class="quiz" data-exp="La diferencia entre x y 3 es x − 3; su cuadrado es (x − 3)². Disminuido en el doble de x: (x − 3)² − 2x." data-pista="Arma la expresión de adentro hacia afuera: primero la diferencia, luego su cuadrado, al final la resta.">
+    <button class="alt" data-k="0"><b>A)</b>x² − 3² − 2x</button>
+    <button class="alt" data-k="1"><b>B)</b>(x − 3)² − 2x</button>
+    <button class="alt" data-k="0"><b>C)</b>(x − 3 − 2x)²</button>
+    <button class="alt" data-k="0"><b>D)</b>x − 3² − 2x</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Traduce de adentro hacia afuera y fíjate en las comas.</p></div>
+    <div class="card"><p class="big">2</p><p>Al valorizar, todo número negativo entra con paréntesis.</p></div>
+    <div class="card"><p class="big">3</p><p>Si puedes, reduce la expresión antes de reemplazar.</p></div>
+  </div>
+  <p>Siguiente tema: reducción de términos semejantes.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const P=x=>x<0?'('+sg(x)+')':String(x);
+function val(){const x=+$("vx").value;$("ovx").textContent=sg(x);const v=2*x*x-3*x+1;
+  $("vres").innerHTML='2·'+P(x)+'² − 3·'+P(x)+' + 1 = '+sg(2*x*x)+' '+(-3*x<0?'− '+(3*x):'+ '+(-3*x))+' + 1 = <span class="cero">'+sg(v)+'</span>';
+  const X=t=>300+t*80,Y=t=>200-t*6.5;let s='<line x1="40" y1="'+Y(0)+'" x2="560" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="300" y1="5" x2="300" y2="215" stroke="#A9B8D6"/>';
+  for(let t=-3;t<=3;t++){const w=2*t*t-3*t+1;s+='<circle cx="'+X(t)+'" cy="'+Y(w)+'" r="'+(t===x?9:5)+'" fill="'+(t===x?'#FBBF24':'#60A5FA')+'"/><text x="'+X(t)+'" y="'+(Y(0)+16)+'" text-anchor="middle" font-size="12" style="fill:#A9B8D6">'+sg(t)+'</text>';if(t===x)s+='<text x="'+(X(t)+12)+'" y="'+(Y(w)+4)+'" font-size="13" style="fill:#FBBF24">'+sg(w)+'</text>'}
+  $("vfig").innerHTML=s}
+$("vx").oninput=val;val();
+</script>
+</body>
+</html>

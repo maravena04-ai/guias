@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 20 · Tema 1 · Tablas de frecuencia</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 20 · Tablas y gráficos</span>
+  <h1>Tema 1<br>Tablas de frecuencia absoluta y relativa</h1>
+  <p>Una lista de datos sueltos dice poco. Ordenados en una tabla, muestran de inmediato qué se repite, cuánto pesa cada valor y cuántos quedan bajo un límite.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Registra, uno a uno, cuántos hermanos tienen 20 estudiantes</h2>
+  <p class="mono" id="hdat"></p>
+  <div class="ctl"><button class="btnP" id="hsig">Registrar siguiente</button><button class="btnG" id="htod">Registrar todos</button><button class="btnG" id="hre">Reiniciar</button></div>
+  <table class="t" id="htab"></table>
+  <p id="hmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las columnas</span>
+  <h2>Qué significa cada una</h2>
+  <div class="grid">
+    <div class="card"><p class="big">f</p><p>Frecuencia absoluta: cuántas veces aparece el dato. Suman n, el total de datos.</p></div>
+    <div class="card"><p class="big">fr = <span class='fr'><i>f</i><i>n</i></span></p><p>Frecuencia relativa: la parte del total. Suman 1. Multiplicada por 100 da el porcentaje.</p></div>
+    <div class="card"><p class="big">F</p><p>Frecuencia acumulada: cuántos datos hay hasta ese valor, inclusive. La última es n.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Tres formas de leer lo mismo</span>
+  <h2>En el laboratorio, el valor 1 hermano</h2>
+  <div class="dos">
+    <div class="card"><p>f = 9</p><p class="big">9 estudiantes</p></div>
+    <div class="card"><p>fr = <span class='fr'><i>9</i><i>20</i></span> = 0,45</p><p class="big">45 % del curso</p></div>
+  </div>
+  <p>Y la acumulada F = 13 dice que 13 estudiantes tienen 1 hermano o menos: 4 con 0 más 9 con 1.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Completar la tabla que falta</h2>
+  <table class="t"><tr><th>Nota</th><th>f</th><th>fr</th><th>F</th></tr><tr><td>4</td><td>6</td><td>?</td><td>6</td></tr><tr><td>5</td><td>?</td><td>0,3</td><td>?</td></tr><tr><td>6</td><td>14</td><td>?</td><td>?</td></tr><tr><td>7</td><td>8</td><td>?</td><td>40</td></tr></table>
+  <div class="pasos2">
+    <p class="paso">La última acumulada es el total: n = 40.</p>
+    <p class="paso">Nota 5: f = 0,3 · 40 = 12. Comprobación: 6 + 12 + 14 + 8 = 40.</p>
+    <p class="paso">fr: <span class='fr'><i>6</i><i>40</i></span> = 0,15; 0,3; <span class='fr'><i>14</i><i>40</i></span> = 0,35; <span class='fr'><i>8</i><i>40</i></span> = 0,2. Suman 1.</p>
+    <p class="paso">F: 6, 18, 32, 40.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>fr = <span class='fr'><i>n</i><i>f</i></span></span><span class="r">✗ Es la parte sobre el total: <span class='fr'><i>f</i><i>n</i></span>, siempre entre 0 y 1.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“F = 18 en la nota 5: 18 sacaron un 5”</span><span class="r">✗ 18 sacaron 5 o menos. Con un 5 exacto son 18 − 6 = 12.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Sumar porcentajes y obtener 1</span><span class="r">✗ Las fr suman 1; los porcentajes suman 100 %.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">¿Verdadero?</span>
+  <h2>Sobre la tabla de notas del ejemplo</h2>
+  <div class="sino" data-r="Sí" data-por="F(6) = 32 y 32/40 = 0,8."><span class="q">El 80 % sacó 6 o menos.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Con nota mayor que 5 son 14 + 8 = 22, que es 55 %."><span class="q">La mitad sacó más de 5.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="0,35 es la mayor fr, así que el 6 es el dato que más se repite."><span class="q">La nota más frecuente es 6.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="La fr no cambia: 6 de 40 es lo mismo que 12 de 80."><span class="q">Si se duplican todas las f, se duplican las fr.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En una encuesta a 50 personas, la frecuencia relativa de quienes prefieren el té es 0,24. ¿Cuántas personas prefieren el té?</p>
+  <div class="quiz" data-exp="f = fr · n = 0,24 · 50 = 12." data-pista="La frecuencia relativa es f dividido por n; despeja f.">
+    <button class="alt" data-k="0"><b>A)</b>24</button>
+    <button class="alt" data-k="1"><b>B)</b>12</button>
+    <button class="alt" data-k="0"><b>C)</b>2</button>
+    <button class="alt" data-k="0"><b>D)</b>48</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p>Se lanzó un dado varias veces. La tabla muestra solo las frecuencias acumuladas.</p>
+  <table class="t"><tr><th>Cara</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>F</th><td>3</td><td>8</td><td>15</td><td>22</td><td>25</td><td>30</td></tr></table>
+  <p class="big">¿Qué porcentaje de los lanzamientos resultó exactamente 3 o 4?</p>
+  <div class="quiz" data-exp="Salió 3 o 4 en F(4) − F(2) = 22 − 8 = 14 lanzamientos. 14/30 ≈ 46,7 %." data-pista="Resta acumuladas: hasta 4 menos hasta 2.">
+    <button class="alt" data-k="0"><b>A)</b>50 %</button>
+    <button class="alt" data-k="0"><b>B)</b>73,3 %</button>
+    <button class="alt" data-k="1"><b>C)</b>46,7 %</button>
+    <button class="alt" data-k="0"><b>D)</b>23,3 %</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Las f suman n; las fr suman 1.</p></div>
+    <div class="card"><p class="big">2</p><p>fr · 100 = porcentaje; fr · n = f.</p></div>
+    <div class="card"><p class="big">3</p><p>F cuenta “hasta aquí”. Para un valor exacto, resta acumuladas.</p></div>
+  </div>
+  <p>Siguiente tema: gráficos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+
+const HD=[0,1,2,1,0,3,1,2,1,0,2,1,1,4,0,1,2,1,3,1];let hi=0;
+function hdib(){$("hdat").innerHTML=HD.map((x,i)=>'<span style="padding:2px 6px;border-radius:6px;'+(i<hi?'background:#13306B;color:#FBBF24':'opacity:.55')+'">'+x+'</span>').join(" ");
+ const f=[0,0,0,0,0];for(let i=0;i<hi;i++)f[HD[i]]++;let F=0,t='<tr><th>Hermanos</th><th>f</th><th>fr</th><th>%</th><th>F</th></tr>';
+ f.forEach((x,k)=>{F+=x;t+='<tr><td>'+k+'</td><td>'+x+'</td><td>'+(hi?nf(x/hi,2):"–")+'</td><td>'+(hi?nf(100*x/hi,1)+" %":"–")+'</td><td>'+F+'</td></tr>'});
+ t+='<tr><th>Total</th><th>'+hi+'</th><th>'+(hi?"1":"–")+'</th><th>'+(hi?"100 %":"–")+'</th><th></th></tr>';$("htab").innerHTML=t;
+ $("hmsg").innerHTML=hi<20?"Llevas "+hi+" de 20 datos. Mira cómo cambian las fr: dependen del total.":"Listo: la moda es 1 hermano (45 %). 13 estudiantes tienen 1 hermano o menos."}
+$("hsig").onclick=()=>{if(hi<20)hi++;hdib()};$("htod").onclick=()=>{hi=20;hdib()};$("hre").onclick=()=>{hi=0;hdib()};hdib();
+</script>
+</body>
+</html>

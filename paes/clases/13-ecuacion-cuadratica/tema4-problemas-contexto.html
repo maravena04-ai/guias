@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 13 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 13 · Ecuación cuadrática</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Áreas, números consecutivos y lanzamientos llevan a ecuaciones de segundo grado. Lo nuevo aquí: de las dos soluciones, el contexto decide cuál sirve.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Un terreno de 40 m²</h2>
+  <p>El largo mide 3 m más que el ancho. ¿Cuánto mide el ancho?</p>
+  <div class="ctl"><label>Ancho x = <b id="rv">1</b> m <input type="range" id="rx" min="1" max="9" value="1"></label></div>
+  <svg id="rgra" class="fig" viewBox="0 0 600 200"></svg>
+  <p class="mono big" id="rout"></p>
+  <button class="flip"><span>¿Y con álgebra?</span><span class="r">x(x + 3) = 40 ⇒ x² + 3x − 40 = 0 ⇒ (x + 8)(x − 5) = 0. x = −8 se descarta (no hay anchos negativos): ancho 5 m, largo 8 m.</span><small class="h">Tocar</small></button>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Números consecutivos</h2>
+  <p>El producto de dos números naturales consecutivos es 56. ¿Cuáles son?</p>
+  <div class="pasos2">
+    <p class="paso big mono">n(n + 1) = 56 ⇒ n² + n − 56 = 0</p>
+    <p class="paso">(n + 8)(n − 7) = 0 ⇒ n = −8 o n = 7.</p>
+    <p class="paso">−8 no es natural: los números son <span class="cero">7 y 8</span>. Comprobación: 7 · 8 = 56 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Una pelota lanzada hacia arriba</h2>
+  <p>Su altura en metros es h(t) = 20t − 5t², con t en segundos. ¿Cuándo está a 15 m?</p>
+  <div class="pasos2">
+    <p class="paso big mono">20t − 5t² = 15 ⇒ 5t² − 20t + 15 = 0</p>
+    <p class="paso">Divido por 5: t² − 4t + 3 = 0 ⇒ (t − 1)(t − 3) = 0.</p>
+    <p class="paso">t = 1 s y t = 3 s: <b>las dos sirven</b>. A los 1 s pasa subiendo y a los 3 s pasa bajando.</p>
+    <p class="paso">Vuelve al suelo cuando h(t) = 0: 5t(4 − t) = 0 ⇒ t = 4 s.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Responder “−8 m”</span><span class="r">✗ Una longitud no es negativa. Siempre revisa qué solución tiene sentido.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Descartar t = 3 s porque “ya tenía una”</span><span class="r">✗ A veces ambas soluciones tienen sentido. Decide con el contexto, no por costumbre.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Ancho 5 m: responder 5 cuando piden el largo</span><span class="r">✗ El largo es 5 + 3 = 8 m. Responde lo que se pregunta.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si se aumenta en 2 m el lado de un jardín cuadrado, su área pasa a ser 49 m². ¿Cuánto mide el lado original?</p>
+  <div class="quiz" data-exp="(x + 2)² = 49 ⇒ x + 2 = 7 (la opción −7 no sirve para una longitud) ⇒ x = 5 m." data-pista="El nuevo lado es x + 2 y su cuadrado es 49.">
+    <button class="alt" data-k="0"><b>A)</b>7 m</button>
+    <button class="alt" data-k="1"><b>B)</b>5 m</button>
+    <button class="alt" data-k="0"><b>C)</b>9 m</button>
+    <button class="alt" data-k="0"><b>D)</b>3 m</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La suma de un número positivo y su cuadrado es 42. ¿Cuál es el número?</p>
+  <div class="quiz" data-exp="x + x² = 42 ⇒ x² + x − 42 = 0 ⇒ (x + 7)(x − 6) = 0. Como es positivo, x = 6. Comprobación: 6 + 36 = 42 ✓" data-pista="Plantea x² + x = 42, iguala a cero y factoriza.">
+    <button class="alt" data-k="1"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>7</button>
+    <button class="alt" data-k="0"><b>C)</b>21</button>
+    <button class="alt" data-k="0"><b>D)</b>−7</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Plantea, iguala a cero y resuelve.</p></div>
+    <div class="card"><p class="big">2</p><p>El contexto decide qué soluciones sirven.</p></div>
+    <div class="card"><p class="big">3</p><p>Comprueba en el enunciado y responde lo que se pregunta.</p></div>
+  </div>
+  <p>Siguiente clase: función cuadrática.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function rect(){const x=+$("rx").value,L=x+3,A=x*L;$("rv").textContent=x;const k=14;
+ let s='<rect x="'+(300-L*k/2)+'" y="'+(100-x*k/2)+'" width="'+(L*k)+'" height="'+(x*k)+'" fill="'+(A===40?'#34D399':'#60A5FA')+'" fill-opacity=".55" stroke="#fff"/>';
+ s+='<text x="300" y="'+(100-x*k/2-8)+'" fill="#E5E7EB" text-anchor="middle" font-size="15">largo '+L+' m</text>';
+ s+='<text x="'+(300-L*k/2-8)+'" y="104" fill="#E5E7EB" text-anchor="end" font-size="15">ancho '+x+' m</text>';
+ $("rgra").innerHTML=s;$("rout").innerHTML="Área = "+x+" · "+L+" = "+A+" m² "+(A===40?"✓ ¡Justo 40!":A<40?"(falta)":"(se pasa)")}
+$("rx").oninput=rect;rect();
+</script>
+</body>
+</html>

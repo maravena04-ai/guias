@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 3 · Tema 2 · Porcentaje de una cantidad</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 3 · Porcentaje</span>
+  <h1>Tema 2<br>Porcentaje de una cantidad</h1>
+  <p>Una sola relación, <b>parte = p % · total</b>, responde tres preguntas distintas. Además, trucos para calcular de cabeza.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Doble recta</span>
+  <h2>Porcentajes arriba, cantidades abajo</h2>
+  <p>El 100 % queda frente al total. Cualquier otro porcentaje queda frente a su parte, en la misma proporción.</p>
+  <div class="ctl"><label>Total <input type="range" id="dn" min="40" max="400" step="20" value="240"><output id="odn"></output></label><label>p <input type="range" id="dp" min="0" max="150" step="5" value="35"><output id="odp"></output></label></div>
+  <svg id="doble" class="fig" viewBox="0 0 600 150"></svg>
+  <p class="big" id="dres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tres preguntas</span>
+  <h2>Una relación: parte = <span class='fr'><i>p</i><i>100</i></span> · total</h2>
+  <div class="grid">
+    <div class="card"><h3>¿Cuánto es?</h3><p>15 % de 80</p><p class="mono">0,15 · 80 = <span class="cero">12</span></p></div>
+    <div class="card"><h3>¿Qué porcentaje?</h3><p>18 de 24</p><p class="mono"><span class='fr'><i>18</i><i>24</i></span> · 100 = <span class="cero">75 %</span></p></div>
+    <div class="card"><h3>¿Cuál es el total?</h3><p>30 % de x es 45</p><p class="mono">x = 45 : 0,3 = <span class="cero">150</span></p></div>
+  </div>
+  <p>Antes de calcular, pregúntate cuál de los tres datos te falta.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cálculo mental</span>
+  <h2>Armar porcentajes con piezas</h2>
+  <div class="grid">
+    <button class="flip"><span>10 %</span><span class="r">Dividir por 10: 10 % de 340 = 34.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>5 %</span><span class="r">La mitad del 10 %: 5 % de 340 = 17.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>15 %</span><span class="r">10 % + 5 %: 34 + 17 = 51.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>25 %</span><span class="r">Un cuarto: 25 % de 340 = 85.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>8 % de 50</span><span class="r">Se puede dar vuelta: es igual al 50 % de 8 = 4.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>¿Por qué se puede dar vuelta?</span><span class="r"><span class='fr'><i>8</i><i>100</i></span> · 50 = <span class='fr'><i>50</i><i>100</i></span> · 8: es el mismo producto.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">El total desconocido</span>
+  <h2>Si conoces una parte, reconstruye el 100 %</h2>
+  <div class="pasos2">
+    <p class="big">El 35 % de un número es 84. ¿Cuál es el número?</p>
+    <p class="paso mono">35 % ↔ 84 &nbsp; entonces &nbsp; 5 % ↔ 84 : 7 = 12</p>
+    <p class="paso mono">100 % ↔ 12 · 20 = <span class="cero">240</span></p>
+    <p class="paso">Con una sola operación: 84 : 0,35 = 240. Revisa: 0,35 · 240 = 84 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Practica</span>
+  <h2>¿Cuál es el dato que falta?</h2>
+  <div class="sino" data-r="12" data-por="0,2 · 60 = 12."><span class="q">20 % de 60 =</span><button>12</button><button>3</button><span class="por"></span></div>
+  <div class="sino" data-r="40 %" data-por="14 : 35 = 0,4 = 40 %."><span class="q">14 de 35 es el…</span><button>40 %</button><button>21 %</button><span class="por"></span></div>
+  <div class="sino" data-r="320" data-por="Si 25 % es 80, el total es 4 · 80 = 320."><span class="q">25 % de x es 80, x =</span><button>20</button><button>320</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Divisiones al revés</h2>
+  <div class="grid">
+    <button class="flip"><span>“20 % de 50 = 50 : 20 = 2,5”</span><span class="r">✗ Es 0,2 · 50 = 10. Dividir por 20 no es sacar el 20 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“6 de 24 es el 24 : 6 = 4 %”</span><span class="r">✗ Parte sobre total: <span class='fr'><i>6</i><i>24</i></span> = 0,25 = 25 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“30 % de x es 45, x = 45 · 0,3”</span><span class="r">✗ Daría 13,5, menos que 45. El total debe ser mayor: x = 45 : 0,3 = 150.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si el 35 % de un número es 84, ¿cuál es el número?</p>
+  <div class="quiz" data-exp="0,35 · x = 84, entonces x = 84 : 0,35 = 240. Revisa: 35 % de 240 = 84 ✓" data-pista="Te dan la parte y el porcentaje: falta el total. Divide la parte por 0,35.">
+    <button class="alt" data-k="0"><b>A)</b>29,4</button>
+    <button class="alt" data-k="1"><b>B)</b>240</button>
+    <button class="alt" data-k="0"><b>C)</b>119</button>
+    <button class="alt" data-k="0"><b>D)</b>210</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un curso de 40 estudiantes, 14 son hombres. ¿Qué porcentaje del curso son mujeres?</p>
+  <div class="quiz" data-exp="Mujeres: 40 − 14 = 26. Entonces 26 : 40 = 0,65 = 65 %. Otra vía: hombres 14 : 40 = 35 %, mujeres 100 % − 35 % = 65 %." data-pista="Ojo: preguntan por las mujeres, no por los hombres.">
+    <button class="alt" data-k="0"><b>A)</b>35 %</button>
+    <button class="alt" data-k="0"><b>B)</b>26 %</button>
+    <button class="alt" data-k="1"><b>C)</b>65 %</button>
+    <button class="alt" data-k="0"><b>D)</b>54 %</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>parte = <span class='fr'><i>p</i><i>100</i></span> · total. Identifica cuál de los tres datos falta.</p></div>
+    <div class="card"><p class="big">2</p><p>10 %, 5 % y 1 % son piezas para armar cualquier porcentaje de cabeza.</p></div>
+    <div class="card"><p class="big">3</p><p>Revisa el sentido: con un porcentaje menor que 100, la parte es menor que el total.</p></div>
+  </div>
+  <p>Siguiente tema: aumentos y descuentos porcentuales.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+
+function doble(){const N=+$("dn").value,p=+$("dp").value,v=p*N/100;$("odn").textContent=N;$("odp").textContent=p+" %";
+  const X=q=>40+q/150*520;let h='<line x1="30" y1="45" x2="575" y2="45" stroke="#60A5FA" stroke-width="2"/><line x1="30" y1="105" x2="575" y2="105" stroke="#2DD4BF" stroke-width="2"/>';
+  for(let q=0;q<=150;q+=25)h+='<line x1="'+X(q)+'" y1="39" x2="'+X(q)+'" y2="51" stroke="#60A5FA"/><text x="'+X(q)+'" y="28" text-anchor="middle" font-size="13" style="fill:#60A5FA">'+q+' %</text><line x1="'+X(q)+'" y1="99" x2="'+X(q)+'" y2="111" stroke="#2DD4BF"/><text x="'+X(q)+'" y="130" text-anchor="middle" font-size="13" style="fill:#2DD4BF">'+nf(q*N/100,1)+'</text>';
+  h+='<line x1="'+X(p)+'" y1="45" x2="'+X(p)+'" y2="105" stroke="#FBBF24" stroke-width="3"/><circle cx="'+X(p)+'" cy="45" r="7" fill="#FBBF24"/><circle cx="'+X(p)+'" cy="105" r="7" fill="#FBBF24"/>';
+  $("doble").innerHTML=h;$("dres").innerHTML=p+" % de "+N+" = "+nf(p/100,2)+" · "+N+" = <span class=\"cero\">"+nf(v,2)+"</span>"}
+["dn","dp"].forEach(i=>$(i).oninput=doble);doble();
+</script>
+</body>
+</html>

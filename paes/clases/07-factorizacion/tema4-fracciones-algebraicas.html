@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 7 · Tema 4 · Fracciones algebraicas</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 7 · Factorización</span>
+  <h1>Tema 4<br>Fracciones algebraicas</h1>
+  <p>Una fracción algebraica se trabaja como una fracción numérica: se simplifica, se multiplica y se suma con denominador común. La diferencia es que antes hay que factorizar, y que hay valores prohibidos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Simplificar</span>
+  <h2>Factorizar primero, simplificar factores</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>x² − 9</i><i>x² + 3x</i></span></p>
+    <p class="paso big mono">= <span class='fr'><i>(x + 3)(x − 3)</i><i>x(x + 3)</i></span></p>
+    <p class="paso big mono">= <span class="cero"><span class='fr'><i>x − 3</i><i>x</i></span></span>, con x ≠ 0 y x ≠ −3</p>
+    <p class="paso">Se simplifican <b>factores</b> (cosas que multiplican), nunca términos sueltos de una suma.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>¿Son realmente iguales?</h2>
+  <p>Mueve x y compara la fracción original con la simplificada. Coinciden en todo valor permitido; en x = 0 y x = −3 la original no existe.</p>
+  <div class="ctl"><label>x <input type="range" id="sx" min="-6" max="6" value="2"><output id="osx"></output></label></div>
+  <div class="dos">
+    <div class="card"><p class="mono"><span class='fr'><i>x² − 9</i><i>x² + 3x</i></span></p><p class="big mono" id="s1"></p></div>
+    <div class="card"><p class="mono"><span class='fr'><i>x − 3</i><i>x</i></span></p><p class="big mono" id="s2"></p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Multiplicar y dividir</span>
+  <h2>Factorizar todo y cancelar en cruz</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>x² − 4</i><i>3x</i></span> · <span class='fr'><i>6x</i><i>x + 2</i></span></p>
+    <p class="paso big mono">= <span class='fr'><i>(x + 2)(x − 2)</i><i>3x</i></span> · <span class='fr'><i>6x</i><i>x + 2</i></span></p>
+    <p class="paso">Se cancelan (x + 2) y x, y 6 : 3 = 2.</p>
+    <p class="paso big mono">= <span class="cero">2(x − 2)</span>, con x ≠ 0 y x ≠ −2</p>
+    <p class="paso">Para dividir, multiplica por la fracción invertida y haz lo mismo.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Sumar y restar</span>
+  <h2>Denominador común: el m.c.m. de los factores</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>2</i><i>x − 1</i></span> − <span class='fr'><i>1</i><i>x + 1</i></span></p>
+    <p class="paso">Denominador común: (x − 1)(x + 1) = x² − 1.</p>
+    <p class="paso big mono">= <span class='fr'><i>2(x + 1) − (x − 1)</i><i>(x − 1)(x + 1)</i></span></p>
+    <p class="paso big mono">= <span class='fr'><i>2x + 2 − x + 1</i><i>x² − 1</i></span> = <span class="cero"><span class='fr'><i>x + 3</i><i>x² − 1</i></span></span></p>
+    <p class="paso">Cuidado con el menos: −(x − 1) = −x + 1.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“<span class='fr'><i>x + 3</i><i>3</i></span> = x”</span><span class="r">✗ El 3 es un término, no un factor. Con x = 3: 6 : 3 = 2, no 3.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>x² + 4</i><i>x + 2</i></span> = x + 2”</span><span class="r">✗ x² + 4 no se factoriza. Lo que sí vale: <span class='fr'><i>x² − 4</i><i>x + 2</i></span> = x − 2.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>1</i><i>x</i></span> + <span class='fr'><i>1</i><i>y</i></span> = <span class='fr'><i>2</i><i>x + y</i></span>”</span><span class="r">✗ Es <span class='fr'><i>y + x</i><i>xy</i></span>. Con x = y = 1: 2, no 1.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Al simplificar <span class='fr'><i>x² − 5x + 6</i><i>x² − 4</i></span> se obtiene:</p>
+  <div class="quiz" data-exp="x² − 5x + 6 = (x − 2)(x − 3) y x² − 4 = (x + 2)(x − 2). Se simplifica (x − 2) y queda (x − 3)/(x + 2)." data-pista="Factoriza el numerador como trinomio y el denominador como diferencia de cuadrados.">
+    <button class="alt" data-k="1"><b>A)</b><span class='fr'><i>x − 3</i><i>x + 2</i></span></button>
+    <button class="alt" data-k="0"><b>B)</b><span class='fr'><i>x + 3</i><i>x − 2</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>−5x + 6</i><i>−4</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>x − 3</i><i>x − 2</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el resultado de <span class='fr'><i>1</i><i>x − 2</i></span> − <span class='fr'><i>1</i><i>x + 2</i></span>?</p>
+  <div class="quiz" data-exp="Denominador común (x − 2)(x + 2) = x² − 4. Numerador: (x + 2) − (x − 2) = 4. Resultado: 4/(x² − 4)." data-pista="Usa como denominador el producto (x − 2)(x + 2) y resta los numeradores con cuidado.">
+    <button class="alt" data-k="0"><b>A)</b>0</button>
+    <button class="alt" data-k="0"><b>B)</b><span class='fr'><i>2x</i><i>x² − 4</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>−4</i><i>x² − 4</i></span></button>
+    <button class="alt" data-k="1"><b>D)</b><span class='fr'><i>4</i><i>x² − 4</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Factoriza numerador y denominador antes de simplificar.</p></div>
+    <div class="card"><p class="big">2</p><p>Solo se simplifican factores, nunca términos.</p></div>
+    <div class="card"><p class="big">3</p><p>Anota los valores prohibidos: los que anulan el denominador.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function simp(){const x=+$("sx").value;$("osx").textContent=sg(x);const n=x*x-9,d=x*x+3*x;
+  $("s1").innerHTML=d===0?'<span style="color:#F87171">'+sg(n)+' : 0 → no existe</span>':Fh(n,d);
+  $("s2").innerHTML=x===0?'<span style="color:#F87171">no existe</span>':Fh(x-3,x)+(x===-3?' <span style="color:#F87171">(pero la original no existe aquí)</span>':'')}
+$("sx").oninput=simp;simp();
+</script>
+</body>
+</html>

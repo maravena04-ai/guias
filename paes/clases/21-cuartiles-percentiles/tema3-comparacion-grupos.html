@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 21 · Tema 3 · Comparación de grupos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 21 · Medidas de posición</span>
+  <h1>Tema 3<br>Comparación de grupos de datos</h1>
+  <p>¿Qué curso rindió mejor? La respuesta honesta casi siempre es “depende”: de si miras el centro, la dispersión o un umbral. Comparar bien es mirar las tres cosas.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Misma media, distinta historia</span>
+  <h2>Dos grupos de 5 notas, ambos con media 5</h2>
+  <svg id="msv" class="fig" viewBox="0 0 600 170"></svg>
+  <p>La media es igual, pero en el grupo 1 todos están cerca del 5 y en el grupo 2 hay de todo. Sin una medida de dispersión, la comparación queda incompleta.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos cursos, un mismo eje</span>
+  <h2>Notas de 12 estudiantes en cada curso</h2>
+  <svg id="csv" class="fig" viewBox="0 0 600 190"></svg>
+  <table class="t"><tr><th></th><th>Mín</th><th>Q₁</th><th>Me</th><th>Q₃</th><th>Máx</th><th>RIC</th></tr><tr><td style="color:#60A5FA">A</td><td>4,0</td><td>4,9</td><td>5,45</td><td>5,9</td><td>6,5</td><td>1,0</td></tr><tr><td style="color:#F87171">B</td><td>2,5</td><td>4,15</td><td>5,65</td><td>6,65</td><td>7,0</td><td>2,5</td></tr></table>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>¿Qué curso tiene más estudiantes sobre el umbral?</h2>
+  <div class="ctl"><label>Nota mínima <input type="range" id="un" min="3" max="7" step="0.1" value="4"><output id="oun"></output></label></div>
+  <svg id="usv" class="fig" viewBox="0 0 600 140"></svg>
+  <p id="utx"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cómo comparar</span>
+  <h2>Tres preguntas en orden</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Centro</p><p>¿Qué mediana es mayor? B: 5,65 contra 5,45.</p></div>
+    <div class="card"><p class="big">Dispersión</p><p>¿Qué caja es más angosta? A: RIC 1,0 contra 2,5. A es más homogéneo.</p></div>
+    <div class="card"><p class="big">La pregunta</p><p>¿Qué se busca? Para aprobar a todos, A; para tener notas altas, B.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">¿Verdadero?</span>
+  <h2>Según los diagramas de los cursos A y B</h2>
+  <div class="sino" data-r="Sí" data-por="Q₁ de B es 4,15 y está bajo 4,9, que es el Q₁ de A."><span class="q">El 25 % más bajo de B rindió peor que el de A.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="Q₃ de B es 6,65: al menos el 25 % de B tiene 6,65 o más."><span class="q">Al menos un cuarto de B tiene nota 6,6 o superior.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="El cajón no muestra la media. Calculada con los datos, A tiene 5,375 y B cerca de 5,29."><span class="q">Como la mediana de B es mayor, su media también lo es.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“La caja más grande tiene más estudiantes”</span><span class="r">✗ Ambas tienen el 50 % de su curso. Más grande es más disperso.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Comparar dos cajones con ejes distintos</span><span class="r">✗ Solo se comparan a simple vista si comparten la misma escala.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Decidir solo por la mediana</span><span class="r">✗ Dos grupos con igual centro pueden ser muy distintos en dispersión.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p>Tiempos, en segundos, de dos equipos en una prueba:</p>
+  <svg id="qsv" class="fig" viewBox="0 0 600 170"></svg>
+  <p class="big">¿Cuál afirmación es verdadera?</p>
+  <div class="quiz" data-exp="P: 20, 30, 35, 40, 60. Q: 25, 32, 36, 38, 45. RIC de P = 10 y de Q = 6: la mitad central de Q está más concentrada. La mediana de P (35) es menor que la de Q (36), el rango de P (40) es mayor que el de Q (20), y sobre 38 está solo el 25 % de Q." data-pista="Calcula Q₃ − Q₁ para cada equipo.">
+    <button class="alt" data-k="0"><b>A)</b>P tiene mayor mediana que Q.</button>
+    <button class="alt" data-k="1"><b>B)</b>Q tiene menor rango intercuartil que P.</button>
+    <button class="alt" data-k="0"><b>C)</b>P tiene menor rango que Q.</button>
+    <button class="alt" data-k="0"><b>D)</b>La mitad de Q tardó más de 38 segundos.</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Compara centro (mediana) y dispersión (RIC, rango).</p></div>
+    <div class="card"><p class="big">2</p><p>Caja angosta = grupo homogéneo.</p></div>
+    <div class="card"><p class="big">3</p><p>“Mejor” depende de la pregunta: ¿promedio, piso o notas altas?</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function flecha(x1,y1,x2,y2,col,w){w=w||3;const a=Math.atan2(y2-y1,x2-x1),L=12,h=6,bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a);
+ if(Math.hypot(x2-x1,y2-y1)<2)return '';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+h*Math.sin(a)).toFixed(1)+','+(by-h*Math.cos(a)).toFixed(1)+' '+(bx-h*Math.sin(a)).toFixed(1)+','+(by+h*Math.cos(a)).toFixed(1)+'" fill="'+col+'"/>'}
+function plano(k,nx,ny){const X=x=>300+x*k,Y=y=>130-y*k;let s=ejes(X,Y,600,260,-nx,nx,-ny,ny);
+ for(let i=-nx;i<=nx;i+=2)if(i)s+='<text x="'+X(i)+'" y="'+(Y(0)+14)+'" fill="#A9B8D6" font-size="10" text-anchor="middle">'+sg(i)+'</text>';
+ for(let j=-ny;j<=ny;j+=2)if(j)s+='<text x="'+(X(0)-5)+'" y="'+(Y(j)+4)+'" fill="#A9B8D6" font-size="10" text-anchor="end">'+sg(j)+'</text>';
+ return {X,Y,s}}
+const TRI=[[1,1],[4,1],[2,3]];
+function tri(X,Y,P,col,lab,op){let s='<polygon points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="'+col+'" fill-opacity="'+(op||.45)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(lab)P.forEach((p,i)=>s+='<text x="'+(X(p[0])+5)+'" y="'+(Y(p[1])-5)+'" fill="#fff" font-size="13">'+"ABC"[i]+lab+'</text>');return s}
+const cor=p=>"("+sg(Math.round(p[0]*100)/100)+", "+sg(Math.round(p[1]*100)/100)+")";
+const COL=['#60A5FA','#F87171','#FBBF24','#34D399','#A78BFA','#F472B6'];
+function pie(cx,cy,r,v,lab){const n=v.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';if(!n)return s;v.forEach((x,i)=>{if(!x)return;const a1=a0+2*Math.PI*x/n,big=a1-a0>Math.PI?1:0;
+ if(x===n)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+COL[i%6]+'"/>';else s+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(a0)).toFixed(1)+','+(cy+r*Math.sin(a0)).toFixed(1)+' A'+r+','+r+' 0 '+big+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+','+(cy+r*Math.sin(a1)).toFixed(1)+' Z" fill="'+COL[i%6]+'" style="stroke:var(--bg1)" stroke-width="2"/>';
+ if(lab&&x/n>.04){const am=(a0+a1)/2;s+='<text x="'+(cx+r*.66*Math.cos(am)).toFixed(1)+'" y="'+(cy+r*.66*Math.sin(am)+4).toFixed(1)+'" style="fill:var(--bg1)" font-size="12" font-weight="700" text-anchor="middle">'+lab(x,i,n)+'</text>'}a0=a1});return s}
+function marco(o){const W=600,x0=50,y0=225,top=20,lo=o.min||0,m=o.max,st=o.paso;const Y=t=>y0-(t-lo)/(m-lo)*(y0-top);let s='';
+ for(let t=lo;t<=m+1e-9;t+=st)s+='<line x1="'+x0+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-10)+'" y2="'+Y(t).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(x0-6)+'" y="'+(Y(t)+4).toFixed(1)+'" fill="#A9B8D6" font-size="11" text-anchor="end">'+nf(t,1)+'</text>';
+ s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(W-10)+'" y2="'+y0+'" stroke="#A9B8D6"/><line x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'" stroke="#A9B8D6"/>';return {s,Y,x0,y0,W}}
+function barras(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length;
+ v.forEach((x,i)=>{const w=o.junto?bw:bw*.66,xx=x0+i*bw+(bw-w)/2,yt=Y(Math.max(x,o.min||0));
+  s+='<rect x="'+xx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y0-yt).toFixed(1)+'" fill="'+(o.col||COL[i%6])+'" fill-opacity=".85"'+(o.junto?' style="stroke:var(--bg1)" stroke-width="1.5"':'')+'/>';
+  s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(yt-5).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(x,1)+'</text>';
+  if(!o.junto)s+='<text x="'+(xx+w/2).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>'});
+ if(o.junto)o.bordes.forEach((b,i)=>s+='<text x="'+(x0+i*bw).toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+b+'</text>');return s}
+function lineas(v,nom,o){const {s:s0,Y,x0,y0,W}=marco(o);let s=s0;const bw=(W-x0-20)/v.length,P=v.map((x,i)=>[x0+i*bw+bw/2,Y(x)]);
+ s+='<polyline points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+(o.col||'#FBBF24')+'" stroke-width="3"/>';
+ P.forEach((p,i)=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+(o.col||'#FBBF24')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-9).toFixed(1)+'" fill="#fff" font-size="12" text-anchor="middle">'+nf(v[i],1)+'</text><text x="'+p[0].toFixed(1)+'" y="'+(y0+16)+'" fill="#A9B8D6" font-size="12" text-anchor="middle">'+nom[i]+'</text>');return s}
+function pct(d,k){const o=[...d].sort((a,b)=>a-b),n=o.length,p=k*n/100;if(p>=n)return o[n-1];if(Math.abs(p-Math.round(p))<1e-9&&p>0)return (o[p-1]+o[p])/2;return o[Math.max(0,Math.ceil(p)-1)]}
+const cinco=d=>{const o=[...d].sort((a,b)=>a-b);return [o[0],pct(d,25),pct(d,50),pct(d,75),o[o.length-1]]};
+function escala(X,a,b,paso,y,dd){let s='<line x1="'+X(a)+'" y1="'+y+'" x2="'+X(b)+'" y2="'+y+'" stroke="#A9B8D6"/>';for(let t=a;t<=b+1e-9;t+=paso)s+='<line x1="'+X(t).toFixed(1)+'" y1="'+(y-4)+'" x2="'+X(t).toFixed(1)+'" y2="'+(y+4)+'" stroke="#A9B8D6"/><text x="'+X(t).toFixed(1)+'" y="'+(y+18)+'" fill="#A9B8D6" font-size="11" text-anchor="middle">'+nf(t,dd||0)+'</text>';return s}
+function caja(X,y,f,col,lab,h){h=h||40;const [a,q1,me,q3,b]=f.map(X);let s='<line x1="'+a+'" y1="'+y+'" x2="'+q1+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><line x1="'+q3+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<line x1="'+a+'" y1="'+(y-h/4)+'" x2="'+a+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/><line x1="'+b+'" y1="'+(y-h/4)+'" x2="'+b+'" y2="'+(y+h/4)+'" stroke="'+col+'" stroke-width="2"/>';
+ s+='<rect x="'+q1+'" y="'+(y-h/2)+'" width="'+Math.max(0,q3-q1)+'" height="'+h+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><line x1="'+me+'" y1="'+(y-h/2)+'" x2="'+me+'" y2="'+(y+h/2)+'" stroke="#fff" stroke-width="3"/>';
+ if(lab)s+='<text x="'+(a-8)+'" y="'+(y+5)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+lab+'</text>';return s}
+
+(function(){const X=x=>60+x*52;let s=escala(X,0,9,1,150);
+ [[4,5,5,5,6],[1,3,5,7,9]].forEach((g,k)=>{const y=k?95:45,c={};s+='<text x="40" y="'+(y+5)+'" fill="'+COL[k]+'" font-size="13" text-anchor="end">Grupo '+(k+1)+'</text>';g.forEach(v=>{c[v]=(c[v]||0)+1;s+='<circle cx="'+(X(v)+(c[v]-1)*16)+'" cy="'+y+'" r="7" fill="'+COL[k]+'"/>'});s+='<polygon points="'+X(5)+','+(y+12)+' '+(X(5)-7)+','+(y+24)+' '+(X(5)+7)+','+(y+24)+'" fill="#FBBF24"/>'});
+ $("msv").innerHTML=s+'<text x="'+X(5)+'" y="20" fill="#FBBF24" font-size="12" text-anchor="middle">media 5</text>'})();
+const CA=[4.0,4.5,4.8,5.0,5.2,5.4,5.5,5.6,5.8,6.0,6.2,6.5],CB=[2.5,3.0,3.8,4.5,5.0,5.5,5.8,6.2,6.5,6.8,6.9,7.0],XC=x=>60+(x-2)*104;
+$("csv").innerHTML=escala(XC,2,7,0.5,170,1)+caja(XC,50,cinco(CA),'#60A5FA','A',44)+caja(XC,120,cinco(CB),'#F87171','B',44);
+function uD(){const u=+$("un").value;$("oun").textContent=nf(u,1);const a=CA.filter(x=>x>=u-1e-9).length,b=CB.filter(x=>x>=u-1e-9).length;let s='<line x1="'+XC(u)+'" y1="10" x2="'+XC(u)+'" y2="120" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4"/>'+escala(XC,2,7,0.5,120,1);
+ [CA,CB].forEach((g,k)=>g.forEach(x=>s+='<circle cx="'+XC(x)+'" cy="'+(k?80:40)+'" r="7" fill="'+COL[k]+'" fill-opacity="'+(x>=u-1e-9?1:.2)+'"/>'));$("usv").innerHTML=s;
+ $("utx").innerHTML="Con "+nf(u,1)+" o más: curso A, "+a+" de 12; curso B, "+b+" de 12. "+(a>b?"Gana A: su grupo es más parejo.":b>a?"Gana B: tiene más notas altas.":"Empate.")}
+$("un").oninput=uD;uD();
+(function(){const X=x=>60+(x-15)*10.5;$("qsv").innerHTML=escala(X,15,65,5,150)+caja(X,45,[20,30,35,40,60],'#A78BFA','P',40)+caja(X,105,[25,32,36,38,45],'#34D399','Q',40)})();
+</script>
+</body>
+</html>

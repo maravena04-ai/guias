@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 5 · Tema 2 · Descomposición de raíces</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 5 · Raíces</span>
+  <h1>Tema 2<br>Descomposición de raíces</h1>
+  <p>Simplificar una raíz es sacar del radical todo lo que sale “entero”. La clave está en los factores primos: en una raíz cuadrada salen de a pares, en una cúbica, de a tríos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>Buscar el mayor cuadrado perfecto</h2>
+  <div class="pasos2">
+    <p class="big mono">√<span class='rad'>72</span> = ?</p>
+    <p class="paso">72 = 36 · 2, y 36 es cuadrado perfecto.</p>
+    <p class="paso big mono">√<span class='rad'>72</span> = √<span class='rad'>36 · 2</span> = √<span class='rad'>36</span> · √<span class='rad'>2</span> = <span class="cero">6√<span class='rad'>2</span></span></p>
+    <p class="paso">Si eliges un cuadrado más chico, por ejemplo 72 = 4 · 18, queda 2√<span class='rad'>18</span>: está bien, pero aún se puede simplificar, porque 18 = 9 · 2.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Los primos salen en grupos</h2>
+  <p>Elige un número. Los factores primos se agrupan según el índice: cada grupo completo sale de la raíz como un solo factor.</p>
+  <div class="ctl" id="selr"></div>
+  <div class="fig" id="cajas" style="display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;min-height:3em"></div>
+  <p class="big mono" id="resd"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Al revés</span>
+  <h2>Meter un factor dentro de la raíz</h2>
+  <p>Para comparar raíces conviene a veces hacer el camino inverso: el factor de afuera entra elevado al índice.</p>
+  <div class="grid">
+    <button class="flip"><span>3√<span class='rad'>2</span></span><span class="r">√<span class='rad'>9 · 2</span> = √<span class='rad'>18</span></span><small class="h">Tocar</small></button>
+    <button class="flip"><span>2√<span class='rad'>5</span></span><span class="r">√<span class='rad'>4 · 5</span> = √<span class='rad'>20</span></span><small class="h">Tocar</small></button>
+    <button class="flip"><span>2∛<span class='rad'>3</span></span><span class="r">∛<span class='rad'>8 · 3</span> = ∛<span class='rad'>24</span></span><small class="h">Tocar</small></button>
+  </div>
+  <p>Así se ve que 3√<span class='rad'>2</span> &lt; 2√<span class='rad'>5</span>, porque 18 &lt; 20.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Juego</span>
+  <h2>Ordena de menor a mayor</h2>
+  <p>Toca los números en orden creciente. Pista: mete cada factor dentro de la raíz.</p>
+  <div id="juego" style="display:flex;gap:.6em;justify-content:center;flex-wrap:wrap"></div>
+  <p class="msg" id="jmsg"></p>
+  <button class="btnG" id="jre">Otra vez</button>
+</section>
+
+<section class="sl">
+  <span class="tag">Sumar raíces</span>
+  <h2>Solo se suman raíces semejantes</h2>
+  <div class="pasos2">
+    <p class="big mono">√<span class='rad'>50</span> + √<span class='rad'>18</span> = ?</p>
+    <p class="paso">Por separado no se pueden sumar: 50 y 18 son radicandos distintos.</p>
+    <p class="paso big mono">= 5√<span class='rad'>2</span> + 3√<span class='rad'>2</span> = <span class="cero">8√<span class='rad'>2</span></span></p>
+    <p class="paso">Como 2x + 3x = 5x: el √<span class='rad'>2</span> se comporta como una “unidad” que se cuenta.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de √<span class='rad'>75</span> − √<span class='rad'>27</span>?</p>
+  <div class="quiz" data-exp="√75 = √(25·3) = 5√3 y √27 = √(9·3) = 3√3. Entonces 5√3 − 3√3 = 2√3." data-pista="Descompone 75 y 27 buscando un cuadrado perfecto en cada uno. Ambos tienen el factor 3.">
+    <button class="alt" data-k="0"><b>A)</b>√<span class='rad'>48</span></button>
+    <button class="alt" data-k="1"><b>B)</b>2√<span class='rad'>3</span></button>
+    <button class="alt" data-k="0"><b>C)</b>8√<span class='rad'>3</span></button>
+    <button class="alt" data-k="0"><b>D)</b>2√<span class='rad'>12</span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de los siguientes ordenamientos es correcto?</p>
+  <div class="quiz" data-exp="2√3 = √12 y 3√2 = √18. Como 12 &lt; 17 &lt; 18, el orden es 2√3 &lt; √17 &lt; 3√2." data-pista="Mete cada factor dentro de la raíz y compara solo los radicandos.">
+    <button class="alt" data-k="0"><b>A)</b>√<span class='rad'>17</span> &lt; 2√<span class='rad'>3</span> &lt; 3√<span class='rad'>2</span></button>
+    <button class="alt" data-k="0"><b>B)</b>3√<span class='rad'>2</span> &lt; √<span class='rad'>17</span> &lt; 2√<span class='rad'>3</span></button>
+    <button class="alt" data-k="1"><b>C)</b>2√<span class='rad'>3</span> &lt; √<span class='rad'>17</span> &lt; 3√<span class='rad'>2</span></button>
+    <button class="alt" data-k="0"><b>D)</b>2√<span class='rad'>3</span> &lt; 3√<span class='rad'>2</span> &lt; √<span class='rad'>17</span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Descompón en primos: en √ salen pares, en ∛ salen tríos.</p></div>
+    <div class="card"><p class="big">2</p><p>Para comparar, mete el factor dentro: a√<span class='rad'>b</span> = √<span class='rad'>a²b</span>.</p></div>
+    <div class="card"><p class="big">3</p><p>Solo se suman o restan raíces con igual índice e igual radicando.</p></div>
+  </div>
+  <p>Siguiente tema: propiedades de las raíces.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+const NUMS=[[12,2],[18,2],[50,2],[72,2],[98,2],[180,2],[200,2],[54,3],[250,3]];
+const col=["#F87171","#60A5FA","#FBBF24","#2DD4BF","#A78BFA"];
+function descomp(n,k){const f=fac(n);let fuera=1,dentro=1,h="";let ci=0;
+  for(const p in f){const e=f[p],g=Math.floor(e/k),r=e%k;
+    for(let i=0;i<g;i++){h+='<span style="border:2px solid '+col[ci%5]+';border-radius:.5em;padding:.2em .5em">'+Array(k).fill(p).join(' · ')+' → sale '+p+'</span>';fuera*=+p}
+    for(let i=0;i<r;i++){h+='<span style="border:2px dashed #A9B8D6;border-radius:.5em;padding:.2em .5em">'+p+' queda</span>';dentro*=+p}ci++}
+  $("cajas").innerHTML=h;
+  $("resd").innerHTML=R(n,k)+' = '+(fuera>1?fuera:'')+(dentro>1?R(dentro,k):'')}
+$("selr").innerHTML=NUMS.map(([n,k],i)=>'<button class="btnG" data-i="'+i+'">'+R(n,k)+'</button>').join(' ');
+$("selr").querySelectorAll("button").forEach(b=>b.onclick=()=>{const [n,k]=NUMS[+b.dataset.i];descomp(n,k)});descomp(72,2);
+const ORD=[["2√<span class=\"rad\">5</span>",20],["3√<span class=\"rad\">2</span>",18],["√<span class=\"rad\">19</span>",19],["4",16],["2√<span class=\"rad\">6</span>",24]];
+let sig=0,orden;
+function nuevo(){orden=ORD.map(x=>x[1]).sort((a,b)=>a-b);sig=0;const m=ORD.slice().sort(()=>Math.random()-.5);
+  $("juego").innerHTML=m.map(([t,v])=>'<button class="ord btnG" data-v="'+v+'">'+t+'</button>').join("");$("jmsg").textContent="";
+  $("juego").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.v===orden[sig]){b.disabled=true;b.style.opacity=.5;sig++;
+      if(sig===orden.length)$("jmsg").innerHTML="¡Perfecto! Dentro de la raíz: 16 &lt; 18 &lt; 19 &lt; 20 &lt; 24 (el 4 es √16).";}
+    else{b.style.animation="none";void b.offsetWidth;b.style.animation="sacude .4s";$("jmsg").textContent="Ese no va ahora: compara los radicandos.";}})}
+$("jre").onclick=nuevo;nuevo();
+</script>
+</body>
+</html>

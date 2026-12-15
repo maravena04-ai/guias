@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 5 · Tema 3 · Propiedades de las raíces</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 5 · Raíces</span>
+  <h1>Tema 3<br>Propiedades de las raíces</h1>
+  <p>Las raíces son potencias de exponente fraccionario: <sup>n</sup>√<span class='rad'>a</span> = a<sup>1/n</sup>. Por eso sus propiedades salen directo de las de potencias. Y por eso también hay una que <b>no</b> existe.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las tres propiedades</span>
+  <h2>Con a, b ≥ 0 y el mismo índice</h2>
+  <div class="grid">
+    <div class="card"><p class="big mono"><sup>n</sup>√<span class='rad'>a</span> · <sup>n</sup>√<span class='rad'>b</span> = <sup>n</sup>√<span class='rad'>a · b</span></p><p>√<span class='rad'>2</span> · √<span class='rad'>8</span> = √<span class='rad'>16</span> = 4</p></div>
+    <div class="card"><p class="big mono"><span class='fr'><i>ⁿ√a</i><i>ⁿ√b</i></span> = <sup>n</sup>√<span class='rad'>a : b</span></p><p>√<span class='rad'>50</span> : √<span class='rad'>2</span> = √<span class='rad'>25</span> = 5</p></div>
+    <div class="card"><p class="big mono"><sup>m</sup>√<span class='rad'><sup>n</sup>√<span class='rad'>a</span></span> = <sup>m·n</sup>√<span class='rad'>a</span></p><p>∛<span class='rad'>√<span class='rad'>64</span></span> = <sup>6</sup>√<span class='rad'>64</span> = 2</p></div>
+  </div>
+  <p>Fíjate en el truco: √<span class='rad'>2</span> y √<span class='rad'>8</span> no son enteros, pero su producto sí lo es.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Por qué funciona</span>
+  <h2>Todo viene de las potencias</h2>
+  <div class="pasos2">
+    <p class="big mono">√<span class='rad'>a</span> · √<span class='rad'>b</span> = a<sup>1/2</sup> · b<sup>1/2</sup></p>
+    <p class="paso big mono">= (a · b)<sup>1/2</sup> = √<span class='rad'>a · b</span></p>
+    <p class="paso big mono">∛<span class='rad'>√<span class='rad'>64</span></span> = (64<sup>1/2</sup>)<sup>1/3</sup> = 64<sup>1/6</sup> = 2</p>
+    <p class="paso">Comprobación: 2⁶ = 64. Y por otro camino: √<span class='rad'>64</span> = 8 y ∛<span class='rad'>8</span> = 2. Dos caminos, mismo resultado.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">La propiedad que no existe</span>
+  <h2>√<span class='rad'>a + b</span> ≠ √<span class='rad'>a</span> + √<span class='rad'>b</span></h2>
+  <p>Un triángulo rectángulo lo muestra: los catetos miden √<span class='rad'>a</span> y √<span class='rad'>b</span>, la hipotenusa mide √<span class='rad'>a + b</span>. Por la desigualdad triangular, la hipotenusa es más corta que el camino por los catetos.</p>
+  <div class="ctl"><label>a <input type="range" id="ta" min="1" max="25" value="9"><output id="ota"></output></label><label>b <input type="range" id="tb" min="1" max="25" value="16"><output id="otb"></output></label></div>
+  <svg id="tri" class="fig" viewBox="0 0 600 240"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Verdadero o falso</span>
+  <h2>¿Se cumple siempre? (a, b positivos)</h2>
+  <div class="sino" data-r="Sí" data-por="Es la propiedad del producto: √3·√12 = √36 = 6."><span class="q">√<span class='rad'>3</span> · √<span class='rad'>12</span> = 6</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="√(36 + 64) = √100 = 10, no 6 + 8 = 14."><span class="q">√<span class='rad'>36 + 64</span> = 6 + 8</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="√(a²b) = √(a²)·√b = a√b, con a ≥ 0."><span class="q">√<span class='rad'>a² · b</span> = a√<span class='rad'>b</span></span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Distinto índice: hay que pasar a potencias. √2·∛2 = 2^(1/2+1/3) = 2^(5/6)."><span class="q">√<span class='rad'>2</span> · ∛<span class='rad'>2</span> = <sup>5</sup>√<span class='rad'>4</span></span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Distinto índice</span>
+  <h2>Igualar índices antes de multiplicar</h2>
+  <div class="pasos2">
+    <p class="big mono">√<span class='rad'>2</span> · ∛<span class='rad'>2</span> = ?</p>
+    <p class="paso big mono">= 2<sup>1/2</sup> · 2<sup>1/3</sup> = 2<sup>1/2 + 1/3</sup> = 2<sup>5/6</sup></p>
+    <p class="paso big mono">= <span class="cero"><sup>6</sup>√<span class='rad'>32</span></span></p>
+    <p class="paso">El índice común es 6, el m.c.m. entre 2 y 3, igual que el denominador común de 1/2 y 1/3.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de √<span class='rad'>3</span> · √<span class='rad'>12</span> + ∛<span class='rad'>−8</span>?</p>
+  <div class="quiz" data-exp="√3·√12 = √36 = 6 y ∛(−8) = −2, porque (−2)³ = −8. Entonces 6 + (−2) = 4." data-pista="Junta las dos raíces cuadradas en una sola. Recuerda que la raíz cúbica de un negativo existe.">
+    <button class="alt" data-k="1"><b>A)</b>4</button>
+    <button class="alt" data-k="0"><b>B)</b>8</button>
+    <button class="alt" data-k="0"><b>C)</b>√<span class='rad'>15</span> − 2</button>
+    <button class="alt" data-k="0"><b>D)</b>No es un número real</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de las siguientes igualdades es <b>falsa</b>?</p>
+  <div class="quiz" data-exp="√(9 + 16) = √25 = 5, pero √9 + √16 = 3 + 4 = 7. La raíz no se reparte en una suma. Las otras tres son propiedades correctas." data-pista="Calcula cada lado por separado. Desconfía de la que reparte la raíz.">
+    <button class="alt" data-k="0"><b>A)</b>√<span class='rad'>8</span> · √<span class='rad'>2</span> = 4</button>
+    <button class="alt" data-k="1"><b>B)</b>√<span class='rad'>9 + 16</span> = √<span class='rad'>9</span> + √<span class='rad'>16</span></button>
+    <button class="alt" data-k="0"><b>C)</b>√<span class='rad'>√<span class='rad'>81</span></span> = 3</button>
+    <button class="alt" data-k="0"><b>D)</b>√<span class='rad'>27</span> : √<span class='rad'>3</span> = 3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Con igual índice, la raíz se reparte en productos y cocientes.</p></div>
+    <div class="card"><p class="big">2</p><p>Nunca se reparte en sumas ni restas.</p></div>
+    <div class="card"><p class="big">3</p><p>Con distinto índice, pasa a potencias de exponente fraccionario.</p></div>
+  </div>
+  <p>Siguiente tema: operatoria con raíces.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function tri(){const a=+$("ta").value,b=+$("tb").value;$("ota").textContent=a;$("otb").textContent=b;
+  const k=34,x=Math.sqrt(a)*k,y=Math.sqrt(b)*k,X0=40,Y0=215;
+  let h='<polygon points="'+X0+','+Y0+' '+(X0+x)+','+Y0+' '+X0+','+(Y0-y)+'" fill="rgba(96,165,250,.2)" stroke="#fff" stroke-width="2"/>';
+  h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+x)+'" y2="'+Y0+'" stroke="#F87171" stroke-width="5"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-y)+'" stroke="#F87171" stroke-width="5"/>';
+  h+='<line x1="'+(X0+x)+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-y)+'" stroke="#2DD4BF" stroke-width="5"/>';
+  h+='<text x="'+(X0+x/2)+'" y="'+(Y0+20)+'" text-anchor="middle" font-size="14" style="fill:#F87171">√'+a+'</text><text x="'+(X0-8)+'" y="'+(Y0-y/2)+'" text-anchor="end" font-size="14" style="fill:#F87171">√'+b+'</text>';
+  const s=Math.sqrt(a)+Math.sqrt(b),c=Math.sqrt(a+b);
+  h+='<text x="330" y="80" font-size="17" style="fill:#F87171">Catetos: √'+a+' + √'+b+' ≈ '+nf(s,3)+'</text><text x="330" y="120" font-size="17" style="fill:#2DD4BF">Hipotenusa: √'+(a+b)+' ≈ '+nf(c,3)+'</text>';
+  h+='<text x="330" y="165" font-size="15" style="fill:#A9B8D6">La hipotenusa siempre es menor:</text><text x="330" y="190" font-size="15" style="fill:#FBBF24">√(a + b) &lt; √a + √b</text>';
+  $("tri").innerHTML=h}
+$("ta").oninput=$("tb").oninput=tri;tri();
+</script>
+</body>
+</html>

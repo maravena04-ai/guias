@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 3 · Tema 1 · Concepto de porcentaje</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 3 · Porcentaje</span>
+  <h1>Tema 1<br>¿Qué es un porcentaje?</h1>
+  <p>Un porcentaje es una fracción con denominador 100. Verás cómo pasar entre porcentaje, fracción y decimal, y por qué un porcentaje puede pasar del 100 %.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>«Por ciento» = «de cada 100»</h2>
+  <p>Cada cuadradito es 1 % del total. Mueve el control y mira los tres nombres de la misma cantidad.</p>
+  <div class="ctl"><label>p <input type="range" id="pp" min="0" max="100" value="35"><output id="opp"></output></label></div>
+  <svg id="grilla" class="fig" viewBox="0 0 600 230"></svg>
+</section>
+
+<section class="sl">
+  <span class="tag">Equivalencias</span>
+  <h2>Los porcentajes que conviene saber de memoria</h2>
+  <div class="grid">
+    <button class="flip"><span>50 %</span><span class="r"><span class='fr'><i>1</i><i>2</i></span> = 0,5</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>25 %</span><span class="r"><span class='fr'><i>1</i><i>4</i></span> = 0,25</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>20 %</span><span class="r"><span class='fr'><i>1</i><i>5</i></span> = 0,2</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>12,5 %</span><span class="r"><span class='fr'><i>1</i><i>8</i></span> = 0,125</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>33,<span class="per">3</span> %</span><span class="r"><span class='fr'><i>1</i><i>3</i></span> = 0,<span class="per">3</span></span><small class="h">Tocar</small></button>
+    <button class="flip"><span>150 %</span><span class="r"><span class='fr'><i>3</i><i>2</i></span> = 1,5</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Conversiones</span>
+  <h2>Multiplicar o dividir por 100</h2>
+  <div class="dos">
+    <div class="forma"><h3>A PORCENTAJE</h3><p class="mono">· 100</p><p class="mono"><span class='fr'><i>3</i><i>8</i></span> = 0,375 → <span class="cero">37,5 %</span></p><p class="mono">0,045 → <span class="cero">4,5 %</span></p></div>
+    <div class="forma"><h3>DESDE PORCENTAJE</h3><p class="mono">: 100</p><p class="mono">8 % = <span class='fr'><i>8</i><i>100</i></span> = <span class="cero"><span class='fr'><i>2</i><i>25</i></span></span> = 0,08</p><p class="mono">0,5 % = <span class='fr'><i>0,5</i><i>100</i></span> = <span class="cero"><span class='fr'><i>1</i><i>200</i></span></span> = 0,005</p></div>
+  </div>
+  <p style="margin-top:12px">En decimal, multiplicar por 100 es correr la coma <b>dos lugares a la derecha</b>.</p>
+  <div class="sino" data-r="50 %" data-por="0,5 · 100 = 50. Es la mitad."><span class="q">0,5 es…</span><button>5 %</button><button>50 %</button><span class="por"></span></div>
+  <div class="sino" data-r="0,07" data-por="7 : 100 = 0,07. Ojo: 0,7 sería 70 %."><span class="q">7 % es…</span><button>0,7</button><button>0,07</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Más allá de 100</span>
+  <h2>¿Puede haber 150 %?</h2>
+  <p>Sí. 100 % es el total; 150 % es el total y la mitad más. Una cosa no puede tener más del 100 % de sus partes, pero una cantidad sí puede ser 150 % de otra.</p>
+  <svg id="mas" class="fig" viewBox="0 0 600 120"></svg>
+  <div class="grid">
+    <button class="flip"><span>“Un curso con 120 % de asistencia”</span><span class="r">Imposible: no puede asistir más gente de la que hay.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Las ventas fueron 120 % de las del año pasado”</span><span class="r">Posible: se vendió un 20 % más.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Juego</span>
+  <h2>Toca de menor a mayor</h2>
+  <div class="ord" id="ord"><button data-v="0.35">35 %</button><button data-v="0.3333333333"><span class='fr'><i>1</i><i>3</i></span></button><button data-v="0.375"><span class='fr'><i>3</i><i>8</i></span></button><button data-v="0.3">0,3</button><button data-v="0.0375">3,75 %</button></div>
+  <p id="ordres"></p>
+  <div class="paso card"><p>Todo a porcentaje: 3,75 % &lt; 0,3 = 30 % &lt; <span class='fr'><i>1</i><i>3</i></span> = 33,<span class="per">3</span> % &lt; 35 % &lt; <span class='fr'><i>3</i><i>8</i></span> = 37,5 %.</p></div>
+  <div><button class="btnP" data-pasos>Ver la explicación</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres confusiones típicas</h2>
+  <div class="grid">
+    <button class="flip"><span>“0,5 = 5 %”</span><span class="r">✗ 0,5 · 100 = 50 %. En cambio, 5 % = 0,05.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>1</i><i>4</i></span> = 4 %”</span><span class="r">✗ <span class='fr'><i>1</i><i>4</i></span> = <span class='fr'><i>25</i><i>100</i></span> = 25 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“0,3 % = 30 %”</span><span class="r">✗ 0,3 % = 0,003, menos de un centésimo. 30 % = 0,3.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál de los siguientes números es el mayor?</p>
+  <div class="quiz" data-exp="En porcentaje: 35 %, 1/3 = 33,3… %, 3/8 = 37,5 % y 0,3 = 30 %. El mayor es 3/8." data-pista="Pasa todos a porcentaje (o todos a decimal) y compara.">
+    <button class="alt" data-k="0"><b>A)</b>35 %</button>
+    <button class="alt" data-k="0"><b>B)</b><span class='fr'><i>1</i><i>3</i></span></button>
+    <button class="alt" data-k="1"><b>C)</b><span class='fr'><i>3</i><i>8</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b>0,3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Qué porcentaje de <span class='fr'><i>1</i><i>4</i></span> es <span class='fr'><i>1</i><i>20</i></span>?</p>
+  <div class="quiz" data-exp="Se divide la parte por el total: (1/20) : (1/4) = 4/20 = 1/5 = 20 %. Revisa: 20 % de 1/4 es 1/5 · 1/4 = 1/20 ✓" data-pista="«Qué porcentaje de B es A» se calcula como A : B y luego se multiplica por 100.">
+    <button class="alt" data-k="1"><b>A)</b>20 %</button>
+    <button class="alt" data-k="0"><b>B)</b>5 %</button>
+    <button class="alt" data-k="0"><b>C)</b>25 %</button>
+    <button class="alt" data-k="0"><b>D)</b>80 %</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>p % = <span class='fr'><i>p</i><i>100</i></span>: un porcentaje es una fracción de denominador 100.</p></div>
+    <div class="card"><p class="big">2</p><p>A porcentaje: <b>· 100</b>. Desde porcentaje: <b>: 100</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Una cantidad puede ser más del 100 % de otra.</p></div>
+  </div>
+  <p>Siguiente tema: cálculo del porcentaje de una cantidad.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+
+function grilla(){const p=+$("pp").value;$("opp").textContent=p+" %";let h="";const s=20;
+  for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;h+='<rect x="'+(20+c*s)+'" y="'+(15+r*s)+'" width="'+(s-2)+'" height="'+(s-2)+'" rx="3" fill="'+(i<p?'#2DD4BF':'rgba(255,255,255,.07)')+'"/>'}
+  const g=mcdA(p,100)||1,T=(y,t,c,z)=>'<text x="260" y="'+y+'" font-size="'+(z||22)+'" style="fill:'+c+'">'+t+'</text>';
+  h+=T(50,p+" %","#FBBF24",30)+T(100,"= "+p+"/100"+(g>1&&p?" = "+(p/g)+"/"+(100/g):""),"#60A5FA")+T(145,"= "+nf(p/100,2),"#2DD4BF")+T(195,p+" de cada 100","#A9B8D6",17);
+  $("grilla").innerHTML=h}
+$("pp").oninput=grilla;grilla();
+(function(){let h="";const U=300;h+='<rect x="20" y="20" width="'+U+'" height="34" fill="#60A5FA"/><text x="'+(20+U/2)+'" y="43" text-anchor="middle" font-size="15" font-weight="700" style="fill:#0B1630">100 %</text>';
+  h+='<rect x="20" y="66" width="'+U+'" height="34" fill="#2DD4BF"/><rect x="'+(20+U)+'" y="66" width="'+U/2+'" height="34" fill="#FBBF24"/><text x="'+(20+U/2)+'" y="89" text-anchor="middle" font-size="15" font-weight="700" style="fill:#0B1630">100 %</text><text x="'+(20+U*1.25)+'" y="89" text-anchor="middle" font-size="15" font-weight="700" style="fill:#0B1630">+50 %</text><text x="'+(30+U*1.5)+'" y="89" font-size="15" style="fill:#FBBF24">= 150 %</text>';$("mas").innerHTML=h})();
+(function(){const bs=[...$("ord").querySelectorAll("button")],orden=bs.map(b=>+b.dataset.v).sort((a,b)=>a-b);let i=0;
+  bs.forEach(b=>b.onclick=()=>{if(b.classList.contains("ok"))return;if(+b.dataset.v===orden[i]){b.classList.add("ok");i++;if(i===bs.length)$("ordres").innerHTML="<b class=\"cero\">¡Perfecto!</b>"}else{b.classList.remove("mal");void b.offsetWidth;b.classList.add("mal")}})})();
+</script>
+</body>
+</html>

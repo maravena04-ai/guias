@@ -18,7 +18,7 @@ def paginas(pdf):
     out = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
     return int(next(l.split()[-1] for l in out.splitlines() if l.startswith("Pages")))
 
-for receta in sorted(glob.glob(os.path.join(RAIZ, "paes", "guias", "guia-clase-*.json"))):
+for receta in sorted(glob.glob(os.path.join(RAIZ, "paes", "guias", os.environ.get("GUIAS_PAES", "guia-clase-*.json")))):
     nombre = os.path.basename(receta)[:-5]
     subprocess.run([sys.executable, "herramientas/armar_guia.py", "receta", receta, "--pdf"], cwd=RAIZ, check=True,
                    stdout=subprocess.DEVNULL)

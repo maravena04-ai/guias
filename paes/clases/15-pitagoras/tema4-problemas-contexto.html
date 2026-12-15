@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 15 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 15 · Pitágoras</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Escaleras apoyadas en muros, cables tensos, caminatas y pantallas: dondequiera que haya un ángulo recto escondido, Pitágoras calcula la distancia que falta. El primer paso siempre es dibujar el triángulo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>La escalera de 5 m</h2>
+  <p>Una escalera de 5 m se apoya en un muro. Aleja el pie de la escalera y mira cuánto baja la punta.</p>
+  <div class="ctl"><label>Pie a <b id="ev">3</b> m del muro <input type="range" id="ex" min="0.5" max="4.5" step="0.5" value="3"></label></div>
+  <svg id="egra" class="fig" viewBox="0 0 400 260"></svg>
+  <p class="mono big" id="eout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Distancia entre dos puntos del plano</h2>
+  <div class="pasos2">
+    <p class="big">A(1, 2) y B(7, 10). ¿Cuánto mide AB?</p>
+    <p class="paso">Dibujo el triángulo: avance horizontal 7 − 1 = 6, subida vertical 10 − 2 = 8.</p>
+    <p class="paso big mono">AB = √<span class='rad'>6² + 8²</span> = √<span class='rad'>100</span> = 10</p>
+    <p class="paso">Es la fórmula de distancia: d = √((x₂ − x₁)² + (y₂ − y₁)²), que no es otra cosa que Pitágoras.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Escalera: tomar 5 m como cateto</span><span class="r">✗ La escalera une el suelo con el muro: es la hipotenusa.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Caminar 8 km al norte y 6 al este: “14 km del inicio”</span><span class="r">✗ 14 km es lo caminado. La distancia en línea recta es 10 km.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>No dibujar</span><span class="r">✗ Un esquema rápido muestra cuál lado es la hipotenusa y evita la mitad de los errores.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un poste vertical de 12 m se sujeta con un cable desde su punta hasta un punto del suelo a 5 m de la base. ¿Cuánto mide el cable?</p>
+  <div class="quiz" data-exp="El cable es la hipotenusa: √(144 + 25) = √169 = 13 m." data-pista="Poste y suelo forman el ángulo recto; el cable es el lado opuesto.">
+    <button class="alt" data-k="0"><b>A)</b>17 m</button>
+    <button class="alt" data-k="0"><b>B)</b>7 m</button>
+    <button class="alt" data-k="1"><b>C)</b>13 m</button>
+    <button class="alt" data-k="0"><b>D)</b>√119 m</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Ana camina 8 km hacia el norte y luego 6 km hacia el este. ¿A qué distancia en línea recta queda del punto de partida?</p>
+  <div class="quiz" data-exp="Norte y este forman un ángulo recto: √(64 + 36) = √100 = 10 km." data-pista="Dibuja el recorrido: los dos tramos son los catetos.">
+    <button class="alt" data-k="1"><b>A)</b>10 km</button>
+    <button class="alt" data-k="0"><b>B)</b>14 km</button>
+    <button class="alt" data-k="0"><b>C)</b>2 km</button>
+    <button class="alt" data-k="0"><b>D)</b>48 km</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Dibuja y marca el ángulo recto.</p></div>
+    <div class="card"><p class="big">2</p><p>La hipotenusa es la escalera, el cable, la diagonal o la distancia directa.</p></div>
+    <div class="card"><p class="big">3</p><p>Distancia entre puntos = Pitágoras con las diferencias de coordenadas.</p></div>
+  </div>
+  <p>Siguiente clase: perímetro y área.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function esc(){const x=+$("ex").value,h=Math.sqrt(25-x*x);$("ev").textContent=nf(x,1);const k=44,X0=330,Y0=240;
+ let s='<line x1="20" y1="'+Y0+'" x2="380" y2="'+Y0+'" stroke="#A9B8D6" stroke-width="2"/><rect x="'+X0+'" y="10" width="20" height="'+(Y0-10)+'" fill="#475569"/>';
+ s+='<line x1="'+(X0-x*k)+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-h*k)+'" stroke="#FBBF24" stroke-width="5"/>';
+ s+='<polyline points="'+(X0-12)+','+Y0+' '+(X0-12)+','+(Y0-12)+' '+X0+','+(Y0-12)+'" fill="none" stroke="#fff"/>';
+ s+='<text x="'+(X0-x*k/2)+'" y="'+(Y0+16)+'" fill="#E5E7EB" font-size="14" text-anchor="middle">'+nf(x,1)+' m</text>';
+ s+='<text x="'+(X0-8)+'" y="'+(Y0-h*k/2)+'" fill="#E5E7EB" font-size="14" text-anchor="end">'+nf(h,2)+' m</text>';
+ $("egra").innerHTML=s;$("eout").innerHTML="altura = √(25 − "+nf(x*x,2)+") "+(Number.isInteger(h)?"= ":"≈ ")+nf(h,2)+" m"+(x===3?" ✓ trío 3, 4, 5":"")}
+$("ex").oninput=esc;esc();
+</script>
+</body>
+</html>

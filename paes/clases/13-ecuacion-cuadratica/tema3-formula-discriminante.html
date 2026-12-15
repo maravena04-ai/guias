@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 13 · Tema 3 · Fórmula general y discriminante</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 13 · Ecuación cuadrática</span>
+  <h1>Tema 3<br>Fórmula general y discriminante</h1>
+  <p>Cuando no se ven dos números que sumen y multipliquen lo pedido, hay una fórmula que resuelve cualquier ecuación ax² + bx + c = 0. Y una parte de ella, el discriminante, avisa cuántas soluciones hay antes de calcularlas.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La fórmula</span>
+  <h2>Para toda ax² + bx + c = 0</h2>
+  <p class="big mono" style="font-size:1.6em">x = <span class='fr'><i>−b ± √<span class='rad'>b² − 4ac</span></i><i>2a</i></span></p>
+  <div class="pasos2">
+    <p class="big mono">2x² − 3x − 2 = 0 &nbsp;:&nbsp; a = 2, b = −3, c = −2</p>
+    <p class="paso">Δ = b² − 4ac = 9 − 4·2·(−2) = 9 + 16 = 25.</p>
+    <p class="paso big mono">x = <span class='fr'><i>3 ± 5</i><i>4</i></span></p>
+    <p class="paso">x₁ = <span class='fr'><i>8</i><i>4</i></span> = 2 &nbsp; y &nbsp; x₂ = <span class='fr'><i>−2</i><i>4</i></span> = −<span class='fr'><i>1</i><i>2</i></span>.</p>
+    <p class="paso">Comprobación con 2: 8 − 6 − 2 = 0 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Discriminante</span>
+  <h2>Δ = b² − 4ac decide</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Δ &gt; 0</p><p>Dos soluciones reales distintas. La parábola corta dos veces el eje x.</p></div>
+    <div class="card"><p class="big">Δ = 0</p><p>Una solución (raíz doble). La parábola toca el eje x en un punto.</p></div>
+    <div class="card"><p class="big">Δ &lt; 0</p><p>Sin soluciones reales. La parábola no toca el eje x.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Mueve a, b y c</h2>
+  <div class="ctl"><label>a <input type="range" id="qa" min="-3" max="3" value="1"><output id="oqa"></output></label><label>b <input type="range" id="qb" min="-6" max="6" value="-2"><output id="oqb"></output></label><label>c <input type="range" id="qc" min="-8" max="8" value="-3"><output id="oqc"></output></label></div>
+  <svg id="qgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono" id="qmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Con b = −3, escribir −b = −3</span><span class="r">✗ −b = −(−3) = 3.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Calcular b² con b = −4 como −16</span><span class="r">✗ b² = (−4)² = 16. El cuadrado de un número real nunca es negativo.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Dividir solo la raíz por 2a</span><span class="r">✗ La raya de fracción abarca todo: −b ± √Δ, completo, se divide por 2a.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Para qué valor de k la ecuación x² − 6x + k = 0 tiene una única solución?</p>
+  <div class="quiz" data-exp="Una única solución pide Δ = 0: 36 − 4k = 0 ⇒ k = 9. Queda (x − 3)² = 0." data-pista="Una sola solución significa discriminante igual a cero.">
+    <button class="alt" data-k="0"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>36</button>
+    <button class="alt" data-k="1"><b>C)</b>9</button>
+    <button class="alt" data-k="0"><b>D)</b>3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Qué se puede afirmar de las soluciones de 3x² + 2x + 1 = 0?</p>
+  <div class="quiz" data-exp="Δ = 2² − 4·3·1 = 4 − 12 = −8. Como Δ &lt; 0, no tiene soluciones reales." data-pista="Calcula Δ = b² − 4ac y mira su signo.">
+    <button class="alt" data-k="0"><b>A)</b>Tiene dos soluciones reales distintas</button>
+    <button class="alt" data-k="0"><b>B)</b>Tiene una única solución real</button>
+    <button class="alt" data-k="1"><b>C)</b>No tiene soluciones reales</button>
+    <button class="alt" data-k="0"><b>D)</b>Sus soluciones son 1 y 3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Lee a, b y c con su signo antes de reemplazar.</p></div>
+    <div class="card"><p class="big">2</p><p>Calcula primero Δ = b² − 4ac.</p></div>
+    <div class="card"><p class="big">3</p><p>Δ positivo, cero o negativo: dos, una o ninguna solución real.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+
+function cuad(){let a=+$("qa").value;const b=+$("qb").value,c=+$("qc").value;$("oqa").textContent=sg(a);$("oqb").textContent=sg(b);$("oqc").textContent=sg(c);
+ const W=600,H=260,X=x=>300+x*30,Y=y=>130-y*8;let s=ejes(X,Y,W,H,-10,10,-16,16);
+ if(a===0){$("qgra").innerHTML=s;$("qmsg").innerHTML="Con a = 0 la ecuación deja de ser de segundo grado.";return}
+ let d='';for(let i=0;i<=200;i++){const x=-10+i*0.1,y=a*x*x+b*x+c;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-400,Math.min(700,Y(y))).toFixed(1)}
+ s+='<path d="'+d+'" fill="none" stroke="#60A5FA" stroke-width="3"/>';const D=b*b-4*a*c;let t='Δ = '+(b<0?"("+sg(b)+")":b)+'² − 4·'+(a<0?"("+sg(a)+")":a)+'·'+(c<0?"("+sg(c)+")":c)+' = <b>'+sg(D)+'</b>. ';
+ if(D>0){const r1=(-b-Math.sqrt(D))/(2*a),r2=(-b+Math.sqrt(D))/(2*a);[r1,r2].forEach(r=>s+='<circle cx="'+X(r)+'" cy="'+Y(0)+'" r="6" fill="#FBBF24"/>');t+='Dos soluciones: x ≈ '+nf(Math.min(r1,r2),2)+' y x ≈ '+nf(Math.max(r1,r2),2)+'.'}
+ else if(D===0){const r=-b/(2*a);s+='<circle cx="'+X(r)+'" cy="'+Y(0)+'" r="6" fill="#FBBF24"/>';t+='Una solución: x = '+nf(r,2)+'.'}
+ else t+='Sin soluciones reales: la parábola no toca el eje x.';
+ $("qgra").innerHTML=s;$("qmsg").innerHTML=t}
+$("qa").oninput=$("qb").oninput=$("qc").oninput=cuad;cuad();
+</script>
+</body>
+</html>

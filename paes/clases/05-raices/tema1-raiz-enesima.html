@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 5 · Tema 1 · La raíz enésima</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 5 · Raíces</span>
+  <h1>Tema 1<br>La raíz enésima</h1>
+  <p>Una raíz responde una pregunta al revés de la potencia: ¿qué número, elevado a n, da a? Verás cuándo existe, cómo estimarla y por qué √2 está en la recta aunque no sea una fracción.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La definición</span>
+  <h2><sup>n</sup>√<span class='rad'>a</span> = b &nbsp;porque&nbsp; bⁿ = a</h2>
+  <div class="grid">
+    <div class="card"><p class="big mono">√<span class='rad'>49</span> = 7</p><p>porque 7² = 49</p></div>
+    <div class="card"><p class="big mono"><sup>3</sup>√<span class='rad'>−8</span> = −2</p><p>porque (−2)³ = −8</p></div>
+    <div class="card"><p class="big mono"><sup>4</sup>√<span class='rad'>81</span> = 3</p><p>porque 3⁴ = 81</p></div>
+  </div>
+  <p>Índice <b>impar</b>: existe la raíz de cualquier número. Índice <b>par</b>: el radicando no puede ser negativo, porque ningún número real elevado a una potencia par da negativo.</p>
+  <div class="sino" data-r="Sí" data-por="(−3)³ = −27, entonces ∛−27 = −3."><span class="q">¿Existe ∛−27 en los reales?</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Ningún real al cuadrado da −16."><span class="q">¿Existe √−16 en los reales?</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Geometría</span>
+  <h2>La raíz cuadrada es el lado de un cuadrado</h2>
+  <p>Elige el área del cuadrado. Su lado es la raíz cuadrada del área. Solo los cuadrados perfectos dan un lado entero.</p>
+  <div class="ctl"><label>Área <input type="range" id="ra" min="1" max="100" value="50"><output id="ora"></output></label></div>
+  <svg id="cuad" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="big" id="rres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Estimar</span>
+  <h2>Encerrar una raíz entre enteros</h2>
+  <div class="pasos2">
+    <p class="big mono">¿Cuánto es √<span class='rad'>50</span>?</p>
+    <p class="paso">49 &lt; 50 &lt; 64, entonces 7 &lt; √<span class='rad'>50</span> &lt; 8.</p>
+    <p class="paso">50 está muy cerca de 49, así que √<span class='rad'>50</span> está muy cerca de 7: 7,1² = 50,41, ya se pasa. Es 7,07…</p>
+    <p class="paso">√<span class='rad'>50</span> no es una fracción: su decimal es infinito y no periódico. Es un número <b>irracional</b>.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>√<span class='rad'>x²</span> no siempre es x</h2>
+  <div class="pasos2">
+    <p class="big mono">√<span class='rad'>(−3)²</span> = √<span class='rad'>9</span> = 3</p>
+    <p class="paso">La raíz cuadrada siempre es positiva o cero, por eso √<span class='rad'>x²</span> = |x|, el valor absoluto.</p>
+    <p class="paso">Y la ecuación x² = 9 tiene dos soluciones, 3 y −3, pero √<span class='rad'>9</span> es solo 3. Son preguntas distintas.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“√<span class='rad'>9</span> = ±3”</span><span class="r">✗ √<span class='rad'>9</span> = 3. El ± aparece al resolver x² = 9.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“√<span class='rad'>−4</span> = −2”</span><span class="r">✗ (−2)² = 4, no −4. √<span class='rad'>−4</span> no existe en los reales.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“√<span class='rad'>16 + 9</span> = 4 + 3”</span><span class="r">✗ √<span class='rad'>25</span> = 5. La raíz no se reparte en una suma.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si a = −5, ¿cuál es el valor de √<span class='rad'>a²</span>?</p>
+  <div class="quiz" data-exp="a² = (−5)² = 25 y √25 = 5. En general √(a²) = |a|." data-pista="Calcula primero a² y después la raíz. La raíz cuadrada nunca es negativa.">
+    <button class="alt" data-k="0"><b>A)</b>−5</button>
+    <button class="alt" data-k="0"><b>B)</b>±5</button>
+    <button class="alt" data-k="1"><b>C)</b>5</button>
+    <button class="alt" data-k="0"><b>D)</b>25</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Entre qué par de números enteros consecutivos está √<span class='rad'>90</span>?</p>
+  <div class="quiz" data-exp="81 &lt; 90 &lt; 100, entonces √81 &lt; √90 &lt; √100, es decir, 9 &lt; √90 &lt; 10." data-pista="Busca los cuadrados perfectos más cercanos a 90, uno menor y uno mayor.">
+    <button class="alt" data-k="0"><b>A)</b>8 y 9</button>
+    <button class="alt" data-k="0"><b>B)</b>44 y 46</button>
+    <button class="alt" data-k="0"><b>C)</b>10 y 11</button>
+    <button class="alt" data-k="1"><b>D)</b>9 y 10</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p><sup>n</sup>√<span class='rad'>a</span> = b significa bⁿ = a. Además, <sup>n</sup>√<span class='rad'>a</span> = a<sup>1/n</sup>.</p></div>
+    <div class="card"><p class="big">2</p><p>Índice par y radicando negativo: no existe en los reales.</p></div>
+    <div class="card"><p class="big">3</p><p>Para estimar, encierra el radicando entre cuadrados perfectos.</p></div>
+  </div>
+  <p>Siguiente tema: descomposición de raíces.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function cuad(){const A=+$("ra").value,l=Math.sqrt(A),ent=Number.isInteger(l);$("ora").textContent=A;const k=200/10,L=l*k;
+  let h='<rect x="30" y="'+(210-L)+'" width="'+L+'" height="'+L+'" fill="'+(ent?'rgba(45,212,191,.45)':'rgba(96,165,250,.35)')+'" stroke="#fff" stroke-width="2"/>';
+  for(let i=1;i<10;i++)h+='<line x1="'+(30+i*k)+'" y1="10" x2="'+(30+i*k)+'" y2="210" stroke="rgba(255,255,255,.08)"/><line x1="30" y1="'+(210-i*k)+'" x2="230" y2="'+(210-i*k)+'" stroke="rgba(255,255,255,.08)"/>';
+  h+='<text x="'+(30+L/2)+'" y="'+(205-L)+'" text-anchor="middle" font-size="13" style="fill:#FBBF24">'+nf(l,3)+'</text>';
+  const lo=Math.floor(l),hi=lo+1;h+='<text x="270" y="60" font-size="18" style="fill:#fff">Área = '+A+'</text><text x="270" y="100" font-size="18" style="fill:#FBBF24">Lado = √'+A+(ent?' = '+l:' ≈ '+nf(l,3))+'</text>';
+  if(!ent)h+='<text x="270" y="140" font-size="15" style="fill:#A9B8D6">'+lo*lo+' &lt; '+A+' &lt; '+hi*hi+', entonces '+lo+' &lt; √'+A+' &lt; '+hi+'</text>';else h+='<text x="270" y="140" font-size="15" style="fill:#2DD4BF">¡Cuadrado perfecto!</text>';
+  $("cuad").innerHTML=h;$("rres").innerHTML=R(A)+(ent?" = <span class=\"cero\">"+l+"</span>":" ≈ <span class=\"cero\">"+nf(l,3)+"</span>")}
+$("ra").oninput=cuad;cuad();
+</script>
+</body>
+</html>

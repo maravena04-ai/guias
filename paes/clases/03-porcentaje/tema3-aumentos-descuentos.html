@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 3 · Tema 3 · Aumentos y descuentos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 3 · Porcentaje</span>
+  <h1>Tema 3<br>Aumentos y descuentos</h1>
+  <p>Un solo número, el <b>factor</b>, convierte cualquier aumento o descuento en una multiplicación. Con él también se viaja hacia atrás: del precio final al original.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">El factor</span>
+  <h2>Aumentar p % es multiplicar por (1 + <span class='fr'><i>p</i><i>100</i></span>)</h2>
+  <p>Aumentar 20 % es quedarse con el 100 % y sumar 20 %: el 120 %, es decir, multiplicar por 1,2. Descontar 20 % deja el 80 %: multiplicar por 0,8.</p>
+  <div class="ctl"><label>Precio $ <input type="range" id="ap" min="5000" max="100000" step="1000" value="40000"><output id="oap"></output></label><label>Cambio <input type="range" id="ac" min="-60" max="60" step="5" value="-20"><output id="oac"></output></label></div>
+  <svg id="fac" class="fig" viewBox="0 0 600 130"></svg>
+  <p class="big" id="fres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Hacia atrás</span>
+  <h2>Del precio final al original: se divide</h2>
+  <div class="pasos2">
+    <p class="big">Con 20 % de descuento pagué $36.000. ¿Cuánto costaba?</p>
+    <p class="paso mono">original · 0,8 = 36.000</p>
+    <p class="paso mono">original = 36.000 : 0,8 = <span class="cero">$45.000</span></p>
+    <p class="paso">La trampa: 36.000 · 1,2 = 43.200 ✗. El 20 % se descontó de $45.000, no de $36.000, así que no se recupera sumando 20 % al precio final.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">El IVA en Chile</span>
+  <h2>19 %: un aumento que vemos todos los días</h2>
+  <div class="dos">
+    <div class="forma"><h3>DE NETO A TOTAL</h3><p class="mono">10.000 · 1,19 = <span class="cero">11.900</span></p></div>
+    <div class="forma"><h3>DE TOTAL A NETO</h3><p class="mono">23.800 : 1,19 = <span class="cero">20.000</span></p></div>
+  </div>
+  <p style="margin-top:12px">El IVA incluido en $23.800 son $3.800, que es el 19 % de 20.000. No es el 19 % de 23.800 (que sería 4.522).</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Variación porcentual</span>
+  <h2>¿Cuánto cambió, en porcentaje?</h2>
+  <p class="big mono">variación = <span class='fr'><i>final − inicial</i><i>inicial</i></span> · 100</p>
+  <div class="pasos2">
+    <p class="paso">De 800 a 1.000: <span class='fr'><i>200</i><i>800</i></span> = 0,25 → <b class="cero">subió 25 %</b>.</p>
+    <p class="paso">De 1.000 a 800: <span class='fr'><i>−200</i><i>1.000</i></span> = −0,2 → <b class="cero">bajó 20 %</b>.</p>
+    <p class="paso">La misma diferencia de 200 da porcentajes distintos, porque se compara con un <b>inicial</b> distinto. Subir 25 % se deshace bajando 20 %, no 25 %.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Practica</span>
+  <h2>¿Por cuánto se multiplica?</h2>
+  <div class="sino" data-r="1,07" data-por="100 % + 7 % = 107 % = 1,07."><span class="q">Aumentar 7 %</span><button>1,7</button><button>1,07</button><span class="por"></span></div>
+  <div class="sino" data-r="0,65" data-por="100 % − 35 % = 65 % = 0,65."><span class="q">Descontar 35 %</span><button>0,35</button><button>0,65</button><span class="por"></span></div>
+  <div class="sino" data-r="2,5" data-por="Aumentar 150 % es llegar a 250 % del valor: factor 2,5."><span class="q">Aumentar 150 %</span><button>1,5</button><button>2,5</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos con aumentos y descuentos</h2>
+  <div class="grid">
+    <button class="flip"><span>“Pagué 36.000 con 20 % de descuento; costaba 36.000 + 20 %”</span><span class="r">✗ Costaba 36.000 : 0,8 = 45.000.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“De 75 a 50 bajó 50 %”</span><span class="r">✗ Bajó 25 sobre 75: <span class='fr'><i>25</i><i>75</i></span> = 33,<span class="per">3</span> %. El 50 % sería de 50 a 75.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“El IVA de un total de 23.800 es 19 % de 23.800”</span><span class="r">✗ Es 19 % del neto: 23.800 − 20.000 = 3.800.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un artículo cuesta $28.000 después de aplicarle un descuento del 30 %. ¿Cuál era su precio original?</p>
+  <div class="quiz" data-exp="Con 30 % de descuento se paga el 70 %: original · 0,7 = 28.000, entonces original = 28.000 : 0,7 = $40.000." data-pista="Lo que pagaste es el 70 % del precio original. Divide por 0,7.">
+    <button class="alt" data-k="0"><b>A)</b>$36.400</button>
+    <button class="alt" data-k="0"><b>B)</b>$19.600</button>
+    <button class="alt" data-k="1"><b>C)</b>$40.000</button>
+    <button class="alt" data-k="0"><b>D)</b>$37.333</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La población de un pueblo pasó de 2.500 a 3.100 habitantes. ¿En qué porcentaje aumentó?</p>
+  <div class="quiz" data-exp="Aumento: 3.100 − 2.500 = 600. Comparado con el inicial: 600 : 2.500 = 0,24 = 24 %." data-pista="La variación porcentual se calcula sobre el valor inicial, 2.500.">
+    <button class="alt" data-k="0"><b>A)</b>19,4 %</button>
+    <button class="alt" data-k="0"><b>B)</b>6 %</button>
+    <button class="alt" data-k="0"><b>C)</b>60 %</button>
+    <button class="alt" data-k="1"><b>D)</b>24 %</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Aumentar p %: · (1 + <span class='fr'><i>p</i><i>100</i></span>). Descontar p %: · (1 − <span class='fr'><i>p</i><i>100</i></span>).</p></div>
+    <div class="card"><p class="big">2</p><p>Para volver al valor original, <b>divide</b> por el mismo factor.</p></div>
+    <div class="card"><p class="big">3</p><p>La variación porcentual siempre se compara con el valor <b>inicial</b>.</p></div>
+  </div>
+  <p>Siguiente tema: porcentajes sucesivos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+
+function fac(){const P=+$("ap").value,c=+$("ac").value,f=1+c/100,F=P*f;$("oap").textContent=nf(P,0);$("oac").textContent=(c>0?"+":"")+sg(c)+" %";
+  const mx=160000,W=v=>v/mx*520;let h='<rect x="40" y="20" width="'+W(P)+'" height="34" fill="#60A5FA"/><text x="35" y="43" text-anchor="end" font-size="13" style="fill:var(--mu)">antes</text>';
+  h+='<rect x="40" y="70" width="'+W(F)+'" height="34" fill="'+(c<0?'#F87171':c>0?'#2DD4BF':'#60A5FA')+'"/><text x="35" y="93" text-anchor="end" font-size="13" style="fill:var(--mu)">después</text>';
+  h+='<line x1="'+(40+W(P))+'" y1="14" x2="'+(40+W(P))+'" y2="112" stroke="#FBBF24" stroke-dasharray="4 3"/>';$("fac").innerHTML=h;
+  $("fres").innerHTML=(c>=0?"Aumento":"Descuento")+" de "+Math.abs(c)+" % → factor "+nf(f,2)+" · $"+nf(P,0)+" · "+nf(f,2)+" = <span class=\"cero\">$"+nf(F,0)+"</span>"}
+["ap","ac"].forEach(i=>$(i).oninput=fac);fac();
+</script>
+</body>
+</html>

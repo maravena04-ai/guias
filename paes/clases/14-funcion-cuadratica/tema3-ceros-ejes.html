@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 14 · Tema 3 · Ceros e intersección con los ejes</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 14 · Función cuadrática</span>
+  <h1>Tema 3<br>Ceros e intersección con los ejes</h1>
+  <p>Dónde la parábola corta los ejes es lo que más se pregunta. El corte con el eje y es inmediato; los cortes con el eje x son las soluciones de la ecuación de la clase anterior.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Los cortes</span>
+  <h2>Dos preguntas, dos ecuaciones</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Eje y</p><p>x = 0 ⇒ f(0) = c. Siempre en (0, c).</p></div>
+    <div class="card"><p class="big">Eje x (ceros)</p><p>f(x) = 0 ⇒ ax² + bx + c = 0. Puede haber 2, 1 o 0 cortes según Δ.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>f(x) = x² − 2x − 8</h2>
+  <div class="pasos2">
+    <p class="paso">Eje y: f(0) = −8, punto (0, −8).</p>
+    <p class="paso">Ceros: x² − 2x − 8 = 0 ⇒ (x − 4)(x + 2) = 0 ⇒ x = 4 o x = −2.</p>
+    <p class="paso">Puntos (−2, 0) y (4, 0).</p>
+    <p class="paso">Atajo: el eje de simetría pasa justo al medio de los ceros: x = <span class='fr'><i>−2 + 4</i><i>2</i></span> = 1. Vértice (1, −9).</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>f(x) = x² − 2x + c: sube y baja la parábola</h2>
+  <div class="ctl"><label>c <input type="range" id="cc" min="-8" max="6" value="-3"><output id="occ"></output></label></div>
+  <svg id="cgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p class="mono" id="cmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Corte con el eje y: “(c, 0)”</span><span class="r">✗ En el eje y la primera coordenada es 0: (0, c).</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Ceros (x − 4)(x + 2): “4 y 2”</span><span class="r">✗ x + 2 = 0 da x = −2.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Toda parábola corta el eje x”</span><span class="r">✗ Si Δ &lt; 0 queda entera sobre o bajo el eje: no tiene ceros reales.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿En qué puntos corta al eje x el gráfico de f(x) = x² − x − 6?</p>
+  <div class="quiz" data-exp="x² − x − 6 = (x − 3)(x + 2) = 0 ⇒ x = 3 o x = −2. Puntos (3, 0) y (−2, 0)." data-pista="Busca dos números que multipliquen −6 y sumen −1.">
+    <button class="alt" data-k="0"><b>A)</b>(−3, 0) y (2, 0)</button>
+    <button class="alt" data-k="1"><b>B)</b>(3, 0) y (−2, 0)</button>
+    <button class="alt" data-k="0"><b>C)</b>Solo en (0, −6)</button>
+    <button class="alt" data-k="0"><b>D)</b>(6, 0) y (1, 0)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Para qué valores de k el gráfico de f(x) = x² − 4x + k no corta el eje x?</p>
+  <div class="quiz" data-exp="Sin cortes pide Δ &lt; 0: 16 − 4k &lt; 0 ⇒ k &gt; 4." data-pista="No cortar el eje x significa que f(x) = 0 no tiene soluciones reales.">
+    <button class="alt" data-k="0"><b>A)</b>k &lt; 4</button>
+    <button class="alt" data-k="0"><b>B)</b>k = 4</button>
+    <button class="alt" data-k="1"><b>C)</b>k &gt; 4</button>
+    <button class="alt" data-k="0"><b>D)</b>k &gt; 16</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Eje y: (0, c), sin cálculos.</p></div>
+    <div class="card"><p class="big">2</p><p>Eje x: resuelve f(x) = 0; Δ dice cuántos cortes hay.</p></div>
+    <div class="card"><p class="big">3</p><p>El eje de simetría está al medio de los ceros.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function par(f,X,Y,x0,x1,col){let d='';const n=200;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-400,Math.min(700,Y(f(x)))).toFixed(1)}return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3"/>'}
+
+function ce(){const c=+$("cc").value;$("occ").textContent=sg(c);const X=x=>300+x*30,Y=y=>130-y*8;let s=ejes(X,Y,600,260,-10,10,-16,16);
+ s+=par(x=>x*x-2*x+c,X,Y,-10,10,'#60A5FA')+'<circle cx="'+X(0)+'" cy="'+Y(c)+'" r="6" fill="#34D399"/>';const D=4-4*c;let t="Eje y en (0, "+sg(c)+"). Δ = 4 − 4·"+(c<0?"("+sg(c)+")":c)+" = "+sg(D)+". ";
+ if(D>0){const r1=1-Math.sqrt(D)/2,r2=1+Math.sqrt(D)/2;[r1,r2].forEach(r=>s+='<circle cx="'+X(r)+'" cy="'+Y(0)+'" r="6" fill="#FBBF24"/>');t+="Dos ceros: x ≈ "+nf(r1,2)+" y x ≈ "+nf(r2,2)+"."}
+ else if(D===0){s+='<circle cx="'+X(1)+'" cy="'+Y(0)+'" r="6" fill="#FBBF24"/>';t+="Un cero: toca el eje en x = 1."}else t+="Sin ceros reales.";
+ $("cgra").innerHTML=s;$("cmsg").innerHTML=t}
+$("cc").oninput=ce;ce();
+</script>
+</body>
+</html>

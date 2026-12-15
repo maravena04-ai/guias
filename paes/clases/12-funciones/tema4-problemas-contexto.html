@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 12 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 12 · Funciones</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Muchos cobros y procesos siguen la regla “un monto fijo más algo por cada unidad”. Eso es una función afín: el fijo es n y lo que se paga por unidad es m.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>El taxi</h2>
+  <p>Un taxi cobra $800 al subir y $400 por cada kilómetro.</p>
+  <div class="pasos2">
+    <p class="paso big mono">C(k) = 400k + 800</p>
+    <p class="paso">Un viaje de 7 km: C(7) = 2.800 + 800 = $3.600.</p>
+    <p class="paso">Al revés: si pagué $6.000, entonces 400k + 800 = 6.000 ⇒ k = 13 km.</p>
+    <p class="paso">m = 400 es el costo por km; n = 800 es lo que se paga aunque el viaje sea de 0 km.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>¿Qué plan de telefonía conviene?</h2>
+  <p>Plan A: $8.000 fijo + $50 por minuto. Plan B: $14.000 fijo + $20 por minuto.</p>
+  <div class="ctl"><label>Minutos al mes: <b id="pv">0</b> <input type="range" id="pm" min="0" max="400" step="10" value="100"></label></div>
+  <svg id="pgra" class="fig" viewBox="0 0 600 240"></svg>
+  <p class="mono big" id="pcos"></p>
+  <p class="msg" id="pmsg"></p>
+  <button class="flip"><span>¿Dónde se cruzan?</span><span class="r">8.000 + 50x = 14.000 + 20x ⇒ 30x = 6.000 ⇒ x = 200 minutos. Ahí ambos cuestan $18.000.</span><small class="h">Tocar</small></button>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>La vela que se consume</h2>
+  <p>Una vela de 30 cm se acorta 2 cm por hora.</p>
+  <div class="pasos2">
+    <p class="paso big mono">h(t) = 30 − 2t</p>
+    <p class="paso">m = −2: la pendiente negativa indica que la altura disminuye.</p>
+    <p class="paso">Se apaga cuando h(t) = 0 ⇒ t = 15 horas.</p>
+    <p class="paso">El contexto limita el dominio: t va de 0 a 15. Recorrido: alturas de 0 a 30 cm.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Taxi: C(k) = 800k + 400</span><span class="r">✗ Lo que se multiplica por los km es el cobro por km. El fijo va solo.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Aceptar t = 20 horas en la vela</span><span class="r">✗ h(20) = −10 cm no tiene sentido: el dominio real termina en 15.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“El plan más barato es siempre el de menor cargo fijo”</span><span class="r">✗ Depende del uso: sobre 200 minutos, el plan B sale más barato.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un estanque tiene 500 L y se vacía a razón de 25 L por minuto. ¿Después de cuántos minutos quedan 200 L?</p>
+  <div class="quiz" data-exp="V(t) = 500 − 25t. 500 − 25t = 200 ⇒ 25t = 300 ⇒ t = 12 minutos." data-pista="Arma V(t) = 500 − 25t e iguala a 200.">
+    <button class="alt" data-k="0"><b>A)</b>8</button>
+    <button class="alt" data-k="0"><b>B)</b>20</button>
+    <button class="alt" data-k="1"><b>C)</b>12</button>
+    <button class="alt" data-k="0"><b>D)</b>15</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un gasfíter cobra $15.000 por la visita más $9.000 por cada hora de trabajo. Si cobró $69.000, ¿cuántas horas trabajó?</p>
+  <div class="quiz" data-exp="C(h) = 9.000h + 15.000 = 69.000 ⇒ 9.000h = 54.000 ⇒ h = 6 horas." data-pista="Primero descuenta la visita y luego divide por el valor de la hora.">
+    <button class="alt" data-k="0"><b>A)</b>7</button>
+    <button class="alt" data-k="1"><b>B)</b>6</button>
+    <button class="alt" data-k="0"><b>C)</b>9</button>
+    <button class="alt" data-k="0"><b>D)</b>5</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Fijo + tasa por unidad: f(x) = mx + n.</p></div>
+    <div class="card"><p class="big">2</p><p>Para comparar dos planes, iguala las funciones.</p></div>
+    <div class="card"><p class="big">3</p><p>El contexto recorta el dominio: nada de tiempos o cantidades negativas.</p></div>
+  </div>
+  <p>Siguiente clase: ecuación de segundo grado.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+
+function plan(){const x=+$("pm").value;$("pv").textContent=x;const A=8000+50*x,B=14000+20*x;
+ const W=600,H=240,X=t=>40+t*1.35,Y=c=>220-c/150;let s='<line x1="40" y1="220" x2="590" y2="220" stroke="#A9B8D6"/><line x1="40" y1="0" x2="40" y2="220" stroke="#A9B8D6"/>';
+ s+='<line x1="'+X(0)+'" y1="'+Y(8000)+'" x2="'+X(400)+'" y2="'+Y(28000)+'" stroke="#F87171" stroke-width="3"/>';
+ s+='<line x1="'+X(0)+'" y1="'+Y(14000)+'" x2="'+X(400)+'" y2="'+Y(22000)+'" stroke="#60A5FA" stroke-width="3"/>';
+ s+='<line x1="'+X(x)+'" y1="0" x2="'+X(x)+'" y2="220" stroke="#FBBF24" stroke-dasharray="4 3"/>';
+ s+='<circle cx="'+X(x)+'" cy="'+Y(A)+'" r="6" fill="#F87171"/><circle cx="'+X(x)+'" cy="'+Y(B)+'" r="6" fill="#60A5FA"/>';
+ s+='<text x="'+X(400)+'" y="'+(Y(28000)-6)+'" fill="#F87171" text-anchor="end" font-size="14">A</text><text x="'+X(400)+'" y="'+(Y(22000)+18)+'" fill="#60A5FA" text-anchor="end" font-size="14">B</text>';
+ $("pgra").innerHTML=s;$("pcos").innerHTML='A: $'+nf(A,0)+' · B: $'+nf(B,0);
+ $("pmsg").innerHTML=A<B?"Conviene el plan A.":A>B?"Conviene el plan B.":"Cuestan lo mismo: es el punto de corte."}
+$("pm").oninput=plan;plan();
+</script>
+</body>
+</html>

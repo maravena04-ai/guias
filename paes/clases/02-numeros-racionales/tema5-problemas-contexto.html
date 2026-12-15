@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 2 · Tema 5 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 2 · Números racionales</span>
+  <h1>Tema 5<br>Problemas en contexto</h1>
+  <p>La clave casi siempre es una pregunta: <b>¿fracción de qué?</b> Con un dibujo de barras, los problemas con fracciones se vuelven ordenados.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Método</span>
+  <h2>Cuatro preguntas antes de calcular</h2>
+  <div class="grid">
+    <button class="flip"><span>1 · ¿Cuál es el entero?</span><span class="r">¿El total, o lo que quedó después del paso anterior?</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>2 · Dibuja barras</span><span class="r">Una barra partida en el m.c.m. de los denominadores muestra todo de una vez.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>3 · Plantea</span><span class="r">«De» es multiplicar; «cuántas veces cabe» es dividir; «lo que queda» es restar.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>4 · Revisa el sentido</span><span class="r">¿Una parte resultó mayor que el todo? Entonces algo está mal.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Fracción del resto</span>
+  <h2>Primero el arriendo, después la comida</h2>
+  <p>Ana gasta <span class='fr'><i>1</i><i>3</i></span> de su sueldo en arriendo y <span class='fr'><i>1</i><i>4</i></span> <b>de lo que le queda</b> en comida. ¿Qué fracción del sueldo le queda?</p>
+  <svg id="resto" class="fig" viewBox="0 0 600 110"></svg>
+  <p class="big" id="rtxt"></p>
+  <div><button class="btnP" id="rbtn">Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">De la parte al todo</span>
+  <h2>Si <span class='fr'><i>3</i><i>5</i></span> de un número es 24…</h2>
+  <svg id="todo" class="fig" viewBox="0 0 600 120"></svg>
+  <div class="pasos2">
+    <p class="paso">3 partes valen 24, entonces <b>1 parte vale 24 : 3 = 8</b>.</p>
+    <p class="paso">El número tiene 5 partes: 5 · 8 = <span class="cero">40</span>.</p>
+    <p class="paso">Con una sola operación: 24 : <span class='fr'><i>3</i><i>5</i></span> = 24 · <span class='fr'><i>5</i><i>3</i></span> = 40. Revisa: <span class='fr'><i>3</i><i>5</i></span> de 40 = 24 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos id="tbtn">Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Trabajo conjunto</span>
+  <h2>Dos llaves llenan un estanque</h2>
+  <p>La llave A sola lo llena en 3 horas (llena <span class='fr'><i>1</i><i>3</i></span> por hora). La B sola tarda 6 horas (<span class='fr'><i>1</i><i>6</i></span> por hora). Mueve el tiempo.</p>
+  <div class="ctl"><label>Horas <input type="range" id="th" min="0" max="12" value="4"><output id="oth"></output></label></div>
+  <svg id="estanque" class="fig" viewBox="0 0 600 200"></svg>
+  <p class="big" id="etxt"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Proporción</span>
+  <h2>Recetas y precios</h2>
+  <div class="dos">
+    <div class="forma"><h3>RECETA</h3><p>Para 4 personas se usan <span class='fr'><i>3</i><i>4</i></span> de taza de azúcar. ¿Y para 6?</p><p class="mono"><span class='fr'><i>3</i><i>4</i></span> · <span class='fr'><i>6</i><i>4</i></span> = <span class='fr'><i>9</i><i>8</i></span> = 1 <span class='fr'><i>1</i><i>8</i></span> tazas</p></div>
+    <div class="forma"><h3>PRECIO</h3><p>Las manzanas cuestan $1.240 el kilo. ¿Cuánto cuestan 2,5 kg?</p><p class="mono">1.240 · 2,5 = 2.480 + 620 = $3.100</p></div>
+  </div>
+  <p style="margin-top:12px">En la receta, <span class='fr'><i>6</i><i>4</i></span> es la escala: 6 personas son 1,5 veces 4. En el precio, 2,5 kg son 2 kilos más medio kilo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres trampas típicas</h2>
+  <div class="grid">
+    <button class="flip"><span>“Le queda 1 − <span class='fr'><i>1</i><i>3</i></span> − <span class='fr'><i>1</i><i>4</i></span> = <span class='fr'><i>5</i><i>12</i></span>”</span><span class="r">✗ El <span class='fr'><i>1</i><i>4</i></span> era del <b>resto</b>, no del sueldo. Le queda <span class='fr'><i>1</i><i>2</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“<span class='fr'><i>3</i><i>5</i></span> de x es 24, entonces x = 24 · <span class='fr'><i>3</i><i>5</i></span>”</span><span class="r">✗ Daría 14,4, menos que 24. Una parte no puede ser mayor que el todo: x = 24 : <span class='fr'><i>3</i><i>5</i></span> = 40.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Juntas tardan 3 + 6 = 9 horas”</span><span class="r">✗ Juntas deben tardar menos que la más rápida: <span class='fr'><i>1</i><i>3</i></span> + <span class='fr'><i>1</i><i>6</i></span> = <span class='fr'><i>1</i><i>2</i></span> por hora, o sea 2 horas.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Sofía leyó <span class='fr'><i>2</i><i>5</i></span> de un libro el lunes y la mitad de lo que le quedaba el martes. Si aún le faltan 60 páginas, ¿cuántas páginas tiene el libro?</p>
+  <div class="quiz" data-exp="Después del lunes quedan 3/5. El martes lee la mitad de eso, 3/10, y le quedan 3/10 del libro. Si 3/10 son 60 páginas, 1/10 son 20 y el libro tiene 200." data-pista="Lo del martes es una fracción de lo que quedaba, no del libro. Calcula qué fracción del libro son las 60 páginas.">
+    <button class="alt" data-k="0"><b>A)</b>150</button>
+    <button class="alt" data-k="0"><b>B)</b>120</button>
+    <button class="alt" data-k="1"><b>C)</b>200</button>
+    <button class="alt" data-k="0"><b>D)</b>600</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La llave A llena un estanque en 4 horas y la llave B lo llena en 12 horas. Si se abren las dos al mismo tiempo, ¿en cuántas horas se llena?</p>
+  <div class="quiz" data-exp="En una hora juntas llenan 1/4 + 1/12 = 3/12 + 1/12 = 4/12 = 1/3 del estanque. Entonces tardan 3 horas." data-pista="Suma lo que llena cada llave en una hora. Luego pregúntate cuántas horas se necesitan para llegar a 1 estanque.">
+    <button class="alt" data-k="0"><b>A)</b>8 horas</button>
+    <button class="alt" data-k="1"><b>B)</b>3 horas</button>
+    <button class="alt" data-k="0"><b>C)</b>16 horas</button>
+    <button class="alt" data-k="0"><b>D)</b>6 horas</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Pregunta siempre: <b>¿fracción de qué?</b> El entero puede cambiar en cada paso.</p></div>
+    <div class="card"><p class="big">2</p><p>Si conoces una parte, divide por la fracción para encontrar el todo.</p></div>
+    <div class="card"><p class="big">3</p><p>En trabajo conjunto se suman las <b>rapideces</b> (fracción por hora), no los tiempos.</p></div>
+  </div>
+  <p>Siguiente clase: porcentaje.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+
+let rp=0;const RT=["El sueldo completo: 12 partes iguales (12 es el m.c.m. de 3 y 4).","Arriendo: "+Fr(1,3)+" de 12 = 4 partes. Quedan 8.","Comida: "+Fr(1,4)+" de las 8 que quedan = 2 partes.","Le quedan 6 de 12 partes: <span class=\"cero\">"+Fr(6,12)+" = "+Fr(1,2)+"</span> del sueldo."];
+function resto(){let h="";const w=540/12;for(let i=0;i<12;i++){const c=rp>=1&&i<4?'#F87171':rp>=2&&i<6?'#FBBF24':rp>=3?'#2DD4BF':'rgba(255,255,255,.06)';h+='<rect x="'+(30+i*w)+'" y="20" width="'+w+'" height="44" fill="'+c+'" stroke="#A9B8D6"/>'}
+  if(rp>=1)h+='<text x="'+(30+2*w)+'" y="90" text-anchor="middle" font-size="14" style="fill:#F87171">arriendo</text>';if(rp>=2)h+='<text x="'+(30+5*w)+'" y="90" text-anchor="middle" font-size="14" style="fill:#FBBF24">comida</text>';if(rp>=3)h+='<text x="'+(30+9*w)+'" y="90" text-anchor="middle" font-size="14" style="fill:#2DD4BF">le queda</text>';
+  $("resto").innerHTML=h;$("rtxt").innerHTML=RT[rp];$("rbtn").hidden=rp>=3}
+$("rbtn").onclick=()=>{rp++;resto()};resto();
+(function(){let h="";const w=100;for(let i=0;i<5;i++)h+='<rect x="'+(50+i*w)+'" y="20" width="'+w+'" height="44" fill="'+(i<3?'#60A5FA':'rgba(255,255,255,.06)')+'" stroke="#A9B8D6" stroke-width="2"/><text class="tv" data-i="'+i+'" x="'+(100+i*w)+'" y="48" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff;opacity:0">8</text>';
+  h+='<path d="M50 76 L50 84 L350 84 L350 76" fill="none" stroke="#FBBF24" stroke-width="2"/><text x="200" y="104" text-anchor="middle" font-size="16" style="fill:#FBBF24">24</text>';$("todo").innerHTML=h;
+  $("tbtn").addEventListener("click",()=>{document.querySelectorAll("#todo .tv").forEach(t=>t.style.opacity=1)})})();
+function estanque(){const t=+$("th").value/4,a=Math.min(t/3,1),f=Math.min(t/3+t/6,1),hr=t%1?(t+"").replace(".",","):t;$("oth").textContent=hr+" h";
+  const H=150,y0=25,x0=60,W=180;let h='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="rgba(255,255,255,.05)" stroke="#A9B8D6" stroke-width="2"/>';
+  const fb=f-a;h+='<rect x="'+x0+'" y="'+(y0+H*(1-a))+'" width="'+W+'" height="'+H*a+'" fill="#60A5FA"/><rect x="'+x0+'" y="'+(y0+H*(1-f))+'" width="'+W+'" height="'+H*fb+'" fill="#2DD4BF"/>';
+  for(let k=1;k<6;k++)h+='<line x1="'+x0+'" y1="'+(y0+H*k/6)+'" x2="'+(x0+12)+'" y2="'+(y0+H*k/6)+'" stroke="#A9B8D6"/>';
+  const T=(y,s,c)=>'<text x="290" y="'+y+'" font-size="17" style="fill:'+c+'">'+s+'</text>';
+  const tq0=+$("th").value,fs=(n,d)=>{const g=mcdA(n,d)||1;return n?(d/g===1?String(n/g):(n/g)+"/"+(d/g)):"0"};h+=T(60,"A llenó "+fs(tq0,12),"#60A5FA")+T(95,"B llenó "+fs(tq0,24),"#2DD4BF")+T(140,f>=1?"¡Lleno! Juntas tardan 2 horas.":"Lleno: "+Math.round(f*100)+" %","#FBBF24");
+  $("estanque").innerHTML=h;
+  const tq=+$("th").value;$("etxt").innerHTML="En "+hr+" h: "+Fh(tq,12)+" + "+Fh(tq,24)+" = <span class=\"cero\">"+Fh(tq*3,24)+"</span> del estanque"+(f>=1&&tq>8?" (ya se habría rebalsado)":"")}
+$("th").oninput=estanque;estanque();
+</script>
+</body>
+</html>

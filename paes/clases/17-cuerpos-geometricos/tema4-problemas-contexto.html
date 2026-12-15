@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 17 · Tema 4 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 17 · Cuerpos geométricos</span>
+  <h1>Tema 4<br>Problemas en contexto</h1>
+  <p>Llenar una piscina, empacar cajas o forrar un regalo: decide primero si te preguntan por el relleno (volumen) o por el envoltorio (área), y cuida las unidades.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Un acuario de 60 × 30 × 40 cm</h2>
+  <div class="ctl"><label>Nivel del agua <b id="wv">20</b> cm <input type="range" id="wh" min="0" max="40" step="5" value="20"></label></div>
+  <svg id="wgra" class="fig" viewBox="0 0 600 240"></svg>
+  <p class="mono big" id="wout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Cajas en un contenedor</h2>
+  <p>Un contenedor mide 6 m × 2 m × 2 m. ¿Cuántas cajas cúbicas de 0,5 m de arista caben?</p>
+  <div class="pasos2">
+    <p class="paso">Por lo largo: 6 : 0,5 = 12. Por lo ancho: 2 : 0,5 = 4. Por lo alto: 4.</p>
+    <p class="paso">12 · 4 · 4 = 192 cajas.</p>
+    <p class="paso">Con volúmenes: 24 m³ : 0,125 m³ = 192. Coincide porque las cajas calzan justo; si no calzaran, se cuenta por fila.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>Litros de un estanque en m³ sin convertir</span><span class="r">✗ Multiplica por 1.000: 3 m³ = 3.000 L.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Contar la tapa en una caja abierta</span><span class="r">✗ Si no tiene tapa, hay 5 caras.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Dividir volúmenes cuando las cajas no calzan</span><span class="r">✗ Cuenta cuántas caben en cada dirección, con la parte entera.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un estanque mide 2 m de largo, 1,5 m de ancho y 1 m de alto. ¿Cuántos litros caben?</p>
+  <div class="quiz" data-exp="V = 2 · 1,5 · 1 = 3 m³ = 3.000 L." data-pista="Calcula en m³ y recuerda que 1 m³ = 1.000 L.">
+    <button class="alt" data-k="0"><b>A)</b>300 L</button>
+    <button class="alt" data-k="0"><b>B)</b>30.000 L</button>
+    <button class="alt" data-k="1"><b>C)</b>3.000 L</button>
+    <button class="alt" data-k="0"><b>D)</b>4,5 L</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una caja sin tapa mide 4 cm de largo, 3 cm de ancho y 2 cm de alto. ¿Cuál es el área de su superficie exterior?</p>
+  <div class="quiz" data-exp="Base 4 · 3 = 12, frente y fondo 2 · 4 · 2 = 16, costados 2 · 3 · 2 = 12. Total 40 cm² (sin la tapa de 12)." data-pista="Son 5 caras: la base y las cuatro laterales.">
+    <button class="alt" data-k="0"><b>A)</b>52 cm²</button>
+    <button class="alt" data-k="1"><b>B)</b>40 cm²</button>
+    <button class="alt" data-k="0"><b>C)</b>24 cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>28 cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Relleno: volumen. Envoltorio: área.</p></div>
+    <div class="card"><p class="big">2</p><p>1 m³ = 1.000 L; 1 L = 1.000 cm³.</p></div>
+    <div class="card"><p class="big">3</p><p>Empacar: cuenta cuántos caben por dirección.</p></div>
+  </div>
+  <p>Siguiente clase: plano cartesiano y vectores.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function acu(){const h=+$("wh").value;$("wv").textContent=h;const k=4.2,X0=300-30*k-15*k*0.6,Y0=215;
+ const P=(x,y,z)=>(X0+x*k+z*k*0.6).toFixed(1)+','+(Y0-y*k-z*k*0.4).toFixed(1),F=(pts,col,op)=>'<polygon points="'+pts.join(' ')+'" fill="'+col+'" fill-opacity="'+op+'" stroke="#93C5FD" stroke-width="1.5"/>';
+ let s=F([P(0,0,30),P(60,0,30),P(60,40,30),P(0,40,30)],'#fff',0.03);
+ if(h>0){s+=F([P(0,0,0),P(60,0,0),P(60,h,0),P(0,h,0)],'#3B82F6',0.55)+F([P(60,0,0),P(60,0,30),P(60,h,30),P(60,h,0)],'#1D4ED8',0.55)+F([P(0,h,0),P(60,h,0),P(60,h,30),P(0,h,30)],'#93C5FD',0.6)}
+ s+=F([P(0,0,0),P(60,0,0),P(60,40,0),P(0,40,0)],'#fff',0.04)+F([P(60,0,0),P(60,0,30),P(60,40,30),P(60,40,0)],'#fff',0.04);
+ $("wgra").innerHTML=s;const V=60*30*h;$("wout").innerHTML="V = 60 · 30 · "+h+" = "+nf(V,0)+" cm³ = <b>"+nf(V/1000,1)+" L</b>"+(h===40?" (lleno)":"")}
+$("wh").oninput=acu;acu();
+</script>
+</body>
+</html>

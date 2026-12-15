@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 10 · Tema 2 · Inecuaciones lineales</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 10 · Inecuaciones</span>
+  <h1>Tema 2<br>Inecuaciones lineales</h1>
+  <p>Una inecuación se resuelve casi igual que una ecuación. La diferencia: la respuesta es un conjunto de números, y hay que dar vuelta el signo al multiplicar o dividir por un negativo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">El caso simple</span>
+  <h2>Igual que una ecuación</h2>
+  <div class="pasos2">
+    <p class="big mono">3x − 5 &lt; 7</p>
+    <p class="paso big mono">3x &lt; 12 &nbsp;(sumo 5)</p>
+    <p class="paso big mono">x &lt; 4 &nbsp;(divido por 3, positivo: no cambia)</p>
+    <p class="paso">Solución: todos los números menores que 4. Por ejemplo 3,9; 0; −100. El 4 no sirve: 3 · 4 − 5 = 7, que no es menor que 7.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Dos caminos</span>
+  <h2>Cuando aparece un coeficiente negativo</h2>
+  <div class="dos">
+    <div class="card"><p class="big">Camino 1</p><p class="mono">2 − 3x ≥ 11</p><p class="mono">−3x ≥ 9</p><p class="mono">x ≤ −3</p><p>Divido por −3: el signo se da vuelta.</p></div>
+    <div class="card"><p class="big">Camino 2</p><p class="mono">2 − 3x ≥ 11</p><p class="mono">2 − 11 ≥ 3x</p><p class="mono">−3 ≥ x</p><p>Paso la x al lado donde queda positiva: nunca divido por negativo.</p></div>
+  </div>
+  <p>Ambos dicen lo mismo: x ≤ −3.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Pon a prueba la solución de 2 − 3x ≥ 11</h2>
+  <p>Mueve x. Si la desigualdad se cumple, el punto se pinta verde.</p>
+  <div class="ctl"><label>x <input type="range" id="tx" min="-8" max="4" step="0.5" value="-4"><output id="otx"></output></label></div>
+  <svg id="trec" class="fig" viewBox="0 0 600 90"></svg>
+  <p class="big mono" id="tres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Con fracciones</span>
+  <h2>Multiplicar por el m.c.m. (positivo)</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>x − 1</i><i>2</i></span> − <span class='fr'><i>x</i><i>3</i></span> ≤ 1</p>
+    <p class="paso big mono">3(x − 1) − 2x ≤ 6 &nbsp;(por 6, positivo)</p>
+    <p class="paso big mono">3x − 3 − 2x ≤ 6 &nbsp;⇒&nbsp; <span class="cero">x ≤ 9</span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“−2x &gt; 6, entonces x &gt; −3”</span><span class="r">✗ Al dividir por −2 se invierte: x &lt; −3.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“x − 4 &gt; −1, entonces x &lt; 3”</span><span class="r">✗ Sumar 4 no invierte: x &gt; 3.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“x &lt; 4, la solución es 4”</span><span class="r">✗ La solución es un conjunto: todos los menores que 4. El 4 no está.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el conjunto solución de 5 − 2x &gt; 3x − 10?</p>
+  <div class="quiz" data-exp="5 + 10 &gt; 3x + 2x ⇒ 15 &gt; 5x ⇒ 3 &gt; x. La solución es x &lt; 3." data-pista="Pasa las x al lado derecho para que el coeficiente quede positivo.">
+    <button class="alt" data-k="0"><b>A)</b>x &gt; 3</button>
+    <button class="alt" data-k="1"><b>B)</b>x &lt; 3</button>
+    <button class="alt" data-k="0"><b>C)</b>x &gt; −3</button>
+    <button class="alt" data-k="0"><b>D)</b>x &lt; −3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuántos números naturales satisfacen 3x + 1 ≤ 2(x + 4)?</p>
+  <div class="quiz" data-exp="3x + 1 ≤ 2x + 8 ⇒ x ≤ 7. Los naturales que cumplen son 1, 2, 3, 4, 5, 6 y 7: son 7." data-pista="Resuelve y después cuenta los naturales (desde el 1) que cumplen.">
+    <button class="alt" data-k="0"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>8</button>
+    <button class="alt" data-k="1"><b>C)</b>7</button>
+    <button class="alt" data-k="0"><b>D)</b>Infinitos</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Se resuelve como una ecuación, salvo un detalle.</p></div>
+    <div class="card"><p class="big">2</p><p>Multiplicar o dividir por negativo invierte el signo.</p></div>
+    <div class="card"><p class="big">3</p><p>La respuesta es un conjunto. Comprueba con un número de adentro y uno de afuera.</p></div>
+  </div>
+  <p>Siguiente tema: intervalos.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function prueba(){const x=+$("tx").value;$("otx").textContent=nf(x,1);const v=2-3*x,ok=v>=11,X=t=>300+(t+2)*45;
+  let s='<line x1="20" y1="40" x2="580" y2="40" stroke="#A9B8D6" stroke-width="2"/><line x1="20" y1="40" x2="'+X(-3)+'" y2="40" stroke="#2DD4BF" stroke-width="6"/><circle cx="'+X(-3)+'" cy="40" r="6" fill="#2DD4BF"/>';
+  for(let t=-8;t<=4;t++)s+='<line x1="'+X(t)+'" y1="34" x2="'+X(t)+'" y2="46" stroke="#A9B8D6"/><text x="'+X(t)+'" y="66" text-anchor="middle" font-size="11" style="fill:#A9B8D6">'+sg(t)+'</text>';
+  s+='<circle cx="'+X(x)+'" cy="40" r="9" fill="'+(ok?'#2DD4BF':'#F87171')+'" stroke="#fff" stroke-width="2"/>';
+  $("trec").innerHTML=s;$("tres").innerHTML='2 − 3·('+nf(x,1)+') = '+nf(v,1)+(ok?' ≥ 11 ✓':' &lt; 11 ✗')}
+$("tx").oninput=prueba;prueba();
+</script>
+</body>
+</html>

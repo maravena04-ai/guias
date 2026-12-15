@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 4 · Tema 5 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 4 · Potencias</span>
+  <h1>Tema 5<br>Problemas en contexto</h1>
+  <p>Cuando algo se duplica, se reduce a la mitad o se multiplica siempre por lo mismo, aparece una potencia. Aprenderás a reconocerla y a escribirla.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Método</span>
+  <h2>Tres preguntas para cualquier crecimiento</h2>
+  <div class="grid">
+    <button class="flip"><span>1 · ¿Cuánto hay al inicio?</span><span class="r">Es el número que multiplica a la potencia.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>2 · ¿Por cuánto se multiplica cada vez?</span><span class="r">Es la base: 2 si se duplica, <span class='fr'><i>1</i><i>2</i></span> si se reduce a la mitad, 1,05 si sube 5 %.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>3 · ¿Cuántas veces ocurre?</span><span class="r">Es el exponente. Ojo: no es el tiempo, es el tiempo dividido por cada cuánto ocurre.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Crecimiento</span>
+  <h2>Bacterias que se duplican cada 20 minutos</h2>
+  <p>Un cultivo parte con 500 bacterias.</p>
+  <div class="ctl"><label>Minutos <input type="range" id="bm" min="0" max="180" step="20" value="120"><output id="obm"></output></label></div>
+  <svg id="bact" class="fig" viewBox="0 0 600 170"></svg>
+  <p class="big" id="bres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Decrecimiento</span>
+  <h2>Vida media de un medicamento</h2>
+  <p>Una dosis de 80 mg pierde la mitad cada 5 horas en el cuerpo.</p>
+  <div class="ctl"><label>Horas <input type="range" id="vh" min="0" max="30" step="5" value="15"><output id="ovh"></output></label></div>
+  <svg id="vida" class="fig" viewBox="0 0 600 150"></svg>
+  <p class="big" id="vres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Para asombrarse</span>
+  <h2>Doblar una hoja de papel</h2>
+  <p>Una hoja mide 0,1 mm de grosor. Cada vez que se dobla, el grosor se duplica.</p>
+  <div class="pasos2">
+    <p class="paso mono">10 dobleces: 0,1 · 2¹⁰ = 0,1 · 1.024 = <span class="cero">102,4 mm</span> (unos 10 cm).</p>
+    <p class="paso mono">20 dobleces: 0,1 · 2²⁰ ≈ 104.858 mm, más de <span class="cero">100 m</span>.</p>
+    <p class="paso">Cada 10 dobleces el grosor se multiplica por 1.024, que es casi mil. Así crece una potencia: lento al principio, explosivo después.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Astronomía</span>
+  <h2>¿Cuánto es un año luz?</h2>
+  <div class="pasos2">
+    <p>La luz recorre 3 · 10⁵ km por segundo. Un año tiene aproximadamente 3,15 · 10⁷ segundos.</p>
+    <p class="paso big mono">(3 · 10⁵) · (3,15 · 10⁷) = 9,45 · 10¹²</p>
+    <p class="paso">Un año luz son unos <span class="cero">9,45 billones de kilómetros</span>. En Chile, un billón es un millón de millones: 10¹².</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres trampas típicas</h2>
+  <div class="grid">
+    <button class="flip"><span>“En 2 horas se duplica 2 veces”</span><span class="r">✗ Si se duplica cada 20 minutos, en 120 minutos se duplica 120 : 20 = 6 veces.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“500 · 2⁶ = 1.000⁶”</span><span class="r">✗ Primero la potencia: 2⁶ = 64, y 500 · 64 = 32.000.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“Se duplica 6 veces: 500 · 2 · 6”</span><span class="r">✗ Duplicar 6 veces es multiplicar 6 veces por 2: 2⁶, no 2 · 6.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Una bacteria se divide en dos cada 30 minutos. Si al inicio hay una bacteria, ¿cuántas habrá después de 5 horas?</p>
+  <div class="quiz" data-exp="5 horas son 300 minutos, y 300 : 30 = 10 divisiones. Cada una duplica: 1 · 2¹⁰ = 1.024 bacterias." data-pista="Calcula cuántas veces se divide en 5 horas. Cada división multiplica por 2.">
+    <button class="alt" data-k="0"><b>A)</b>32</button>
+    <button class="alt" data-k="0"><b>B)</b>20</button>
+    <button class="alt" data-k="1"><b>C)</b>1.024</button>
+    <button class="alt" data-k="0"><b>D)</b>512</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">La masa de la Tierra es aproximadamente 6 · 10²⁴ kg y la de la Luna, 7,35 · 10²² kg. ¿Aproximadamente cuántas veces es mayor la masa de la Tierra?</p>
+  <div class="quiz" data-exp="6 · 10²⁴ : 7,35 · 10²² = (6 : 7,35) · 10² ≈ 0,82 · 100 ≈ 82. La respuesta más cercana es 80." data-pista="Divide mantisas y resta exponentes: 10²⁴ : 10²² = 10².">
+    <button class="alt" data-k="0"><b>A)</b>800</button>
+    <button class="alt" data-k="0"><b>B)</b>8</button>
+    <button class="alt" data-k="0"><b>C)</b>8.000</button>
+    <button class="alt" data-k="1"><b>D)</b>80</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Cantidad final = inicial · (factor)<sup>veces</sup>.</p></div>
+    <div class="card"><p class="big">2</p><p>El exponente es el número de veces que ocurre el cambio, no el tiempo directo.</p></div>
+    <div class="card"><p class="big">3</p><p>Base mayor que 1: crece. Base entre 0 y 1: decrece.</p></div>
+  </div>
+  <p>Siguiente clase: raíces.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+
+function bact(){const m=+$("bm").value,k=m/20,N=500*Math.pow(2,k);$("obm").textContent=m+" min";let h="";const H=v=>v/256000*130;
+  for(let i=0;i<=9;i++){const v=500*Math.pow(2,i),x=40+i*56;h+='<rect x="'+x+'" y="'+(145-H(v)-2)+'" width="40" height="'+(H(v)+2)+'" fill="'+(i<=k?'#2DD4BF':'rgba(255,255,255,.08)')+'"/><text x="'+(x+20)+'" y="162" text-anchor="middle" font-size="12" style="fill:#A9B8D6">'+(i*20)+'</text>'}
+  $("bact").innerHTML=h;$("bres").innerHTML=m+" : 20 = "+k+" duplicaciones → 500 · 2"+(k?"<sup>"+k+"</sup>":"<sup>0</sup>")+" = <span class=\"cero\">"+nf(N,0)+"</span> bacterias"}
+$("bm").oninput=bact;bact();
+function vida(){const t=+$("vh").value,k=t/5,M=80*Math.pow(.5,k);$("ovh").textContent=t+" h";let h="";
+  for(let i=0;i<=6;i++){const v=80*Math.pow(.5,i),x=40+i*78;h+='<rect x="'+x+'" y="'+(125-v*1.3)+'" width="52" height="'+(v*1.3)+'" fill="'+(i<=k?'#F87171':'rgba(255,255,255,.08)')+'"/><text x="'+(x+26)+'" y="142" text-anchor="middle" font-size="12" style="fill:#A9B8D6">'+(i*5)+' h</text><text x="'+(x+26)+'" y="'+(120-v*1.3)+'" text-anchor="middle" font-size="12" style="fill:#fff">'+nf(v,2)+'</text>'}
+  $("vida").innerHTML=h;$("vres").innerHTML=t+" : 5 = "+k+" mitades → 80 · ("+Fr(1,2)+")<sup>"+k+"</sup> = <span class=\"cero\">"+nf(M,3)+" mg</span>"}
+$("vh").oninput=vida;vida();
+</script>
+</body>
+</html>

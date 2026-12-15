@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 14 · Tema 1 · La parábola</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 14 · Función cuadrática</span>
+  <h1>Tema 1<br>La parábola</h1>
+  <p>f(x) = ax² + bx + c, con a ≠ 0. Su gráfico no es una recta: es una curva simétrica llamada parábola, la misma que dibuja una pelota lanzada o el chorro de una pileta.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Tabla y gráfico</span>
+  <h2>f(x) = x², punto por punto</h2>
+  <div class="dos">
+    <table class="mono" style="margin:auto;font-size:1.15em"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td></tr></table>
+    <svg id="g0" class="fig" viewBox="0 0 320 220"></svg>
+  </div>
+  <div class="pasos2">
+    <p class="paso">Valores opuestos de x dan la misma imagen: la curva es simétrica respecto del eje y.</p>
+    <p class="paso">Diferencias entre imágenes seguidas: 1, 3, 5… no son constantes como en una recta, pero aumentan de 2 en 2.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>¿Qué hace a en f(x) = ax²?</h2>
+  <div class="ctl"><label>a <input type="range" id="pa" min="-3" max="3" step="0.25" value="1"><output id="opa"></output></label></div>
+  <svg id="pgra" class="fig" viewBox="0 0 600 260"></svg>
+  <p id="pmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>¿Es cuadrática?</h2>
+  <div class="grid">
+    <div class="card"><p class="mono">f(x) = 3 − x²</p><div class="sino" data-r="Sí" data-por="a = −1, b = 0, c = 3: el mayor exponente de x es 2."><button>Sí</button><button>No</button></div></div>
+    <div class="card"><p class="mono">g(x) = (x + 1)² − x²</p><div class="sino" data-r="No" data-por="Al desarrollar: x² + 2x + 1 − x² = 2x + 1. Los x² se anulan: es afín."><button>Sí</button><button>No</button></div></div>
+    <div class="card"><p class="mono">h(x) = x(x − 4)</p><div class="sino" data-r="Sí" data-por="h(x) = x² − 4x."><button>Sí</button><button>No</button></div></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>f(x) = −x², f(3) = “9”</span><span class="r">✗ −x² = −(x²): f(3) = −9. El signo no está elevado.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Unir los puntos con segmentos rectos</span><span class="r">✗ La parábola es curva y suave, redondeada en el vértice.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“La parábola se corta en algún momento”</span><span class="r">✗ Sus ramas crecen sin fin: el dominio es todo ℝ.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si f(x) = x² − 4x + 1, ¿cuál es el valor de f(3)?</p>
+  <div class="quiz" data-exp="f(3) = 9 − 12 + 1 = −2." data-pista="Reemplaza x por 3 en cada término.">
+    <button class="alt" data-k="1"><b>A)</b>−2</button>
+    <button class="alt" data-k="0"><b>B)</b>22</button>
+    <button class="alt" data-k="0"><b>C)</b>4</button>
+    <button class="alt" data-k="0"><b>D)</b>−4</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Qué punto pertenece al gráfico de f(x) = 2x² − 3?</p>
+  <div class="quiz" data-exp="f(−2) = 2·4 − 3 = 5, así que (−2, 5) está en el gráfico. f(2) = 5, f(1) = −1 y f(0) = −3 descartan las otras." data-pista="Reemplaza la primera coordenada y compara con la segunda.">
+    <button class="alt" data-k="0"><b>A)</b>(2, 1)</button>
+    <button class="alt" data-k="1"><b>B)</b>(−2, 5)</button>
+    <button class="alt" data-k="0"><b>C)</b>(1, −5)</button>
+    <button class="alt" data-k="0"><b>D)</b>(0, 3)</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>f(x) = ax² + bx + c, a ≠ 0: su gráfico es una parábola.</p></div>
+    <div class="card"><p class="big">2</p><p>Es simétrica respecto de una recta vertical.</p></div>
+    <div class="card"><p class="big">3</p><p>|a| grande: más cerrada; |a| pequeño: más abierta.</p></div>
+  </div>
+  <p>Siguiente tema: concavidad, eje de simetría y vértice.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function ejes(X,Y,W,H,a,b,c,d){let s='';for(let i=a;i<=b;i++)s+='<line x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+H+'" stroke="rgba(255,255,255,.06)"/>';
+ for(let j=c;j<=d;j++)s+='<line x1="0" y1="'+Y(j)+'" x2="'+W+'" y2="'+Y(j)+'" stroke="rgba(255,255,255,.06)"/>';
+ return s+'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#A9B8D6"/><line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#A9B8D6"/>'}
+function par(f,X,Y,x0,x1,col){let d='';const n=200;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-400,Math.min(700,Y(f(x)))).toFixed(1)}return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3"/>'}
+
+(function(){const X=x=>160+x*40,Y=y=>200-y*20;let s=ejes(X,Y,320,220,-4,4,-1,10)+par(x=>x*x,X,Y,-3.6,3.6,'#60A5FA');
+ for(let x=-3;x<=3;x++)s+='<circle cx="'+X(x)+'" cy="'+Y(x*x)+'" r="4.5" fill="#FBBF24"/>';$("g0").innerHTML=s})();
+function pa(){const a=+$("pa").value;$("opa").textContent=nf(a,2);const X=x=>300+x*30,Y=y=>130-y*12;let s=ejes(X,Y,600,260,-10,10,-10,10);
+ s+=par(x=>x*x,X,Y,-10,10,'rgba(255,255,255,.25)');if(a!==0)s+=par(x=>a*x*x,X,Y,-10,10,'#60A5FA');else s+='<line x1="0" y1="'+Y(0)+'" x2="600" y2="'+Y(0)+'" stroke="#60A5FA" stroke-width="3"/>';
+ $("pgra").innerHTML=s;
+ $("pmsg").innerHTML=a===0?"Con a = 0 no hay x²: ya no es cuadrática.":(a>0?"a &gt; 0: ramas hacia arriba. ":"a &lt; 0: ramas hacia abajo. ")+(Math.abs(a)>1?"|a| &gt; 1: más cerrada que x² (en gris).":Math.abs(a)<1?"|a| &lt; 1: más abierta que x² (en gris).":"Misma abertura que x² (en gris).")}
+$("pa").oninput=pa;pa();
+</script>
+</body>
+</html>

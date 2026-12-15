@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enteros · Tema 5 · Problemas en contexto</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 1 · Números enteros</span>
+  <h1>Tema 5<br>Problemas en contexto</h1>
+  <p>Ascensores, saldos, temperaturas y la historia: los enteros fuera del cuaderno.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Método</span>
+  <h2>Cuatro pasos para no perderse</h2>
+  <div class="grid">
+    <button class="flip"><span class="big">1 · Leer</span><span class="r cero">¿Qué se pide? ¿Desde dónde parto?</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">2 · Traducir</span><span class="r cero">Subir, ganar, depositar → +. Bajar, perder, gastar → −.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">3 · Operar</span><span class="r cero">Escribe una sola expresión y resuélvela con PAPOMUDAS.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">4 · Revisar</span><span class="r cero">¿Tiene sentido? Un piso, una hora o una edad absurda delatan un error.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">El ascensor</span>
+  <h2>Un edificio con subterráneos</h2>
+  <p>El ascensor parte en el piso <b class="neg">−3</b>. Toca cada movimiento y sigue el recorrido.</p>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+    <svg id="edif" viewBox="0 0 170 330" style="width:170px"></svg>
+    <div style="flex:1;min-width:220px">
+      <div class="sel2" id="movs" style="flex-direction:column;align-items:flex-start"><button>Sube 8 pisos</button><button>Baja 6 pisos</button><button>Sube 2 pisos</button></div>
+      <p class="big mono" id="eexp">−3</p><p id="etxt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">La cuenta</span>
+  <h2>Saldo y sobregiro</h2>
+  <p>Una cuenta parte con saldo <b class="neg">−$15.000</b> (sobregiro). Toca cada fila para ver el saldo.</p>
+  <table class="t" style="font-variant-numeric:tabular-nums">
+    <tr><th>Movimiento</th><th>Operación</th><th>Saldo</th></tr>
+    <tr><td>Inicio</td><td></td><td class="neg">−15.000</td></tr>
+    <tr><td>Depósito de $40.000</td><td class="mono">+ 40.000</td><td><span class="rev">25.000</span></td></tr>
+    <tr><td>Compra de $32.000</td><td class="mono">− 32.000</td><td><span class="rev">−7.000</span></td></tr>
+    <tr><td>Cobro de $2.500 por sobregiro</td><td class="mono">− 2.500</td><td><span class="rev">−9.500</span></td></tr>
+  </table>
+  <p>En una sola expresión: −15.000 + 40.000 − 32.000 − 2.500 = <span class="rev">−9.500. Quedó en sobregiro: debe $9.500.</span></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Distancias</span>
+  <h2>¿Cuánto los separa?</h2>
+  <p>Un dron vuela a <b class="pos">35 m</b> sobre el nivel del mar y un submarino está a <b class="neg">−120 m</b>. Mueve los controles.</p>
+  <div class="ctl"><label>Dron <input type="range" id="hd" min="5" max="60" step="5" value="35"><output id="ohd"></output></label><label>Submarino <input type="range" id="hs" min="-150" max="-10" step="10" value="-120"><output id="ohs"></output></label></div>
+  <svg id="mar" class="fig" viewBox="0 0 600 230"></svg>
+  <p class="big" id="dres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Promedio</span>
+  <h2>Temperaturas de una semana fría</h2>
+  <p>Mínimas de cinco días: <b class="mono">−3, 2, −5, 0, −4</b> (°C).</p>
+  <div class="pasos2">
+    <p class="paso big mono">Suma: −3 + 2 − 5 + 0 − 4 = −10</p>
+    <p class="paso big mono">Promedio: −10 : 5 = <span class="cero">−2 °C</span></p>
+    <p class="paso">El 0 también cuenta como dato: sin él, el promedio sería −10 : 4 = −2,5, que ya no es entero.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Hacia atrás</span>
+  <h2>Deshacer operaciones</h2>
+  <p>Pienso un número, le sumo −7 y el resultado lo multiplico por −3. Obtengo <b class="cero">12</b>. ¿Qué número pensé?</p>
+  <div class="pasos2">
+    <p class="big mono">x → + (−7) → · (−3) → 12</p>
+    <p class="paso big mono">12 : (−3) = −4 <span style="font-size:.85rem;color:var(--mu)">deshago la multiplicación</span></p>
+    <p class="paso big mono">−4 − (−7) = 3 <span style="font-size:.85rem;color:var(--mu)">deshago la suma</span></p>
+    <p class="paso">Comprobación: (3 + (−7)) · (−3) = (−4) · (−3) = 12 ✓. El número es <b class="cero">3</b>.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">¿Sabías que?</span>
+  <h2>La historia también usa enteros, con una sorpresa</h2>
+  <p>Si pensamos los años antes de Cristo como negativos, entre el año 20 a. C. y el año 30 d. C. parecen pasar 30 − (−20) = 50 años.</p>
+  <button class="flip" style="max-width:560px"><span>¿Son realmente 50?</span><span class="r cero">No: son 49. El calendario pasa del año 1 a. C. al año 1 d. C., sin año 0. Del 1 de enero del 20 a. C. al 1 de enero del 30 d. C. hay 49 años.</span><small class="h">Tocar</small></button>
+  <p style="margin-top:12px">Moraleja: un modelo con enteros funciona solo si el contexto se comporta como la recta. Revisar siempre.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un ascensor parte en el piso −2, sube 7 pisos, luego baja 9 y finalmente sube 3. ¿En qué piso queda?</p>
+  <div class="quiz" data-exp="−2 + 7 − 9 + 3 = 5 − 9 + 3 = −4 + 3 = −1." data-pista="Escribe la expresión completa con signos: parte en −2, subir es + y bajar es −.">
+    <button class="alt" data-k="0"><b>A)</b>1</button>
+    <button class="alt" data-k="1"><b>B)</b>−1</button>
+    <button class="alt" data-k="0"><b>C)</b>−3</button>
+    <button class="alt" data-k="0"><b>D)</b>21</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un concurso, cada respuesta correcta suma 4 puntos y cada incorrecta resta 2. Ana respondió las 20 preguntas y obtuvo 26 puntos. ¿Cuántas respuestas incorrectas tuvo?</p>
+  <div class="quiz" data-exp="Si c son las correctas, 4c − 2(20 − c) = 26 → 6c − 40 = 26 → c = 11. Incorrectas: 20 − 11 = 9. Comprobación: 44 − 18 = 26 ✓." data-pista="Llama c a las correctas; las incorrectas son 20 − c. Cada una aporta +4 o −2.">
+    <button class="alt" data-k="0"><b>A)</b>11</button>
+    <button class="alt" data-k="0"><b>B)</b>7</button>
+    <button class="alt" data-k="1"><b>C)</b>9</button>
+    <button class="alt" data-k="0"><b>D)</b>13</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Traduce cada acción a un <b>signo</b> y escribe <b>una sola expresión</b>.</p></div>
+    <div class="card"><p class="big">2</p><p>La distancia entre dos posiciones es <b>mayor − menor</b>.</p></div>
+    <div class="card"><p class="big">3</p><p><b>Revisa</b> que el resultado tenga sentido en el contexto.</p></div>
+  </div>
+  <p>Con esto terminas la clase de números enteros. ¡A la ejercitación!</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const MV=[8,-6,2];let usados=[];
+function edif(){const piso=usados.reduce((s,i)=>s+MV[i],-3),Y=p=>190-p*22;let h='';
+  for(let p=-5;p<=8;p++)h+='<rect x="40" y="'+(Y(p)-11)+'" width="90" height="22" fill="'+(p<0?'rgba(120,90,60,.35)':'rgba(255,255,255,.06)')+'" stroke="rgba(255,255,255,.18)"/><text x="30" y="'+(Y(p)+5)+'" text-anchor="end" font-size="13" style="fill:'+(p===0?'#FBBF24':'#A9B8D6')+'">'+sg(p)+'</text>';
+  h+='<line x1="34" y1="'+(Y(0)+11)+'" x2="140" y2="'+(Y(0)+11)+'" stroke="#FBBF24" stroke-width="2"/><text x="145" y="'+(Y(0)+15)+'" font-size="11" style="fill:#FBBF24">suelo</text>';
+  let p=-3;usados.forEach(i=>{const q=p+MV[i];h+='<line x1="150" y1="'+Y(p)+'" x2="150" y2="'+Y(q)+'" stroke="'+(MV[i]>0?'#60A5FA':'#F87171')+'" stroke-width="3"/>';p=q});
+  h+='<rect x="70" y="'+(Y(piso)-9)+'" width="30" height="18" rx="3" fill="#2DD4BF"/>';$("edif").innerHTML=h;
+  $("eexp").innerHTML="−3"+usados.map(i=>MV[i]>0?" + "+MV[i]:" − "+(-MV[i])).join("")+(usados.length?" = <span class=\"cero\">"+sg(piso)+"</span>":"");
+  $("etxt").textContent=usados.length===3?"Queda en el piso 1. Pasó por el piso 5 y por el −1.":"Toca los movimientos en orden."}
+$("movs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=[...$("movs").children].indexOf(b);if(usados.includes(i)||i!==usados.length)return;usados.push(i);b.classList.add("on");edif()};edif();
+function mar(){const d=+$("hd").value,s=+$("hs").value;$("ohd").textContent=d+" m";$("ohs").textContent=sg(s)+" m";const Y=v=>70-v*1;
+  let h='<rect x="0" y="70" width="600" height="160" fill="rgba(45,120,200,.25)"/><line x1="0" y1="70" x2="600" y2="70" stroke="#FBBF24" stroke-width="2"/><text x="8" y="64" font-size="12" style="fill:#FBBF24">nivel del mar · 0 m</text>';
+  h+='<g transform="translate(250,'+Y(d)+')"><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#E5E7EB"/><line x1="-22" y1="-6" x2="-8" y2="-6" stroke="#E5E7EB" stroke-width="3"/><line x1="8" y1="-6" x2="22" y2="-6" stroke="#E5E7EB" stroke-width="3"/></g>';
+  h+='<g transform="translate(250,'+Y(s)+')"><ellipse cx="0" cy="0" rx="34" ry="9" fill="#FBBF24"/><rect x="-6" y="-16" width="12" height="9" fill="#FBBF24"/></g>';
+  h+='<line x1="330" y1="'+Y(d)+'" x2="330" y2="'+Y(s)+'" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="5 4"/><text x="340" y="'+(Y(d)+Y(s))/2+'" font-size="16" font-weight="700" style="fill:#2DD4BF">'+(d-s)+' m</text>';
+  $("mar").innerHTML=h;$("dres").innerHTML="Distancia = "+d+" − ("+sg(s)+") = "+d+" + "+(-s)+" = <span class=\"cero\">"+(d-s)+" m</span>"}
+["hd","hs"].forEach(i=>$(i).oninput=mar);mar();
+</script>
+</body>
+</html>

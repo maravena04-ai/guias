@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 2 · Tema 3 · Adición y sustracción</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 2 · Números racionales</span>
+  <h1>Tema 3<br>Adición y sustracción</h1>
+  <p>Por qué no se suman los denominadores, cómo elegir el denominador común más cómodo y cómo trabajar con mixtos, decimales y signos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La idea</span>
+  <h2>Solo se suman partes del mismo tamaño</h2>
+  <p>Medios y tercios no se pueden juntar directamente. Se cortan las dos fracciones en partes iguales (el <b>denominador común</b>) y entonces sí se cuentan.</p>
+  <div class="sel2" id="ops"><button>1/2 + 1/3</button><button>2/3 + 1/4</button><button>3/4 − 1/6</button><button>5/6 − 2/9</button></div>
+  <svg id="sumbar" class="fig" viewBox="0 0 600 190"></svg>
+  <p class="big" id="sres"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">El método</span>
+  <h2>El m.c.m. ahorra trabajo</h2>
+  <div class="pasos2">
+    <p class="big mono"><span class='fr'><i>5</i><i>12</i></span> + <span class='fr'><i>7</i><i>18</i></span></p>
+    <p class="paso">m.c.m.(12, 18) = 36, porque 12 = 2² · 3 y 18 = 2 · 3².</p>
+    <p class="paso big mono">= <span class='fr'><i>15</i><i>36</i></span> + <span class='fr'><i>14</i><i>36</i></span> = <span class="cero"><span class='fr'><i>29</i><i>36</i></span></span></p>
+    <p class="paso">Con el producto 12 · 18 = 216 también resulta: <span class='fr'><i>90</i><i>216</i></span> + <span class='fr'><i>84</i><i>216</i></span> = <span class='fr'><i>174</i><i>216</i></span>, pero después hay que simplificar por 6 para llegar a <span class='fr'><i>29</i><i>36</i></span>.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Números mixtos</span>
+  <h2>Dos caminos para 2 <span class='fr'><i>1</i><i>3</i></span> − 1 <span class='fr'><i>3</i><i>4</i></span></h2>
+  <div class="dos">
+    <div class="forma"><h3>A FRACCIÓN</h3><p class="mono">2 <span class='fr'><i>1</i><i>3</i></span> = <span class='fr'><i>7</i><i>3</i></span> &nbsp; 1 <span class='fr'><i>3</i><i>4</i></span> = <span class='fr'><i>7</i><i>4</i></span></p><p class="mono"><span class='fr'><i>28</i><i>12</i></span> − <span class='fr'><i>21</i><i>12</i></span> = <span class="cero"><span class='fr'><i>7</i><i>12</i></span></span></p></div>
+    <div class="forma"><h3>ENTEROS Y PARTES</h3><p class="mono"><span class='fr'><i>1</i><i>3</i></span> − <span class='fr'><i>3</i><i>4</i></span> no alcanza: pido 1</p><p class="mono">1 <span class='fr'><i>16</i><i>12</i></span> − 1 <span class='fr'><i>9</i><i>12</i></span> = <span class="cero"><span class='fr'><i>7</i><i>12</i></span></span></p></div>
+  </div>
+  <p style="margin-top:12px">Atención: 2 <span class='fr'><i>1</i><i>3</i></span> significa 2 <b>+</b> <span class='fr'><i>1</i><i>3</i></span>, no 2 · <span class='fr'><i>1</i><i>3</i></span>. Por eso −2 <span class='fr'><i>1</i><i>3</i></span> = −2 − <span class='fr'><i>1</i><i>3</i></span>.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Decimales</span>
+  <h2>Coma bajo coma, y los periódicos a fracción</h2>
+  <div class="dos">
+    <div class="forma"><h3>FINITOS</h3><p class="big mono">3,70 − 1,25 = 2,45</p><p>Completar con ceros para que tengan la misma cantidad de decimales.</p></div>
+    <div class="forma"><h3>PERIÓDICOS</h3><p class="big mono">0,<span class="per">6</span> + 0,<span class="per">3</span> = <span class='fr'><i>6</i><i>9</i></span> + <span class='fr'><i>3</i><i>9</i></span> = 1</p><p>Sumar cifra a cifra «para siempre» no termina: mejor pasar a fracción.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Con signos</span>
+  <h2>Las reglas de los enteros siguen valiendo</h2>
+  <p class="big mono">−<span class='fr'><i>2</i><i>3</i></span> + <span class='fr'><i>5</i><i>6</i></span> = −<span class='fr'><i>4</i><i>6</i></span> + <span class='fr'><i>5</i><i>6</i></span> = <span class="cero"><span class='fr'><i>1</i><i>6</i></span></span></p>
+  <p class="big mono">−<span class='fr'><i>1</i><i>4</i></span> − <span class='fr'><i>2</i><i>5</i></span> = −<span class='fr'><i>5</i><i>20</i></span> − <span class='fr'><i>8</i><i>20</i></span> = <span class="cero">−<span class='fr'><i>13</i><i>20</i></span></span></p>
+  <p>Antes de calcular, anticipa el signo: con signos distintos gana el de mayor valor absoluto.</p>
+  <div class="sino" data-r="Negativo" data-por="3/5 = 0,6 es mayor que 1/2 = 0,5, gana el signo de −3/5. Resultado: −1/10."><span class="q">−3/5 + 1/2 es…</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+  <div class="sino" data-r="Positivo" data-por="Restar −5/8 es sumar 5/8: 1/4 + 5/8 = 7/8."><span class="q">1/4 − (−5/8) es…</span><button>Positivo</button><button>Negativo</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Desafío</span>
+  <h2>Pirámide de fracciones</h2>
+  <p>Cada casilla es la <b>suma de las dos de abajo</b>. Calcula y toca para comprobar.</p>
+  <div class="pir"><div><button><span class='fr'><i>17</i><i>12</i></span></button></div><div><button><span class='fr'><i>5</i><i>6</i></span></button><button><span class='fr'><i>7</i><i>12</i></span></button></div><div><span><span class='fr'><i>1</i><i>2</i></span></span><span><span class='fr'><i>1</i><i>3</i></span></span><span><span class='fr'><i>1</i><i>4</i></span></span></div></div>
+  <div class="paso card"><p>Mira la cima: <span class='fr'><i>17</i><i>12</i></span> = <span class='fr'><i>1</i><i>2</i></span> + 2 · <span class='fr'><i>1</i><i>3</i></span> + <span class='fr'><i>1</i><i>4</i></span>. La casilla del centro se cuenta <b>dos veces</b>, porque aporta a las dos sumas de arriba.</p></div>
+  <div><button class="btnP" data-pasos>Ver un atajo</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos y cómo detectarlos</h2>
+  <div class="grid">
+    <button class="flip"><span>“<span class='fr'><i>1</i><i>2</i></span> + <span class='fr'><i>1</i><i>3</i></span> = <span class='fr'><i>2</i><i>5</i></span>”</span><span class="r">✗ Es <span class='fr'><i>5</i><i>6</i></span>. Prueba de sentido: <span class='fr'><i>2</i><i>5</i></span> es menor que <span class='fr'><i>1</i><i>2</i></span>, y al sumar algo positivo no se puede achicar.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“3 − <span class='fr'><i>1</i><i>4</i></span> = <span class='fr'><i>2</i><i>4</i></span>”</span><span class="r">✗ 3 = <span class='fr'><i>12</i><i>4</i></span>, entonces 3 − <span class='fr'><i>1</i><i>4</i></span> = <span class='fr'><i>11</i><i>4</i></span>.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“−(<span class='fr'><i>1</i><i>2</i></span> − <span class='fr'><i>1</i><i>3</i></span>) = −<span class='fr'><i>1</i><i>2</i></span> − <span class='fr'><i>1</i><i>3</i></span>”</span><span class="r">✗ El − cambia los dos signos: −<span class='fr'><i>1</i><i>2</i></span> + <span class='fr'><i>1</i><i>3</i></span> = −<span class='fr'><i>1</i><i>6</i></span>.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de <span class='fr'><i>2</i><i>3</i></span> − (<span class='fr'><i>1</i><i>4</i></span> − <span class='fr'><i>5</i><i>6</i></span>)?</p>
+  <div class="quiz" data-exp="Primero el paréntesis: 1/4 − 5/6 = 3/12 − 10/12 = −7/12. Luego 2/3 − (−7/12) = 8/12 + 7/12 = 15/12 = 5/4." data-pista="Resuelve el paréntesis con denominador 12. Restar un negativo es sumar.">
+    <button class="alt" data-k="0"><b>A)</b>−<span class='fr'><i>5</i><i>12</i></span></button>
+    <button class="alt" data-k="0"><b>B)</b><span class='fr'><i>1</i><i>12</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>3</i><i>4</i></span></button>
+    <button class="alt" data-k="1"><b>D)</b><span class='fr'><i>5</i><i>4</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">En un curso, <span class='fr'><i>2</i><i>5</i></span> de los estudiantes prefiere fútbol, <span class='fr'><i>1</i><i>3</i></span> prefiere básquetbol y el resto prefiere vóleibol. ¿Qué fracción del curso prefiere vóleibol?</p>
+  <div class="quiz" data-exp="El curso completo es 1. Entonces 1 − 2/5 − 1/3 = 15/15 − 6/15 − 5/15 = 4/15." data-pista="El total es 1 entero. Resta las dos fracciones usando denominador 15.">
+    <button class="alt" data-k="0"><b>A)</b><span class='fr'><i>3</i><i>8</i></span></button>
+    <button class="alt" data-k="1"><b>B)</b><span class='fr'><i>4</i><i>15</i></span></button>
+    <button class="alt" data-k="0"><b>C)</b><span class='fr'><i>11</i><i>15</i></span></button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>1</i><i>5</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Se suman <b>numeradores</b> con el <b>mismo denominador</b>. El m.c.m. es el más cómodo.</p></div>
+    <div class="card"><p class="big">2</p><p>Mixtos y periódicos se pasan a fracción antes de operar.</p></div>
+    <div class="card"><p class="big">3</p><p>Revisa el sentido: si sumas algo positivo, el resultado debe crecer.</p></div>
+  </div>
+  <p>Siguiente tema: multiplicación y división de racionales.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+
+const mcmA=(a,b)=>a/mcdA(a,b)*b;
+const OPS={"1/2 + 1/3":[1,2,1,1,3],"2/3 + 1/4":[2,3,1,1,4],"3/4 − 1/6":[3,4,-1,1,6],"5/6 − 2/9":[5,6,-1,2,9]};
+function sumbar(t){const [a,b,s,c,d]=OPS[t],m=mcmA(b,d),p=a*m/b,q=c*m/d,r=p+s*q;$("ops").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===t));
+  let h="";const fila=(y,parts,tot,col,label,coarse)=>{const w=480/m;h+='<text x="8" y="'+(y+24)+'" font-size="14" style="fill:var(--mu)">'+label+'</text>';
+    for(let i=0;i<m;i++)h+='<rect x="'+(100+i*w)+'" y="'+y+'" width="'+w+'" height="36" fill="'+(i<tot?col:'rgba(255,255,255,.05)')+'" stroke="#A9B8D6" stroke-width=".8"/>';
+    if(coarse)for(let i=0;i<=coarse;i++)h+='<line x1="'+(100+i*480/coarse)+'" y1="'+(y-3)+'" x2="'+(100+i*480/coarse)+'" y2="'+(y+39)+'" stroke="#FBBF24" stroke-width="3"/>'};
+  fila(10,m,p,"#60A5FA",a+"/"+b,b);fila(70,m,q,"#F87171",c+"/"+d,d);fila(140,m,r,"#2DD4BF","resultado",0);
+  $("sumbar").innerHTML=h;
+  $("sres").innerHTML=Fr(a,b)+(s>0?" + ":" − ")+Fr(c,d)+" = "+Fr(p,m)+(s>0?" + ":" − ")+Fr(q,m)+" = <span class=\"cero\">"+Fh(r,m)+"</span> · partes de "+Fr(1,m)}
+$("ops").onclick=e=>{const b=e.target.closest("button");if(b)sumbar(b.textContent)};sumbar("1/2 + 1/3");
+document.querySelectorAll(".pir button").forEach(b=>b.onclick=()=>b.classList.add("on"));
+</script>
+</body>
+</html>

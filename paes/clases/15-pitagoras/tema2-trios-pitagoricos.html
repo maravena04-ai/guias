@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 15 · Tema 2 · Tríos pitagóricos</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 15 · Pitágoras</span>
+  <h1>Tema 2<br>Tríos pitagóricos</h1>
+  <p>Algunas ternas de números naturales cumplen a² + b² = c² exactamente. Reconocerlas a simple vista ahorra cálculos en la PAES.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Los más usados</span>
+  <h2>Tríos para reconocer</h2>
+  <div class="grid">
+    <button class="flip"><span><b style="font-size:1.4em">3, 4, 5</b></span><span class="r">9 + 16 = 25 ✓</span><small class="h">Tocar</small></button>
+    <button class="flip"><span><b style="font-size:1.4em">5, 12, 13</b></span><span class="r">25 + 144 = 169 ✓</span><small class="h">Tocar</small></button>
+    <button class="flip"><span><b style="font-size:1.4em">8, 15, 17</b></span><span class="r">64 + 225 = 289 ✓</span><small class="h">Tocar</small></button>
+    <button class="flip"><span><b style="font-size:1.4em">7, 24, 25</b></span><span class="r">49 + 576 = 625 ✓</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Múltiplos</span>
+  <h2>Si amplías un trío, sigue siendo trío</h2>
+  <div class="pasos2">
+    <p class="big mono">3, 4, 5 &nbsp;×2&nbsp; → 6, 8, 10 &nbsp;×3&nbsp; → 9, 12, 15</p>
+    <p class="paso">¿Por qué? (ka)² + (kb)² = k²(a² + b²) = k²c² = (kc)².</p>
+    <p class="paso">Catetos 15 y 20: son 5 · 3 y 5 · 4. La hipotenusa es 5 · 5 = 25, sin calcular cuadrados.</p>
+    <p class="paso">Cuidado: sumar el mismo número no funciona. 4, 5, 6 no es trío.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Fábrica de tríos: m² − n², 2mn, m² + n²</h2>
+  <div class="ctl"><label>m <input type="range" id="gm" min="2" max="8" value="2"><output id="ogm"></output></label><label>n <input type="range" id="gn" min="1" max="7" value="1"><output id="ogn"></output></label></div>
+  <p class="mono big" id="gout"></p>
+  <p id="gmsg"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“5, 12, 13 ⇒ 6, 13, 14 también”</span><span class="r">✗ Se multiplica, no se suma: 10, 24, 26 sí es trío.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Con catetos 5 y 13, responder 12</span><span class="r">✗ En 5, 12, 13 el 13 es la hipotenusa. Si 13 es cateto: √(25 + 169) = √194.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Ver 6 y 8 y responder “10” cuando 8 es la hipotenusa</span><span class="r">✗ Si la hipotenusa es 8: cateto √(64 − 36) = √28. Revisa qué lado es cuál.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Los catetos de un triángulo rectángulo miden 15 y 20. ¿Cuánto mide la hipotenusa?</p>
+  <div class="quiz" data-exp="15 y 20 son 5 · 3 y 5 · 4: es el trío 3, 4, 5 ampliado. Hipotenusa 5 · 5 = 25. Con cuadrados: 225 + 400 = 625 = 25²." data-pista="Busca un factor común y compara con 3, 4, 5.">
+    <button class="alt" data-k="1"><b>A)</b>25</button>
+    <button class="alt" data-k="0"><b>B)</b>35</button>
+    <button class="alt" data-k="0"><b>C)</b>30</button>
+    <button class="alt" data-k="0"><b>D)</b>24</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Si x, 24 y 25 son los lados de un triángulo rectángulo y 25 es la hipotenusa, ¿cuánto vale x?</p>
+  <div class="quiz" data-exp="x² = 625 − 576 = 49 ⇒ x = 7. Es el trío 7, 24, 25." data-pista="Resta: x² = 25² − 24².">
+    <button class="alt" data-k="0"><b>A)</b>1</button>
+    <button class="alt" data-k="0"><b>B)</b>49</button>
+    <button class="alt" data-k="1"><b>C)</b>7</button>
+    <button class="alt" data-k="0"><b>D)</b>√1.201</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Memoriza 3-4-5, 5-12-13, 8-15-17 y 7-24-25.</p></div>
+    <div class="card"><p class="big">2</p><p>Sus múltiplos también son tríos.</p></div>
+    <div class="card"><p class="big">3</p><p>Identifica primero cuál es la hipotenusa.</p></div>
+  </div>
+  <p>Siguiente tema: cálculo de lados.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function gen(){let m=+$("gm").value,n=+$("gn").value;if(n>=m){n=m-1;$("gn").value=n}$("ogm").textContent=m;$("ogn").textContent=n;
+ const a=m*m-n*n,b=2*m*n,c=m*m+n*n;$("gout").innerHTML=a+"² + "+b+"² = "+(a*a)+" + "+(b*b)+" = "+(c*c)+" = "+c+"²";
+ const g=mcdA(mcdA(a,b),c);$("gmsg").innerHTML="Trío ("+Math.min(a,b)+", "+Math.max(a,b)+", "+c+")"+(g>1?": es un múltiplo de ("+Math.min(a,b)/g+", "+Math.max(a,b)/g+", "+c/g+").":": trío primitivo, sin factor común.")+" Con n &lt; m siempre resulta un trío."}
+$("gm").oninput=$("gn").oninput=gen;gen();
+</script>
+</body>
+</html>

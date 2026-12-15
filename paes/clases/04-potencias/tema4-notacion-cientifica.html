@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 4 · Tema 4 · Notación científica</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 4 · Potencias</span>
+  <h1>Tema 4<br>Notación científica</h1>
+  <p>Desde el tamaño de un virus hasta la distancia a las estrellas: con potencias de 10, cualquier número se escribe corto y se compara de un vistazo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">La forma</span>
+  <h2>a · 10ⁿ, con 1 ≤ a &lt; 10</h2>
+  <p>El exponente cuenta cuántos lugares se corre la coma: hacia la derecha si es positivo, hacia la izquierda si es negativo.</p>
+  <div class="ctl"><label>n <input type="range" id="sn" min="-8" max="8" value="5"><output id="osn"></output></label></div>
+  <p class="big mono" id="sres"></p>
+  <p id="snota"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Escalas del universo</span>
+  <h2>¿Qué tan grande, qué tan pequeño?</h2>
+  <div class="grid">
+    <button class="flip"><span>Distancia Tierra–Sol</span><span class="r">150.000.000 km = 1,5 · 10⁸ km</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Grosor de un cabello</span><span class="r">0,00008 m = 8 · 10⁻⁵ m</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Un virus</span><span class="r">0,0000001 m = 1 · 10⁻⁷ m</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Población mundial</span><span class="r">Unos 8.000.000.000 = 8 · 10⁹ personas</span><small class="h">Tocar</small></button>
+  </div>
+  <p>Para comparar: primero el exponente, después la mantisa. 1,5 · 10⁸ es mayor que 9,9 · 10⁷.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Multiplicar y dividir</span>
+  <h2>Mantisas por un lado, potencias por otro</h2>
+  <div class="pasos2">
+    <p class="big mono">(3 · 10⁵) · (4 · 10⁻²) = 12 · 10³</p>
+    <p class="paso">12 no está entre 1 y 10: 12 = 1,2 · 10, entonces 12 · 10³ = <span class="cero">1,2 · 10⁴</span>.</p>
+    <p class="paso big mono">(6 · 10⁸) : (2 · 10⁻³) = 3 · 10<sup>8 − (−3)</sup> = <span class="cero">3 · 10¹¹</span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Sumar y restar</span>
+  <h2>Primero, el mismo exponente</h2>
+  <div class="pasos2">
+    <p class="big mono">2,5 · 10⁴ + 3 · 10³</p>
+    <p class="paso">3 · 10³ = 0,3 · 10⁴ (la mantisa se achica y el exponente sube).</p>
+    <p class="paso big mono">= (2,5 + 0,3) · 10⁴ = <span class="cero">2,8 · 10⁴</span></p>
+    <p class="paso">Revisa: 25.000 + 3.000 = 28.000 ✓</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Practica</span>
+  <h2>¿Está en notación científica?</h2>
+  <div class="sino" data-r="No" data-por="45 no está entre 1 y 10. Es 4,5 · 10⁴."><span class="q">45 · 10³</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="1 ≤ 9,02 &lt; 10."><span class="q">9,02 · 10⁻⁶</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="0,7 es menor que 1. Es 7 · 10⁻¹ · 10⁵ = 7 · 10⁴."><span class="q">0,7 · 10⁵</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>“0,00052 = 5,2 · 10⁴”</span><span class="r">✗ Es un número pequeño: exponente negativo. 5,2 · 10⁻⁴.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“2 · 10³ + 3 · 10³ = 5 · 10⁶”</span><span class="r">✗ Al sumar, el exponente no se suma: 5 · 10³.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>“(2 · 10³)² = 4 · 10⁵”</span><span class="r">✗ Potencia de potencia: (10³)² = 10⁶. Resultado 4 · 10⁶.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el resultado de 0,00036 · 5.000.000 en notación científica?</p>
+  <div class="quiz" data-exp="0,00036 = 3,6 · 10⁻⁴ y 5.000.000 = 5 · 10⁶. Producto: 18 · 10² = 1,8 · 10³ (es decir, 1.800)." data-pista="Escribe cada número en notación científica, multiplica mantisas y suma exponentes. Ajusta la mantisa al final.">
+    <button class="alt" data-k="0"><b>A)</b>1,8 · 10²</button>
+    <button class="alt" data-k="1"><b>B)</b>1,8 · 10³</button>
+    <button class="alt" data-k="0"><b>C)</b>18 · 10¹⁰</button>
+    <button class="alt" data-k="0"><b>D)</b>1,8 · 10¹⁰</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de <span class='fr'><i>8 · 10⁻³</i><i>4 · 10⁵</i></span>?</p>
+  <div class="quiz" data-exp="8 : 4 = 2 y 10⁻³ : 10⁵ = 10^(−3 − 5) = 10⁻⁸. Resultado: 2 · 10⁻⁸." data-pista="Divide las mantisas y resta los exponentes: −3 − 5.">
+    <button class="alt" data-k="0"><b>A)</b>2 · 10²</button>
+    <button class="alt" data-k="0"><b>B)</b>2 · 10⁻²</button>
+    <button class="alt" data-k="0"><b>C)</b>0,5 · 10⁸</button>
+    <button class="alt" data-k="1"><b>D)</b>2 · 10⁻⁸</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>a · 10ⁿ con 1 ≤ a &lt; 10. Números pequeños llevan exponente negativo.</p></div>
+    <div class="card"><p class="big">2</p><p>Producto y cociente: mantisas con mantisas, exponentes con exponentes. Ajusta al final.</p></div>
+    <div class="card"><p class="big">3</p><p>Suma y resta: primero iguala los exponentes.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto con potencias.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};const sup=n=>String(n).split("").map(c=>SUP[c]).join("");
+function cien(){const n=+$("sn").value;$("osn").textContent=sg(n);let s;
+  if(n>=1){let d="37"+"0".repeat(Math.max(0,n-1));d=d.slice(0,n+1);s=d.replace(/\B(?=(\d{3})+(?!\d))/g,".")}else if(n===0)s="3,7";else s="0,"+"0".repeat(-n-1)+"37";
+  $("sres").innerHTML="3,7 · 10"+sup(n)+" = <span class=\"cero\">"+s+"</span>";
+  $("snota").innerHTML=n>0?"La coma se corrió "+n+" lugar"+(n>1?"es":"")+" a la derecha.":n<0?"La coma se corrió "+(-n)+" lugar"+(n<-1?"es":"")+" a la izquierda: un número menor que 1.":"10⁰ = 1: el número queda igual."}
+$("sn").oninput=cien;cien();
+</script>
+</body>
+</html>

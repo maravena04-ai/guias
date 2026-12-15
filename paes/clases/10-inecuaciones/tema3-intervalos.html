@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 10 · Tema 3 · Intervalos y su representación</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 10 · Inecuaciones</span>
+  <h1>Tema 3<br>Intervalos y su representación</h1>
+  <p>Un intervalo es un trozo de la recta numérica. Hay tres formas de escribirlo: con desigualdades, con corchetes y con un dibujo. La PAES las mezcla, así que hay que pasar de una a otra con soltura.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Construye un intervalo</h2>
+  <p>Mueve los extremos y elige si cada uno se incluye. Con “∞” el intervalo no tiene fin por ese lado.</p>
+  <div class="ctl"><label>a <input type="range" id="xa" min="-6" max="6" value="-2"><output id="oxa"></output></label><label>b <input type="range" id="xb" min="-6" max="6" value="3"><output id="oxb"></output></label></div>
+  <div class="ctl" id="tog"></div>
+  <svg id="int" class="fig" viewBox="0 0 600 90"></svg>
+  <p class="big mono" id="ixr"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Las convenciones</span>
+  <h2>Corchete hacia adentro o hacia afuera</h2>
+  <div class="grid">
+    <div class="card"><p class="big mono">[a, b]</p><p>Cerrado: incluye a y b. Punto lleno ●.</p></div>
+    <div class="card"><p class="big mono">]a, b[</p><p>Abierto: no los incluye. Punto vacío ○.</p></div>
+    <div class="card"><p class="big mono">]−∞, a]</p><p>Infinito: siempre abierto, porque ∞ no es un número.</p></div>
+  </div>
+  <p>En algunos textos se usa (a, b) en vez de ]a, b[. Significan lo mismo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Inecuación doble</span>
+  <h2>Despejar en tres partes a la vez</h2>
+  <div class="pasos2">
+    <p class="big mono">−1 &lt; 2x + 3 ≤ 9</p>
+    <p class="paso big mono">−4 &lt; 2x ≤ 6 &nbsp;(resto 3 en las tres partes)</p>
+    <p class="paso big mono">−2 &lt; x ≤ 3 &nbsp;(divido por 2)</p>
+    <p class="paso big mono">Solución: <span class="cero">]−2, 3]</span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Intersección y unión</span>
+  <h2>“Y” es lo común, “o” es todo junto</h2>
+  <div class="pasos2">
+    <p class="big">A = ]−∞, 3] y B = ]−2, +∞[</p>
+    <p class="paso">A ∩ B (están en los dos, “y”): <b>]−2, 3]</b>.</p>
+    <p class="paso">A ∪ B (están en alguno, “o”): toda la recta, <b>ℝ</b>.</p>
+    <p class="paso">Si x &lt; −1 y x &gt; 2 a la vez, no hay ningún número: la intersección es vacía, ∅.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el conjunto solución de −3 ≤ 2x − 1 &lt; 5?</p>
+  <div class="quiz" data-exp="Sumando 1: −2 ≤ 2x &lt; 6. Dividiendo por 2: −1 ≤ x &lt; 3, es decir, [−1, 3[." data-pista="Despeja x en las tres partes a la vez. Mantén cada signo: ≤ da corchete cerrado y &lt; abierto.">
+    <button class="alt" data-k="0"><b>A)</b>]−1, 3[</button>
+    <button class="alt" data-k="1"><b>B)</b>[−1, 3[</button>
+    <button class="alt" data-k="0"><b>C)</b>[−2, 4[</button>
+    <button class="alt" data-k="0"><b>D)</b>]−1, 3]</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuántos números enteros pertenecen al intervalo ]−2, 4]?</p>
+  <div class="quiz" data-exp="El −2 no se incluye y el 4 sí: −1, 0, 1, 2, 3 y 4. Son 6 enteros." data-pista="Fíjate en cada corchete para saber si el extremo cuenta.">
+    <button class="alt" data-k="1"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>5</button>
+    <button class="alt" data-k="0"><b>C)</b>7</button>
+    <button class="alt" data-k="0"><b>D)</b>4</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>≤ y ≥: corchete cerrado y punto lleno. &lt; y &gt;: abierto y vacío.</p></div>
+    <div class="card"><p class="big">2</p><p>El infinito siempre va con corchete abierto.</p></div>
+    <div class="card"><p class="big">3</p><p>Intersección es lo común; unión es todo junto.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+let inA=false,inB=true,infA=false,infB=false;
+const TG=[['a incluido',()=>inA=!inA,()=>inA],['b incluido',()=>inB=!inB,()=>inB],['a = −∞',()=>infA=!infA,()=>infA],['b = +∞',()=>infB=!infB,()=>infB]];
+function itv(){let a=+$("xa").value,b=+$("xb").value;if(a>=b){b=Math.min(6,a+1);a=b-1;$("xa").value=a;$("xb").value=b}$("oxa").textContent=sg(a);$("oxb").textContent=sg(b);
+  const X=t=>300+t*40;const L=infA?20:X(a),R=infB?580:X(b);
+  let s='<line x1="20" y1="40" x2="580" y2="40" stroke="#A9B8D6" stroke-width="2"/><line x1="'+L+'" y1="40" x2="'+R+'" y2="40" stroke="#2DD4BF" stroke-width="7"/>';
+  for(let t=-7;t<=7;t++)s+='<line x1="'+X(t)+'" y1="34" x2="'+X(t)+'" y2="46" stroke="#A9B8D6"/><text x="'+X(t)+'" y="66" text-anchor="middle" font-size="11" style="fill:#A9B8D6">'+sg(t)+'</text>';
+  if(!infA)s+='<circle cx="'+X(a)+'" cy="40" r="7" fill="'+(inA?'#2DD4BF':'#0B1630')+'" stroke="#2DD4BF" stroke-width="3"/>';else s+='<polygon points="12,40 26,32 26,48" fill="#2DD4BF"/>';
+  if(!infB)s+='<circle cx="'+X(b)+'" cy="40" r="7" fill="'+(inB?'#2DD4BF':'#0B1630')+'" stroke="#2DD4BF" stroke-width="3"/>';else s+='<polygon points="588,40 574,32 574,48" fill="#2DD4BF"/>';
+  $("int").innerHTML=s;
+  const izq=infA?']−∞':(inA?'[':']')+sg(a),der=infB?'+∞[':sg(b)+(inB?']':'[');
+  let des;if(infA&&infB)des='x ∈ ℝ';else if(infA)des='x '+(inB?'≤':'&lt;')+' '+sg(b);else if(infB)des='x '+(inA?'≥':'&gt;')+' '+sg(a);else des=sg(a)+' '+(inA?'≤':'&lt;')+' x '+(inB?'≤':'&lt;')+' '+sg(b);
+  $("ixr").innerHTML=izq+', '+der+' &nbsp;⇔&nbsp; <span class="cero">'+des+'</span>';
+  $("tog").querySelectorAll("button").forEach((x,i)=>{x.style.background=TG[i][2]()?'#2DD4BF':'';x.style.color=TG[i][2]()?'#0B1630':''})}
+$("tog").innerHTML=TG.map((t,i)=>'<button class="btnG" data-i="'+i+'">'+t[0]+'</button>').join(' ');
+$("tog").querySelectorAll("button").forEach(x=>x.onclick=()=>{TG[+x.dataset.i][1]();itv()});
+$("xa").oninput=$("xb").oninput=itv;itv();
+</script>
+</body>
+</html>

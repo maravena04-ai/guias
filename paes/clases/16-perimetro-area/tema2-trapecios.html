@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 16 · Tema 2 · Trapecios</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 16 · Perímetro y área</span>
+  <h1>Tema 2<br>Trapecios</h1>
+  <p>Un trapecio tiene dos lados paralelos de distinto largo: la base mayor B y la base menor b. Su área es la de un rectángulo cuya base es el promedio de las dos.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">De dónde sale</span>
+  <h2>Dos trapecios hacen un paralelogramo</h2>
+  <div class="pasos2">
+    <p class="paso">Copio el trapecio, lo giro media vuelta y lo pego al lado.</p>
+    <p class="paso">Se forma un paralelogramo de base B + b y altura h.</p>
+    <p class="paso">Un trapecio es la mitad:</p>
+    <p class="paso big mono">A = <span class='fr'><i>(B + b) · h</i><i>2</i></span></p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Laboratorio</span>
+  <h2>Trapecio isósceles</h2>
+  <div class="ctl"><label>B <input type="range" id="tB" min="6" max="14" value="14"><output id="otB"></output></label><label>b <input type="range" id="tb" min="2" max="12" value="8"><output id="otb"></output></label><label>h <input type="range" id="th" min="2" max="6" value="4"><output id="oth"></output></label></div>
+  <svg id="tgra" class="fig" viewBox="0 0 600 220"></svg>
+  <p class="mono" id="tout"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Ejemplo</span>
+  <h2>Perímetro con ayuda de Pitágoras</h2>
+  <div class="pasos2">
+    <p class="big">Trapecio isósceles: B = 14, b = 8, h = 4.</p>
+    <p class="paso">La diferencia de bases se reparte en dos: (14 − 8) : 2 = 3 a cada lado.</p>
+    <p class="paso">Lado oblicuo: √<span class='rad'>3² + 4²</span> = 5.</p>
+    <p class="paso">P = 14 + 8 + 5 + 5 = 32. A = <span class='fr'><i>(14 + 8) · 4</i><i>2</i></span> = 44.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>Tres tropiezos</h2>
+  <div class="grid">
+    <button class="flip"><span>A = (B + b) · h, sin dividir</span><span class="r">✗ Eso es el paralelogramo doble. Se divide por 2.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Usar el lado oblicuo como altura</span><span class="r">✗ La altura es la distancia perpendicular entre las bases.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span>Isósceles: tomar B − b completo como cateto</span><span class="r">✗ Se reparte en dos lados: (B − b) : 2 por lado.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un trapecio tiene bases de 12 cm y 8 cm y altura 5 cm. ¿Cuál es su área?</p>
+  <div class="quiz" data-exp="A = (12 + 8) · 5 : 2 = 20 · 5 : 2 = 50 cm²." data-pista="Suma las bases, multiplica por la altura y divide por 2.">
+    <button class="alt" data-k="1"><b>A)</b>50 cm²</button>
+    <button class="alt" data-k="0"><b>B)</b>100 cm²</button>
+    <button class="alt" data-k="0"><b>C)</b>25 cm²</button>
+    <button class="alt" data-k="0"><b>D)</b>480 cm²</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">Un trapecio rectángulo tiene bases de 10 cm y 7 cm y altura 4 cm. ¿Cuál es su perímetro?</p>
+  <div class="quiz" data-exp="El lado recto mide 4 (la altura). El lado oblicuo cubre un desnivel de 10 − 7 = 3: √(9 + 16) = 5. P = 10 + 7 + 4 + 5 = 26 cm." data-pista="En el trapecio rectángulo un lado es la altura; el otro sale con Pitágoras.">
+    <button class="alt" data-k="0"><b>A)</b>21 cm</button>
+    <button class="alt" data-k="0"><b>B)</b>25 cm</button>
+    <button class="alt" data-k="0"><b>C)</b>34 cm</button>
+    <button class="alt" data-k="1"><b>D)</b>26 cm</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>A = (B + b) · h : 2.</p></div>
+    <div class="card"><p class="big">2</p><p>La altura es perpendicular a las bases.</p></div>
+    <div class="card"><p class="big">3</p><p>Los lados oblicuos salen con Pitágoras.</p></div>
+  </div>
+  <p>Siguiente tema: el círculo.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function tr(){let B=+$("tB").value,b=+$("tb").value;const h=+$("th").value;if(b>=B){b=B-1;$("tb").value=b}$("otB").textContent=B;$("otb").textContent=b;$("oth").textContent=h;
+ const k=36,X0=300-B*k/2,Y0=200,m=(B-b)/2,P=(x,y)=>(X0+x*k).toFixed(1)+','+(Y0-y*k).toFixed(1);
+ let s='<polygon points="'+[P(0,0),P(B,0),P(B-m,h),P(m,h)].join(' ')+'" fill="#34D399" fill-opacity=".45" stroke="#fff" stroke-width="2"/>';
+ const q=P(m,h).split(','),r=P(m,0).split(',');s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+r[0]+'" y2="'+r[1]+'" stroke="#FBBF24" stroke-dasharray="5 4" stroke-width="2"/>';
+ $("tgra").innerHTML=s;const l=Math.sqrt(m*m+h*h),A=(B+b)*h/2;
+ $("tout").innerHTML="A = ("+B+" + "+b+") · "+h+" : 2 = "+nf(A,2)+" · lado oblicuo = √("+nf(m*m,2)+" + "+h*h+") "+(Number.isInteger(l)?"= ":"≈ ")+nf(l,2)+" · P "+(Number.isInteger(l)?"= ":"≈ ")+nf(B+b+2*l,2)}
+$("tB").oninput=$("tb").oninput=$("th").oninput=tr;tr();
+</script>
+</body>
+</html>

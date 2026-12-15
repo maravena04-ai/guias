@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enteros · Tema 4 · Operatoria combinada</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 1 · Números enteros</span>
+  <h1>Tema 4<br>Operatoria combinada</h1>
+  <p>Cuando aparecen todas las operaciones juntas, el orden lo es todo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">El orden</span>
+  <h2>PAPOMUDAS</h2>
+  <p>Toca cada tarjeta. Se resuelve en este orden:</p>
+  <div class="grid">
+    <button class="flip"><span class="big">PA</span><span class="r cero">Paréntesis: ( ), [ ], { }, de adentro hacia afuera</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">PO</span><span class="r cero">Potencias</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">MU · D</span><span class="r cero">Multiplicaciones y divisiones, de izquierda a derecha</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="big">A · S</span><span class="r cero">Adiciones y sustracciones, de izquierda a derecha</span><small class="h">Tocar</small></button>
+  </div>
+  <p style="margin-top:12px">Ojo: la multiplicación <b>no</b> va antes que la división; van juntas, en el orden en que aparecen.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Paso a paso</span>
+  <h2>Elige un ejercicio y avanza</h2>
+  <div class="sel2" id="ejs"><button>Ejercicio 1</button><button>Ejercicio 2</button><button>Ejercicio 3</button></div>
+  <div class="forma pasos2" id="pp"></div>
+  <div><button class="btnP" id="psig">Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Experimenta</span>
+  <h2>Los mismos números, otros resultados</h2>
+  <p>Con los números <b class="mono">8 − 3 · 2 − 1</b>, los paréntesis cambian todo. Toca cada expresión para ver su valor.</p>
+  <div class="grid" id="parx">
+    <button class="flip"><span class="mono">8 − 3 · 2 − 1</span><span class="r cero">1</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">(8 − 3) · 2 − 1</span><span class="r cero">9</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">8 − 3 · (2 − 1)</span><span class="r cero">5</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">8 − (3 · 2 − 1)</span><span class="r cero">3</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">(8 − 3) · (2 − 1)</span><span class="r cero">5</span><small class="h">Tocar</small></button>
+  </div>
+  <p style="margin-top:10px">Desafío: ¿se puede obtener un número <b class="cero">negativo</b> poniendo un par de paréntesis en 8 − 3 · 2 − 1? <span class="rev">No. Con un par de paréntesis solo salen 1, 3, 5 y 9. Los paréntesis cambian el orden, no los signos.</span></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Signos de agrupación</span>
+  <h2>De adentro hacia afuera</h2>
+  <div class="pasos2">
+    <p class="big mono">−{3 − [2 − (5 − 9)]}</p>
+    <p class="paso big mono">= −{3 − [2 − (−4)]}</p>
+    <p class="paso big mono">= −{3 − 6}</p>
+    <p class="paso big mono">= −{−3} = <span class="cero">3</span></p>
+    <p class="paso">Cada vez se resuelve el paréntesis más interno, y se respeta el signo que está delante.</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Error frecuente</span>
+  <h2>¿Dónde está el error?</h2>
+  <div class="grid">
+    <button class="flip"><span class="mono">12 : 4 · 3 = 12 : 12 = 1</span><span class="r">✗ División y multiplicación van de izquierda a derecha: 3 · 3 = 9.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">2 + 3 · 4 = 5 · 4 = 20</span><span class="r">✗ Primero la multiplicación: 2 + 12 = 14.</span><small class="h">Tocar</small></button>
+    <button class="flip"><span class="mono">−2² + 5 = 4 + 5 = 9</span><span class="r">✗ −2² = −4, así que −4 + 5 = 1.</span><small class="h">Tocar</small></button>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿Cuál es el valor de −2² + (−2)³ − (−2)?</p>
+  <div class="quiz" data-exp="−2² = −4, (−2)³ = −8 y −(−2) = +2. Entonces −4 − 8 + 2 = −10." data-pista="Separa los tres términos y fíjate dónde está el signo − en cada potencia.">
+    <button class="alt" data-k="1"><b>A)</b>−10</button>
+    <button class="alt" data-k="0"><b>B)</b>−2</button>
+    <button class="alt" data-k="0"><b>C)</b>6</button>
+    <button class="alt" data-k="0"><b>D)</b>−14</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">¿En cuál de las siguientes expresiones el resultado es 0?</p>
+  <div class="quiz" data-exp="6 − 2 · 3 = 6 − 6 = 0. En B: 4 · 3 = 12. En C: 6 + 6 = 12. En D: 3 · 3 − 3 = 6." data-pista="Aplica PAPOMUDAS en cada alternativa; no operes de izquierda a derecha sin mirar.">
+    <button class="alt" data-k="0"><b>A)</b>(6 − 2) · 3</button>
+    <button class="alt" data-k="1"><b>B)</b>6 − 2 · 3</button>
+    <button class="alt" data-k="0"><b>C)</b>6 − (−2) · 3</button>
+    <button class="alt" data-k="0"><b>D)</b>6 : 2 · 3 − 3</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p><b>PAPOMUDAS</b>: paréntesis, potencias, multiplicación y división, adición y sustracción.</p></div>
+    <div class="card"><p class="big">2</p><p>Las operaciones del mismo nivel van <b>de izquierda a derecha</b>.</p></div>
+    <div class="card"><p class="big">3</p><p>Mira bien dónde está el <b>−</b> en cada potencia: (−a)ⁿ no es −aⁿ.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const EJ=/*PASOS*/[
+ [["−2 + 3 · (−4) − (−6) : 2","Expresión"],["−2 + (−12) − (−3)","Multiplicación y división primero"],["−2 − 12 + 3","Restar un negativo es sumar"],["−11","Adiciones de izquierda a derecha"]],
+ [["(−3)² − 2 · [5 − (−1) · 4]","Expresión"],["(−3)² − 2 · [5 − (−4)]","Dentro del corchete: primero la multiplicación"],["(−3)² − 2 · 9","5 − (−4) = 9"],["9 − 2 · 9","Potencia: (−3)² = 9"],["9 − 18","Multiplicación"],["−9","Sustracción"]],
+ [["−2³ + (−8) : (−2) · (−3)","Expresión"],["−8 + (−8) : (−2) · (−3)","Potencia: −2³ = −8 (el − está fuera)"],["−8 + 4 · (−3)","División primero: va a la izquierda"],["−8 + (−12)","Multiplicación"],["−20","Adición"]]
+]/*FIN*/;
+let ej=0,pi=0;
+function pinta(){$("ejs").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===ej));
+  $("pp").innerHTML=EJ[ej].slice(0,pi+1).map((s,i)=>'<p class="big mono">'+(i?"= ":"")+(i===EJ[ej].length-1?'<span class="cero">'+s[0]+'</span>':s[0])+' <span style="font-size:.85rem;color:var(--mu);font-family:system-ui">'+s[1]+'</span></p>').join("");
+  $("psig").hidden=pi>=EJ[ej].length-1}
+$("ejs").onclick=e=>{const b=e.target.closest("button");if(!b)return;ej=[...$("ejs").children].indexOf(b);pi=0;pinta()};
+$("psig").onclick=()=>{pi++;pinta()};pinta();
+</script>
+</body>
+</html>

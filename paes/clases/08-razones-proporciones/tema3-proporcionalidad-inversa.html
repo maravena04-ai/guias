@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 8 · Tema 3 · Proporcionalidad inversa</title>
+<link rel="stylesheet" href="../comun/presentacion.css">
+</head>
+<body>
+<a class="volver" href="../../../index.html#paes" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 14px;border-radius:999px;background:#13306B;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← Volver</a>
+<div class="deck" id="deck">
+<section class="sl">
+  <span class="tag">PAES M1 · Clase 8 · Proporcionalidad</span>
+  <h1>Tema 3<br>Proporcionalidad inversa</h1>
+  <p>Dos variables son inversamente proporcionales cuando su producto es constante: si una se duplica, la otra se reduce a la mitad. Más obreros, menos días; más velocidad, menos tiempo.</p>
+</section>
+
+<section class="sl">
+  <span class="tag">Interactivo</span>
+  <h2>Obreros y días</h2>
+  <p>Un muro requiere 120 jornadas de trabajo: obreros · días = 120. Cambia el número de obreros.</p>
+  <div class="ctl"><label>Obreros <input type="range" id="io" min="1" max="12" value="4"><output id="oio"></output></label></div>
+  <svg id="igra" class="fig" viewBox="0 0 600 230"></svg>
+  <p class="big mono" id="ires"></p>
+</section>
+
+<section class="sl">
+  <span class="tag">Cómo reconocerla</span>
+  <h2>Las tres miradas</h2>
+  <div class="grid">
+    <div class="card"><p class="big">Tabla</p><p>x · y da siempre el mismo número k.</p></div>
+    <div class="card"><p class="big">Fórmula</p><p class="mono">y = <span class='fr'><i>k</i><i>x</i></span></p></div>
+    <div class="card"><p class="big">Gráfico</p><p>Una curva (hipérbola) que nunca toca los ejes.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para pensar</span>
+  <h2>“Una sube y la otra baja” no basta</h2>
+  <div class="dos">
+    <div class="card"><p class="mono">y = 10 − x</p><table style="margin:auto"><tr><td>x</td><td>1</td><td>2</td><td>5</td></tr><tr><td>y</td><td>9</td><td>8</td><td>5</td></tr><tr><td style="color:#F87171">x · y</td><td style="color:#F87171">9</td><td style="color:#F87171">16</td><td style="color:#F87171">25</td></tr></table><p>Baja, pero el producto cambia: <b>no</b> es inversa.</p></div>
+    <div class="card"><p class="mono">y = <span class='fr'><i>10</i><i>x</i></span></p><table style="margin:auto"><tr><td>x</td><td>1</td><td>2</td><td>5</td></tr><tr><td>y</td><td>10</td><td>5</td><td>2</td></tr><tr><td style="color:#2DD4BF">x · y</td><td style="color:#2DD4BF">10</td><td style="color:#2DD4BF">10</td><td style="color:#2DD4BF">10</td></tr></table><p>Producto constante: <b>sí</b> es inversa.</p></div>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Regla de tres inversa</span>
+  <h2>Primero pregúntate: ¿más es más o más es menos?</h2>
+  <div class="pasos2">
+    <p class="big">6 obreros hacen una obra en 10 días. ¿Cuántos días tardan 4 obreros?</p>
+    <p class="paso">Menos obreros, más días: es inversa. El producto se mantiene.</p>
+    <p class="paso big mono">6 · 10 = 4 · x &nbsp;⇒&nbsp; x = <span class="cero">15 días</span></p>
+    <p class="paso">Error típico: plantearla como directa, <span class='fr'><i>6</i><i>10</i></span> = <span class='fr'><i>4</i><i>x</i></span>, da 6,7 días. ¡Con menos obreros no se puede terminar antes!</p>
+  </div>
+  <div><button class="btnP" data-pasos>Siguiente paso</button></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Verdadero o falso</span>
+  <h2>¿Son inversamente proporcionales?</h2>
+  <div class="sino" data-r="Sí" data-por="v · t = distancia, que está fija."><span class="q">Velocidad y tiempo para recorrer una distancia fija.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="Sí" data-por="personas · cantidad por persona = total fijo."><span class="q">Personas que comparten una pizza y porción de cada una.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+  <div class="sino" data-r="No" data-por="Es directa: más litros, más dinero."><span class="q">Litros de bencina y precio a pagar.</span><button>Sí</button><button>No</button><span class="por"></span></div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">8 llaves iguales llenan un estanque en 15 horas. ¿En cuántas horas lo llenan 12 llaves iguales?</p>
+  <div class="quiz" data-exp="Más llaves, menos horas: inversa. 8 · 15 = 12 · x ⇒ 120 = 12x ⇒ x = 10 horas." data-pista="Decide si es directa o inversa antes de plantear. ¿Más llaves llenan en más o en menos tiempo?">
+    <button class="alt" data-k="0"><b>A)</b>22,5</button>
+    <button class="alt" data-k="1"><b>B)</b>10</button>
+    <button class="alt" data-k="0"><b>C)</b>11</button>
+    <button class="alt" data-k="0"><b>D)</b>6,4</button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Pregunta tipo PAES</span>
+  <p class="big">x e y son inversamente proporcionales. Si y = 9 cuando x = 4, ¿cuánto vale y cuando x = 6?</p>
+  <div class="quiz" data-exp="k = x · y = 4 · 9 = 36. Con x = 6: y = 36 : 6 = 6." data-pista="Calcula la constante k = x · y con los datos conocidos.">
+    <button class="alt" data-k="1"><b>A)</b>6</button>
+    <button class="alt" data-k="0"><b>B)</b>13,5</button>
+    <button class="alt" data-k="0"><b>C)</b>11</button>
+    <button class="alt" data-k="0"><b>D)</b><span class='fr'><i>8</i><i>3</i></span></button>
+    <p class="msg"></p>
+  </div>
+</section>
+
+<section class="sl">
+  <span class="tag">Para recordar</span>
+  <h2>Tres ideas clave</h2>
+  <div class="grid">
+    <div class="card"><p class="big">1</p><p>Inversa: x · y es constante, y = <span class='fr'><i>k</i><i>x</i></span>.</p></div>
+    <div class="card"><p class="big">2</p><p>Su gráfico es una hipérbola, no una recta.</p></div>
+    <div class="card"><p class="big">3</p><p>Antes de plantear, pregúntate si más es más o más es menos.</p></div>
+  </div>
+  <p>Siguiente tema: problemas en contexto.</p>
+</section>
+</div>
+<nav class="bar"><button id="ant" aria-label="Anterior">‹</button><div class="prog"><i id="pb"></i></div><span class="num" id="pn"></span><button id="sig" aria-label="Siguiente">›</button></nav>
+<script src="../comun/presentacion.js"></script>
+<script>
+const sg=n=>n<0?"−"+(-n):String(n);
+const mcdA=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const Fh=(n,d)=>{if(d<0){n=-n;d=-d}const g=mcdA(n,d)||1;n/=g;d/=g;if(d===1)return sg(n);return (n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>'};
+const Fr=(n,d)=>(n<0?"−":"")+'<span class="fr"><i>'+Math.abs(n)+'</i><i>'+d+'</i></span>';
+function dec(n,d){const neg=n<0;n=Math.abs(n);let e=Math.floor(n/d),r=n%d,dig="",vis={};while(r&&!(r in vis)&&dig.length<60){vis[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+  let s=(neg?"−":"")+e;if(!dig)return s;if(!r)return s+","+dig;const i=vis[r];return s+","+dig.slice(0,i)+'<span class="per">'+dig.slice(i)+'</span>'}
+function nf(x,d){d=d===undefined?2:d;const neg=x<0;x=Math.abs(x);let s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");let [e,f]=s.split(".");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"−":"")+e+(f?","+f:"")}
+function potF(p,q,n){let a=1,b=1;const m=Math.abs(n);for(let i=0;i<m;i++){a*=p;b*=q}return n>=0?[a,b]:[b,a]}
+const baseH=(p,q)=>q===1?(p<0?"("+sg(p)+")":sg(p)):"("+Fr(p,q)+")";
+const R=(x,k)=>(k&&k!==2?'<sup>'+k+'</sup>':'')+'√<span class="rad">'+x+'</span>';
+function fac(n){const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f}
+
+function inv(){const o=+$("io").value;$("oio").textContent=o;const d=120/o;
+  const X=x=>40+x*42,Y=y=>205-y/120*190;let s='<line x1="40" y1="205" x2="560" y2="205" stroke="#A9B8D6"/><line x1="40" y1="205" x2="40" y2="10" stroke="#A9B8D6"/>';
+  let pth='';for(let t=1;t<=12;t+=0.1)pth+=(pth?' L':'M')+X(t).toFixed(1)+' '+Y(120/t).toFixed(1);s+='<path d="'+pth+'" fill="none" stroke="#2DD4BF" stroke-width="2"/>';
+  for(let x=1;x<=12;x++){s+='<text x="'+X(x)+'" y="220" text-anchor="middle" font-size="11" style="fill:#A9B8D6">'+x+'</text>'}
+  s+='<rect x="40" y="'+Y(d)+'" width="'+(X(o)-40)+'" height="'+(205-Y(d))+'" fill="rgba(251,191,36,.25)" stroke="#FBBF24"/><circle cx="'+X(o)+'" cy="'+Y(d)+'" r="7" fill="#FBBF24"/>';
+  s+='<text x="'+(o>9?X(o)-10:X(o)+12)+'" y="'+(Y(d)-10)+'"'+(o>9?' text-anchor="end"':'')+' font-size="13" style="fill:#FBBF24">('+o+'; '+nf(d,2)+')</text>';
+  s+='<text x="350" y="40" font-size="13" style="fill:#A9B8D6">El rectángulo amarillo siempre</text><text x="350" y="58" font-size="13" style="fill:#A9B8D6">tiene la misma área: 120.</text>';
+  $("igra").innerHTML=s;$("ires").innerHTML=o+' obreros · '+nf(d,2)+' días = <span class="cero">120</span>'}
+$("io").oninput=inv;inv();
+</script>
+</body>
+</html>
