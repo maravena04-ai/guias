@@ -1607,7 +1607,21 @@ $("pvBajar").onclick=async()=>{const est=$("pvEstado");
     const r=PV.recetas[PV.act];
     const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${pvEsc(r.titulo||"Guía")}</title><link rel="stylesheet" href="${KATEX}katex.min.css"><style>${$("pvCss").textContent}
 @page{size:21.6cm ${st.papel==="oficio"?33:27.9}cm;margin:0}body{margin:0;background:#e9edf2}.phoja{margin:12px auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-@media print{body{background:#fff}.phoja{margin:0;box-shadow:none;break-after:page}}</style></head><body>${$("pvHojas").innerHTML}<script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script></body></html>`;
+@media print{body{background:#fff}.phoja{margin:0;box-shadow:none;break-after:page}}</style></head><body>${$("pvHojas").innerHTML}<script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script><style id="pq-gr-css">.pq-grb{display:inline-flex;align-items:center;gap:6px;margin:8px auto 0;padding:7px 14px;border-radius:999px;border:0;background:#1B2340;color:#fff;font:700 .85rem/1 system-ui,sans-serif;cursor:pointer}.pq-grw{text-align:center}
+.pq-gr{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center}.pq-gr video{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;object-fit:contain;border-radius:0!important;margin:0!important;aspect-ratio:auto!important}
+.pq-gr.rot video{width:100vh!important;height:100vw!important;transform:rotate(90deg)}.pq-grr{right:70px!important;font-size:20px!important}
+.pq-grx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1B2340;font:800 22px/1 system-ui,sans-serif;cursor:pointer}</style>
+<script id="pq-gr-js">(function(){
+ var cur=null;
+ function cerrar(){if(!cur)return;var v=cur.v;cur.ph.parentNode.insertBefore(v,cur.ph);cur.ph.remove();cur.ov.remove();document.documentElement.style.overflow=cur.of;cur=null}
+ function overlay(v){if(cur)return;var ph=document.createComment('v');v.parentNode.insertBefore(ph,v);var ov=document.createElement('div');ov.className='pq-gr';var x=document.createElement('button');x.className='pq-grx';x.type='button';x.setAttribute('aria-label','Cerrar');x.textContent='✕';x.onclick=cerrar;ov.appendChild(x);if(innerHeight>innerWidth){var r=document.createElement('button');r.className='pq-grx pq-grr';r.type='button';r.setAttribute('aria-label','Girar');r.textContent='⟳';r.onclick=function(){ov.classList.toggle('rot')};ov.appendChild(r);ov.classList.add('rot')}ov.appendChild(v);document.body.appendChild(ov);cur={v:v,ph:ph,ov:ov,of:document.documentElement.style.overflow};document.documentElement.style.overflow='hidden';try{v.play()}catch(e){}}
+ function grande(v){var fs=v.requestFullscreen||v.webkitRequestFullscreen;var ok=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+  if(fs&&ok){try{var p=fs.call(v);if(p&&p.catch)p.catch(function(){overlay(v)});return}catch(e){}}
+  overlay(v)}
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+ function marcar(){document.querySelectorAll('video').forEach(function(v){if(v.dataset.gr)return;v.dataset.gr=1;var w=document.createElement('div');w.className='pq-grw';var b=document.createElement('button');b.type='button';b.className='pq-grb';b.textContent='⛶  Ver en pantalla completa';b.onclick=function(e){e.preventDefault();e.stopPropagation();grande(v)};w.appendChild(b);v.insertAdjacentElement('afterend',w)})}
+ new MutationObserver(marcar).observe(document.documentElement,{childList:true,subtree:true});marcar();
+})();</script></body></html>`;
     const nombre=(r.titulo||"guia").normalize("NFD").replace(/\p{M}/gu,"").replace(/[^A-Za-z0-9]+/g,"_").slice(0,60)+(PV.docente?"_docente":"")+".html";
     if(!dl){est.textContent="Esta vista no permite descargar archivos. Abre el generador en claude.ai desde un computador.";return}
     await dl.save({filename:nombre,data:html});est.textContent="Archivo descargado: ábrelo y se abrirá el cuadro de impresión (elige «Guardar como PDF» o tu impresora)."}
