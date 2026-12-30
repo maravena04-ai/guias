@@ -1108,7 +1108,7 @@ function pqPinta(){try{sessionStorage.setItem("mpm_pq_abierta",pqAbierta===null?
       pz+=paso("pra",IC.pra,"Practica",(i<5?20:30)+" preguntas tipo PAES",praOk,'<ul class="pq-inc"><li>Dificultad media y alta</li><li>Retroalimentación en cada error</li></ul>'+(i<5?'<a class="pq-cta" data-p="1" data-i="'+i+'" href="paes/ejercitacion/clase-0-'+(i+1)+'.html">Practicar →</a>':pronto)
         +'<button type="button" data-m="e" data-i="'+i+'" class="pq-marca'+(a.e?" hecho":"")+'">'+(a.e?"✓ Clase completada":"Marcar clase como completada")+'</button>');
       const rh='<div class="pq-ruta"><b>Tu ruta en esta clase</b>'+ruta.map((r,j)=>(j?'<span class="pq-ruta-l s-'+ruta[j-1][0]+(ruta[j-1][2]?" ok":"")+'"></span>':'')+'<span class="pq-ruta-n s-'+r[0]+(r[2]?" ok":"")+'"><i>'+(r[2]?"✓":j+1)+'</i>'+r[1]+(r[3]?'<em>'+r[3]+'</em>':'')+'</span>').join("")+'</div>';
-      h+='<div class="pq-det'+(T.length>2?" multi":"")+'">'+rh+(PQ_VID[i]?'<figure class="pq-vid"><video controls playsinline preload="none" poster="'+PQ_VID[i]+'.jpg?v=2" src="'+PQ_VID[i]+'.mp4?v=2"></video><figcaption><b>Video de la clase</b> · Pitágoras explica los conceptos y cierra con un resumen matemático</figcaption></figure>':'')+pz+'</div>'}
+      h+='<div class="pq-det'+(T.length>2?" multi":"")+'">'+rh+(PQ_VID[i]?'<figure class="pq-vid"><video controls playsinline preload="none" poster="'+PQ_VID[i]+'.jpg?v=3" src="'+PQ_VID[i]+'.mp4?v=3"></video><figcaption><b>Video de la clase</b> · Pitágoras explica los conceptos y cierra con un resumen matemático</figcaption></figure>':'')+pz+'</div>'}
     h+='</div>'});
   $("pqLista").innerHTML=h}
 $("pqSigue").onclick=ev=>{const b=ev.target.closest("button[data-ir]");if(!b)return;pqAbierta=+b.dataset.i;pqPinta();
