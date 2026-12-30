@@ -1,5 +1,5 @@
 // Motor de animación de la Unidad 0 · Pitágoras modernizado (canvas 1920×1080)
-const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080;
+const c=document.getElementById('c');let g=c.getContext('2d'),W=1920,H=1080;
 const PAPER='#F7F4EC',INK='#1B2340',MUT='#6B7390',OR='#E8541F',BL='#1E62DC',GR='#0A8461',PU='#7C3AED',YE='#FFE38A',RE='#CF2338',NAVY='#22305C';
 const cl=x=>Math.max(0,Math.min(1,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,3),bk=x=>x<=0?0:x>=1?1:1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2);
 const P=(t,a,d=.5,e=out)=>e(cl((t-a)/d)),L=(a,b,p)=>a+(b-a)*p;
@@ -12,6 +12,7 @@ function RR(x,y,w,h,r,col,o={}){const ea=g.globalAlpha*(o.a??1);g.save();g.globa
 function CI(x,y,r,col,o={}){const ea=g.globalAlpha*(o.a??1);g.save();g.globalAlpha*=o.a??1;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(col){g.fillStyle=col;g.fill()}if(o.st){g.lineWidth=o.lw||4;g.strokeStyle=o.st;g.stroke()}g.restore();if(ea>.55&&r>6)LOG({k:'c',cx:x,cy:y,r,x0:x-r,x1:x+r,y0:y-r,y1:y+r,fill:!!col,st:!!o.st})}
 function LN(x1,y1,x2,y2,col,lw=4,o={}){const ea=g.globalAlpha*(o.a??1);g.save();g.globalAlpha*=o.a??1;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';if(o.dash)g.setLineDash(o.dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore();if(ea>.55)LOG({k:'l',ax:x1,ay:y1,bx:x2,by:y2,lw})}
 // fondo con cuadrícula suave
+const _bgc={};function BGC(){const k=DECO||'-';if(!_bgc[k]){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g0=g;g=cv.getContext('2d');bg();g=g0;_bgc[k]=cv}return _bgc[k]}
 let DECO=null;function bg(){g.fillStyle=PAPER;g.fillRect(0,0,W,H);if(DECO){g.save();g.globalAlpha=.10;g.fillStyle=DECO;g.beginPath();g.arc(1780,120,260,0,7);g.fill();g.beginPath();g.arc(760,1040,200,0,7);g.fill();g.globalAlpha=.06;g.beginPath();g.arc(1500,980,140,0,7);g.fill();g.restore()}g.strokeStyle='rgba(27,35,64,.045)';g.lineWidth=2;for(let x=0;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
 // etiqueta de sección arriba de la pizarra
 function CHIP(s,col,t){const p=P(t,0,.5);if(p<=0)return;const w=TW(s,34)+70;RR(BX-w/2,58-(1-p)*20,w,64,32,col,{a:p});T(s,BX,90-(1-p)*20,34,'#fff',{a:p})}
@@ -66,18 +67,19 @@ function EQ(s,x,y,z,t,t0,col=INK,hi=OR){const p=P(t,t0,.5);if(p<=0)return;RICH(s
 // tarjeta con fondo
 function CARD(x,y,w,h,t,t0,col='#fff',st=null){const p=P(t,t0,.45);if(p<=0)return 0;RR(x,y+(1-p)*30,w,h,26,col,{a:p,st:st||'rgba(27,35,64,.12)',lw:3});return p}
 // cierre: recuadro de resumen
-function RESUMEN(t,tit,rows,col){bg();RR(700,150,1180,840,34,'#fff',{st:col,lw:6,a:P(t,0,.4)});RR(700,150,1180,96,34,col,{a:P(t,0,.4)});RR(700,210,1180,36,0,col,{a:P(t,0,.4),nolog:1});T(tit,1290,198,42,'#fff',{a:P(t,.2,.4)});
+function RESUMEN(t,tit,rows,col){RR(700,150,1180,840,34,'#fff',{st:col,lw:6,a:P(t,0,.4)});RR(700,150,1180,96,34,col,{a:P(t,0,.4)});RR(700,210,1180,36,0,col,{a:P(t,0,.4),nolog:1});T(tit,1290,198,42,'#fff',{a:P(t,.2,.4)});
  rows.forEach((r,i)=>{const a=P(t,.8+i*1.1,.5);RICH(r,750,310+i*(620/Math.max(rows.length,1))+(1-a)*20,i===rows.length-1&&r.startsWith('★')?36:36,INK,col,{al:'left',a})})}
 // ---------- escenas ----------
 const VEL=26;const S=[];function add(d,says,draw,sfx=[],point=0,deco=null){const last=says.length?says[says.length-1]:null;const auto=last?last[0]+last[1].replace(/\*/g,'').length/VEL+3.2:6;S.push({d:Math.max(d||0,auto),says,draw,sfx,point,deco})}
 // diálogos espaciados según lo que se demora en leer
 function seq(t0,arr){let t=t0;return arr.map(s=>{const r=[t,s];t+=s.replace(/\*/g,'').length/VEL+3.0;return r})}
 // confeti
-function CONFETTI(t,t0,cx=1290,cy=500){const e=t-t0;if(e<0||e>2.6)return;const cols=[OR,BL,GR,PU,'#F5B700',RE];for(let i=0;i<70;i++){const a=(i*137.5)%360*Math.PI/180,v=380+(i*53)%420,x=cx+Math.cos(a)*v*e,y=cy+Math.sin(a)*v*e*.7+520*e*e;g.save();g.globalAlpha=Math.max(0,1-e/2.6);g.translate(x,y);g.rotate(e*6+i);g.fillStyle=cols[i%6];g.fillRect(-9,-5,18,10);g.restore()}}
+let CFQ=[];function CONFETTI(t,t0,cx=1290,cy=500){CFQ.push([t,t0,cx,cy])}
+function _CONF(t,t0,cx,cy){const e=t-t0;if(e<0||e>2.6)return;const cols=[OR,BL,GR,PU,'#F5B700',RE];for(let i=0;i<70;i++){const a=(i*137.5)%360*Math.PI/180,v=380+(i*53)%420,x=cx+Math.cos(a)*v*e,y=cy+Math.sin(a)*v*e*.7+520*e*e;g.save();g.globalAlpha=Math.max(0,1-e/2.6);g.translate(x,y);g.rotate(e*6+i);g.fillStyle=cols[i%6];g.fillRect(-9,-5,18,10);g.restore()}}
 const FD=.35;
 window.chk=()=>{g.font=F(30,500);const out=[];S.forEach((s,i)=>s.says.forEach(([t,x])=>{const ws=x.replace(/\*/g,'').split(' ');let n=1,ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>602){n++;ln=w}else ln=tt});if(n>4)out.push(i+':'+n+':'+x.slice(0,40))}));return out.join('\n')+' | dur '+S.reduce((a,s)=>a+s.d,0).toFixed(1)};
 window.info=()=>S.map(s=>({d:s.d,sfx:s.sfx}));
-window.draw=(i,t)=>{const s=S[i];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;DECO=s.deco;BUBH=0;bg();s.draw(t);const talk=BUBBLE(t,s.says);const pt=typeof s.point==='function'?s.point(t):s.point;let jp=0;s.sfx.forEach(([tk,k])=>{if((k==='ok'||k==='fin')&&t>tk&&t<tk+.5)jp=Math.sin(Math.PI*(t-tk)/.5)*30});g.save();g.translate(0,-jp);PITA(t+i*7.3,{talk,point:pt});g.restore();
+window.draw=(i,t)=>{const s=S[i];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;DECO=s.deco;BUBH=0;CFQ=[];g.clearRect(0,0,W,H);s.draw(t);g.globalCompositeOperation='destination-over';CFQ.forEach(q=>_CONF(...q));g.drawImage(BGC(),0,0);g.globalCompositeOperation='source-over';const talk=BUBBLE(t,s.says);const pt=typeof s.point==='function'?s.point(t):s.point;let jp=0;s.sfx.forEach(([tk,k])=>{if((k==='ok'||k==='fin')&&t>tk&&t<tk+.5)jp=Math.sin(Math.PI*(t-tk)/.5)*30});g.save();g.translate(0,-jp);PITA(t+i*7.3,{talk,point:pt});g.restore();
  const tot=S.reduce((a,x)=>a+x.d,0),done=S.slice(0,i).reduce((a,x)=>a+x.d,0)+t;g.fillStyle=OR;g.fillRect(0,1072,W*Math.min(1,done/tot),8);
  const fin=cl((t-(s.d-FD))/FD),ini=1-cl(t/FD);const e=Math.max(fin,i===0?0:ini);if(e>0){g.globalAlpha=e;g.fillStyle=PAPER;g.fillRect(0,0,W,H);g.globalAlpha=1}};
 // ---------- auditoría: ninguna caja o línea tapa texto, ni texto sobre texto ----------

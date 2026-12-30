@@ -7,7 +7,7 @@ with sync_playwright() as p:
     html=open('pag.html').read().replace('<script id=clase></script>',f'<script src="{cl}.js"></script>');open('_t.html','w').write(html)
     pg.goto('file:///home/claude/v0/_t.html');pg.evaluate("document.fonts.ready")
     I=pg.evaluate('info()');print(len(I),'escenas',[round(s['d'],1) for s in I]);print(pg.evaluate('chk()'))
-    if not req: req=[(i,s['d']*.8) for i,s in enumerate(I)]
+    if not req: req=[(i,s['d']-1.2) for i,s in enumerate(I)]
     ims=[Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f'shot({int(i)},{t})')))) for i,t in req]
     for k in range(0,len(ims),4):
         q=ims[k:k+4];sh=Image.new('RGB',(2*960,2*540))
