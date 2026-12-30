@@ -9,11 +9,11 @@ function HUD(t,t0,lvl,p){// pantalla de videojuego: nivel actual y barra de expe
  T('NIVEL',x+w/2,y+140,38,'#C9D2FF',{w:700});T(String(cur),x+w/2,y+222,110,'#fff',{w:800,k});
  RR(x+120,y+300,w-240,30,15,'#2A335E');RR(x+120,y+300,(w-240)*cl(p),30,15,'#3BD6A6');T('XP',x+90,y+315,24,'#9FB0FF',{w:800});
  g.restore()}
-function ODO(t,t0,from,to,x,y,lab){// contador que gira como odómetro
+function ODO(t,t0,from,to,x,y,lab){AOFF++;// contador que gira como odómetro
  const a=P(t,t0,.4);if(a<=0)return;const s1=String(from).padStart(5,'0'),s2=String(to).padStart(5,'0'),p=P(t,t0+1.2,1,io);const bw=120,bh=160,x0=x-(5*bw+4*14)/2;
  RR(x0-40,y-120,5*bw+4*14+80,bh+170,30,'#fff',{a,st:'rgba(27,35,64,.15)',lw:3});T(lab,x,y-78,32,MUT,{a,w:700});
  for(let i=0;i<5;i++){const bx=x0+i*(bw+14);RR(bx,y-20,bw,bh,18,INK,{a});g.save();g.beginPath();g.rect(bx,y-20,bw,bh);g.clip();g.globalAlpha*=a;
-  const ch=s1[i]!==s2[i],dy=ch?p*bh*(to>from?-1:1):0;T(s1[i],bx+bw/2,y-20+bh/2+dy,96,'#fff',{w:800});if(ch)T(s2[i],bx+bw/2,y-20+bh/2+dy+(to>from?bh:-bh),96,YE,{w:800});g.restore()}}
+  const ch=s1[i]!==s2[i],dy=ch?p*bh*(to>from?-1:1):0;T(s1[i],bx+bw/2,y-20+bh/2+dy,96,'#fff',{w:800});if(ch)T(s2[i],bx+bw/2,y-20+bh/2+dy+(to>from?bh:-bh),96,YE,{w:800});g.restore()}AOFF--}
 function SEAT(x,y,n,on,a,col){RR(x-46,y-64,92,70,18,on?col:'#D9DCE6',{a});RR(x-54,y+2,108,34,12,on?col:'#C4C8D6',{a});RR(x-50,y+36,12,30,4,'#9AA0B5',{a});RR(x+38,y+36,12,30,4,'#9AA0B5',{a});T(String(n),x,y-28,34,on?'#fff':INK,{a,w:800})}
 function HOUSE(x,y,n,col,a,hl){if(a<=0)return;g.save();g.globalAlpha*=a;g.fillStyle=hl?col:'#fff';g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x-60,y-60);g.lineTo(x,y-112);g.lineTo(x+60,y-60);g.closePath();g.fill();g.stroke();g.beginPath();g.rect(x-50,y-60,100,86);g.fill();g.stroke();RR(x-14,y-4,28,30,4,hl?'#fff':col,{a:.9});g.restore();T(String(n),x,y-34,34,hl?'#fff':col,{a,w:800})}
 function TABLA(t,cols,rows,x,y,cw,rh,t0,col){const a=P(t,t0,.4);if(a<=0)return;const w=cols.length*cw;RR(x,y,w,rh,14,col,{a});cols.forEach((c,j)=>T(c,x+cw*j+cw/2,y+rh/2,34,'#fff',{a,w:800}));
@@ -37,7 +37,7 @@ add(0,Q2,t=>{CHIP('Sucesor y antecesor',OR,t);const X=NL(420,1,12,t,1);for(let v
  HOP(X,420,7,8,t,Q2[1][0]+1,OR,'+1',80,.7);MARK(X,420,8,OR,t,Q2[1][0]+1.7,30);HOP(X,420,7,6,t,Q2[2][0]+1,BL,'−1',80,.7);MARK(X,420,6,BL,t,Q2[2][0]+1.7,30);MARK(X,420,7,PU,t,Q2[1][0]+.2,30);
  if(CARD(800,560,470,200,t,Q2[1][0]+2.4,'#FDE7DD')){T('sucesor de n',1035,615,36,OR,{w:700});T('n + 1',1035,695,64,OR,{w:800})}
  if(CARD(1310,560,470,200,t,Q2[2][0]+2.4,'#E7EFFD')){T('antecesor de n',1545,615,36,BL,{w:700});T('n − 1',1545,695,64,BL,{w:800})}
- const q=P(t,Q2[3][0]+.4,.5);if(q>0){RR(800,810,980,110,26,'#FDE2E2',{a:q});RICH('El *1* no tiene antecesor en ℕ   (si n > 1, existe n − 1)',BX,865,36,INK,RE,{a:q});const x1=X(1);CI(x1,420,40,null,{st:RE,lw:6,a:q})}},
+ const q=P(t,Q2[3][0]+.4,.5);if(q>0){RR(800,810,980,110,26,'#FDE2E2',{a:q});RICH('El *1* no tiene antecesor en ℕ   (si n > 1, existe n − 1)',BX,865,36,INK,RE,{a:q});const x1=X(1);CI(x1,420,33,null,{st:RE,lw:5,a:q})}},
  [[1,'wh'],[Q2[1][0]+1,'t'],[Q2[2][0]+1,'t'],[Q2[1][0]+2.4,'pop'],[Q2[2][0]+2.4,'pop'],[Q2[3][0]+.4,'no']],t=>P(t,Q2[1][0],.8),OR);
 
 // 3. Tres formas de hallar el sucesor de 9.999
@@ -95,10 +95,10 @@ add(0,Q8,t=>{CHIP('Formas 2 y 3',OR,t);
 
 // 9. Problema con pares consecutivos
 const Q9=seq(.6,['Ahora con pares: dos casas *vecinas* del mismo lado de la calle suman *86*. ¿Qué números tienen?','Son *pares consecutivos*. *Forma 1:* la mitad es 86 ÷ 2 = 43, y los pares vecinos de 43 son *42 y 44*.','*Forma 2, ecuación:* 2n + (2n + 2) = 86. Entonces 4n + 2 = 86, 4n = 84 y *n = 21*. Los números: 42 y 44.','Comprobamos: 42 + 44 = *86* ✓. ¡Las dos formas coinciden!','¿Y dos *impares* consecutivos que sumen 86? 4n + 4 = 86 da n = 20,5, que no es natural: *no existen*.']);
-add(0,Q9,t=>{CHIP('🏠  Casas vecinas que suman 86',BL,t);const a=P(t,.6,.5);RR(780,350,1020,50,0,'#BFC4D2',{a});const rv=t>Q9[1][0]+4;HOUSE(1150,330,rv?42:'?',BL,P(t,1,.4),rv);HOUSE(1430,330,rv?44:'?',BL,P(t,1.2,.4),rv);T('+',1290,290,48,BL,{a:P(t,1.4,.4),w:800});T('= 86',1290,200,40,INK,{a:P(t,1.6,.4),w:800});
- if(CARD(790,460,480,400,t,Q9[1][0]+.8,'#E7EFFD')){T('Forma 1 · la mitad',1030,505,30,BL,{w:800});EQ('86 ÷ 2 = 43',1030,600,40,t,Q9[1][0]+2);EQ('pares vecinos de 43',1030,690,30,t,Q9[1][0]+3,MUT);EQ('*42  y  44*',1030,780,44,t,Q9[1][0]+4,INK,BL)}
- if(CARD(1310,460,480,400,t,Q9[2][0]+.4,'#F1EAFE')){T('Forma 2 · ecuación',1550,505,30,PU,{w:800});[['2n + (2n + 2) = 86',1.2],['4n + 2 = 86',3.4],['4n = 84',4.8],['*n = 21*  →  42 y 44',6.4]].forEach(([s,d],i)=>EQ(s,1550,590+i*72,34,t,Q9[2][0]+d,INK,PU))}
- EQ('42 + 44 = *86*  ✓',BX,925,44,t,Q9[3][0]+.8,INK,GR);CONFETTI(t,Q9[3][0]+.8,1290,600);const z=P(t,Q9[4][0]+.6,.5);if(z>0){g.save();g.globalAlpha*=z;g.fillStyle='rgba(247,244,236,.94)';g.fillRect(780,440,1020,450);g.restore();RR(820,470,940,380,30,'#FFF3C4',{a:z,st:'#C9A400',lw:4});T('¿Y si fueran impares consecutivos?',BX,530,34,'#8A6A00',{a:z,w:800});EQ('(2n + 1) + (2n + 3) = 86',BX,620,40,t,Q9[4][0]+1.4);EQ('4n + 4 = 86   →   4n = 82',BX,700,40,t,Q9[4][0]+2.6);EQ('n = 20,5   →   *no es natural*',BX,790,40,t,Q9[4][0]+3.8,INK,RE)}},
+add(0,Q9,t=>{CHIP('🏠  Casas vecinas que suman 86',BL,t);const a=P(t,.6,.5);RR(780,350,1020,50,0,'#BFC4D2',{a});const rv=t>Q9[1][0]+4,ov=t>Q9[4][0]+.6;HOUSE(1150,330,rv?42:'?',BL,P(t,1,.4),rv);HOUSE(1430,330,rv?44:'?',BL,P(t,1.2,.4),rv);T('+',1290,290,48,BL,{a:P(t,1.4,.4),w:800});T('= 86',1290,200,40,INK,{a:P(t,1.6,.4),w:800});
+ if(!ov&&CARD(790,460,480,400,t,Q9[1][0]+.8,'#E7EFFD')){T('Forma 1 · la mitad',1030,505,30,BL,{w:800});EQ('86 ÷ 2 = 43',1030,600,40,t,Q9[1][0]+2);EQ('pares vecinos de 43',1030,690,30,t,Q9[1][0]+3,MUT);EQ('*42  y  44*',1030,780,44,t,Q9[1][0]+4,INK,BL)}
+ if(!ov&&CARD(1310,460,480,400,t,Q9[2][0]+.4,'#F1EAFE')){T('Forma 2 · ecuación',1550,505,30,PU,{w:800});[['2n + (2n + 2) = 86',1.2],['4n + 2 = 86',3.4],['4n = 84',4.8],['*n = 21*  →  42 y 44',6.4]].forEach(([s,d],i)=>EQ(s,1550,590+i*72,34,t,Q9[2][0]+d,INK,PU))}
+ EQ('42 + 44 = *86*  ✓',BX,925,44,t,Q9[3][0]+.8,INK,GR);CONFETTI(t,Q9[3][0]+.8,1290,600);const z=P(t,Q9[4][0]+.6,.5);if(z>0){RR(820,470,940,380,30,'#FFF3C4',{a:z,st:'#C9A400',lw:4});T('¿Y si fueran impares consecutivos?',BX,530,34,'#8A6A00',{a:z,w:800});EQ('(2n + 1) + (2n + 3) = 86',BX,620,40,t,Q9[4][0]+1.4);EQ('4n + 4 = 86   →   4n = 82',BX,700,40,t,Q9[4][0]+2.6);EQ('n = 20,5   →   *no es natural*',BX,790,40,t,Q9[4][0]+3.8,INK,RE)}},
  [[Q9[1][0]+2,'t'],[Q9[1][0]+4,'pop'],[Q9[2][0]+3.4,'t'],[Q9[2][0]+6.4,'pop'],[Q9[3][0]+.8,'ok'],[Q9[4][0]+.6,'wh'],[Q9[4][0]+3.8,'no']],t=>P(t,Q9[0][0]+1,.8),BL);
 
 // 10. Cierre matemático
