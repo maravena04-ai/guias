@@ -11,7 +11,7 @@ function RR(x,y,w,h,r,col,o={}){g.save();g.globalAlpha*=o.a??1;g.beginPath();g.r
 function CI(x,y,r,col,o={}){g.save();g.globalAlpha*=o.a??1;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(col){g.fillStyle=col;g.fill()}if(o.st){g.lineWidth=o.lw||4;g.strokeStyle=o.st;g.stroke()}g.restore()}
 function LN(x1,y1,x2,y2,col,lw=4,o={}){g.save();g.globalAlpha*=o.a??1;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';if(o.dash)g.setLineDash(o.dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore()}
 // fondo con cuadrícula suave
-function bg(){g.fillStyle=PAPER;g.fillRect(0,0,W,H);g.strokeStyle='rgba(27,35,64,.045)';g.lineWidth=2;for(let x=0;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+let DECO=null;function bg(){g.fillStyle=PAPER;g.fillRect(0,0,W,H);if(DECO){g.save();g.globalAlpha=.10;g.fillStyle=DECO;g.beginPath();g.arc(1780,120,260,0,7);g.fill();g.beginPath();g.arc(760,1040,200,0,7);g.fill();g.globalAlpha=.06;g.beginPath();g.arc(1500,980,140,0,7);g.fill();g.restore()}g.strokeStyle='rgba(27,35,64,.045)';g.lineWidth=2;for(let x=0;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
 // etiqueta de sección arriba de la pizarra
 function CHIP(s,col,t){const p=P(t,0,.5);if(p<=0)return;const w=TW(s,34)+70;RR(BX-w/2,58-(1-p)*20,w,64,32,col,{a:p});T(s,BX,90-(1-p)*20,34,'#fff',{a:p})}
 // texto con partes resaltadas: «*palabra*» en color
@@ -63,8 +63,8 @@ function PITA(t,st){const talk=st.talk,pt=st.point||0,cx=330,cy=1010,s=1;const b
  g.beginPath();g.ellipse(hx-28,hy+46,36,15,-.15,0,7);g.ellipse(hx+28,hy+46,36,15,.15,0,7);g.fillStyle='#FFFFFF';g.fill();
  g.restore()}
 // ---------- globo de diálogo ----------
-function BUBBLE(t,says){let cur=null,ci=-1;says.forEach((s,i)=>{if(t>=s[0]){cur=s;ci=i}});if(!cur)return false;const el=t-cur[0],txt=cur[1],n=Math.floor(el*34),shown=txt.slice(0,n);const talk=n<txt.length;
- const x=40,y=40,w=600,pad=30,z=33;g.font=F(z,600);const words=txt.split(' ');const lines=[];let ln='';words.forEach(wd=>{const tst=ln?ln+' '+wd:wd;if(g.measureText(tst.replace(/\*/g,'')).width>w-2*pad){lines.push(ln);ln=wd}else ln=tst});lines.push(ln);
+function BUBBLE(t,says){let cur=null,ci=-1;says.forEach((s,i)=>{if(t>=s[0]){cur=s;ci=i}});if(!cur)return false;const el=t-cur[0],txt=cur[1],n=Math.floor(el*VEL),shown=txt.slice(0,n);const talk=n<txt.length;
+ const x=36,y=36,w=650,pad=28,z=32;g.font=F(z,600);const words=txt.split(' ');const lines=[];let ln='';words.forEach(wd=>{const tst=ln?ln+' '+wd:wd;if(g.measureText(tst.replace(/\*/g,'')).width>w-2*pad){lines.push(ln);ln=wd}else ln=tst});lines.push(ln);
  const h=pad*2+lines.length*44,p=P(t,cur[0],.25,bk),a=ci===0?P(t,cur[0],.25):1;g.save();g.globalAlpha*=a;g.translate(x+w/2,y+h);g.scale(.9+.1*p,.9+.1*p);g.translate(-(x+w/2),-(y+h));
  RR(x,y,w,h,30,'#fff',{st:INK,lw:4});g.beginPath();g.moveTo(x+250,y+h-2);g.lineTo(x+300,y+h+52);g.lineTo(x+330,y+h-2);g.fillStyle='#fff';g.fill();g.strokeStyle=INK;g.lineWidth=4;g.beginPath();g.moveTo(x+250,y+h);g.lineTo(x+300,y+h+52);g.lineTo(x+330,y+h);g.stroke();
  let left=n;lines.forEach((l,i)=>{const vis=l.replace(/\*/g,'').length,take=Math.max(0,Math.min(vis,left));left-=vis+1;if(take<=0)return;let k=0,out2='';for(const ch of l){if(ch==='*'){out2+=ch;continue}if(k>=take)break;out2+=ch;k++}if((out2.match(/\*/g)||[]).length%2)out2+='*';RICH(out2,x+pad,y+pad+22+i*44,z,INK,OR,{al:'left'})});
@@ -81,10 +81,15 @@ function CARD(x,y,w,h,t,t0,col='#fff',st=null){const p=P(t,t0,.45);if(p<=0)retur
 function RESUMEN(t,tit,rows,col){bg();RR(700,150,1180,840,34,'#fff',{st:col,lw:6,a:P(t,0,.4)});RR(700,150,1180,96,34,col,{a:P(t,0,.4)});RR(700,210,1180,36,0,col,{a:P(t,0,.4)});T(tit,1290,198,42,'#fff',{a:P(t,.2,.4)});
  rows.forEach((r,i)=>{const a=P(t,.8+i*1.1,.5);RICH(r,750,310+i*(620/Math.max(rows.length,1))+(1-a)*20,i===rows.length-1&&r.startsWith('★')?36:36,INK,col,{al:'left',a})})}
 // ---------- escenas ----------
-const S=[];function add(d,says,draw,sfx=[],point=0){S.push({d,says,draw,sfx,point})}
+const VEL=26;const S=[];function add(d,says,draw,sfx=[],point=0,deco=null){const last=says.length?says[says.length-1]:null;const auto=last?last[0]+last[1].replace(/\*/g,'').length/VEL+3.2:6;S.push({d:Math.max(d||0,auto),says,draw,sfx,point,deco})}
+// diálogos espaciados según lo que se demora en leer
+function seq(t0,arr){let t=t0;return arr.map(s=>{const r=[t,s];t+=s.replace(/\*/g,'').length/VEL+3.0;return r})}
+// confeti
+function CONFETTI(t,t0,cx=1290,cy=500){const e=t-t0;if(e<0||e>2.6)return;const cols=[OR,BL,GR,PU,'#F5B700',RE];for(let i=0;i<70;i++){const a=(i*137.5)%360*Math.PI/180,v=380+(i*53)%420,x=cx+Math.cos(a)*v*e,y=cy+Math.sin(a)*v*e*.7+520*e*e;g.save();g.globalAlpha=Math.max(0,1-e/2.6);g.translate(x,y);g.rotate(e*6+i);g.fillStyle=cols[i%6];g.fillRect(-9,-5,18,10);g.restore()}}
 const FD=.35;
+window.chk=()=>{g.font=F(32,600);const out=[];S.forEach((s,i)=>s.says.forEach(([t,x])=>{const ws=x.replace(/\*/g,'').split(' ');let n=1,ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>594){n++;ln=w}else ln=tt});if(n>4)out.push(i+':'+n+':'+x.slice(0,40))}));return out.join('\n')+' | dur '+S.reduce((a,s)=>a+s.d,0).toFixed(1)};
 window.info=()=>S.map(s=>({d:s.d,sfx:s.sfx}));
-window.draw=(i,t)=>{const s=S[i];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;bg();s.draw(t);const talk=BUBBLE(t,s.says);const pt=typeof s.point==='function'?s.point(t):s.point;PITA(t+i*7.3,{talk,point:pt});
+window.draw=(i,t)=>{const s=S[i];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;DECO=s.deco;bg();s.draw(t);const talk=BUBBLE(t,s.says);const pt=typeof s.point==='function'?s.point(t):s.point;let jp=0;s.sfx.forEach(([tk,k])=>{if((k==='ok'||k==='fin')&&t>tk&&t<tk+.5)jp=Math.sin(Math.PI*(t-tk)/.5)*34});g.save();g.translate(0,-jp);PITA(t+i*7.3,{talk,point:pt});g.restore();
  const fin=cl((t-(s.d-FD))/FD),ini=1-cl(t/FD);const e=Math.max(fin,i===0?0:ini);if(e>0){g.globalAlpha=e;g.fillStyle=PAPER;g.fillRect(0,0,W,H);g.globalAlpha=1}};
 window.shot=(i,t)=>{draw(i,t);return c.toDataURL('image/jpeg',.9).slice(23)};
 // portada común

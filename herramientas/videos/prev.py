@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1920,'height':1080});pg.on('pageerror',lambda e:print('ERR',e))
     html=open('pag.html').read().replace('<script id=clase></script>',f'<script src="{cl}.js"></script>');open('_t.html','w').write(html)
     pg.goto('file:///home/claude/v0/_t.html');pg.evaluate("document.fonts.ready")
-    I=pg.evaluate('info()');print(len(I),'escenas',round(sum(s['d'] for s in I),1),'s')
+    I=pg.evaluate('info()');print(len(I),'escenas',[round(s['d'],1) for s in I]);print(pg.evaluate('chk()'))
     if not req: req=[(i,s['d']*.8) for i,s in enumerate(I)]
     ims=[Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f'shot({int(i)},{t})')))) for i,t in req]
     for k in range(0,len(ims),4):
